@@ -1,0 +1,39 @@
+# Dependencies
+node_modules/
+vendor/
+.venv/
+venv/
+target/
+dist/
+build/
+out/
+__pycache__/
+*.pyc
+
+# Environment & Secrets (Zero Global OS / Secret Leak Invariant)
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.pfx
+*.cert
+
+# Mutation Check & Temporary Files
+artifacts/test-evidence/.mutation/
+*.mutation_backup
+*.tmp
+*.temp
+*.bak
+
+# Logs (keep RUN_LOG.md)
+*.log
+!artifacts/test-evidence/RUN_LOG.md
+
+# Knowledge Graph cache
+graphify-out/cache/
+
+# OS Artifacts
+.DS_Store
+Thumbs.db
+Desktop.ini

@@ -1,0 +1,12 @@
+{
+  "watch_paths": ["src", "tests"],
+  "timeout_sec": 900,
+  "suites": [
+    {
+      "id": "UNIT",
+      "file": "UNIT_RESULTS.md",
+      "command": "npm test",
+      "min_tests": 1
+    }
+  ]
+}
