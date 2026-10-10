@@ -43,10 +43,12 @@
   - `coding-style.md` — стандарты чистоты кода (DRY, SOLID, типизация, обработка ошибок)
   - `safety.md` — безопасность ОС, процессов, переменных окружения и секретов
   - `behavior.md` — Coding Behavior Contract (Zero Guessing, Simplicity First, Surgical Changes, Fail Visibly, Executive Summary)
+  - `roles.md` — разделение ролей Tester / Builder / Auditor (кратко)
 - **по задаче (`.agents/rules/`)**:
   - `architecture.md` — архитектура модулей, data flow, границы слоёв и инварианты
 - **пошаговые процедуры (`.agents/skills/`)**:
   - `evidence-protocol` — **обязательный протокол для любой TASK-сессии с доказательствами** (читать целиком до начала)
+  - `team-roles` — три независимых агента: Tester пишет тесты, Builder — код, Auditor проверяет; гейты и check_roles
   - `project-orchestration` — разделение ролей QA/Builder, Baseline Verification Gate, приёмный контроль
   - `peer-review` — независимый перекрёстный аудит работы другого агента (Zero-Trust, двухэтапный аудит, мутации, отсев хардкода)
   - `testing-modes` — TDD дизайн-режим vs режим починки, маркер `// SYNTHETIC-FIXTURE`
@@ -74,6 +76,7 @@
 | проверить/принять готовую реализацию, «Готово» | `task-verification` (или `evidence-protocol`) |
 | независимый аудит чужой работы / ревью саб-агента | `peer-review` |
 | делегирование саб-агентам, командная работа | `project-orchestration` (+ текст нужных скиллов целиком в промпт саб-агента) |
+| задача меняет `src/` и выполняется несколькими агентами; назначена роль tester/builder/auditor | `team-roles` (+ `peer-review` для auditor) |
 | TASK-сессия с полным доказательным циклом | `evidence-protocol` |
 
 **Первая строка ответа на рабочую задачу:** `Загружено: <список открытых скиллов и проектных правил>`.
@@ -95,6 +98,7 @@
 6. **Целостность `PROJECT_STATE.md`:** Файл актуализирован и закоммичен (не оставлен `modified` в рабочем дереве).
 7. **Изоляция чужих изменений:** Чужие файлы в рабочем дереве не тронуты, не откатаны и не закоммичены. Индексируются только свои изменённые файлы.
 8. **Честный отчёт:** Присутствуют все обязательные разделы (DONE/PARTIAL/NOT DONE, ссылки на `RUN-NNN`/`MUT-NNN`, «было → стало → почему» для изменённых тестов, вывод `count_tests.mjs`, «Замечено, но не моё», «Не проверялось»).
+9. **Разделение ролей:** для задач по `team-roles` — `node scripts/check_roles.mjs --base <BASE>` даёт `ROLES OK` (запись `RUN-NNN`), а в отчёте указано, какая сессия выполняла какую роль.
 
 ---
 
@@ -108,6 +112,8 @@
 ├── README.md, .gitignore           # Описание проекта и правила игнорирования git
 ├── docs/
 │   ├── architecture.md             # Архитектура, границы модулей и data flow
+│   ├── tasks/                      # Задания и контракты (docs/tasks/TASK-NNN.md)
+│   ├── audits/                     # Отчёты аудита (docs/audits/TASK-NNN.md)
 │   ├── decisions/                  # Архитектурные решения (ADR)
 │   │   ├── README.md               # Порядок ведения ADR
 │   │   └── 0000-template.md        # Шаблон нового ADR
@@ -118,6 +124,8 @@
 │   ├── rules/                      # Always-on правила агента (frontmatter Antigravity)
 │   └── skills/                     # Процедурные скиллы и алгоритмы
 ├── scripts/                        # Скрипты evidence-пайплайна (независимые от стека)
+│   ├── check_roles.mjs             # Проверка границ ролей по истории git
+│   ├── roles.config.json           # Конфигурация путей и правил ролей
 │   ├── evidence.config.json        # Конфигурация сьютов тестов, команд и путей
 │   ├── evidence.mjs                # Логирование команд в RUN_LOG.md
 │   ├── count_tests.mjs             # Строгий счётчик тестов и валидатор шапок

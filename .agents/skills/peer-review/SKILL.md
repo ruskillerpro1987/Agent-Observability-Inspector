@@ -80,6 +80,12 @@ git diff --stat <BASE_SHA>..<HEAD_SHA>       # сверить с DIFF_STAT из 
 ```
 Несовпадение DIFF_STAT с брифом — сразу вопрос автору, аудит не начинается.
 
+Если задача шла по скиллу `team-roles` (Tester / Builder / Auditor), сразу проверить границы ролей:
+```bash
+node scripts/evidence.mjs --label "roles" -- "node scripts/check_roles.mjs --base <BASE_SHA>"
+```
+`ROLES VIOLATED` — P0. Предупреждения `~` разбираются по правилам `team-roles`, раздел 3.
+
 ### 5.2. Лично прогнать проверки
 ```bash
 node scripts/evidence.mjs --label "peer-audit-run"       -- "<TEST_COMMAND>"
@@ -180,6 +186,7 @@ node scripts/mutation_check.mjs \
 | `capture_evidence.mjs` | Канонические `<SUITE>_RESULTS.md` на текущем коммите | 0 OK · 1 тесты/подсчёт · 2 грязное дерево/конфиг · 3 мутация |
 | `count_tests.mjs [--check] [--json]` | Подсчёт; OK только при exit 0, распознанном итоге, 0 failed/errors, ≥ `min_tests`; `--check` требует совпадения коммита с HEAD | 0 OK · 1 NOT OK |
 | `mutation_check.mjs` | Мутационная проверка (раздел 5.4) | 0 KILLED · 1 SURVIVED · 3 INVALID · 2 usage |
+| `check_roles.mjs --base <SHA>` | Границы ролей Tester / Builder / Auditor (скилл `team-roles`) | 0 OK · 1 нарушения · 2 usage |
 
 **Конфиг `scripts/evidence.config.json`:** `watch_paths`, `timeout_sec` (по умолчанию 900), `build_command` (необязательно, используется в мутациях), `suites[]` с полями `id`, `file`, `command`, `min_tests` (по умолчанию 1), `timeout_sec`, `pass_pattern` / `fail_pattern` (регулярное выражение с одной группой-числом). Битый конфиг — ошибка, а не тихий откат на значения по умолчанию.
 
