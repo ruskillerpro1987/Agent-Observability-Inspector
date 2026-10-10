@@ -127,6 +127,13 @@ node scripts/mutation_check.mjs \
 - **Изменения без логики** (docs, форматирование, конфиги без поведения) → Этап 1 + прогон тестов, мутации N/A.
 - **Скрипт сообщает «идёт мутационная проверка»** → дождаться окончания; параллельно с мутацией прогоны запрещены, потому что код в этот момент изменён.
 
+### 5.6. Гейт приёмки (последний шаг перед вердиктом)
+Когда мутации сделаны и свидетельства закоммичены:
+```bash
+node scripts/evidence.mjs --label "verify" -- "node scripts/verify_task.mjs --base <BASE_SHA> [--solo]"
+```
+`--solo` — если работал один агент («роли не разделены»): роли и красный гейт не проверяются. `TASK NOT DONE` → **REJECT**, строки `✘` переносятся в замечания как P1 (P0, если это роли или подмена `runs/*.log`). APPROVE без `TASK DONE` не выдаётся.
+
 ---
 
 ## 6. Уровни замечаний
@@ -148,6 +155,7 @@ node scripts/mutation_check.mjs \
 - **Тесты:** RUN-[NNN] (`<команда>`, exit 0) · count_tests: COUNT OK, [X] passed
 - **Типы/линтер:** RUN-[NNN] (exit 0) | N/A — [причина]
 - **Мутации:** MUT-[NNN] KILLED, MUT-[NNN] KILLED | N/A — [причина]
+- **Приёмка:** RUN-[NNN] `verify_task` → TASK DONE | TASK NOT DONE (N)
 
 ### 2. Замечания (может быть пусто)
 - **[P0 | P1 | P2] [Файл:Строка]**: [суть]
@@ -157,7 +165,7 @@ node scripts/mutation_check.mjs \
 ### 3. Вопросы автору (не блокируют, если не помечены P0/P1)
 
 ### 4. Решение
-- **APPROVE:** нет P0/P1, доказательства подтверждены. Замечания P2 допустимы.
+- **APPROVE:** нет P0/P1, доказательства подтверждены, `verify_task` → TASK DONE. Замечания P2 допустимы.
 - **REJECT:** перечислить блокирующие пункты.
 ```
 
@@ -187,8 +195,10 @@ node scripts/mutation_check.mjs \
 | `count_tests.mjs [--check] [--json]` | Подсчёт; OK только при exit 0, распознанном итоге, 0 failed/errors, ≥ `min_tests`; `--check` требует совпадения коммита с HEAD | 0 OK · 1 NOT OK |
 | `mutation_check.mjs` | Мутационная проверка (раздел 5.4) | 0 KILLED · 1 SURVIVED · 3 INVALID · 2 usage |
 | `check_roles.mjs --base <SHA>` | Границы ролей Tester / Builder / Auditor (скилл `team-roles`) | 0 OK · 1 нарушения · 2 usage |
+| `verify_task.mjs --base <SHA> [--solo] [--json]` | Гейт приёмки задачи (раздел 5.6) | 0 DONE · 1 NOT DONE · 2 usage · 3 не через evidence |
+| `require_evidence.mjs` | Сторож в `scripts.test`: прямой `npm test` падает | 0 / 1 |
 
-**Конфиг `scripts/evidence.config.json`:** `watch_paths`, `timeout_sec` (по умолчанию 900), `build_command` (необязательно, используется в мутациях), `suites[]` с полями `id`, `file`, `command`, `min_tests` (по умолчанию 1), `timeout_sec`, `pass_pattern` / `fail_pattern` (регулярное выражение с одной группой-числом). Битый конфиг — ошибка, а не тихий откат на значения по умолчанию.
+**Конфиг `scripts/evidence.config.json`:** `watch_paths`, `timeout_sec` (по умолчанию 900), `build_command` (необязательно, используется в мутациях), `suites[]` с полями `id`, `file`, `command`, `min_tests` (по умолчанию 1), `timeout_sec`, `pass_pattern` / `fail_pattern` (регулярное выражение с одной группой-числом). Битый конфиг — ошибка, а не тихий откат на значения по умолчанию. Необязательная секция `verify`: `required_commands` (команды, которые должны пройти на последнем коммите с кодом, например `"npm run typecheck"`), `non_code` (что не считается кодом; по умолчанию `artifacts/**`, `docs/**`, `*.md`, `PROJECT_STATE.md`), `mutation_paths` (`src/**`), `mutation_exclude` (`*.test.*`, `*.spec.*`, `*.d.ts`).
 
 **Распознаваемые раннеры:** cargo, jest, vitest, pytest, встроенный раннер Node (spec и TAP), Go (`go test -v`). Остальные — через `pass_pattern`/`fail_pattern`.
 

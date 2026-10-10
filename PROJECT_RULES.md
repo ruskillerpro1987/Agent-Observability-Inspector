@@ -43,12 +43,12 @@
   - `coding-style.md` — стандарты чистоты кода (DRY, SOLID, типизация, обработка ошибок)
   - `safety.md` — безопасность ОС, процессов, переменных окружения и секретов
   - `behavior.md` — Coding Behavior Contract (Zero Guessing, Simplicity First, Surgical Changes, Fail Visibly, Executive Summary)
-  - `roles.md` — разделение ролей Tester / Builder / Auditor (кратко)
+  - `roles.md` — разделение ролей Tester / Builder / Auditor и правило «готово только по verify_task»
 - **по задаче (`.agents/rules/`)**:
   - `architecture.md` — архитектура модулей, data flow, границы слоёв и инварианты
 - **пошаговые процедуры (`.agents/skills/`)**:
   - `evidence-protocol` — **обязательный протокол для любой TASK-сессии с доказательствами** (читать целиком до начала)
-  - `team-roles` — три независимых агента: Tester пишет тесты, Builder — код, Auditor проверяет; гейты и check_roles
+  - `team-roles` — три независимых агента: Tester пишет тесты, Builder — код, Auditor проверяет; гейты, check_roles, verify_task
   - `project-orchestration` — разделение ролей QA/Builder, Baseline Verification Gate, приёмный контроль
   - `peer-review` — независимый перекрёстный аудит работы другого агента (Zero-Trust, двухэтапный аудит, мутации, отсев хардкода)
   - `testing-modes` — TDD дизайн-режим vs режим починки, маркер `// SYNTHETIC-FIXTURE`
@@ -97,8 +97,14 @@
    - **Фаза 3:** коммит свидетельств (`PROJECT_STATE.md`, `artifacts/test-evidence/*`, отчёт).
 6. **Целостность `PROJECT_STATE.md`:** Файл актуализирован и закоммичен (не оставлен `modified` в рабочем дереве).
 7. **Изоляция чужих изменений:** Чужие файлы в рабочем дереве не тронуты, не откатаны и не закоммичены. Индексируются только свои изменённые файлы.
-8. **Честный отчёт:** Присутствуют все обязательные разделы (DONE/PARTIAL/NOT DONE, ссылки на `RUN-NNN`/`MUT-NNN`, «было → стало → почему» для изменённых тестов, вывод `count_tests.mjs`, «Замечено, но не моё», «Не проверялось»).
-9. **Разделение ролей:** для задач по `team-roles` — `node scripts/check_roles.mjs --base <BASE>` даёт `ROLES OK` (запись `RUN-NNN`), а в отчёте указано, какая сессия выполняла какую роль.
+9. **Разделение ролей:** для задач по `team-roles` — `check_roles` даёт `ROLES OK`, а в отчёте указано, какая сессия выполняла какую роль. Если работал один агент — в отчёте написано «роли не разделены».
+10. **Приёмка только скриптом.** Агент не пишет «готово», «сделано», «все тесты проходят» от себя. Задача выполнена, только если есть запись `RUN-NNN` с `TASK DONE`:
+    ```bash
+    node scripts/evidence.mjs --label "TASK-NNN verify" -- "node scripts/verify_task.mjs --base <BASE>"          # команда ролей
+    node scripts/evidence.mjs --label "TASK-NNN verify" -- "node scripts/verify_task.mjs --base <BASE> --solo"   # один агент
+    ```
+    В отчёте приводится этот `RUN-NNN`. При `TASK NOT DONE` — строки `✘` дословно и статус «не готово». Любое число тестов без `RUN-NNN` считается непроверенным.
+11. **Тесты только через evidence.** Прямой `npm test` завершается с кодом 1 (сторож `require_evidence.mjs`) — это не поломка, а напоминание запускать `node scripts/evidence.mjs -- "npm test"`.
 
 ---
 
@@ -126,6 +132,8 @@
 ├── scripts/                        # Скрипты evidence-пайплайна (независимые от стека)
 │   ├── check_roles.mjs             # Проверка границ ролей по истории git
 │   ├── roles.config.json           # Конфигурация путей и правил ролей
+│   ├── require_evidence.mjs        # Сторож прямого запуска тестов
+│   ├── verify_task.mjs             # Скрипт приёмки и верификации задачи
 │   ├── evidence.config.json        # Конфигурация сьютов тестов, команд и путей
 │   ├── evidence.mjs                # Логирование команд в RUN_LOG.md
 │   ├── count_tests.mjs             # Строгий счётчик тестов и валидатор шапок

@@ -23,6 +23,13 @@ const LOG_LOCK = path.join(EVIDENCE_DIR, '.log.lock');
 
 export const EXIT = { OK: 0, FAIL: 1, USAGE: 2, INVALID: 3, TIMEOUT: 124 };
 
+export const DEFAULT_VERIFY = {
+  required_commands: [],
+  non_code: ['artifacts/**', 'PROJECT_STATE.md', 'docs/**', '*.md'],
+  mutation_paths: ['src/**'],
+  mutation_exclude: ['*.test.*', '*.spec.*', '*.d.ts'],
+};
+
 const DEFAULT_CONFIG = {
   watch_paths: ['src', 'tests'],
   timeout_sec: 900,
@@ -151,9 +158,10 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
   const timeout = (timeoutSec ?? loadConfig().timeout_sec ?? 900) * 1000;
   const started = new Date();
   const t0 = Date.now();
+  // EVIDENCE_RUN=1 — признак запуска через обёртку; scripts/require_evidence.mjs без него отказывается работать.
   const r = spawnSync(`(${command}) 2>&1`, {
     cwd, shell: true, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024,
-    timeout, killSignal: 'SIGKILL',
+    timeout, killSignal: 'SIGKILL', env: { ...process.env, EVIDENCE_RUN: '1' },
   });
   const timedOut = r.error?.code === 'ETIMEDOUT';
   const code = timedOut ? EXIT.TIMEOUT : r.status === null ? 1 : r.status;
@@ -165,7 +173,13 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
   const keys = lines.filter((l) => KEY_LINE.test(l)).slice(0, 60);
   const tail = lines.filter((l) => l.trim() !== '').slice(-25);
   const head = git(['rev-parse', '--short', 'HEAD'], cwd);
-  const dirty = git(['status', '--porcelain', '--untracked-files=no'], cwd).split('\n').filter(Boolean).length;
+  // Каталог свидетельств не считается: сам журнал меняется при каждой записи.
+  const evRel = path.relative(cwd, EVIDENCE_DIR).replace(/\\/g, '/');
+  const dirty = git(['status', '--porcelain', '--untracked-files=no', '--', '.', `:(exclude)${evRel}`], cwd).split('\n').filter(Boolean).length;
+  const watch = (loadConfig().watch_paths || ['src', 'tests']).filter((p) => fs.existsSync(path.join(cwd, p)));
+  const untracked = watch.length
+    ? git(['status', '--porcelain', '--untracked-files=all', '--', ...watch], cwd).split('\n').filter((l) => l.startsWith('??')).length
+    : 0;
 
   return withLogLock(() => {
     const id = `RUN-${String(maxId('RUN') + 1).padStart(3, '0')}`;
@@ -175,7 +189,7 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
     appendLogUnlocked(
       `### ${id}${label ? ` — ${label}` : ''}\n` +
       `- Время: ${started.toISOString()} · длительность ${secs}s${timedOut ? ' · **ТАЙМ-АУТ**' : ''}\n` +
-      `- HEAD: \`${head}\` · изменённых отслеживаемых файлов: ${dirty}\n` +
+      `- HEAD: \`${head}\` · изменённых отслеживаемых файлов: ${dirty} · неотслеживаемых в watch_paths: ${untracked}\n` +
       `- Команда: \`${command.replace(/`/g, "'")}\`\n` +
       `- Код выхода: **${code}**\n` +
       `- Полный вывод: \`${path.relative(ROOT, rawFile).replace(/\\/g, '/')}\` (sha256 ${sha256(output).slice(0, 16)})\n\n` +
@@ -263,4 +277,25 @@ export function parseTestOutput(output, suite = {}) {
 export function joinCommand(args) {
   if (args.length === 1) return args[0];
   return args.map((a) => (/^[\w@%+=:,./-]+$/.test(a) ? a : JSON.stringify(a))).join(' ');
+}
+
+// glob → RegExp: ** — любые каталоги, * — внутри сегмента, ? — один символ; шаблон без "/" действует в любом каталоге.
+const globCache = new Map();
+export function globMatch(file, globs = []) {
+  return globs.some((glob) => {
+    if (!globCache.has(glob)) {
+      const g = glob.includes('/') ? glob : `**/${glob}`;
+      let re = '';
+      for (let i = 0; i < g.length; i++) {
+        const c = g[i];
+        if (c === '*' && g[i + 1] === '*') {
+          if (g[i + 2] === '/') { re += '(?:.*/)?'; i += 2; } else { re += '.*'; i += 1; }
+        } else if (c === '*') re += '[^/]*';
+        else if (c === '?') re += '[^/]';
+        else re += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+      }
+      globCache.set(glob, new RegExp(`^${re}$`));
+    }
+    return globCache.get(glob).test(file);
+  });
 }
