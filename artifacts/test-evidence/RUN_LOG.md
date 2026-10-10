@@ -1,0 +1,289 @@
+# RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
+
+> Сессия начата 2026-10-10T15:42:39.121Z, HEAD `6cd090d`
+
+### RUN-001 — check-roles-task000
+- Время: 2026-10-10T15:45:15.733Z · длительность 1.5s
+- HEAD: `9ea275b` · изменённых отслеживаемых файлов: 0
+- Команда: `node scripts/check_roles.mjs --base 92db273`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-001.log` (sha256 9441720d75f05452)
+
+```text
+e4c8153 [orchestrator] docs(tasks): TASK-000 contract and stub (2 файлов)
+8d223dd [tester      ] test: TASK-000 multiply test suite (1 файлов)
+9ea275b [builder     ] feat: TASK-000 implement multiply (1 файлов)
+ROLES OK (3 коммитов)
+```
+
+### RUN-002 — check-roles-violation
+- Время: 2026-10-10T15:45:29.843Z · длительность 1.5s
+- HEAD: `c0c087a` · изменённых отслеживаемых файлов: 0
+- Команда: `node scripts/check_roles.mjs --base 92db273`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-002.log` (sha256 8869bb3accf4ff2b)
+
+```text
+e4c8153 [orchestrator] docs(tasks): TASK-000 contract and stub (2 файлов)
+8d223dd [tester      ] test: TASK-000 multiply test suite (1 файлов)
+9ea275b [builder     ] feat: TASK-000 implement multiply (1 файлов)
+c0c087a [builder     ] fix(test): builder illegally modifies test (1 файлов)
+! c0c087a «fix(test): builder illegally modifies test»: роль builder не может менять tests/multiply.test.mjs (запрещено)
+ROLES VIOLATED (1)
+```
+
+### RUN-003 — check-roles-restored
+- Время: 2026-10-10T15:45:38.699Z · длительность 1.4s
+- HEAD: `9ea275b` · изменённых отслеживаемых файлов: 0
+- Команда: `node scripts/check_roles.mjs --base 92db273`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-003.log` (sha256 9441720d75f05452)
+
+```text
+e4c8153 [orchestrator] docs(tasks): TASK-000 contract and stub (2 файлов)
+8d223dd [tester      ] test: TASK-000 multiply test suite (1 файлов)
+9ea275b [builder     ] feat: TASK-000 implement multiply (1 файлов)
+ROLES OK (3 коммитов)
+```
+
+### RUN-004 — guard-check
+- Время: 2026-10-10T16:34:31.526Z · длительность 6.4s
+- HEAD: `0bef1c4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-004.log` (sha256 9588999094e4f46f)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.1732
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 0.1093
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 1.0238
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2005.6329
+```
+
+### RUN-005 — TASK-000 verify
+- Время: 2026-10-10T16:34:51.837Z · длительность 2.1s
+- HEAD: `0bef1c4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 92db273 --solo`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-005.log` (sha256 b09cc7cc228fbd59)
+
+```text
+Задача 92db273..0bef1c4 · последний коммит с кодом 0bef1c4 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-004 на 0bef1c4: 4 passed, 0 failed
+✘ Capture [UNIT_RESULTS.md]: коммит 6cd090d (нужен 0bef1c4), exit 0, 1 passed, 0 failed, вывод не совпадает с записью RUN
+✘ Мутации [src/multiply.mjs]: нет KILLED на 0bef1c4
+✔ Целостность runs/*.log: проверено записей: 4
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK NOT DONE (2)
+```
+
+### MUT-001 — multiply to add (начат)
+### RUN-006 — MUT-001 baseline
+- Время: 2026-10-10T16:43:02.073Z · длительность 7.4s
+- HEAD: `2e742cc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-006.log` (sha256 15f8ec0514f8c7c2)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.1705
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 0.2031
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 0.6983
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2194.9032
+```
+
+### RUN-007 — MUT-001 mutant
+- Время: 2026-10-10T16:43:09.597Z · длительность 8.7s
+- HEAD: `2e742cc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-007.log` (sha256 fdd4d272fd414818)
+
+```text
+not ok 1 - AC-1: multiply(2, 3) = 6
+  error: '5 == 6'
+  name: 'AssertionError'
+not ok 2 - AC-2: multiply(0, 5) = 0
+  error: '5 == 0'
+  name: 'AssertionError'
+not ok 3 - AC-3: multiply(-2, 4) = -8
+  error: '2 == -8'
+  name: 'AssertionError'
+ok 4 - sum
+# pass 1
+# fail 3
+--- tail ---
+  actual: 2
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///F:/AI/.sample_project/tests/multiply.test.mjs:14:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 2.3988
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2087.3679
+```
+
+### RUN-008 — MUT-001 restored
+- Время: 2026-10-10T16:43:18.448Z · длительность 6.7s
+- HEAD: `2e742cc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-008.log` (sha256 7a0d46998b7e7b03)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.1077
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 0.1035
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 1.9351
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2092.6156
+```
+
+### MUT-001 — итог: multiply to add
+- Файл: `src/multiply.mjs` (sha256 до/после: 07c309808292 / 07c309808292)
+- Мутация: `a * b` → `a + b`
+- Команда: `npm test`
+- Прогоны: baseline RUN-006 (exit 0) · mutant RUN-007 (exit 1) · restored RUN-008 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 4 failed)**
+
+### RUN-009 — capture UNIT_RESULTS.md
+- Время: 2026-10-10T16:43:39.168Z · длительность 6.6s
+- HEAD: `2e742cc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-009.log` (sha256 84a234ec275dea33)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.1689
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 0.1608
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 0.7494
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2036.9444
+```
+
