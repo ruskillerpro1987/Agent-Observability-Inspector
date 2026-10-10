@@ -528,3 +528,20 @@ ok 4 - sum
 # duration_ms 3958.4379
 ```
 
+### RUN-016 — TASK-000 verify
+- Время: 2026-10-10T16:57:35.680Z · длительность 6.7s
+- HEAD: `f68cf7b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 92db273 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-016.log` (sha256 9212f02db9ef1507)
+
+```text
+Задача 92db273..f68cf7b · последний коммит с кодом eb91ec2 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-011 на eb91ec2: 4 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-015 на eb91ec2: 4 passed, 0 failed
+✔ Мутации [src/multiply.mjs]: MUT-002 KILLED на eb91ec2
+✔ Целостность runs/*.log: проверено записей: 15
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
