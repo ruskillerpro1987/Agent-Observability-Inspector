@@ -26,10 +26,6 @@ artifacts/test-evidence/.mutation/
 *.temp
 *.bak
 
-# Logs (keep RUN_LOG.md)
-*.log
-!artifacts/test-evidence/RUN_LOG.md
-
 # Knowledge Graph cache
 graphify-out/cache/
 
