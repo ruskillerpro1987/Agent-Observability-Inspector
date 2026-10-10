@@ -287,3 +287,20 @@ ok 4 - sum
 # duration_ms 2036.9444
 ```
 
+### RUN-010 — TASK-000 verify
+- Время: 2026-10-10T16:44:16.754Z · длительность 1.9s
+- HEAD: `7485de1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 92db273 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-010.log` (sha256 b863ca5d27f66835)
+
+```text
+Задача 92db273..7485de1 · последний коммит с кодом 2e742cc · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-006 на 2e742cc: 4 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-009 на 2e742cc: 4 passed, 0 failed
+✔ Мутации [src/multiply.mjs]: MUT-001 KILLED на 2e742cc
+✔ Целостность runs/*.log: проверено записей: 9
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
