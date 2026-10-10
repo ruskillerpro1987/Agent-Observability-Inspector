@@ -8,5 +8,8 @@
       "command": "npm test",
       "min_tests": 1
     }
-  ]
+  ],
+  "verify": {
+    "non_code": ["artifacts/**", "docs/**", "*.md", "PROJECT_STATE.md", ".gitignore", ".gitattributes"]
+  }
 }
