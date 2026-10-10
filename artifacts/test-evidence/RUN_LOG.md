@@ -304,3 +304,227 @@ ok 4 - sum
 TASK DONE
 ```
 
+### RUN-011 — test-suite
+- Время: 2026-10-10T16:55:20.801Z · длительность 16.2s
+- HEAD: `eb91ec2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-011.log` (sha256 dc98b3177e501722)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.5432
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 1.1881
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 1.135
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4422.5158
+```
+
+### MUT-002 — multiply to add (начат)
+### RUN-012 — MUT-002 baseline
+- Время: 2026-10-10T16:55:47.133Z · длительность 21.6s
+- HEAD: `eb91ec2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-012.log` (sha256 2176ce85775d32ed)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.7155
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 0.2315
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 1.8934
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6528.3616
+```
+
+### RUN-013 — MUT-002 mutant
+- Время: 2026-10-10T16:56:09.257Z · длительность 17.0s
+- HEAD: `eb91ec2` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-013.log` (sha256 4e2da22f8c15073d)
+
+```text
+not ok 1 - AC-1: multiply(2, 3) = 6
+  error: '5 == 6'
+  name: 'AssertionError'
+not ok 2 - AC-2: multiply(0, 5) = 0
+  error: '5 == 0'
+  name: 'AssertionError'
+not ok 3 - AC-3: multiply(-2, 4) = -8
+  error: '2 == -8'
+  name: 'AssertionError'
+ok 4 - sum
+# pass 1
+# fail 3
+--- tail ---
+  actual: 2
+  operator: '=='
+  stack: |-
+    TestContext.<anonymous> (file:///F:/AI/.sample_project/tests/multiply.test.mjs:14:10)
+    Test.runInAsyncScope (node:async_hooks:211:14)
+    Test.run (node:internal/test_runner/test:979:25)
+    Test.processPendingSubtests (node:internal/test_runner/test:677:18)
+    Test.postRun (node:internal/test_runner/test:1090:19)
+    Test.run (node:internal/test_runner/test:1018:12)
+    async Test.processPendingSubtests (node:internal/test_runner/test:677:7)
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 7.3392
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 1
+# fail 3
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4884.727
+```
+
+### RUN-014 — MUT-002 restored
+- Время: 2026-10-10T16:56:26.759Z · длительность 17.4s
+- HEAD: `eb91ec2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-014.log` (sha256 cf721989a4fe00b0)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.2893
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 0.5767
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 5.3392
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 6271.7409
+```
+
+### MUT-002 — итог: multiply to add
+- Файл: `src/multiply.mjs` (sha256 до/после: 07c309808292 / 07c309808292)
+- Мутация: `a * b` → `a + b`
+- Команда: `npm test`
+- Прогоны: baseline RUN-012 (exit 0) · mutant RUN-013 (exit 1) · restored RUN-014 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 4 failed)**
+
+### RUN-015 — capture UNIT_RESULTS.md
+- Время: 2026-10-10T16:56:54.303Z · длительность 15.6s
+- HEAD: `eb91ec2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-015.log` (sha256 4e4d81dc4e044147)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 5.9576
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 1.6068
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 1.3108
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 3958.4379
+```
+
