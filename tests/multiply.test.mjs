@@ -1,3 +1,4 @@
+import './_guard.mjs';
 import test from 'node:test';
 import assert from 'node:assert';
 import { multiply } from '../src/multiply.mjs';

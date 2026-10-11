@@ -158,10 +158,11 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
   const timeout = (timeoutSec ?? loadConfig().timeout_sec ?? 900) * 1000;
   const started = new Date();
   const t0 = Date.now();
-  // EVIDENCE_RUN=1 — признак запуска через обёртку; scripts/require_evidence.mjs без него отказывается работать.
+  // EVIDENCE_RUN=<runId> — номер RUN, выставляемый дочернему процессу.
+  const runId = `RUN-${String(maxId('RUN') + 1).padStart(3, '0')}`;
   const r = spawnSync(`(${command}) 2>&1`, {
     cwd, shell: true, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024,
-    timeout, killSignal: 'SIGKILL', env: { ...process.env, EVIDENCE_RUN: '1' },
+    timeout, killSignal: 'SIGKILL', env: { ...process.env, EVIDENCE_RUN: runId },
   });
   const timedOut = r.error?.code === 'ETIMEDOUT';
   const code = timedOut ? EXIT.TIMEOUT : r.status === null ? 1 : r.status;
@@ -182,7 +183,7 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
     : 0;
 
   return withLogLock(() => {
-    const id = `RUN-${String(maxId('RUN') + 1).padStart(3, '0')}`;
+    const id = runId;
     fs.mkdirSync(RUNS_DIR, { recursive: true });
     const rawFile = path.join(RUNS_DIR, `${id}.log`);
     fs.writeFileSync(rawFile, output, 'utf8');
