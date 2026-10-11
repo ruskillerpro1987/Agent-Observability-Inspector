@@ -18,8 +18,9 @@
 // Коды выхода: 0 KILLED · 1 SURVIVED · 3 INVALID · 2 ошибка использования.
 import fs from 'node:fs';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import {
-  ROOT, runAndLog, appendLog, reserveId, sha256, parseTestOutput, loadConfig, joinCommand,
+  ROOT, runAndLog, appendLog, reserveId, sha256, parseTestOutput, loadConfig, joinCommand, git,
   MUTATION_DIR, MUTATION_LOCK, activeMutation, EXIT,
 } from './_evidence_lib.mjs';
 
@@ -63,6 +64,13 @@ if (!(timeoutSec > 0)) usage('некорректный --timeout');
 const file = path.resolve(ROOT, fileArg);
 const rel = path.relative(ROOT, file).replace(/\\/g, '/');
 if (rel.startsWith('..')) usage('файл вне репозитория');
+if (!fs.existsSync(file)) usage(`файл не найден: ${fileArg}`);
+
+const diff = spawnSync('git', ['diff', '--quiet', 'HEAD', '--', rel], { cwd: ROOT });
+if (diff.status !== 0) {
+  console.error(`[mutation] отказ: файл ${rel} не совпадает с HEAD (есть незакоммиченные изменения)`);
+  process.exit(EXIT.USAGE);
+}
 const backupKey = rel.replace(/[\\/]/g, '__');
 const backup = path.join(MUTATION_DIR, `${backupKey}.backup`);
 const meta = path.join(MUTATION_DIR, `${backupKey}.meta.json`);
@@ -183,9 +191,13 @@ try {
 }
 
 const q = (s) => (s.length > 400 ? s.slice(0, 400) + ' …' : s).replace(/`/g, "'");
+const head = git(['rev-parse', '--short', 'HEAD']);
+const blob = git(['rev-parse', `HEAD:${rel}`]);
 appendLog(
   `### ${mutId} — итог${label ? `: ${label}` : ''}\n` +
-  `- Файл: \`${rel}\` (sha256 до/после: ${short(original)} / ${short(fs.readFileSync(file))})\n` +
+  `- HEAD: \`${head}\`\n` +
+  `- blob: \`${blob}\`\n` +
+  `- Файл: \`${rel}\` (sha256: ${sha256(original)} · sha256 до/после: ${short(original)} / ${short(fs.readFileSync(file))})\n` +
   `- Мутация: \`${q(find)}\` → \`${q(replace)}\`\n` +
   `- Команда: \`${q(command)}\`${build ? ` · сборка: \`${q(build)}\`` : ''}${exitCodeOnly ? ' · режим: только код выхода' : ''}\n` +
   `- Прогоны: ${runs.join(' · ')}\n` +

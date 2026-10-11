@@ -545,3 +545,45 @@ ok 4 - sum
 TASK DONE
 ```
 
+### RUN-017 — check-template
+- Время: 2026-10-11T10:37:35.800Z · длительность 5.0s
+- HEAD: `f5631a7` · изменённых отслеживаемых файлов: 9 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-017.log` (sha256 e4a6367596301460)
+
+```text
+ok 1 - AC-1: multiply(2, 3) = 6
+ok 2 - AC-2: multiply(0, 5) = 0
+ok 3 - AC-3: multiply(-2, 4) = -8
+ok 4 - sum
+# pass 4
+# fail 0
+--- tail ---
+  ...
+# Subtest: AC-2: multiply(0, 5) = 0
+ok 2 - AC-2: multiply(0, 5) = 0
+  ---
+  duration_ms: 0.1093
+  ...
+# Subtest: AC-3: multiply(-2, 4) = -8
+ok 3 - AC-3: multiply(-2, 4) = -8
+  ---
+  duration_ms: 0.1028
+  ...
+# Subtest: sum
+ok 4 - sum
+  ---
+  duration_ms: 0.7276
+  ...
+1..4
+# tests 4
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1616.6186
+```
+

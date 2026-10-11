@@ -83,10 +83,18 @@ for (const b of blocks) {
     const label = (b.match(/^### RUN-\d+(?: — (.*))?$/m) || [])[1] || '';
     runs.set(id, { id, head, dirty, untracked, command, code, rawFile: raw?.[1], rawSha: raw?.[2], label });
   } else if (/— итог/.test(b.split('\n')[0])) {
-    const file = (b.match(/- Файл: `([^`]+)`/) || [])[1];
-    const verdict = (b.match(/\*\*Вердикт: (\w+)/) || [])[1];
-    const baseline = (b.match(/baseline (RUN-\d+)/) || [])[1];
-    muts.push({ id, file, verdict, baseline });
+    const fileLine = b.match(/- Файл:\s*`([^`]+)`(?:\s*\((?:sha256:\s*([0-9a-f]+)|sha256 до\/после:\s*([0-9a-f]+))[^)]*\))?/);
+    const file = fileLine?.[1];
+    const fileSha = fileLine?.[2] || fileLine?.[3] || null;
+    const blobMatch = b.match(/- blob:\s*`?([0-9a-f]+)`?/i);
+    const blob = blobMatch ? blobMatch[1] : null;
+    const mutLine = b.match(/- Мутация:\s*`([\s\S]*?)`\s*→\s*`([\s\S]*?)`/);
+    const find = mutLine ? mutLine[1] : null;
+    const replace = mutLine ? mutLine[2] : null;
+    const verdict = (b.match(/\*\*Вердикт:\s*(\w+)/) || [])[1];
+    const baseline = (b.match(/baseline\s+(RUN-\d+)/) || [])[1];
+    const head = (b.match(/- HEAD:\s*`([0-9a-f]+)`/) || [])[1];
+    muts.push({ id, file, fileSha, blob, find, replace, verdict, baseline, head });
   }
 }
 
@@ -107,8 +115,13 @@ const rawOf = (run) => {
 };
 const clean = (r) => r.dirty === 0 && r.untracked === 0;
 const norm = (s) => s.trim().replace(/\s+/g, ' ');
-const runsOn = (commit, cmd) => [...runs.values()].filter((r) => sameCommit(r.head, commit.sha) && norm(r.command) === norm(cmd) && clean(r));
-const runsOnF = (cmd) => [...runs.values()].filter((r) => onCodeOfF(r.head) && norm(r.command) === norm(cmd) && clean(r));
+const runsOn = (target, cmd) => {
+  const match = Array.isArray(target)
+    ? (head) => target.some((c) => sameCommit(head, c.sha))
+    : (head) => sameCommit(head, target.sha);
+  return [...runs.values()].filter((r) => match(r.head) && norm(r.command) === norm(cmd) && clean(r));
+};
+const runsOnF = (cmd) => runsOn(codeOfF, cmd);
 const suites = config.suites;
 
 // ---------- 1. роли ----------
@@ -128,20 +141,27 @@ if (solo) {
 // ---------- 2. красный гейт ----------
 if (!solo) {
   const firstBuilder = commits.findIndex((c) => c.role === 'builder');
-  const testerBefore = commits.slice(0, firstBuilder === -1 ? commits.length : firstBuilder).filter((c) => c.role === 'tester');
+  const commitsBeforeBuilder = commits.slice(0, firstBuilder === -1 ? commits.length : firstBuilder);
+  const testerCodeBefore = commitsBeforeBuilder.filter((c) => c.role === 'tester' && c.files.some(isCode));
   if (firstBuilder === -1) add(false, 'Красный гейт', 'нет ни одного коммита builder');
-  else if (testerBefore.length === 0) add(false, 'Красный гейт', 'нет коммита tester до первого коммита builder — тесты написаны не до реализации');
+  else if (testerCodeBefore.length === 0) add(false, 'Красный гейт', 'нет коммита tester до первого коммита builder — тесты написаны не до реализации');
   else {
-    const T = testerBefore[testerBefore.length - 1];
+    const T = testerCodeBefore[testerCodeBefore.length - 1];
+    const codeOfT = [];
+    for (let i = commits.indexOf(T); i < firstBuilder; i++) {
+      const c = commits[i];
+      if (i > commits.indexOf(T) && c.files.some(isCode)) break;
+      codeOfT.push(c);
+    }
     // Тесты после T не менялись → число тестов на красном должно совпасть с зелёным на F.
-    const testsChangedAfterT = commits.slice(commits.indexOf(T) + 1).some((c) => c.role === 'tester');
+    const testsChangedAfterT = commits.slice(commits.indexOf(T) + 1).some((c) => c.role === 'tester' && c.files.some(isCode));
     const LOAD_ERR = /ERR_MODULE_NOT_FOUND|Cannot find module|Cannot find package|does not provide an export named|ModuleNotFoundError|ImportError: cannot import|No module named/;
     for (const s of suites) {
       const greenTotal = (() => {
         const g = runsOnF(s.command).map((r) => rawOf(r)).filter((x) => x.ok).map((x) => parseTestOutput(x.text, s)).find((p) => p.parsed && p.failed === 0);
         return g ? g.passed : null;
       })();
-      const cand = runsOn(T, s.command);
+      const cand = runsOn(codeOfT, s.command);
       const why = [];
       const good = cand.find((r) => {
         const raw = rawOf(r);
@@ -155,7 +175,7 @@ if (!solo) {
         return true;
       });
       let detail;
-      if (good) detail = `${good.id} на ${T.short}: exit ${good.code}, ${parseTestOutput(rawOf(good).text, s).summary}`;
+      if (good) detail = `${good.id} на ${good.head}: exit ${good.code}, ${parseTestOutput(rawOf(good).text, s).summary}`;
       else if (why.length) detail = `на ${T.short} нет годного красного прогона: ${why.join('; ')}`;
       else if (cand.length) detail = `на ${T.short} есть прогоны (${cand.map((r) => r.id).join(', ')}), но ни один не красный на проверках (зелёный, упал на сборке/импорте или вывод изменён)`;
       else detail = `нет прогона «${s.command}» через evidence.mjs на коммите tester ${T.short} с чистым деревом`;
@@ -206,9 +226,38 @@ for (const s of suites) {
 
 // ---------- 5. мутации ----------
 const exempt = new Map();
+const exemptMuts = new Map();
+const invalidExemptMuts = new Map();
+const invalidExemptFiles = new Map();
 for (const c of commits) {
+  const rawMsg = git(['log', '-1', '--format=%B', c.sha]).trim();
+  const paragraphs = rawMsg ? rawMsg.split(/\n\s*\n/) : [];
+  const lastParagraph = paragraphs.length > 0 ? paragraphs[paragraphs.length - 1] : '';
+  const lastParaLines = lastParagraph.split(/\r?\n/).map((s) => s.trim());
+  const hasAuditorInLastPara = lastParaLines.some((l) => /^Role:\s*auditor\b/i.test(l));
+
   const lines = git(['log', '-1', '--format=%(trailers:key=Mutation-Exempt,valueonly,separator=%x1E)', c.sha]).split('\x1e').map((s) => s.trim()).filter(Boolean);
-  for (const l of lines) { const [file, ...why] = l.split(/\s+[—-]\s+/); exempt.set(file.trim(), why.join(' — ') || 'без причины'); }
+  for (const l of lines) {
+    const match = l.match(/^(MUT-\d+)(?:[:\s—\-]\s*(.*))?$/);
+    if (match) {
+      const mutId = match[1];
+      const mutWhy = match[2]?.trim() || 'без причины';
+      if (hasAuditorInLastPara) {
+        exemptMuts.set(mutId, mutWhy);
+      } else {
+        invalidExemptMuts.set(mutId, c.short);
+      }
+    } else {
+      const [file, ...why] = l.split(/\s+[—-]\s+/);
+      const filePath = file.trim().replace(/\\/g, '/');
+      const fileWhy = why.join(' — ') || 'без причины';
+      if (hasAuditorInLastPara) {
+        exempt.set(filePath, fileWhy);
+      } else {
+        invalidExemptFiles.set(filePath, c.short);
+      }
+    }
+  }
 }
 const changedSrc = [...new Set(commits.filter((c) => solo || c.role === 'builder').flatMap((c) => c.files))]
   .filter((f) => globMatch(f, vcfg.mutation_paths) && !globMatch(f, vcfg.mutation_exclude))
@@ -216,14 +265,90 @@ const changedSrc = [...new Set(commits.filter((c) => solo || c.role === 'builder
 for (const f of changedSrc) {
   const onF = muts.filter((m) => m.file === f && m.baseline && onCodeOfF(runs.get(m.baseline)?.head) && clean(runs.get(m.baseline)));
   const killed = onF.filter((m) => m.verdict === 'KILLED');
-  const survived = onF.filter((m) => m.verdict === 'SURVIVED');
-  if (exempt.has(f)) { warnings.push(`мутации для ${f} не требуются по трейлеру Mutation-Exempt: ${exempt.get(f)} — аудитор проверяет обоснование`); continue; }
+  const survived = onF.filter((m) => m.verdict === 'SURVIVED' && !exemptMuts.has(m.id) && !invalidExemptFiles.has(m.file?.replace(/\\/g, '/')));
+  if (exempt.has(f.replace(/\\/g, '/'))) { warnings.push(`мутации для ${f} не требуются по трейлеру Mutation-Exempt: ${exempt.get(f.replace(/\\/g, '/'))} — аудитор проверяет обоснование`); continue; }
   const ok = killed.length > 0 && survived.length === 0;
   add(ok, `Мутации [${f}]`, ok ? `${killed.map((m) => m.id).join(', ')} KILLED на ${F.short}`
     : survived.length ? `${survived.map((m) => m.id).join(', ')} SURVIVED на ${F.short} — тесты не ловят изменение`
       : `нет KILLED на ${F.short}${muts.some((m) => m.file === f) ? ' (есть мутации на других коммитах — код менялся после них)' : ''}`);
 }
 if (changedSrc.length === 0) warnings.push('изменённых файлов кода для мутаций нет');
+
+// Правило А1: каждая мутация со статусом SURVIVED в диапазоне BASE..HEAD должна быть
+// перезапущена на текущем F и получить KILLED (или освобождена трейлером Mutation-Exempt: MUT-NNN <причина>).
+const inRange = (shortSha) => !!shortSha && commits.some((c) => sameCommit(shortSha, c.sha));
+const headBlobCache = new Map();
+const getHeadBlob = (filePath) => {
+  const normPath = filePath.replace(/\\/g, '/');
+  if (headBlobCache.has(normPath)) return headBlobCache.get(normPath);
+  const r = spawnSync('git', ['rev-parse', `${headRef}:${normPath}`], { cwd: ROOT, encoding: 'utf8' });
+  const hash = r.status === 0 ? r.stdout.trim() : null;
+  headBlobCache.set(normPath, hash);
+  return hash;
+};
+
+const survivedInRange = muts.filter((m) => m.verdict === 'SURVIVED' && inRange(m.head || runs.get(m.baseline)?.head));
+const uncovered = [];
+for (const m of survivedInRange) {
+  const mFile = m.file ? m.file.replace(/\\/g, '/') : null;
+  if (exemptMuts.has(m.id) || (mFile && exempt.has(mFile))) continue;
+  if (invalidExemptMuts.has(m.id)) {
+    uncovered.push({ id: m.id, file: mFile, reason: `освобождение не от Auditor (${invalidExemptMuts.get(m.id)})` });
+    continue;
+  }
+  if (mFile && invalidExemptFiles.has(mFile)) {
+    uncovered.push({ id: m.id, file: mFile, reason: `освобождение файла не от Auditor (${invalidExemptFiles.get(mFile)})` });
+    continue;
+  }
+  const headBlob = getHeadBlob(m.file);
+  const candidates = muts.filter((k) =>
+    k.file === m.file &&
+    k.find === m.find &&
+    k.replace === m.replace &&
+    k.verdict === 'KILLED'
+  );
+  const covered = candidates.some((k) => k.blob && headBlob && (k.blob === headBlob || headBlob.startsWith(k.blob)));
+  if (!covered) {
+    let reason = 'нет KILLED перезапуска';
+    if (candidates.length > 0) {
+      if (candidates.some((k) => !k.blob)) {
+        reason = 'нет blob (старый формат)';
+      } else {
+        reason = 'blob не совпадает с HEAD';
+      }
+    }
+    uncovered.push({ id: m.id, file: mFile, reason });
+  }
+}
+for (const [id, short] of invalidExemptMuts) {
+  if (!exemptMuts.has(id) && !uncovered.some((u) => u.id === id)) {
+    uncovered.push({ id, reason: `освобождение не от Auditor (${short})` });
+  }
+}
+for (const [file, short] of invalidExemptFiles) {
+  if (!exempt.has(file) && !uncovered.some((u) => u.id === file || u.file === file)) {
+    uncovered.push({ id: file, file, reason: `освобождение файла не от Auditor (${short})` });
+  }
+}
+const survivedOk = uncovered.length === 0;
+let survivedDetail;
+if (survivedOk) {
+  survivedDetail = survivedInRange.length
+    ? `все ${survivedInRange.length} SURVIVED мутаций покрыты на ${F.short} или освобождены трейлером`
+    : 'нет SURVIVED мутаций в диапазоне';
+} else {
+  const allSameReason = uncovered.every((u) => u.reason === uncovered[0].reason);
+  const ids = uncovered.map((u) => u.id);
+  const shortIds = (ids.length > 1 && ids.every((id) => id.startsWith('MUT-')))
+    ? 'MUT-' + ids.map((id) => id.slice(4)).join('/')
+    : ids.join(', ');
+  if (allSameReason) {
+    survivedDetail = `непокрытые мутации со статусом SURVIVED: ${shortIds} — причина «${uncovered[0].reason}»`;
+  } else {
+    survivedDetail = `непокрытые мутации со статусом SURVIVED: ` + uncovered.map((u) => `${u.id} (причина «${u.reason}»)`).join(', ');
+  }
+}
+add(survivedOk, 'Покрытие выживших мутаций', survivedDetail);
 
 // ---------- 6. целостность ----------
 const usedRuns = new Set();
@@ -232,7 +357,7 @@ const broken = [...runs.values()].filter((r) => r.rawFile && fs.existsSync(path.
 add(broken.length === 0, 'Целостность runs/*.log', broken.length ? `вывод изменён после прогона: ${broken.join(', ')}` : `проверено записей: ${runs.size}`);
 
 // ---------- итог ----------
-const viaEvidence = process.env.EVIDENCE_RUN === '1';
+const viaEvidence = Boolean(process.env.EVIDENCE_RUN);
 const failed = checks.filter((c) => !c.ok);
 const res = { done: failed.length === 0, viaEvidence, base, head: git(['rev-parse', '--short', headRef]), codeCommit: F.short, solo, checks, warnings };
 if (argv.includes('--json')) console.log(JSON.stringify(res, null, 2));
