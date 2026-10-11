@@ -57,3 +57,4 @@ Auditor (Независимый аудитор качества и безопа�
 3. Результаты мутаций (список `KILLED` / `SURVIVED` / `Mutation-Exempt`).
 4. Коммит отчёта аудита (хэш, сообщение, трейлер `Role: auditor`).
 5. Итоговый статус `verify_task.mjs` (`TASK DONE` или `TASK NOT DONE` со строками `✘` дословно).
+- ЗАПРЕЩЕНО: node scripts/evidence.mjs --reset и любое удаление/правка artifacts/test-evidence руками.
