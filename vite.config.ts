@@ -12,6 +12,6 @@ export default defineConfig({
   test: {
     watch: false,
     environment: 'node',
-    include: ['tests/**/*.{test,spec}.{ts,tsx}', 'src/**/*.{test,spec}.{ts,tsx}'],
+    include: ['tests/**/*.{test,spec}.{ts,tsx,mjs}', 'src/**/*.{test,spec}.{ts,tsx}'],
   },
 });
