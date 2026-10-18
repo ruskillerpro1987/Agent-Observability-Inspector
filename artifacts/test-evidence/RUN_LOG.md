@@ -1586,3 +1586,26 @@ TASK DONE
    Duration  512ms (transform 91ms, setup 0ms, collect 216ms, tests 14ms, environment 1ms, prepare 384ms)
 ```
 
+### RUN-057 — capture UNIT_RESULTS.md
+- Время: 2026-10-18T16:48:47.557Z · длительность 1.5s
+- HEAD: `f1c5e70` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-057.log` (sha256 f72fdff6105bbfaf)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 7ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  18:48:48
+   Duration  518ms (transform 92ms, setup 0ms, collect 198ms, tests 12ms, environment 1ms, prepare 396ms)
+```
+
