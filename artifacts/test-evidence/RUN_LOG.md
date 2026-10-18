@@ -1544,3 +1544,22 @@ dist/assets/index-BopJJbgm.js  224.33 kB │ gzip: 69.70 kB
    Duration  514ms (transform 114ms, setup 0ms, collect 239ms, tests 14ms, environment 1ms, prepare 410ms)
 ```
 
+### RUN-055 — step-0.1 verify
+- Время: 2026-10-18T15:29:09.478Z · длительность 1.1s
+- HEAD: `3f35b91` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2e9862c --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-055.log` (sha256 be1f7074806c7477)
+
+```text
+Задача 2e9862c..3f35b91 · последний коммит с кодом 5c2032d · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-043 на 5c2032d: 13 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-054 на 5c2032d: 13 passed, 0 failed
+✔ Мутации [src/App.tsx]: MUT-009 KILLED на 5c2032d
+✔ Мутации [src/main.tsx]: MUT-010 KILLED на 5c2032d
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 54
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
