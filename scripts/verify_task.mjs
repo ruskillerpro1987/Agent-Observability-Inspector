@@ -356,6 +356,23 @@ for (const c of checks) for (const m of c.detail.matchAll(/RUN-\d+/g)) usedRuns.
 const broken = [...runs.values()].filter((r) => r.rawFile && fs.existsSync(path.join(ROOT, r.rawFile)) && !rawOf(r).ok).map((r) => r.id);
 add(broken.length === 0, 'Целостность runs/*.log', broken.length ? `вывод изменён после прогона: ${broken.join(', ')}` : `проверено записей: ${runs.size}`);
 
+// ---------- 7. неизменность исторических логов ----------
+const histDiff = git(['diff', '--name-status', '--diff-filter=MDR', base, headRef, '--', 'artifacts/test-evidence/runs/']);
+const histLines = histDiff.split('\n').map((l) => l.trim()).filter(Boolean);
+const affectedRuns = [];
+for (const line of histLines) {
+  const parts = line.split(/\t+|\s+/);
+  const files = parts.slice(1).filter((f) => /RUN-\d+\.log$/.test(f));
+  for (const f of files) {
+    affectedRuns.push(path.basename(f));
+  }
+}
+const histOk = affectedRuns.length === 0;
+const histDetail = histOk
+  ? 'исторические логи в runs/ не изменялись'
+  : `изменены или удалены исторические логи: ${affectedRuns.join(', ')}`;
+add(histOk, 'Неизменность исторических логов', histDetail);
+
 // ---------- итог ----------
 const viaEvidence = Boolean(process.env.EVIDENCE_RUN);
 const failed = checks.filter((c) => !c.ok);

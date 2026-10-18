@@ -102,6 +102,15 @@ function maxId(prefix) {
   const re = new RegExp(`^### ${prefix}-(\\d+)`, 'gm');
   let max = 0, m;
   while ((m = re.exec(text)) !== null) max = Math.max(max, Number(m[1]));
+
+  if (prefix === 'RUN' && fs.existsSync(RUNS_DIR)) {
+    try {
+      for (const f of fs.readdirSync(RUNS_DIR)) {
+        const fileMatch = f.match(/^RUN-(\d+)\.log$/);
+        if (fileMatch) max = Math.max(max, Number(fileMatch[1]));
+      }
+    } catch { /* игнорируем ошибку чтения каталога */ }
+  }
   return max;
 }
 
@@ -147,7 +156,7 @@ export function activeMutation() {
 }
 
 // Команда оборачивается в скобки, чтобы 2>&1 применялся ко всей цепочке (a && b), а не к последней части.
-export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDuringMutation = false } = {}) {
+export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDuringMutation = false, runIdOverride = process.env.EVIDENCE_FORCE_RUN_ID } = {}) {
   if (!allowDuringMutation) {
     const lock = activeMutation();
     if (lock && !lock.stale) {
@@ -159,7 +168,12 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
   const started = new Date();
   const t0 = Date.now();
   // EVIDENCE_RUN=<runId> — номер RUN, выставляемый дочернему процессу.
-  const runId = `RUN-${String(maxId('RUN') + 1).padStart(3, '0')}`;
+  const runId = runIdOverride || `RUN-${String(maxId('RUN') + 1).padStart(3, '0')}`;
+  const rawFile = path.join(RUNS_DIR, `${runId}.log`);
+  if (fs.existsSync(rawFile)) {
+    console.error(`[evidence] ОШИБКА: файл ${path.relative(ROOT, rawFile).replace(/\\/g, '/')} уже существует, перезапись запрещена`);
+    process.exit(EXIT.FAIL);
+  }
   const r = spawnSync(`(${command}) 2>&1`, {
     cwd, shell: true, encoding: 'utf8', maxBuffer: 512 * 1024 * 1024,
     timeout, killSignal: 'SIGKILL', env: { ...process.env, EVIDENCE_RUN: runId },
@@ -186,7 +200,19 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
     const id = runId;
     fs.mkdirSync(RUNS_DIR, { recursive: true });
     const rawFile = path.join(RUNS_DIR, `${id}.log`);
-    fs.writeFileSync(rawFile, output, 'utf8');
+    if (fs.existsSync(rawFile)) {
+      console.error(`[evidence] ОШИБКА: файл ${path.relative(ROOT, rawFile).replace(/\\/g, '/')} уже существует, перезапись запрещена`);
+      process.exit(EXIT.FAIL);
+    }
+    try {
+      fs.writeFileSync(rawFile, output, { encoding: 'utf8', flag: 'wx' });
+    } catch (e) {
+      if (e.code === 'EEXIST') {
+        console.error(`[evidence] ОШИБКА: файл ${path.relative(ROOT, rawFile).replace(/\\/g, '/')} уже существует, перезапись запрещена`);
+        process.exit(EXIT.FAIL);
+      }
+      throw e;
+    }
     appendLogUnlocked(
       `### ${id}${label ? ` — ${label}` : ''}\n` +
       `- Время: ${started.toISOString()} · длительность ${secs}s${timedOut ? ' · **ТАЙМ-АУТ**' : ''}\n` +

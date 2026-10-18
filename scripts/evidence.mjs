@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Usage:
-//   node scripts/evidence.mjs --reset                                  # новый RUN_LOG (старый архивируется, не удаляется)
+//   node scripts/evidence.mjs --reset                                  # новый RUN_LOG (старый архивируется, нумерация RUN сохраняется по runs/)
 //   node scripts/evidence.mjs [--label "текст"] [--timeout <сек>] -- "<команда>"
 // Пример: node scripts/evidence.mjs --label "peer-audit-run" -- "npm test"
 // Коды выхода: код команды как есть; 124 — тайм-аут; 2 — ошибка использования; 3 — идёт мутационная проверка.
@@ -21,7 +21,7 @@ if (argv[0] === '--reset') {
     console.log(`прежний RUN_LOG сохранён: ${archived}`);
   }
   appendLog(`> Сессия начата ${new Date().toISOString()}, HEAD \`${git(['rev-parse', '--short', 'HEAD'])}\`\n\n`);
-  console.log(`RUN_LOG reset: ${RUN_LOG}`);
+  console.log(`RUN_LOG reset: ${RUN_LOG} (нумерация RUN продолжится с учётом существующих логов в runs/)`);
   process.exit(EXIT.OK);
 }
 
