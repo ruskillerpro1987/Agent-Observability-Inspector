@@ -1609,3 +1609,86 @@ TASK DONE
    Duration  518ms (transform 92ms, setup 0ms, collect 198ms, tests 12ms, environment 1ms, prepare 396ms)
 ```
 
+### RUN-058 — vitest full run
+- Время: 2026-10-18T16:49:28.442Z · длительность 1.6s
+- HEAD: `8e2094e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-058.log` (sha256 0957654be005a669)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 7ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  18:49:29
+   Duration  524ms (transform 122ms, setup 0ms, collect 223ms, tests 11ms, environment 0ms, prepare 388ms)
+```
+
+### RUN-059 — cargo test full run
+- Время: 2026-10-18T16:49:37.338Z · длительность 5.9s
+- HEAD: `8e2094e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-059.log` (sha256 46d0542d522c26cc)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.64s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 8 tests
+test fixture_directory_contains_exactly_the_expected_databases ... ok
+test real_session_sample_is_byte_identical_to_root_fixture ... ok
+test subagent_research_root_dir_fixture_is_intact ... ok
+test subagent_self_fixture_is_intact ... ok
+test subagent_image_generator_fixture_is_intact ... ok
+test root_session_fixture_is_intact ... ok
+test subagent_research_git_fixture_is_intact ... ok
+test subagent_test_reader_fixture_is_intact ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-060 — capture UNIT_RESULTS.md
+- Время: 2026-10-18T16:49:51.506Z · длительность 1.6s
+- HEAD: `8e2094e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-060.log` (sha256 083faf8db7e70e7c)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  18:49:52
+   Duration  525ms (transform 72ms, setup 0ms, collect 196ms, tests 15ms, environment 1ms, prepare 439ms)
+```
+
