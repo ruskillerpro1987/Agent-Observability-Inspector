@@ -20,9 +20,27 @@
 #### Готово (подтверждено кодом и тестами):
 - Добавлена спецификация парсинга сессий Antigravity: `docs/ANTIGRAVITY_DB_PARSING_SPEC.md`
 - Закреплены эталонные реальные SQLite базы данных Antigravity в `tests/fixtures/antigravity/` и `tests/fixtures/real_session_sample.db`.
-- Интеграционный тест Rust (`src-tauri/tests/fixture_test.rs`): проверка сигнатуры `SQLite format 3\0` и наличия записей в таблице `steps` (коммит `03661e6`, прогон RUN-034: 2 passed, 0 failed).
-- Smoke-тест фронтенда (`tests/smoke.test.ts`): проверка монтирования и структуры компонента App (коммит `03661e6`, `artifacts/test-evidence/UNIT_RESULTS.md`, RUN-033: 3 passed, 0 failed).
-- Чувствительность тестов подтверждена мутациями: `MUT-005` (KILLED) для `src/App.tsx`, `MUT-006` (KILLED) для `src/main.tsx`.
+- Интеграционный тест Rust (`src-tauri/tests/fixture_test.rs`): проверка сигнатуры `SQLite format 3\0`, структуры `steps`, `trajectory_meta`, идентичности копии `real_session_sample.db` и строгого состава каталога фикстур (коммит `5c2032d`, 8 passed, 0 failed).
+- Smoke-тест фронтенда и unit-тесты (`tests/smoke.test.ts`, `tests/multiply.test.mjs`, `tests/sum.test.mjs`): коммит `5c2032d`, `artifacts/test-evidence/UNIT_RESULTS.md` (RUN-049: 13 passed, 0 failed).
+- Чувствительность тестов подтверждена мутациями на коммите `5c2032d`: `MUT-009` (KILLED) для `src/App.tsx`, `MUT-010` (KILLED) для `src/main.tsx`.
+- Приёмка Шага 0.1 выполнена через `node scripts/verify_task.mjs --base 2e9862c --solo` (RUN-050: TASK DONE).
+
+#### Факты по приёмке Шага 0.1 и замене тестов:
+- Шаг 0.1 принят после замены тестов; старый `smoke.test.ts` содержал тавтологическую проверку константы `ROOT_ELEMENT_ID`;
+- После переписывания `package.json` (`npm test` → `vitest`) тесты `multiply.test.mjs` и `sum.test.mjs` не запускались: счёт упал с 4 до 3; возвращены правкой `test.include` (+ `.mjs`) в `vite.config.ts`;
+- `RUN_LOG.md` был сброшен через `--reset` на шаге 35 прошлой сессии, старый журнал сохранён: `artifacts/test-evidence/RUN_LOG.2026-10-18T01-46-02-187Z.md`;
+- Приёмка выполнена в режиме `--solo` (роли не разделены);
+- SHA-256 фикстур (бинарные файлы):
+  | Файл фикстуры | SHA-256 |
+  |---|---|
+  | `tests/fixtures/antigravity/7363ff4a-5f34-40b5-85c8-0b899c254816.db` | `489fc136e6a4fe63ad5b6c472928879ff0c7fe7c16c7413efb207f10e05a92e8` |
+  | `tests/fixtures/real_session_sample.db` | `489fc136e6a4fe63ad5b6c472928879ff0c7fe7c16c7413efb207f10e05a92e8` |
+  | `tests/fixtures/antigravity/f9c94f6c-6520-4766-a10f-9340f645b258.db` | `657a0e9bad4fe78a05c96ed7edb27885d287479ab5eeeb7b4d20504adaaae3d4` |
+  | `tests/fixtures/antigravity/809fe23d-dde9-4f82-b1d0-bb1fd5a48bff.db` | `24c19a61a7b1c1fe9819b9b89f7a1704e98f86391d2c678d19f4f3f74111ae70` |
+  | `tests/fixtures/antigravity/4e1543fd-4ce5-4034-8430-ae487152a9f7.db` | `334362f975f40788b7f19c62b1a4c14c5c0275e4f9eef62606310fc725ffa10f` |
+  | `tests/fixtures/antigravity/a82eeb88-6993-4ddc-b480-60184910fb1b.db` | `5d7ee8f0d2bfdd59df5692a7ed90aad4294ab2f75b6d23506316cea5cb3d86f1` |
+  | `tests/fixtures/antigravity/1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db` | `b62773640488dc76b71871e5b922c3345c89840331499661c3f3a9b069b0c993` |
+
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -32,7 +50,7 @@
 #### Готово (подтверждено кодом и тестами):
 - Каркас Tauri v2 + Rust (`src-tauri/Cargo.toml`, `src-tauri/src/lib.rs`, `src-tauri/src/main.rs`, `src-tauri/build.rs`, `src-tauri/tauri.conf.json`, `src-tauri/icons/`).
 - Каркас React 19 + TypeScript + Vitest (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/App.tsx`, `src/main.tsx`).
-- Typecheck (`npx tsc --noEmit`), build (`npm run build`) и проверка Rust-типов (`cargo check --tests`) проходят чисто на коммите `03661e6`.
+- Typecheck (`npx tsc --noEmit`), build (`npm run build`) и проверка Rust-типов (`cargo check --tests`) проходят чисто на коммите `5c2032d`.
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):

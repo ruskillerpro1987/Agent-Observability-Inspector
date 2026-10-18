@@ -1006,3 +1006,475 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 TASK DONE
 ```
 
+### RUN-036 — step-0.1-scaffold
+- Время: 2026-10-18T10:38:20.765Z · длительность 9.0s
+- HEAD: `7fe5561` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml && npm test -- --run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-036.log` (sha256 849b9834cfafaf8b)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 8 tests
+test fixture_directory_contains_exactly_the_expected_databases ... ok
+test real_session_sample_is_byte_identical_to_root_fixture ... ok
+test subagent_image_generator_fixture_is_intact ... ok
+test subagent_self_fixture_is_intact ... ok
+test subagent_test_reader_fixture_is_intact ... ok
+test root_session_fixture_is_intact ... ok
+test subagent_research_root_dir_fixture_is_intact ... ok
+test subagent_research_git_fixture_is_intact ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:38:28
+   Duration  626ms (transform 113ms, setup 0ms, collect 246ms, tests 10ms, environment 1ms, prepare 568ms)
+```
+
+### MUT-007 — App container tag check (начат)
+### RUN-037 — MUT-007 baseline
+- Время: 2026-10-18T10:38:53.325Z · длительность 1.5s
+- HEAD: `7fe5561` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-037.log` (sha256 0bfe074c806de947)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:38:54
+   Duration  500ms (transform 115ms, setup 0ms, collect 206ms, tests 11ms, environment 1ms, prepare 354ms)
+```
+
+### RUN-038 — MUT-007 mutant
+- Время: 2026-10-18T10:38:54.886Z · длительность 1.4s
+- HEAD: `7fe5561` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-038.log` (sha256 6926d1a542e79fdf)
+
+```text
+   × App: реально отрисованная разметка > корневой элемент — <main class="container"> 6ms
+AssertionError: expected '<section class="container"><h1>Agent …' to match /^<main class="container">/
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 12 passed (13)
+--- tail ---
+   ✓ App: реально отрисованная разметка > default-экспорт — тот же компонент, что и именованный (его импортирует main.tsx) 0ms
+   ✓ renderApp: монтирование в корневой контейнер > без document (среда без DOM) возвращает false и не создаёт React-root 0ms
+   ✓ renderApp: монтирование в корневой контейнер > если контейнера #root нет, возвращает false и не создаёт React-root 1ms
+   ✓ renderApp: монтирование в корневой контейнер > монтирует <App/> внутри <StrictMode> именно в найденный контейнер #root 1ms
+   ✓ index.html: точка входа > содержит контейнер с id="root", в который монтирует renderApp 0ms
+   ✓ index.html: точка входа > подключает /src/main.tsx как модуль 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/smoke.test.ts > App: реально отрисованная разметка > корневой элемент — <main class="container">
+AssertionError: expected '<section class="container"><h1>Agent …' to match /^<main class="container">/
+- Expected: 
+/^<main class="container">/
++ Received: 
+"<section class=\"container\"><h1>Agent Observability Inspector</h1><p>Pure Antigravity Edition</p></section>"
+ ❯ tests/smoke.test.ts:40:18
+     38| 
+     39|   it('корневой элемент — <main class="container">', () => {
+     40|     expect(html).toMatch(/^<main class="container">/);
+       |                  ^
+     41|     expect(html).toMatch(/<\/main>$/);
+     42|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 12 passed (13)
+   Start at  12:38:55
+   Duration  484ms (transform 100ms, setup 0ms, collect 191ms, tests 15ms, environment 1ms, prepare 395ms)
+```
+
+### RUN-039 — MUT-007 restored
+- Время: 2026-10-18T10:38:56.427Z · длительность 1.5s
+- HEAD: `7fe5561` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-039.log` (sha256 626dfdece873e24c)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:38:57
+   Duration  524ms (transform 109ms, setup 0ms, collect 295ms, tests 12ms, environment 1ms, prepare 358ms)
+```
+
+### MUT-007 — итог: App container tag check
+- HEAD: `7fe5561`
+- blob: `cc51365a5bb55f4264790596d77b7d8fdb29a18b`
+- Файл: `src/App.tsx` (sha256: ea0d7269a2d84b5f5254ff8cf3732f129d64edef053405f3a38d50ad32da12c1 · sha256 до/после: ea0d7269a2d8 / ea0d7269a2d8)
+- Мутация: `APP_CONTAINER_TAG = 'main'` → `APP_CONTAINER_TAG = 'section'`
+- Команда: `npm test`
+- Прогоны: baseline RUN-037 (exit 0) · mutant RUN-038 (exit 1) · restored RUN-039 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 13 failed)**
+
+### MUT-008 — Root element ID check (начат)
+### RUN-040 — MUT-008 baseline
+- Время: 2026-10-18T10:39:03.838Z · длительность 1.5s
+- HEAD: `7fe5561` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-040.log` (sha256 f4c99476a7032078)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 7ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:39:04
+   Duration  479ms (transform 83ms, setup 0ms, collect 208ms, tests 12ms, environment 1ms, prepare 398ms)
+```
+
+### RUN-041 — MUT-008 mutant
+- Время: 2026-10-18T10:39:05.393Z · длительность 1.5s
+- HEAD: `7fe5561` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-041.log` (sha256 06f260c5f21afff0)
+
+```text
+   × renderApp: монтирование в корневой контейнер > если контейнера #root нет, возвращает false и не создаёт React-root 8ms
+   × renderApp: монтирование в корневой контейнер > монтирует <App/> внутри <StrictMode> именно в найденный контейнер #root 2ms
+AssertionError: expected "spy" to be called with arguments: [ 'root' ]
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 11 passed (13)
+--- tail ---
+     62|     const getElementById = stubDocument(null);
+     63|     expect(renderApp()).toBe(false);
+     64|     expect(getElementById).toHaveBeenCalledWith('root');
+       |                            ^
+     65|     expect(createRoot).not.toHaveBeenCalled();
+     66|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  tests/smoke.test.ts > renderApp: монтирование в корневой контейнер > монтирует <App/> внутри <StrictMode> именно в найденный контейнер #root
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ tests/smoke.test.ts:72:25
+     70|     stubDocument(container);
+     71| 
+     72|     expect(renderApp()).toBe(true);
+       |                         ^
+     73| 
+     74|     expect(createRoot).toHaveBeenCalledTimes(1);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 11 passed (13)
+   Start at  12:39:06
+   Duration  553ms (transform 105ms, setup 0ms, collect 218ms, tests 18ms, environment 1ms, prepare 330ms)
+```
+
+### RUN-042 — MUT-008 restored
+- Время: 2026-10-18T10:39:07.017Z · длительность 1.5s
+- HEAD: `7fe5561` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-042.log` (sha256 502808164392fba1)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:39:07
+   Duration  607ms (transform 124ms, setup 0ms, collect 370ms, tests 14ms, environment 1ms, prepare 477ms)
+```
+
+### MUT-008 — итог: Root element ID check
+- HEAD: `7fe5561`
+- blob: `7e9022f4ff32b9d9afd2dcff15ffcd7f1825d461`
+- Файл: `src/main.tsx` (sha256: 84af20263550bbba5b1020c5d1aacaf6835595c1e7483c86ce31fe00afeba004 · sha256 до/после: 84af20263550 / 84af20263550)
+- Мутация: `ROOT_ELEMENT_ID = 'root'` → `ROOT_ELEMENT_ID = 'root-alt'`
+- Команда: `npm test`
+- Прогоны: baseline RUN-040 (exit 0) · mutant RUN-041 (exit 1) · restored RUN-042 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 13 failed)**
+
+### MUT-009 — App container tag check (начат)
+### RUN-043 — MUT-009 baseline
+- Время: 2026-10-18T10:40:04.346Z · длительность 1.4s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-043.log` (sha256 39c7ecdaeedc63da)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 5ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:40:05
+   Duration  450ms (transform 70ms, setup 0ms, collect 187ms, tests 10ms, environment 0ms, prepare 362ms)
+```
+
+### RUN-044 — MUT-009 mutant
+- Время: 2026-10-18T10:40:05.838Z · длительность 1.4s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-044.log` (sha256 4b7dabf92b9eb998)
+
+```text
+   × App: реально отрисованная разметка > корневой элемент — <main class="container"> 6ms
+AssertionError: expected '<section class="container"><h1>Agent …' to match /^<main class="container">/
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 12 passed (13)
+--- tail ---
+   ✓ App: реально отрисованная разметка > default-экспорт — тот же компонент, что и именованный (его импортирует main.tsx) 0ms
+   ✓ renderApp: монтирование в корневой контейнер > без document (среда без DOM) возвращает false и не создаёт React-root 0ms
+   ✓ renderApp: монтирование в корневой контейнер > если контейнера #root нет, возвращает false и не создаёт React-root 1ms
+   ✓ renderApp: монтирование в корневой контейнер > монтирует <App/> внутри <StrictMode> именно в найденный контейнер #root 1ms
+   ✓ index.html: точка входа > содержит контейнер с id="root", в который монтирует renderApp 0ms
+   ✓ index.html: точка входа > подключает /src/main.tsx как модуль 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/smoke.test.ts > App: реально отрисованная разметка > корневой элемент — <main class="container">
+AssertionError: expected '<section class="container"><h1>Agent …' to match /^<main class="container">/
+- Expected: 
+/^<main class="container">/
++ Received: 
+"<section class=\"container\"><h1>Agent Observability Inspector</h1><p>Pure Antigravity Edition</p></section>"
+ ❯ tests/smoke.test.ts:40:18
+     38| 
+     39|   it('корневой элемент — <main class="container">', () => {
+     40|     expect(html).toMatch(/^<main class="container">/);
+       |                  ^
+     41|     expect(html).toMatch(/<\/main>$/);
+     42|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 12 passed (13)
+   Start at  12:40:06
+   Duration  448ms (transform 108ms, setup 0ms, collect 177ms, tests 14ms, environment 1ms, prepare 360ms)
+```
+
+### RUN-045 — MUT-009 restored
+- Время: 2026-10-18T10:40:07.360Z · длительность 1.4s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-045.log` (sha256 c1e08cc821573f20)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:40:08
+   Duration  457ms (transform 95ms, setup 0ms, collect 213ms, tests 10ms, environment 0ms, prepare 321ms)
+```
+
+### MUT-009 — итог: App container tag check
+- HEAD: `5c2032d`
+- blob: `cc51365a5bb55f4264790596d77b7d8fdb29a18b`
+- Файл: `src/App.tsx` (sha256: ea0d7269a2d84b5f5254ff8cf3732f129d64edef053405f3a38d50ad32da12c1 · sha256 до/после: ea0d7269a2d8 / ea0d7269a2d8)
+- Мутация: `APP_CONTAINER_TAG = 'main'` → `APP_CONTAINER_TAG = 'section'`
+- Команда: `npm test`
+- Прогоны: baseline RUN-043 (exit 0) · mutant RUN-044 (exit 1) · restored RUN-045 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 13 failed)**
+
+### MUT-010 — Root element ID check (начат)
+### RUN-046 — MUT-010 baseline
+- Время: 2026-10-18T10:40:15.044Z · длительность 1.5s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-046.log` (sha256 39b424afa7e97f9b)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:40:15
+   Duration  491ms (transform 66ms, setup 0ms, collect 149ms, tests 12ms, environment 1ms, prepare 371ms)
+```
+
+### RUN-047 — MUT-010 mutant
+- Время: 2026-10-18T10:40:16.633Z · длительность 1.4s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-047.log` (sha256 150752cfc820c351)
+
+```text
+   × renderApp: монтирование в корневой контейнер > если контейнера #root нет, возвращает false и не создаёт React-root 7ms
+   × renderApp: монтирование в корневой контейнер > монтирует <App/> внутри <StrictMode> именно в найденный контейнер #root 1ms
+AssertionError: expected "spy" to be called with arguments: [ 'root' ]
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 11 passed (13)
+--- tail ---
+     62|     const getElementById = stubDocument(null);
+     63|     expect(renderApp()).toBe(false);
+     64|     expect(getElementById).toHaveBeenCalledWith('root');
+       |                            ^
+     65|     expect(createRoot).not.toHaveBeenCalled();
+     66|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  tests/smoke.test.ts > renderApp: монтирование в корневой контейнер > монтирует <App/> внутри <StrictMode> именно в найденный контейнер #root
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ tests/smoke.test.ts:72:25
+     70|     stubDocument(container);
+     71| 
+     72|     expect(renderApp()).toBe(true);
+       |                         ^
+     73| 
+     74|     expect(createRoot).toHaveBeenCalledTimes(1);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 11 passed (13)
+   Start at  12:40:17
+   Duration  427ms (transform 82ms, setup 0ms, collect 189ms, tests 17ms, environment 1ms, prepare 329ms)
+```
+
+### RUN-048 — MUT-010 restored
+- Время: 2026-10-18T10:40:18.143Z · длительность 1.4s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-048.log` (sha256 7ff23e184dcdb2c5)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:40:18
+   Duration  427ms (transform 99ms, setup 0ms, collect 215ms, tests 11ms, environment 1ms, prepare 313ms)
+```
+
+### MUT-010 — итог: Root element ID check
+- HEAD: `5c2032d`
+- blob: `7e9022f4ff32b9d9afd2dcff15ffcd7f1825d461`
+- Файл: `src/main.tsx` (sha256: 84af20263550bbba5b1020c5d1aacaf6835595c1e7483c86ce31fe00afeba004 · sha256 до/после: 84af20263550 / 84af20263550)
+- Мутация: `ROOT_ELEMENT_ID = 'root'` → `ROOT_ELEMENT_ID = 'root-alt'`
+- Команда: `npm test`
+- Прогоны: baseline RUN-046 (exit 0) · mutant RUN-047 (exit 1) · restored RUN-048 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 13 failed)**
+
+### RUN-049 — capture UNIT_RESULTS.md
+- Время: 2026-10-18T10:40:36.672Z · длительность 1.6s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-049.log` (sha256 036bb45457726991)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  12:40:37
+   Duration  427ms (transform 83ms, setup 0ms, collect 189ms, tests 11ms, environment 0ms, prepare 340ms)
+```
+
+### RUN-050 — step-0.1 verify
+- Время: 2026-10-18T10:40:50.692Z · длительность 0.7s
+- HEAD: `5c2032d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2e9862c --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-050.log` (sha256 2cdc4eefc8db728f)
+
+```text
+Задача 2e9862c..5c2032d · последний коммит с кодом 5c2032d · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-043 на 5c2032d: 13 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-049 на 5c2032d: 13 passed, 0 failed
+✔ Мутации [src/App.tsx]: MUT-009 KILLED на 5c2032d
+✔ Мутации [src/main.tsx]: MUT-010 KILLED на 5c2032d
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 49
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
