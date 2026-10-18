@@ -1,0 +1,6 @@
+e4c8153 [orchestrator] docs(tasks): TASK-000 contract and stub (2 файлов)
+8d223dd [tester      ] test: TASK-000 multiply test suite (1 файлов)
+9ea275b [builder     ] feat: TASK-000 implement multiply (1 файлов)
+c0c087a [builder     ] fix(test): builder illegally modifies test (1 файлов)
+! c0c087a «fix(test): builder illegally modifies test»: роль builder не может менять tests/multiply.test.mjs (запрещено)
+ROLES VIOLATED (1)

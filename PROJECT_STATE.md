@@ -29,6 +29,7 @@
 - Шаг 0.1 принят после замены тестов; старый `smoke.test.ts` содержал тавтологическую проверку константы `ROOT_ELEMENT_ID`;
 - После переписывания `package.json` (`npm test` → `vitest`) тесты `multiply.test.mjs` и `sum.test.mjs` не запускались: счёт упал с 4 до 3; возвращены правкой `test.include` (+ `.mjs`) в `vite.config.ts`;
 - `RUN_LOG.md` был сброшен через `--reset` на шаге 35 прошлой сессии, старый журнал сохранён: `artifacts/test-evidence/RUN_LOG.2026-10-18T01-46-02-187Z.md`;
+- RUN-001…019 в runs/ перезаписаны после --reset (коммит 7fe5561); оригиналы TASK-000 сохранены в runs-archive-TASK-000/ из 2e9862c (RUN-001..009 побайтово идентичны 7485de1; RUN-010..019 добавлены позже в a84fda6, f68cf7b, f5631a7, b176b50);
 - Приёмка выполнена в режиме `--solo` (роли не разделены);
 - SHA-256 фикстур (бинарные файлы):
   | Файл фикстуры | SHA-256 |
@@ -50,7 +51,7 @@
 #### Готово (подтверждено кодом и тестами):
 - Каркас Tauri v2 + Rust (`src-tauri/Cargo.toml`, `src-tauri/src/lib.rs`, `src-tauri/src/main.rs`, `src-tauri/build.rs`, `src-tauri/tauri.conf.json`, `src-tauri/icons/`).
 - Каркас React 19 + TypeScript + Vitest (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/App.tsx`, `src/main.tsx`).
-- Typecheck (`npx tsc --noEmit`), build (`npm run build`) и проверка Rust-типов (`cargo check --tests`) проходят чисто на коммите `5c2032d`.
+- Typecheck (`npx tsc --noEmit`, RUN-051), build (`npm run build`, RUN-052) и проверка Rust-типов (`cargo check --tests --manifest-path src-tauri/Cargo.toml`, RUN-053) проходят чисто на коммите `5c2032d` (код выхода 0).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):

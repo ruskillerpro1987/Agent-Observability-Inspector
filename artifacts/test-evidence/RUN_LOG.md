@@ -1478,3 +1478,46 @@ AssertionError: expected false to be true // Object.is equality
 TASK DONE
 ```
 
+### RUN-051 — step-0.1-typecheck-build
+- Время: 2026-10-18T14:43:17.295Z · длительность 1.8s
+- HEAD: `f804290` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-051.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-052 — step-0.1-typecheck-build
+- Время: 2026-10-18T14:43:26.956Z · длительность 2.6s
+- HEAD: `f804290` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-052.log` (sha256 c03051fa4132abac)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.34 kB │ gzip:  0.24 kB
+dist/assets/index-BopJJbgm.js  224.33 kB │ gzip: 69.70 kB
+✓ built in 793ms
+```
+
+### RUN-053 — step-0.1-typecheck-build
+- Время: 2026-10-18T14:43:34.228Z · длительность 1.1s
+- HEAD: `f804290` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo check --tests --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-053.log` (sha256 025801b1f0d51c2c)
+
+```text
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.05s
+```
+

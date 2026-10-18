@@ -1,0 +1,7 @@
+Задача 92db273..f68cf7b · последний коммит с кодом eb91ec2 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-011 на eb91ec2: 4 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-015 на eb91ec2: 4 passed, 0 failed
+✔ Мутации [src/multiply.mjs]: MUT-002 KILLED на eb91ec2
+✔ Целостность runs/*.log: проверено записей: 15
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
