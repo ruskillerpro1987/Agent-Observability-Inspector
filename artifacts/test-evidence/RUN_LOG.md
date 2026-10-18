@@ -1521,3 +1521,26 @@ dist/assets/index-BopJJbgm.js  224.33 kB │ gzip: 69.70 kB
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.05s
 ```
 
+### RUN-054 — capture UNIT_RESULTS.md
+- Время: 2026-10-18T15:28:50.793Z · длительность 1.6s
+- HEAD: `d7e8763` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-054.log` (sha256 c7e53e0013dfad7e)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  17:28:51
+   Duration  514ms (transform 114ms, setup 0ms, collect 239ms, tests 14ms, environment 1ms, prepare 410ms)
+```
+
