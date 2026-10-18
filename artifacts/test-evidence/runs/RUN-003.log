@@ -1,4 +1,14 @@
-e4c8153 [orchestrator] docs(tasks): TASK-000 contract and stub (2 файлов)
-8d223dd [tester      ] test: TASK-000 multiply test suite (1 файлов)
-9ea275b [builder     ] feat: TASK-000 implement multiply (1 файлов)
-ROLES OK (3 коммитов)
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/smoke.test.ts (2 tests) 3ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  03:51:22
+   Duration  354ms (transform 31ms, setup 0ms, collect 37ms, tests 3ms, environment 0ms, prepare 106ms)
+

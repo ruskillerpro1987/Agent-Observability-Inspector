@@ -1,16 +1,37 @@
 
-> test
-> node scripts/require_evidence.mjs && node --test tests/*.test.mjs
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
 
-✔ AC-1: multiply(2, 3) = 6 (0.8929ms)
-✔ AC-2: multiply(0, 5) = 0 (0.1209ms)
-✔ AC-3: multiply(-2, 4) = -8 (0.1019ms)
-✔ sum (0.7021ms)
-ℹ tests 4
-ℹ suites 0
-ℹ pass 4
-ℹ fail 0
-ℹ cancelled 0
-ℹ skipped 0
-ℹ todo 0
-ℹ duration_ms 120.8872
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/smoke.test.ts (3 tests | 1 failed) 8ms
+   ✓ Frontend Smoke Test > should export valid App component function 1ms
+   × Frontend Smoke Test > should return valid React element structure from App 6ms
+     → expected 'section' to be 'main' // Object.is equality
+   ✓ Frontend Smoke Test > should have valid default DOM root container id 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/smoke.test.ts > Frontend Smoke Test > should return valid React element structure from App
+AssertionError: expected 'section' to be 'main' // Object.is equality
+
+Expected: "main"
+Received: "section"
+
+ ❯ tests/smoke.test.ts:14:26
+     12|     const element = App();
+     13|     expect(element).toBeDefined();
+     14|     expect(element.type).toBe('main');
+       |                          ^
+     15|   });
+     16| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  03:56:44
+   Duration  387ms (transform 36ms, setup 0ms, collect 69ms, tests 8ms, environment 0ms, prepare 117ms)
+

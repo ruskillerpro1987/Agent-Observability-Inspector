@@ -1,7 +1,14 @@
-Задача 92db273..0bef1c4 · последний коммит с кодом 0bef1c4 · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-004 на 0bef1c4: 4 passed, 0 failed
-✘ Capture [UNIT_RESULTS.md]: коммит 6cd090d (нужен 0bef1c4), exit 0, 1 passed, 0 failed, вывод не совпадает с записью RUN
-✘ Мутации [src/multiply.mjs]: нет KILLED на 0bef1c4
-✔ Целостность runs/*.log: проверено записей: 4
-~ режим --solo: роли не разделены, независимость не заявляется
-TASK NOT DONE (2)
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/smoke.test.ts (2 tests) 2ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  03:52:00
+   Duration  344ms (transform 33ms, setup 0ms, collect 35ms, tests 2ms, environment 0ms, prepare 111ms)
+

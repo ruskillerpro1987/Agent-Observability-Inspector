@@ -1,7 +1,12 @@
-Задача 92db273..7485de1 · последний коммит с кодом 2e742cc · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-006 на 2e742cc: 4 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-009 на 2e742cc: 4 passed, 0 failed
-✔ Мутации [src/multiply.mjs]: MUT-001 KILLED на 2e742cc
-✔ Целостность runs/*.log: проверено записей: 9
-~ режим --solo: роли не разделены, независимость не заявляется
-TASK DONE
+
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+
+vite v6.4.4 building for production...
+transforming...
+✓ 28 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.34 kB │ gzip:  0.25 kB
+dist/assets/index-Dn-v6UqG.js  224.22 kB │ gzip: 69.66 kB
+✓ built in 807ms

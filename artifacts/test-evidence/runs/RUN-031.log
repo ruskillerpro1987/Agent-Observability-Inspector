@@ -1,0 +1,37 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/smoke.test.ts (3 tests | 1 failed) 8ms
+   ✓ Frontend Smoke Test > should export valid App component function 1ms
+   ✓ Frontend Smoke Test > should return valid React element structure from App 0ms
+   × Frontend Smoke Test > should have valid default DOM root container id 5ms
+     → expected 'root-alt' to be 'root' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/smoke.test.ts > Frontend Smoke Test > should have valid default DOM root container id
+AssertionError: expected 'root-alt' to be 'root' // Object.is equality
+
+Expected: "root"
+Received: "root-alt"
+
+ ❯ tests/smoke.test.ts:18:29
+     16| 
+     17|   it('should have valid default DOM root container id', () => {
+     18|     expect(ROOT_ELEMENT_ID).toBe('root');
+       |                             ^
+     19|   });
+     20| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  03:58:35
+   Duration  472ms (transform 44ms, setup 0ms, collect 74ms, tests 8ms, environment 0ms, prepare 147ms)
+
