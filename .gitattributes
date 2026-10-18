@@ -1,1 +1,2 @@
 artifacts/test-evidence/** -text
+tests/fixtures/**/*.db binary

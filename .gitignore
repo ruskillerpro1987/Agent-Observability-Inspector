@@ -25,6 +25,8 @@ artifacts/test-evidence/.mutation/
 *.tmp
 *.temp
 *.bak
+*.db-wal
+*.db-shm
 
 # Logs (allow test-evidence runs)
 *.log

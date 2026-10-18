@@ -629,3 +629,30 @@ ok 4 - sum
 # duration_ms 1713.586
 ```
 
+### RUN-019
+- Время: 2026-10-17T23:02:28.715Z · длительность 0.6s
+- HEAD: `dc6f236` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-019.log` (sha256 e8ba5a3d2c6c694b)
+
+```text
+ℹ pass 4
+ℹ fail 0
+--- tail ---
+> test
+> node scripts/require_evidence.mjs && node --test tests/*.test.mjs
+✔ AC-1: multiply(2, 3) = 6 (0.8929ms)
+✔ AC-2: multiply(0, 5) = 0 (0.1209ms)
+✔ AC-3: multiply(-2, 4) = -8 (0.1019ms)
+✔ sum (0.7021ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 4
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 120.8872
+```
+
