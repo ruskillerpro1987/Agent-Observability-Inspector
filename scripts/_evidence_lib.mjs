@@ -84,16 +84,19 @@ export function withLogLock(fn) {
     } catch (e) {
       if (e.code !== 'EEXIST') throw e;
       try {
-        if (Date.now() - fs.statSync(LOG_LOCK).mtimeMs > 60_000) fs.rmSync(LOG_LOCK, { force: true });
+        if (Date.now() - fs.statSync(LOG_LOCK).mtimeMs > 10_000) fs.rmSync(LOG_LOCK, { force: true });
       } catch { /* lock исчез — пробуем снова */ }
       if (Date.now() > deadline) throw new Error(`не удалось получить блокировку ${LOG_LOCK}`);
       sleep(50);
     }
   }
+  const cleanup = () => { try { fs.rmSync(LOG_LOCK, { force: true }); } catch {} };
+  process.once('exit', cleanup);
   try {
     return fn();
   } finally {
-    fs.rmSync(LOG_LOCK, { force: true });
+    process.removeListener('exit', cleanup);
+    cleanup();
   }
 }
 
@@ -104,12 +107,10 @@ function maxId(prefix) {
   while ((m = re.exec(text)) !== null) max = Math.max(max, Number(m[1]));
 
   if (prefix === 'RUN' && fs.existsSync(RUNS_DIR)) {
-    try {
-      for (const f of fs.readdirSync(RUNS_DIR)) {
-        const fileMatch = f.match(/^RUN-(\d+)\.log$/);
-        if (fileMatch) max = Math.max(max, Number(fileMatch[1]));
-      }
-    } catch { /* игнорируем ошибку чтения каталога */ }
+    for (const f of fs.readdirSync(RUNS_DIR)) {
+      const fileMatch = f.match(/^RUN-(\d+)\.log$/);
+      if (fileMatch) max = Math.max(max, Number(fileMatch[1]));
+    }
   }
   return max;
 }
@@ -156,7 +157,7 @@ export function activeMutation() {
 }
 
 // Команда оборачивается в скобки, чтобы 2>&1 применялся ко всей цепочке (a && b), а не к последней части.
-export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDuringMutation = false, runIdOverride = process.env.EVIDENCE_FORCE_RUN_ID } = {}) {
+export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDuringMutation = false } = {}) {
   if (!allowDuringMutation) {
     const lock = activeMutation();
     if (lock && !lock.stale) {
@@ -168,7 +169,7 @@ export function runAndLog(command, label = '', { cwd = ROOT, timeoutSec, allowDu
   const started = new Date();
   const t0 = Date.now();
   // EVIDENCE_RUN=<runId> — номер RUN, выставляемый дочернему процессу.
-  const runId = runIdOverride || `RUN-${String(maxId('RUN') + 1).padStart(3, '0')}`;
+  const runId = `RUN-${String(maxId('RUN') + 1).padStart(3, '0')}`;
   const rawFile = path.join(RUNS_DIR, `${runId}.log`);
   if (fs.existsSync(rawFile)) {
     console.error(`[evidence] ОШИБКА: файл ${path.relative(ROOT, rawFile).replace(/\\/g, '/')} уже существует, перезапись запрещена`);
