@@ -84,7 +84,7 @@ export function withLogLock(fn) {
     } catch (e) {
       if (e.code !== 'EEXIST') throw e;
       try {
-        if (Date.now() - fs.statSync(LOG_LOCK).mtimeMs > 10_000) fs.rmSync(LOG_LOCK, { force: true });
+        if (Date.now() - fs.statSync(LOG_LOCK).mtimeMs > 60_000) fs.rmSync(LOG_LOCK, { force: true });
       } catch { /* lock исчез — пробуем снова */ }
       if (Date.now() > deadline) throw new Error(`не удалось получить блокировку ${LOG_LOCK}`);
       sleep(50);
