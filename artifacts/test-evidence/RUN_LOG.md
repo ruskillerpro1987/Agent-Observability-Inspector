@@ -1715,3 +1715,63 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
    Duration  452ms (transform 103ms, setup 0ms, collect 223ms, tests 12ms, environment 1ms, prepare 331ms)
 ```
 
+### RUN-062 — step-4-npm-test
+- Время: 2026-10-19T23:44:12.868Z · длительность 1.7s
+- HEAD: `9d7027f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-062.log` (sha256 86eec1d0c1251c08)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  01:44:13
+   Duration  549ms (transform 91ms, setup 0ms, collect 232ms, tests 13ms, environment 1ms, prepare 459ms)
+```
+
+### RUN-063 — step-4-cargo-test
+- Время: 2026-10-19T23:44:30.639Z · длительность 5.9s
+- HEAD: `9d7027f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-063.log` (sha256 7966578bca83adba)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.61s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 8 tests
+test fixture_directory_contains_exactly_the_expected_databases ... ok
+test real_session_sample_is_byte_identical_to_root_fixture ... ok
+test subagent_image_generator_fixture_is_intact ... ok
+test subagent_test_reader_fixture_is_intact ... ok
+test subagent_self_fixture_is_intact ... ok
+test subagent_research_git_fixture_is_intact ... ok
+test root_session_fixture_is_intact ... ok
+test subagent_research_root_dir_fixture_is_intact ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
