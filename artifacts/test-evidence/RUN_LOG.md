@@ -1692,3 +1692,26 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
    Duration  525ms (transform 72ms, setup 0ms, collect 196ms, tests 15ms, environment 1ms, prepare 439ms)
 ```
 
+### RUN-061 — capture UNIT_RESULTS.md
+- Время: 2026-10-19T23:43:46.061Z · длительность 1.4s
+- HEAD: `4df5fb4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-061.log` (sha256 b92d5ded2a174a74)
+
+```text
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 6ms
+ Test Files  3 passed (3)
+      Tests  13 passed (13)
+   Start at  01:43:46
+   Duration  452ms (transform 103ms, setup 0ms, collect 223ms, tests 12ms, environment 1ms, prepare 331ms)
+```
+
