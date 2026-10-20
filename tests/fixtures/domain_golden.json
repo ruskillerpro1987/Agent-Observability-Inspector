@@ -1,0 +1,61 @@
+{
+  "trajectory_meta": {
+    "trajectory_id": "11679288-bb7a-4662-bebd-296b56fb2b0c",
+    "cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "trajectory_type": 4,
+    "source": 1
+  },
+  "file_read_range_full": {
+    "start_line": 1,
+    "end_line": 154,
+    "total_lines": 154
+  },
+  "file_read_range_partial": {
+    "start_line": 1,
+    "end_line": 4,
+    "total_lines": 8
+  },
+  "tool_call_info": {
+    "call_id": "call_3184980",
+    "tool_name": "view_file",
+    "arguments": {
+      "AbsolutePath": "f:\\AI\\Antigravity\\package.json",
+      "EndLine": 4,
+      "StartLine": 1,
+      "toolAction": "Viewing package.json slice",
+      "toolSummary": "View file slice"
+    }
+  },
+  "tool_result_info": {
+    "call_id": "call_3076432",
+    "tool_name": "run_command",
+    "status": 3,
+    "text": "The command exited with code 1.",
+    "exit_code": 1,
+    "file_range": null
+  },
+  "decoded_step": {
+    "idx": 0,
+    "step_type": "UserPrompt",
+    "status": 3,
+    "user_prompt": "First prompt",
+    "thoughts": null,
+    "final_response": null,
+    "tool_calls": [],
+    "tool_result": null
+  },
+  "step_type_user_prompt": "UserPrompt",
+  "step_type_model_turn": "ModelTurn",
+  "step_type_tool_result": "ToolResult",
+  "step_type_incoming_message": "IncomingMessage",
+  "step_type_unknown": {
+    "Unknown": 17
+  },
+  "analysis_status_verified": "Verified",
+  "analysis_status_skipped": "Skipped",
+  "analysis_status_unavailable": "Unavailable",
+  "analysis_status_failed": "Failed",
+  "file_coverage_status_full_read": "FullRead",
+  "file_coverage_status_partial_read": "PartialRead",
+  "file_coverage_status_never_opened": "NeverOpened"
+}
