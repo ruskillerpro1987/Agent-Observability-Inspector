@@ -66,9 +66,9 @@
 - Архитектурное решение по `RawStepRow`: является строго внутренним Rust-типом для построчного чтения SQLite (`steps`), намеренно без `Serialize`/`Deserialize` и без TypeScript-зеркала (содержит бинарные BLOB и не передаётся напрямую в UI).
 - Решение по расхождению «Архитектуры» и Шага 0.2: сущности `DataOrigin`, `UnbackedClaim`, `MissingExitCode` не включались в Шаг 0.2 и осознанно отложены на Шаг 3.1 (`Claim vs. Reality Matcher`, `claim_matcher.rs`), где они реализуются в рамках сопоставления отчётов агента.
 - TypeScript-зеркало: `src/types/domain.ts` полностью зеркалит сериализуемые типы в `snake_case` (без `RawStepRow`), экспортирует константы вариантов (`STEP_TYPE_VARIANTS`, `ANALYSIS_STATUS_VARIANTS`, `FILE_COVERAGE_STATUS_VARIANTS`).
-- Тесты: 13 интеграционных тестов Rust (`src-tauri/tests/domain_test.rs`, коммит `11ccaa7`), включая сверку `TrajectoryMeta` с реальной корневой БД-фикстурой, roundtrip golden-JSON, валидацию диапазонов и `StepType::from_code`; 5 тестов TypeScript Vitest (`tests/domain_contract.test.ts`, коммит `11ccaa7`); проверка типов `npx tsc --noEmit` (коммит `11ccaa7`).
-- Чувствительность тестов подтверждена мутациями на коммите `11ccaa7`: 10 мутаций KILLED (`MUT-012`–`MUT-021`).
-- Общий сьют проекта: 18 Vitest тестов (`artifacts/test-evidence/UNIT_RESULTS.md`, RUN-101) + 21 Rust тест (8 fixture + 13 domain).
+- Тесты: 14 Rust-тестов в `src-tauri/tests/domain_test.rs`; 3 TS-теста в `tests/domain_contract.test.ts` (контракт с golden-JSON, без as-приведений); проверка `npx tsc --noEmit`.
+- Мутационный аудит: тесты заменены внешним верификатором (коммит `b545d35`); мутации `MUT-012`–`MUT-019` относятся к старым тестам, `MUT-020`–`MUT-021` к старому TS-контракту; для новых тестов подтверждены `MUT-022`–`MUT-027` (все KILLED, коммит `b545d35`).
+- Общий сьют: 16 Vitest (RUN-125 на `b545d35`) и 22 Rust-теста (14 domain + 8 fixture).
 - Тесты Шага 0.2 заменены внешним верификатором (14 Rust-тестов, TS-контракт без as-приведений); известный пробел TD-02: verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**).
 #### В процессе:
 - *Нет.*
@@ -115,5 +115,5 @@
 | TD-02 | infra/test | verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**) | Исторический дизайн verify_task | Добавить поддержку cargo test и src-tauri в verify_task.mjs |
 
 ## 4. Ближайшие вехи (Next Milestones)
-1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (коммит `11ccaa7`).
+1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
 2. **Шаг 0.3 (следующая веха)**: Минимальный IPC-мост и честная оболочка состояний UI.
