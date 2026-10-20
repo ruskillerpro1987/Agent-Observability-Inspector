@@ -1,0 +1,49 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.77s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+
+running 14 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_result_info_view_file ... FAILED
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+
+failures:
+
+---- domain_golden_roundtrip_tool_result_info_view_file stdout ----
+
+thread 'domain_golden_roundtrip_tool_result_info_view_file' (23748) panicked at tests\domain_test.rs:349:5:
+assertion `left == right` failed
+  left: Object {"call_id": String("call_3184980"), "file_range": Object {"end_line": Number(4), "start_line": Number(1), "total_lines": Number(8)}, "status": Number(3), "text": String("File Path: `file:///f:/AI/Antigravity/package.json`\nTotal Lines: 8\nTotal Bytes: 143\nShowing lines 1 to 4"), "tool_name": String("view_file")}
+ right: Object {"call_id": String("call_3184980"), "exit_code": Null, "file_range": Object {"end_line": Number(4), "start_line": Number(1), "total_lines": Number(8)}, "status": Number(3), "text": String("File Path: `file:///f:/AI/Antigravity/package.json`\nTotal Lines: 8\nTotal Bytes: 143\nShowing lines 1 to 4"), "tool_name": String("view_file")}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    domain_golden_roundtrip_tool_result_info_view_file
+
+test result: FAILED. 13 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test domain_test`

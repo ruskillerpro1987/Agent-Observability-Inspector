@@ -1,0 +1,1 @@
+tests/domain_contract.test.ts(20,39): error TS2820: Type '"UserPrompt"' is not assignable to type 'StepType'. Did you mean '"UserPromptX"'?
