@@ -59,9 +59,18 @@
 
 ### Подсистема: Domain & Types (`domain`)
 #### Готово (подтверждено кодом и тестами):
-- *Пока пусто. Ожидает реализации Шага 0.2.*
+- Реализованы доменные модели сессий Antigravity и система честных статусов (`src-tauri/src/domain/types.rs`, `src-tauri/src/domain/honesty.rs`, `src-tauri/src/domain/errors.rs`, `src-tauri/src/lib.rs`).
+- Структуры данных: `TrajectoryMeta`, `RawStepRow`, `StepType` (UserPrompt, ModelTurn, ToolResult, IncomingMessage, Unknown), `FileReadRange` (`new()`, `is_full()`), `ToolCallInfo`, `ToolResultInfo`, `DecodedStep`.
+- Перечисления честности: `AnalysisStatus` (`Verified`, `Skipped`, `Unavailable`, `Failed`), `FileCoverageStatus` (`FullRead`, `PartialRead`, `NeverOpened`).
+- Типы ошибок: `DomainError` (`MissingField`, `InvalidRange`, `UnknownEnumValue`) с реализацией `Display` и `std::error::Error`.
+- Архитектурное решение по `RawStepRow`: является строго внутренним Rust-типом для построчного чтения SQLite (`steps`), намеренно без `Serialize`/`Deserialize` и без TypeScript-зеркала (содержит бинарные BLOB и не передаётся напрямую в UI).
+- Решение по расхождению «Архитектуры» и Шага 0.2: сущности `DataOrigin`, `UnbackedClaim`, `MissingExitCode` не включались в Шаг 0.2 и осознанно отложены на Шаг 3.1 (`Claim vs. Reality Matcher`, `claim_matcher.rs`), где они реализуются в рамках сопоставления отчётов агента.
+- TypeScript-зеркало: `src/types/domain.ts` полностью зеркалит сериализуемые типы в `snake_case` (без `RawStepRow`), экспортирует константы вариантов (`STEP_TYPE_VARIANTS`, `ANALYSIS_STATUS_VARIANTS`, `FILE_COVERAGE_STATUS_VARIANTS`).
+- Тесты: 13 интеграционных тестов Rust (`src-tauri/tests/domain_test.rs`, коммит `11ccaa7`), включая сверку `TrajectoryMeta` с реальной корневой БД-фикстурой, roundtrip golden-JSON, валидацию диапазонов и `StepType::from_code`; 5 тестов TypeScript Vitest (`tests/domain_contract.test.ts`, коммит `11ccaa7`); проверка типов `npx tsc --noEmit` (коммит `11ccaa7`).
+- Чувствительность тестов подтверждена мутациями на коммите `11ccaa7`: 10 мутаций KILLED (`MUT-012`–`MUT-021`).
+- Общий сьют проекта: 18 Vitest тестов (`artifacts/test-evidence/UNIT_RESULTS.md`, RUN-101) + 21 Rust тест (8 fixture + 13 domain).
 #### В процессе:
-- [ ] Определение структур `TrajectoryMeta`, `DecodedStep`, `ToolCallInfo`, `FileReadRange`, статусов честности (`honesty.rs`, `errors.rs`, `types.rs`).
+- *Нет.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -104,5 +113,5 @@
 | TD-01 | infra | count_tests.mjs --check сравнивает свидетельства с HEAD, а не с последним кодовым коммитом: после любого коммита свидетельств возвращает NOT OK, провоцируя служебные коммиты | не блокирует verify_task; скрипты приёмки меняются только по явной команде пользователя | count_tests сравнивает с последним коммитом, меняющим код, а не с HEAD |
 
 ## 4. Ближайшие вехи (Next Milestones)
-1. **Шаг 0.2 (не начат)**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). База для verify_task — последний коммит, в котором изменялся PROJECT_STATE.md перед стартом Шага 0.2; её хэш: см. `git log -1 -- PROJECT_STATE.md`.
-2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI.
+1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (коммит `11ccaa7`).
+2. **Шаг 0.3 (следующая веха)**: Минимальный IPC-мост и честная оболочка состояний UI.

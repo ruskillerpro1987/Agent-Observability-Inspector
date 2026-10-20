@@ -1,0 +1,21 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0560]: struct `TrajectoryMeta` has no field named `cascade_id`
+  --> tests\domain_test.rs:64:21
+   |
+64 |                     cascade_id: r.get(1)?,
+   |                     ^^^^^^^^^^ `TrajectoryMeta` does not have this field
+   |
+   = note: available fields are: `cascade_id_mutated`
+
+error[E0609]: no field `cascade_id` on type `TrajectoryMeta`
+  --> tests\domain_test.rs:77:24
+   |
+77 |     assert_eq!(from_db.cascade_id, "7363ff4a-5f34-40b5-85c8-0b899c254816");
+   |                        ^^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `trajectory_id`, `cascade_id_mutated`, `trajectory_type`, `source`
+
+Some errors have detailed explanations: E0560, E0609.
+For more information about an error, try `rustc --explain E0560`.
+error: could not compile `antigravity-inspector` (test "domain_test") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...

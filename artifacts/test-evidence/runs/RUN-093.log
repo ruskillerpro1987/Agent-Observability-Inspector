@@ -1,0 +1,10 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0599]: no variant, associated function, or constant named `FullRead` found for enum `FileCoverageStatus` in the current scope
+   --> tests\domain_test.rs:204:42
+    |
+204 |     assert_eq!(full, FileCoverageStatus::FullRead);
+    |                                          ^^^^^^^^ variant, associated function, or constant not found in `FileCoverageStatus`
+
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `antigravity-inspector` (test "domain_test") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

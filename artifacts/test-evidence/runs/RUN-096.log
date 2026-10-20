@@ -1,0 +1,2 @@
+tests/domain_contract.test.ts(20,11): error TS2741: Property 'trajectory_id_mutated' is missing in type '{ trajectory_id: string; cascade_id: string; trajectory_type: number; source: number; }' but required in type 'TrajectoryMeta'.
+tests/domain_contract.test.ts(34,17): error TS2339: Property 'trajectory_id' does not exist on type 'TrajectoryMeta'.

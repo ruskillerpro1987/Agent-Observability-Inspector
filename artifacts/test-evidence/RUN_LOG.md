@@ -1775,3 +1775,1387 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-064 — step-0.2-npm-test
+- Время: 2026-10-20T00:22:47.572Z · длительность 1.7s
+- HEAD: `c0ef7fc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-064.log` (sha256 d15962d9de08b531)
+
+```text
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/domain_contract.test.ts (5 tests) 6ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+   Start at  02:22:48
+   Duration  579ms (transform 143ms, setup 0ms, collect 317ms, tests 19ms, environment 1ms, prepare 618ms)
+```
+
+### RUN-065 — step-0.2-tsc
+- Время: 2026-10-20T00:22:53.394Z · длительность 1.8s
+- HEAD: `c0ef7fc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 3
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-065.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-066 — step-0.2-cargo-domain
+- Время: 2026-10-20T00:23:03.129Z · длительность 6.3s
+- HEAD: `c0ef7fc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-066.log` (sha256 e040ced658434fd8)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-067 — step-0.2-cargo-all
+- Время: 2026-10-20T00:23:18.110Z · длительность 6.3s
+- HEAD: `c0ef7fc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-067.log` (sha256 1474fb3008805baf)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 8 tests
+test fixture_directory_contains_exactly_the_expected_databases ... ok
+test real_session_sample_is_byte_identical_to_root_fixture ... ok
+test subagent_research_git_fixture_is_intact ... ok
+test subagent_self_fixture_is_intact ... ok
+test subagent_test_reader_fixture_is_intact ... ok
+test subagent_image_generator_fixture_is_intact ... ok
+test subagent_research_root_dir_fixture_is_intact ... ok
+test root_session_fixture_is_intact ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-011 — mut-a-test (начат)
+### RUN-068 — MUT-011 baseline
+- Время: 2026-10-20T00:23:31.686Z · длительность 5.4s
+- HEAD: `c0ef7fc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-068.log` (sha256 d730016fedfb5200)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_error_display ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-069 — MUT-011 mutant
+- Время: 2026-10-20T00:23:37.208Z · длительность 5.6s
+- HEAD: `c0ef7fc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-069.log` (sha256 bc8f53eee0056c33)
+
+```text
+error[E0560]: struct `TrajectoryMeta` has no field named `cascade_id`
+error[E0609]: no field `cascade_id` on type `TrajectoryMeta`
+error: could not compile `antigravity-inspector` (test "domain_test") due to 2 previous errors
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0560]: struct `TrajectoryMeta` has no field named `cascade_id`
+  --> tests\domain_test.rs:64:21
+   |
+64 |                     cascade_id: r.get(1)?,
+   |                     ^^^^^^^^^^ `TrajectoryMeta` does not have this field
+   |
+   = note: available fields are: `cascade_id_mutated`
+error[E0609]: no field `cascade_id` on type `TrajectoryMeta`
+  --> tests\domain_test.rs:77:24
+   |
+77 |     assert_eq!(from_db.cascade_id, "7363ff4a-5f34-40b5-85c8-0b899c254816");
+   |                        ^^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `trajectory_id`, `cascade_id_mutated`, `trajectory_type`, `source`
+Some errors have detailed explanations: E0560, E0609.
+For more information about an error, try `rustc --explain E0560`.
+error: could not compile `antigravity-inspector` (test "domain_test") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+```
+
+### RUN-070 — MUT-011 restored
+- Время: 2026-10-20T00:23:42.955Z · длительность 7.0s
+- HEAD: `c0ef7fc` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-070.log` (sha256 ded94b29fa2ac413)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-011 — итог: mut-a-test
+- HEAD: `c0ef7fc`
+- blob: `HEAD:src-tauri/src/domain/types.rs`
+- Файл: `src-tauri/src/domain/types.rs` (sha256: b2c3e5d88b220b7b016b6832ab5dcb8bfc950315bb3d0035c58379e7c72cbab2 · sha256 до/после: b2c3e5d88b22 / b2c3e5d88b22)
+- Мутация: `pub cascade_id: String,` → `pub cascade_id_mutated: String,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Прогоны: baseline RUN-068 (exit 0) · mutant RUN-069 (exit 101) · restored RUN-070 (exit 0)
+- **Вердикт: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)**
+
+### MUT-012 — mut-a-cascade-id (начат)
+### RUN-071 — MUT-012 baseline
+- Время: 2026-10-20T00:25:11.047Z · длительность 6.2s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-071.log` (sha256 1f2a91b14386c5f6)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_error_display ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-072 — MUT-012 mutant
+- Время: 2026-10-20T00:25:17.315Z · длительность 5.6s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-072.log` (sha256 bc8f53eee0056c33)
+
+```text
+error[E0560]: struct `TrajectoryMeta` has no field named `cascade_id`
+error[E0609]: no field `cascade_id` on type `TrajectoryMeta`
+error: could not compile `antigravity-inspector` (test "domain_test") due to 2 previous errors
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0560]: struct `TrajectoryMeta` has no field named `cascade_id`
+  --> tests\domain_test.rs:64:21
+   |
+64 |                     cascade_id: r.get(1)?,
+   |                     ^^^^^^^^^^ `TrajectoryMeta` does not have this field
+   |
+   = note: available fields are: `cascade_id_mutated`
+error[E0609]: no field `cascade_id` on type `TrajectoryMeta`
+  --> tests\domain_test.rs:77:24
+   |
+77 |     assert_eq!(from_db.cascade_id, "7363ff4a-5f34-40b5-85c8-0b899c254816");
+   |                        ^^^^^^^^^^ unknown field
+   |
+   = note: available fields are: `trajectory_id`, `cascade_id_mutated`, `trajectory_type`, `source`
+Some errors have detailed explanations: E0560, E0609.
+For more information about an error, try `rustc --explain E0560`.
+error: could not compile `antigravity-inspector` (test "domain_test") due to 2 previous errors
+warning: build failed, waiting for other jobs to finish...
+```
+
+### RUN-073 — MUT-012 restored
+- Время: 2026-10-20T00:25:23.033Z · длительность 6.4s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-073.log` (sha256 873a8e707df2ab98)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_error_display ... ok
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-012 — итог: mut-a-cascade-id
+- HEAD: `11ccaa7`
+- blob: `3afd6ec6b257fa3872c5a6e61eac612daeb21867`
+- Файл: `src-tauri/src/domain/types.rs` (sha256: b2c3e5d88b220b7b016b6832ab5dcb8bfc950315bb3d0035c58379e7c72cbab2 · sha256 до/после: b2c3e5d88b22 / b2c3e5d88b22)
+- Мутация: `pub cascade_id: String,` → `pub cascade_id_mutated: String,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain` · режим: только код выхода
+- Прогоны: baseline RUN-071 (exit 0) · mutant RUN-072 (exit 101) · restored RUN-073 (exit 0)
+- **Вердикт: KILLED (по коду выхода, без разбора итога — убедись по логу, что упал именно тест)**
+
+### MUT-013 — mut-b-from-code-15 (начат)
+### RUN-074 — MUT-013 baseline
+- Время: 2026-10-20T00:25:40.734Z · длительность 6.2s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-074.log` (sha256 4a4d562f1700e3c1)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-075 — MUT-013 mutant
+- Время: 2026-10-20T00:25:46.987Z · длительность 6.2s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-075.log` (sha256 ffe2ae540b87d342)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test domain_step_type_from_code ... FAILED
+thread 'domain_step_type_from_code' (19644) panicked at tests\domain_test.rs:223:5:
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+--- tail ---
+running 13 tests
+test domain_error_display ... ok
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... FAILED
+test domain_trajectory_meta_matches_real_fixture ... ok
+failures:
+---- domain_step_type_from_code stdout ----
+thread 'domain_step_type_from_code' (19644) panicked at tests\domain_test.rs:223:5:
+assertion `left == right` failed
+  left: Unknown(15)
+ right: ModelTurn
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    domain_step_type_from_code
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+```
+
+### RUN-076 — MUT-013 restored
+- Время: 2026-10-20T00:25:53.275Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-076.log` (sha256 8f366a3cf74cf65c)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-013 — итог: mut-b-from-code-15
+- HEAD: `11ccaa7`
+- blob: `3afd6ec6b257fa3872c5a6e61eac612daeb21867`
+- Файл: `src-tauri/src/domain/types.rs` (sha256: b2c3e5d88b220b7b016b6832ab5dcb8bfc950315bb3d0035c58379e7c72cbab2 · sha256 до/после: b2c3e5d88b22 / b2c3e5d88b22)
+- Мутация: `15 => StepType::ModelTurn,` → `16 => StepType::ModelTurn,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Прогоны: baseline RUN-074 (exit 0) · mutant RUN-075 (exit 101) · restored RUN-076 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 13 failed)**
+
+### MUT-014 — mut-c-unknown-branch (начат)
+### RUN-077 — MUT-014 baseline
+- Время: 2026-10-20T00:26:17.936Z · длительность 6.1s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-077.log` (sha256 45f518f46e9caf66)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-078 — MUT-014 mutant
+- Время: 2026-10-20T00:26:24.175Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-078.log` (sha256 13c851ece2841580)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test domain_step_type_from_code ... FAILED
+thread 'domain_step_type_from_code' (19960) panicked at tests\domain_test.rs:232:5:
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+--- tail ---
+running 13 tests
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_file_read_range_is_full ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_step_type_from_code ... FAILED
+test domain_trajectory_meta_matches_real_fixture ... ok
+failures:
+---- domain_step_type_from_code stdout ----
+thread 'domain_step_type_from_code' (19960) panicked at tests\domain_test.rs:232:5:
+assertion `left == right` failed
+  left: UserPrompt
+ right: Unknown(17)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    domain_step_type_from_code
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+```
+
+### RUN-079 — MUT-014 restored
+- Время: 2026-10-20T00:26:30.568Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-079.log` (sha256 385677f80ac6f318)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_error_display ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-014 — итог: mut-c-unknown-branch
+- HEAD: `11ccaa7`
+- blob: `3afd6ec6b257fa3872c5a6e61eac612daeb21867`
+- Файл: `src-tauri/src/domain/types.rs` (sha256: b2c3e5d88b220b7b016b6832ab5dcb8bfc950315bb3d0035c58379e7c72cbab2 · sha256 до/после: b2c3e5d88b22 / b2c3e5d88b22)
+- Мутация: `other => StepType::Unknown(other),` → `_ => StepType::UserPrompt,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Прогоны: baseline RUN-077 (exit 0) · mutant RUN-078 (exit 101) · restored RUN-079 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 13 failed)**
+
+### MUT-015 — mut-d-start-gt-end (начат)
+### RUN-080 — MUT-015 baseline
+- Время: 2026-10-20T00:26:45.801Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-080.log` (sha256 7f3e561a812dd548)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_error_display ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-081 — MUT-015 mutant
+- Время: 2026-10-20T00:26:52.192Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-081.log` (sha256 2a5262af518b5f57)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test domain_file_read_range_validation ... FAILED
+thread 'domain_file_read_range_validation' (12252) panicked at tests\domain_test.rs:246:5:
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+--- tail ---
+running 13 tests
+test domain_error_display ... ok
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... FAILED
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+failures:
+---- domain_file_read_range_validation stdout ----
+thread 'domain_file_read_range_validation' (12252) panicked at tests\domain_test.rs:246:5:
+assertion `left == right` failed
+  left: Err(InvalidRange { start_line: 1, end_line: 1, total_lines: 1 })
+ right: Ok(FileReadRange { start_line: 1, end_line: 1, total_lines: 1 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    domain_file_read_range_validation
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+```
+
+### RUN-082 — MUT-015 restored
+- Время: 2026-10-20T00:26:58.565Z · длительность 6.5s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-082.log` (sha256 4b0091d4574ff8f4)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-015 — итог: mut-d-start-gt-end
+- HEAD: `11ccaa7`
+- blob: `3afd6ec6b257fa3872c5a6e61eac612daeb21867`
+- Файл: `src-tauri/src/domain/types.rs` (sha256: b2c3e5d88b220b7b016b6832ab5dcb8bfc950315bb3d0035c58379e7c72cbab2 · sha256 до/после: b2c3e5d88b22 / b2c3e5d88b22)
+- Мутация: `start_line > end_line` → `start_line >= end_line`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Прогоны: baseline RUN-080 (exit 0) · mutant RUN-081 (exit 101) · restored RUN-082 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 13 failed)**
+
+### MUT-016 — mut-e-is-full-start-line (начат)
+### RUN-083 — MUT-016 baseline
+- Время: 2026-10-20T00:27:12.948Z · длительность 6.5s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-083.log` (sha256 d352db268a7e2587)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-084 — MUT-016 mutant
+- Время: 2026-10-20T00:27:19.579Z · длительность 7.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-084.log` (sha256 b1780545bb453321)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test domain_file_read_range_is_full ... FAILED
+thread 'domain_file_read_range_is_full' (1172) panicked at tests\domain_test.rs:306:5:
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+--- tail ---
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_error_display ... ok
+test domain_file_read_range_is_full ... FAILED
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+failures:
+---- domain_file_read_range_is_full stdout ----
+thread 'domain_file_read_range_is_full' (1172) panicked at tests\domain_test.rs:306:5:
+assertion failed: !offset.is_full()
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    domain_file_read_range_is_full
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+```
+
+### RUN-085 — MUT-016 restored
+- Время: 2026-10-20T00:27:26.943Z · длительность 6.6s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-085.log` (sha256 2797720b60a3cb18)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-016 — итог: mut-e-is-full-start-line
+- HEAD: `11ccaa7`
+- blob: `3afd6ec6b257fa3872c5a6e61eac612daeb21867`
+- Файл: `src-tauri/src/domain/types.rs` (sha256: b2c3e5d88b220b7b016b6832ab5dcb8bfc950315bb3d0035c58379e7c72cbab2 · sha256 до/после: b2c3e5d88b22 / b2c3e5d88b22)
+- Мутация: `self.start_line == 1 && self.end_line == self.total_lines` → `self.end_line == self.total_lines`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Прогоны: baseline RUN-083 (exit 0) · mutant RUN-084 (exit 101) · restored RUN-085 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 13 failed)**
+
+### MUT-017 — mut-f-end-gt-total (начат)
+### RUN-086 — MUT-017 baseline
+- Время: 2026-10-20T00:27:40.629Z · длительность 6.4s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-086.log` (sha256 bafb2b68b8d68931)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-087 — MUT-017 mutant
+- Время: 2026-10-20T00:27:47.067Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-087.log` (sha256 515de7262be6ce06)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test domain_file_read_range_is_full ... FAILED
+test domain_file_read_range_validation ... FAILED
+thread 'domain_file_read_range_is_full' (13808) panicked at tests\domain_test.rs:299:48:
+thread 'domain_file_read_range_validation' (26632) panicked at tests\domain_test.rs:246:5:
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+--- tail ---
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+failures:
+---- domain_file_read_range_is_full stdout ----
+thread 'domain_file_read_range_is_full' (13808) panicked at tests\domain_test.rs:299:48:
+called `Result::unwrap()` on an `Err` value: InvalidRange { start_line: 1, end_line: 154, total_lines: 154 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- domain_file_read_range_validation stdout ----
+thread 'domain_file_read_range_validation' (26632) panicked at tests\domain_test.rs:246:5:
+assertion `left == right` failed
+  left: Err(InvalidRange { start_line: 1, end_line: 1, total_lines: 1 })
+ right: Ok(FileReadRange { start_line: 1, end_line: 1, total_lines: 1 })
+failures:
+    domain_file_read_range_is_full
+    domain_file_read_range_validation
+test result: FAILED. 11 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+```
+
+### RUN-088 — MUT-017 restored
+- Время: 2026-10-20T00:27:53.455Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-088.log` (sha256 189c8f9825063c24)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-017 — итог: mut-f-end-gt-total
+- HEAD: `11ccaa7`
+- blob: `3afd6ec6b257fa3872c5a6e61eac612daeb21867`
+- Файл: `src-tauri/src/domain/types.rs` (sha256: b2c3e5d88b220b7b016b6832ab5dcb8bfc950315bb3d0035c58379e7c72cbab2 · sha256 до/после: b2c3e5d88b22 / b2c3e5d88b22)
+- Мутация: `end_line > total_lines` → `end_line >= total_lines`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Прогоны: baseline RUN-086 (exit 0) · mutant RUN-087 (exit 101) · restored RUN-088 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 13 failed)**
+
+### MUT-018 — mut-g-error-display-field (начат)
+### RUN-089 — MUT-018 baseline
+- Время: 2026-10-20T00:28:15.155Z · длительность 6.3s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-089.log` (sha256 91d656d890925482)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_error_display ... ok
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-090 — MUT-018 mutant
+- Время: 2026-10-20T00:28:21.542Z · длительность 7.2s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-090.log` (sha256 945315104ced7605)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test domain_error_display ... FAILED
+thread 'domain_error_display' (11296) panicked at tests\domain_test.rs:315:5:
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+--- tail ---
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... FAILED
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+failures:
+---- domain_error_display stdout ----
+thread 'domain_error_display' (11296) panicked at tests\domain_test.rs:315:5:
+assertion `left == right` failed
+  left: "missing required field on entity 'trajectory_meta'"
+ right: "missing required field 'cascade_id' on entity 'trajectory_meta'"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    domain_error_display
+test result: FAILED. 12 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test domain_test`
+```
+
+### RUN-091 — MUT-018 restored
+- Время: 2026-10-20T00:28:28.815Z · длительность 7.2s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-091.log` (sha256 ac284fea4e3d9584)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_error_display ... ok
+test domain_file_read_range_is_full ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-018 — итог: mut-g-error-display-field
+- HEAD: `11ccaa7`
+- blob: `79c612e6f28ab751c861c630d7816f478c5a0c25`
+- Файл: `src-tauri/src/domain/errors.rs` (sha256: ca4bee0c4e871b2c38d5ffdf6372bfb3199269a3521f7f2988d0078bab9c9e27 · sha256 до/после: ca4bee0c4e87 / ca4bee0c4e87)
+- Мутация: `field '{field}'` → `field`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Прогоны: baseline RUN-089 (exit 0) · mutant RUN-090 (exit 101) · restored RUN-091 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 13 failed)**
+
+### MUT-019 — mut-h-full-read-rename (начат)
+### RUN-092 — MUT-019 baseline
+- Время: 2026-10-20T00:28:44.439Z · длительность 6.2s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-092.log` (sha256 183d355b52aa583e)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### RUN-093 — MUT-019 mutant
+- Время: 2026-10-20T00:28:50.782Z · длительность 5.8s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-093.log` (sha256 a7f2c55e21ab68e5)
+
+```text
+error[E0599]: no variant, associated function, or constant named `FullRead` found for enum `FileCoverageStatus` in the current scope
+error: could not compile `antigravity-inspector` (test "domain_test") due to 1 previous error
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0599]: no variant, associated function, or constant named `FullRead` found for enum `FileCoverageStatus` in the current scope
+   --> tests\domain_test.rs:204:42
+    |
+204 |     assert_eq!(full, FileCoverageStatus::FullRead);
+    |                                          ^^^^^^^^ variant, associated function, or constant not found in `FileCoverageStatus`
+For more information about this error, try `rustc --explain E0599`.
+error: could not compile `antigravity-inspector` (test "domain_test") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+```
+
+### RUN-094 — MUT-019 restored
+- Время: 2026-10-20T00:28:56.727Z · длительность 6.6s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-094.log` (sha256 491b2d94c9e79c9f)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+--- tail ---
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 13 tests
+test domain_file_read_range_is_full ... ok
+test domain_error_display ... ok
+test domain_file_read_range_validation ... ok
+test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_analysis_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_tool_result_info ... ok
+test domain_golden_roundtrip_file_read_range ... ok
+test domain_golden_roundtrip_tool_call_info ... ok
+test domain_golden_roundtrip_decoded_step ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_step_type_from_code ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 13 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+```
+
+### MUT-019 — итог: mut-h-full-read-rename
+- HEAD: `11ccaa7`
+- blob: `1bc22ea05ac66f9d649f8a54012baae1017f03d4`
+- Файл: `src-tauri/src/domain/honesty.rs` (sha256: 2165679b402c1aaa8be963a8383c21dbe703a1278ea1d077d0484b3fbacbecd7 · sha256 до/после: 2165679b402c / 2165679b402c)
+- Мутация: `FullRead,` → `FullReadRenamed,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml domain` · режим: только код выхода
+- Прогоны: baseline RUN-092 (exit 0) · mutant RUN-093 (exit 101) · restored RUN-094 (exit 0)
+- **Вердикт: KILLED (по коду выхода, без разбора итога — убедись по логу, что упал именно тест)**
+
+### MUT-020 — mut-i-domain-ts-rename (начат)
+### RUN-095 — MUT-020 baseline
+- Время: 2026-10-20T00:29:14.043Z · длительность 1.8s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-095.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-096 — MUT-020 mutant
+- Время: 2026-10-20T00:29:15.931Z · длительность 1.8s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-096.log` (sha256 158939746942721f)
+
+```text
+tests/domain_contract.test.ts(20,11): error TS2741: Property 'trajectory_id_mutated' is missing in type '{ trajectory_id: string; cascade_id: string; trajectory_type: number; source: number; }' but required in type 'TrajectoryMeta'.
+tests/domain_contract.test.ts(34,17): error TS2339: Property 'trajectory_id' does not exist on type 'TrajectoryMeta'.
+```
+
+### RUN-097 — MUT-020 restored
+- Время: 2026-10-20T00:29:17.807Z · длительность 1.8s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-097.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### MUT-020 — итог: mut-i-domain-ts-rename
+- HEAD: `11ccaa7`
+- blob: `ef3ecc83d31af12d8b71bb9cdd93093a7a6782ca`
+- Файл: `src/types/domain.ts` (sha256: 3f22123538e64b521c653786d4ab1fa56ce5c1ca3ff7507fce9c46187af9cef8 · sha256 до/после: 3f22123538e6 / 3f22123538e6)
+- Мутация: `trajectory_id: string;` → `trajectory_id_mutated: string;`
+- Команда: `npx tsc --noEmit` · режим: только код выхода
+- Прогоны: baseline RUN-095 (exit 0) · mutant RUN-096 (exit 2) · restored RUN-097 (exit 0)
+- **Вердикт: KILLED (по коду выхода, без разбора итога — убедись по логу, что упал именно тест)**
+
+### MUT-021 — mut-k-domain-ts-type (начат)
+### RUN-098 — MUT-021 baseline
+- Время: 2026-10-20T00:29:25.423Z · длительность 1.8s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-098.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-099 — MUT-021 mutant
+- Время: 2026-10-20T00:29:27.331Z · длительность 1.8s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-099.log` (sha256 81d9a60fa7cea09a)
+
+```text
+tests/domain_contract.test.ts(21,11): error TS2322: Type '{ start_line: number; end_line: number; total_lines: number; }' is not assignable to type 'FileReadRange'.
+  Types of property 'start_line' are incompatible.
+    Type 'number' is not assignable to type 'string'.
+tests/domain_contract.test.ts(22,11): error TS2322: Type '{ start_line: number; end_line: number; total_lines: number; }' is not assignable to type 'FileReadRange'.
+  Types of property 'start_line' are incompatible.
+    Type 'number' is not assignable to type 'string'.
+```
+
+### RUN-100 — MUT-021 restored
+- Время: 2026-10-20T00:29:29.252Z · длительность 2.0s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-100.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### MUT-021 — итог: mut-k-domain-ts-type
+- HEAD: `11ccaa7`
+- blob: `ef3ecc83d31af12d8b71bb9cdd93093a7a6782ca`
+- Файл: `src/types/domain.ts` (sha256: 3f22123538e64b521c653786d4ab1fa56ce5c1ca3ff7507fce9c46187af9cef8 · sha256 до/после: 3f22123538e6 / 3f22123538e6)
+- Мутация: `start_line: number;` → `start_line: string;`
+- Команда: `npx tsc --noEmit` · режим: только код выхода
+- Прогоны: baseline RUN-098 (exit 0) · mutant RUN-099 (exit 2) · restored RUN-100 (exit 0)
+- **Вердикт: KILLED (по коду выхода, без разбора итога — убедись по логу, что упал именно тест)**
+
+### RUN-101 — capture UNIT_RESULTS.md
+- Время: 2026-10-20T00:29:42.593Z · длительность 1.7s
+- HEAD: `11ccaa7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-101.log` (sha256 b1417fe5aeb22fad)
+
+```text
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ tests/domain_contract.test.ts (5 tests) 7ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ Test Files  4 passed (4)
+      Tests  18 passed (18)
+   Start at  02:29:43
+   Duration  586ms (transform 187ms, setup 0ms, collect 340ms, tests 20ms, environment 1ms, prepare 626ms)
+```
+
