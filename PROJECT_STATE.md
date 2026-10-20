@@ -69,6 +69,7 @@
 - Тесты: 13 интеграционных тестов Rust (`src-tauri/tests/domain_test.rs`, коммит `11ccaa7`), включая сверку `TrajectoryMeta` с реальной корневой БД-фикстурой, roundtrip golden-JSON, валидацию диапазонов и `StepType::from_code`; 5 тестов TypeScript Vitest (`tests/domain_contract.test.ts`, коммит `11ccaa7`); проверка типов `npx tsc --noEmit` (коммит `11ccaa7`).
 - Чувствительность тестов подтверждена мутациями на коммите `11ccaa7`: 10 мутаций KILLED (`MUT-012`–`MUT-021`).
 - Общий сьют проекта: 18 Vitest тестов (`artifacts/test-evidence/UNIT_RESULTS.md`, RUN-101) + 21 Rust тест (8 fixture + 13 domain).
+- Тесты Шага 0.2 заменены внешним верификатором (14 Rust-тестов, TS-контракт без as-приведений); известный пробел TD-02: verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -111,6 +112,7 @@
 |---|---|---|---|---|
 | TD-00 | infra | Использование временного npm test-скрипта до инициализации Tauri v2 | Ожидал каркаса Шага 0.1 | Погашен в Шаге 0.1 (Tauri v2 + Vitest настроены) |
 | TD-01 | infra | count_tests.mjs --check сравнивает свидетельства с HEAD, а не с последним кодовым коммитом: после любого коммита свидетельств возвращает NOT OK, провоцируя служебные коммиты | не блокирует verify_task; скрипты приёмки меняются только по явной команде пользователя | count_tests сравнивает с последним коммитом, меняющим код, а не с HEAD |
+| TD-02 | infra/test | verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**) | Исторический дизайн verify_task | Добавить поддержку cargo test и src-tauri в verify_task.mjs |
 
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (коммит `11ccaa7`).
