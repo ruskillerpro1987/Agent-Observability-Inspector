@@ -3159,3 +3159,22 @@ tests/domain_contract.test.ts(22,11): error TS2322: Type '{ start_line: number; 
    Duration  586ms (transform 187ms, setup 0ms, collect 340ms, tests 20ms, environment 1ms, prepare 626ms)
 ```
 
+### RUN-102 — step-0.2 verify
+- Время: 2026-10-20T00:30:40.470Z · длительность 0.8s
+- HEAD: `be46e72` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 422f1ee --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-102.log` (sha256 24aef03bd1e3b506)
+
+```text
+Задача 422f1ee..be46e72 · последний коммит с кодом 11ccaa7 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-101 на 11ccaa7: 18 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-101 на 11ccaa7: 18 passed, 0 failed
+✔ Мутации [src/types/domain.ts]: MUT-020, MUT-021 KILLED на 11ccaa7
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 101
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
