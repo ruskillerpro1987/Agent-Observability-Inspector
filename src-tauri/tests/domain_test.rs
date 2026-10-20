@@ -336,3 +336,16 @@ fn domain_error_display() {
         "unknown enum value 'BadStatus' for enum 'AnalysisStatus'"
     );
 }
+
+#[test]
+fn domain_golden_roundtrip_tool_result_info_view_file() {
+    // Реальный результат view_file (шаг 50, call_3184980): exit_code = null, file_range = 1..4 из 8.
+    let golden = load_golden();
+    let expected = &golden["tool_result_info_view_file"];
+    let parsed: ToolResultInfo = serde_json::from_value(expected.clone()).expect("parse");
+    assert_eq!(parsed.exit_code, None);
+    assert_eq!(parsed.file_range, Some(FileReadRange::new(1, 4, 8).unwrap()));
+    let serialized = serde_json::to_value(&parsed).expect("serialize");
+    assert_eq!(serialized, *expected);
+    assert!(serialized.as_object().unwrap().contains_key("exit_code"));
+}

@@ -5,19 +5,14 @@ export interface TrajectoryMeta {
   source: number;
 }
 
-export type StepType =
-  | 'UserPrompt'
-  | 'ModelTurn'
-  | 'ToolResult'
-  | 'IncomingMessage'
-  | { Unknown: number };
-
-export const STEP_TYPE_VARIANTS: readonly string[] = [
+export const STEP_TYPE_VARIANTS = [
   'UserPrompt',
   'ModelTurn',
   'ToolResult',
   'IncomingMessage',
 ] as const;
+
+export type StepType = (typeof STEP_TYPE_VARIANTS)[number] | { Unknown: number };
 
 export interface FileReadRange {
   start_line: number;
@@ -51,19 +46,8 @@ export interface DecodedStep {
   tool_result: ToolResultInfo | null;
 }
 
-export type AnalysisStatus = 'Verified' | 'Skipped' | 'Unavailable' | 'Failed';
+export const ANALYSIS_STATUS_VARIANTS = ['Verified', 'Skipped', 'Unavailable', 'Failed'] as const;
+export type AnalysisStatus = (typeof ANALYSIS_STATUS_VARIANTS)[number];
 
-export const ANALYSIS_STATUS_VARIANTS: readonly AnalysisStatus[] = [
-  'Verified',
-  'Skipped',
-  'Unavailable',
-  'Failed',
-] as const;
-
-export type FileCoverageStatus = 'FullRead' | 'PartialRead' | 'NeverOpened';
-
-export const FILE_COVERAGE_STATUS_VARIANTS: readonly FileCoverageStatus[] = [
-  'FullRead',
-  'PartialRead',
-  'NeverOpened',
-] as const;
+export const FILE_COVERAGE_STATUS_VARIANTS = ['FullRead', 'PartialRead', 'NeverOpened'] as const;
+export type FileCoverageStatus = (typeof FILE_COVERAGE_STATUS_VARIANTS)[number];

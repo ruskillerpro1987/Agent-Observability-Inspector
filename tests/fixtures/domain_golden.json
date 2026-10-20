@@ -57,5 +57,17 @@
   "analysis_status_failed": "Failed",
   "file_coverage_status_full_read": "FullRead",
   "file_coverage_status_partial_read": "PartialRead",
-  "file_coverage_status_never_opened": "NeverOpened"
+  "file_coverage_status_never_opened": "NeverOpened",
+  "tool_result_info_view_file": {
+    "call_id": "call_3184980",
+    "tool_name": "view_file",
+    "status": 3,
+    "text": "File Path: `file:///f:/AI/Antigravity/package.json`\nTotal Lines: 8\nTotal Bytes: 143\nShowing lines 1 to 4",
+    "exit_code": null,
+    "file_range": {
+      "start_line": 1,
+      "end_line": 4,
+      "total_lines": 8
+    }
+  }
 }
