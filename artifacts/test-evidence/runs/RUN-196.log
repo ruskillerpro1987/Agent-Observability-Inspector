@@ -1,0 +1,40 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.test.tsx (10 tests | 1 failed) 198ms
+   ✓ App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status" 19ms
+   ✓ App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет 86ms
+   ✓ App and IPC bridge (Step 0.3) > T3: invoke резолвится golden.system_status: виден точный текст EmptyState, нет ни одного listitem, нет текста «Demo/Демо», нет role="alert" 12ms
+   ✓ App and IPC bridge (Step 0.3) > T4: invoke резолвится { app_version: "0.1.0", session_count: 2 }: виден «Сессий обнаружено: 2», текста EmptyState нет 5ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 8ms
+   ✓ App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 7ms
+   ✓ App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 1ms
+   ✓ App and IPC bridge (Step 0.3) > T9: граница: session_count = 1 показывает «Сессий обнаружено: 1», а не EmptyState 3ms
+   × App and IPC bridge (Step 0.3) > T10: после ответа (успех и ошибка) invoke остаётся вызванным ровно один раз (нет повторных запросов к бэкенду) 56ms
+     → expected "spy" to be called 1 times, but got 237 times
+   ✓ App and IPC bridge (Step 0.3) > T8: проверка типов без as-приведений 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T10: после ответа (успех и ошибка) invoke остаётся вызванным ровно один раз (нет повторных запросов к бэкенду)
+AssertionError: expected "spy" to be called 1 times, but got 237 times
+ ❯ src/App.test.tsx:125:20
+    123|     );
+    124|     await new Promise((resolve) => setTimeout(resolve, 50));
+    125|     expect(invoke).toHaveBeenCalledTimes(1);
+       |                    ^
+    126|     ok.unmount();
+    127| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  06:56:52
+   Duration  1.61s (transform 60ms, setup 0ms, collect 216ms, tests 198ms, environment 852ms, prepare 114ms)
+
