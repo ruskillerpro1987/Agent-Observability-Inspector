@@ -1,0 +1,9 @@
+{
+  "system_status": {
+    "app_version": "0.1.0",
+    "session_count": 0
+  },
+  "ipc_error": {
+    "message": "missing required field 'cascade_id' on entity 'trajectory_meta'"
+  }
+}
