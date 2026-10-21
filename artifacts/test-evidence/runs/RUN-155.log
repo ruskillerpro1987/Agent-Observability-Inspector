@@ -1,0 +1,59 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.72s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+test ipc_app_version_matches_cargo_toml ... FAILED
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+
+failures:
+
+---- ipc_get_system_status_reports_zero_sessions stdout ----
+
+thread 'ipc_get_system_status_reports_zero_sessions' (22816) panicked at tests\ipc_test.rs:64:5:
+assertion `left == right` failed
+  left: "0.0.0"
+ right: "0.1.0"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- ipc_app_version_matches_cargo_toml stdout ----
+
+thread 'ipc_app_version_matches_cargo_toml' (3064) panicked at tests\ipc_test.rs:55:5:
+assertion `left == right` failed
+  left: "0.0.0"
+ right: "0.1.0"
+
+
+failures:
+    ipc_app_version_matches_cargo_toml
+    ipc_get_system_status_reports_zero_sessions
+
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test ipc_test`

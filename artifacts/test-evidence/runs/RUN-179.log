@@ -1,0 +1,126 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.test.tsx (8 tests | 1 failed) 172ms
+   ✓ App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status" 18ms
+   × App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет 100ms
+     → Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="container"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Agent Observability Inspector":
+  <h1 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div>
+        Загрузка…
+      </div>
+    </main>
+  </div>
+</body>
+   ✓ App and IPC bridge (Step 0.3) > T3: invoke резолвится golden.system_status: виден точный текст EmptyState, нет ни одного listitem, нет текста «Demo/Демо», нет role="alert" 11ms
+   ✓ App and IPC bridge (Step 0.3) > T4: invoke резолвится { app_version: "0.1.0", session_count: 2 }: виден «Сессий обнаружено: 2», текста EmptyState нет 5ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 20ms
+   ✓ App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 15ms
+   ✓ App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 1ms
+   ✓ App and IPC bridge (Step 0.3) > T8: проверка типов без as-приведений 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет
+TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="container"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Agent Observability Inspector":
+  <h1 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div>
+        Загрузка…
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:30:29
+     28|     vi.mocked(invoke).mockReturnValue(new Promise(() => {}));
+     29|     render(<App />);
+     30|     const statusEl = screen.getByRole('status');
+       |                             ^
+     31|     expect(statusEl.textContent).toBe('Загрузка…');
+     32|     expect(screen.queryByRole('alert')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:42:29
+   Duration  1.48s (transform 52ms, setup 0ms, collect 196ms, tests 172ms, environment 795ms, prepare 109ms)
+

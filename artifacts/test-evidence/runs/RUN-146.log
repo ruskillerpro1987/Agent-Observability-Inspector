@@ -1,0 +1,64 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.test.tsx (8 tests | 1 failed) 167ms
+   × App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status" 27ms
+     → expected "spy" to be called with arguments: [ 'get_system_status' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "get_system_status",
++   "get_status",
+  ]
+
+
+Number of calls: 1
+
+   ✓ App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет 90ms
+   ✓ App and IPC bridge (Step 0.3) > T3: invoke резолвится golden.system_status: виден точный текст EmptyState, нет ни одного listitem, нет текста «Demo/Демо», нет role="alert" 15ms
+   ✓ App and IPC bridge (Step 0.3) > T4: invoke резолвится { app_version: "0.1.0", session_count: 2 }: виден «Сессий обнаружено: 2», текста EmptyState нет 8ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 8ms
+   ✓ App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 16ms
+   ✓ App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 1ms
+   ✓ App and IPC bridge (Step 0.3) > T8: проверка типов без as-приведений 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status"
+AssertionError: expected "spy" to be called with arguments: [ 'get_system_status' ]
+
+Received: 
+
+  1st spy call:
+
+  [
+-   "get_system_status",
++   "get_status",
+  ]
+
+
+Number of calls: 1
+
+ ❯ src/App.test.tsx:24:20
+     22|     render(<App />);
+     23|     expect(invoke).toHaveBeenCalledTimes(1);
+     24|     expect(invoke).toHaveBeenCalledWith('get_system_status');
+       |                    ^
+     25|   });
+     26| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:37:54
+   Duration  1.52s (transform 55ms, setup 0ms, collect 194ms, tests 167ms, environment 793ms, prepare 123ms)
+

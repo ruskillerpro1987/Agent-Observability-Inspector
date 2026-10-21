@@ -3779,3 +3779,2069 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; fini
 TASK DONE
 ```
 
+### RUN-127 — step-0.3-ipc-shell
+- Время: 2026-10-21T04:33:31.997Z · длительность 4.4s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npx tsc --noEmit && npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-127.log` (sha256 20dfd2e69d077692)
+
+```text
+   × App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет 89ms
+   × App and IPC bridge (Step 0.3) > T4: invoke резолвится { app_version: "0.1.0", session_count: 2 }: виден «Сессий обнаружено: 2», текста EmptyState нет 11ms
+   × App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 18ms
+   × App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 7ms
+AssertionError: expected <div></div> to be null
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют
+AssertionError: expected 'Ошибка бэкенда: missing required fiel…' to be 'Ошибка бэкенда: raw error from rust' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+--- tail ---
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:70:19
+     68|       "Ошибка бэкенда: missing required field 'cascade_id' on entity '…
+     69|     );
+     70|     expect(screen.queryByRole('status')).toBeNull();
+       |                   ^
+     71|     expect(
+     72|       screen.queryByText(
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом
+AssertionError: expected 'Ошибка бэкенда: missing required fiel…' to be 'Ошибка бэкенда: raw error from rust' // Object.is equality
+Expected: "Ошибка бэкенда: raw error from rust"
+Received: "Ошибка бэкенда: missing required field 'cascade_id' on entity 'trajectory_meta'"
+ ❯ src/App.test.tsx:82:33
+     80|     render(<App />);
+     81|     const alertEl = await screen.findByRole('alert');
+     82|     expect(alertEl.textContent).toBe('Ошибка бэкенда: raw error from r…
+       |                                 ^
+     83|     expect(screen.queryByRole('status')).toBeNull();
+     84|     expect(
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  06:33:34
+   Duration  1.58s (transform 73ms, setup 0ms, collect 214ms, tests 156ms, environment 835ms, prepare 146ms)
+```
+
+### RUN-128 — step-0.3-ipc-shell
+- Время: 2026-10-21T04:33:46.514Z · длительность 4.2s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npx tsc --noEmit && npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-128.log` (sha256 4f81851d6cee82e6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 162ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:33:49
+   Duration  1.48s (transform 55ms, setup 0ms, collect 191ms, tests 162ms, environment 799ms, prepare 104ms)
+```
+
+### RUN-129 — step-0.3-vitest-all
+- Время: 2026-10-21T04:33:55.373Z · длительность 2.6s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-129.log` (sha256 d2e973c54828240c)
+
+```text
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/domain_contract.test.ts (3 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 7ms
+ ✓ src/App.test.tsx (8 tests) 151ms
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  06:33:56
+   Duration  1.59s (transform 173ms, setup 0ms, collect 489ms, tests 167ms, environment 902ms, prepare 735ms)
+```
+
+### RUN-130 — step-0.3-cargo-ipc
+- Время: 2026-10-21T04:34:03.894Z · длительность 6.3s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-130.log` (sha256 f2d364d95d85787a)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.20s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-131 — step-0.3-cargo-all
+- Время: 2026-10-21T04:34:15.296Z · длительность 6.5s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-131.log` (sha256 b8bcc973933f5e90)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 8 tests
+test fixture_directory_contains_exactly_the_expected_databases ... ok
+test real_session_sample_is_byte_identical_to_root_fixture ... ok
+test subagent_research_git_fixture_is_intact ... ok
+test subagent_image_generator_fixture_is_intact ... ok
+test subagent_research_root_dir_fixture_is_intact ... ok
+test subagent_test_reader_fixture_is_intact ... ok
+test root_session_fixture_is_intact ... ok
+test subagent_self_fixture_is_intact ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-132 — step-0.3-cargo-check
+- Время: 2026-10-21T04:34:25.914Z · длительность 1.0s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo check --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-132.log` (sha256 3693eb43107c29ea)
+
+```text
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.90s
+```
+
+### MUT-028 — ipc-app-version (начат)
+### RUN-133 — MUT-028 baseline
+- Время: 2026-10-21T04:35:18.227Z · длительность 6.3s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-133.log` (sha256 8e9ce5621ce8b668)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.11s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-134 — MUT-028 mutant
+- Время: 2026-10-21T04:35:24.587Z · длительность 6.3s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-134.log` (sha256 00ce41c4cc0b3882)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+test ipc_app_version_matches_cargo_toml ... FAILED
+thread 'ipc_get_system_status_reports_zero_sessions' (23460) panicked at tests\ipc_test.rs:64:5:
+thread 'ipc_app_version_matches_cargo_toml' (23096) panicked at tests\ipc_test.rs:55:5:
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+test ipc_app_version_matches_cargo_toml ... FAILED
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+failures:
+---- ipc_get_system_status_reports_zero_sessions stdout ----
+thread 'ipc_get_system_status_reports_zero_sessions' (23460) panicked at tests\ipc_test.rs:64:5:
+assertion `left == right` failed
+  left: "0.0.0"
+ right: "0.1.0"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- ipc_app_version_matches_cargo_toml stdout ----
+thread 'ipc_app_version_matches_cargo_toml' (23096) panicked at tests\ipc_test.rs:55:5:
+assertion `left == right` failed
+  left: "0.0.0"
+ right: "0.1.0"
+failures:
+    ipc_app_version_matches_cargo_toml
+    ipc_get_system_status_reports_zero_sessions
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-135 — MUT-028 restored
+- Время: 2026-10-21T04:35:30.987Z · длительность 6.4s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-135.log` (sha256 f2c92112bdc05564)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.29s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-028 — итог: ipc-app-version
+- HEAD: `6ea95c6`
+- blob: `HEAD:src-tauri/src/interfaces/ipc_commands.rs`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `env!("CARGO_PKG_VERSION").to_string()` → `"0.0.0".to_string()`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-133 (exit 0) · mutant RUN-134 (exit 101) · restored RUN-135 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 4 failed)**
+
+### MUT-029 — ipc-session-count (начат)
+### RUN-136 — MUT-029 baseline
+- Время: 2026-10-21T04:35:55.091Z · длительность 6.8s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-136.log` (sha256 73fa5399be77c576)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.67s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-137 — MUT-029 mutant
+- Время: 2026-10-21T04:36:02.006Z · длительность 7.2s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-137.log` (sha256 a936a65723eb52f0)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+thread 'ipc_get_system_status_reports_zero_sessions' (23644) panicked at tests\ipc_test.rs:63:5:
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+failures:
+---- ipc_get_system_status_reports_zero_sessions stdout ----
+thread 'ipc_get_system_status_reports_zero_sessions' (23644) panicked at tests\ipc_test.rs:63:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    ipc_get_system_status_reports_zero_sessions
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-138 — MUT-029 restored
+- Время: 2026-10-21T04:36:09.285Z · длительность 6.8s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-138.log` (sha256 b308bef3f8919d06)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.68s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-029 — итог: ipc-session-count
+- HEAD: `6ea95c6`
+- blob: `HEAD:src-tauri/src/interfaces/ipc_commands.rs`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `session_count: 0` → `session_count: 1`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-136 (exit 0) · mutant RUN-137 (exit 101) · restored RUN-138 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-030 — ipc-rename-field-count (начат)
+### RUN-139 — MUT-030 baseline
+- Время: 2026-10-21T04:36:57.311Z · длительность 6.2s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-139.log` (sha256 2cf6fab5ac3bc613)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.07s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-140 — MUT-030 mutant
+- Время: 2026-10-21T04:37:03.598Z · длительность 7.0s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-140.log` (sha256 08b53a2386b25c98)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_system_status_golden_roundtrip ... FAILED
+thread 'ipc_system_status_golden_roundtrip' (16480) panicked at tests\ipc_test.rs:26:73:
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... FAILED
+failures:
+---- ipc_system_status_golden_roundtrip stdout ----
+thread 'ipc_system_status_golden_roundtrip' (16480) panicked at tests\ipc_test.rs:26:73:
+parse SystemStatus: Error("missing field `count`", line: 0, column: 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    ipc_system_status_golden_roundtrip
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-141 — MUT-030 restored
+- Время: 2026-10-21T04:37:10.666Z · длительность 7.0s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-141.log` (sha256 d39857e7379d2687)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.82s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-030 — итог: ipc-rename-field-count
+- HEAD: `6ea95c6`
+- blob: `HEAD:src-tauri/src/interfaces/ipc_commands.rs`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `    pub session_count: u64,` → `    #[serde(rename = "count")]
+    pub session_count: u64,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-139 (exit 0) · mutant RUN-140 (exit 101) · restored RUN-141 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-031 — ipc-error-internal (начат)
+### RUN-142 — MUT-031 baseline
+- Время: 2026-10-21T04:37:22.899Z · длительность 6.2s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-142.log` (sha256 1415f8ed69127e65)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.04s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-143 — MUT-031 mutant
+- Время: 2026-10-21T04:37:29.147Z · длительность 6.9s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-143.log` (sha256 868e0d24f0faefaf)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_error_preserves_domain_error_display ... FAILED
+thread 'ipc_error_preserves_domain_error_display' (23168) panicked at tests\ipc_test.rs:74:5:
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_error_preserves_domain_error_display ... FAILED
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_system_status_golden_roundtrip ... ok
+failures:
+---- ipc_error_preserves_domain_error_display stdout ----
+thread 'ipc_error_preserves_domain_error_display' (23168) panicked at tests\ipc_test.rs:74:5:
+assertion `left == right` failed
+  left: "Internal Error"
+ right: "missing required field 'cascade_id' on entity 'trajectory_meta'"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    ipc_error_preserves_domain_error_display
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-144 — MUT-031 restored
+- Время: 2026-10-21T04:37:36.120Z · длительность 6.8s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-144.log` (sha256 73fa5399be77c576)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.67s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-031 — итог: ipc-error-internal
+- HEAD: `6ea95c6`
+- blob: `HEAD:src-tauri/src/interfaces/ipc_commands.rs`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `message: err.to_string(),` → `message: "Internal Error".to_string(),`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-142 (exit 0) · mutant RUN-143 (exit 101) · restored RUN-144 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-032 — ipcClient-cmd-rename (начат)
+### RUN-145 — MUT-032 baseline
+- Время: 2026-10-21T04:37:51.105Z · длительность 2.5s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-145.log` (sha256 88d832ccd736f60f)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 160ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:37:51
+   Duration  1.51s (transform 59ms, setup 0ms, collect 200ms, tests 160ms, environment 807ms, prepare 127ms)
+```
+
+### RUN-146 — MUT-032 mutant
+- Время: 2026-10-21T04:37:53.661Z · длительность 2.5s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-146.log` (sha256 5fcb7f89224048fb)
+
+```text
+   × App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status" 27ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 8ms
+AssertionError: expected "spy" to be called with arguments: [ 'get_system_status' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+   ✓ App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 16ms
+   ✓ App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 1ms
+   ✓ App and IPC bridge (Step 0.3) > T8: проверка типов без as-приведений 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status"
+AssertionError: expected "spy" to be called with arguments: [ 'get_system_status' ]
+Received: 
+  1st spy call:
+  [
+-   "get_system_status",
++   "get_status",
+  ]
+Number of calls: 1
+ ❯ src/App.test.tsx:24:20
+     22|     render(<App />);
+     23|     expect(invoke).toHaveBeenCalledTimes(1);
+     24|     expect(invoke).toHaveBeenCalledWith('get_system_status');
+       |                    ^
+     25|   });
+     26| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:37:54
+   Duration  1.52s (transform 55ms, setup 0ms, collect 194ms, tests 167ms, environment 793ms, prepare 123ms)
+```
+
+### RUN-147 — MUT-032 restored
+- Время: 2026-10-21T04:37:56.239Z · длительность 2.4s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-147.log` (sha256 072c16f96ee93681)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 145ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:37:57
+   Duration  1.49s (transform 54ms, setup 0ms, collect 193ms, tests 145ms, environment 813ms, prepare 124ms)
+```
+
+### MUT-032 — итог: ipcClient-cmd-rename
+- HEAD: `6ea95c6`
+- blob: `HEAD:src/services/ipcClient.ts`
+- Файл: `src/services/ipcClient.ts` (sha256: d37787b844642dd427c1bcc75459a03cb4c9790b5f708436336dda63ef12675b · sha256 до/после: d37787b84464 / d37787b84464)
+- Мутация: `'get_system_status'` → `'get_status'`
+- Команда: `npm test -- --run src/App.test.tsx`
+- Прогоны: baseline RUN-145 (exit 0) · mutant RUN-146 (exit 1) · restored RUN-147 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-033 — ipcClient-swallow-error (начат)
+### RUN-148 — MUT-033 baseline
+- Время: 2026-10-21T04:38:06.854Z · длительность 2.4s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-148.log` (sha256 464e4c877c98482c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 155ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:38:07
+   Duration  1.48s (transform 54ms, setup 0ms, collect 191ms, tests 155ms, environment 793ms, prepare 114ms)
+```
+
+### RUN-149 — MUT-033 mutant
+- Время: 2026-10-21T04:38:09.372Z · длительность 4.5s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-149.log` (sha256 0581136cb0895331)
+
+```text
+   × App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 1018ms
+   × App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 1002ms
+   × App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 5ms
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют
+AssertionError: promise resolved "{ app_version: '0.1.0', …(1) }" instead of rejecting
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+--- tail ---
+     83|     expect(alertEl.textContent).toBe('Ошибка бэкенда: raw error from r…
+     84|     expect(screen.queryByRole('status')).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message})
+AssertionError: promise resolved "{ app_version: '0.1.0', …(1) }" instead of rejecting
+- Expected
++ Received
+- Error {
+-   "message": "rejected promise",
++ {
++   "app_version": "0.1.0",
++   "session_count": 0,
+  }
+ ❯ src/App.test.tsx:98:35
+     96| 
+     97|     vi.mocked(invoke).mockRejectedValueOnce('raw error from rust');
+     98|     await expect(getSystemStatus()).rejects.toThrow('raw error from ru…
+       |                                   ^
+     99| 
+    100|     vi.mocked(invoke).mockRejectedValueOnce(golden.ipc_error);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  06:38:10
+   Duration  3.51s (transform 61ms, setup 0ms, collect 202ms, tests 2.15s, environment 812ms, prepare 127ms)
+```
+
+### RUN-150 — MUT-033 restored
+- Время: 2026-10-21T04:38:13.975Z · длительность 2.4s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-150.log` (sha256 0ade80cd5fc70e90)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 160ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:38:14
+   Duration  1.47s (transform 53ms, setup 0ms, collect 201ms, tests 160ms, environment 788ms, prepare 105ms)
+```
+
+### MUT-033 — итог: ipcClient-swallow-error
+- HEAD: `6ea95c6`
+- blob: `HEAD:src/services/ipcClient.ts`
+- Файл: `src/services/ipcClient.ts` (sha256: d37787b844642dd427c1bcc75459a03cb4c9790b5f708436336dda63ef12675b · sha256 до/после: d37787b84464 / d37787b84464)
+- Мутация: `  } catch (err: unknown) {
+    if (typeof err === 'string') {
+      throw new Error(err);
+    }
+    if (
+      err !== null &&
+      typeof err === 'object' &&
+      'message' in err &&
+      typeof (err as { message: unknown }).message === 'string'
+    ) {
+      throw new Error((err as { message: string }).message);
+    }
+    if (err instanceof Error) {
+      throw err;
+    }
+    throw new Error( …` → `  } catch (_err: unknown) {
+    return { app_version: '0.1.0', session_count: 0 };
+  }`
+- Команда: `npm test -- --run src/App.test.tsx`
+- Прогоны: baseline RUN-148 (exit 0) · mutant RUN-149 (exit 1) · restored RUN-150 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 8 failed)**
+
+### MUT-034 — ipcClient-type-mismatch (начат)
+### RUN-151 — MUT-034 baseline
+- Время: 2026-10-21T04:38:37.636Z · длительность 1.8s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-151.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-152 — MUT-034 mutant
+- Время: 2026-10-21T04:38:39.486Z · длительность 1.9s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npx tsc --noEmit`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-152.log` (sha256 a5370e6d5cd38888)
+
+```text
+src/App.test.tsx(107,11): error TS2322: Type '{ app_version: string; session_count: number; }' is not assignable to type 'SystemStatus'.
+  Types of property 'session_count' are incompatible.
+    Type 'number' is not assignable to type 'string'.
+src/App.tsx(51,36): error TS2367: This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
+src/App.tsx(52,36): error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.
+```
+
+### RUN-153 — MUT-034 restored
+- Время: 2026-10-21T04:38:41.510Z · длительность 1.8s
+- HEAD: `6ea95c6` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 3
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-153.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### MUT-034 — итог: ipcClient-type-mismatch
+- HEAD: `6ea95c6`
+- blob: `HEAD:src/services/ipcClient.ts`
+- Файл: `src/services/ipcClient.ts` (sha256: d37787b844642dd427c1bcc75459a03cb4c9790b5f708436336dda63ef12675b · sha256 до/после: d37787b84464 / d37787b84464)
+- Мутация: `session_count: number;` → `session_count: string;`
+- Команда: `npx tsc --noEmit` · режим: только код выхода
+- Прогоны: baseline RUN-151 (exit 0) · mutant RUN-152 (exit 2) · restored RUN-153 (exit 0)
+- **Вердикт: KILLED (по коду выхода, без разбора итога — убедись по логу, что упал именно тест)**
+
+### MUT-035 — ipc-app-version (начат)
+### RUN-154 — MUT-035 baseline
+- Время: 2026-10-21T04:39:40.414Z · длительность 7.4s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-154.log` (sha256 5dba70ae36ca1beb)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.24s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-155 — MUT-035 mutant
+- Время: 2026-10-21T04:39:47.887Z · длительность 8.9s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-155.log` (sha256 78bdc1733881bdea)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+test ipc_app_version_matches_cargo_toml ... FAILED
+thread 'ipc_get_system_status_reports_zero_sessions' (22816) panicked at tests\ipc_test.rs:64:5:
+thread 'ipc_app_version_matches_cargo_toml' (3064) panicked at tests\ipc_test.rs:55:5:
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+test ipc_app_version_matches_cargo_toml ... FAILED
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+failures:
+---- ipc_get_system_status_reports_zero_sessions stdout ----
+thread 'ipc_get_system_status_reports_zero_sessions' (22816) panicked at tests\ipc_test.rs:64:5:
+assertion `left == right` failed
+  left: "0.0.0"
+ right: "0.1.0"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- ipc_app_version_matches_cargo_toml stdout ----
+thread 'ipc_app_version_matches_cargo_toml' (3064) panicked at tests\ipc_test.rs:55:5:
+assertion `left == right` failed
+  left: "0.0.0"
+ right: "0.1.0"
+failures:
+    ipc_app_version_matches_cargo_toml
+    ipc_get_system_status_reports_zero_sessions
+test result: FAILED. 2 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-156 — MUT-035 restored
+- Время: 2026-10-21T04:39:56.862Z · длительность 7.7s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-156.log` (sha256 e0fddd181dd49587)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.57s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-035 — итог: ipc-app-version
+- HEAD: `e4bbda8`
+- blob: `3e0927e27c891fb5b456528db928a0c4f7f57904`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `env!("CARGO_PKG_VERSION").to_string()` → `"0.0.0".to_string()`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-154 (exit 0) · mutant RUN-155 (exit 101) · restored RUN-156 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 4 failed)**
+
+### MUT-036 — ipc-session-count (начат)
+### RUN-157 — MUT-036 baseline
+- Время: 2026-10-21T04:40:09.252Z · длительность 6.3s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-157.log` (sha256 27cb462191acf139)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.14s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-158 — MUT-036 mutant
+- Время: 2026-10-21T04:40:15.610Z · длительность 6.3s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-158.log` (sha256 49f82130cb7f8122)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+thread 'ipc_get_system_status_reports_zero_sessions' (12924) panicked at tests\ipc_test.rs:63:5:
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... FAILED
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+failures:
+---- ipc_get_system_status_reports_zero_sessions stdout ----
+thread 'ipc_get_system_status_reports_zero_sessions' (12924) panicked at tests\ipc_test.rs:63:5:
+assertion `left == right` failed
+  left: 1
+ right: 0
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    ipc_get_system_status_reports_zero_sessions
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-159 — MUT-036 restored
+- Время: 2026-10-21T04:40:22.020Z · длительность 6.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-159.log` (sha256 f2b30795a0acb8d7)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.37s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-036 — итог: ipc-session-count
+- HEAD: `e4bbda8`
+- blob: `3e0927e27c891fb5b456528db928a0c4f7f57904`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `session_count: 0` → `session_count: 1`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-157 (exit 0) · mutant RUN-158 (exit 101) · restored RUN-159 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-037 — ipc-rename-field-count (начат)
+### RUN-160 — MUT-037 baseline
+- Время: 2026-10-21T04:40:33.226Z · длительность 6.8s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-160.log` (sha256 90b4894ac7335336)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.69s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-161 — MUT-037 mutant
+- Время: 2026-10-21T04:40:40.152Z · длительность 7.0s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-161.log` (sha256 9afec8621a2a67f0)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_system_status_golden_roundtrip ... FAILED
+thread 'ipc_system_status_golden_roundtrip' (10212) panicked at tests\ipc_test.rs:26:73:
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... FAILED
+failures:
+---- ipc_system_status_golden_roundtrip stdout ----
+thread 'ipc_system_status_golden_roundtrip' (10212) panicked at tests\ipc_test.rs:26:73:
+parse SystemStatus: Error("missing field `count`", line: 0, column: 0)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    ipc_system_status_golden_roundtrip
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-162 — MUT-037 restored
+- Время: 2026-10-21T04:40:47.235Z · длительность 7.0s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-162.log` (sha256 b62055ebbc018467)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.85s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-037 — итог: ipc-rename-field-count
+- HEAD: `e4bbda8`
+- blob: `3e0927e27c891fb5b456528db928a0c4f7f57904`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `    pub session_count: u64,` → `    #[serde(rename = "count")]
+    pub session_count: u64,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-160 (exit 0) · mutant RUN-161 (exit 101) · restored RUN-162 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-038 — ipc-error-internal (начат)
+### RUN-163 — MUT-038 baseline
+- Время: 2026-10-21T04:40:58.724Z · длительность 7.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-163.log` (sha256 6aefb876d26575f4)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.36s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-164 — MUT-038 mutant
+- Время: 2026-10-21T04:41:06.308Z · длительность 7.9s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-164.log` (sha256 4452e3662ca921f8)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test ipc_error_preserves_domain_error_display ... FAILED
+thread 'ipc_error_preserves_domain_error_display' (12592) panicked at tests\ipc_test.rs:74:5:
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+--- tail ---
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_error_preserves_domain_error_display ... FAILED
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_system_status_golden_roundtrip ... ok
+failures:
+---- ipc_error_preserves_domain_error_display stdout ----
+thread 'ipc_error_preserves_domain_error_display' (12592) panicked at tests\ipc_test.rs:74:5:
+assertion `left == right` failed
+  left: "Internal Error"
+ right: "missing required field 'cascade_id' on entity 'trajectory_meta'"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    ipc_error_preserves_domain_error_display
+test result: FAILED. 3 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test ipc_test`
+```
+
+### RUN-165 — MUT-038 restored
+- Время: 2026-10-21T04:41:14.322Z · длительность 7.7s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-165.log` (sha256 50c570d48ef26c25)
+
+```text
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.58s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-e2cfe7fa39911729.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-6483748857c665a3.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-038 — итог: ipc-error-internal
+- HEAD: `e4bbda8`
+- blob: `3e0927e27c891fb5b456528db928a0c4f7f57904`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: cfd99c3f8da25a7470105c5561f8aca6782fda180509931897cc48bdc8a52049 · sha256 до/после: cfd99c3f8da2 / cfd99c3f8da2)
+- Мутация: `message: err.to_string(),` → `message: "Internal Error".to_string(),`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml ipc`
+- Прогоны: baseline RUN-163 (exit 0) · mutant RUN-164 (exit 101) · restored RUN-165 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-039 — ipcClient-cmd-rename (начат)
+### RUN-166 — MUT-039 baseline
+- Время: 2026-10-21T04:41:26.495Z · длительность 2.8s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-166.log` (sha256 56a6beebf273fd75)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 203ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:41:27
+   Duration  1.72s (transform 68ms, setup 0ms, collect 255ms, tests 203ms, environment 903ms, prepare 121ms)
+```
+
+### RUN-167 — MUT-039 mutant
+- Время: 2026-10-21T04:41:29.400Z · длительность 2.7s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-167.log` (sha256 d4f4ebadac4dcf41)
+
+```text
+   × App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status" 24ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 23ms
+AssertionError: expected "spy" to be called with arguments: [ 'get_system_status' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+   ✓ App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 14ms
+   ✓ App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 1ms
+   ✓ App and IPC bridge (Step 0.3) > T8: проверка типов без as-приведений 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status"
+AssertionError: expected "spy" to be called with arguments: [ 'get_system_status' ]
+Received: 
+  1st spy call:
+  [
+-   "get_system_status",
++   "get_status",
+  ]
+Number of calls: 1
+ ❯ src/App.test.tsx:24:20
+     22|     render(<App />);
+     23|     expect(invoke).toHaveBeenCalledTimes(1);
+     24|     expect(invoke).toHaveBeenCalledWith('get_system_status');
+       |                    ^
+     25|   });
+     26| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:41:30
+   Duration  1.67s (transform 60ms, setup 0ms, collect 210ms, tests 164ms, environment 923ms, prepare 118ms)
+```
+
+### RUN-168 — MUT-039 restored
+- Время: 2026-10-21T04:41:32.169Z · длительность 2.7s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-168.log` (sha256 1d1992fecbe44757)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 148ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:41:33
+   Duration  1.62s (transform 57ms, setup 0ms, collect 199ms, tests 148ms, environment 907ms, prepare 124ms)
+```
+
+### MUT-039 — итог: ipcClient-cmd-rename
+- HEAD: `e4bbda8`
+- blob: `8b55e9d9f0179f580081c841cdc225d3982f5a88`
+- Файл: `src/services/ipcClient.ts` (sha256: d37787b844642dd427c1bcc75459a03cb4c9790b5f708436336dda63ef12675b · sha256 до/после: d37787b84464 / d37787b84464)
+- Мутация: `'get_system_status'` → `'get_status'`
+- Команда: `npm test -- --run src/App.test.tsx`
+- Прогоны: baseline RUN-166 (exit 0) · mutant RUN-167 (exit 1) · restored RUN-168 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-040 — ipcClient-swallow-error (начат)
+### RUN-169 — MUT-040 baseline
+- Время: 2026-10-21T04:41:40.393Z · длительность 2.4s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-169.log` (sha256 2db9194f7c424c62)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 158ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:41:41
+   Duration  1.49s (transform 56ms, setup 0ms, collect 197ms, tests 158ms, environment 799ms, prepare 117ms)
+```
+
+### RUN-170 — MUT-040 mutant
+- Время: 2026-10-21T04:41:42.938Z · длительность 4.4s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-170.log` (sha256 54ba3b5052a5efc2)
+
+```text
+   × App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 1015ms
+   × App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 1008ms
+   × App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 5ms
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют
+AssertionError: promise resolved "{ app_version: '0.1.0', …(1) }" instead of rejecting
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+--- tail ---
+     83|     expect(alertEl.textContent).toBe('Ошибка бэкенда: raw error from r…
+     84|     expect(screen.queryByRole('status')).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message})
+AssertionError: promise resolved "{ app_version: '0.1.0', …(1) }" instead of rejecting
+- Expected
++ Received
+- Error {
+-   "message": "rejected promise",
++ {
++   "app_version": "0.1.0",
++   "session_count": 0,
+  }
+ ❯ src/App.test.tsx:98:35
+     96| 
+     97|     vi.mocked(invoke).mockRejectedValueOnce('raw error from rust');
+     98|     await expect(getSystemStatus()).rejects.toThrow('raw error from ru…
+       |                                   ^
+     99| 
+    100|     vi.mocked(invoke).mockRejectedValueOnce(golden.ipc_error);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  06:41:43
+   Duration  3.47s (transform 62ms, setup 0ms, collect 210ms, tests 2.15s, environment 801ms, prepare 105ms)
+```
+
+### RUN-171 — MUT-040 restored
+- Время: 2026-10-21T04:41:47.482Z · длительность 2.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-171.log` (sha256 c5194f49813d6f32)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 170ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:41:48
+   Duration  1.57s (transform 58ms, setup 0ms, collect 201ms, tests 170ms, environment 855ms, prepare 117ms)
+```
+
+### MUT-040 — итог: ipcClient-swallow-error
+- HEAD: `e4bbda8`
+- blob: `8b55e9d9f0179f580081c841cdc225d3982f5a88`
+- Файл: `src/services/ipcClient.ts` (sha256: d37787b844642dd427c1bcc75459a03cb4c9790b5f708436336dda63ef12675b · sha256 до/после: d37787b84464 / d37787b84464)
+- Мутация: `  } catch (err: unknown) {
+    if (typeof err === 'string') {
+      throw new Error(err);
+    }
+    if (
+      err !== null &&
+      typeof err === 'object' &&
+      'message' in err &&
+      typeof (err as { message: unknown }).message === 'string'
+    ) {
+      throw new Error((err as { message: string }).message);
+    }
+    if (err instanceof Error) {
+      throw err;
+    }
+    throw new Error( …` → `  } catch (_err: unknown) {
+    return { app_version: '0.1.0', session_count: 0 };
+  }`
+- Команда: `npm test -- --run src/App.test.tsx`
+- Прогоны: baseline RUN-169 (exit 0) · mutant RUN-170 (exit 1) · restored RUN-171 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 8 failed)**
+
+### MUT-041 — app-error-banner-static (начат)
+### RUN-172 — MUT-041 baseline
+- Время: 2026-10-21T04:42:00.451Z · длительность 2.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-172.log` (sha256 62885de4d7733194)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 161ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:42:01
+   Duration  1.50s (transform 51ms, setup 0ms, collect 185ms, tests 161ms, environment 803ms, prepare 98ms)
+```
+
+### RUN-173 — MUT-041 mutant
+- Время: 2026-10-21T04:42:02.994Z · длительность 2.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-173.log` (sha256 33ff198724d356b7)
+
+```text
+   × App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 19ms
+   × App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 10ms
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют
+AssertionError: expected 'Ошибка бэкенда: Произошла ошибка' to be 'Ошибка бэкенда: missing required fiel…' // Object.is equality
+AssertionError: expected 'Ошибка бэкенда: Произошла ошибка' to be 'Ошибка бэкенда: raw error from rust' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+--- tail ---
+Received: "Ошибка бэкенда: Произошла ошибка"
+ ❯ src/App.test.tsx:68:33
+     66|     render(<App />);
+     67|     const alertEl = await screen.findByRole('alert');
+     68|     expect(alertEl.textContent).toBe(
+       |                                 ^
+     69|       "Ошибка бэкенда: missing required field 'cascade_id' on entity '…
+     70|     );
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом
+AssertionError: expected 'Ошибка бэкенда: Произошла ошибка' to be 'Ошибка бэкенда: raw error from rust' // Object.is equality
+Expected: "Ошибка бэкенда: raw error from rust"
+Received: "Ошибка бэкенда: Произошла ошибка"
+ ❯ src/App.test.tsx:83:33
+     81|     render(<App />);
+     82|     const alertEl = await screen.findByRole('alert');
+     83|     expect(alertEl.textContent).toBe('Ошибка бэкенда: raw error from r…
+       |                                 ^
+     84|     expect(screen.queryByRole('status')).toBeNull();
+     85|     expect(
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  06:42:03
+   Duration  1.56s (transform 54ms, setup 0ms, collect 194ms, tests 162ms, environment 861ms, prepare 130ms)
+```
+
+### RUN-174 — MUT-041 restored
+- Время: 2026-10-21T04:42:05.607Z · длительность 2.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-174.log` (sha256 73218e5a04175347)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 162ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:42:06
+   Duration  1.54s (transform 60ms, setup 0ms, collect 206ms, tests 162ms, environment 817ms, prepare 111ms)
+```
+
+### MUT-041 — итог: app-error-banner-static
+- HEAD: `e4bbda8`
+- blob: `e48b7b4b3366c845fad4027382afa931e15baae6`
+- Файл: `src/App.tsx` (sha256: 21989162bfe07fd71f66a429b57fc32a114de81b686e0c8036784721545f3d29 · sha256 до/после: 21989162bfe0 / 21989162bfe0)
+- Мутация: `<div role="alert">Ошибка бэкенда: {message}</div>` → `<div role="alert">Ошибка бэкенда: Произошла ошибка</div>`
+- Команда: `npm test -- --run src/App.test.tsx`
+- Прогоны: baseline RUN-172 (exit 0) · mutant RUN-173 (exit 1) · restored RUN-174 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 8 failed)**
+
+### MUT-042 — app-empty-state-demo (начат)
+### RUN-175 — MUT-042 baseline
+- Время: 2026-10-21T04:42:14.037Z · длительность 2.6s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-175.log` (sha256 fde7bc60b361efc3)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 160ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:42:14
+   Duration  1.59s (transform 55ms, setup 0ms, collect 198ms, tests 160ms, environment 795ms, prepare 116ms)
+```
+
+### RUN-176 — MUT-042 mutant
+- Время: 2026-10-21T04:42:16.736Z · длительность 2.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-176.log` (sha256 dfe5f12ecaeebc1c)
+
+```text
+   × App and IPC bridge (Step 0.3) > T3: invoke резолвится golden.system_status: виден точный текст EmptyState, нет ни одного listitem, нет текста «Demo/Демо», нет role="alert" 42ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 15ms
+AssertionError: expected [ <li></li> ] to have a length of +0 but got 1
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+     → expected [ <li></li> ] to have a length of +0 but got 1
+   ✓ App and IPC bridge (Step 0.3) > T4: invoke резолвится { app_version: "0.1.0", session_count: 2 }: виден «Сессий обнаружено: 2», текста EmptyState нет 16ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 15ms
+   ✓ App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 16ms
+   ✓ App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 2ms
+   ✓ App and IPC bridge (Step 0.3) > T8: проверка типов без as-приведений 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T3: invoke резолвится golden.system_status: виден точный текст EmptyState, нет ни одного listitem, нет текста «Demo/Демо», нет role="alert"
+AssertionError: expected [ <li></li> ] to have a length of +0 but got 1
+- Expected
++ Received
+- 0
++ 1
+ ❯ src/App.test.tsx:46:47
+     44|       'Сессии не загружены. Поиск сессий Antigravity будет добавлен на…
+     45|     );
+     46|     expect(screen.queryAllByRole('listitem')).toHaveLength(0);
+       |                                               ^
+     47|     expect(screen.queryByText(/demo/i)).toBeNull();
+     48|     expect(screen.queryByText(/демо/i)).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:42:17
+   Duration  1.52s (transform 56ms, setup 0ms, collect 193ms, tests 191ms, environment 798ms, prepare 103ms)
+```
+
+### RUN-177 — MUT-042 restored
+- Время: 2026-10-21T04:42:19.310Z · длительность 2.4s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-177.log` (sha256 91c412ec4cfb0478)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 166ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:42:20
+   Duration  1.47s (transform 53ms, setup 0ms, collect 196ms, tests 166ms, environment 795ms, prepare 105ms)
+```
+
+### MUT-042 — итог: app-empty-state-demo
+- HEAD: `e4bbda8`
+- blob: `e48b7b4b3366c845fad4027382afa931e15baae6`
+- Файл: `src/App.tsx` (sha256: 21989162bfe07fd71f66a429b57fc32a114de81b686e0c8036784721545f3d29 · sha256 до/после: 21989162bfe0 / 21989162bfe0)
+- Мутация: `return <div>Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.</div>;` → `return <div>Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.<ul><li>Demo Session</li></ul></div>;`
+- Команда: `npm test -- --run src/App.test.tsx`
+- Прогоны: baseline RUN-175 (exit 0) · mutant RUN-176 (exit 1) · restored RUN-177 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-043 — app-loading-state-role (начат)
+### RUN-178 — MUT-043 baseline
+- Время: 2026-10-21T04:42:25.883Z · длительность 2.4s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-178.log` (sha256 58936f1ebee86345)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 150ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:42:26
+   Duration  1.48s (transform 55ms, setup 0ms, collect 200ms, tests 150ms, environment 796ms, prepare 112ms)
+```
+
+### RUN-179 — MUT-043 mutant
+- Время: 2026-10-21T04:42:28.383Z · длительность 2.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-179.log` (sha256 324519725603d901)
+
+```text
+   × App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет 100ms
+   ✓ App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 20ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div>
+        Загрузка…
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:30:29
+     28|     vi.mocked(invoke).mockReturnValue(new Promise(() => {}));
+     29|     render(<App />);
+     30|     const statusEl = screen.getByRole('status');
+       |                             ^
+     31|     expect(statusEl.textContent).toBe('Загрузка…');
+     32|     expect(screen.queryByRole('alert')).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  06:42:29
+   Duration  1.48s (transform 52ms, setup 0ms, collect 196ms, tests 172ms, environment 795ms, prepare 109ms)
+```
+
+### RUN-180 — MUT-043 restored
+- Время: 2026-10-21T04:42:30.916Z · длительность 2.4s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/App.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-180.log` (sha256 384c9aa918995e43)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.test.tsx (8 tests) 164ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  06:42:31
+   Duration  1.52s (transform 56ms, setup 0ms, collect 192ms, tests 164ms, environment 791ms, prepare 124ms)
+```
+
+### MUT-043 — итог: app-loading-state-role
+- HEAD: `e4bbda8`
+- blob: `e48b7b4b3366c845fad4027382afa931e15baae6`
+- Файл: `src/App.tsx` (sha256: 21989162bfe07fd71f66a429b57fc32a114de81b686e0c8036784721545f3d29 · sha256 до/после: 21989162bfe0 / 21989162bfe0)
+- Мутация: `<div role="status">Загрузка…</div>;` → `<div>Загрузка…</div>;`
+- Команда: `npm test -- --run src/App.test.tsx`
+- Прогоны: baseline RUN-178 (exit 0) · mutant RUN-179 (exit 1) · restored RUN-180 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-044 — ipcClient-type-mismatch (начат)
+### RUN-181 — MUT-044 baseline
+- Время: 2026-10-21T04:42:37.613Z · длительность 1.9s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-181.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-182 — MUT-044 mutant
+- Время: 2026-10-21T04:42:39.634Z · длительность 2.0s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-182.log` (sha256 a5370e6d5cd38888)
+
+```text
+src/App.test.tsx(107,11): error TS2322: Type '{ app_version: string; session_count: number; }' is not assignable to type 'SystemStatus'.
+  Types of property 'session_count' are incompatible.
+    Type 'number' is not assignable to type 'string'.
+src/App.tsx(51,36): error TS2367: This comparison appears to be unintentional because the types 'string' and 'number' have no overlap.
+src/App.tsx(52,36): error TS2365: Operator '>' cannot be applied to types 'string' and 'number'.
+```
+
+### RUN-183 — MUT-044 restored
+- Время: 2026-10-21T04:42:41.760Z · длительность 1.8s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-183.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### MUT-044 — итог: ipcClient-type-mismatch
+- HEAD: `e4bbda8`
+- blob: `8b55e9d9f0179f580081c841cdc225d3982f5a88`
+- Файл: `src/services/ipcClient.ts` (sha256: d37787b844642dd427c1bcc75459a03cb4c9790b5f708436336dda63ef12675b · sha256 до/после: d37787b84464 / d37787b84464)
+- Мутация: `session_count: number;` → `session_count: string;`
+- Команда: `npx tsc --noEmit` · режим: только код выхода
+- Прогоны: baseline RUN-181 (exit 0) · mutant RUN-182 (exit 2) · restored RUN-183 (exit 0)
+- **Вердикт: KILLED (по коду выхода, без разбора итога — убедись по логу, что упал именно тест)**
+
+### RUN-184 — UNIT
+- Время: 2026-10-21T04:42:55.869Z · длительность 2.6s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-184.log` (sha256 9bc2795151af34e1)
+
+```text
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/App.test.tsx (8 tests) 168ms
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  06:42:56
+   Duration  1.58s (transform 201ms, setup 0ms, collect 476ms, tests 186ms, environment 894ms, prepare 711ms)
+```
+
+### RUN-185 — capture UNIT_RESULTS.md
+- Время: 2026-10-21T04:43:01.961Z · длительность 2.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-185.log` (sha256 13250d4f28fa7fc0)
+
+```text
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/smoke.test.ts (8 tests) 7ms
+ ✓ src/App.test.tsx (8 tests) 165ms
+ Test Files  5 passed (5)
+      Tests  24 passed (24)
+   Start at  06:43:02
+   Duration  1.57s (transform 153ms, setup 0ms, collect 472ms, tests 183ms, environment 904ms, prepare 640ms)
+```
+
+### RUN-186 — step-0.3 verify
+- Время: 2026-10-21T04:43:16.116Z · длительность 0.5s
+- HEAD: `e4bbda8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 6ea95c6 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-186.log` (sha256 5a6999396f0f6aaa)
+
+```text
+Задача 6ea95c6..e4bbda8 · последний коммит с кодом e4bbda8 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-184 на e4bbda8: 24 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-185 на e4bbda8: 24 passed, 0 failed
+✔ Мутации [src/App.tsx]: MUT-041, MUT-042, MUT-043 KILLED на e4bbda8
+✔ Мутации [src/services/ipcClient.ts]: MUT-039, MUT-040, MUT-044 KILLED на e4bbda8
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 185
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+

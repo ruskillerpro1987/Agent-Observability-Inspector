@@ -1,0 +1,422 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.test.tsx (8 tests | 4 failed) 156ms
+   ✓ App and IPC bridge (Step 0.3) > T1: invoke вызван ровно один раз с аргументом "get_system_status" 16ms
+   × App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет 89ms
+     → Found multiple elements with the role "status"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+</body>
+   ✓ App and IPC bridge (Step 0.3) > T3: invoke резолвится golden.system_status: виден точный текст EmptyState, нет ни одного listitem, нет текста «Demo/Демо», нет role="alert" 12ms
+   × App and IPC bridge (Step 0.3) > T4: invoke резолвится { app_version: "0.1.0", session_count: 2 }: виден «Сессий обнаружено: 2», текста EmptyState нет 11ms
+     → expected <div></div> to be null
+   × App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют 18ms
+     → Found multiple elements with the role "status"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div>
+        Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div>
+        Сессий обнаружено: 
+        2
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="alert"
+      >
+        Ошибка бэкенда: 
+        missing required field 'cascade_id' on entity 'trajectory_meta'
+      </div>
+    </main>
+  </div>
+</body>
+   × App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом 7ms
+     → expected 'Ошибка бэкенда: missing required fiel…' to be 'Ошибка бэкенда: raw error from rust' // Object.is equality
+   ✓ App and IPC bridge (Step 0.3) > T7: getSystemStatus (ipcClient): при успехе возвращает объект, deep-equal golden.system_status; при отклонении выбрасывает Error с message, равным точной причине (оба формата: строка и {message}) 1ms
+   ✓ App and IPC bridge (Step 0.3) > T8: проверка типов без as-приведений 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T2: пока промис invoke не завершён, виден role="status" с текстом «Загрузка…», role="alert" и текста EmptyState нет
+TestingLibraryElementError: Found multiple elements with the role "status"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:29:29
+     27|     vi.mocked(invoke).mockReturnValue(new Promise(() => {}));
+     28|     render(<App />);
+     29|     const statusEl = screen.getByRole('status');
+       |                             ^
+     30|     expect(statusEl.textContent).toBe('Загрузка…');
+     31|     expect(screen.queryByRole('alert')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T4: invoke резолвится { app_version: "0.1.0", session_count: 2 }: виден «Сессий обнаружено: 2», текста EmptyState нет
+AssertionError: expected <div></div> to be null
+
+- Expected: 
+null
+
++ Received: 
+<div>
+  Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.
+</div>
+
+ ❯ src/App.test.tsx:59:7
+     57|         'Сессии не загружены. Поиск сессий Antigravity будет добавлен …
+     58|       ),
+     59|     ).toBeNull();
+       |       ^
+     60|     expect(screen.queryByRole('alert')).toBeNull();
+     61|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T5: invoke отклоняется объектом golden.ipc_error: role="alert" содержит «Ошибка бэкенда: » + точное сообщение golden; EmptyState и «Загрузка…» отсутствуют
+TestingLibraryElementError: Found multiple elements with the role "status"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+Ignored nodes: comments, script, style
+<div
+  role="status"
+>
+  Загрузка…
+</div>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="status"
+      >
+        Загрузка…
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div>
+        Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div>
+        Сессий обнаружено: 
+        2
+      </div>
+    </main>
+  </div>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        role="alert"
+      >
+        Ошибка бэкенда: 
+        missing required field 'cascade_id' on entity 'trajectory_meta'
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ getElementError node_modules/@testing-library/dom/dist/query-helpers.js:20:35
+ ❯ getMultipleElementsFoundError node_modules/@testing-library/dom/dist/query-helpers.js:23:10
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:55:13
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:70:19
+     68|       "Ошибка бэкенда: missing required field 'cascade_id' on entity '…
+     69|     );
+     70|     expect(screen.queryByRole('status')).toBeNull();
+       |                   ^
+     71|     expect(
+     72|       screen.queryByText(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/App.test.tsx > App and IPC bridge (Step 0.3) > T6: invoke отклоняется СТРОКОЙ «raw error from rust»: тот же role="alert" с этим точным текстом
+AssertionError: expected 'Ошибка бэкенда: missing required fiel…' to be 'Ошибка бэкенда: raw error from rust' // Object.is equality
+
+Expected: "Ошибка бэкенда: raw error from rust"
+Received: "Ошибка бэкенда: missing required field 'cascade_id' on entity 'trajectory_meta'"
+
+ ❯ src/App.test.tsx:82:33
+     80|     render(<App />);
+     81|     const alertEl = await screen.findByRole('alert');
+     82|     expect(alertEl.textContent).toBe('Ошибка бэкенда: raw error from r…
+       |                                 ^
+     83|     expect(screen.queryByRole('status')).toBeNull();
+     84|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 4 passed (8)
+   Start at  06:33:34
+   Duration  1.58s (transform 73ms, setup 0ms, collect 214ms, tests 156ms, environment 835ms, prepare 146ms)
+
