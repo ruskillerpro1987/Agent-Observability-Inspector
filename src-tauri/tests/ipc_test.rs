@@ -100,4 +100,11 @@ fn ipc_error_preserves_domain_error_display() {
     let golden = load_golden();
     let serialized1 = serde_json::to_value(&ipc_err1).expect("serialize IpcError");
     assert_eq!(serialized1, golden["ipc_error"]);
+
+    // by-value конвертация (From<DomainError>) обязана давать тот же текст, что и по ссылке
+    let by_value = IpcError::from(err2.clone());
+    assert_eq!(
+        by_value.message,
+        "invalid file read range: start_line=5, end_line=4, total_lines=10 (requires 1 <= start_line <= end_line <= total_lines)"
+    );
 }

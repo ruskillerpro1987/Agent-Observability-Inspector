@@ -95,12 +95,42 @@ describe('App and IPC bridge (Step 0.3)', () => {
     expect(res).toEqual(golden.system_status);
 
     vi.mocked(invoke).mockRejectedValueOnce('raw error from rust');
-    await expect(getSystemStatus()).rejects.toThrow('raw error from rust');
+    await expect(getSystemStatus()).rejects.toHaveProperty('message', 'raw error from rust');
 
     vi.mocked(invoke).mockRejectedValueOnce(golden.ipc_error);
-    await expect(getSystemStatus()).rejects.toThrow(
+    await expect(getSystemStatus()).rejects.toHaveProperty(
+      'message',
       "missing required field 'cascade_id' on entity 'trajectory_meta'",
     );
+  });
+
+  it('T9: граница: session_count = 1 показывает «Сессий обнаружено: 1», а не EmptyState', async () => {
+    vi.mocked(invoke).mockResolvedValue({ app_version: '0.1.0', session_count: 1 });
+    render(<App />);
+    await screen.findByText('Сессий обнаружено: 1');
+    expect(
+      screen.queryByText(
+        'Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.',
+      ),
+    ).toBeNull();
+  });
+
+  it('T10: после ответа (успех и ошибка) invoke остаётся вызванным ровно один раз (нет повторных запросов к бэкенду)', async () => {
+    vi.mocked(invoke).mockResolvedValue(golden.system_status);
+    const ok = render(<App />);
+    await screen.findByText(
+      'Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.',
+    );
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(invoke).toHaveBeenCalledTimes(1);
+    ok.unmount();
+
+    vi.mocked(invoke).mockClear();
+    vi.mocked(invoke).mockRejectedValue(golden.ipc_error);
+    render(<App />);
+    await screen.findByRole('alert');
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(invoke).toHaveBeenCalledTimes(1);
   });
 
   it('T8: проверка типов без as-приведений', () => {
