@@ -77,9 +77,17 @@
 
 ### Подсистема: Engine (`engine`)
 #### Готово (подтверждено кодом и тестами):
-- *Пока пусто. Ожидает Блока 1 (Шаги 1.1–1.6).*
+- Реализован `Zero-Lock SQLite Reader` (`src-tauri/src/engine/db_reader.rs`, `src-tauri/src/engine/mod.rs`, `src-tauri/src/lib.rs`).
+- Стратегия snapshot и её обоснование: чтение WAL без создания побочных файлов (`-shm`/`-wal`) в каталоге источника и без изменения mtime/байтов оригинала. Ограничение: копирование живой WAL-базы не гарантирует атомарной согласованности, поэтому применён best-effort с retry; режим `mode=ro` (`SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_NO_MUTEX`) применяется к изолированной временной копии в `temp_dir`, а не к оригиналу — это осознанное отступление от буквы плана ради выполнения критерия DoD («не создавать побочных файлов и не менять mtime»).
+- Параметры retry: 5 попыток с базовой задержкой 50 мс и удвоением (`50ms, 100ms, 200ms, 400ms`); транзитные ошибки включают `PermissionDenied`/`WouldBlock`/`Interrupted`, Windows error 32/33, SQLite `DatabaseBusy`/`DatabaseLocked`.
+- Доменные типы `RawGenMetadataRow` (`idx`, `data`, `size`) и `RawExecutorMetadataRow` (`idx`, `data`) объявлены как Rust-only (без `Serialize`/`Deserialize` и без TypeScript-зеркала) в `domain/types.rs` и реэкспортированы из `domain/mod.rs`.
+- Типизированные ошибки: `DbReaderError` (`NotFound`, `NotSqlite`, `Sqlite`, `Io`, `Schema`, `LockTimeout`) со строгим форматированием строк `Display`.
+- Тесты: 16 Rust-тестов в `src-tauri/tests/db_reader_test.rs` (коммит `2dfe4a7`, 16 passed, 0 failed, RUN-213).
+- Чувствительность тестов подтверждена мутационным аудитом: `MUT-051`–`MUT-061` (все 11 мутаций KILLED).
+- Общий сьют тестов проекта: 26 Vitest-тестов (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `2dfe4a7`, RUN-251: 26 passed, 0 failed) и 42 Rust-теста (`cargo test`, RUN-214: 16 db_reader + 14 domain + 8 fixture + 4 ipc, 42 passed, 0 failed).
+- Статус Шага 1.1: принят. Код-коммит `2dfe4a7`; свидетельства коммит `7008e88`; верификация `verify_task` выполнена в режиме `--solo` (RUN-252: TASK DONE).
 #### В процессе:
-- *Не начата.*
+- *Ожидает Шага 1.2 (`proto_wire.rs`).*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -129,8 +137,10 @@
 | TD-00 | infra | Использование временного npm test-скрипта до инициализации Tauri v2 | Ожидал каркаса Шага 0.1 | Погашен в Шаге 0.1 (Tauri v2 + Vitest настроены) |
 | TD-01 | infra | count_tests.mjs --check сравнивает свидетельства с HEAD, а не с последним кодовым коммитом: после любого коммита свидетельств возвращает NOT OK, провоцируя служебные коммиты | не блокирует verify_task; скрипты приёмки меняются только по явной команде пользователя | count_tests сравнивает с последним коммитом, меняющим код, а не с HEAD |
 | TD-02 | infra/test | verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**) | Исторический дизайн verify_task | Добавить поддержку cargo test и src-tauri в verify_task.mjs |
+| TD-03 | frontend/deps | npm audit: 3 уязвимости (1 moderate: @vitest/mocker GHSA-82fw-gwwq-j7x9; 2 critical: tinypool GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr), только dev-зависимость vitest ≤ 4.1.10 (в проекте 3.2.7); исправление требует апгрейда до vitest 5.x (breaking) | отложено, апгрейд делать отдельной задачей с прогоном всех тестов | Погасить при плановом апгрейде Vitest до 5.x с полной регрессией |
 
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
 2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код c991b02, свидетельства 194e962, 26 Vitest + 26 Rust тестов, верификация verify_task RUN-212).
-3. **Шаг 1.1 (следующая веха)**: Zero-Lock SQLite Reader (`db_reader.rs`).
+3. **Шаг 1.1**: Zero-Lock SQLite Reader (`db_reader.rs`). Принят (код 2dfe4a7, свидетельства 7008e88, 26 Vitest + 42 Rust тестов, 11 мутаций KILLED, верификация verify_task RUN-252).
+4. **Шаг 1.2 (следующая веха)**: Низкоуровневый декодер Protobuf Wire-Format (`proto_wire.rs`).
