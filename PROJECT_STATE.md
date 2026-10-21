@@ -98,8 +98,8 @@
 - Регистрация команды в Tauri: `tauri::generate_handler![interfaces::ipc_commands::get_system_status]` в `src-tauri/src/lib.rs`. Регистрация команды в `run()` проверена только компиляцией (`cargo check`, RUN-132), а не запуском окна приложения (`npm run tauri dev`).
 - Клиент IPC: `src/services/ipcClient.ts` вызывает `invoke('get_system_status')` из `@tauri-apps/api/core` и строго пробрасывает ошибку без подмен текста и без дефолтных значений.
 - Эталонная фикстура контракта: `tests/fixtures/ipc_golden.json`.
-- Тесты: 4 Rust-теста в `src-tauri/tests/ipc_test.rs` (golden roundtrip, соответствие версии Cargo.toml, честный 0 сессий, сохранение строк DomainError Display); unit-тест `getSystemStatus` (T7) в `src/App.test.tsx`.
-- Чувствительность тестов подтверждена мутациями на коммите `e4bbda8`: `MUT-035`, `MUT-036`, `MUT-037`, `MUT-038` для `ipc_commands.rs` и `MUT-039`, `MUT-040`, `MUT-044` для `ipcClient.ts` (все KILLED).
+- Тесты: 4 Rust-теста в `src-tauri/tests/ipc_test.rs` (golden roundtrip, соответствие версии Cargo.toml, честный 0 сессий, сохранение строк DomainError Display как по ссылке, так и by-value); unit-тест `getSystemStatus` (T7) в `src/App.test.tsx`.
+- Чувствительность тестов подтверждена мутациями на коммитах `e4bbda8` и `c991b02`: `MUT-035`–`MUT-038`, `MUT-049` для `ipc_commands.rs` и `MUT-039`, `MUT-040`, `MUT-044`, `MUT-048` для `ipcClient.ts` (все KILLED).
 #### В процессе:
 - *Ожидает Шагов 3.1–3.4.*
 #### Отложено (Технический долг):
@@ -114,10 +114,10 @@
   - `ErrorBanner`: элемент `role="alert"`, текст «Ошибка бэкенда: » + точное сообщение об ошибке из Rust.
   - Состояние найденных сессий (`session_count > 0`): текст «Сессий обнаружено: N» без списков и без EmptyState.
 - Добавлены тестовые dev-зависимости `jsdom` (v30.1.3), `@testing-library/react` (v16.3.3) и `@testing-library/dom` (v10.4.2).
-- Тесты: 8 тестов в `src/App.test.tsx` (T1–T8) с окружением `// @vitest-environment jsdom`; сохранена 100% обратная совместимость с тестами `tests/smoke.test.ts`.
-- Чувствительность тестов подтверждена мутациями на коммите `e4bbda8`: `MUT-041`, `MUT-042`, `MUT-043` для `src/App.tsx` (все KILLED).
-- Общий сьют тестов проекта: 24 Vitest-теста (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `e4bbda8`, RUN-184 / RUN-185: 24 passed, 0 failed) и 26 Rust-тестов (`cargo test`, RUN-131: 14 domain + 8 fixture + 4 ipc, 26 passed, 0 failed).
-- Статус Шага 0.3: принят. Код-коммит `e4bbda8`; свидетельства коммит `131b22f`; верификация `verify_task` выполнена в режиме `--solo` (RUN-186: TASK DONE).
+- Тесты Шага 0.3 заменены внешним верификатором на усиленную версию (коммит `c991b02`): 10 тестов в `src/App.test.tsx` (T1–T10) с окружением `// @vitest-environment jsdom`; сохранена 100% обратная совместимость с тестами `tests/smoke.test.ts`.
+- Чувствительность тестов подтверждена мутациями на коммите `c991b02`: `MUT-045` (граница session_count <= 1, KILLED T9), `MUT-046` (useEffect без deps, KILLED T10), `MUT-047` (граница session_count > 1, KILLED T9), `MUT-050` (префикс ErrorBanner, KILLED T5, T6).
+- Общий сьют тестов проекта: 26 Vitest-тестов (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `c991b02`, RUN-210 / RUN-211: 26 passed, 0 failed) и 26 Rust-тестов (`cargo test`, RUN-191: 14 domain + 8 fixture + 4 ipc, 26 passed, 0 failed).
+- Статус Шага 0.3: принят (усилен внешним верификатором). Код-коммит `c991b02`; свидетельства коммит `194e962`; верификация `verify_task` выполнена в режиме `--solo` (RUN-212: TASK DONE).
 #### В процессе:
 - *Не начата (ожидает Блока 4).*
 #### Отложено (Технический долг):
@@ -132,5 +132,5 @@
 
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
-2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код e4bbda8, свидетельства 131b22f, 24 Vitest + 26 Rust тестов, верификация verify_task RUN-186).
+2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код c991b02, свидетельства 194e962, 26 Vitest + 26 Rust тестов, верификация verify_task RUN-212).
 3. **Шаг 1.1 (следующая веха)**: Zero-Lock SQLite Reader (`db_reader.rs`).
