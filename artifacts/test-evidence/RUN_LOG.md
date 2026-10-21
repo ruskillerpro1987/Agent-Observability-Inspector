@@ -5845,3 +5845,23 @@ src/App.tsx(52,36): error TS2365: Operator '>' cannot be applied to types 'strin
 TASK DONE
 ```
 
+### RUN-187 — step-0.3 verify final
+- Время: 2026-10-21T04:44:30.555Z · длительность 0.8s
+- HEAD: `bace6b9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 6ea95c6 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-187.log` (sha256 35161781d3b925a4)
+
+```text
+Задача 6ea95c6..bace6b9 · последний коммит с кодом e4bbda8 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-184 на e4bbda8: 24 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-185 на e4bbda8: 24 passed, 0 failed
+✔ Мутации [src/App.tsx]: MUT-041, MUT-042, MUT-043 KILLED на e4bbda8
+✔ Мутации [src/services/ipcClient.ts]: MUT-039, MUT-040, MUT-044 KILLED на e4bbda8
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 186
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
