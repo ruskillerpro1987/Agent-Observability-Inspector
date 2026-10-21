@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-20.
+> **Дата обновления:** 2026-10-21.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -93,15 +93,31 @@
 
 ### Подсистема: Streaming & IPC (`streaming`, `interfaces`)
 #### Готово (подтверждено кодом и тестами):
-- *Пока пусто. Ожидает Шагов 0.3, 3.1–3.4.*
+- Реализована минимальная IPC-команда Tauri `get_system_status` (`src-tauri/src/interfaces/ipc_commands.rs`, `src-tauri/src/interfaces/mod.rs`, `src-tauri/src/lib.rs`).
+- Контракт структур: `SystemStatus` (`app_version`, честный `session_count: 0`), `IpcError` (`message`). Реализован `From<&DomainError>` и `From<DomainError>` для `IpcError` с точным сохранением строки `err.to_string()`.
+- Регистрация команды в Tauri: `tauri::generate_handler![interfaces::ipc_commands::get_system_status]` в `src-tauri/src/lib.rs`. Регистрация команды в `run()` проверена только компиляцией (`cargo check`, RUN-132), а не запуском окна приложения (`npm run tauri dev`).
+- Клиент IPC: `src/services/ipcClient.ts` вызывает `invoke('get_system_status')` из `@tauri-apps/api/core` и строго пробрасывает ошибку без подмен текста и без дефолтных значений.
+- Эталонная фикстура контракта: `tests/fixtures/ipc_golden.json`.
+- Тесты: 4 Rust-теста в `src-tauri/tests/ipc_test.rs` (golden roundtrip, соответствие версии Cargo.toml, честный 0 сессий, сохранение строк DomainError Display); unit-тест `getSystemStatus` (T7) в `src/App.test.tsx`.
+- Чувствительность тестов подтверждена мутациями на коммите `e4bbda8`: `MUT-035`, `MUT-036`, `MUT-037`, `MUT-038` для `ipc_commands.rs` и `MUT-039`, `MUT-040`, `MUT-044` для `ipcClient.ts` (все KILLED).
 #### В процессе:
-- *Не начата.*
+- *Ожидает Шагов 3.1–3.4.*
 #### Отложено (Технический долг):
 - *Нет.*
 
 ### Подсистема: Desktop UI & Frontend (`desktop`, `src/`)
 #### Готово (подтверждено кодом и тестами):
 - Базовая точка входа React 19 (`src/App.tsx`, `src/main.tsx`, `index.html`).
+- Реализована честная оболочка состояний UI в `src/App.tsx`: вызов `getSystemStatus` на монтировании ровно один раз; экспорт и рендер компонентов состояний:
+  - `LoadingState`: элемент `role="status"`, текст «Загрузка…»
+  - `EmptyState` (`session_count == 0`): текст «Сессии не загружены. Поиск сессий Antigravity будет добавлен на следующих шагах.» без списков и демо-элементов.
+  - `ErrorBanner`: элемент `role="alert"`, текст «Ошибка бэкенда: » + точное сообщение об ошибке из Rust.
+  - Состояние найденных сессий (`session_count > 0`): текст «Сессий обнаружено: N» без списков и без EmptyState.
+- Добавлены тестовые dev-зависимости `jsdom` (v30.1.3), `@testing-library/react` (v16.3.3) и `@testing-library/dom` (v10.4.2).
+- Тесты: 8 тестов в `src/App.test.tsx` (T1–T8) с окружением `// @vitest-environment jsdom`; сохранена 100% обратная совместимость с тестами `tests/smoke.test.ts`.
+- Чувствительность тестов подтверждена мутациями на коммите `e4bbda8`: `MUT-041`, `MUT-042`, `MUT-043` для `src/App.tsx` (все KILLED).
+- Общий сьют тестов проекта: 24 Vitest-теста (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `e4bbda8`, RUN-184 / RUN-185: 24 passed, 0 failed) и 26 Rust-тестов (`cargo test`, RUN-131: 14 domain + 8 fixture + 4 ipc, 26 passed, 0 failed).
+- Статус Шага 0.3: принят. Код-коммит `e4bbda8`; свидетельства коммит `131b22f`; верификация `verify_task` выполнена в режиме `--solo` (RUN-186: TASK DONE).
 #### В процессе:
 - *Не начата (ожидает Блока 4).*
 #### Отложено (Технический долг):
@@ -116,4 +132,5 @@
 
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
-2. **Шаг 0.3 (следующая веха)**: Минимальный IPC-мост и честная оболочка состояний UI.
+2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код e4bbda8, свидетельства 131b22f, 24 Vitest + 26 Rust тестов, верификация verify_task RUN-186).
+3. **Шаг 1.1 (следующая веха)**: Zero-Lock SQLite Reader (`db_reader.rs`).
