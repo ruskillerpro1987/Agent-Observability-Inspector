@@ -24,6 +24,19 @@ pub struct RawStepRow {
     pub step_format: i64,
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RawGenMetadataRow {
+    pub idx: i64,
+    pub data: Option<Vec<u8>>,
+    pub size: i64,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct RawExecutorMetadataRow {
+    pub idx: i64,
+    pub data: Option<Vec<u8>>,
+}
+
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub enum StepType {
     UserPrompt,
