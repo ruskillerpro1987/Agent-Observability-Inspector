@@ -1,0 +1,56 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: unused variable: `delay_factor`
+  --> src\engine\db_reader.rs:84:29
+   |
+84 |                         let delay_factor = 1u64 << (attempt - 1);
+   |                             ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_delay_factor`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib) generated 1 warning (run `cargo fix --lib -p antigravity-inspector` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.53s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+
+running 16 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... FAILED
+test db_reader_retry_recovers_after_transient_failures ... FAILED
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+
+failures:
+
+---- db_reader_retry_gives_up_after_max_attempts stdout ----
+
+thread 'db_reader_retry_gives_up_after_max_attempts' (10572) panicked at tests\db_reader_test.rs:478:5:
+assertion `left == right` failed
+  left: [50ms, 50ms]
+ right: [50ms, 100ms]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- db_reader_retry_recovers_after_transient_failures stdout ----
+
+thread 'db_reader_retry_recovers_after_transient_failures' (11068) panicked at tests\db_reader_test.rs:453:5:
+assertion `left == right` failed
+  left: [50ms, 50ms]
+ right: [50ms, 100ms]
+
+
+failures:
+    db_reader_retry_gives_up_after_max_attempts
+    db_reader_retry_recovers_after_transient_failures
+
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+error: test failed, to rerun pass `--test db_reader_test`

@@ -1,0 +1,37 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.63s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+
+running 16 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... FAILED
+test db_reader_maps_step_columns ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+
+failures:
+
+---- db_reader_errors_on_non_sqlite_file stdout ----
+
+thread 'db_reader_errors_on_non_sqlite_file' (1216) panicked at tests\db_reader_test.rs:391:18:
+expected NotSqlite, got Err(Sqlite { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\bad_db_12744.txt", detail: "file is not a database" })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    db_reader_errors_on_non_sqlite_file
+
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--test db_reader_test`
