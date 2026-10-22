@@ -2900,3 +2900,207 @@ test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 TASK DONE
 ```
 
+### RUN-348 — step-1.2-strengthened-cargo-test
+- Время: 2026-10-22T23:20:58.717Z · длительность 8.5s
+- HEAD: `00a00f1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-348.log` (sha256 523ca30a78cce62d)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test ipc_error_preserves_domain_error_display ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\proto_wire_test.rs (src-tauri\target\debug\deps\proto_wire_test-c18dd305f9f28281.exe)
+running 16 tests
+test proto_wire_as_str_and_as_nested ... ok
+test proto_wire_decodes_varint_values ... ok
+test proto_wire_error_display_exact ... ok
+test proto_wire_every_prefix_is_ok_only_at_field_boundaries ... ok
+test proto_wire_handles_empty_zero_length_and_repeated_fields ... ok
+test proto_wire_inspect_delimited_classifies_honestly ... ok
+test proto_wire_length_delimited_is_zero_copy ... ok
+test proto_wire_parses_all_four_wire_types ... ok
+test proto_wire_rejects_bad_tags_with_offsets ... ok
+test proto_wire_rejects_string_and_nested_access_to_non_delimited_fields ... ok
+test proto_wire_rejects_varint_overflow_with_offset ... ok
+test proto_wire_reports_truncation_with_exact_errors ... ok
+test proto_wire_never_panics_on_pseudo_random_buffers ... ok
+test proto_wire_real_nested_navigation_on_tool_result_step ... ok
+test proto_wire_real_top_level_shape_of_known_steps ... ok
+test proto_wire_parses_every_real_payload_and_matches_step_columns ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-023 — FieldNumberTooLarge offset (начат)
+### RUN-349 — MUT-023 baseline
+- Время: 2026-10-22T23:21:15.398Z · длительность 5.7s
+- HEAD: `00a00f1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test proto_wire_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-349.log` (sha256 d318d5cf335adb7f)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.56s
+     Running tests\proto_wire_test.rs (src-tauri\target\debug\deps\proto_wire_test-c18dd305f9f28281.exe)
+running 16 tests
+test proto_wire_every_prefix_is_ok_only_at_field_boundaries ... ok
+test proto_wire_length_delimited_is_zero_copy ... ok
+test proto_wire_handles_empty_zero_length_and_repeated_fields ... ok
+test proto_wire_as_str_and_as_nested ... ok
+test proto_wire_inspect_delimited_classifies_honestly ... ok
+test proto_wire_decodes_varint_values ... ok
+test proto_wire_error_display_exact ... ok
+test proto_wire_parses_all_four_wire_types ... ok
+test proto_wire_rejects_bad_tags_with_offsets ... ok
+test proto_wire_rejects_string_and_nested_access_to_non_delimited_fields ... ok
+test proto_wire_rejects_varint_overflow_with_offset ... ok
+test proto_wire_reports_truncation_with_exact_errors ... ok
+test proto_wire_never_panics_on_pseudo_random_buffers ... ok
+test proto_wire_real_top_level_shape_of_known_steps ... ok
+test proto_wire_real_nested_navigation_on_tool_result_step ... ok
+test proto_wire_parses_every_real_payload_and_matches_step_columns ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-350 — MUT-023 mutant
+- Время: 2026-10-22T23:21:21.188Z · длительность 5.6s
+- HEAD: `00a00f1` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test proto_wire_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-350.log` (sha256 ce5e322bcd00749d)
+
+```text
+test proto_wire_rejects_bad_tags_with_offsets ... FAILED
+thread 'proto_wire_rejects_bad_tags_with_offsets' (19240) panicked at tests\proto_wire_test.rs:140:5:
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test proto_wire_test`
+--- tail ---
+test proto_wire_decodes_varint_values ... ok
+test proto_wire_handles_empty_zero_length_and_repeated_fields ... ok
+test proto_wire_every_prefix_is_ok_only_at_field_boundaries ... ok
+test proto_wire_inspect_delimited_classifies_honestly ... ok
+test proto_wire_length_delimited_is_zero_copy ... ok
+test proto_wire_parses_all_four_wire_types ... ok
+test proto_wire_rejects_string_and_nested_access_to_non_delimited_fields ... ok
+test proto_wire_rejects_bad_tags_with_offsets ... FAILED
+test proto_wire_rejects_varint_overflow_with_offset ... ok
+test proto_wire_reports_truncation_with_exact_errors ... ok
+test proto_wire_never_panics_on_pseudo_random_buffers ... ok
+test proto_wire_real_top_level_shape_of_known_steps ... ok
+test proto_wire_real_nested_navigation_on_tool_result_step ... ok
+test proto_wire_parses_every_real_payload_and_matches_step_columns ... ok
+failures:
+---- proto_wire_rejects_bad_tags_with_offsets stdout ----
+thread 'proto_wire_rejects_bad_tags_with_offsets' (19240) panicked at tests\proto_wire_test.rs:140:5:
+assertion `left == right` failed
+  left: Err(FieldNumberTooLarge { offset: 0 })
+ right: Err(FieldNumberTooLarge { offset: 2 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    proto_wire_rejects_bad_tags_with_offsets
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test proto_wire_test`
+```
+
+### RUN-351 — MUT-023 restored
+- Время: 2026-10-22T23:21:26.929Z · длительность 5.6s
+- HEAD: `00a00f1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test proto_wire_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-351.log` (sha256 9e7c56560cf6830b)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.52s
+     Running tests\proto_wire_test.rs (src-tauri\target\debug\deps\proto_wire_test-c18dd305f9f28281.exe)
+running 16 tests
+test proto_wire_as_str_and_as_nested ... ok
+test proto_wire_handles_empty_zero_length_and_repeated_fields ... ok
+test proto_wire_error_display_exact ... ok
+test proto_wire_decodes_varint_values ... ok
+test proto_wire_every_prefix_is_ok_only_at_field_boundaries ... ok
+test proto_wire_inspect_delimited_classifies_honestly ... ok
+test proto_wire_length_delimited_is_zero_copy ... ok
+test proto_wire_parses_all_four_wire_types ... ok
+test proto_wire_rejects_bad_tags_with_offsets ... ok
+test proto_wire_rejects_string_and_nested_access_to_non_delimited_fields ... ok
+test proto_wire_rejects_varint_overflow_with_offset ... ok
+test proto_wire_reports_truncation_with_exact_errors ... ok
+test proto_wire_never_panics_on_pseudo_random_buffers ... ok
+test proto_wire_real_nested_navigation_on_tool_result_step ... ok
+test proto_wire_real_top_level_shape_of_known_steps ... ok
+test proto_wire_parses_every_real_payload_and_matches_step_columns ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+```
+
+### MUT-023 — итог: FieldNumberTooLarge offset
+- HEAD: `00a00f1`
+- blob: `74f9639f6a62539973776396732c1d5d29bedb43`
+- Файл: `src-tauri/src/engine/proto_wire.rs` (sha256: d6830cd0f019647fa90d60b632ac2405c3104aa6e9f258b4026cf57ea548f3f8 · sha256 до/после: d6830cd0f019 / d6830cd0f019)
+- Мутация: `return Err(WireError::FieldNumberTooLarge { offset: tag_offset });` → `return Err(WireError::FieldNumberTooLarge { offset: 0 });`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test proto_wire_test`
+- Прогоны: baseline RUN-349 (exit 0) · mutant RUN-350 (exit 101) · restored RUN-351 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 16 failed)**
+
+### RUN-352 — capture UNIT_RESULTS.md
+- Время: 2026-10-22T23:22:26.379Z · длительность 2.8s
+- HEAD: `00a00f1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-352.log` (sha256 454ea1da29433665)
+
+```text
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/App.test.tsx (10 tests) 338ms
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  01:22:27
+   Duration  1.85s (transform 167ms, setup 0ms, collect 534ms, tests 358ms, environment 944ms, prepare 737ms)
+```
+
+### RUN-353 — step-1.2-phase3-verify
+- Время: 2026-10-22T23:22:34.930Z · длительность 0.4s
+- HEAD: `00a00f1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 581a994 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-353.log` (sha256 7b10dab40e662b09)
+
+```text
+Задача 581a994..00a00f1 · последний коммит с кодом 00a00f1 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-352 на 00a00f1: 26 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-352 на 00a00f1: 26 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 79
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
