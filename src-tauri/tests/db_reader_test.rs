@@ -45,6 +45,7 @@ fn db_reader_reads_all_steps_in_order() {
 
     for (i, step) in data.steps.iter().enumerate() {
         assert_eq!(step.idx, i as i64, "step at {i} has idx {}", step.idx);
+        assert!(!step.has_subtrajectory, "fixture step {i} has has_subtrajectory = 0");
     }
 
     let mut by_type = BTreeMap::new();
@@ -246,26 +247,31 @@ fn db_reader_does_not_modify_fixture() {
     assert_eq!(bytes_after.len(), 2097152);
 }
 
-// 7. db_reader_leaves_no_sidecar_files
+// 7. db_reader_leaves_no_sidecar_files (приватная копия: детерминированно, без гонок с параллельными тестами)
 #[test]
 fn db_reader_leaves_no_sidecar_files() {
-    let dir = repo_root().join("tests/fixtures/antigravity");
-    let mut files_before: Vec<String> = fs::read_dir(&dir)
-        .expect("read_dir before")
-        .map(|e| e.unwrap().file_name().to_string_lossy().to_string())
-        .collect();
-    files_before.sort();
+    let dir = std::env::temp_dir().join(format!("test-no-sidecar-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).expect("create private dir");
+    let copy = dir.join("7363ff4a-5f34-40b5-85c8-0b899c254816.db");
+    fs::copy(root_fixture_path(), &copy).expect("copy fixture");
 
-    let path = root_fixture_path();
-    let _data = read_session_db(&path).expect("read_session_db failed");
+    let list = |d: &Path| {
+        let mut v: Vec<String> = fs::read_dir(d)
+            .expect("read_dir")
+            .map(|e| e.unwrap().file_name().to_string_lossy().to_string())
+            .collect();
+        v.sort();
+        v
+    };
+    let before = list(&dir);
+    assert_eq!(before, vec!["7363ff4a-5f34-40b5-85c8-0b899c254816.db".to_string()]);
 
-    let mut files_after: Vec<String> = fs::read_dir(&dir)
-        .expect("read_dir after")
-        .map(|e| e.unwrap().file_name().to_string_lossy().to_string())
-        .collect();
-    files_after.sort();
+    let data = read_session_db(&copy).expect("read_session_db failed");
+    assert_eq!(data.steps.len(), 103);
 
-    assert_eq!(files_before, files_after);
+    assert_eq!(list(&dir), before);
+    let _ = fs::remove_dir_all(&dir);
 }
 
 // 8. db_reader_cleans_up_snapshot_dir
@@ -337,7 +343,7 @@ fn db_reader_reads_uncheckpointed_wal_data() {
         "PRAGMA journal_mode=WAL;
          PRAGMA wal_autocheckpoint=0;
          INSERT INTO steps (idx, step_type, status, has_subtrajectory, step_payload, step_format)
-         VALUES (103, 14, 3, 0, X'0A', 0);"
+         VALUES (103, 14, 3, 1, X'0A', 0);"
     ).expect("execute batch in WAL");
 
     let mut wal_path_os = db_copy.as_os_str().to_os_string();
@@ -356,6 +362,7 @@ fn db_reader_reads_uncheckpointed_wal_data() {
     assert_eq!(data.steps[103].step_type, 14);
     assert_eq!(data.steps[103].status, 3);
     assert_eq!(data.steps[103].step_payload, Some(vec![0x0A]));
+    assert!(data.steps[103].has_subtrajectory);
 
     drop(writer);
     let _ = fs::remove_dir_all(&temp_dir);
@@ -540,4 +547,49 @@ fn db_reader_error_display_exact() {
         attempts: 5,
     };
     assert_eq!(e6.to_string(), "database /path/to/db stayed locked after 5 attempts");
+}
+
+// 17. db_reader_errors_on_wrong_trajectory_meta_rows
+#[test]
+fn db_reader_errors_on_wrong_trajectory_meta_rows() {
+    let dir = std::env::temp_dir().join(format!("test-meta-rows-{}", std::process::id()));
+    let _ = fs::remove_dir_all(&dir);
+    fs::create_dir_all(&dir).unwrap();
+
+    let make = |name: &str, rows: &[&str]| -> PathBuf {
+        let path = dir.join(name);
+        let conn = Connection::open(&path).unwrap();
+        conn.execute_batch(
+            "CREATE TABLE trajectory_meta (trajectory_id TEXT, cascade_id TEXT, trajectory_type INT, source INT);
+             CREATE TABLE steps (idx INTEGER PRIMARY KEY, step_type INTEGER NOT NULL, status INTEGER NOT NULL, has_subtrajectory NUMERIC NOT NULL, metadata BLOB, error_details BLOB, permissions BLOB, task_details BLOB, render_info BLOB, step_payload BLOB, step_format INTEGER NOT NULL);
+             CREATE TABLE gen_metadata (idx INTEGER PRIMARY KEY, data BLOB, size INTEGER NOT NULL);
+             CREATE TABLE executor_metadata (idx INTEGER PRIMARY KEY, data BLOB);",
+        )
+        .unwrap();
+        for r in rows {
+            conn.execute(&format!("INSERT INTO trajectory_meta VALUES {r};"), []).unwrap();
+        }
+        path
+    };
+
+    let zero = make("zero.db", &[]);
+    let two = make("two.db", &["('a','b',4,1)", "('c','d',4,1)"]);
+    let null_col = make("null.db", &["('a',NULL,4,1)"]);
+    let ok = make("ok.db", &["('a','b',4,1)"]);
+
+    for path in [&zero, &two, &null_col] {
+        match read_session_db(path) {
+            Err(DbReaderError::Schema { detail, .. }) => {
+                assert!(detail.contains("trajectory_meta"), "detail: {detail}")
+            }
+            other => panic!("expected Schema error for {path:?}, got {other:?}"),
+        }
+    }
+
+    let good = read_session_db(&ok).expect("one valid trajectory_meta row must be accepted");
+    assert_eq!(good.trajectory_meta.trajectory_id, "a");
+    assert_eq!(good.trajectory_meta.cascade_id, "b");
+    assert!(good.steps.is_empty());
+
+    let _ = fs::remove_dir_all(&dir);
 }

@@ -403,12 +403,88 @@ pub fn read_session_db_with(path: &Path, opts: &ReadOptions) -> Result<RawSessio
     let is_transient_err = |err: &InternalAttemptError| err.is_transient();
     let sleep_fn = |dur: Duration| std::thread::sleep(dur);
 
-    match retry_with_backoff(opts.max_attempts, opts.base_delay_ms, op, is_transient_err, sleep_fn) {
-        Ok(data) => Ok(data),
+    finish_attempts(
+        path,
+        opts.max_attempts,
+        retry_with_backoff(opts.max_attempts, opts.base_delay_ms, op, is_transient_err, sleep_fn),
+    )
+}
+
+fn finish_attempts<T>(
+    path: &Path,
+    attempts: u32,
+    res: Result<T, InternalAttemptError>,
+) -> Result<T, DbReaderError> {
+    match res {
+        Ok(value) => Ok(value),
         Err(InternalAttemptError::Transient(_)) => Err(DbReaderError::LockTimeout {
             path: path.display().to_string(),
-            attempts: opts.max_attempts,
+            attempts,
         }),
         Err(InternalAttemptError::Permanent(err)) => Err(err),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::io::{Error, ErrorKind};
+
+    fn p() -> &'static Path {
+        Path::new("x.db")
+    }
+
+    fn is_transient(e: &InternalAttemptError) -> bool {
+        matches!(e, InternalAttemptError::Transient(_))
+    }
+
+    #[test]
+    fn db_reader_unit_io_errors_classified_transient_or_permanent() {
+        for kind in [ErrorKind::PermissionDenied, ErrorKind::WouldBlock, ErrorKind::Interrupted] {
+            assert!(is_transient(&map_io_err(p(), Error::from(kind))), "{kind:?} must be transient");
+        }
+        for code in [32, 33] {
+            assert!(
+                is_transient(&map_io_err(p(), Error::from_raw_os_error(code))),
+                "os error {code} must be transient"
+            );
+        }
+        match map_io_err(p(), Error::from(ErrorKind::NotFound)) {
+            InternalAttemptError::Permanent(DbReaderError::Io { path, .. }) => assert_eq!(path, "x.db"),
+            other => panic!("NotFound must be a permanent Io error, got {other:?}"),
+        }
+    }
+
+    #[test]
+    fn db_reader_unit_sqlite_errors_classified() {
+        let mk = |code: i32| {
+            rusqlite::Error::SqliteFailure(rusqlite::ffi::Error::new(code), None)
+        };
+        assert!(is_transient(&map_sqlite_err(p(), mk(rusqlite::ffi::SQLITE_BUSY))));
+        assert!(is_transient(&map_sqlite_err(p(), mk(rusqlite::ffi::SQLITE_LOCKED))));
+        assert!(matches!(
+            map_sqlite_err(p(), mk(rusqlite::ffi::SQLITE_NOTADB)),
+            InternalAttemptError::Permanent(DbReaderError::NotSqlite { .. })
+        ));
+        assert!(matches!(
+            map_sqlite_err(p(), mk(rusqlite::ffi::SQLITE_CORRUPT)),
+            InternalAttemptError::Permanent(DbReaderError::Sqlite { .. })
+        ));
+    }
+
+    #[test]
+    fn db_reader_unit_exhausted_transient_becomes_lock_timeout() {
+        let transient: Result<(), InternalAttemptError> = Err(InternalAttemptError::Transient("busy".into()));
+        assert_eq!(
+            finish_attempts(p(), 5, transient),
+            Err(DbReaderError::LockTimeout { path: "x.db".to_string(), attempts: 5 })
+        );
+        let permanent: Result<(), InternalAttemptError> =
+            Err(InternalAttemptError::Permanent(DbReaderError::NotFound { path: "y.db".to_string() }));
+        assert_eq!(
+            finish_attempts(p(), 5, permanent),
+            Err(DbReaderError::NotFound { path: "y.db".to_string() })
+        );
+        assert_eq!(finish_attempts(p(), 5, Ok(3)), Ok(3));
     }
 }
