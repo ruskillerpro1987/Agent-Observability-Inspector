@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-21.
+> **Дата обновления:** 2026-10-22.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -11,7 +11,7 @@
 - **Zero-Fake-Stub**: Запрещены `todo!()`, `unimplemented!()`, возврат пустых заглушек и фиктивные тесты в готовом коде.
 - **Pure Antigravity Domain Model**: Прямое отображение структур хранения Antigravity без разрозненных адаптеров под сторонние IDE.
 - **Rust -> TypeScript Single Source of Truth**: Единые типы данных экспортируются из Rust в TypeScript.
-- **Zero-Lock SQLite Reader**: Чтение баз данных сессий строго в режиме `mode=ro` (`SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_NO_MUTEX`) без мутации WAL.
+- **Zero-Lock SQLite Reader**: Чтение баз данных сессий: `mode=ro` (`SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_NO_MUTEX`) применяется к временной копии (snapshot), оригинал не открывается; чтение без мутации WAL и без создания побочных файлов.
 - **Claim vs Reality Matcher**: Верификация отчётов агента (включая строку `Загружено: ...`) сопоставлением с реальными вызовами инструментов в базе данных.
 - **Real Session Fixture**: Тестирование декодеров и анализаторов на реальном слепке базы Antigravity (`tests/fixtures/antigravity/7363ff4a-5f34-40b5-85c8-0b899c254816.db`).
 
@@ -82,10 +82,13 @@
 - Параметры retry: 5 попыток с базовой задержкой 50 мс и удвоением (`50ms, 100ms, 200ms, 400ms`); транзитные ошибки включают `PermissionDenied`/`WouldBlock`/`Interrupted`, Windows error 32/33, SQLite `DatabaseBusy`/`DatabaseLocked`.
 - Доменные типы `RawGenMetadataRow` (`idx`, `data`, `size`) и `RawExecutorMetadataRow` (`idx`, `data`) объявлены как Rust-only (без `Serialize`/`Deserialize` и без TypeScript-зеркала) в `domain/types.rs` и реэкспортированы из `domain/mod.rs`.
 - Типизированные ошибки: `DbReaderError` (`NotFound`, `NotSqlite`, `Sqlite`, `Io`, `Schema`, `LockTimeout`) со строгим форматированием строк `Display`.
-- Тесты: 16 Rust-тестов в `src-tauri/tests/db_reader_test.rs` (коммит `2dfe4a7`, 16 passed, 0 failed, RUN-213).
-- Чувствительность тестов подтверждена мутационным аудитом: `MUT-051`–`MUT-061` (все 11 мутаций KILLED).
-- Общий сьют тестов проекта: 26 Vitest-тестов (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `2dfe4a7`, RUN-251: 26 passed, 0 failed) и 42 Rust-теста (`cargo test`, RUN-214: 16 db_reader + 14 domain + 8 fixture + 4 ipc, 42 passed, 0 failed).
-- Статус Шага 1.1: принят. Код-коммит `2dfe4a7`; свидетельства коммит `7008e88`; верификация `verify_task` выполнена в режиме `--solo` (RUN-252: TASK DONE).
+- Тесты заменены внешним верификатором (коммит `4a92942`): 17+3 Rust-теста для db_reader (3 unit-теста в `src-tauri/src/engine/db_reader.rs` + 17 тестов в `src-tauri/tests/db_reader_test.rs`, 20 passed, 0 failed, RUN-253).
+- Чувствительность тестов подтверждена мутационным аудитом: `MUT-051`–`MUT-061` (старые тесты, KILLED) и `MUT-062`–`MUT-065`, `MUT-067` (новые тесты верификатора: MUT-062 чтение оригинала вместо snapshot, MUT-063 Integer WAL check, MUT-064 count < 1, MUT-065 PermissionDenied transient, MUT-067 LockTimeout finish_attempts — все KILLED).
+- Общий сьют тестов проекта: 26 Vitest-тестов (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `4a92942`, RUN-272: 26 passed, 0 failed) и 46 Rust-тестов (`cargo test`, RUN-253: 3 unit в lib + 17 db_reader + 14 domain + 8 fixture + 4 ipc, 46 passed, 0 failed).
+- Статус Шага 1.1: на проверке у верификатора. Тесты заменены внешним верификатором (код-коммит `4a92942`); свидетельства коммит `311a5fc`; верификация `verify_task` выполнена в режиме `--solo` (RUN-273: TASK DONE).
+
+#### Известные ограничения:
+- LockTimeout/transient-классификация io-ошибок Windows (32/33) проверена только unit-тестами на Linux-логике; retry_with_backoff паникует при max_attempts == 0.
 #### В процессе:
 - *Ожидает Шага 1.2 (`proto_wire.rs`).*
 #### Отложено (Технический долг):
@@ -142,5 +145,5 @@
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
 2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код c991b02, свидетельства 194e962, 26 Vitest + 26 Rust тестов, верификация verify_task RUN-212).
-3. **Шаг 1.1**: Zero-Lock SQLite Reader (`db_reader.rs`). Принят (код 2dfe4a7, свидетельства 7008e88, 26 Vitest + 42 Rust тестов, 11 мутаций KILLED, верификация verify_task RUN-252).
+3. **Шаг 1.1**: Zero-Lock SQLite Reader (`db_reader.rs`). На проверке у верификатора (тесты верификатора, код 4a92942, свидетельства 311a5fc, 26 Vitest + 46 Rust тестов (3+17+14+8+4), мутации MUT-062–MUT-065, MUT-067 KILLED, верификация verify_task RUN-273).
 4. **Шаг 1.2 (следующая веха)**: Низкоуровневый декодер Protobuf Wire-Format (`proto_wire.rs`).
