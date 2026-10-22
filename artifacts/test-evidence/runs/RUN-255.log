@@ -1,0 +1,60 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: unused variable: `snapshot`
+   --> src\engine\db_reader.rs:240:5
+    |
+240 |     snapshot: &SnapshotDir,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_snapshot`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: field `db_path` is never read
+   --> src\engine\db_reader.rs:116:5
+    |
+114 | struct SnapshotDir {
+    |        ----------- field in this struct
+115 |     dir: PathBuf,
+116 |     db_path: PathBuf,
+    |     ^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib) generated 2 warnings (run `cargo fix --lib -p antigravity-inspector` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.68s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+
+running 17 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_leaves_no_sidecar_files ... FAILED
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+
+failures:
+
+---- db_reader_leaves_no_sidecar_files stdout ----
+
+thread 'db_reader_leaves_no_sidecar_files' (7588) panicked at tests\db_reader_test.rs:273:5:
+assertion `left == right` failed
+  left: ["7363ff4a-5f34-40b5-85c8-0b899c254816.db", "7363ff4a-5f34-40b5-85c8-0b899c254816.db-shm", "7363ff4a-5f34-40b5-85c8-0b899c254816.db-wal"]
+ right: ["7363ff4a-5f34-40b5-85c8-0b899c254816.db"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    db_reader_leaves_no_sidecar_files
+
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+
+error: test failed, to rerun pass `--test db_reader_test`

@@ -8108,3 +8108,700 @@ test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 TASK DONE
 ```
 
+### RUN-253 — step-1.1 verifier tests cargo test
+- Время: 2026-10-22T03:49:14.229Z · длительность 9.1s
+- HEAD: `5faf1b2` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-253.log` (sha256 5db8386b0bb62192)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
+test domain_trajectory_meta_matches_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-15274d984751c21a.exe)
+running 8 tests
+test fixture_directory_contains_exactly_the_expected_databases ... ok
+test real_session_sample_is_byte_identical_to_root_fixture ... ok
+test subagent_image_generator_fixture_is_intact ... ok
+test subagent_research_root_dir_fixture_is_intact ... ok
+test subagent_test_reader_fixture_is_intact ... ok
+test root_session_fixture_is_intact ... ok
+test subagent_research_git_fixture_is_intact ... ok
+test subagent_self_fixture_is_intact ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-b85a953a962cebad.exe)
+running 4 tests
+test ipc_get_system_status_reports_zero_sessions ... ok
+test ipc_app_version_matches_cargo_toml ... ok
+test ipc_system_status_golden_roundtrip ... ok
+test ipc_error_preserves_domain_error_display ... ok
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-062 — MUT-a read original directly (начат)
+### RUN-254 — MUT-062 baseline
+- Время: 2026-10-22T03:51:15.721Z · длительность 7.0s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-254.log` (sha256 27f676cb6b1548f5)
+
+```text
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.79s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+running 17 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+```
+
+### RUN-255 — MUT-062 mutant
+- Время: 2026-10-22T03:51:22.818Z · длительность 6.9s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-255.log` (sha256 1d4d4c52b0be0578)
+
+```text
+test db_reader_leaves_no_sidecar_files ... FAILED
+thread 'db_reader_leaves_no_sidecar_files' (7588) panicked at tests\db_reader_test.rs:273:5:
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+error: test failed, to rerun pass `--test db_reader_test`
+--- tail ---
+test db_reader_maps_step_columns ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_leaves_no_sidecar_files ... FAILED
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+failures:
+---- db_reader_leaves_no_sidecar_files stdout ----
+thread 'db_reader_leaves_no_sidecar_files' (7588) panicked at tests\db_reader_test.rs:273:5:
+assertion `left == right` failed
+  left: ["7363ff4a-5f34-40b5-85c8-0b899c254816.db", "7363ff4a-5f34-40b5-85c8-0b899c254816.db-shm", "7363ff4a-5f34-40b5-85c8-0b899c254816.db-wal"]
+ right: ["7363ff4a-5f34-40b5-85c8-0b899c254816.db"]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    db_reader_leaves_no_sidecar_files
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+error: test failed, to rerun pass `--test db_reader_test`
+```
+
+### RUN-256 — MUT-062 restored
+- Время: 2026-10-22T03:51:29.780Z · длительность 6.7s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-256.log` (sha256 74dcaf113b45635c)
+
+```text
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.53s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+running 17 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+```
+
+### MUT-062 — итог: MUT-a read original directly
+- HEAD: `4a92942`
+- blob: `a63c28bd72920dcd9cc48e2c8f26bd4bd3567a19`
+- Файл: `src-tauri/src/engine/db_reader.rs` (sha256: 550b3246f9a41b15c06b206929a5cea9405873f5c92cb4679a8860d7d5e771ab · sha256 до/после: 550b3246f9a4 / 550b3246f9a4)
+- Мутация: `&snapshot.db_path,` → `original_path,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Прогоны: baseline RUN-254 (exit 0) · mutant RUN-255 (exit 101) · restored RUN-256 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 17 failed)**
+
+### MUT-063 — MUT-b has_subtrajectory false (начат)
+### RUN-257 — MUT-063 baseline
+- Время: 2026-10-22T03:52:09.807Z · длительность 6.2s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-257.log` (sha256 21b2f796f3bd090e)
+
+```text
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.00s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+running 17 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+```
+
+### RUN-258 — MUT-063 mutant
+- Время: 2026-10-22T03:52:16.094Z · длительность 6.0s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-258.log` (sha256 681cd20c556e6317)
+
+```text
+test db_reader_reads_uncheckpointed_wal_data ... FAILED
+thread 'db_reader_reads_uncheckpointed_wal_data' (23604) panicked at tests\db_reader_test.rs:365:5:
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+error: test failed, to rerun pass `--test db_reader_test`
+--- tail ---
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... FAILED
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+failures:
+---- db_reader_reads_uncheckpointed_wal_data stdout ----
+thread 'db_reader_reads_uncheckpointed_wal_data' (23604) panicked at tests\db_reader_test.rs:365:5:
+assertion failed: data.steps[103].has_subtrajectory
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    db_reader_reads_uncheckpointed_wal_data
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+error: test failed, to rerun pass `--test db_reader_test`
+```
+
+### RUN-259 — MUT-063 restored
+- Время: 2026-10-22T03:52:22.221Z · длительность 6.2s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-259.log` (sha256 d8dd504081655390)
+
+```text
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.03s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+running 17 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+```
+
+### MUT-063 — итог: MUT-b has_subtrajectory false
+- HEAD: `4a92942`
+- blob: `a63c28bd72920dcd9cc48e2c8f26bd4bd3567a19`
+- Файл: `src-tauri/src/engine/db_reader.rs` (sha256: 550b3246f9a41b15c06b206929a5cea9405873f5c92cb4679a8860d7d5e771ab · sha256 до/после: 550b3246f9a4 / 550b3246f9a4)
+- Мутация: `rusqlite::types::Value::Integer(v) => v != 0,` → `rusqlite::types::Value::Integer(_) => false,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Прогоны: baseline RUN-257 (exit 0) · mutant RUN-258 (exit 101) · restored RUN-259 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 17 failed)**
+
+### MUT-064 — MUT-c count less than 1 (начат)
+### RUN-260 — MUT-064 baseline
+- Время: 2026-10-22T03:52:40.460Z · длительность 6.2s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-260.log` (sha256 deb40cdefaa94030)
+
+```text
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.97s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+running 17 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+```
+
+### RUN-261 — MUT-064 mutant
+- Время: 2026-10-22T03:52:46.739Z · длительность 6.5s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-261.log` (sha256 c767b59569acb016)
+
+```text
+test db_reader_errors_on_wrong_trajectory_meta_rows ... FAILED
+thread 'db_reader_errors_on_wrong_trajectory_meta_rows' (25852) panicked at tests\db_reader_test.rs:585:22:
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+error: test failed, to rerun pass `--test db_reader_test`
+--- tail ---
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... FAILED
+failures:
+---- db_reader_errors_on_wrong_trajectory_meta_rows stdout ----
+thread 'db_reader_errors_on_wrong_trajectory_meta_rows' (25852) panicked at tests\db_reader_test.rs:585:22:
+expected Schema error for "C:\\Users\\Admin\\AppData\\Local\\Temp\\test-meta-rows-17700\\two.db", got Ok(RawSessionData { trajectory_meta: TrajectoryMeta { trajectory_id: "a", cascade_id: "b", trajectory_type: 4, source: 1 }, steps: [], gen_metadata: [], executor_metadata: [] })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    db_reader_errors_on_wrong_trajectory_meta_rows
+test result: FAILED. 16 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+error: test failed, to rerun pass `--test db_reader_test`
+```
+
+### RUN-262 — MUT-064 restored
+- Время: 2026-10-22T03:52:53.360Z · длительность 6.5s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-262.log` (sha256 d790a214e9b00c4c)
+
+```text
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.26s
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-eba17345780eabc9.exe)
+running 17 tests
+test db_reader_error_display_exact ... ok
+test db_reader_errors_on_missing_file ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
+test db_reader_maps_step_columns ... ok
+test db_reader_reads_all_steps_in_order ... ok
+test db_reader_leaves_no_sidecar_files ... ok
+test db_reader_does_not_modify_fixture ... ok
+test db_reader_retry_does_not_retry_permanent_errors ... ok
+test db_reader_retry_gives_up_after_max_attempts ... ok
+test db_reader_retry_recovers_after_transient_failures ... ok
+test db_reader_errors_on_missing_table ... ok
+test db_reader_reads_gen_and_executor_metadata ... ok
+test db_reader_reads_trajectory_meta ... ok
+test db_reader_cleans_up_snapshot_dir ... ok
+test db_reader_reads_uncheckpointed_wal_data ... ok
+test db_reader_reads_every_fixture ... ok
+test db_reader_errors_on_wrong_trajectory_meta_rows ... ok
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+```
+
+### MUT-064 — итог: MUT-c count less than 1
+- HEAD: `4a92942`
+- blob: `a63c28bd72920dcd9cc48e2c8f26bd4bd3567a19`
+- Файл: `src-tauri/src/engine/db_reader.rs` (sha256: 550b3246f9a41b15c06b206929a5cea9405873f5c92cb4679a8860d7d5e771ab · sha256 до/после: 550b3246f9a4 / 550b3246f9a4)
+- Мутация: `if count != 1 {` → `if count < 1 {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test db_reader_test`
+- Прогоны: baseline RUN-260 (exit 0) · mutant RUN-261 (exit 101) · restored RUN-262 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 17 failed)**
+
+### MUT-065 — MUT-d remove PermissionDenied (начат)
+### RUN-263 — MUT-065 baseline
+- Время: 2026-10-22T03:53:25.693Z · длительность 2.1s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-263.log` (sha256 c00d34e00231db3b)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.96s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-264 — MUT-065 mutant
+- Время: 2026-10-22T03:53:27.893Z · длительность 2.0s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-264.log` (sha256 9001d8a8d5a6688a)
+
+```text
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... FAILED
+thread 'engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent' (19460) panicked at src\engine\db_reader.rs:442:13:
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--lib`
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.85s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... FAILED
+failures:
+---- engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent stdout ----
+thread 'engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent' (19460) panicked at src\engine\db_reader.rs:442:13:
+PermissionDenied must be transient
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--lib`
+```
+
+### RUN-265 — MUT-065 restored
+- Время: 2026-10-22T03:53:29.957Z · длительность 2.0s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-265.log` (sha256 1f45213a7234d37f)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.89s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-065 — итог: MUT-d remove PermissionDenied
+- HEAD: `4a92942`
+- blob: `a63c28bd72920dcd9cc48e2c8f26bd4bd3567a19`
+- Файл: `src-tauri/src/engine/db_reader.rs` (sha256: 550b3246f9a41b15c06b206929a5cea9405873f5c92cb4679a8860d7d5e771ab · sha256 до/после: 550b3246f9a4 / 550b3246f9a4)
+- Мутация: `match err.kind() {
+        std::io::ErrorKind::PermissionDenied
+        |` → `match err.kind() {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Прогоны: baseline RUN-263 (exit 0) · mutant RUN-264 (exit 101) · restored RUN-265 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 3 failed)**
+
+### MUT-066 — MUT-e finish_attempts sqlite (начат)
+### RUN-266 — MUT-066 baseline
+- Время: 2026-10-22T03:53:49.427Z · длительность 2.0s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-266.log` (sha256 b8e2d3c288e4dfa6)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.92s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-267 — MUT-066 mutant
+- Время: 2026-10-22T03:53:51.557Z · длительность 1.1s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-267.log` (sha256 5456c7b4871f5f60)
+
+```text
+error[E0425]: cannot find value `locked` in this scope
+error: could not compile `antigravity-inspector` (lib test) due to 1 previous error
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0425]: cannot find value `locked` in this scope
+   --> src\engine\db_reader.rs:422:21
+    |
+422 |             detail: locked.to_string(),
+    |                     ^^^^^^ not found in this scope
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `antigravity-inspector` (lib test) due to 1 previous error
+```
+
+### RUN-268 — MUT-066 restored
+- Время: 2026-10-22T03:53:52.709Z · длительность 1.8s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-268.log` (sha256 8a864ba7b367cf59)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.70s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-066 — итог: MUT-e finish_attempts sqlite
+- HEAD: `4a92942`
+- blob: `a63c28bd72920dcd9cc48e2c8f26bd4bd3567a19`
+- Файл: `src-tauri/src/engine/db_reader.rs` (sha256: 550b3246f9a41b15c06b206929a5cea9405873f5c92cb4679a8860d7d5e771ab · sha256 до/после: 550b3246f9a4 / 550b3246f9a4)
+- Мутация: `Err(InternalAttemptError::Transient(_)) => Err(DbReaderError::LockTimeout {
+            path: path.display().to_string(),
+            attempts,
+        }),` → `Err(InternalAttemptError::Transient(_)) => Err(DbReaderError::Sqlite {
+            path: path.display().to_string(),
+            detail: locked.to_string(),
+        }),`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Прогоны: baseline RUN-266 (exit 0) · mutant RUN-267 (exit 101) · restored RUN-268 (exit 0)
+- **Вердикт: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)**
+
+### MUT-067 — MUT-e finish_attempts sqlite (начат)
+### RUN-269 — MUT-067 baseline
+- Время: 2026-10-22T03:54:46.085Z · длительность 1.8s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-269.log` (sha256 48f1b29afcae62bd)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.75s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-270 — MUT-067 mutant
+- Время: 2026-10-22T03:54:48.011Z · длительность 1.7s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-270.log` (sha256 50237166c7b5066d)
+
+```text
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... FAILED
+thread 'engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout' (26532) panicked at src\engine\db_reader.rs:478:9:
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--lib`
+--- tail ---
+warning: unused variable: `attempts`
+   --> src\engine\db_reader.rs:415:5
+    |
+415 |     attempts: u32,
+    |     ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_attempts`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+warning: `antigravity-inspector` (lib test) generated 1 warning (run `cargo fix --lib -p antigravity-inspector --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.61s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... FAILED
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
+failures:
+---- engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout stdout ----
+thread 'engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout' (26532) panicked at src\engine\db_reader.rs:478:9:
+assertion `left == right` failed
+  left: Err(Sqlite { path: "x.db", detail: "" })
+ right: Err(LockTimeout { path: "x.db", attempts: 5 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout
+test result: FAILED. 2 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--lib`
+```
+
+### RUN-271 — MUT-067 restored
+- Время: 2026-10-22T03:54:49.787Z · длительность 1.7s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-271.log` (sha256 8caf8a179519b45b)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.60s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-7627ade1c270b713.exe)
+running 3 tests
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-067 — итог: MUT-e finish_attempts sqlite
+- HEAD: `4a92942`
+- blob: `a63c28bd72920dcd9cc48e2c8f26bd4bd3567a19`
+- Файл: `src-tauri/src/engine/db_reader.rs` (sha256: 550b3246f9a41b15c06b206929a5cea9405873f5c92cb4679a8860d7d5e771ab · sha256 до/после: 550b3246f9a4 / 550b3246f9a4)
+- Мутация: `DbReaderError::LockTimeout {
+            path: path.display().to_string(),
+            attempts,
+        }` → `DbReaderError::Sqlite {
+            path: path.display().to_string(),
+            detail: String::new(),
+        }`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib`
+- Прогоны: baseline RUN-269 (exit 0) · mutant RUN-270 (exit 101) · restored RUN-271 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 3 failed)**
+
+### RUN-272 — capture UNIT_RESULTS.md
+- Время: 2026-10-22T03:56:09.727Z · длительность 2.7s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-272.log` (sha256 eec15fec63486820)
+
+```text
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ tests/smoke.test.ts (8 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 334ms
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  05:56:10
+   Duration  1.76s (transform 159ms, setup 0ms, collect 509ms, tests 350ms, environment 920ms, prepare 639ms)
+```
+
+### RUN-273 — step-1.1 verifier verify
+- Время: 2026-10-22T03:56:52.113Z · длительность 0.5s
+- HEAD: `4a92942` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 5faf1b2 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-273.log` (sha256 dd54d9f511bccfa6)
+
+```text
+Задача 5faf1b2..4a92942 · последний коммит с кодом 4a92942 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-272 на 4a92942: 26 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-272 на 4a92942: 26 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 272
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
