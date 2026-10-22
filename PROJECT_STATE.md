@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-22.
+> **Дата обновления:** 2026-10-23.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -89,8 +89,14 @@
 
 #### Известные ограничения:
 - LockTimeout/transient-классификация io-ошибок Windows (32/33) проверена только unit-тестами (запуск на Windows); retry_with_backoff паникует при max_attempts == 0.
+- Проверка `inspect_delimited()` (`DelimitedView::Ambiguous` / `DelimitedView::Binary`) в `proto_wire.rs` носит исключительно диагностический характер и не заменяет строгий разбор по схеме на Шагах 1.3/1.4.
 #### В процессе:
-- *Ожидает Шага 1.2 (`proto_wire.rs`).*
+- **Шаг 1.2 на проверке у верификатора (`src-tauri/src/engine/proto_wire.rs`, `src-tauri/src/engine/mod.rs`, `src-tauri/tests/proto_wire_test.rs`)**:
+  - Публичный API: `MAX_FIELD_NUMBER` (`536_870_911`), `WireType` (`Varint = 0`, `Fixed64 = 1`, `LengthDelimited = 2`, `Fixed32 = 5`), `WireValue<'a>` (`Varint(u64)`, `Fixed64(u64)`, `LengthDelimited(&'a [u8])`, `Fixed32(u32)`), `WireField<'a>` (`number`, `wire_type`, `value`, методы `as_str`, `as_nested`, `inspect_delimited`), `WireMessage<'a>` (`fields`, методы `parse`, `field`, `fields_with_number`), `DelimitedView<'a>` (`CleanText`, `Nested`, `Ambiguous`, `Binary`), `WireError` (`UnexpectedEof`, `VarintOverflow`, `ZeroFieldNumber`, `FieldNumberTooLarge`, `InvalidWireType`, `LengthExceedsBuffer`, `NotLengthDelimited`, `InvalidUtf8`).
+  - Архитектурное решение: вложенный разбор выполняется только явно по схеме вызовом `WireField::as_nested()`, без автоматической эвристической рекурсии, поскольку в Protobuf wire type 2 одинаков для строк, сырых байтов и вложенных сообщений, и автоматический рекурсивный разбор приводит к ложным срабатываниям на коротких ASCII-строках (например, `" A"` валидно разбирается как поле 4 со значением 65).
+  - Счётчики тестов на коммите `99cb847` (свидетельства `16186c4`): Rust `3 + 17 + 14 + 8 + 4 + 16 = 62` passed, 0 failed (`RUN-282`); Vitest 26 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-346`); проверка типов `cargo check --tests` (`RUN-281`, exit 0).
+  - Мутационный аудит на коммите `99cb847`: 21 мутация `MUT-002`–`MUT-022` — все `KILLED` (предварительный `MUT-001` на базе `24ed7e2` выявил эквивалентный мутант при совмещённой проверке 10-го байта varint, после выделения `low = byte & 0x7F` в коммите `99cb847` перезапущен как `MUT-002` с вердиктом `KILLED`).
+  - Верификация `verify_task` в режиме `--solo`: `RUN-347` (`TASK DONE`, роли не разделены).
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -146,4 +152,5 @@
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
 2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код c991b02, свидетельства 194e962, 26 Vitest + 26 Rust тестов, верификация verify_task RUN-212).
 3. **Шаг 1.1**: Zero-Lock SQLite Reader (`db_reader.rs`). Принят (код 4a92942, свидетельства 311a5fc, 26 Vitest + 46 Rust тестов (3+17+14+8+4), мутации MUT-062–MUT-065, MUT-067 KILLED, верификация verify_task RUN-273).
-4. **Шаг 1.2 (следующая веха)**: Низкоуровневый декодер Protobuf Wire-Format (`proto_wire.rs`).
+4. **Шаг 1.2**: Низкоуровневый декодер Protobuf Wire-Format (`proto_wire.rs`). На проверке у верификатора (код `99cb847`, свидетельства `16186c4`, 26 Vitest + 62 Rust тестов (3+17+14+8+4+16=62), мутации `MUT-002`–`MUT-022` KILLED, верификация `verify_task` RUN-347).
+5. **Шаг 1.3 (следующая веха)**: Декодирование вызовов инструментов и их аргументов (`step_decoder.rs` — ч. 1).
