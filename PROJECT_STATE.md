@@ -85,10 +85,10 @@
 - Тесты заменены внешним верификатором (коммит `4a92942`): 17+3 Rust-теста для db_reader (3 unit-теста в `src-tauri/src/engine/db_reader.rs` + 17 тестов в `src-tauri/tests/db_reader_test.rs`, 20 passed, 0 failed, RUN-253).
 - Чувствительность тестов подтверждена мутационным аудитом: `MUT-051`–`MUT-061` (старые тесты, KILLED) и `MUT-062`–`MUT-065`, `MUT-067` (новые тесты верификатора: MUT-062 чтение оригинала вместо snapshot, MUT-063 Integer WAL check, MUT-064 count < 1, MUT-065 PermissionDenied transient, MUT-067 LockTimeout finish_attempts — все KILLED).
 - Общий сьют тестов проекта: 26 Vitest-тестов (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `4a92942`, RUN-272: 26 passed, 0 failed) и 46 Rust-тестов (`cargo test`, RUN-253: 3 unit в lib + 17 db_reader + 14 domain + 8 fixture + 4 ipc, 46 passed, 0 failed).
-- Статус Шага 1.1: на проверке у верификатора. Тесты заменены внешним верификатором (код-коммит `4a92942`); свидетельства коммит `311a5fc`; верификация `verify_task` выполнена в режиме `--solo` (RUN-273: TASK DONE).
+- Статус Шага 1.1: принят (код 4a92942, свидетельства 311a5fc). Тесты заменены внешним верификатором; верификация `verify_task` выполнена в режиме `--solo` (RUN-273: TASK DONE).
 
 #### Известные ограничения:
-- LockTimeout/transient-классификация io-ошибок Windows (32/33) проверена только unit-тестами на Linux-логике; retry_with_backoff паникует при max_attempts == 0.
+- LockTimeout/transient-классификация io-ошибок Windows (32/33) проверена только unit-тестами (запуск на Windows); retry_with_backoff паникует при max_attempts == 0.
 #### В процессе:
 - *Ожидает Шага 1.2 (`proto_wire.rs`).*
 #### Отложено (Технический долг):
@@ -145,5 +145,5 @@
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
 2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код c991b02, свидетельства 194e962, 26 Vitest + 26 Rust тестов, верификация verify_task RUN-212).
-3. **Шаг 1.1**: Zero-Lock SQLite Reader (`db_reader.rs`). На проверке у верификатора (тесты верификатора, код 4a92942, свидетельства 311a5fc, 26 Vitest + 46 Rust тестов (3+17+14+8+4), мутации MUT-062–MUT-065, MUT-067 KILLED, верификация verify_task RUN-273).
+3. **Шаг 1.1**: Zero-Lock SQLite Reader (`db_reader.rs`). Принят (код 4a92942, свидетельства 311a5fc, 26 Vitest + 46 Rust тестов (3+17+14+8+4), мутации MUT-062–MUT-065, MUT-067 KILLED, верификация verify_task RUN-273).
 4. **Шаг 1.2 (следующая веха)**: Низкоуровневый декодер Protobuf Wire-Format (`proto_wire.rs`).
