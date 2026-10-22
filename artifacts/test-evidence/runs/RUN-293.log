@@ -1,0 +1,81 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.33s
+     Running tests\proto_wire_test.rs (src-tauri\target\debug\deps\proto_wire_test-c18dd305f9f28281.exe)
+
+running 16 tests
+test proto_wire_error_display_exact ... ok
+test proto_wire_as_str_and_as_nested ... ok
+test proto_wire_every_prefix_is_ok_only_at_field_boundaries ... ok
+test proto_wire_handles_empty_zero_length_and_repeated_fields ... ok
+test proto_wire_length_delimited_is_zero_copy ... ok
+test proto_wire_inspect_delimited_classifies_honestly ... FAILED
+test proto_wire_decodes_varint_values ... FAILED
+test proto_wire_parses_all_four_wire_types ... ok
+test proto_wire_rejects_bad_tags_with_offsets ... FAILED
+test proto_wire_rejects_string_and_nested_access_to_non_delimited_fields ... ok
+test proto_wire_rejects_varint_overflow_with_offset ... ok
+test proto_wire_reports_truncation_with_exact_errors ... FAILED
+test proto_wire_never_panics_on_pseudo_random_buffers ... ok
+test proto_wire_parses_every_real_payload_and_matches_step_columns ... FAILED
+test proto_wire_real_nested_navigation_on_tool_result_step ... FAILED
+test proto_wire_real_top_level_shape_of_known_steps ... FAILED
+
+failures:
+
+---- proto_wire_inspect_delimited_classifies_honestly stdout ----
+
+thread 'proto_wire_inspect_delimited_classifies_honestly' (17632) panicked at tests\proto_wire_test.rs:324:5:
+assertion `left == right` failed
+  left: Ambiguous { text: " A", nested: WireMessage { fields: [WireField { number: 4, wire_type: Varint, value: Varint(1) }] } }
+ right: Ambiguous { text: " A", nested: WireMessage { fields: [WireField { number: 4, wire_type: Varint, value: Varint(65) }] } }
+
+---- proto_wire_decodes_varint_values stdout ----
+
+thread 'proto_wire_decodes_varint_values' (9332) panicked at tests\proto_wire_test.rs:92:9:
+assertion `left == right` failed: bytes [7F]
+  left: [WireField { number: 1, wire_type: Varint, value: Varint(63) }]
+ right: [WireField { number: 1, wire_type: Varint, value: Varint(127) }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- proto_wire_rejects_bad_tags_with_offsets stdout ----
+
+thread 'proto_wire_rejects_bad_tags_with_offsets' (1780) panicked at tests\proto_wire_test.rs:133:5:
+assertion `left == right` failed
+  left: [WireField { number: 519961591, wire_type: Varint, value: Varint(1) }]
+ right: [WireField { number: 536870911, wire_type: Varint, value: Varint(1) }]
+
+---- proto_wire_reports_truncation_with_exact_errors stdout ----
+
+thread 'proto_wire_reports_truncation_with_exact_errors' (19668) panicked at tests\proto_wire_test.rs:159:5:
+assertion `left == right` failed
+  left: Err(LengthExceedsBuffer { offset: 11, length: 13798745566948089791, available: 0 })
+ right: Err(LengthExceedsBuffer { offset: 11, length: 18446744073709551615, available: 0 })
+
+---- proto_wire_parses_every_real_payload_and_matches_step_columns stdout ----
+
+thread 'proto_wire_parses_every_real_payload_and_matches_step_columns' (144) panicked at tests\proto_wire_test.rs:396:37:
+1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db idx 0: unsupported wire type 6 at offset 1638
+
+---- proto_wire_real_nested_navigation_on_tool_result_step stdout ----
+
+thread 'proto_wire_real_nested_navigation_on_tool_result_step' (24628) panicked at tests\proto_wire_test.rs:482:43:
+called `Result::unwrap()` on an `Err` value: InvalidWireType { offset: 589, wire_type: 7 }
+
+---- proto_wire_real_top_level_shape_of_known_steps stdout ----
+
+thread 'proto_wire_real_top_level_shape_of_known_steps' (8972) panicked at tests\proto_wire_test.rs:461:47:
+called `Result::unwrap()` on an `Err` value: InvalidWireType { offset: 4535, wire_type: 4 }
+
+
+failures:
+    proto_wire_decodes_varint_values
+    proto_wire_inspect_delimited_classifies_honestly
+    proto_wire_parses_every_real_payload_and_matches_step_columns
+    proto_wire_real_nested_navigation_on_tool_result_step
+    proto_wire_real_top_level_shape_of_known_steps
+    proto_wire_rejects_bad_tags_with_offsets
+    proto_wire_reports_truncation_with_exact_errors
+
+test result: FAILED. 9 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test proto_wire_test`
