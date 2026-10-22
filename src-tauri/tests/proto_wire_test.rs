@@ -134,6 +134,10 @@ fn proto_wire_rejects_bad_tags_with_offsets() {
     // 536870912 недопустим
     let too_big = [0x80, 0x80, 0x80, 0x80, 0x10, 0x01];
     assert_eq!(parse(&too_big), Err(WireError::FieldNumberTooLarge { offset: 0 }));
+    // то же самое не в начале буфера: смещение указывает на начало тега
+    let mut shifted = vec![0x08, 0x01];
+    shifted.extend_from_slice(&too_big);
+    assert_eq!(parse(&shifted), Err(WireError::FieldNumberTooLarge { offset: 2 }));
 }
 
 // 5
