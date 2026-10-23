@@ -1,0 +1,28 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.58s
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
+
+running 20 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test parse_view_file_range_cases ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+
+test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
