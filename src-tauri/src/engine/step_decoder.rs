@@ -1,7 +1,7 @@
 use std::collections::HashMap;
 use std::fmt;
 
-use crate::domain::{RawStepRow, ToolCallInfo};
+use crate::domain::{DecodedStep, FileReadRange, RawStepRow, StepType, ToolCallInfo, ToolResultInfo};
 use crate::engine::proto_wire::{WireError, WireField, WireMessage};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -11,6 +11,21 @@ pub struct DecodedToolCall {
     pub result_step_idx: Option<i64>,
     pub result_status: Option<i64>,
     pub call: ToolCallInfo,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum CommandExitStatus {
+    ExitCode(i32),
+    MissingExitCode,
+}
+
+impl CommandExitStatus {
+    pub fn code(self) -> Option<i32> {
+        match self {
+            CommandExitStatus::ExitCode(code) => Some(code),
+            CommandExitStatus::MissingExitCode => None,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -62,6 +77,28 @@ pub enum StepDecoderError {
         call_step_idx: i64,
         result_step_idx: i64,
         field: &'static str,
+    },
+    DuplicateField {
+        step_idx: i64,
+        context: &'static str,
+        field_number: u32,
+    },
+    FinalResponseMismatch {
+        step_idx: i64,
+    },
+    MissingToolResultText {
+        step_idx: i64,
+        call_id: String,
+    },
+    InvalidViewFileHeader {
+        step_idx: i64,
+        call_id: String,
+        detail: String,
+    },
+    InvalidExitCode {
+        step_idx: i64,
+        call_id: String,
+        raw_line: String,
     },
 }
 
@@ -161,6 +198,48 @@ impl fmt::Display for StepDecoderError {
                 write!(
                     f,
                     "tool result at step {result_step_idx} mismatches call '{call_id}' from step {call_step_idx} on field '{field}'"
+                )
+            }
+            StepDecoderError::DuplicateField {
+                step_idx,
+                context,
+                field_number,
+            } => {
+                write!(
+                    f,
+                    "duplicate protobuf field .{field_number} at step {step_idx} ({context})"
+                )
+            }
+            StepDecoderError::FinalResponseMismatch { step_idx } => {
+                write!(
+                    f,
+                    "final response copy .20.8 differs from .20.1 at step {step_idx}"
+                )
+            }
+            StepDecoderError::MissingToolResultText { step_idx, call_id } => {
+                write!(
+                    f,
+                    "tool result text is missing for call '{call_id}' at step {step_idx}"
+                )
+            }
+            StepDecoderError::InvalidViewFileHeader {
+                step_idx,
+                call_id,
+                detail,
+            } => {
+                write!(
+                    f,
+                    "invalid view_file header for call '{call_id}' at step {step_idx}: {detail}"
+                )
+            }
+            StepDecoderError::InvalidExitCode {
+                step_idx,
+                call_id,
+                raw_line,
+            } => {
+                write!(
+                    f,
+                    "invalid exit code line for call '{call_id}' at step {step_idx}: {raw_line}"
                 )
             }
         }
@@ -365,4 +444,290 @@ pub fn decode_tool_calls(steps: &[RawStepRow]) -> Result<Vec<DecodedToolCall>, S
     }
 
     Ok(decoded_calls)
+}
+
+fn optional_unique_field<'a>(
+    msg: &'a WireMessage<'a>,
+    step_idx: i64,
+    context: &'static str,
+    field_number: u32,
+) -> Result<Option<&'a WireField<'a>>, StepDecoderError> {
+    let mut iter = msg.fields_with_number(field_number);
+    let Some(first) = iter.next() else {
+        return Ok(None);
+    };
+    if iter.next().is_some() {
+        return Err(StepDecoderError::DuplicateField {
+            step_idx,
+            context,
+            field_number,
+        });
+    }
+    Ok(Some(first))
+}
+
+fn optional_unique_str<'a>(
+    msg: &'a WireMessage<'a>,
+    step_idx: i64,
+    context: &'static str,
+    field_number: u32,
+) -> Result<Option<&'a str>, StepDecoderError> {
+    let Some(field) = optional_unique_field(msg, step_idx, context, field_number)? else {
+        return Ok(None);
+    };
+    let text = field.as_str().map_err(|source| StepDecoderError::Wire {
+        step_idx,
+        context,
+        source,
+    })?;
+    Ok(Some(text))
+}
+
+fn parse_strict_u64(s: &str) -> Option<u64> {
+    if s.starts_with('+') {
+        return None;
+    }
+    s.parse::<u64>().ok()
+}
+
+const EXIT_PREFIX: &str = "\nThe command exited with code ";
+const FILE_PATH_PREFIX: &str = "File Path: ";
+const TOTAL_LINES_PREFIX: &str = "Total Lines: ";
+const TOTAL_BYTES_PREFIX: &str = "Total Bytes: ";
+const SHOWING_LINES_PREFIX: &str = "Showing lines ";
+const RANGE_SEP: &str = " to ";
+const CTX_STEP_PAYLOAD: &str = "step_payload";
+const CTX_20: &str = ".20";
+const CTX_140: &str = ".140";
+const CTX_140_2: &str = ".140.2";
+const CTX_31: &str = ".31";
+const TOOL_RUN_COMMAND: &str = "run_command";
+const TOOL_VIEW_FILE: &str = "view_file";
+
+pub fn parse_run_command_exit(
+    text: &str,
+    step_idx: i64,
+    call_id: &str,
+) -> Result<CommandExitStatus, StepDecoderError> {
+    if !text.starts_with(EXIT_PREFIX) {
+        return Ok(CommandExitStatus::MissingExitCode);
+    }
+    let after_leading_nl = &text[1..];
+    let first_line = after_leading_nl.split('\n').next().unwrap_or(after_leading_nl);
+    let after_prefix = &first_line[EXIT_PREFIX.len() - 1..];
+    let bad_exit = || StepDecoderError::InvalidExitCode {
+        step_idx,
+        call_id: call_id.to_string(),
+        raw_line: first_line.to_string(),
+    };
+    let Some(num_str) = after_prefix.strip_suffix('.') else {
+        return Err(bad_exit());
+    };
+    if num_str.starts_with('+') {
+        return Err(bad_exit());
+    }
+    let code = num_str.parse::<i32>().map_err(|_| bad_exit())?;
+    Ok(CommandExitStatus::ExitCode(code))
+}
+
+pub fn parse_view_file_range(
+    text: &str,
+    step_idx: i64,
+    call_id: &str,
+) -> Result<Option<FileReadRange>, StepDecoderError> {
+    if !text.starts_with(FILE_PATH_PREFIX) {
+        return Ok(None);
+    }
+    let bad_header = |detail: &str| StepDecoderError::InvalidViewFileHeader {
+        step_idx,
+        call_id: call_id.to_string(),
+        detail: detail.to_string(),
+    };
+    let mut lines = text.split('\n');
+    let _line0 = lines.next();
+    let (Some(line1), Some(line2), Some(line3)) = (lines.next(), lines.next(), lines.next()) else {
+        return Err(bad_header("view_file header has fewer than 4 lines"));
+    };
+    let Some(total_str) = line1.strip_prefix(TOTAL_LINES_PREFIX) else {
+        return Err(bad_header("missing 'Total Lines: ' line"));
+    };
+    let Some(total_lines) = parse_strict_u64(total_str) else {
+        return Err(bad_header("invalid Total Lines value"));
+    };
+    if !line2.starts_with(TOTAL_BYTES_PREFIX) {
+        return Err(bad_header("missing 'Total Bytes: ' line"));
+    }
+    let Some(showing_str) = line3.strip_prefix(SHOWING_LINES_PREFIX) else {
+        return Err(bad_header("missing 'Showing lines ' line"));
+    };
+    let Some((start_str, end_str)) = showing_str.split_once(RANGE_SEP) else {
+        return Err(bad_header("missing ' to ' in Showing lines"));
+    };
+    let (Some(start_line), Some(end_line)) =
+        (parse_strict_u64(start_str), parse_strict_u64(end_str))
+    else {
+        return Err(bad_header("invalid start or end line in Showing lines"));
+    };
+    let range = FileReadRange::new(start_line, end_line, total_lines)
+        .map_err(|err| bad_header(&err.to_string()))?;
+    Ok(Some(range))
+}
+
+fn decode_tool_result_text(
+    top: &WireMessage<'_>,
+    step_idx: i64,
+    call_id: &str,
+) -> Result<String, StepDecoderError> {
+    if let Some(field_140) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 140)? {
+        let msg_140 = parse_nested(field_140, step_idx, CTX_140)?;
+        if let Some(field_140_2) = optional_unique_field(&msg_140, step_idx, CTX_140, 2)? {
+            let msg_140_2 = parse_nested(field_140_2, step_idx, CTX_140_2)?;
+            let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 1)? else {
+                return Err(StepDecoderError::MissingField {
+                    step_idx,
+                    context: CTX_140_2,
+                    field_number: 1,
+                });
+            };
+            return Ok(text.to_string());
+        }
+    }
+    if let Some(field_31) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 31)? {
+        let msg_31 = parse_nested(field_31, step_idx, CTX_31)?;
+        if let Some(text) = optional_unique_str(&msg_31, step_idx, CTX_31, 2)? {
+            return Ok(text.to_string());
+        }
+    }
+    Err(StepDecoderError::MissingToolResultText {
+        step_idx,
+        call_id: call_id.to_string(),
+    })
+}
+
+pub fn decode_steps(steps: &[RawStepRow]) -> Result<Vec<DecodedStep>, StepDecoderError> {
+    let linked_calls = decode_tool_calls(steps)?;
+    let mut calls_by_step: HashMap<i64, Vec<ToolCallInfo>> = HashMap::new();
+    let mut call_by_result_step: HashMap<i64, (String, String)> = HashMap::new();
+
+    for entry in linked_calls {
+        if let Some(res_idx) = entry.result_step_idx {
+            call_by_result_step.insert(
+                res_idx,
+                (entry.call.call_id.clone(), entry.call.tool_name.clone()),
+            );
+        }
+        calls_by_step
+            .entry(entry.call_step_idx)
+            .or_default()
+            .push(entry.call);
+    }
+
+    let mut out = Vec::with_capacity(steps.len());
+
+    for step in steps {
+        let step_type = StepType::from_code(step.step_type);
+        match step_type {
+            StepType::ModelTurn => {
+                let payload = require_payload(step)?;
+                let top = parse_top(payload, step.idx)?;
+                let field_20 = top.field(20).expect("validated by decode_tool_calls");
+                let msg_20 = parse_nested(field_20, step.idx, CTX_20)?;
+
+                let thoughts_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 3)?;
+                let final_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 1)?;
+                let copy_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 8)?;
+
+                let thoughts = match thoughts_raw {
+                    Some(s) if s.is_empty() => {
+                        return Err(StepDecoderError::EmptyStringField {
+                            step_idx: step.idx,
+                            context: CTX_20,
+                            field_number: 3,
+                        });
+                    }
+                    Some(s) => Some(s.to_string()),
+                    None => None,
+                };
+
+                let final_response = match final_raw {
+                    Some(s) if s.is_empty() => {
+                        return Err(StepDecoderError::EmptyStringField {
+                            step_idx: step.idx,
+                            context: CTX_20,
+                            field_number: 1,
+                        });
+                    }
+                    Some(s) => Some(s.to_string()),
+                    None => None,
+                };
+
+                if let Some(copy_str) = copy_raw {
+                    if final_raw != Some(copy_str) {
+                        return Err(StepDecoderError::FinalResponseMismatch { step_idx: step.idx });
+                    }
+                }
+
+                let tool_calls = calls_by_step.remove(&step.idx).unwrap_or_default();
+                out.push(DecodedStep {
+                    idx: step.idx,
+                    step_type,
+                    status: step.status,
+                    user_prompt: None,
+                    thoughts,
+                    final_response,
+                    tool_calls,
+                    tool_result: None,
+                });
+            }
+            StepType::ToolResult => {
+                let payload = require_payload(step)?;
+                let top = parse_top(payload, step.idx)?;
+                let (call_id, tool_name) = call_by_result_step
+                    .remove(&step.idx)
+                    .expect("validated by decode_tool_calls");
+                let text = decode_tool_result_text(&top, step.idx, &call_id)?;
+                let exit_code = if tool_name == TOOL_RUN_COMMAND {
+                    parse_run_command_exit(&text, step.idx, &call_id)?.code()
+                } else {
+                    None
+                };
+                let file_range = if tool_name == TOOL_VIEW_FILE {
+                    parse_view_file_range(&text, step.idx, &call_id)?
+                } else {
+                    None
+                };
+                out.push(DecodedStep {
+                    idx: step.idx,
+                    step_type,
+                    status: step.status,
+                    user_prompt: None,
+                    thoughts: None,
+                    final_response: None,
+                    tool_calls: Vec::new(),
+                    tool_result: Some(ToolResultInfo {
+                        call_id,
+                        tool_name,
+                        status: step.status,
+                        text,
+                        exit_code,
+                        file_range,
+                    }),
+                });
+            }
+            _ => {
+                out.push(DecodedStep {
+                    idx: step.idx,
+                    step_type,
+                    status: step.status,
+                    user_prompt: None,
+                    thoughts: None,
+                    final_response: None,
+                    tool_calls: Vec::new(),
+                    tool_result: None,
+                });
+            }
+        }
+    }
+
+    Ok(out)
 }
