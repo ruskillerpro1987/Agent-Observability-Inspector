@@ -1,0 +1,62 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: unused variable: `call_idx`
+   --> src\engine\step_decoder.rs:289:18
+    |
+289 |             for (call_idx, call_field) in msg_20.fields_with_number(7).enumerate() {
+    |                  ^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_call_idx`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib) generated 1 warning (run `cargo fix --lib -p antigravity-inspector` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.54s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-de663f95552b024d.exe)
+
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... FAILED
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... FAILED
+test step_decoder_matches_golden_for_every_real_fixture ... FAILED
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+
+failures:
+
+---- step_decoder_pairs_by_call_id_not_by_position stdout ----
+
+thread 'step_decoder_pairs_by_call_id_not_by_position' (3124) panicked at tests\step_decoder_test.rs:323:5:
+assertion `left == right` failed
+  left: [("call_A", 10, 0, Some(13), Some(7)), ("call_B", 10, 0, Some(14), Some(3)), ("call_C", 10, 0, Some(12), Some(3))]
+ right: [("call_A", 10, 0, Some(13), Some(7)), ("call_B", 10, 1, Some(14), Some(3)), ("call_C", 10, 2, Some(12), Some(3))]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- step_decoder_multi_call_steps_pair_results_by_call_id stdout ----
+
+thread 'step_decoder_multi_call_steps_pair_results_by_call_id' (20352) panicked at tests\step_decoder_test.rs:233:5:
+assertion `left == right` failed
+  left: [(0, Some(19), Some(3)), (0, Some(20), Some(3)), (0, Some(21), Some(3)), (0, Some(22), Some(3)), (0, Some(23), Some(3)), (0, Some(24), Some(3))]
+ right: [(0, Some(19), Some(3)), (1, Some(20), Some(3)), (2, Some(21), Some(3)), (3, Some(22), Some(3)), (4, Some(23), Some(3)), (5, Some(24), Some(3))]
+
+---- step_decoder_matches_golden_for_every_real_fixture stdout ----
+
+thread 'step_decoder_matches_golden_for_every_real_fixture' (8060) panicked at tests\step_decoder_test.rs:137:13:
+assertion `left == right` failed: 7363ff4a-5f34-40b5-85c8-0b899c254816.db call_1565421
+  left: Number(1)
+ right: 0
+
+
+failures:
+    step_decoder_matches_golden_for_every_real_fixture
+    step_decoder_multi_call_steps_pair_results_by_call_id
+    step_decoder_pairs_by_call_id_not_by_position
+
+test result: FAILED. 11 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+
+error: test failed, to rerun pass `--test step_decoder_test`

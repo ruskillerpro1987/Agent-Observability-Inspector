@@ -1,0 +1,85 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.18s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-de663f95552b024d.exe)
+
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_duplicate_ids_are_errors ... FAILED
+test step_decoder_pairs_by_call_id_not_by_position ... FAILED
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... FAILED
+test step_decoder_detects_mismatch_between_call_and_result ... FAILED
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... FAILED
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... FAILED
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... FAILED
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+
+failures:
+
+---- step_decoder_duplicate_ids_are_errors stdout ----
+
+thread 'step_decoder_duplicate_ids_are_errors' (4600) panicked at tests\step_decoder_test.rs:375:5:
+assertion `left == right` failed
+  left: Ok([DecodedToolCall { call_step_idx: 1, call_index_in_step: 0, result_step_idx: None, result_status: Some(3), call: ToolCallInfo { call_id: "call_1", tool_name: "run_command", arguments: {} } }])
+ right: Err(DuplicateResultCallId { call_id: "call_1", first_result_step_idx: 2, second_result_step_idx: 4 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- step_decoder_pairs_by_call_id_not_by_position stdout ----
+
+thread 'step_decoder_pairs_by_call_id_not_by_position' (12268) panicked at tests\step_decoder_test.rs:323:5:
+assertion `left == right` failed
+  left: [("call_A", 10, 0, None, Some(7)), ("call_B", 10, 1, None, Some(3)), ("call_C", 10, 2, None, Some(3))]
+ right: [("call_A", 10, 0, Some(13), Some(7)), ("call_B", 10, 1, Some(14), Some(3)), ("call_C", 10, 2, Some(12), Some(3))]
+
+---- step_decoder_keeps_unknown_tools_and_ignores_other_step_types stdout ----
+
+thread 'step_decoder_keeps_unknown_tools_and_ignores_other_step_types' (19864) panicked at tests\step_decoder_test.rs:443:5:
+assertion `left == right` failed
+  left: None
+ right: Some(4)
+
+---- step_decoder_detects_mismatch_between_call_and_result stdout ----
+
+thread 'step_decoder_detects_mismatch_between_call_and_result' (18404) panicked at tests\step_decoder_test.rs:588:5:
+assertion `left == right` failed
+  left: None
+ right: Some(4)
+
+---- step_decoder_unpaired_call_has_no_result stdout ----
+
+thread 'step_decoder_unpaired_call_has_no_result' (2272) panicked at tests\step_decoder_test.rs:343:5:
+assertion `left == right` failed
+  left: (None, Some(3))
+ right: (Some(2), Some(3))
+
+---- step_decoder_matches_golden_for_every_real_fixture stdout ----
+
+thread 'step_decoder_matches_golden_for_every_real_fixture' (29524) panicked at tests\step_decoder_test.rs:138:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db call_3975761
+  left: Number(2)
+ right: Null
+
+---- step_decoder_multi_call_steps_pair_results_by_call_id stdout ----
+
+thread 'step_decoder_multi_call_steps_pair_results_by_call_id' (24140) panicked at tests\step_decoder_test.rs:233:5:
+assertion `left == right` failed
+  left: [(0, None, Some(3)), (1, None, Some(3)), (2, None, Some(3)), (3, None, Some(3)), (4, None, Some(3)), (5, None, Some(3))]
+ right: [(0, Some(19), Some(3)), (1, Some(20), Some(3)), (2, Some(21), Some(3)), (3, Some(22), Some(3)), (4, Some(23), Some(3)), (5, Some(24), Some(3))]
+
+
+failures:
+    step_decoder_detects_mismatch_between_call_and_result
+    step_decoder_duplicate_ids_are_errors
+    step_decoder_keeps_unknown_tools_and_ignores_other_step_types
+    step_decoder_matches_golden_for_every_real_fixture
+    step_decoder_multi_call_steps_pair_results_by_call_id
+    step_decoder_pairs_by_call_id_not_by_position
+    step_decoder_unpaired_call_has_no_result
+
+test result: FAILED. 7 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--test step_decoder_test`
