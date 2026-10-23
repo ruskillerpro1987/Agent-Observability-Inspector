@@ -94,7 +94,7 @@
   - Мутационный аудит: 21 мутация `MUT-002`–`MUT-022` на коммите `99cb847` и `MUT-023` (`FieldNumberTooLarge offset`, поймана тестом `proto_wire_rejects_bad_tags_with_offsets`) на коммите `00a00f1` — все `KILLED` (предварительный `MUT-001` на базе `24ed7e2` выявил эквивалентный мутант при совмещённой проверке 10-го байта varint, после выделения `low = byte & 0x7F` в коммите `99cb847` перезапущен как `MUT-002` с вердиктом `KILLED`).
   - Верификация `verify_task` в режиме `--solo`: `RUN-347` (на `99cb847`) и `RUN-353` (на `00a00f1`, `TASK DONE`, роли не разделены).
 - Реализован декодер вызовов инструментов и их аргументов (`src-tauri/src/engine/step_decoder.rs`, `src-tauri/src/engine/mod.rs`, `src-tauri/tests/step_decoder_test.rs`, `tests/fixtures/step_decoder_golden.json`):
-  - **Статус:** Шаг 1.3 на проверке у верификатора (код `a5a6e1a`, свидетельства `91404ce`).
+  - **Статус:** Шаг 1.3 принят и запушен (код `a5a6e1a`, свидетельства `91404ce`).
   - Публичный API: `DecodedToolCall` (`call_step_idx: i64`, `call_index_in_step: usize`, `result_step_idx: Option<i64>`, `result_status: Option<i64>`, `call: ToolCallInfo`; `Debug, Clone, PartialEq`, без `Serialize`/`Deserialize` и без TS-зеркала), `StepDecoderError` (`MissingStepPayload`, `Wire`, `MissingField`, `EmptyStringField`, `InvalidArgumentsJson`, `ArgumentsNotJsonObject`, `DuplicateCallId`, `DuplicateResultCallId`, `OrphanResult`, `ResultCallMismatch` с `Display` и `std::error::Error`), `decode_tool_calls(steps: &[RawStepRow]) -> Result<Vec<DecodedToolCall>, StepDecoderError>`.
   - Архитектурные решения:
     - Связывание вызовов (`step_type = 15`, `.20.7[]`) и результатов (`step_type = 132`, `.5.4`) выполняется строго по ключу `call_id`, а не по `N+1`: во всех 6 фикстурах (82 вызова суммарно; 69 в корневой `7363ff4a-5f34-40b5-85c8-0b899c254816.db`) результат `k`-го вызова шага `N` лежит в шаге `N + 1 + k` (в `7363ff4a` только 21 из 69 вызовов с `k = 0` имеют результат на `N+1`, а остальные 48 вызовов с `k >= 1` — на шагах от `N+2` до `N+16`).
@@ -110,7 +110,7 @@
 - Два мутанта в `proto_wire.rs` (замена `unwrap_or` на чтении тега и `.min(available)` на длине LEN) эквивалентны исходному коду.
 - В `step_decoder.rs` частичное чтение сессий с аномалиями не поддержано: вся декодировка `decode_tool_calls` падает на первой встреченной ошибке.
 #### В процессе:
-- Шаг 1.3 (`step_decoder.rs` — ч. 1): на проверке у верификатора (код `a5a6e1a`, свидетельства `91404ce`).
+- *Нет.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -167,5 +167,5 @@
 2. **Шаг 0.3**: Минимальный IPC-мост и честная оболочка состояний UI (`src-tauri/src/interfaces/*`, `src/services/ipcClient.ts`, `src/App.tsx`, `src/App.test.tsx`, `src-tauri/tests/ipc_test.rs`). Принят (код c991b02, свидетельства 194e962, 26 Vitest + 26 Rust тестов, верификация verify_task RUN-212).
 3. **Шаг 1.1**: Zero-Lock SQLite Reader (`db_reader.rs`). Принят (код 4a92942, свидетельства 311a5fc, 26 Vitest + 46 Rust тестов (3+17+14+8+4), мутации MUT-062–MUT-065, MUT-067 KILLED, верификация verify_task RUN-273).
 4. **Шаг 1.2**: Низкоуровневый декодер Protobuf Wire-Format (`proto_wire.rs`). Принят (код `99cb847`, усиление тестов `00a00f1`, свидетельства `3dc9266`, 26 Vitest (`RUN-352`) + 62 Rust тестов (3+17+14+8+4+16=62, `RUN-348`), мутации `MUT-002`–`MUT-023` KILLED, верификация `verify_task` RUN-347 / RUN-353).
-5. **Шаг 1.3**: Декодирование вызовов инструментов и их аргументов (`step_decoder.rs` — ч. 1). На проверке у верификатора (код `a5a6e1a`, свидетельства `91404ce`, 26 Vitest (`RUN-450`) + 76 Rust тестов (`3+17+14+8+4+16+14=76`, `RUN-447`), мутации `MUT-001`–`MUT-030` KILLED, верификация `verify_task` `RUN-451`).
+5. **Шаг 1.3**: Декодирование вызовов инструментов и их аргументов (`step_decoder.rs` — ч. 1). Принят и запушен (код `a5a6e1a`, свидетельства `91404ce`, 26 Vitest (`RUN-450`) + 76 Rust тестов (`3+17+14+8+4+16+14=76`, `RUN-447`), мутации `MUT-001`–`MUT-030` KILLED, верификация `verify_task` `RUN-451`).
 6. **Шаг 1.4 (следующая веха)**: Декодирование рассуждений (CoT), ответов инструмента и финального отчёта (`step_decoder.rs` — ч. 2).
