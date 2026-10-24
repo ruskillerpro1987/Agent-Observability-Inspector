@@ -1,0 +1,86 @@
+{
+  "children": {
+    "7363ff4a-5f34-40b5-85c8-0b899c254816": [
+      "1641be95-b9a3-48c2-8b8f-2b57efce3ab5",
+      "a82eeb88-6993-4ddc-b480-60184910fb1b",
+      "4e1543fd-4ce5-4034-8430-ae487152a9f7",
+      "809fe23d-dde9-4f82-b1d0-bb1fd5a48bff",
+      "f9c94f6c-6520-4766-a10f-9340f645b258"
+    ]
+  },
+  "root_ids": [
+    "7363ff4a-5f34-40b5-85c8-0b899c254816"
+  ],
+  "sessions": {
+    "1641be95-b9a3-48c2-8b8f-2b57efce3ab5": {
+      "descriptor": {
+        "role": "Git Status Auditor",
+        "spawn_step_index": 24,
+        "state": "SUBAGENT_STATE_ALIVE",
+        "type_name": "research",
+        "workspace_uris": [
+          "file:///f%3A/AI/Antigravity"
+        ]
+      },
+      "parent_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+      "trajectory_id": "072776f0-0eae-46f3-bb3a-8d4e7a635a17"
+    },
+    "4e1543fd-4ce5-4034-8430-ae487152a9f7": {
+      "descriptor": {
+        "role": "Self Mirror Subagent",
+        "spawn_step_index": 78,
+        "state": "SUBAGENT_STATE_ALIVE",
+        "type_name": "self",
+        "workspace_uris": [
+          "file:///f%3A/AI/Antigravity"
+        ]
+      },
+      "parent_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+      "trajectory_id": "e8f4cd62-4e35-441d-8732-a81bc63ede29"
+    },
+    "7363ff4a-5f34-40b5-85c8-0b899c254816": {
+      "descriptor": null,
+      "parent_id": null,
+      "trajectory_id": "11679288-bb7a-4662-bebd-296b56fb2b0c"
+    },
+    "809fe23d-dde9-4f82-b1d0-bb1fd5a48bff": {
+      "descriptor": {
+        "role": "Icon Generator Subagent",
+        "spawn_step_index": 78,
+        "state": "SUBAGENT_STATE_KILLED",
+        "type_name": "image-generator",
+        "workspace_uris": [
+          "file:///f%3A/AI/Antigravity"
+        ]
+      },
+      "parent_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+      "trajectory_id": "674c81ef-f598-45f8-aa5d-38a981eb927a"
+    },
+    "a82eeb88-6993-4ddc-b480-60184910fb1b": {
+      "descriptor": {
+        "role": "Root Directory Auditor",
+        "spawn_step_index": 24,
+        "state": "SUBAGENT_STATE_ALIVE",
+        "type_name": "research",
+        "workspace_uris": [
+          "file:///f%3A/AI/Antigravity"
+        ]
+      },
+      "parent_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+      "trajectory_id": "5859c3f0-06d8-4afb-bca6-c5e9738166c5"
+    },
+    "f9c94f6c-6520-4766-a10f-9340f645b258": {
+      "descriptor": {
+        "role": "File Reader Subagent",
+        "spawn_step_index": 78,
+        "state": "SUBAGENT_STATE_ALIVE",
+        "type_name": "test-reader",
+        "workspace_uris": [
+          "file:///f%3A/AI/Antigravity"
+        ]
+      },
+      "parent_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+      "trajectory_id": "45314be9-c05c-49fd-935b-a8f149c738e9"
+    }
+  }
+}

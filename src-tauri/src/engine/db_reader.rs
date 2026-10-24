@@ -425,6 +425,170 @@ fn finish_attempts<T>(
     }
 }
 
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub struct SessionIdentity {
+    pub trajectory_meta: TrajectoryMeta,
+    pub parent_cascade_id: Option<String>,
+}
+
+fn read_identity_from_snapshot(
+    original_path: &Path,
+    snapshot: &SnapshotDir,
+) -> Result<SessionIdentity, InternalAttemptError> {
+    let conn = Connection::open_with_flags(
+        &snapshot.db_path,
+        OpenFlags::SQLITE_OPEN_READ_ONLY | OpenFlags::SQLITE_OPEN_NO_MUTEX,
+    )
+    .map_err(|e| map_sqlite_err(original_path, e))?;
+
+    // 1. trajectory_meta
+    let mut stmt = conn
+        .prepare("SELECT trajectory_id, cascade_id, trajectory_type, source FROM trajectory_meta")
+        .map_err(|e| map_sqlite_err(original_path, e))?;
+
+    let mut rows = stmt
+        .query([])
+        .map_err(|e| map_sqlite_err(original_path, e))?;
+
+    let mut count = 0;
+    let mut meta = None;
+
+    while let Some(row) = rows.next().map_err(|e| map_sqlite_err(original_path, e))? {
+        count += 1;
+        if count == 1 {
+            let tid: Option<String> = row.get(0).map_err(|e| map_sqlite_err(original_path, e))?;
+            let cid: Option<String> = row.get(1).map_err(|e| map_sqlite_err(original_path, e))?;
+            let ttype: Option<i64> = row.get(2).map_err(|e| map_sqlite_err(original_path, e))?;
+            let src: Option<i64> = row.get(3).map_err(|e| map_sqlite_err(original_path, e))?;
+
+            match (tid, cid, ttype, src) {
+                (Some(trajectory_id), Some(cascade_id), Some(trajectory_type), Some(source)) => {
+                    meta = Some(TrajectoryMeta {
+                        trajectory_id,
+                        cascade_id,
+                        trajectory_type,
+                        source,
+                    });
+                }
+                _ => {
+                    return Err(InternalAttemptError::Permanent(DbReaderError::Schema {
+                        path: original_path.display().to_string(),
+                        detail: "trajectory_meta contains NULL column".to_string(),
+                    }));
+                }
+            }
+        }
+    }
+
+    if count != 1 {
+        return Err(InternalAttemptError::Permanent(DbReaderError::Schema {
+            path: original_path.display().to_string(),
+            detail: format!("expected exactly 1 trajectory_meta row, found {count}"),
+        }));
+    }
+
+    let trajectory_meta = meta.expect("meta is set when count == 1");
+
+    // 2. trajectory_metadata_blob
+    let mut stmt = conn
+        .prepare("SELECT data FROM trajectory_metadata_blob WHERE id = 'main'")
+        .map_err(|e| map_sqlite_err(original_path, e))?;
+
+    let mut rows = stmt
+        .query([])
+        .map_err(|e| map_sqlite_err(original_path, e))?;
+
+    let mut blob_count = 0;
+    let mut blob_data: Option<Vec<u8>> = None;
+
+    while let Some(row) = rows.next().map_err(|e| map_sqlite_err(original_path, e))? {
+        blob_count += 1;
+        if blob_count == 1 {
+            blob_data = row.get(0).map_err(|e| map_sqlite_err(original_path, e))?;
+        }
+    }
+
+    if blob_count != 1 {
+        return Err(InternalAttemptError::Permanent(DbReaderError::Schema {
+            path: original_path.display().to_string(),
+            detail: format!(
+                "expected exactly 1 trajectory_metadata_blob row with id='main', found {blob_count}"
+            ),
+        }));
+    }
+
+    let raw_blob = blob_data.ok_or_else(|| {
+        InternalAttemptError::Permanent(DbReaderError::Schema {
+            path: original_path.display().to_string(),
+            detail: "trajectory_metadata_blob 'main' contains NULL data".to_string(),
+        })
+    })?;
+
+    let wire_msg = crate::engine::proto_wire::WireMessage::parse(&raw_blob).map_err(|e| {
+        InternalAttemptError::Permanent(DbReaderError::Schema {
+            path: original_path.display().to_string(),
+            detail: format!("failed to parse trajectory_metadata_blob: {e}"),
+        })
+    })?;
+
+    let mut parent_cascade_id: Option<String> = None;
+    for field in wire_msg.fields_with_number(5) {
+        if parent_cascade_id.is_some() {
+            return Err(InternalAttemptError::Permanent(DbReaderError::Schema {
+                path: original_path.display().to_string(),
+                detail: "duplicate field 5 in trajectory_metadata_blob".to_string(),
+            }));
+        }
+        let s = field.as_str().map_err(|e| {
+            InternalAttemptError::Permanent(DbReaderError::Schema {
+                path: original_path.display().to_string(),
+                detail: format!("field 5 in trajectory_metadata_blob is not a valid string: {e}"),
+            })
+        })?;
+        if s.is_empty() {
+            return Err(InternalAttemptError::Permanent(DbReaderError::Schema {
+                path: original_path.display().to_string(),
+                detail: "field 5 in trajectory_metadata_blob is empty".to_string(),
+            }));
+        }
+        parent_cascade_id = Some(s.to_string());
+    }
+
+    Ok(SessionIdentity {
+        trajectory_meta,
+        parent_cascade_id,
+    })
+}
+
+pub fn read_session_identity(path: &Path) -> Result<SessionIdentity, DbReaderError> {
+    read_session_identity_with(path, &ReadOptions::default())
+}
+
+pub fn read_session_identity_with(
+    path: &Path,
+    opts: &ReadOptions,
+) -> Result<SessionIdentity, DbReaderError> {
+    if !path.exists() {
+        return Err(DbReaderError::NotFound {
+            path: path.display().to_string(),
+        });
+    }
+
+    let op = || {
+        let snapshot = create_snapshot(path, opts.snapshot_root.as_deref())?;
+        read_identity_from_snapshot(path, &snapshot)
+    };
+
+    let is_transient_err = |err: &InternalAttemptError| err.is_transient();
+    let sleep_fn = |dur: Duration| std::thread::sleep(dur);
+
+    finish_attempts(
+        path,
+        opts.max_attempts,
+        retry_with_backoff(opts.max_attempts, opts.base_delay_ms, op, is_transient_err, sleep_fn),
+    )
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
