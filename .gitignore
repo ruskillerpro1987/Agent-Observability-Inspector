@@ -29,9 +29,10 @@ artifacts/test-evidence/.mutation/
 *.db-wal
 *.db-shm
 
-# Logs (allow test-evidence runs)
+# Logs (allow test-evidence runs and fixture logs)
 *.log
 !artifacts/test-evidence/runs/*.log
+!tests/fixtures/**/*.log
 
 # Knowledge Graph cache
 graphify-out/cache/

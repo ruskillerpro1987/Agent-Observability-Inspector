@@ -1,0 +1,6 @@
+Successfully scheduled cron job.
+Cron Expression: 0 0 1 1 *
+Next fire time: 2027-01-01T00:00:00+01:00
+Prompt: Annual cron job schedule test
+
+[2026-10-18T01:12:51+02:00] Cron schedule cancelled after 0 iterations.
