@@ -330,6 +330,31 @@ fn brain_dir_is_none_without_directory_and_foreign_brain_dirs_are_ignored() {
 }
 
 #[test]
+fn foreign_brain_dir_present_in_two_roots_is_not_a_duplicate() {
+    let r1 = TempDir::new("foreign1");
+    add_session(&r1, "a", None);
+    r1.brain("tempmediaStorage");
+    let r2 = TempDir::new("foreign2");
+    r2.brain("tempmediaStorage");
+    let g = ok_of(&[r1.path().to_path_buf(), r2.path().to_path_buf()]);
+    assert_eq!(g.sessions.len(), 1);
+    assert_eq!(g.sessions["a"].brain_dir, None);
+}
+
+#[test]
+fn regular_files_in_brain_are_ignored_and_never_become_brain_dir() {
+    let r = TempDir::new("brfile");
+    add_session(&r, "a", None);
+    let brain = r.path().join("brain");
+    fs::create_dir_all(&brain).unwrap();
+    fs::write(brain.join("a"), b"not a directory").unwrap();
+    fs::write(brain.join("stray.txt"), b"x").unwrap();
+    let g = ok_of(&[r.path().to_path_buf()]);
+    assert_eq!(g.sessions.len(), 1);
+    assert_eq!(g.sessions["a"].brain_dir, None);
+}
+
+#[test]
 fn same_brain_dir_in_two_roots_is_a_duplicate_error() {
     let r1 = TempDir::new("brdup1");
     add_session(&r1, "a", None);
