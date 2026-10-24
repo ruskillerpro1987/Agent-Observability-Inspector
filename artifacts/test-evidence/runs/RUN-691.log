@@ -1,0 +1,61 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.58s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+
+failures:
+
+---- logs_reader_reads_all_optional_fields_and_ignores_unknown_keys stdout ----
+
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (4324) panicked at tests\logs_reader_test.rs:433:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- logs_reader_root_transcript_exact_facts stdout ----
+
+thread 'logs_reader_root_transcript_exact_facts' (31252) panicked at tests\logs_reader_test.rs:286:5:
+assertion `left == right` failed
+  left: 0
+ right: 1
+
+---- logs_reader_transcripts_match_golden stdout ----
+
+thread 'logs_reader_transcripts_match_golden' (22448) panicked at tests\logs_reader_test.rs:184:13:
+assertion `left == right` failed: 7363ff4a-5f34-40b5-85c8-0b899c254816/.system_generated/logs/transcript.jsonl line 94 media
+  left: Array [Object {"mime_type": String("image/png"), "uri": String("C:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/.tempmediaStorage/media_1792278718148_11459fd1.png")}]
+ right: Array []
+
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (30320) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","media":"x","source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("media"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+
+
+failures:
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_match_golden
+
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--test logs_reader_test`

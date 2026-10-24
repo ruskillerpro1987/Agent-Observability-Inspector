@@ -1,171 +1,108 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-10-23T19:08:05.754Z, HEAD `4eaee4c`
+> Сессия начата 2026-10-24T11:07:13.395Z, HEAD `fe4d2e5`
 
-### RUN-452 — step-1.4-cargo-check
-- Время: 2026-10-23T19:12:01.039Z · длительность 2.7s
-- HEAD: `4eaee4c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `cargo check --tests --manifest-path src-tauri/Cargo.toml`
+### RUN-634 — step-1.5 cargo check
+- Время: 2026-10-24T11:07:17.278Z · длительность 1.6s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo check --manifest-path src-tauri/Cargo.toml --tests`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-452.log` (sha256 c84c7a1e3b4779b3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-634.log` (sha256 f9c12cf5c54d8fea)
 
 ```text
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.61s
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.47s
 ```
 
-### RUN-453 — step-1.4-cargo-test
-- Время: 2026-10-23T19:12:11.470Z · длительность 14.5s
-- HEAD: `4eaee4c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+### RUN-635 — step-1.5 cargo test
+- Время: 2026-10-24T11:07:23.127Z · длительность 14.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-453.log` (sha256 183c03c36e3c6661)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-635.log` (sha256 a262720e8a5c5df1)
 
 ```text
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-de663f95552b024d.exe)
-running 14 tests
-test step_decoder_error_display_exact ... ok
-test step_decoder_duplicate_ids_are_errors ... ok
-test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
-test step_decoder_detects_mismatch_between_call_and_result ... ok
-test step_decoder_orphan_result_is_an_error ... ok
-test step_decoder_pairs_by_call_id_not_by_position ... ok
-test step_decoder_reports_missing_and_empty_required_fields ... ok
-test step_decoder_unpaired_call_has_no_result ... ok
-test step_decoder_wraps_wire_errors_with_context ... ok
-test step_decoder_validates_arguments_json ... ok
-test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
-test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
-test step_decoder_real_session_without_some_result_steps_reports_none ... ok
-test step_decoder_matches_golden_for_every_real_fixture ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-454 — step-1.4-tsc
-- Время: 2026-10-23T19:12:46.117Z · длительность 1.9s
-- HEAD: `4eaee4c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `npx tsc --noEmit`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-454.log` (sha256 e3b0c44298fc1c14)
-
-```text
-
-```
-
-### RUN-455 — step-1.4-build
-- Время: 2026-10-23T19:12:48.160Z · длительность 2.7s
-- HEAD: `4eaee4c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-455.log` (sha256 eaec0483d681496a)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 31 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                  0.34 kB │ gzip:  0.25 kB
-dist/assets/index-DeMoYlQf.js  225.53 kB │ gzip: 70.34 kB
-✓ built in 834ms
-```
-
-### RUN-456 — step-1.4-cargo-check-tests
-- Время: 2026-10-23T19:19:46.146Z · длительность 1.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo check --tests --manifest-path src-tauri/Cargo.toml`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-456.log` (sha256 f08f6bb757f6f8b8)
-
-```text
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.66s
-```
-
-### RUN-457 — step-1.4-cargo-test
-- Время: 2026-10-23T19:19:48.124Z · длительность 15.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-457.log` (sha256 ef6829528cf0feef)
-
-```text
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
 test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
 test decode_steps_real_counters_across_all_fixtures ... ok
 test decode_steps_matches_golden_for_every_real_fixture ... ok
 test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-de663f95552b024d.exe)
 running 14 tests
 test step_decoder_error_display_exact ... ok
-test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_orphan_result_is_an_error ... ok
 test step_decoder_detects_mismatch_between_call_and_result ... ok
 test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
 test step_decoder_pairs_by_call_id_not_by_position ... ok
-test step_decoder_orphan_result_is_an_error ... ok
 test step_decoder_reports_missing_and_empty_required_fields ... ok
-test step_decoder_unpaired_call_has_no_result ... ok
 test step_decoder_validates_arguments_json ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
 test step_decoder_wraps_wire_errors_with_context ... ok
 test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
 test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
 test step_decoder_real_session_without_some_result_steps_reports_none ... ok
 test step_decoder_matches_golden_for_every_real_fixture ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-458 — step-1.4-tsc
-- Время: 2026-10-23T19:20:03.415Z · длительность 2.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-636 — step-1.5 npx tsc
+- Время: 2026-10-24T11:07:43.816Z · длительность 2.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npx tsc --noEmit`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-458.log` (sha256 e3b0c44298fc1c14)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-636.log` (sha256 e3b0c44298fc1c14)
 
 ```text
 
 ```
 
-### RUN-459 — step-1.4-build
-- Время: 2026-10-23T19:20:06.498Z · длительность 3.2s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-637 — step-1.5 npm test
+- Время: 2026-10-24T11:07:49.239Z · длительность 3.3s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-637.log` (sha256 e1eb44b312bc52b9)
+
+```text
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/smoke.test.ts (8 tests) 11ms
+ ✓ src/App.test.tsx (10 tests) 352ms
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  13:07:50
+   Duration  2.17s (transform 185ms, setup 0ms, collect 571ms, tests 375ms, environment 1.15s, prepare 839ms)
+```
+
+### RUN-638 — step-1.5 npm run build
+- Время: 2026-10-24T11:07:56.237Z · длительность 3.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-459.log` (sha256 8e5ee0b8691fc78d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-638.log` (sha256 d86271e83dfd0f7f)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -177,3602 +114,3272 @@ rendering chunks...
 computing gzip size...
 dist/index.html                  0.34 kB │ gzip:  0.25 kB
 dist/assets/index-DeMoYlQf.js  225.53 kB │ gzip: 70.34 kB
-✓ built in 881ms
+✓ built in 902ms
 ```
 
-### MUT-001 — step-1.4-exit-status-code-none (начат)
-### RUN-460 — MUT-001 baseline
-- Время: 2026-10-23T19:20:29.932Z · длительность 6.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-001 — read_transcript_not_found_to_io (начат)
+### RUN-639 — MUT-001 baseline
+- Время: 2026-10-24T11:08:19.448Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-460.log` (sha256 81e5d5d1bc713b37)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-639.log` (sha256 72a52a7c66469039)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.45s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.82s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### RUN-461 — MUT-001 mutant
-- Время: 2026-10-23T19:20:36.614Z · длительность 6.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-640 — MUT-001 mutant
+- Время: 2026-10-24T11:08:26.538Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-461.log` (sha256 1a88d8e1eee0965c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-640.log` (sha256 0b42731dcb32c65b)
 
 ```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (19976) panicked at tests\step_decoder_steps_test.rs:534:5:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (23156) panicked at tests\step_decoder_steps_test.rs:151:13:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (14428) panicked at tests\step_decoder_steps_test.rs:240:5:
-thread 'decode_steps_real_counters_across_all_fixtures' (27872) panicked at tests\step_decoder_steps_test.rs:190:5:
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (6696) panicked at tests\logs_reader_test.rs:636:5:
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-  left: None
- right: Some(3)
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (23156) panicked at tests\step_decoder_steps_test.rs:151:13:
-assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db step 2
-  left: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Number(0), "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
- right: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Null, "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (14428) panicked at tests\step_decoder_steps_test.rs:240:5:
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+failures:
+---- logs_reader_errors_carry_the_path_and_file_problems stdout ----
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (6696) panicked at tests\logs_reader_test.rs:636:5:
 assertion `left == right` failed
-  left: None
- right: Some(0)
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (27872) panicked at tests\step_decoder_steps_test.rs:190:5:
-assertion `left == right` failed
-  left: (25, 8, 82, 82, 0, 13, 12)
- right: (25, 8, 82, 82, 16, 13, 12)
-failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-462 — MUT-001 restored
-- Время: 2026-10-23T19:20:43.396Z · длительность 6.5s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-462.log` (sha256 d120a8754da402d6)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.40s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-001 — итог: step-1.4-exit-status-code-none
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `CommandExitStatus::ExitCode(code) => Some(code),` → `CommandExitStatus::ExitCode(_) => None,`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-460 (exit 0) · mutant RUN-461 (exit 101) · restored RUN-462 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 20 failed)**
-
-### MUT-002 — step-1.4-dup-field-ignore (начат)
-### RUN-463 — MUT-002 baseline
-- Время: 2026-10-23T19:20:50.272Z · длительность 6.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-463.log` (sha256 e0f0c8e60e4d4be7)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.79s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-464 — MUT-002 mutant
-- Время: 2026-10-23T19:20:57.312Z · длительность 6.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-464.log` (sha256 3ba5e0399575ecd9)
-
-```text
-test decode_steps_rejects_duplicate_and_empty_model_fields ... FAILED
-test decode_steps_rejects_duplicate_result_fields ... FAILED
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (20148) panicked at tests\step_decoder_steps_test.rs:356:9:
-thread 'decode_steps_rejects_duplicate_result_fields' (28784) panicked at tests\step_decoder_steps_test.rs:456:9:
-test result: FAILED. 18 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-test parse_view_file_range_cases ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-failures:
----- decode_steps_rejects_duplicate_and_empty_model_fields stdout ----
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (20148) panicked at tests\step_decoder_steps_test.rs:356:9:
-assertion `left == right` failed: field 3
-  left: Ok([DecodedStep { idx: 7, step_type: ModelTurn, status: 3, user_prompt: None, thoughts: Some("a"), final_response: None, tool_calls: [], tool_result: None }])
- right: Err(DuplicateField { step_idx: 7, context: ".20", field_number: 3 })
+  left: Err(Io { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_18064_paths_0\\nope.jsonl", detail: "not found mutated" })
+ right: Err(NotFound { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_18064_paths_0\\nope.jsonl" })
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- decode_steps_rejects_duplicate_result_fields stdout ----
-thread 'decode_steps_rejects_duplicate_result_fields' (28784) panicked at tests\step_decoder_steps_test.rs:456:9:
-assertion `left == right` failed: step_payload.140
-  left: Ok([DecodedStep { idx: 1, step_type: ModelTurn, status: 3, user_prompt: None, thoughts: None, final_response: None, tool_calls: [ToolCallInfo { call_id: "c1", tool_name: "t", arguments: {} }], tool_result: None }, DecodedStep { idx: 2, step_type: ToolResult, status: 3, user_prompt: None, thoughts: None, final_response: None, tool_calls: [], tool_result: Some(ToolResultInfo { call_id: "c1", tool_name: "t", status: 3, text: "a", exit_code: None, file_range: None }) }])
- right: Err(DuplicateField { step_idx: 2, context: "step_payload", field_number: 140 })
 failures:
-    decode_steps_rejects_duplicate_and_empty_model_fields
-    decode_steps_rejects_duplicate_result_fields
-test result: FAILED. 18 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_errors_carry_the_path_and_file_problems
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-465 — MUT-002 restored
-- Время: 2026-10-23T19:21:04.227Z · длительность 6.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-641 — MUT-001 restored
+- Время: 2026-10-24T11:08:33.682Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-465.log` (sha256 82522f79fc14875f)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-641.log` (sha256 0e565353971b97d8)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 6.69s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-002 — итог: step-1.4-dup-field-ignore
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if iter.next().is_some() {` → `if false {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-463 (exit 0) · mutant RUN-464 (exit 101) · restored RUN-465 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 20 failed)**
+### MUT-001 — итог: read_transcript_not_found_to_io
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `Err(LogsReaderError::NotFound { path: path_str })` → `Err(LogsReaderError::Io { path: path_str, detail: "not found mutated".into() })`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-639 (exit 0) · mutant RUN-640 (exit 101) · restored RUN-641 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 16 failed)**
 
-### MUT-003 — step-1.4-u64-allow-plus (начат)
-### RUN-466 — MUT-003 baseline
-- Время: 2026-10-23T19:21:11.399Z · длительность 6.5s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-002 — read_transcript_io_to_not_found (начат)
+### RUN-642 — MUT-002 baseline
+- Время: 2026-10-24T11:08:40.886Z · длительность 6.6s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-466.log` (sha256 7f36729354528991)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-642.log` (sha256 92bfd2623f82fdf3)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.33s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.43s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### RUN-467 — MUT-003 mutant
-- Время: 2026-10-23T19:21:17.956Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-643 — MUT-002 mutant
+- Время: 2026-10-24T11:08:47.557Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-467.log` (sha256 fd38f196e5d57641)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-643.log` (sha256 6b4ce3d0d570f01d)
 
 ```text
-test parse_view_file_range_rejects_broken_headers ... FAILED
-thread 'parse_view_file_range_rejects_broken_headers' (21384) panicked at tests\step_decoder_steps_test.rs:597:22:
-test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (26744) panicked at tests\logs_reader_test.rs:643:18:
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
 failures:
----- parse_view_file_range_rejects_broken_headers stdout ----
-thread 'parse_view_file_range_rejects_broken_headers' (21384) panicked at tests\step_decoder_steps_test.rs:597:22:
-total with plus: expected InvalidViewFileHeader, got Ok(Some(FileReadRange { start_line: 1, end_line: 4, total_lines: 8 }))
+---- logs_reader_errors_carry_the_path_and_file_problems stdout ----
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (26744) panicked at tests\logs_reader_test.rs:643:18:
+Err(NotFound { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_30652_paths_0" })
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
-    parse_view_file_range_rejects_broken_headers
-test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_errors_carry_the_path_and_file_problems
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-468 — MUT-003 restored
-- Время: 2026-10-23T19:21:23.720Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-644 — MUT-002 restored
+- Время: 2026-10-24T11:08:54.578Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-468.log` (sha256 bcc39074650f640e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-644.log` (sha256 553a471dca306514)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.53s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.83s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 ```
 
-### MUT-003 — итог: step-1.4-u64-allow-plus
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if s.starts_with('+') {` → `if false {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-466 (exit 0) · mutant RUN-467 (exit 101) · restored RUN-468 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 20 failed)**
+### MUT-002 — итог: read_transcript_io_to_not_found
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `Err(LogsReaderError::Io {
+                    path: path_str,
+                    detail: e.to_string(),
+                })` → `Err(LogsReaderError::NotFound { path: path_str })`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-642 (exit 0) · mutant RUN-643 (exit 101) · restored RUN-644 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 16 failed)**
 
-### MUT-004 — step-1.4-exit-prefix-invert (начат)
-### RUN-469 — MUT-004 baseline
-- Время: 2026-10-23T19:21:29.675Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-003 — read_task_logs_not_found_to_io (начат)
+### RUN-645 — MUT-003 baseline
+- Время: 2026-10-24T11:09:01.921Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-469.log` (sha256 3d6809ad35b1cd09)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-645.log` (sha256 8f6c65d81cd269c6)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.45s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.74s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-470 — MUT-004 mutant
-- Время: 2026-10-23T19:21:35.339Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-646 — MUT-003 mutant
+- Время: 2026-10-24T11:09:08.949Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-470.log` (sha256 008fdb40c3c3375e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-646.log` (sha256 5c5cf982d7a791d8)
 
 ```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test decode_steps_file_range_only_for_view_file ... FAILED
-test parse_run_command_exit_cases ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (24432) panicked at tests\step_decoder_steps_test.rs:534:5:
-thread 'decode_steps_file_range_only_for_view_file' (27288) panicked at src\engine\step_decoder.rs:517:35:
-thread 'parse_run_command_exit_cases' (1604) panicked at tests\step_decoder_steps_test.rs:492:5:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19476) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (17600) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (8576) panicked at tests\step_decoder_steps_test.rs:151:13:
-thread 'decode_steps_real_counters_across_all_fixtures' (19188) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_task_logs_names_and_contents ... FAILED
+test logs_reader_task_logs_match_real_files ... FAILED
+thread 'logs_reader_task_logs_names_and_contents' (20924) panicked at tests\logs_reader_test.rs:693:62:
+thread 'logs_reader_task_logs_match_real_files' (27744) panicked at tests\logs_reader_test.rs:353:55:
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
- right: Ok(ExitCode(0))
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19476) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid exit code line for call 'call_3184986' at step 51: Encountered error in step execution: context canceled
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (17600) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid exit code line for call 'call_3184986' at step 51: Encountered error in step execution: context canceled
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (8576) panicked at tests\step_decoder_steps_test.rs:151:13:
-assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db step 2
-  left: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Number(0), "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
- right: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Null, "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (19188) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid exit code line for call 'call_3184986' at step 51: Encountered error in step execution: context canceled
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... FAILED
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... FAILED
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
 failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    parse_run_command_exit_cases
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-471 — MUT-004 restored
-- Время: 2026-10-23T19:21:41.089Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-471.log` (sha256 6c6ea5e2a84dd658)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.69s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-004 — итог: step-1.4-exit-prefix-invert
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if !text.starts_with(EXIT_PREFIX) {` → `if text.starts_with(EXIT_PREFIX) {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-469 (exit 0) · mutant RUN-470 (exit 101) · restored RUN-471 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 7 из 20 failed)**
-
-### MUT-005 — step-1.4-exit-keep-leading-nl (начат)
-### RUN-472 — MUT-005 baseline
-- Время: 2026-10-23T19:21:47.195Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-472.log` (sha256 0e4e88dc02ee4836)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.48s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-473 — MUT-005 mutant
-- Время: 2026-10-23T19:21:52.895Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-473.log` (sha256 f73c695a18a9e186)
-
-```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test parse_run_command_exit_cases ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (12656) panicked at src\engine\step_decoder.rs:517:35:
-thread 'parse_run_command_exit_cases' (25804) panicked at src\engine\step_decoder.rs:517:35:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (10632) panicked at src\engine\step_decoder.rs:517:35:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (7372) panicked at src\engine\step_decoder.rs:517:35:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (16776) panicked at src\engine\step_decoder.rs:517:35:
-thread 'decode_steps_real_counters_across_all_fixtures' (25052) panicked at src\engine\step_decoder.rs:517:35:
-test result: FAILED. 14 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
+---- logs_reader_task_logs_names_and_contents stdout ----
+thread 'logs_reader_task_logs_names_and_contents' (20924) panicked at tests\logs_reader_test.rs:693:62:
+ok: Io { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_17024_empty_25\\absent", detail: "not found mutated" }
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- parse_run_command_exit_cases stdout ----
-thread 'parse_run_command_exit_cases' (25804) panicked at src\engine\step_decoder.rs:517:35:
-start byte index 29 is out of bounds for string of length 0
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (10632) panicked at src\engine\step_decoder.rs:517:35:
-start byte index 29 is out of bounds for string of length 0
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (7372) panicked at src\engine\step_decoder.rs:517:35:
-start byte index 29 is out of bounds for string of length 0
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (16776) panicked at src\engine\step_decoder.rs:517:35:
-start byte index 29 is out of bounds for string of length 0
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (25052) panicked at src\engine\step_decoder.rs:517:35:
-start byte index 29 is out of bounds for string of length 0
+---- logs_reader_task_logs_match_real_files stdout ----
+thread 'logs_reader_task_logs_match_real_files' (27744) panicked at tests\logs_reader_test.rs:353:55:
+absent: Io { path: "F:\\AI\\Antigravity\\tests\\fixtures/antigravity_logs\\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\\.system_generated/tasks", detail: "not found mutated" }
 failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    parse_run_command_exit_cases
-test result: FAILED. 14 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_task_logs_match_real_files
+    logs_reader_task_logs_names_and_contents
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-474 — MUT-005 restored
-- Время: 2026-10-23T19:21:58.650Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-647 — MUT-003 restored
+- Время: 2026-10-24T11:09:16.105Z · длительность 7.4s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-474.log` (sha256 501e35ede470d76d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-647.log` (sha256 c87a4560810f47a3)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.66s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.21s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-005 — итог: step-1.4-exit-keep-leading-nl
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let after_leading_nl = &text[1..];` → `let after_leading_nl = text;`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-472 (exit 0) · mutant RUN-473 (exit 101) · restored RUN-474 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 20 failed)**
+### MUT-003 — итог: read_task_logs_not_found_to_io
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `if e.kind() == std::io::ErrorKind::NotFound {
+                Ok(BTreeMap::new())
+            } else` → `if e.kind() == std::io::ErrorKind::NotFound {
+                Err(LogsReaderError::Io { path: dir_str.clone(), detail: "not found mutated".into() })
+            } else`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-645 (exit 0) · mutant RUN-646 (exit 101) · restored RUN-647 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 16 failed)**
 
-### MUT-006 — step-1.4-exit-no-dot-suffix (начат)
-### RUN-475 — MUT-006 baseline
-- Время: 2026-10-23T19:22:04.759Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-004 — read_task_logs_io_to_ok (начат)
+### RUN-648 — MUT-004 baseline
+- Время: 2026-10-24T11:09:23.817Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-475.log` (sha256 d1104a9c8a801535)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-648.log` (sha256 d4f74d963b89174f)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.63s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.60s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-476 — MUT-006 mutant
-- Время: 2026-10-23T19:22:10.634Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-649 — MUT-004 mutant
+- Время: 2026-10-24T11:09:30.730Z · длительность 8.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-476.log` (sha256 0b9040e94139c2b8)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-649.log` (sha256 9ad7434c4c4db78b)
 
 ```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test parse_run_command_exit_cases ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (10152) panicked at tests\step_decoder_steps_test.rs:534:55:
-thread 'parse_run_command_exit_cases' (21940) panicked at tests\step_decoder_steps_test.rs:492:5:
-thread 'decode_steps_real_counters_across_all_fixtures' (23396) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (19428) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (19820) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (252) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 14 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_task_logs_reject_unexpected_entries ... FAILED
+thread 'logs_reader_task_logs_reject_unexpected_entries' (28088) panicked at tests\logs_reader_test.rs:733:18:
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-thread 'parse_run_command_exit_cases' (21940) panicked at tests\step_decoder_steps_test.rs:492:5:
-assertion `left == right` failed
-  left: Err(InvalidExitCode { step_idx: 9, call_id: "cid", raw_line: "The command exited with code 0." })
- right: Ok(ExitCode(0))
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (23396) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: invalid exit code line for call 'call_3975761' at step 2: The command exited with code 0.
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (19428) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid exit code line for call 'call_3076408' at step 20: The command exited with code 0.
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (19820) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: invalid exit code line for call 'call_3975761' at step 2: The command exited with code 0.
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (252) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid exit code line for call 'call_3076408' at step 20: The command exited with code 0.
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... FAILED
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
 failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    parse_run_command_exit_cases
-test result: FAILED. 14 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-477 — MUT-006 restored
-- Время: 2026-10-23T19:22:16.412Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-477.log` (sha256 7e7653c604cdf0ae)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.54s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-006 — итог: step-1.4-exit-no-dot-suffix
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let Some(num_str) = after_prefix.strip_suffix('.') else {` → `let Some(num_str) = Some(after_prefix) else {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-475 (exit 0) · mutant RUN-476 (exit 101) · restored RUN-477 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 20 failed)**
-
-### MUT-007 — step-1.4-exit-allow-plus (начат)
-### RUN-478 — MUT-007 baseline
-- Время: 2026-10-23T19:22:22.403Z · длительность 5.5s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-478.log` (sha256 ddc7a6e23494e8ea)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.38s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-479 — MUT-007 mutant
-- Время: 2026-10-23T19:22:28.012Z · длительность 5.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-479.log` (sha256 00f4ae11f856e785)
-
-```text
-test parse_run_command_exit_cases ... FAILED
-thread 'parse_run_command_exit_cases' (21444) panicked at tests\step_decoder_steps_test.rs:508:9:
-test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-failures:
----- parse_run_command_exit_cases stdout ----
-thread 'parse_run_command_exit_cases' (21444) panicked at tests\step_decoder_steps_test.rs:508:9:
-assertion `left == right` failed: "\nThe command exited with code +5.\n"
-  left: Ok(ExitCode(5))
- right: Err(InvalidExitCode { step_idx: 9, call_id: "cid", raw_line: "The command exited with code +5." })
+---- logs_reader_task_logs_reject_unexpected_entries stdout ----
+thread 'logs_reader_task_logs_reject_unexpected_entries' (28088) panicked at tests\logs_reader_test.rs:733:18:
+Ok({})
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
 failures:
-    parse_run_command_exit_cases
-test result: FAILED. 19 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_task_logs_reject_unexpected_entries
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-480 — MUT-007 restored
-- Время: 2026-10-23T19:22:33.999Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-650 — MUT-004 restored
+- Время: 2026-10-24T11:09:38.867Z · длительность 7.6s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-480.log` (sha256 17eafc6f945a9533)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-650.log` (sha256 cbfe0800b27e5c28)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.59s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.46s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### MUT-007 — итог: step-1.4-exit-allow-plus
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if num_str.starts_with('+') {` → `if false {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-478 (exit 0) · mutant RUN-479 (exit 101) · restored RUN-480 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 20 failed)**
+### MUT-004 — итог: read_task_logs_io_to_ok
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `Err(LogsReaderError::Io {
+                    path: dir_str,
+                    detail: e.to_string(),
+                })` → `Ok(BTreeMap::new())`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-648 (exit 0) · mutant RUN-649 (exit 101) · restored RUN-650 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 16 failed)**
 
-### MUT-008 — step-1.4-exit-code-off-by-one (начат)
-### RUN-481 — MUT-008 baseline
-- Время: 2026-10-23T19:22:40.016Z · длительность 5.5s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-005 — step_index_negative_boundary (начат)
+### RUN-651 — MUT-005 baseline
+- Время: 2026-10-24T11:09:46.767Z · длительность 6.6s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-481.log` (sha256 bd977ef44969a492)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-651.log` (sha256 d1dd1e53807957cd)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.35s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.45s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-482 — MUT-008 mutant
-- Время: 2026-10-23T19:22:45.610Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-652 — MUT-005 mutant
+- Время: 2026-10-24T11:09:53.486Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-482.log` (sha256 d103447b3ca12b73)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-652.log` (sha256 8863e92e05863660)
 
 ```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test parse_run_command_exit_cases ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (20696) panicked at tests\step_decoder_steps_test.rs:534:5:
-thread 'parse_run_command_exit_cases' (18876) panicked at tests\step_decoder_steps_test.rs:492:5:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (21052) panicked at tests\step_decoder_steps_test.rs:240:5:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (10392) panicked at tests\step_decoder_steps_test.rs:151:13:
-thread 'decode_steps_real_counters_across_all_fixtures' (27832) panicked at tests\step_decoder_steps_test.rs:194:5:
-test result: FAILED. 15 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_minimal_line_and_defaults ... FAILED
+test logs_reader_handles_unterminated_final_line ... FAILED
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (3424) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (25764) panicked at tests\logs_reader_test.rs:633:18:
+thread 'logs_reader_minimal_line_and_defaults' (21636) panicked at tests\logs_reader_test.rs:362:53:
+thread 'logs_reader_handles_unterminated_final_line' (7324) panicked at tests\logs_reader_test.rs:455:60:
+thread 'logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers' (19440) panicked at tests\logs_reader_test.rs:492:18:
+thread 'logs_reader_root_transcript_exact_facts' (4680) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (30708) panicked at tests\logs_reader_test.rs:616:23:
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (32456) panicked at tests\logs_reader_test.rs:437:102:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (15776) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_transcripts_match_golden' (32708) panicked at tests\logs_reader_test.rs:96:65:
+test result: FAILED. 6 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-  left: Ok(ExitCode(1))
- right: Ok(ExitCode(0))
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (21052) panicked at tests\step_decoder_steps_test.rs:240:5:
-assertion `left == right` failed
-  left: Some(1)
- right: Some(0)
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (10392) panicked at tests\step_decoder_steps_test.rs:151:13:
-assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db step 2
-  left: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Number(0), "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
- right: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Number(1), "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (27832) panicked at tests\step_decoder_steps_test.rs:194:5:
-assertion `left == right` failed
-  left: [1, 2]
- right: [0, 1]
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (30708) panicked at tests\logs_reader_test.rs:616:23:
+[1,2]: want NotObject, got Err(NegativeStepIndex { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_15392_t_7\\t.jsonl", line_number: 1, step_index: 0 })
+---- logs_reader_reads_all_optional_fields_and_ignores_unknown_keys stdout ----
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (32456) panicked at tests\logs_reader_test.rs:437:102:
+called `Result::unwrap()` on an `Err` value: NegativeStepIndex { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_15392_t_8\\t.jsonl", line_number: 1, step_index: 0 }
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (15776) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl: negative step_index 0 in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl at line 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (32708) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl: negative step_index 0 in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl at line 1
 failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    parse_run_command_exit_cases
-test result: FAILED. 15 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_errors_carry_the_path_and_file_problems
+    logs_reader_handles_unterminated_final_line
+    logs_reader_minimal_line_and_defaults
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 6 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-483 — MUT-008 restored
-- Время: 2026-10-23T19:22:51.410Z · длительность 5.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-653 — MUT-005 restored
+- Время: 2026-10-24T11:10:00.383Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-483.log` (sha256 8ae7951259ffc6f2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-653.log` (sha256 996c037bb47fbe3b)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.80s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.75s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### MUT-008 — итог: step-1.4-exit-code-off-by-one
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `Ok(CommandExitStatus::ExitCode(code))` → `Ok(CommandExitStatus::ExitCode(code + 1))`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-481 (exit 0) · mutant RUN-482 (exit 101) · restored RUN-483 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 20 failed)**
+### MUT-005 — итог: step_index_negative_boundary
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `if i < 0 {` → `if i <= 0 {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-651 (exit 0) · mutant RUN-652 (exit 101) · restored RUN-653 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 10 из 16 failed)**
 
-### MUT-009 — step-1.4-vf-filepath-invert (начат)
-### RUN-484 — MUT-009 baseline
-- Время: 2026-10-23T19:22:57.672Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-006 — step_index_field_name (начат)
+### RUN-654 — MUT-006 baseline
+- Время: 2026-10-24T11:10:07.624Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-484.log` (sha256 5277782d6f7c86ae)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-654.log` (sha256 8bbb4fc3a2e9a507)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.44s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.63s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 ```
 
-### RUN-485 — MUT-009 mutant
-- Время: 2026-10-23T19:23:03.363Z · длительность 5.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-655 — MUT-006 mutant
+- Время: 2026-10-24T11:10:14.531Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-485.log` (sha256 1f039902928f28e4)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-655.log` (sha256 1722f705d0ff7635)
 
 ```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test parse_view_file_range_cases ... FAILED
-test parse_view_file_range_rejects_broken_headers ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (26080) panicked at tests\step_decoder_steps_test.rs:631:5:
-thread 'decode_steps_exit_code_only_for_run_command' (1920) panicked at tests\step_decoder_steps_test.rs:536:53:
-thread 'parse_view_file_range_cases' (23108) panicked at tests\step_decoder_steps_test.rs:569:5:
-thread 'parse_view_file_range_rejects_broken_headers' (15036) panicked at tests\step_decoder_steps_test.rs:597:22:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (25636) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (12796) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (27284) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (17972) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_latest_by_step_index_prefers_last_entry ... FAILED
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_minimal_line_and_defaults ... FAILED
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_handles_unterminated_final_line ... FAILED
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (6888) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (13764) panicked at tests\logs_reader_test.rs:633:18:
+thread 'logs_reader_latest_by_step_index_prefers_last_entry' (11524) panicked at tests\logs_reader_test.rs:660:35:
+thread 'logs_reader_maps_known_and_unknown_enum_values' (22088) panicked at tests\logs_reader_test.rs:396:30:
+thread 'logs_reader_minimal_line_and_defaults' (27496) panicked at tests\logs_reader_test.rs:362:53:
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (20884) panicked at tests\logs_reader_test.rs:424:30:
+thread 'logs_reader_root_transcript_exact_facts' (9952) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_handles_unterminated_final_line' (18780) panicked at tests\logs_reader_test.rs:455:60:
+thread 'logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers' (21480) panicked at tests\logs_reader_test.rs:492:18:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (27736) panicked at tests\logs_reader_test.rs:616:23:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (31280) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_transcripts_match_golden' (20536) panicked at tests\logs_reader_test.rs:96:65:
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-thread 'parse_view_file_range_rejects_broken_headers' (15036) panicked at tests\step_decoder_steps_test.rs:597:22:
-3 lines: expected InvalidViewFileHeader, got Ok(None)
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (25636) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_3185033' at step 59: view_file header has fewer than 4 lines
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (12796) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_3185033' at step 59: view_file header has fewer than 4 lines
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (27284) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_3185033' at step 59: view_file header has fewer than 4 lines
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (17972) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_3185033' at step 59: view_file header has fewer than 4 lines
+Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_13228_t_6\\t.jsonl", line_number: 1, field: "step_index" })
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (27736) panicked at tests\logs_reader_test.rs:616:23:
+[1,2]: want NotObject, got Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_13228_t_7\\t.jsonl", line_number: 1, field: "step_index" })
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (31280) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl: missing field 'step_index' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl at line 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (20536) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl: missing field 'step_index' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl at line 1
 failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    parse_view_file_range_cases
-    parse_view_file_range_rejects_broken_headers
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_errors_carry_the_path_and_file_problems
+    logs_reader_handles_unterminated_final_line
+    logs_reader_latest_by_step_index_prefers_last_entry
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_minimal_line_and_defaults
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-486 — MUT-009 restored
-- Время: 2026-10-23T19:23:09.388Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-656 — MUT-006 restored
+- Время: 2026-10-24T11:10:21.635Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-486.log` (sha256 b39848cd7321b64a)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-656.log` (sha256 0b398bd71b80d5e7)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.56s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.74s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### MUT-009 — итог: step-1.4-vf-filepath-invert
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if !text.starts_with(FILE_PATH_PREFIX) {` → `if text.starts_with(FILE_PATH_PREFIX) {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-484 (exit 0) · mutant RUN-485 (exit 101) · restored RUN-486 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 20 failed)**
+### MUT-006 — итог: step_index_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let step_index_val = map.get("step_index").ok_or` → `let step_index_val = map.get("step_index_mut").ok_or`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-654 (exit 0) · mutant RUN-655 (exit 101) · restored RUN-656 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 12 из 16 failed)**
 
-### MUT-010 — step-1.4-vf-skip-total-lines-prefix (начат)
-### RUN-487 — MUT-010 baseline
-- Время: 2026-10-23T19:23:30.806Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-007 — source_field_name (начат)
+### RUN-657 — MUT-007 baseline
+- Время: 2026-10-24T11:10:28.885Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-487.log` (sha256 d2e43f20955098a1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-657.log` (sha256 195d31fdc57296ef)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.61s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.70s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### RUN-488 — MUT-010 mutant
-- Время: 2026-10-23T19:23:36.644Z · длительность 7.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-658 — MUT-007 mutant
+- Время: 2026-10-24T11:10:35.881Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-488.log` (sha256 2877d89c4bbd384b)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-658.log` (sha256 a5d7859ffe6cc42b)
 
 ```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test parse_view_file_range_cases ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (4772) panicked at tests\step_decoder_steps_test.rs:630:51:
-thread 'parse_view_file_range_cases' (21212) panicked at tests\step_decoder_steps_test.rs:569:5:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (26048) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (20100) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19232) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (18504) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (29428) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_minimal_line_and_defaults ... FAILED
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_latest_by_step_index_prefers_last_entry ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_handles_unterminated_final_line ... FAILED
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (22152) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (31388) panicked at tests\logs_reader_test.rs:633:18:
+thread 'logs_reader_maps_known_and_unknown_enum_values' (29700) panicked at tests\logs_reader_test.rs:396:30:
+thread 'logs_reader_minimal_line_and_defaults' (9228) panicked at tests\logs_reader_test.rs:362:53:
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (17688) panicked at tests\logs_reader_test.rs:424:30:
+thread 'logs_reader_latest_by_step_index_prefers_last_entry' (16668) panicked at tests\logs_reader_test.rs:660:35:
+thread 'logs_reader_root_transcript_exact_facts' (19744) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_handles_unterminated_final_line' (25940) panicked at tests\logs_reader_test.rs:455:60:
+thread 'logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers' (27208) panicked at tests\logs_reader_test.rs:492:18:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (6224) panicked at tests\logs_reader_test.rs:616:23:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (32196) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_transcripts_match_golden' (24180) panicked at tests\logs_reader_test.rs:96:65:
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (26048) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid Total Lines value
----- decode_steps_subagent_session_keeps_two_final_responses stdout ----
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (20100) panicked at tests\step_decoder_steps_test.rs:38:50:
-f9c94f6c-6520-4766-a10f-9340f645b258.db: invalid view_file header for call 'call_1574166' at step 2: invalid Total Lines value
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19232) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid Total Lines value
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (18504) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid Total Lines value
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (29428) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid Total Lines value
+Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_14648_t_6\\t.jsonl", line_number: 1, field: "source" })
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (6224) panicked at tests\logs_reader_test.rs:616:23:
+[1,2]: want NotObject, got Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_14648_t_9\\t.jsonl", line_number: 1, field: "source" })
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (32196) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl: missing field 'source' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl at line 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (24180) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl: missing field 'source' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl at line 1
 failures:
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    parse_view_file_range_cases
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_errors_carry_the_path_and_file_problems
+    logs_reader_handles_unterminated_final_line
+    logs_reader_latest_by_step_index_prefers_last_entry
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_minimal_line_and_defaults
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-489 — MUT-010 restored
-- Время: 2026-10-23T19:23:44.544Z · длительность 7.3s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-659 — MUT-007 restored
+- Время: 2026-10-24T11:10:42.878Z · длительность 7.6s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-489.log` (sha256 d474381639b30d08)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-659.log` (sha256 32b91f4c996dbd1f)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.11s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.46s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 ```
 
-### MUT-010 — итог: step-1.4-vf-skip-total-lines-prefix
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let Some(total_str) = line1.strip_prefix(TOTAL_LINES_PREFIX) else {` → `let Some(total_str) = Some(line1) else {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-487 (exit 0) · mutant RUN-488 (exit 101) · restored RUN-489 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 7 из 20 failed)**
+### MUT-007 — итог: source_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let source_val = map.get("source").ok_or` → `let source_val = map.get("source_mut").ok_or`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-657 (exit 0) · mutant RUN-658 (exit 101) · restored RUN-659 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 12 из 16 failed)**
 
-### MUT-011 — step-1.4-vf-total-bytes-invert (начат)
-### RUN-490 — MUT-011 baseline
-- Время: 2026-10-23T19:23:52.119Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-008 — type_field_name (начат)
+### RUN-660 — MUT-008 baseline
+- Время: 2026-10-24T11:10:50.919Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-490.log` (sha256 387a7dc4cf4e2caa)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-660.log` (sha256 38eaef51bbbaff3e)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.52s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.93s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-491 — MUT-011 mutant
-- Время: 2026-10-23T19:23:57.867Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-661 — MUT-008 mutant
+- Время: 2026-10-24T11:10:58.158Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-491.log` (sha256 439968230dd2db37)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-661.log` (sha256 c53580f25d15a0f9)
 
 ```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test parse_view_file_range_cases ... FAILED
-test parse_view_file_range_rejects_broken_headers ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (17636) panicked at tests\step_decoder_steps_test.rs:630:51:
-thread 'parse_view_file_range_cases' (3480) panicked at tests\step_decoder_steps_test.rs:569:5:
-thread 'parse_view_file_range_rejects_broken_headers' (7604) panicked at tests\step_decoder_steps_test.rs:597:22:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (16484) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19448) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (27632) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (28932) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (14036) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_minimal_line_and_defaults ... FAILED
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_handles_unterminated_final_line ... FAILED
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_latest_by_step_index_prefers_last_entry ... FAILED
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (1452) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (1476) panicked at tests\logs_reader_test.rs:633:18:
+thread 'logs_reader_minimal_line_and_defaults' (32184) panicked at tests\logs_reader_test.rs:362:53:
+thread 'logs_reader_maps_known_and_unknown_enum_values' (31824) panicked at tests\logs_reader_test.rs:396:30:
+thread 'logs_reader_handles_unterminated_final_line' (14796) panicked at tests\logs_reader_test.rs:455:60:
+thread 'logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers' (2556) panicked at tests\logs_reader_test.rs:492:18:
+thread 'logs_reader_root_transcript_exact_facts' (17828) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_latest_by_step_index_prefers_last_entry' (17532) panicked at tests\logs_reader_test.rs:660:35:
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (22544) panicked at tests\logs_reader_test.rs:424:30:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (20176) panicked at tests\logs_reader_test.rs:616:23:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (17604) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_transcripts_match_golden' (22852) panicked at tests\logs_reader_test.rs:96:65:
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (16484) panicked at tests\step_decoder_steps_test.rs:38:50:
-f9c94f6c-6520-4766-a10f-9340f645b258.db: invalid view_file header for call 'call_1574166' at step 2: missing 'Total Bytes: ' line
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19448) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: missing 'Total Bytes: ' line
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (27632) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: missing 'Total Bytes: ' line
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (28932) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: missing 'Total Bytes: ' line
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (14036) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: missing 'Total Bytes: ' line
+ok: MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_30148_t_3\\t.jsonl", line_number: 1, field: "type" }
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (20176) panicked at tests\logs_reader_test.rs:616:23:
+[1,2]: want NotObject, got Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_30148_t_7\\t.jsonl", line_number: 1, field: "type" })
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (17604) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl: missing field 'type' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl at line 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (22852) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl: missing field 'type' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl at line 1
 failures:
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    parse_view_file_range_cases
-    parse_view_file_range_rejects_broken_headers
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_errors_carry_the_path_and_file_problems
+    logs_reader_handles_unterminated_final_line
+    logs_reader_latest_by_step_index_prefers_last_entry
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_minimal_line_and_defaults
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-492 — MUT-011 restored
-- Время: 2026-10-23T19:24:03.691Z · длительность 6.3s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-662 — MUT-008 restored
+- Время: 2026-10-24T11:11:05.275Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-492.log` (sha256 e406cd4900666644)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-662.log` (sha256 3a92cfdb3c11f408)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.19s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.73s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-011 — итог: step-1.4-vf-total-bytes-invert
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if !line2.starts_with(TOTAL_BYTES_PREFIX) {` → `if line2.starts_with(TOTAL_BYTES_PREFIX) {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-490 (exit 0) · mutant RUN-491 (exit 101) · restored RUN-492 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 20 failed)**
+### MUT-008 — итог: type_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let type_val = map.get("type").ok_or` → `let type_val = map.get("type_mut").ok_or`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-660 (exit 0) · mutant RUN-661 (exit 101) · restored RUN-662 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 12 из 16 failed)**
 
-### MUT-012 — step-1.4-vf-skip-showing-prefix (начат)
-### RUN-493 — MUT-012 baseline
-- Время: 2026-10-23T19:24:10.311Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-009 — status_field_name (начат)
+### RUN-663 — MUT-009 baseline
+- Время: 2026-10-24T11:11:12.561Z · длительность 7.4s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-493.log` (sha256 60863adda8fd92a0)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-663.log` (sha256 22f42c2471b03282)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.54s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.26s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-494 — MUT-012 mutant
-- Время: 2026-10-23T19:24:16.104Z · длительность 6.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-664 — MUT-009 mutant
+- Время: 2026-10-24T11:11:20.137Z · длительность 7.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-494.log` (sha256 8a983b82de4222d8)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-664.log` (sha256 874350a1f33719bc)
 
 ```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test parse_view_file_range_cases ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (11996) panicked at tests\step_decoder_steps_test.rs:630:51:
-thread 'parse_view_file_range_cases' (27252) panicked at tests\step_decoder_steps_test.rs:569:5:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (29388) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (25592) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (26236) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (16312) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (19304) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_handles_unterminated_final_line ... FAILED
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_latest_by_step_index_prefers_last_entry ... FAILED
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... FAILED
+test logs_reader_minimal_line_and_defaults ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (5984) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_handles_unterminated_final_line' (19284) panicked at tests\logs_reader_test.rs:455:60:
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (7468) panicked at tests\logs_reader_test.rs:633:18:
+thread 'logs_reader_root_transcript_exact_facts' (30096) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_maps_known_and_unknown_enum_values' (19036) panicked at tests\logs_reader_test.rs:396:30:
+thread 'logs_reader_latest_by_step_index_prefers_last_entry' (19088) panicked at tests\logs_reader_test.rs:660:35:
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (30972) panicked at tests\logs_reader_test.rs:424:30:
+thread 'logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers' (26400) panicked at tests\logs_reader_test.rs:492:18:
+thread 'logs_reader_minimal_line_and_defaults' (24540) panicked at tests\logs_reader_test.rs:362:53:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (23296) panicked at tests\logs_reader_test.rs:616:23:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (23748) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_transcripts_match_golden' (31776) panicked at tests\logs_reader_test.rs:96:65:
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
----- decode_steps_subagent_session_keeps_two_final_responses stdout ----
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (29388) panicked at tests\step_decoder_steps_test.rs:38:50:
-f9c94f6c-6520-4766-a10f-9340f645b258.db: invalid view_file header for call 'call_1574166' at step 2: invalid start or end line in Showing lines
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (25592) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid start or end line in Showing lines
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (26236) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid start or end line in Showing lines
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (16312) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid start or end line in Showing lines
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (19304) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid start or end line in Showing lines
+ok: MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_17664_t_4\\t.jsonl", line_number: 1, field: "status" }
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (23296) panicked at tests\logs_reader_test.rs:616:23:
+[1,2]: want NotObject, got Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_17664_t_7\\t.jsonl", line_number: 1, field: "status" })
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (23748) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl: missing field 'status' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl at line 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (31776) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl: missing field 'status' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl at line 1
 failures:
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    parse_view_file_range_cases
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_errors_carry_the_path_and_file_problems
+    logs_reader_handles_unterminated_final_line
+    logs_reader_latest_by_step_index_prefers_last_entry
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_minimal_line_and_defaults
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-495 — MUT-012 restored
-- Время: 2026-10-23T19:24:22.280Z · длительность 6.5s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-665 — MUT-009 restored
+- Время: 2026-10-24T11:11:27.446Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-495.log` (sha256 f59036cb59caae94)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-665.log` (sha256 3f2792054b5e90be)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.37s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.94s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-012 — итог: step-1.4-vf-skip-showing-prefix
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let Some(showing_str) = line3.strip_prefix(SHOWING_LINES_PREFIX) else {` → `let Some(showing_str) = Some(line3) else {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-493 (exit 0) · mutant RUN-494 (exit 101) · restored RUN-495 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 7 из 20 failed)**
+### MUT-009 — итог: status_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let status_val = map.get("status").ok_or` → `let status_val = map.get("status_mut").ok_or`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-663 (exit 0) · mutant RUN-664 (exit 101) · restored RUN-665 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 12 из 16 failed)**
 
-### MUT-013 — step-1.4-vf-swap-start-end (начат)
-### RUN-496 — MUT-013 baseline
-- Время: 2026-10-23T19:24:29.178Z · длительность 7.3s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-010 — created_at_field_name (начат)
+### RUN-666 — MUT-010 baseline
+- Время: 2026-10-24T11:11:34.936Z · длительность 7.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-496.log` (sha256 58b2b86500a0e30c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-666.log` (sha256 7b2e14a7e22eaba8)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.09s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-497 — MUT-013 mutant
-- Время: 2026-10-23T19:24:36.537Z · длительность 6.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-497.log` (sha256 e30c3834d4df3b6d)
-
-```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test parse_view_file_range_rejects_broken_headers ... FAILED
-test parse_view_file_range_cases ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (14824) panicked at tests\step_decoder_steps_test.rs:630:51:
-thread 'parse_view_file_range_rejects_broken_headers' (20408) panicked at tests\step_decoder_steps_test.rs:597:22:
-thread 'parse_view_file_range_cases' (9024) panicked at tests\step_decoder_steps_test.rs:569:5:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (16668) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (29304) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (28652) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (27248) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (16964) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (16668) panicked at tests\step_decoder_steps_test.rs:38:50:
-f9c94f6c-6520-4766-a10f-9340f645b258.db: invalid view_file header for call 'call_1574166' at step 2: invalid file read range: start_line=4, end_line=1, total_lines=4 (requires 1 <= start_line <= end_line <= total_lines)
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (29304) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid file read range: start_line=154, end_line=1, total_lines=154 (requires 1 <= start_line <= end_line <= total_lines)
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (28652) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid file read range: start_line=154, end_line=1, total_lines=154 (requires 1 <= start_line <= end_line <= total_lines)
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (27248) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid file read range: start_line=154, end_line=1, total_lines=154 (requires 1 <= start_line <= end_line <= total_lines)
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (16964) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: invalid view_file header for call 'call_1565415' at step 2: invalid file read range: start_line=154, end_line=1, total_lines=154 (requires 1 <= start_line <= end_line <= total_lines)
-failures:
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    parse_view_file_range_cases
-    parse_view_file_range_rejects_broken_headers
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-498 — MUT-013 restored
-- Время: 2026-10-23T19:24:43.499Z · длительность 6.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-498.log` (sha256 5f5b6ad59ae021c1)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.50s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_tool_result_text_sources ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-013 — итог: step-1.4-vf-swap-start-end
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `FileReadRange::new(start_line, end_line, total_lines)` → `FileReadRange::new(end_line, start_line, total_lines)`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-496 (exit 0) · mutant RUN-497 (exit 101) · restored RUN-498 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 20 failed)**
-
-### MUT-014 — step-1.4-res-140-wrong-tag (начат)
-### RUN-499 — MUT-014 baseline
-- Время: 2026-10-23T19:24:50.459Z · длительность 6.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-499.log` (sha256 4d5cd6c3c42d8b6a)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.55s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-500 — MUT-014 mutant
-- Время: 2026-10-23T19:24:57.288Z · длительность 6.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-500.log` (sha256 39bc5c431055ac56)
-
-```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test decode_steps_file_range_only_for_view_file ... FAILED
-test decode_steps_rejects_duplicate_result_fields ... FAILED
-test decode_steps_result_carries_call_identity_and_status ... FAILED
-test decode_steps_returns_one_entry_per_step_in_order ... FAILED
-test decode_steps_tool_result_text_sources ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (27464) panicked at tests\step_decoder_steps_test.rs:534:55:
-thread 'decode_steps_file_range_only_for_view_file' (17272) panicked at tests\step_decoder_steps_test.rs:630:51:
-thread 'decode_steps_rejects_duplicate_result_fields' (1604) panicked at tests\step_decoder_steps_test.rs:456:9:
-thread 'decode_steps_result_carries_call_identity_and_status' (17784) panicked at tests\step_decoder_steps_test.rs:477:36:
-thread 'decode_steps_returns_one_entry_per_step_in_order' (26892) panicked at tests\step_decoder_steps_test.rs:661:36:
-thread 'decode_steps_tool_result_text_sources' (21736) panicked at tests\step_decoder_steps_test.rs:429:5:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (13716) panicked at tests\step_decoder_steps_test.rs:396:5:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (22244) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (15056) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (24048) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (18580) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (28912) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 8 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: tool result text is missing for call 'call_3975761' at step 2
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (24048) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: tool result text is missing for call 'call_3975761' at step 2
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (18580) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_1565415' at step 2
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (28912) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_1565415' at step 2
-failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_rejects_duplicate_result_fields
-    decode_steps_result_carries_call_identity_and_status
-    decode_steps_returns_one_entry_per_step_in_order
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    decode_steps_tool_result_text_sources
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 8 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-501 — MUT-014 restored
-- Время: 2026-10-23T19:25:04.153Z · длительность 5.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-501.log` (sha256 0648501045a359e5)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.74s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-014 — итог: step-1.4-res-140-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if let Some(field_140) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 140)? {` → `if let Some(field_140) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 141)? {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-499 (exit 0) · mutant RUN-500 (exit 101) · restored RUN-501 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 20 failed)**
-
-### MUT-015 — step-1.4-res-140-2-wrong-tag (начат)
-### RUN-502 — MUT-015 baseline
-- Время: 2026-10-23T19:25:10.357Z · длительность 5.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-502.log` (sha256 03d3e1a67528bd81)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.80s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-```
-
-### RUN-503 — MUT-015 mutant
-- Время: 2026-10-23T19:25:16.373Z · длительность 6.3s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-503.log` (sha256 09cad816c898bfc5)
-
-```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test decode_steps_rejects_duplicate_result_fields ... FAILED
-test decode_steps_result_carries_call_identity_and_status ... FAILED
-test decode_steps_returns_one_entry_per_step_in_order ... FAILED
-test decode_steps_tool_result_text_sources ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (19560) panicked at tests\step_decoder_steps_test.rs:630:51:
-thread 'decode_steps_exit_code_only_for_run_command' (25628) panicked at tests\step_decoder_steps_test.rs:534:55:
-thread 'decode_steps_rejects_duplicate_result_fields' (12712) panicked at tests\step_decoder_steps_test.rs:456:9:
-thread 'decode_steps_result_carries_call_identity_and_status' (14728) panicked at tests\step_decoder_steps_test.rs:477:36:
-thread 'decode_steps_returns_one_entry_per_step_in_order' (22296) panicked at tests\step_decoder_steps_test.rs:661:36:
-thread 'decode_steps_tool_result_text_sources' (24156) panicked at tests\step_decoder_steps_test.rs:429:5:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (19428) panicked at tests\step_decoder_steps_test.rs:396:5:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (17376) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (17492) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (13132) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (21060) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (3644) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 8 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: tool result text is missing for call 'call_3975761' at step 2
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (13132) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_1565415' at step 2
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (21060) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_1565415' at step 2
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (3644) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: tool result text is missing for call 'call_3975761' at step 2
-failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_rejects_duplicate_result_fields
-    decode_steps_result_carries_call_identity_and_status
-    decode_steps_returns_one_entry_per_step_in_order
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    decode_steps_tool_result_text_sources
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 8 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-504 — MUT-015 restored
-- Время: 2026-10-23T19:25:22.764Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-504.log` (sha256 2147235bc3b1a1c9)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.50s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-015 — итог: step-1.4-res-140-2-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if let Some(field_140_2) = optional_unique_field(&msg_140, step_idx, CTX_140, 2)? {` → `if let Some(field_140_2) = optional_unique_field(&msg_140, step_idx, CTX_140, 3)? {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-502 (exit 0) · mutant RUN-503 (exit 101) · restored RUN-504 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 20 failed)**
-
-### MUT-016 — step-1.4-res-140-2-1-wrong-tag (начат)
-### RUN-505 — MUT-016 baseline
-- Время: 2026-10-23T19:25:28.688Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-505.log` (sha256 bbb1077bbce770e4)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.58s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-506 — MUT-016 mutant
-- Время: 2026-10-23T19:25:34.497Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-506.log` (sha256 b3af79e5c7fd5eab)
-
-```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test decode_steps_file_range_only_for_view_file ... FAILED
-test decode_steps_result_carries_call_identity_and_status ... FAILED
-test decode_steps_returns_one_entry_per_step_in_order ... FAILED
-test decode_steps_rejects_duplicate_result_fields ... FAILED
-test decode_steps_tool_result_text_sources ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (12684) panicked at tests\step_decoder_steps_test.rs:534:55:
-thread 'decode_steps_file_range_only_for_view_file' (16644) panicked at tests\step_decoder_steps_test.rs:630:51:
-thread 'decode_steps_result_carries_call_identity_and_status' (14392) panicked at tests\step_decoder_steps_test.rs:477:36:
-thread 'decode_steps_returns_one_entry_per_step_in_order' (1236) panicked at tests\step_decoder_steps_test.rs:661:36:
-thread 'decode_steps_rejects_duplicate_result_fields' (23156) panicked at tests\step_decoder_steps_test.rs:456:9:
-thread 'decode_steps_tool_result_text_sources' (25104) panicked at tests\step_decoder_steps_test.rs:429:5:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (26988) panicked at tests\step_decoder_steps_test.rs:396:5:
-thread 'decode_steps_real_counters_across_all_fixtures' (9320) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (19804) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (25052) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (19864) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (2020) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 8 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-f9c94f6c-6520-4766-a10f-9340f645b258.db: missing required protobuf field .1 at step 2 (.140.2)
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (25052) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: missing required protobuf field .1 at step 2 (.140.2)
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (19864) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: missing required protobuf field .1 at step 2 (.140.2)
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (2020) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: missing required protobuf field .1 at step 2 (.140.2)
-failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_rejects_duplicate_result_fields
-    decode_steps_result_carries_call_identity_and_status
-    decode_steps_returns_one_entry_per_step_in_order
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    decode_steps_tool_result_text_sources
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 8 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-507 — MUT-016 restored
-- Время: 2026-10-23T19:25:40.341Z · длительность 7.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-507.log` (sha256 fd16b5f1bcffff1c)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
     Finished `test` profile [unoptimized + debuginfo] target(s) in 6.99s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-016 — итог: step-1.4-res-140-2-1-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 1)? else {` → `let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 2)? else {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-505 (exit 0) · mutant RUN-506 (exit 101) · restored RUN-507 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 20 failed)**
-
-### MUT-017 — step-1.4-res-31-wrong-tag (начат)
-### RUN-508 — MUT-017 baseline
-- Время: 2026-10-23T19:25:47.791Z · длительность 6.0s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-508.log` (sha256 f1766d0ec3f9905b)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.84s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-509 — MUT-017 mutant
-- Время: 2026-10-23T19:25:53.873Z · длительность 6.0s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-667 — MUT-010 mutant
+- Время: 2026-10-24T11:11:42.194Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-509.log` (sha256 bc61056275fa35ad)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-667.log` (sha256 13ef286e38809630)
 
 ```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test decode_steps_rejects_duplicate_result_fields ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-test decode_steps_tool_result_text_sources ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (26052) panicked at tests\step_decoder_steps_test.rs:639:40:
-thread 'decode_steps_rejects_duplicate_result_fields' (27536) panicked at tests\step_decoder_steps_test.rs:456:9:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (13936) panicked at tests\step_decoder_steps_test.rs:401:5:
-thread 'decode_steps_tool_result_text_sources' (22356) panicked at tests\step_decoder_steps_test.rs:433:5:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (18440) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (23124) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (7772) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (27100) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_handles_unterminated_final_line ... FAILED
+test logs_reader_errors_carry_the_path_and_file_problems ... FAILED
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_minimal_line_and_defaults ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_latest_by_step_index_prefers_last_entry ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (11276) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_handles_unterminated_final_line' (32532) panicked at tests\logs_reader_test.rs:455:60:
+thread 'logs_reader_errors_carry_the_path_and_file_problems' (20064) panicked at tests\logs_reader_test.rs:633:18:
+thread 'logs_reader_maps_known_and_unknown_enum_values' (23696) panicked at tests\logs_reader_test.rs:396:30:
+thread 'logs_reader_minimal_line_and_defaults' (31988) panicked at tests\logs_reader_test.rs:362:53:
+thread 'logs_reader_root_transcript_exact_facts' (20152) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (32584) panicked at tests\logs_reader_test.rs:424:30:
+thread 'logs_reader_latest_by_step_index_prefers_last_entry' (17676) panicked at tests\logs_reader_test.rs:660:35:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (2316) panicked at tests\logs_reader_test.rs:616:23:
+thread 'logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers' (1688) panicked at tests\logs_reader_test.rs:492:18:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (32140) panicked at tests\logs_reader_test.rs:96:65:
+thread 'logs_reader_transcripts_match_golden' (7964) panicked at tests\logs_reader_test.rs:96:65:
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-  left: Err(MissingToolResultText { step_idx: 2, call_id: "c1" })
- right: Ok("boom")
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (18440) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (23124) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (7772) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (27100) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
+[1,2]: want NotObject, got Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_22480_t_7\\t.jsonl", line_number: 1, field: "created_at" })
+---- logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers stdout ----
+thread 'logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers' (1688) panicked at tests\logs_reader_test.rs:492:18:
+Err(MissingField { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_22480_t_6\\t.jsonl", line_number: 1, field: "created_at" })
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (32140) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl: missing field 'created_at' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\.system_generated/logs\transcript_full.jsonl at line 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (7964) panicked at tests\logs_reader_test.rs:96:65:
+F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl: missing field 'created_at' in F:\AI\Antigravity\tests\fixtures/antigravity_logs\1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl at line 1
 failures:
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_rejects_duplicate_result_fields
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_tool_result_text_sources
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_errors_carry_the_path_and_file_problems
+    logs_reader_handles_unterminated_final_line
+    logs_reader_latest_by_step_index_prefers_last_entry
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_minimal_line_and_defaults
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 4 passed; 12 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-510 — MUT-017 restored
-- Время: 2026-10-23T19:26:00.049Z · длительность 6.5s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-668 — MUT-010 restored
+- Время: 2026-10-24T11:11:49.226Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-510.log` (sha256 8bb1e1d7614c6ca3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-668.log` (sha256 10fa2c967aedf87f)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.34s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.91s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-017 — итог: step-1.4-res-31-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if let Some(field_31) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 31)? {` → `if let Some(field_31) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 32)? {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-508 (exit 0) · mutant RUN-509 (exit 101) · restored RUN-510 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 20 failed)**
+### MUT-010 — итог: created_at_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let created_at_val = map.get("created_at").ok_or` → `let created_at_val = map.get("created_at_mut").ok_or`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-666 (exit 0) · mutant RUN-667 (exit 101) · restored RUN-668 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 12 из 16 failed)**
 
-### MUT-018 — step-1.4-res-31-2-wrong-tag (начат)
-### RUN-511 — MUT-018 baseline
-- Время: 2026-10-23T19:26:06.924Z · длительность 5.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-011 — content_field_name (начат)
+### RUN-669 — MUT-011 baseline
+- Время: 2026-10-24T11:11:56.649Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-511.log` (sha256 7f59315b647e30bf)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-669.log` (sha256 d3e01a82d84004e1)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.72s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.60s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### RUN-512 — MUT-018 mutant
-- Время: 2026-10-23T19:26:12.887Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-670 — MUT-011 mutant
+- Время: 2026-10-24T11:12:03.553Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-512.log` (sha256 a95b2808d4bbe0b2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-670.log` (sha256 7bf2b339588a3535)
 
 ```text
-test decode_steps_rejects_duplicate_result_fields ... FAILED
-test decode_steps_file_range_only_for_view_file ... FAILED
-test decode_steps_tool_result_text_sources ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-thread 'decode_steps_rejects_duplicate_result_fields' (1956) panicked at tests\step_decoder_steps_test.rs:456:9:
-thread 'decode_steps_file_range_only_for_view_file' (20072) panicked at tests\step_decoder_steps_test.rs:639:40:
-thread 'decode_steps_tool_result_text_sources' (26192) panicked at tests\step_decoder_steps_test.rs:433:5:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (17512) panicked at tests\step_decoder_steps_test.rs:401:5:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (8228) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (13188) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (15348) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (6232) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (27756) panicked at tests\logs_reader_test.rs:426:5:
+thread 'logs_reader_root_transcript_exact_facts' (14572) panicked at tests\logs_reader_test.rs:256:35:
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (7768) panicked at tests\logs_reader_test.rs:313:43:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (14132) panicked at tests\logs_reader_test.rs:228:17:
+thread 'logs_reader_transcripts_match_golden' (20968) panicked at tests\logs_reader_test.rs:173:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (20356) panicked at tests\logs_reader_test.rs:616:23:
+{"content":null,"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("content"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 10 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-  left: Err(MissingToolResultText { step_idx: 2, call_id: "c1" })
- right: Err(Wire { step_idx: 2, context: ".31", source: InvalidUtf8 { valid_up_to: 2 } })
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (8228) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (13188) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (15348) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (6232) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
+thread 'logs_reader_root_transcript_exact_facts' (14572) panicked at tests\logs_reader_test.rs:256:35:
+called `Option::unwrap()` on a `None` value
+---- logs_reader_compact_transcript_exposes_truncated_fields stdout ----
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (7768) panicked at tests\logs_reader_test.rs:313:43:
+called `Option::unwrap()` on a `None` value
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (14132) panicked at tests\logs_reader_test.rs:228:17:
+1641be95-b9a3-48c2-8b8f-2b57efce3ab5 step 2: result text
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (20968) panicked at tests\logs_reader_test.rs:173:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 1 content
+  left: Object {"bytes": Number(450), "chars": Number(450), "head": String("The following is a <SYSTEM_MESSAGE> not "), "tail": String("se 2-sentence summary.\n</SYSTEM_MESSAGE>")}
+ right: Null
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (20356) panicked at tests\logs_reader_test.rs:616:23:
+{"content":null,"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("content"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
 failures:
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_rejects_duplicate_result_fields
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_tool_result_text_sources
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 10 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-513 — MUT-018 restored
-- Время: 2026-10-23T19:26:18.731Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-671 — MUT-011 restored
+- Время: 2026-10-24T11:12:10.560Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-513.log` (sha256 7f6794e135569c67)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-671.log` (sha256 276270d0011e1d50)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.58s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.85s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test logs_reader_transcripts_match_golden ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-018 — итог: step-1.4-res-31-2-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if let Some(text) = optional_unique_str(&msg_31, step_idx, CTX_31, 2)? {` → `if let Some(text) = optional_unique_str(&msg_31, step_idx, CTX_31, 1)? {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-511 (exit 0) · mutant RUN-512 (exit 101) · restored RUN-513 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 20 failed)**
+### MUT-011 — итог: content_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let content = match map.get("content") {` → `let content = match map.get("content_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-669 (exit 0) · mutant RUN-670 (exit 101) · restored RUN-671 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 6 из 16 failed)**
 
-### MUT-019 — step-1.4-cot-thoughts-wrong-tag (начат)
-### RUN-514 — MUT-019 baseline
-- Время: 2026-10-23T19:26:40.629Z · длительность 6.2s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-012 — thinking_field_name (начат)
+### RUN-672 — MUT-012 baseline
+- Время: 2026-10-24T11:12:17.934Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-514.log` (sha256 17acc20d8bfb2c94)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-672.log` (sha256 dabd5632dff2e8d9)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.03s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_tool_result_text_sources ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.66s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-515 — MUT-019 mutant
-- Время: 2026-10-23T19:26:46.919Z · длительность 6.5s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-673 — MUT-012 mutant
+- Время: 2026-10-24T11:12:24.900Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-515.log` (sha256 7e564f3215ae83ec)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-673.log` (sha256 de500735bf2a01f6)
 
 ```text
-test decode_steps_reads_thoughts_final_response_and_calls ... FAILED
-test decode_steps_propagates_linking_errors_and_missing_payloads ... FAILED
-test decode_steps_rejects_duplicate_and_empty_model_fields ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_reads_thoughts_final_response_and_calls' (26296) panicked at tests\step_decoder_steps_test.rs:320:5:
-thread 'decode_steps_propagates_linking_errors_and_missing_payloads' (14904) panicked at tests\step_decoder_steps_test.rs:706:5:
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (20844) panicked at tests\step_decoder_steps_test.rs:356:9:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (8920) panicked at tests\step_decoder_steps_test.rs:381:5:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (28476) panicked at tests\step_decoder_steps_test.rs:302:5:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (17312) panicked at tests\step_decoder_steps_test.rs:203:37:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (3480) panicked at tests\step_decoder_steps_test.rs:151:13:
-thread 'decode_steps_real_counters_across_all_fixtures' (14036) panicked at tests\step_decoder_steps_test.rs:190:5:
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (23116) panicked at tests\logs_reader_test.rs:427:5:
+thread 'logs_reader_root_transcript_exact_facts' (6776) panicked at tests\logs_reader_test.rs:294:39:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (12760) panicked at tests\logs_reader_test.rs:215:17:
+thread 'logs_reader_transcripts_match_golden' (6668) panicked at tests\logs_reader_test.rs:174:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (12420) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"thinking":[],"type":"GENERIC"}: want Type("thinking"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-assertion failed: by_idx(&steps, 7).thoughts.is_some()
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (17312) panicked at tests\step_decoder_steps_test.rs:203:37:
-thoughts
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (3480) panicked at tests\step_decoder_steps_test.rs:151:13:
-assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db step 1
-  left: Object {"final_response": Null, "idx": Number(1), "status": Number(3), "step_type": String("ModelTurn"), "thoughts": String("Initiating the audit by checking the Git repository status. The goal is to determine the current branch and assess for any uncommitted changes or discrepancies in the working directory relative to the index.\n\n\n"), "tool_calls": Array [Object {"arguments": Object {"CommandLine": String("git status"), "Cwd": String("f:\\AI\\Antigravity"), "IsDaemon": Bool(false), "WaitMsBeforeAsync": Number(5000), "toolAction": String("Checking git status"), "toolSummary": String("Git status check")}, "call_id": String("call_3975761"), "tool_name": String("run_command")}], "tool_result": Null, "user_prompt": Null}
- right: Object {"final_response": Null, "idx": Number(1), "status": Number(3), "step_type": String("ModelTurn"), "thoughts": Null, "tool_calls": Array [Object {"arguments": Object {"CommandLine": String("git status"), "Cwd": String("f:\\AI\\Antigravity"), "IsDaemon": Bool(false), "WaitMsBeforeAsync": Number(5000), "toolAction": String("Checking git status"), "toolSummary": String("Git status check")}, "call_id": String("call_3975761"), "tool_name": String("run_command")}], "tool_result": Null, "user_prompt": Null}
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (14036) panicked at tests\step_decoder_steps_test.rs:190:5:
-assertion `left == right` failed
-  left: (0, 8, 82, 82, 16, 13, 12)
- right: (25, 8, 82, 82, 16, 13, 12)
-failures:
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_propagates_linking_errors_and_missing_payloads
-    decode_steps_reads_thoughts_final_response_and_calls
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_rejects_duplicate_and_empty_model_fields
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_subagent_session_keeps_two_final_responses
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 12 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-516 — MUT-019 restored
-- Время: 2026-10-23T19:26:53.570Z · длительность 6.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-516.log` (sha256 d389be3b3cd0df91)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.53s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-019 — итог: step-1.4-cot-thoughts-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let thoughts_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 3)?;` → `let thoughts_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 4)?;`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-514 (exit 0) · mutant RUN-515 (exit 101) · restored RUN-516 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 20 failed)**
-
-### MUT-020 — step-1.4-cot-final-wrong-tag (начат)
-### RUN-517 — MUT-020 baseline
-- Время: 2026-10-23T19:27:00.562Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-517.log` (sha256 9df3c54d43061eb2)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.56s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-518 — MUT-020 mutant
-- Время: 2026-10-23T19:27:06.348Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-518.log` (sha256 9e33da0bfa076de3)
-
-```text
-test decode_steps_final_response_copy_must_match ... FAILED
-test decode_steps_rejects_duplicate_and_empty_model_fields ... FAILED
-test decode_steps_reads_thoughts_final_response_and_calls ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-thread 'decode_steps_final_response_copy_must_match' (3716) panicked at tests\step_decoder_steps_test.rs:349:5:
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (980) panicked at tests\step_decoder_steps_test.rs:356:9:
-thread 'decode_steps_reads_thoughts_final_response_and_calls' (20536) panicked at tests\step_decoder_steps_test.rs:318:36:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (21120) panicked at tests\step_decoder_steps_test.rs:385:5:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (27700) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_real_counters_across_all_fixtures' (14572) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (9844) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19572) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (14812) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 11 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-f9c94f6c-6520-4766-a10f-9340f645b258.db: final response copy .20.8 differs from .20.1 at step 5
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (14572) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: final response copy .20.8 differs from .20.1 at step 5
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (9844) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: final response copy .20.8 differs from .20.1 at step 5
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (19572) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: final response copy .20.8 differs from .20.1 at step 47
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (14812) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: final response copy .20.8 differs from .20.1 at step 47
-failures:
-    decode_steps_final_response_copy_must_match
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_reads_thoughts_final_response_and_calls
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_rejects_duplicate_and_empty_model_fields
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 11 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-519 — MUT-020 restored
-- Время: 2026-10-23T19:27:12.105Z · длительность 6.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-519.log` (sha256 5cf67a4585f3af68)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.94s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_tool_result_text_sources ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-020 — итог: step-1.4-cot-final-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let final_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 1)?;` → `let final_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 2)?;`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-517 (exit 0) · mutant RUN-518 (exit 101) · restored RUN-519 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 9 из 20 failed)**
-
-### MUT-021 — step-1.4-cot-copy-wrong-tag (начат)
-### RUN-520 — MUT-021 baseline
-- Время: 2026-10-23T19:27:18.524Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-520.log` (sha256 d93722015e16e3ca)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.67s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-521 — MUT-021 mutant
-- Время: 2026-10-23T19:27:24.433Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-521.log` (sha256 9609b92ffc674379)
-
-```text
-test decode_steps_final_response_copy_must_match ... FAILED
-test decode_steps_rejects_duplicate_and_empty_model_fields ... FAILED
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
-thread 'decode_steps_final_response_copy_must_match' (8252) panicked at tests\step_decoder_steps_test.rs:338:9:
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (3576) panicked at tests\step_decoder_steps_test.rs:356:9:
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (5472) panicked at tests\step_decoder_steps_test.rs:390:5:
-test result: FAILED. 17 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-failures:
----- decode_steps_final_response_copy_must_match stdout ----
-thread 'decode_steps_final_response_copy_must_match' (8252) panicked at tests\step_decoder_steps_test.rs:338:9:
-assertion `left == right` failed
-  left: Ok([DecodedStep { idx: 1, step_type: ModelTurn, status: 3, user_prompt: None, thoughts: None, final_response: Some("abc"), tool_calls: [], tool_result: None }])
- right: Err(FinalResponseMismatch { step_idx: 1 })
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- decode_steps_rejects_duplicate_and_empty_model_fields stdout ----
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (3576) panicked at tests\step_decoder_steps_test.rs:356:9:
-assertion `left == right` failed: field 8
-  left: Ok([DecodedStep { idx: 7, step_type: ModelTurn, status: 3, user_prompt: None, thoughts: None, final_response: Some("a"), tool_calls: [], tool_result: None }])
- right: Err(DuplicateField { step_idx: 7, context: ".20", field_number: 8 })
----- decode_steps_wraps_wire_errors_in_model_and_result_fields stdout ----
-thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (5472) panicked at tests\step_decoder_steps_test.rs:390:5:
-assertion `left == right` failed
-  left: Ok([DecodedStep { idx: 3, step_type: ModelTurn, status: 3, user_prompt: None, thoughts: None, final_response: Some("a"), tool_calls: [], tool_result: None }])
- right: Err(Wire { step_idx: 3, context: ".20", source: InvalidUtf8 { valid_up_to: 0 } })
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (6776) panicked at tests\logs_reader_test.rs:294:39:
+called `Option::unwrap()` on a `None` value
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (12760) panicked at tests\logs_reader_test.rs:215:17:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5 step 1: thoughts
+  left: None
+ right: Some("Initiating the audit by checking the Git repository status. The goal is to determine the current branch and assess for any uncommitted changes or discrepancies in the working directory relative to the index.\n\n\n")
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (6668) panicked at tests\logs_reader_test.rs:174:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 2 thinking
+  left: Object {"bytes": Number(210), "chars": Number(210), "head": String("Initiating the audit by checking the Git"), "tail": String("king directory relative to the index.\n\n\n")}
+ right: Null
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (12420) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"thinking":[],"type":"GENERIC"}: want Type("thinking"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
 failures:
-    decode_steps_final_response_copy_must_match
-    decode_steps_rejects_duplicate_and_empty_model_fields
-    decode_steps_wraps_wire_errors_in_model_and_result_fields
-test result: FAILED. 17 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-522 — MUT-021 restored
-- Время: 2026-10-23T19:27:30.286Z · длительность 6.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-674 — MUT-012 restored
+- Время: 2026-10-24T11:12:31.941Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-522.log` (sha256 a5b2cb4d30d849c5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-674.log` (sha256 2ee0293e638cf656)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.92s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.79s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-021 — итог: step-1.4-cot-copy-wrong-tag
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let copy_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 8)?;` → `let copy_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 9)?;`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-520 (exit 0) · mutant RUN-521 (exit 101) · restored RUN-522 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 20 failed)**
+### MUT-012 — итог: thinking_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let thinking = match map.get("thinking") {` → `let thinking = match map.get("thinking_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-672 (exit 0) · mutant RUN-673 (exit 101) · restored RUN-674 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 16 failed)**
 
-### MUT-022 — step-1.4-empty-thoughts-wrong-field-num (начат)
-### RUN-523 — MUT-022 baseline
-- Время: 2026-10-23T19:27:36.682Z · длительность 5.9s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-013 — input_tokens_field_name (начат)
+### RUN-675 — MUT-013 baseline
+- Время: 2026-10-24T11:12:39.259Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-523.log` (sha256 48fe9b2c2114e2ad)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-675.log` (sha256 e0d48a865eb34eaf)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.73s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.64s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-524 — MUT-022 mutant
-- Время: 2026-10-23T19:27:42.640Z · длительность 6.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-676 — MUT-013 mutant
+- Время: 2026-10-24T11:12:46.170Z · длительность 7.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-524.log` (sha256 36bf735bc5937eed)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-676.log` (sha256 3bbeb54988ce735a)
 
 ```text
-test decode_steps_propagates_linking_errors_and_missing_payloads ... FAILED
-test decode_steps_rejects_duplicate_and_empty_model_fields ... FAILED
-thread 'decode_steps_propagates_linking_errors_and_missing_payloads' (2792) panicked at tests\step_decoder_steps_test.rs:706:5:
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (7752) panicked at tests\step_decoder_steps_test.rs:367:9:
-test result: FAILED. 18 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (29968) panicked at tests\logs_reader_test.rs:429:5:
+thread 'logs_reader_root_transcript_exact_facts' (26672) panicked at tests\logs_reader_test.rs:261:5:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (4080) panicked at tests\logs_reader_test.rs:222:17:
+thread 'logs_reader_transcripts_match_golden' (16320) panicked at tests\logs_reader_test.rs:179:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (18504) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","input_tokens":-1,"source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("input_tokens"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-failures:
----- decode_steps_propagates_linking_errors_and_missing_payloads stdout ----
-thread 'decode_steps_propagates_linking_errors_and_missing_payloads' (2792) panicked at tests\step_decoder_steps_test.rs:706:5:
-assertion `left == right` failed
-  left: Err(EmptyStringField { step_idx: 2, context: ".20", field_number: 99 })
- right: Err(EmptyStringField { step_idx: 2, context: ".20", field_number: 3 })
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- decode_steps_rejects_duplicate_and_empty_model_fields stdout ----
-thread 'decode_steps_rejects_duplicate_and_empty_model_fields' (7752) panicked at tests\step_decoder_steps_test.rs:367:9:
-assertion `left == right` failed: field 3
-  left: Err(EmptyStringField { step_idx: 8, context: ".20", field_number: 99 })
- right: Err(EmptyStringField { step_idx: 8, context: ".20", field_number: 3 })
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (26672) panicked at tests\logs_reader_test.rs:261:5:
+assertion `left == right` failed
+  left: (None, Some(0), Some(1500))
+ right: (Some(25223), Some(0), Some(1500))
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (4080) panicked at tests\logs_reader_test.rs:222:17:
+1641be95-b9a3-48c2-8b8f-2b57efce3ab5 step 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (16320) panicked at tests\logs_reader_test.rs:179:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 2
+  left: Number(18322)
+ right: Null
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (18504) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","input_tokens":-1,"source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("input_tokens"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
 failures:
-    decode_steps_propagates_linking_errors_and_missing_payloads
-    decode_steps_rejects_duplicate_and_empty_model_fields
-test result: FAILED. 18 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-525 — MUT-022 restored
-- Время: 2026-10-23T19:27:48.868Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-677 — MUT-013 restored
+- Время: 2026-10-24T11:12:53.498Z · длительность 7.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-525.log` (sha256 8079bde56e36de12)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-677.log` (sha256 7512e3815b12245f)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.59s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.00s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-022 — итог: step-1.4-empty-thoughts-wrong-field-num
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `field_number: 3,` → `field_number: 99,`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-523 (exit 0) · mutant RUN-524 (exit 101) · restored RUN-525 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 20 failed)**
+### MUT-013 — итог: input_tokens_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let input_tokens = match map.get("input_tokens") {` → `let input_tokens = match map.get("input_tokens_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-675 (exit 0) · mutant RUN-676 (exit 101) · restored RUN-677 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 16 failed)**
 
-### MUT-023 — step-1.4-final-copy-mismatch-invert (начат)
-### RUN-526 — MUT-023 baseline
-- Время: 2026-10-23T19:27:54.847Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-014 — cache_read_tokens_field_name (начат)
+### RUN-678 — MUT-014 baseline
+- Время: 2026-10-24T11:13:01.029Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-526.log` (sha256 d91385749c042aa5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-678.log` (sha256 19877a4d21822e58)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.62s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.61s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### RUN-527 — MUT-023 mutant
-- Время: 2026-10-23T19:28:00.693Z · длительность 6.2s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-679 — MUT-014 mutant
+- Время: 2026-10-24T11:13:07.917Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-527.log` (sha256 2c7b85a98f78ed01)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-679.log` (sha256 3570af5f472c59e1)
 
 ```text
-test decode_steps_final_response_copy_must_match ... FAILED
-test decode_steps_reads_thoughts_final_response_and_calls ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-thread 'decode_steps_final_response_copy_must_match' (28228) panicked at tests\step_decoder_steps_test.rs:338:9:
-thread 'decode_steps_reads_thoughts_final_response_and_calls' (360) panicked at tests\step_decoder_steps_test.rs:318:36:
-thread 'decode_steps_real_counters_across_all_fixtures' (12584) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (21072) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (20168) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (14036) panicked at tests\step_decoder_steps_test.rs:38:50:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (7772) panicked at tests\step_decoder_steps_test.rs:38:50:
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (27116) panicked at tests\logs_reader_test.rs:429:5:
+thread 'logs_reader_root_transcript_exact_facts' (28420) panicked at tests\logs_reader_test.rs:261:5:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (14016) panicked at tests\logs_reader_test.rs:222:17:
+thread 'logs_reader_transcripts_match_golden' (14824) panicked at tests\logs_reader_test.rs:180:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (31496) panicked at tests\logs_reader_test.rs:616:23:
+{"cache_read_tokens":null,"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("cache_read_tokens"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (12584) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: final response copy .20.8 differs from .20.1 at step 5
----- decode_steps_subagent_session_keeps_two_final_responses stdout ----
-thread 'decode_steps_subagent_session_keeps_two_final_responses' (21072) panicked at tests\step_decoder_steps_test.rs:38:50:
-f9c94f6c-6520-4766-a10f-9340f645b258.db: final response copy .20.8 differs from .20.1 at step 5
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (20168) panicked at tests\step_decoder_steps_test.rs:38:50:
-1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: final response copy .20.8 differs from .20.1 at step 5
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (14036) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: final response copy .20.8 differs from .20.1 at step 47
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (7772) panicked at tests\step_decoder_steps_test.rs:38:50:
-7363ff4a-5f34-40b5-85c8-0b899c254816.db: final response copy .20.8 differs from .20.1 at step 47
-failures:
-    decode_steps_final_response_copy_must_match
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_reads_thoughts_final_response_and_calls
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-    decode_steps_subagent_session_keeps_two_final_responses
-test result: FAILED. 13 passed; 7 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
-```
-
-### RUN-528 — MUT-023 restored
-- Время: 2026-10-23T19:28:06.976Z · длительность 6.0s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-528.log` (sha256 ce6fb6276198fd27)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.92s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### MUT-023 — итог: step-1.4-final-copy-mismatch-invert
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `if final_raw != Some(copy_str) {` → `if final_raw == Some(copy_str) {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-526 (exit 0) · mutant RUN-527 (exit 101) · restored RUN-528 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 7 из 20 failed)**
-
-### MUT-024 — step-1.4-drop-model-turn-tool-calls (начат)
-### RUN-529 — MUT-024 baseline
-- Время: 2026-10-23T19:28:13.474Z · длительность 6.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-529.log` (sha256 e194300f5251ff55)
-
-```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.95s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-```
-
-### RUN-530 — MUT-024 mutant
-- Время: 2026-10-23T19:28:19.659Z · длительность 7.3s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-530.log` (sha256 9ef2eb0496555294)
-
-```text
-test decode_steps_reads_thoughts_final_response_and_calls ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_reads_thoughts_final_response_and_calls' (764) panicked at tests\step_decoder_steps_test.rs:326:5:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (29316) panicked at tests\step_decoder_steps_test.rs:151:13:
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (12432) panicked at tests\step_decoder_steps_test.rs:205:5:
-thread 'decode_steps_real_counters_across_all_fixtures' (11344) panicked at tests\step_decoder_steps_test.rs:190:5:
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
---- tail ---
-  left: []
- right: ["a", "b"]
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (29316) panicked at tests\step_decoder_steps_test.rs:151:13:
-assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db step 1
-  left: Object {"final_response": Null, "idx": Number(1), "status": Number(3), "step_type": String("ModelTurn"), "thoughts": String("Initiating the audit by checking the Git repository status. The goal is to determine the current branch and assess for any uncommitted changes or discrepancies in the working directory relative to the index.\n\n\n"), "tool_calls": Array [Object {"arguments": Object {"CommandLine": String("git status"), "Cwd": String("f:\\AI\\Antigravity"), "IsDaemon": Bool(false), "WaitMsBeforeAsync": Number(5000), "toolAction": String("Checking git status"), "toolSummary": String("Git status check")}, "call_id": String("call_3975761"), "tool_name": String("run_command")}], "tool_result": Null, "user_prompt": Null}
- right: Object {"final_response": Null, "idx": Number(1), "status": Number(3), "step_type": String("ModelTurn"), "thoughts": String("Initiating the audit by checking the Git repository status. The goal is to determine the current branch and assess for any uncommitted changes or discrepancies in the working directory relative to the index.\n\n\n"), "tool_calls": Array [], "tool_result": Null, "user_prompt": Null}
----- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
-thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (12432) panicked at tests\step_decoder_steps_test.rs:205:5:
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (28420) panicked at tests\logs_reader_test.rs:261:5:
+assertion `left == right` failed
+  left: (Some(25223), None, Some(1500))
+ right: (Some(25223), Some(0), Some(1500))
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (14016) panicked at tests\logs_reader_test.rs:222:17:
+1641be95-b9a3-48c2-8b8f-2b57efce3ab5 step 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (14824) panicked at tests\logs_reader_test.rs:180:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 2
+  left: Number(0)
+ right: Null
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (31496) panicked at tests\logs_reader_test.rs:616:23:
+{"cache_read_tokens":null,"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("cache_read_tokens"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+failures:
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-680 — MUT-014 restored
+- Время: 2026-10-24T11:13:15.018Z · длительность 7.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-680.log` (sha256 7affed76bb15040a)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.67s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### MUT-014 — итог: cache_read_tokens_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let cache_read_tokens = match map.get("cache_read_tokens") {` → `let cache_read_tokens = match map.get("cache_read_tokens_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-678 (exit 0) · mutant RUN-679 (exit 101) · restored RUN-680 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 16 failed)**
+
+### MUT-015 — output_tokens_field_name (начат)
+### RUN-681 — MUT-015 baseline
+- Время: 2026-10-24T11:13:23.200Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-681.log` (sha256 de0fa9d21e36e651)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.81s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### RUN-682 — MUT-015 mutant
+- Время: 2026-10-24T11:13:30.285Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-682.log` (sha256 af1a3035c04308df)
+
+```text
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (30788) panicked at tests\logs_reader_test.rs:429:5:
+thread 'logs_reader_root_transcript_exact_facts' (18124) panicked at tests\logs_reader_test.rs:261:5:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (30316) panicked at tests\logs_reader_test.rs:222:17:
+thread 'logs_reader_transcripts_match_golden' (30600) panicked at tests\logs_reader_test.rs:181:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (5084) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","output_tokens":-5,"source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("output_tokens"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (18124) panicked at tests\logs_reader_test.rs:261:5:
+assertion `left == right` failed
+  left: (Some(25223), Some(0), None)
+ right: (Some(25223), Some(0), Some(1500))
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (30316) panicked at tests\logs_reader_test.rs:222:17:
+1641be95-b9a3-48c2-8b8f-2b57efce3ab5 step 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (30600) panicked at tests\logs_reader_test.rs:181:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 2
+  left: Number(407)
+ right: Null
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (5084) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","output_tokens":-5,"source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("output_tokens"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+failures:
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-683 — MUT-015 restored
+- Время: 2026-10-24T11:13:37.243Z · длительность 7.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-683.log` (sha256 9063430e4412aca5)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.01s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+```
+
+### MUT-015 — итог: output_tokens_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let output_tokens = match map.get("output_tokens") {` → `let output_tokens = match map.get("output_tokens_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-681 (exit 0) · mutant RUN-682 (exit 101) · restored RUN-683 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 16 failed)**
+
+### MUT-016 — error_field_name (начат)
+### RUN-684 — MUT-016 baseline
+- Время: 2026-10-24T11:13:44.872Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-684.log` (sha256 4c8d622d22b6469f)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.73s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### RUN-685 — MUT-016 mutant
+- Время: 2026-10-24T11:13:51.874Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-685.log` (sha256 c5e1314cf07e6e35)
+
+```text
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (31820) panicked at tests\logs_reader_test.rs:428:5:
+thread 'logs_reader_root_transcript_exact_facts' (18132) panicked at tests\logs_reader_test.rs:250:9:
+thread 'logs_reader_transcripts_match_golden' (31248) panicked at tests\logs_reader_test.rs:175:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (11244) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","error":{},"source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("error"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+failures:
+---- logs_reader_reads_all_optional_fields_and_ignores_unknown_keys stdout ----
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (31820) panicked at tests\logs_reader_test.rs:428:5:
+assertion `left == right` failed
+  left: None
+ right: Some("err")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (18132) panicked at tests\logs_reader_test.rs:250:9:
+step 53
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (31248) panicked at tests\logs_reader_test.rs:175:13:
+assertion `left == right` failed: 7363ff4a-5f34-40b5-85c8-0b899c254816/.system_generated/logs/transcript.jsonl line 54 error
+  left: Object {"bytes": Number(310), "chars": Number(310), "head": String("Failed to fetch document content at http"), "tail": String("cp: lookup example.invalid: no such host")}
+ right: Null
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (11244) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","error":{},"source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("error"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+failures:
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_match_golden
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-686 — MUT-016 restored
+- Время: 2026-10-24T11:13:59.023Z · длительность 7.6s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-686.log` (sha256 a64d10b0b46727dd)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.43s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### MUT-016 — итог: error_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let error = match map.get("error") {` → `let error = match map.get("error_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-684 (exit 0) · mutant RUN-685 (exit 101) · restored RUN-686 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 16 failed)**
+
+### MUT-017 — tool_calls_field_name (начат)
+### RUN-687 — MUT-017 baseline
+- Время: 2026-10-24T11:14:07.219Z · длительность 7.5s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-687.log` (sha256 9604cd28f144cca3)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.26s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### RUN-688 — MUT-017 mutant
+- Время: 2026-10-24T11:14:14.827Z · длительность 8.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-688.log` (sha256 9d2460c0fd54790c)
+
+```text
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (4284) panicked at tests\logs_reader_test.rs:430:5:
+thread 'logs_reader_root_transcript_exact_facts' (30744) panicked at tests\logs_reader_test.rs:262:5:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (17688) panicked at tests\logs_reader_test.rs:217:17:
+thread 'logs_reader_transcripts_match_golden' (32596) panicked at tests\logs_reader_test.rs:178:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (23460) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"tool_calls":{},"type":"GENERIC"}: want Type("tool_calls"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+thread 'logs_reader_root_transcript_exact_facts' (30744) panicked at tests\logs_reader_test.rs:262:5:
 assertion `left == right` failed
   left: 0
  right: 2
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (11344) panicked at tests\step_decoder_steps_test.rs:190:5:
-assertion `left == right` failed
-  left: (25, 8, 0, 82, 16, 13, 12)
- right: (25, 8, 82, 82, 16, 13, 12)
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (17688) panicked at tests\logs_reader_test.rs:217:17:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5 step 1: calls
+  left: 0
+ right: 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (32596) panicked at tests\logs_reader_test.rs:178:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 2 tool_calls
+  left: Array [Object {"args": Object {"CommandLine": String("git status"), "Cwd": String("f:\\AI\\Antigravity"), "IsDaemon": Bool(false), "WaitMsBeforeAsync": Number(5000), "toolAction": String("Checking git status"), "toolSummary": String("Git status check")}, "name": String("run_command")}]
+ right: Array []
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (23460) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"tool_calls":{},"type":"GENERIC"}: want Type("tool_calls"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
 failures:
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_reads_thoughts_final_response_and_calls
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_model_turns_have_exact_thoughts_and_responses
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 11 passed; 5 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-531 — MUT-024 restored
-- Время: 2026-10-23T19:28:27.017Z · длительность 7.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-689 — MUT-017 restored
+- Время: 2026-10-24T11:14:23.184Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-531.log` (sha256 4d1cd21e69e72353)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-689.log` (sha256 4b5d08c6cbd1fa47)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.64s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.72s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### MUT-024 — итог: step-1.4-drop-model-turn-tool-calls
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let tool_calls = calls_by_step.remove(&step.idx).unwrap_or_default();` → `let tool_calls = Vec::new();`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-529 (exit 0) · mutant RUN-530 (exit 101) · restored RUN-531 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 20 failed)**
+### MUT-017 — итог: tool_calls_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let tool_calls = match map.get("tool_calls") {` → `let tool_calls = match map.get("tool_calls_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-687 (exit 0) · mutant RUN-688 (exit 101) · restored RUN-689 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 16 failed)**
 
-### MUT-025 — step-1.4-tool-run-command-invert (начат)
-### RUN-532 — MUT-025 baseline
-- Время: 2026-10-23T19:28:35.067Z · длительность 5.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-018 — media_field_name (начат)
+### RUN-690 — MUT-018 baseline
+- Время: 2026-10-24T11:14:30.465Z · длительность 6.7s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-532.log` (sha256 e839875a28bb0086)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-690.log` (sha256 91f745882bb0d2ea)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.46s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.54s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 ```
 
-### RUN-533 — MUT-025 mutant
-- Время: 2026-10-23T19:28:40.760Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-691 — MUT-018 mutant
+- Время: 2026-10-24T11:14:37.268Z · длительность 6.7s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-533.log` (sha256 6f5a8fce898e1a81)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-691.log` (sha256 2804050cff1385f0)
 
 ```text
-test decode_steps_exit_code_only_for_run_command ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_exit_code_only_for_run_command' (4140) panicked at tests\step_decoder_steps_test.rs:534:5:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (1400) panicked at tests\step_decoder_steps_test.rs:151:13:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (29540) panicked at tests\step_decoder_steps_test.rs:240:5:
-thread 'decode_steps_real_counters_across_all_fixtures' (8524) panicked at tests\step_decoder_steps_test.rs:190:5:
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (4324) panicked at tests\logs_reader_test.rs:433:5:
+thread 'logs_reader_root_transcript_exact_facts' (31252) panicked at tests\logs_reader_test.rs:286:5:
+thread 'logs_reader_transcripts_match_golden' (22448) panicked at tests\logs_reader_test.rs:184:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (30320) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","media":"x","source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("media"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-  left: None
- right: Some(3)
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (4324) panicked at tests\logs_reader_test.rs:433:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (1400) panicked at tests\step_decoder_steps_test.rs:151:13:
-assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db step 2
-  left: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Number(0), "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
- right: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_3975761"), "exit_code": Null, "file_range": Null, "status": Number(3), "text": String("\nThe command exited with code 0.\nOutput:\nOn branch main\nYour branch is up to date with 'origin/main'.\n\nUntracked files:\n  (use \"git add <file>...\" to include in what will be committed)\n\ttest_sandbox_capability.txt\n\nnothing added to commit but untracked files present (use \"git add\" to track)\n\n"), "tool_name": String("run_command")}, "user_prompt": Null}
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (29540) panicked at tests\step_decoder_steps_test.rs:240:5:
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (31252) panicked at tests\logs_reader_test.rs:286:5:
 assertion `left == right` failed
-  left: None
- right: Some(0)
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (8524) panicked at tests\step_decoder_steps_test.rs:190:5:
-assertion `left == right` failed
-  left: (25, 8, 82, 82, 0, 13, 12)
- right: (25, 8, 82, 82, 16, 13, 12)
+  left: 0
+ right: 1
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (22448) panicked at tests\logs_reader_test.rs:184:13:
+assertion `left == right` failed: 7363ff4a-5f34-40b5-85c8-0b899c254816/.system_generated/logs/transcript.jsonl line 94 media
+  left: Array [Object {"mime_type": String("image/png"), "uri": String("C:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/.tempmediaStorage/media_1792278718148_11459fd1.png")}]
+ right: Array []
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (30320) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","media":"x","source":"MODEL","status":"DONE","step_index":4,"type":"GENERIC"}: want Type("media"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
 failures:
-    decode_steps_exit_code_only_for_run_command
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_match_golden
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-534 — MUT-025 restored
-- Время: 2026-10-23T19:28:46.551Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-692 — MUT-018 restored
+- Время: 2026-10-24T11:14:44.102Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-534.log` (sha256 c1c42a89c08a5ea5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-692.log` (sha256 3675500b19ca0575)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.64s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.72s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### MUT-025 — итог: step-1.4-tool-run-command-invert
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let exit_code = if tool_name == TOOL_RUN_COMMAND {` → `let exit_code = if tool_name != TOOL_RUN_COMMAND {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-532 (exit 0) · mutant RUN-533 (exit 101) · restored RUN-534 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 20 failed)**
+### MUT-018 — итог: media_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let media = match map.get("media") {` → `let media = match map.get("media_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-690 (exit 0) · mutant RUN-691 (exit 101) · restored RUN-692 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 16 failed)**
 
-### MUT-026 — step-1.4-tool-view-file-invert (начат)
-### RUN-535 — MUT-026 baseline
-- Время: 2026-10-23T19:28:52.635Z · длительность 6.1s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### MUT-019 — truncated_fields_field_name (начат)
+### RUN-693 — MUT-019 baseline
+- Время: 2026-10-24T11:14:51.342Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-535.log` (sha256 f1360b4aba60a238)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-693.log` (sha256 33f16e96831d85db)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.97s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_cases ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.57s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-536 — MUT-026 mutant
-- Время: 2026-10-23T19:28:58.842Z · длительность 5.7s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-694 — MUT-019 mutant
+- Время: 2026-10-24T11:14:58.215Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-536.log` (sha256 3f3ec681fcc63807)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-694.log` (sha256 6ba71bbd1c48b549)
 
 ```text
-test decode_steps_file_range_only_for_view_file ... FAILED
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
-test decode_steps_matches_golden_for_every_real_fixture ... FAILED
-test decode_steps_real_counters_across_all_fixtures ... FAILED
-thread 'decode_steps_file_range_only_for_view_file' (9036) panicked at tests\step_decoder_steps_test.rs:631:5:
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (25920) panicked at tests\step_decoder_steps_test.rs:259:5:
-thread 'decode_steps_matches_golden_for_every_real_fixture' (12832) panicked at tests\step_decoder_steps_test.rs:151:13:
-thread 'decode_steps_real_counters_across_all_fixtures' (3960) panicked at tests\step_decoder_steps_test.rs:190:5:
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... FAILED
+test logs_reader_compact_transcript_exposes_truncated_fields ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+test logs_reader_rejects_missing_and_mistyped_fields ... FAILED
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (32212) panicked at tests\logs_reader_test.rs:435:5:
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (23704) panicked at tests\logs_reader_test.rs:309:5:
+thread 'logs_reader_transcripts_match_golden' (23096) panicked at tests\logs_reader_test.rs:185:13:
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (26520) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"truncated_fields":"content","type":"GENERIC"}: want Type("truncated_fields"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `--test logs_reader_test`
 --- tail ---
-  left: None
- right: Some(FileReadRange { start_line: 1, end_line: 4, total_lines: 8 })
+thread 'logs_reader_reads_all_optional_fields_and_ignores_unknown_keys' (32212) panicked at tests\logs_reader_test.rs:435:5:
+assertion `left == right` failed
+  left: []
+ right: ["content", "thinking"]
 note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
-thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (25920) panicked at tests\step_decoder_steps_test.rs:259:5:
+---- logs_reader_compact_transcript_exposes_truncated_fields stdout ----
+thread 'logs_reader_compact_transcript_exposes_truncated_fields' (23704) panicked at tests\logs_reader_test.rs:309:5:
 assertion `left == right` failed
-  left: None
- right: Some(FileReadRange { start_line: 1, end_line: 20, total_lines: 20 })
----- decode_steps_matches_golden_for_every_real_fixture stdout ----
-thread 'decode_steps_matches_golden_for_every_real_fixture' (12832) panicked at tests\step_decoder_steps_test.rs:151:13:
-assertion `left == right` failed: 7363ff4a-5f34-40b5-85c8-0b899c254816.db step 2
-  left: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_1565415"), "exit_code": Null, "file_range": Object {"end_line": Number(154), "start_line": Number(1), "total_lines": Number(154)}, "status": Number(3), "text": String("File Path: `file:///f:/AI/Antigravity/PROJECT_RULES.md`\nTotal Lines: 154\nTotal Bytes: 15252\nShowing lines 1 to 154\nThe following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.\n1: # PROJECT_RULES.md — Единый источник правил проекта\n2: \n3: > **Этот файл — единственный источник проектных правил.**\n4: > Файлы `GEMINI.md`, `CLAUDE.md`, `AGENTS.md` ссылаются сюда.\n5: > Все агенты и разработчики обязаны следовать правилам, процедурам и инвариантам, описанным ниже и в каталоге `.agents/`.\n6: \n7: ---\n8: \n9: ## 1. Приоритет правил\n10: \n11: 1. **Безопасность (`.agents/rules/safety.md` / `~/.gemini/config/rules/safety.md`)**: наивысший приоритет, не переопределяется ничем.\n12: 2. **Проектные правила (`PROJECT_RULES.md`, `.agents/rules/*`, `.agents/skills/*`)**: определяют стандарты, инварианты, команды, пути и процедуры данного проекта.\n13: 3. **Глобальные правила Gemini (`~/.gemini/...`)**: фоновые правила общего поведения при отсутствии проектных уточнений. При расхождении побеждают проектные правила и skill `evidence-protocol`.\n14: \n15: ---\n16: \n17: ## 2. Команды проекта (Шаблон)\n18: \n19: > Настройте команды под ваш стек (Node.js/TypeScript, Python, Rust, Go и т.д.) при инициализации проекта.\n20: \n21: | Что | Команда |\n22: |---|---|\n23: | Dev (запуск в режиме разработки) | `<dev-command>` (напр. `npm run dev` / `cargo run` / `python main.py`) |\n24: | Тесты (полный прогон / один файл) | `<test-command>` / `<test-single-command>` (напр. `npm test` / `pytest`) |\n25: | Проверка типов (гейт каждого коммита) | `<typecheck-command>` (напр. `npx tsc --noEmit` / `mypy .` / `cargo check --tests`) |\n26: | Линтер / форматирование | `<lint-command>` (напр. `npm run lint` / `cargo clippy` / `ruff check .`) |\n27: | Сборка (гейт) / релиз | `<build-command>` (напр. `npm run build` / `cargo build --release`) |\n28: | Baseline / журнал доказательств | `node scripts/evidence.mjs --reset`, затем `node scripts/evidence.mjs --label \"<пункт>\" -- \"<команда>\"` |\n29: | Захват свидетельств на коммите H | `node scripts/capture_evidence.mjs` |\n30: | Счёт тестов / проверка чувствительности | `node scripts/count_tests.mjs` / `node scripts/mutation_check.mjs` |\n31: | Порт dev-сервера (если применимо) | `<PORT>` |\n32: \n33: **Формат доказательств в `PROJECT_STATE.md`:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов в `PROJECT_STATE.md` НЕ вставлять.\n34: \n35: ---\n36: \n37: ## 3. Где правила и инварианты\n38: \n39: - **always_on (`.agents/rules/`)**:\n40:   - `invariants.md` — архитектурные и системные инварианты (Non-Negotiable)\n41:   - `test-evidence.md` — регламент доказательств тестов, Evidence Gate, трёхфазный коммит, PROJECT_STATE.md\n42:   - `workflow.md` — сессия, пайплайн задач, Session Entry Guard, Team Mode, память и graphify\n43:   - `coding-style.md` — стандарты чистоты кода (DRY, SOLID, типизация, обработка ошибок)\n44:   - `safety.md` — безопасность ОС, процессов, переменных окружения и секретов\n45:   - `behavior.md` — Coding Behavior Contract (Zero Guessing, Simplicity First, Surgical Changes, Fail Visibly, Executive Summary)\n46:   - `roles.md` — разделение ролей Tester / Builder / Auditor и правило «готово только по verify_task»\n47: - **по задаче (`.agents/rules/`)**:\n48:   - `architecture.md` — архитектура модулей, data flow, границы слоёв и инварианты\n49: - **пошаговые процедуры (`.agents/skills/`)**:\n50:   - `evidence-protocol` — **обязательный протокол для любой TASK-сессии с доказательствами** (читать целиком до начала)\n51:   - `team-roles` — три независимых агента: Tester пишет тесты, Builder — код, Auditor проверяет; гейты, check_roles, verify_task\n52:   - `project-orchestration` — разделение ролей QA/Builder, Baseline Verification Gate, приёмный контроль\n53:   - `peer-review` — независимый перекрёстный аудит работы другого агента (Zero-Trust, двухэтапный аудит, мутации, отсев хардкода)\n54:   - `testing-modes` — TDD дизайн-режим vs режим починки, маркер `// SYNTHETIC-FIXTURE`\n55:   - `task-bugfix` — пошаговый порядок исправления багов и регрессий\n56:   - `task-new-module` — пошаговый порядок добавления новых модулей и функций\n57:   - `task-analysis` — аудит и анализ без изменения кода\n58:   - `task-verification` — приёмка и валидация перед объявлением задачи выполненной\n59:   - `orchestrator` — правила оркестрации команды для `/teamwork-preview`\n60:   - `karpathy-rules` — принципы практической разработки Андрея Карпатого\n61:   - `compact` — компактификация контекста диалога\n62:   - `find-skills` — поиск и установка навыков из экосистемы\n63: \n64: ---\n65: \n66: ## 4. Карта задач (Обязательно)\n67: \n68: Любую задачу запускать так: `/teamwork-preview Задача: <...>`. Строго следуй `.agents/skills/orchestrator/SKILL.md`.\n69: \n70: Перед началом работы определи тип задачи и открой (`view_file`) соответствующие скиллы из `.agents/skills/`.\n71: Если задача сочетает несколько типов — открой все нужные. Если тип неясен — спроси, не гадай.\n72: \n73: | Признаки задачи | Открыть |\n74: |---|---|\n75: | анализ, аудит, «почему», «разберись», обзор без правок кода | `task-analysis` |\n76: | исправить ошибку, баг, «не работает», падает тест | `task-bugfix` + `testing-modes` |\n77: | новый модуль, функция, фича, скелет | `task-new-module` + `testing-modes` |\n78: | написать/починить тест, фикстуры, заглушки | `testing-modes` |\n79: | проверить/принять готовую реализацию, «Готово» | `task-verification` (или `evidence-protocol`) |\n80: | независимый аудит чужой работы / ревью саб-агента | `peer-review` |\n81: | запуск командной работы через /teamwork-preview | `orchestrator` (+ карточки `docs/templates/roles/`) |\n82: | делегирование саб-агентам, командная работа | `project-orchestration` (+ текст нужных скиллов целиком в промпт саб-агента) |\n83: | задача меняет `src/` и выполняется несколькими агентами; назначена роль tester/builder/auditor | `team-roles` (+ `peer-review` для auditor) |\n84: | TASK-сессия с полным доказательным циклом | `evidence-protocol` |\n85: \n86: **Первая строка ответа на рабочую задачу:** `Загружено: <список открытых скиллов и проектных правил>`.\n87: \n88: ---\n89: \n90: ## 5. Definition of Done (DoD)\n91: \n92: Готово = только TASK DONE от verify_task через evidence. Слова агента \"готово\" не считаются.\n93: \n94: Задача считается выполненной **только при выполнении всех условий**:\n95: \n96: 1. **Главный запрет (Evidence First):** Категорически запрещено писать «готово», «тесты прошли», указывать число тестов или утверждать о работоспособности без прямого выполнения команды в текущей сессии через `node scripts/evidence.mjs` и ссылки на ID `RUN-NNN` в `artifacts/test-evidence/RUN_LOG.md`.\n97: 2. **Типизация и сборка:** Обязательный гейт перед коммитом — typecheck (`tsc --noEmit` / аналог), линтер и build проходят без ошибок и предупреждений.\n98: 3. **Реальные тесты:** Все тесты проектного сьюта зелёные в реальном терминале через `evidence.mjs`.\n99: 4. **Чувствительность тестов (Мутационный аудит):** Для каждого нового или изменённого теста логики проведена реальная мутация через `node scripts/mutation_check.mjs` с вердиктом `KILLED` (`MUT-NNN`). «Мысленные мутации» запрещены.\n100: 5. **Двух/трёхфазный регламент фиксации:**\n101:    - **Фаза 1:** коммит рабочего кода и тестов (хэш H) без файлов отчётов.\n102:    - **Фаза 2:** захват свидетельств на коммите H через `node scripts/capture_evidence.mjs`.\n103:    - **Фаза 3:** коммит свидетельств (`PROJECT_STATE.md`, `artifacts/test-evidence/*`, отчёт).\n104: 6. **Целостность `PROJECT_STATE.md`:** Файл актуализирован и закоммичен (не оставлен `modified` в рабочем дереве).\n105: 7. **Изоляция чужих изменений:** Чужие файлы в рабочем дереве не тронуты, не откатаны и не закоммичены. Индексируются только свои изменённые файлы.\n106: 9. **Разделение ролей:** для задач по `team-roles` — `check_roles` даёт `ROLES OK`, а в отчёте указано, какая сессия выполняла какую роль. Если работал один агент — в отчёте написано «роли не разделены».\n107: 10. **Приёмка только скриптом.** Агент не пишет «готово», «сделано», «все тесты проходят» от себя. Задача выполнена, только если есть запись `RUN-NNN` с `TASK DONE`:\n108:     ```bash\n109:     node scripts/evidence.mjs --label \"TASK-NNN verify\" -- \"node scripts/verify_task.mjs --base <BASE>\"          # команда ролей\n110:     node scripts/evidence.mjs --label \"TASK-NNN verify\" -- \"node scripts/verify_task.mjs --base <BASE> --solo\"   # один агент\n111:     ```\n112:     В отчёте приводится этот `RUN-NNN`. При `TASK NOT DONE` — строки `✘` дословно и статус «не готово». Любое число тестов без `RUN-NNN` считается непроверенным.\n113: 11. **Тесты только через evidence.** Прямой `npm test` завершается с кодом 1 (сторож `require_evidence.mjs`) — это не поломка, а напоминание запускать `node scripts/evidence.mjs -- \"npm test\"`.\n114: \n115: ---\n116: \n117: ## 6. «Что куда писать» (Структура репозитория)\n118: \n119: ```\n120: <project-root>/\n121: ├── PROJECT_RULES.md                # Главный и единственный источник проектных правил\n122: ├── GEMINI.md, CLAUDE.md, AGENTS.md # Указатели из 2 строк на PROJECT_RULES.md\n123: ├── PROJECT_STATE.md                # Единый источник истины о статусе подсистем и техдолге\n124: ├── README.md, .gitignore           # Описание проекта и правила игнорирования git\n125: ├── docs/\n126: │   ├── architecture.md             # Архитектура, границы модулей и data flow\n127: │   ├── tasks/                      # Задания и контракты (docs/tasks/TASK-NNN.md)\n128: │   ├── audits/                     # Отчёты аудита (docs/audits/TASK-NNN.md)\n129: │   ├── decisions/                  # Архитектурные решения (ADR)\n130: │   │   ├── README.md               # Порядок ведения ADR\n131: │   │   └── 0000-template.md        # Шаблон нового ADR\n132: │   └── history/                    # История проекта\n133: │       ├── README.md               # Обзор истории и релизов\n134: │       └── incidents.md            # Журнал инцидентов и постмортемов\n135: ├── .agents/\n136: │   ├── rules/                      # Always-on правила агента (frontmatter Antigravity)\n137: │   └── skills/                     # Процедурные скиллы и алгоритмы\n138: ├── scripts/                        # Скрипты evidence-пайплайна (независимые от стека)\n139: │   ├── check_roles.mjs             # Проверка границ ролей по истории git\n140: │   ├── roles.config.json           # Конфигурация путей и правил ролей\n141: │   ├── require_evidence.mjs        # Сторож прямого запуска тестов\n142: │   ├── verify_task.mjs             # Скрипт приёмки и верификации задачи\n143: │   ├── evidence.config.json        # Конфигурация сьютов тестов, команд и путей\n144: │   ├── evidence.mjs                # Логирование команд в RUN_LOG.md\n145: │   ├── count_tests.mjs             # Строгий счётчик тестов и валидатор шапок\n146: │   ├── capture_evidence.mjs        # Захват свидетельств на коммите Фазы 1\n147: │   ├── mutation_check.mjs          # Мутационный аудит чувствительности тестов\n148: │   └── _evidence_lib.mjs           # Общая библиотека утилит\n149: ├── artifacts/\n150: │   └── test-evidence/              # Канонические результаты тестов (<SUITE>_RESULTS.md, RUN_LOG.md)\n151: ├── src/                            # Исходный код приложения\n152: └── tests/                          # Тесты приложения\n153: ```\n154: \nThe above content shows the entire, complete file contents of the requested file.\n"), "tool_name": String("view_file")}, "user_prompt": Null}
- right: Object {"final_response": Null, "idx": Number(2), "status": Number(3), "step_type": String("ToolResult"), "thoughts": Null, "tool_calls": Array [], "tool_result": Object {"call_id": String("call_1565415"), "exit_code": Null, "file_range": Null, "status": Number(3), "text": String("File Path: `file:///f:/AI/Antigravity/PROJECT_RULES.md`\nTotal Lines: 154\nTotal Bytes: 15252\nShowing lines 1 to 154\nThe following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.\n1: # PROJECT_RULES.md — Единый источник правил проекта\n2: \n3: > **Этот файл — единственный источник проектных правил.**\n4: > Файлы `GEMINI.md`, `CLAUDE.md`, `AGENTS.md` ссылаются сюда.\n5: > Все агенты и разработчики обязаны следовать правилам, процедурам и инвариантам, описанным ниже и в каталоге `.agents/`.\n6: \n7: ---\n8: \n9: ## 1. Приоритет правил\n10: \n11: 1. **Безопасность (`.agents/rules/safety.md` / `~/.gemini/config/rules/safety.md`)**: наивысший приоритет, не переопределяется ничем.\n12: 2. **Проектные правила (`PROJECT_RULES.md`, `.agents/rules/*`, `.agents/skills/*`)**: определяют стандарты, инварианты, команды, пути и процедуры данного проекта.\n13: 3. **Глобальные правила Gemini (`~/.gemini/...`)**: фоновые правила общего поведения при отсутствии проектных уточнений. При расхождении побеждают проектные правила и skill `evidence-protocol`.\n14: \n15: ---\n16: \n17: ## 2. Команды проекта (Шаблон)\n18: \n19: > Настройте команды под ваш стек (Node.js/TypeScript, Python, Rust, Go и т.д.) при инициализации проекта.\n20: \n21: | Что | Команда |\n22: |---|---|\n23: | Dev (запуск в режиме разработки) | `<dev-command>` (напр. `npm run dev` / `cargo run` / `python main.py`) |\n24: | Тесты (полный прогон / один файл) | `<test-command>` / `<test-single-command>` (напр. `npm test` / `pytest`) |\n25: | Проверка типов (гейт каждого коммита) | `<typecheck-command>` (напр. `npx tsc --noEmit` / `mypy .` / `cargo check --tests`) |\n26: | Линтер / форматирование | `<lint-command>` (напр. `npm run lint` / `cargo clippy` / `ruff check .`) |\n27: | Сборка (гейт) / релиз | `<build-command>` (напр. `npm run build` / `cargo build --release`) |\n28: | Baseline / журнал доказательств | `node scripts/evidence.mjs --reset`, затем `node scripts/evidence.mjs --label \"<пункт>\" -- \"<команда>\"` |\n29: | Захват свидетельств на коммите H | `node scripts/capture_evidence.mjs` |\n30: | Счёт тестов / проверка чувствительности | `node scripts/count_tests.mjs` / `node scripts/mutation_check.mjs` |\n31: | Порт dev-сервера (если применимо) | `<PORT>` |\n32: \n33: **Формат доказательств в `PROJECT_STATE.md`:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов в `PROJECT_STATE.md` НЕ вставлять.\n34: \n35: ---\n36: \n37: ## 3. Где правила и инварианты\n38: \n39: - **always_on (`.agents/rules/`)**:\n40:   - `invariants.md` — архитектурные и системные инварианты (Non-Negotiable)\n41:   - `test-evidence.md` — регламент доказательств тестов, Evidence Gate, трёхфазный коммит, PROJECT_STATE.md\n42:   - `workflow.md` — сессия, пайплайн задач, Session Entry Guard, Team Mode, память и graphify\n43:   - `coding-style.md` — стандарты чистоты кода (DRY, SOLID, типизация, обработка ошибок)\n44:   - `safety.md` — безопасность ОС, процессов, переменных окружения и секретов\n45:   - `behavior.md` — Coding Behavior Contract (Zero Guessing, Simplicity First, Surgical Changes, Fail Visibly, Executive Summary)\n46:   - `roles.md` — разделение ролей Tester / Builder / Auditor и правило «готово только по verify_task»\n47: - **по задаче (`.agents/rules/`)**:\n48:   - `architecture.md` — архитектура модулей, data flow, границы слоёв и инварианты\n49: - **пошаговые процедуры (`.agents/skills/`)**:\n50:   - `evidence-protocol` — **обязательный протокол для любой TASK-сессии с доказательствами** (читать целиком до начала)\n51:   - `team-roles` — три независимых агента: Tester пишет тесты, Builder — код, Auditor проверяет; гейты, check_roles, verify_task\n52:   - `project-orchestration` — разделение ролей QA/Builder, Baseline Verification Gate, приёмный контроль\n53:   - `peer-review` — независимый перекрёстный аудит работы другого агента (Zero-Trust, двухэтапный аудит, мутации, отсев хардкода)\n54:   - `testing-modes` — TDD дизайн-режим vs режим починки, маркер `// SYNTHETIC-FIXTURE`\n55:   - `task-bugfix` — пошаговый порядок исправления багов и регрессий\n56:   - `task-new-module` — пошаговый порядок добавления новых модулей и функций\n57:   - `task-analysis` — аудит и анализ без изменения кода\n58:   - `task-verification` — приёмка и валидация перед объявлением задачи выполненной\n59:   - `orchestrator` — правила оркестрации команды для `/teamwork-preview`\n60:   - `karpathy-rules` — принципы практической разработки Андрея Карпатого\n61:   - `compact` — компактификация контекста диалога\n62:   - `find-skills` — поиск и установка навыков из экосистемы\n63: \n64: ---\n65: \n66: ## 4. Карта задач (Обязательно)\n67: \n68: Любую задачу запускать так: `/teamwork-preview Задача: <...>`. Строго следуй `.agents/skills/orchestrator/SKILL.md`.\n69: \n70: Перед началом работы определи тип задачи и открой (`view_file`) соответствующие скиллы из `.agents/skills/`.\n71: Если задача сочетает несколько типов — открой все нужные. Если тип неясен — спроси, не гадай.\n72: \n73: | Признаки задачи | Открыть |\n74: |---|---|\n75: | анализ, аудит, «почему», «разберись», обзор без правок кода | `task-analysis` |\n76: | исправить ошибку, баг, «не работает», падает тест | `task-bugfix` + `testing-modes` |\n77: | новый модуль, функция, фича, скелет | `task-new-module` + `testing-modes` |\n78: | написать/починить тест, фикстуры, заглушки | `testing-modes` |\n79: | проверить/принять готовую реализацию, «Готово» | `task-verification` (или `evidence-protocol`) |\n80: | независимый аудит чужой работы / ревью саб-агента | `peer-review` |\n81: | запуск командной работы через /teamwork-preview | `orchestrator` (+ карточки `docs/templates/roles/`) |\n82: | делегирование саб-агентам, командная работа | `project-orchestration` (+ текст нужных скиллов целиком в промпт саб-агента) |\n83: | задача меняет `src/` и выполняется несколькими агентами; назначена роль tester/builder/auditor | `team-roles` (+ `peer-review` для auditor) |\n84: | TASK-сессия с полным доказательным циклом | `evidence-protocol` |\n85: \n86: **Первая строка ответа на рабочую задачу:** `Загружено: <список открытых скиллов и проектных правил>`.\n87: \n88: ---\n89: \n90: ## 5. Definition of Done (DoD)\n91: \n92: Готово = только TASK DONE от verify_task через evidence. Слова агента \"готово\" не считаются.\n93: \n94: Задача считается выполненной **только при выполнении всех условий**:\n95: \n96: 1. **Главный запрет (Evidence First):** Категорически запрещено писать «готово», «тесты прошли», указывать число тестов или утверждать о работоспособности без прямого выполнения команды в текущей сессии через `node scripts/evidence.mjs` и ссылки на ID `RUN-NNN` в `artifacts/test-evidence/RUN_LOG.md`.\n97: 2. **Типизация и сборка:** Обязательный гейт перед коммитом — typecheck (`tsc --noEmit` / аналог), линтер и build проходят без ошибок и предупреждений.\n98: 3. **Реальные тесты:** Все тесты проектного сьюта зелёные в реальном терминале через `evidence.mjs`.\n99: 4. **Чувствительность тестов (Мутационный аудит):** Для каждого нового или изменённого теста логики проведена реальная мутация через `node scripts/mutation_check.mjs` с вердиктом `KILLED` (`MUT-NNN`). «Мысленные мутации» запрещены.\n100: 5. **Двух/трёхфазный регламент фиксации:**\n101:    - **Фаза 1:** коммит рабочего кода и тестов (хэш H) без файлов отчётов.\n102:    - **Фаза 2:** захват свидетельств на коммите H через `node scripts/capture_evidence.mjs`.\n103:    - **Фаза 3:** коммит свидетельств (`PROJECT_STATE.md`, `artifacts/test-evidence/*`, отчёт).\n104: 6. **Целостность `PROJECT_STATE.md`:** Файл актуализирован и закоммичен (не оставлен `modified` в рабочем дереве).\n105: 7. **Изоляция чужих изменений:** Чужие файлы в рабочем дереве не тронуты, не откатаны и не закоммичены. Индексируются только свои изменённые файлы.\n106: 9. **Разделение ролей:** для задач по `team-roles` — `check_roles` даёт `ROLES OK`, а в отчёте указано, какая сессия выполняла какую роль. Если работал один агент — в отчёте написано «роли не разделены».\n107: 10. **Приёмка только скриптом.** Агент не пишет «готово», «сделано», «все тесты проходят» от себя. Задача выполнена, только если есть запись `RUN-NNN` с `TASK DONE`:\n108:     ```bash\n109:     node scripts/evidence.mjs --label \"TASK-NNN verify\" -- \"node scripts/verify_task.mjs --base <BASE>\"          # команда ролей\n110:     node scripts/evidence.mjs --label \"TASK-NNN verify\" -- \"node scripts/verify_task.mjs --base <BASE> --solo\"   # один агент\n111:     ```\n112:     В отчёте приводится этот `RUN-NNN`. При `TASK NOT DONE` — строки `✘` дословно и статус «не готово». Любое число тестов без `RUN-NNN` считается непроверенным.\n113: 11. **Тесты только через evidence.** Прямой `npm test` завершается с кодом 1 (сторож `require_evidence.mjs`) — это не поломка, а напоминание запускать `node scripts/evidence.mjs -- \"npm test\"`.\n114: \n115: ---\n116: \n117: ## 6. «Что куда писать» (Структура репозитория)\n118: \n119: ```\n120: <project-root>/\n121: ├── PROJECT_RULES.md                # Главный и единственный источник проектных правил\n122: ├── GEMINI.md, CLAUDE.md, AGENTS.md # Указатели из 2 строк на PROJECT_RULES.md\n123: ├── PROJECT_STATE.md                # Единый источник истины о статусе подсистем и техдолге\n124: ├── README.md, .gitignore           # Описание проекта и правила игнорирования git\n125: ├── docs/\n126: │   ├── architecture.md             # Архитектура, границы модулей и data flow\n127: │   ├── tasks/                      # Задания и контракты (docs/tasks/TASK-NNN.md)\n128: │   ├── audits/                     # Отчёты аудита (docs/audits/TASK-NNN.md)\n129: │   ├── decisions/                  # Архитектурные решения (ADR)\n130: │   │   ├── README.md               # Порядок ведения ADR\n131: │   │   └── 0000-template.md        # Шаблон нового ADR\n132: │   └── history/                    # История проекта\n133: │       ├── README.md               # Обзор истории и релизов\n134: │       └── incidents.md            # Журнал инцидентов и постмортемов\n135: ├── .agents/\n136: │   ├── rules/                      # Always-on правила агента (frontmatter Antigravity)\n137: │   └── skills/                     # Процедурные скиллы и алгоритмы\n138: ├── scripts/                        # Скрипты evidence-пайплайна (независимые от стека)\n139: │   ├── check_roles.mjs             # Проверка границ ролей по истории git\n140: │   ├── roles.config.json           # Конфигурация путей и правил ролей\n141: │   ├── require_evidence.mjs        # Сторож прямого запуска тестов\n142: │   ├── verify_task.mjs             # Скрипт приёмки и верификации задачи\n143: │   ├── evidence.config.json        # Конфигурация сьютов тестов, команд и путей\n144: │   ├── evidence.mjs                # Логирование команд в RUN_LOG.md\n145: │   ├── count_tests.mjs             # Строгий счётчик тестов и валидатор шапок\n146: │   ├── capture_evidence.mjs        # Захват свидетельств на коммите Фазы 1\n147: │   ├── mutation_check.mjs          # Мутационный аудит чувствительности тестов\n148: │   └── _evidence_lib.mjs           # Общая библиотека утилит\n149: ├── artifacts/\n150: │   └── test-evidence/              # Канонические результаты тестов (<SUITE>_RESULTS.md, RUN_LOG.md)\n151: ├── src/                            # Исходный код приложения\n152: └── tests/                          # Тесты приложения\n153: ```\n154: \nThe above content shows the entire, complete file contents of the requested file.\n"), "tool_name": String("view_file")}, "user_prompt": Null}
----- decode_steps_real_counters_across_all_fixtures stdout ----
-thread 'decode_steps_real_counters_across_all_fixtures' (3960) panicked at tests\step_decoder_steps_test.rs:190:5:
-assertion `left == right` failed
-  left: (25, 8, 82, 82, 16, 0, 0)
- right: (25, 8, 82, 82, 16, 13, 12)
+  left: 0
+ right: 8
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (23096) panicked at tests\logs_reader_test.rs:185:13:
+assertion `left == right` failed: 7363ff4a-5f34-40b5-85c8-0b899c254816/.system_generated/logs/transcript.jsonl line 3
+  left: Array [String("content")]
+ right: Array []
+---- logs_reader_rejects_missing_and_mistyped_fields stdout ----
+thread 'logs_reader_rejects_missing_and_mistyped_fields' (26520) panicked at tests\logs_reader_test.rs:616:23:
+{"created_at":"t","source":"MODEL","status":"DONE","step_index":4,"truncated_fields":"content","type":"GENERIC"}: want Type("truncated_fields"), got Ok(TranscriptReport { entries: [TranscriptEntry { origin: TranscriptJsonl, line_number: 1, step_index: 0, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 2, step_index: 1, source: Model, step_type: Generic, status: Done, created_at: "2026-10-17T23:00:07Z", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }, TranscriptEntry { origin: TranscriptJsonl, line_number: 3, step_index: 4, source: Model, step_type: Generic, status: Done, created_at: "t", content: None, thinking: None, tool_calls: [], input_tokens: None, cache_read_tokens: None, output_tokens: None, error: None, media: [], truncated_fields: [] }], truncated_final_line: None })
 failures:
-    decode_steps_file_range_only_for_view_file
-    decode_steps_matches_golden_for_every_real_fixture
-    decode_steps_real_counters_across_all_fixtures
-    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
-test result: FAILED. 16 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-error: test failed, to rerun pass `--test step_decoder_steps_test`
+    logs_reader_compact_transcript_exposes_truncated_fields
+    logs_reader_reads_all_optional_fields_and_ignores_unknown_keys
+    logs_reader_rejects_missing_and_mistyped_fields
+    logs_reader_transcripts_match_golden
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-537 — MUT-026 restored
-- Время: 2026-10-23T19:29:04.692Z · длительность 5.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+### RUN-695 — MUT-019 restored
+- Время: 2026-10-24T11:15:05.409Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-537.log` (sha256 fb6c01735b056bff)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-695.log` (sha256 fa18e5e0c56aa668)
 
 ```text
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 --- tail ---
    Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.66s
-     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-8a46c7c37c474352.exe)
-running 20 tests
-test decode_steps_error_display_exact ... ok
-test decode_steps_final_response_copy_must_match ... ok
-test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_file_range_only_for_view_file ... ok
-test decode_steps_returns_one_entry_per_step_in_order ... ok
-test decode_steps_result_carries_call_identity_and_status ... ok
-test decode_steps_rejects_duplicate_result_fields ... ok
-test parse_run_command_exit_cases ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
-test decode_steps_tool_result_text_sources ... ok
-test parse_view_file_range_rejects_broken_headers ... ok
-test parse_view_file_range_cases ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.61s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 ```
 
-### MUT-026 — итог: step-1.4-tool-view-file-invert
-- HEAD: `96c632c`
-- blob: `839ceafb4e86451bbdb23e93c656abce37a52682`
-- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 72f1d886f4d6de4939105f7f29b32348e63dd003556ee966dd82086819ee6213 · sha256 до/после: 72f1d886f4d6 / 72f1d886f4d6)
-- Мутация: `let file_range = if tool_name == TOOL_VIEW_FILE {` → `let file_range = if tool_name != TOOL_VIEW_FILE {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
-- Прогоны: baseline RUN-535 (exit 0) · mutant RUN-536 (exit 101) · restored RUN-537 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 20 failed)**
+### MUT-019 — итог: truncated_fields_field_name
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let truncated_fields = match map.get("truncated_fields") {` → `let truncated_fields = match map.get("truncated_fields_mut") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-693 (exit 0) · mutant RUN-694 (exit 101) · restored RUN-695 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 16 failed)**
 
-### RUN-538 — step-1.4-cargo-check-final
-- Время: 2026-10-23T19:29:24.633Z · длительность 1.2s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo check --tests --manifest-path src-tauri/Cargo.toml`
+### MUT-020 — user_explicit_mapping (начат)
+### RUN-696 — MUT-020 baseline
+- Время: 2026-10-24T11:15:12.616Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-538.log` (sha256 f524f403b131481c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-696.log` (sha256 eecae77ae5d29ee9)
 
 ```text
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.16s
-```
-
-### RUN-539 — step-1.4-cargo-test-final
-- Время: 2026-10-23T19:29:26.056Z · длительность 10.4s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-539.log` (sha256 3d08c4c9fa1e6ada)
-
-```text
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 --- tail ---
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-de663f95552b024d.exe)
-running 14 tests
-test step_decoder_duplicate_ids_are_errors ... ok
-test step_decoder_error_display_exact ... ok
-test step_decoder_detects_mismatch_between_call_and_result ... ok
-test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
-test step_decoder_orphan_result_is_an_error ... ok
-test step_decoder_pairs_by_call_id_not_by_position ... ok
-test step_decoder_reports_missing_and_empty_required_fields ... ok
-test step_decoder_unpaired_call_has_no_result ... ok
-test step_decoder_wraps_wire_errors_with_context ... ok
-test step_decoder_validates_arguments_json ... ok
-test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
-test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
-test step_decoder_real_session_without_some_result_steps_reports_none ... ok
-test step_decoder_matches_golden_for_every_real_fixture ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.92s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-540 — step-1.4-tsc-final
-- Время: 2026-10-23T19:29:36.600Z · длительность 1.8s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx tsc --noEmit`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-540.log` (sha256 e3b0c44298fc1c14)
+### RUN-697 — MUT-020 mutant
+- Время: 2026-10-24T11:15:19.843Z · длительность 7.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-697.log` (sha256 dc34364257e46435)
 
 ```text
-
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_maps_known_and_unknown_enum_values' (8548) panicked at tests\logs_reader_test.rs:397:5:
+thread 'logs_reader_root_transcript_exact_facts' (20324) panicked at tests\logs_reader_test.rs:255:5:
+thread 'logs_reader_transcripts_match_golden' (24812) panicked at tests\logs_reader_test.rs:169:13:
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+failures:
+---- logs_reader_maps_known_and_unknown_enum_values stdout ----
+thread 'logs_reader_maps_known_and_unknown_enum_values' (8548) panicked at tests\logs_reader_test.rs:397:5:
+assertion `left == right` failed
+  left: Model
+ right: UserExplicit
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (20324) panicked at tests\logs_reader_test.rs:255:5:
+assertion `left == right` failed
+  left: (Model, UserInput)
+ right: (UserExplicit, UserInput)
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (24812) panicked at tests\logs_reader_test.rs:169:13:
+assertion `left == right` failed: 7363ff4a-5f34-40b5-85c8-0b899c254816/.system_generated/logs/transcript.jsonl line 1
+  left: String("USER_EXPLICIT")
+ right: "MODEL"
+failures:
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_match_golden
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+error: test failed, to rerun pass `--test logs_reader_test`
 ```
 
-### RUN-541 — step-1.4-build-final
-- Время: 2026-10-23T19:29:38.629Z · длительность 2.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
+### RUN-698 — MUT-020 restored
+- Время: 2026-10-24T11:15:27.144Z · длительность 7.3s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-541.log` (sha256 2d87fbc2a7878868)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-698.log` (sha256 8e84e8ca0e4ca865)
 
 ```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 31 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                  0.34 kB │ gzip:  0.25 kB
-dist/assets/index-DeMoYlQf.js  225.53 kB │ gzip: 70.34 kB
-✓ built in 817ms
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.14s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 ```
 
-### RUN-542 — capture UNIT_RESULTS.md
-- Время: 2026-10-23T19:29:41.546Z · длительность 3.6s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### MUT-020 — итог: user_explicit_mapping
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `"USER_EXPLICIT" => TranscriptSource::UserExplicit,` → `"USER_EXPLICIT" => TranscriptSource::Model,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-696 (exit 0) · mutant RUN-697 (exit 101) · restored RUN-698 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 16 failed)**
+
+### MUT-021 — planner_response_mapping (начат)
+### RUN-699 — MUT-021 baseline
+- Время: 2026-10-24T11:15:34.878Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-699.log` (sha256 e79bf06605644274)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.83s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### RUN-700 — MUT-021 mutant
+- Время: 2026-10-24T11:15:41.960Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-700.log` (sha256 59153459e27b8dcc)
+
+```text
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_agree_with_sqlite_decoder ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_maps_known_and_unknown_enum_values' (30624) panicked at tests\logs_reader_test.rs:401:5:
+thread 'logs_reader_root_transcript_exact_facts' (31952) panicked at tests\logs_reader_test.rs:260:5:
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (7428) panicked at tests\logs_reader_test.rs:213:13:
+thread 'logs_reader_transcripts_match_golden' (32036) panicked at tests\logs_reader_test.rs:170:13:
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+  left: Generic
+ right: PlannerResponse
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (31952) panicked at tests\logs_reader_test.rs:260:5:
+assertion `left == right` failed
+  left: Generic
+ right: PlannerResponse
+---- logs_reader_transcripts_agree_with_sqlite_decoder stdout ----
+thread 'logs_reader_transcripts_agree_with_sqlite_decoder' (7428) panicked at tests\logs_reader_test.rs:213:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5 step 1
+  left: Generic
+ right: PlannerResponse
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (32036) panicked at tests\logs_reader_test.rs:170:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 2
+  left: String("PLANNER_RESPONSE")
+ right: "GENERIC"
+failures:
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_agree_with_sqlite_decoder
+    logs_reader_transcripts_match_golden
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-701 — MUT-021 restored
+- Время: 2026-10-24T11:15:48.984Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-701.log` (sha256 c95985ae70df6f88)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.93s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+```
+
+### MUT-021 — итог: planner_response_mapping
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `"PLANNER_RESPONSE" => TranscriptStepType::PlannerResponse,` → `"PLANNER_RESPONSE" => TranscriptStepType::Generic,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-699 (exit 0) · mutant RUN-700 (exit 101) · restored RUN-701 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 16 failed)**
+
+### MUT-022 — status_done_mapping (начат)
+### RUN-702 — MUT-022 baseline
+- Время: 2026-10-24T11:15:56.436Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-702.log` (sha256 d7ca17f9f0c80535)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.66s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### RUN-703 — MUT-022 mutant
+- Время: 2026-10-24T11:16:03.376Z · длительность 7.2s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-703.log` (sha256 a9b08019cfa5e9ec)
+
+```text
+test logs_reader_maps_known_and_unknown_enum_values ... FAILED
+test logs_reader_minimal_line_and_defaults ... FAILED
+test logs_reader_root_transcript_exact_facts ... FAILED
+test logs_reader_transcripts_match_golden ... FAILED
+thread 'logs_reader_maps_known_and_unknown_enum_values' (21936) panicked at tests\logs_reader_test.rs:399:5:
+thread 'logs_reader_minimal_line_and_defaults' (22088) panicked at tests\logs_reader_test.rs:369:5:
+thread 'logs_reader_root_transcript_exact_facts' (28876) panicked at tests\logs_reader_test.rs:240:5:
+thread 'logs_reader_transcripts_match_golden' (10232) panicked at tests\logs_reader_test.rs:171:13:
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+  left: Running
+ right: Done
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- logs_reader_minimal_line_and_defaults stdout ----
+thread 'logs_reader_minimal_line_and_defaults' (22088) panicked at tests\logs_reader_test.rs:369:5:
+assertion `left == right` failed
+  left: Running
+ right: Done
+---- logs_reader_root_transcript_exact_facts stdout ----
+thread 'logs_reader_root_transcript_exact_facts' (28876) panicked at tests\logs_reader_test.rs:240:5:
+assertion `left == right` failed
+  left: 0
+ right: 92
+---- logs_reader_transcripts_match_golden stdout ----
+thread 'logs_reader_transcripts_match_golden' (10232) panicked at tests\logs_reader_test.rs:171:13:
+assertion `left == right` failed: 1641be95-b9a3-48c2-8b8f-2b57efce3ab5/.system_generated/logs/transcript_full.jsonl line 1
+  left: String("DONE")
+ right: "RUNNING"
+failures:
+    logs_reader_maps_known_and_unknown_enum_values
+    logs_reader_minimal_line_and_defaults
+    logs_reader_root_transcript_exact_facts
+    logs_reader_transcripts_match_golden
+test result: FAILED. 12 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-704 — MUT-022 restored
+- Время: 2026-10-24T11:16:10.621Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-704.log` (sha256 14b439aea5b15235)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.98s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### MUT-022 — итог: status_done_mapping
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `"DONE" => TranscriptStatus::Done,` → `"DONE" => TranscriptStatus::Running,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-702 (exit 0) · mutant RUN-703 (exit 101) · restored RUN-704 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 16 failed)**
+
+### MUT-023 — task_prefix_check (начат)
+### RUN-705 — MUT-023 baseline
+- Время: 2026-10-24T11:16:18.083Z · длительность 7.3s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-705.log` (sha256 8e102e5b70e7f60e)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.16s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### RUN-706 — MUT-023 mutant
+- Время: 2026-10-24T11:16:25.524Z · длительность 7.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-706.log` (sha256 10fbbf422c614168)
+
+```text
+test logs_reader_task_logs_match_real_files ... FAILED
+test logs_reader_task_logs_names_and_contents ... FAILED
+test logs_reader_task_logs_reject_unexpected_entries ... FAILED
+thread 'logs_reader_task_logs_match_real_files' (21552) panicked at tests\logs_reader_test.rs:329:56:
+thread 'logs_reader_task_logs_names_and_contents' (29240) panicked at tests\logs_reader_test.rs:682:47:
+thread 'logs_reader_task_logs_reject_unexpected_entries' (21228) panicked at tests\logs_reader_test.rs:710:17:
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+failures:
+---- logs_reader_task_logs_match_real_files stdout ----
+thread 'logs_reader_task_logs_match_real_files' (21552) panicked at tests\logs_reader_test.rs:329:56:
+tasks: InvalidTaskLogFileName { path: "F:\\AI\\Antigravity\\tests\\fixtures/antigravity_logs\\7363ff4a-5f34-40b5-85c8-0b899c254816\\.system_generated/tasks", file_name: "task-51.log" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- logs_reader_task_logs_names_and_contents stdout ----
+thread 'logs_reader_task_logs_names_and_contents' (29240) panicked at tests\logs_reader_test.rs:682:47:
+ok: InvalidTaskLogFileName { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_25440_tasks_14", file_name: "task-0.log" }
+---- logs_reader_task_logs_reject_unexpected_entries stdout ----
+thread 'logs_reader_task_logs_reject_unexpected_entries' (21228) panicked at tests\logs_reader_test.rs:710:17:
+assertion `left == right` failed
+  left: "task-1.log"
+ right: "task-a.log"
+failures:
+    logs_reader_task_logs_match_real_files
+    logs_reader_task_logs_names_and_contents
+    logs_reader_task_logs_reject_unexpected_entries
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-707 — MUT-023 restored
+- Время: 2026-10-24T11:16:33.404Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-707.log` (sha256 cedf33a7db8211ad)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.75s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### MUT-023 — итог: task_prefix_check
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `if !file_name.starts_with("task-") || !file_name.ends_with(".log") {` → `if !file_name.starts_with("task_") || !file_name.ends_with(".log") {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-705 (exit 0) · mutant RUN-706 (exit 101) · restored RUN-707 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 16 failed)**
+
+### MUT-024 — task_slice_indices (начат)
+### RUN-708 — MUT-024 baseline
+- Время: 2026-10-24T11:16:40.660Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-708.log` (sha256 3b4c1364368abb0a)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.87s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### RUN-709 — MUT-024 mutant
+- Время: 2026-10-24T11:16:47.811Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-709.log` (sha256 05132088b522f655)
+
+```text
+test logs_reader_task_logs_match_real_files ... FAILED
+test logs_reader_task_logs_reject_unexpected_entries ... FAILED
+test logs_reader_task_logs_names_and_contents ... FAILED
+thread 'logs_reader_task_logs_match_real_files' (12712) panicked at tests\logs_reader_test.rs:329:56:
+thread 'logs_reader_task_logs_reject_unexpected_entries' (7372) panicked at tests\logs_reader_test.rs:710:17:
+thread 'logs_reader_task_logs_names_and_contents' (32060) panicked at tests\logs_reader_test.rs:682:47:
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+failures:
+---- logs_reader_task_logs_match_real_files stdout ----
+thread 'logs_reader_task_logs_match_real_files' (12712) panicked at tests\logs_reader_test.rs:329:56:
+tasks: InvalidTaskLogFileName { path: "F:\\AI\\Antigravity\\tests\\fixtures/antigravity_logs\\7363ff4a-5f34-40b5-85c8-0b899c254816\\.system_generated/tasks", file_name: "task-51.log" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- logs_reader_task_logs_reject_unexpected_entries stdout ----
+thread 'logs_reader_task_logs_reject_unexpected_entries' (7372) panicked at tests\logs_reader_test.rs:710:17:
+assertion `left == right` failed
+  left: "task-1.log"
+ right: "task-a.log"
+---- logs_reader_task_logs_names_and_contents stdout ----
+thread 'logs_reader_task_logs_names_and_contents' (32060) panicked at tests\logs_reader_test.rs:682:47:
+ok: InvalidTaskLogFileName { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_5472_tasks_12", file_name: "task-0.log" }
+failures:
+    logs_reader_task_logs_match_real_files
+    logs_reader_task_logs_names_and_contents
+    logs_reader_task_logs_reject_unexpected_entries
+test result: FAILED. 13 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-710 — MUT-024 restored
+- Время: 2026-10-24T11:16:55.031Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-710.log` (sha256 cc51754397f2a9c8)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.82s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### MUT-024 — итог: task_slice_indices
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `let inner = &file_name[5..file_name.len() - 4];` → `let inner = &file_name[4..file_name.len() - 4];`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-708 (exit 0) · mutant RUN-709 (exit 101) · restored RUN-710 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 16 failed)**
+
+### MUT-025 — strict_task_num_leading_zero (начат)
+### RUN-711 — MUT-025 baseline
+- Время: 2026-10-24T11:17:02.380Z · длительность 6.9s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-711.log` (sha256 c9f5416e0e3041b2)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.74s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### RUN-712 — MUT-025 mutant
+- Время: 2026-10-24T11:17:09.392Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-712.log` (sha256 62343848d4c72fcd)
+
+```text
+test logs_reader_task_logs_reject_unexpected_entries ... FAILED
+thread 'logs_reader_task_logs_reject_unexpected_entries' (8648) panicked at tests\logs_reader_test.rs:713:22:
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... FAILED
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+failures:
+---- logs_reader_task_logs_reject_unexpected_entries stdout ----
+thread 'logs_reader_task_logs_reject_unexpected_entries' (8648) panicked at tests\logs_reader_test.rs:713:22:
+task-01.log: Ok({1: TaskLogFile { origin: SubagentTaskLog, task_step_idx: 1, file_name: "task-1.log", content: "ok", byte_len: 2 }})
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    logs_reader_task_logs_reject_unexpected_entries
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-713 — MUT-025 restored
+- Время: 2026-10-24T11:17:16.543Z · длительность 7.0s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-713.log` (sha256 dfcaa60673e6526b)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.83s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+```
+
+### MUT-025 — итог: strict_task_num_leading_zero
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `if num_str.starts_with('0') && num_str.len() > 1 {` → `if num_str.starts_with('0') && num_str.len() > 10 {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-711 (exit 0) · mutant RUN-712 (exit 101) · restored RUN-713 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 16 failed)**
+
+### MUT-026 — latest_by_step_index_prefers_first (начат)
+### RUN-714 — MUT-026 baseline
+- Время: 2026-10-24T11:17:23.913Z · длительность 6.8s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-714.log` (sha256 d9d373261b051446)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.64s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+```
+
+### RUN-715 — MUT-026 mutant
+- Время: 2026-10-24T11:17:30.839Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-715.log` (sha256 33d8dc88565e918d)
+
+```text
+test logs_reader_latest_by_step_index_prefers_last_entry ... FAILED
+thread 'logs_reader_latest_by_step_index_prefers_last_entry' (18360) panicked at tests\logs_reader_test.rs:664:5:
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+--- tail ---
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+failures:
+---- logs_reader_latest_by_step_index_prefers_last_entry stdout ----
+thread 'logs_reader_latest_by_step_index_prefers_last_entry' (18360) panicked at tests\logs_reader_test.rs:664:5:
+assertion `left == right` failed
+  left: "a"
+ right: "d"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    logs_reader_latest_by_step_index_prefers_last_entry
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test logs_reader_test`
+```
+
+### RUN-716 — MUT-026 restored
+- Время: 2026-10-24T11:17:38.043Z · длительность 7.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-716.log` (sha256 cfdd088f8a0f4373)
+
+```text
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.95s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### MUT-026 — итог: latest_by_step_index_prefers_first
+- HEAD: `fe4d2e5`
+- blob: `157b3f493ccd71625fc7b44b918313717393b952`
+- Файл: `src-tauri/src/engine/logs_reader.rs` (sha256: 693a4fb5f9c84f8e8dbcf51dbc599a792e9a57f7c885dd4ce54da8e8d442f490 · sha256 до/после: 693a4fb5f9c8 / 693a4fb5f9c8)
+- Мутация: `map.insert(entry.step_index, entry);` → `map.entry(entry.step_index).or_insert(entry);`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test logs_reader_test`
+- Прогоны: baseline RUN-714 (exit 0) · mutant RUN-715 (exit 101) · restored RUN-716 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 16 failed)**
+
+### RUN-717 — capture UNIT_RESULTS.md
+- Время: 2026-10-24T11:17:49.464Z · длительность 3.4s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-542.log` (sha256 2237070a405b3c0a)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-717.log` (sha256 3b76dd17e3d61e90)
 
 ```text
  Test Files  5 passed (5)
@@ -3782,94 +3389,41 @@ dist/assets/index-DeMoYlQf.js  225.53 kB │ gzip: 70.34 kB
 > node scripts/require_evidence.mjs && vitest
  RUN  v3.2.7 F:/AI/Antigravity
  ✓ tests/sum.test.mjs (2 tests) 3ms
- ✓ tests/domain_contract.test.ts (3 tests) 5ms
  ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
  ✓ tests/smoke.test.ts (8 tests) 8ms
- ✓ src/App.test.tsx (10 tests) 346ms
+ ✓ src/App.test.tsx (10 tests) 340ms
  Test Files  5 passed (5)
       Tests  26 passed (26)
-   Start at  21:29:42
-   Duration  2.50s (transform 180ms, setup 0ms, collect 705ms, tests 366ms, environment 1.44s, prepare 1.01s)
+   Start at  13:17:50
+   Duration  2.25s (transform 237ms, setup 0ms, collect 707ms, tests 360ms, environment 1.21s, prepare 868ms)
 ```
 
-### RUN-543 — step-1.4-verify
-- Время: 2026-10-23T19:29:45.480Z · длительность 0.4s
-- HEAD: `96c632c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 4eaee4c --solo`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-543.log` (sha256 1fea38de87e05b7a)
+### RUN-718 — step-1.5 verify solo
+- Время: 2026-10-24T11:17:58.042Z · длительность 0.1s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --solo`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-718.log` (sha256 dc1e3ccf23f72812)
 
 ```text
-Задача 4eaee4c..96c632c · последний коммит с кодом 96c632c · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-542 на 96c632c: 26 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-542 на 96c632c: 26 passed, 0 failed
+[verify] не задан --base
+usage: node scripts/verify_task.mjs --base <SHA> [--head <SHA>] [--solo] [--json]
+```
+
+### RUN-719 — step-1.5 verify solo
+- Время: 2026-10-24T11:18:04.714Z · длительность 0.5s
+- HEAD: `fe4d2e5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 5618013 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-719.log` (sha256 44b5e1cbccfe60e2)
+
+```text
+Задача 5618013..fe4d2e5 · последний коммит с кодом fe4d2e5 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-717 на fe4d2e5: 26 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-717 на fe4d2e5: 26 passed, 0 failed
 ✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 91
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-~ режим --solo: роли не разделены, независимость не заявляется
-~ изменённых файлов кода для мутаций нет
-TASK DONE
-```
-
-### RUN-544 — step-1.4-gitattributes
-- Время: 2026-10-23T19:39:08.035Z · длительность 12.5s
-- HEAD: `bbffe79` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-544.log` (sha256 6535d906f0ae5350)
-
-```text
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-de663f95552b024d.exe)
-running 14 tests
-test step_decoder_error_display_exact ... ok
-test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
-test step_decoder_detects_mismatch_between_call_and_result ... ok
-test step_decoder_duplicate_ids_are_errors ... ok
-test step_decoder_orphan_result_is_an_error ... ok
-test step_decoder_pairs_by_call_id_not_by_position ... ok
-test step_decoder_reports_missing_and_empty_required_fields ... ok
-test step_decoder_unpaired_call_has_no_result ... ok
-test step_decoder_wraps_wire_errors_with_context ... ok
-test step_decoder_validates_arguments_json ... ok
-test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
-test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
-test step_decoder_real_session_without_some_result_steps_reports_none ... ok
-test step_decoder_matches_golden_for_every_real_fixture ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-545 — step-1.4-verify-gitattributes
-- Время: 2026-10-23T19:39:20.769Z · длительность 1.0s
-- HEAD: `bbffe79` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 4eaee4c --solo`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-545.log` (sha256 eaa6f21686367eb8)
-
-```text
-Задача 4eaee4c..bbffe79 · последний коммит с кодом 96c632c · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-542 на 96c632c: 26 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-542 на 96c632c: 26 passed, 0 failed
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 93
+✔ Целостность runs/*.log: проверено записей: 85
 ✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
 ~ режим --solo: роли не разделены, независимость не заявляется
 ~ изменённых файлов кода для мутаций нет

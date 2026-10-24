@@ -1,0 +1,24 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.59s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+

@@ -1,0 +1,43 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.96s
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-46a46087903c4a9a.exe)
+
+running 16 tests
+test logs_reader_error_display_exact ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
+test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_minimal_line_and_defaults ... ok
+test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
+test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_root_transcript_exact_facts ... ok
+test logs_reader_task_logs_names_and_contents ... FAILED
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
+test logs_reader_task_logs_match_real_files ... FAILED
+test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_transcripts_match_golden ... ok
+test logs_reader_rejects_missing_and_mistyped_fields ... ok
+test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
+
+failures:
+
+---- logs_reader_task_logs_names_and_contents stdout ----
+
+thread 'logs_reader_task_logs_names_and_contents' (25912) panicked at tests\logs_reader_test.rs:693:62:
+ok: Io { path: "C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_logs_test_31468_empty_26\\absent", detail: "not found mutated" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- logs_reader_task_logs_match_real_files stdout ----
+
+thread 'logs_reader_task_logs_match_real_files' (9064) panicked at tests\logs_reader_test.rs:353:55:
+absent: Io { path: "F:\\AI\\Antigravity\\tests\\fixtures/antigravity_logs\\1641be95-b9a3-48c2-8b8f-2b57efce3ab5\\.system_generated/tasks", detail: "not found mutated" }
+
+
+failures:
+    logs_reader_task_logs_match_real_files
+    logs_reader_task_logs_names_and_contents
+
+test result: FAILED. 14 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--test logs_reader_test`

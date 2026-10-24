@@ -1,0 +1,2 @@
+[verify] не задан --base
+usage: node scripts/verify_task.mjs --base <SHA> [--head <SHA>] [--solo] [--json]
