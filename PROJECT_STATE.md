@@ -130,6 +130,20 @@
     - Слой `domain` не изменяется (`DataOrigin` остаётся локальным в `engine::logs_reader`).
   - Счётчики тестов на коммите `fe4d2e5`: Rust `3 + 17 + 14 + 8 + 4 + 16 + 16 + 20 + 14 = 112` passed, 0 failed (`RUN-635`); `cargo check --tests` (`RUN-634`, exit 0); Vitest 26 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-637`, `RUN-717`); `npx tsc --noEmit` (`RUN-636`, exit 0); `npm run build` (`RUN-638`, exit 0); `verify_task --base 5618013 --solo` (`RUN-719`, `TASK DONE`, роли не разделены).
   - Мутационный аудит: 26 мутаций `MUT-001`–`MUT-026` на коммите `fe4d2e5` для `src-tauri/src/engine/logs_reader.rs` — все 26 `KILLED`, 0 `SURVIVED`.
+- Реализовано обнаружение сессий и сборка графа субагентов (`src-tauri/src/engine/discovery.rs`, `src-tauri/src/engine/db_reader.rs` — чтение `SessionIdentity`, `src-tauri/src/engine/mod.rs`, `src-tauri/tests/discovery_test.rs`, `tests/fixtures/discovery_golden.json`, `tests/fixtures/discovery_descriptors/`):
+  - **Статус:** Шаг 1.6 реализован на коммите `3d2699e` (тесты и golden предоставлены верификатором).
+  - Публичный API:
+    - `SessionIdentity` (`trajectory_meta: TrajectoryMeta`, `parent_cascade_id: Option<String>`), функции `read_session_identity(&Path)`, `read_session_identity_with(&Path, &ReadOptions)` в `engine::db_reader`. Читает ровно 1 строку `trajectory_meta` и 1 строку `trajectory_metadata_blob` с `id='main'`. Поле 5 wire-блоба — непустая UTF-8 строка `parent_cascade_id`.
+    - `SubagentState` (`Alive`, `Killed`, `Unknown(String)`), `SubagentDescriptor` (`type_name`, `role`, `state`, `spawn_step_index`, `workspace_uris`), `DiscoveredSession` (`cascade_id`, `trajectory_id`, `db_path`, `brain_dir`, `parent_id`, `parent_missing`, `descriptor`), `SessionGraph` (`sessions`, `root_ids`, `children`), `DiscoveryError` (`RootNotFound`, `Io`, `Db`, `DbNameMismatch`, `InvalidDescriptor`, `ParentMismatch`, `DuplicateSession`, `CycleDetected`) с реализацией `Display` и `std::error::Error`.
+    - Функции `parse_subagent_descriptor(&str, &str, &str) -> Result<SubagentDescriptor, DiscoveryError>` и `discover_sessions(&[PathBuf]) -> Result<SessionGraph, DiscoveryError>`.
+  - Архитектурные решения:
+    - Детерминизм: сканирование корней в любом порядке даёт идентичный граф (`BTreeMap`, сортированные списки `root_ids` и `children`).
+    - Сортировка `children`: по `(descriptor.spawn_step_index.unwrap_or(i64::MAX), cascade_id)`.
+    - Порядок родительства: при наличии родителя в обоих источниках проверяется совпадение (иначе `ParentMismatch`).
+    - Циклы родительства: каноническая циклическая перестановка (`rotate_left`) с наименьшим лексикографически `cascade_id` в цикле.
+    - Fail Loudly: строгие типизированные ошибки на несовпадение имени файла `.db` и `cascade_id`, битый JSON/UTF-8 в дескрипторах, дубликаты сессий между корнями.
+  - Счётчики тестов на коммите `3d2699e`: Rust 139 passed (3 lib + 17 db_reader + 27 discovery + 14 domain + 8 fixture + 4 ipc + 16 logs_reader + 16 proto_wire + 20 step_decoder_steps + 14 step_decoder), 0 failed (`RUN-721`, `RUN-722`); `cargo check --tests` (`RUN-723`, exit 0); Vitest 26 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-725`, `RUN-814`); `npx tsc --noEmit` (`RUN-724`, exit 0); `npm run build` (`RUN-726`, exit 0).
+  - Мутационный аудит: 27 мутаций KILLED (`MUT-001`–`MUT-007`, `MUT-009`–`MUT-027`, `MUT-029`), 0 SURVIVED.
 
 #### Известные ограничения:
 - LockTimeout/transient-классификация io-ошибок Windows (32/33) проверена только unit-тестами (запуск на Windows); retry_with_backoff паникует при max_attempts == 0.
@@ -197,4 +211,5 @@
 5. **Шаг 1.3**: Декодирование вызовов инструментов и их аргументов (`step_decoder.rs` — ч. 1). Принят и запушен (код `a5a6e1a`, свидетельства `91404ce`, 26 Vitest (`RUN-450`) + 76 Rust тестов (`3+17+14+8+4+16+14=76`, `RUN-447`), мутации `MUT-001`–`MUT-030` KILLED, верификация `verify_task` `RUN-451`).
 6. **Шаг 1.4**: Декодирование рассуждений (CoT), ответов инструмента и финального отчёта (`step_decoder.rs` — ч. 2). Принят и запушен (код `96c632c`, `.gitattributes` `bbffe79`, свидетельства `1e0ddb4` / `4541971`, 26 Vitest (`RUN-542`) + 96 Rust тестов (`3+17+14+8+4+16+20+14=96`, `RUN-539`, `RUN-544`), мутации `MUT-001`–`MUT-026` KILLED, верификация `verify_task` `RUN-543`, `RUN-545`).
 7. **Шаг 1.5**: Парсер JSONL-транскриптов и логов задач субагентов (`logs_reader.rs`). Принят и запушен (код `fe4d2e5`, свидетельства `58437ec`, 26 Vitest (`RUN-717`) + 112 Rust тестов (`3+17+14+8+4+16+16+20+14=112`, `RUN-635`), мутации `MUT-001`–`MUT-026` KILLED, верификация `verify_task` `RUN-719`).
-8. **Шаг 1.6 (следующая веха)**: Декодирование промпта пользователя и генеалогии субагентов (`session_graph.rs`).
+8. **Шаг 1.6**: Обнаружение сессий и сборка графа субагентов (`discovery.rs`, `read_session_identity`). Реализован (код `3d2699e`, 26 Vitest (`RUN-814`) + 139 Rust тестов (`RUN-722`), 27 мутаций KILLED).
+9. **Шаг 2.1 (следующая веха)**: Детектор чтения файлов (`read_matcher.rs`).
