@@ -70,7 +70,7 @@ fn pb_string(field: u32, s: &[u8]) -> Vec<u8> {
 }
 
 fn pb_varint(field: u32, v: u8) -> Vec<u8> {
-    vec![((field << 3) | 0) as u8, v]
+    vec![(field << 3) as u8, v]
 }
 
 /// Синтетическая сессия: trajectory_meta + trajectory_metadata_blob('main') с полем .5 = parent.
@@ -421,13 +421,13 @@ fn root_errors_are_typed() {
     let r = TempDir::new("roots");
     let missing = r.path().join("nope");
     assert_eq!(
-        err_of(&[missing.clone()]),
+        err_of(std::slice::from_ref(&missing)),
         DiscoveryError::RootNotFound { path: missing.display().to_string() }
     );
     let file = r.path().join("file.txt");
     fs::write(&file, b"x").unwrap();
     assert_eq!(
-        err_of(&[file.clone()]),
+        err_of(std::slice::from_ref(&file)),
         DiscoveryError::Io { path: file.display().to_string(), detail: "not a directory".to_string() }
     );
     // существующий корень без conversations/ и brain/ — пустой граф, не ошибка
@@ -777,6 +777,23 @@ fn file_facts_size_and_modified_time_come_from_the_file_system() {
     let g = ok_of(&[r.path().to_path_buf()]);
     assert_eq!(g.sessions["ghost"].db_size_bytes, None);
     assert_eq!(g.sessions["ghost"].db_modified_unix_ms, None);
+}
+
+#[test]
+fn file_facts_modified_time_before_unix_epoch_is_negative_not_lost() {
+    // время изменения до 1970 года не теряется и не превращается в None: i64 знаковый, значение отрицательное
+    let r = TempDir::new("preepoch");
+    add_session(&r, "a", None);
+    let p = r.conv().join("a.db");
+    let day = std::time::Duration::from_secs(86_400);
+    let f = fs::OpenOptions::new().write(true).open(&p).unwrap();
+    f.set_modified(std::time::UNIX_EPOCH - day).unwrap();
+    drop(f);
+    for opts in [DiscoveryOptions { identity: IdentityMode::Read }, skip()] {
+        let g = discover_sessions_with(&[r.path().to_path_buf()], &opts).unwrap();
+        assert_eq!(g.sessions["a"].db_modified_unix_ms, Some(-86_400_000));
+        assert!(g.problems.is_empty());
+    }
 }
 
 #[test]

@@ -370,7 +370,7 @@ pub fn discover_sessions_with(
                         let mod_ms = match m.modified() {
                             Ok(sys_time) => match sys_time.duration_since(std::time::UNIX_EPOCH) {
                                 Ok(d) => Some(d.as_millis() as i64),
-                                Err(_) => None,
+                                Err(e) => Some(-(e.duration().as_millis() as i64)),
                             },
                             Err(e) => {
                                 problems.push(DiscoveryProblem {
@@ -681,12 +681,11 @@ pub fn discover_sessions_with(
         }
 
         let mut path_list: Vec<String> = Vec::new();
-        let mut path_set: BTreeSet<String> = BTreeSet::new();
+        let mut path_index: BTreeMap<String, usize> = BTreeMap::new();
         let mut curr = start_id.clone();
 
         loop {
-            if path_set.contains(&curr) {
-                let cycle_start_idx = path_list.iter().position(|x| x == &curr).unwrap();
+            if let Some(&cycle_start_idx) = path_index.get(&curr) {
                 let mut cycle = path_list[cycle_start_idx..].to_vec();
                 let min_pos = cycle
                     .iter()
@@ -702,7 +701,7 @@ pub fn discover_sessions_with(
                 break;
             }
 
-            path_set.insert(curr.clone());
+            path_index.insert(curr.clone(), path_list.len());
             path_list.push(curr.clone());
 
             let next_parent = match sessions.get(&curr).and_then(|s| s.parent_id.as_ref()) {
