@@ -184,8 +184,17 @@
 - Эталонная фикстура контракта: `tests/fixtures/ipc_golden.json`.
 - Тесты: 4 Rust-теста в `src-tauri/tests/ipc_test.rs` (golden roundtrip, соответствие версии Cargo.toml, честный 0 сессий, сохранение строк DomainError Display как по ссылке, так и by-value); unit-тест `getSystemStatus` (T7) в `src/App.test.tsx`.
 - Чувствительность тестов подтверждена мутациями на коммитах `e4bbda8` и `c991b02`: `MUT-035`–`MUT-038`, `MUT-049` для `ipc_commands.rs` и `MUT-039`, `MUT-040`, `MUT-044`, `MUT-048` для `ipcClient.ts` (все KILLED).
+- Реализовано IPC-ядро сессий и тонкие асинхронные Tauri-обёртки (`src-tauri/src/interfaces/session_ipc.rs`, `src-tauri/src/interfaces/ipc_commands.rs`, `src-tauri/src/interfaces/mod.rs`, `src-tauri/src/lib.rs`):
+  - **Статус:** Шаг 2.1-A принят (код `cbbdb2b`).
+  - DTO контракты: `SubagentDto`, `SessionSummaryDto`, `ProblemDto`, `SessionListDto`, `SessionDetailsDto` (все поля сериализуются всегда без пропуска null).
+  - `IpcError`: добавлено поле `pub code: Option<String>` с `#[serde(default, skip_serializing_if = "Option::is_none")]` и конструктор `IpcError::new(code, message)`; сохранена 100% обратная совместимость с v1.
+  - Функции ядра: `discovery_error_code`, `default_roots`, `resolve_roots` (валидация путей и trim), `list_sessions_from_roots` (быстрый режим Skip, лексикографическая сортировка cascade_id, сохранение raw состояний субагентов), `load_session_details_from_roots` (строгая Fail Loudly цепочка: проверка графа, проверка .db, read_session_db, identity_mismatch, decode_steps).
+  - Tauri-команды: `list_antigravity_sessions` и `load_session_details` асинхронно диспетчеризуются через `tauri::async_runtime::spawn_blocking` без блокировки UI-потока.
+  - Тесты: 27 тестов в `src-tauri/tests/session_ipc_test.rs`, эталонные фикстуры `tests/fixtures/ipc_sessions_golden.json` и `tests/fixtures/gen_ipc_sessions_golden.py`.
+  - Счётчики тестов на коммите `cbbdb2b`: Rust `3 + 17 + 37 + 14 + 8 + 4 + 16 + 16 + 27 + 20 + 14 = 176` passed, 0 failed (`RUN-834`); `cargo check` (`RUN-835`, exit 0); `cargo clippy --bins --lib -D warnings` (`RUN-836`, exit 0); `rustfmt --check` (`RUN-837`, exit 0); Vitest 26 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-838`, `RUN-877`); `npx tsc --noEmit` (`RUN-839`, exit 0); `npm run build` (`RUN-840`, exit 0); `verify_task --base 848ecb1 --solo` (`RUN-878`, `TASK DONE`, роли не разделены).
+  - Мутационный аудит: 12 обязательных мутаций `MUT-001`–`MUT-012` для `session_ipc.rs` и `ipc_commands.rs` — все 12 `KILLED`, 0 `SURVIVED`.
 #### В процессе:
-- *Ожидает Шагов 3.1–3.4.*
+- *Шаг 2.1-B (Zustand store).*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -228,4 +237,5 @@
 6. **Шаг 1.4**: Декодирование рассуждений (CoT), ответов инструмента и финального отчёта (`step_decoder.rs` — ч. 2). Принят и запушен (код `96c632c`, `.gitattributes` `bbffe79`, свидетельства `1e0ddb4` / `4541971`, 26 Vitest (`RUN-542`) + 96 Rust тестов (`3+17+14+8+4+16+20+14=96`, `RUN-539`, `RUN-544`), мутации `MUT-001`–`MUT-026` KILLED, верификация `verify_task` `RUN-543`, `RUN-545`).
 7. **Шаг 1.5**: Парсер JSONL-транскриптов и логов задач субагентов (`logs_reader.rs`). Принят и запушен (код `fe4d2e5`, свидетельства `58437ec`, 26 Vitest (`RUN-717`) + 112 Rust тестов (`3+17+14+8+4+16+16+20+14=112`, `RUN-635`), мутации `MUT-001`–`MUT-026` KILLED, верификация `verify_task` `RUN-719`).
 8. **Шаг 1.6 / 1.6b**: Обнаружение сессий и сборка графа субагентов (`discovery.rs`, `read_session_identity`, режим `Skip`, трекинг `DiscoveryProblem`). ACCEPTED (код `13b006b`, clippy fix `38af7ad`, свидетельства `17c6b01`, 26 Vitest (`RUN-832`) + 149 Rust тестов, аудит верификатора 14 мутантов: 12 KILLED, 2 SURVIVED).
-9. **Шаг 2.1 (следующая веха)**: 2.1-A (Rust IPC-команды сессий: list_sessions_fast без открытия баз, get_session_steps с декодированием), затем 2.1-B (Zustand store с Epoch Guard).
+9. **Шаг 2.1-A**: Rust IPC-команды сессий (`session_ipc.rs`, `ipc_commands.rs`, `session_ipc_test.rs`). Принят (код `cbbdb2b`, 176 Rust + 26 Vitest, 12 мутаций KILLED, verify_task RUN-878 TASK DONE).
+10. **Шаг 2.1-B (следующая веха)**: Zustand store с защитой от гонок (Epoch Guard).
