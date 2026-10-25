@@ -185,7 +185,7 @@
 - Тесты: 4 Rust-теста в `src-tauri/tests/ipc_test.rs` (golden roundtrip, соответствие версии Cargo.toml, честный 0 сессий, сохранение строк DomainError Display как по ссылке, так и by-value); unit-тест `getSystemStatus` (T7) в `src/App.test.tsx`.
 - Чувствительность тестов подтверждена мутациями на коммитах `e4bbda8` и `c991b02`: `MUT-035`–`MUT-038`, `MUT-049` для `ipc_commands.rs` и `MUT-039`, `MUT-040`, `MUT-044`, `MUT-048` для `ipcClient.ts` (все KILLED).
 - Реализовано IPC-ядро сессий и тонкие асинхронные Tauri-обёртки (`src-tauri/src/interfaces/session_ipc.rs`, `src-tauri/src/interfaces/ipc_commands.rs`, `src-tauri/src/interfaces/mod.rs`, `src-tauri/src/lib.rs`):
-  - **Статус:** Шаг 2.1-A принят (код `cbbdb2b`).
+  - **Статус:** Шаг 2.1-A принят (код `cbbdb2b`). Верификатор: 22 независимых мутанта на реальном коде, 22 KILLED, 0 SURVIVED. Tauri-обёртки проверены только компиляцией (cargo check), вызов из окна приложения (npm run tauri dev) не проверялся — проверка в конце 2.1-B.
   - DTO контракты: `SubagentDto`, `SessionSummaryDto`, `ProblemDto`, `SessionListDto`, `SessionDetailsDto` (все поля сериализуются всегда без пропуска null).
   - `IpcError`: добавлено поле `pub code: Option<String>` с `#[serde(default, skip_serializing_if = "Option::is_none")]` и конструктор `IpcError::new(code, message)`; сохранена 100% обратная совместимость с v1.
   - Функции ядра: `discovery_error_code`, `default_roots`, `resolve_roots` (валидация путей и trim), `list_sessions_from_roots` (быстрый режим Skip, лексикографическая сортировка cascade_id, сохранение raw состояний субагентов), `load_session_details_from_roots` (строгая Fail Loudly цепочка: проверка графа, проверка .db, read_session_db, identity_mismatch, decode_steps).
@@ -196,7 +196,7 @@
 #### В процессе:
 - *Шаг 2.1-B (Zustand store).*
 #### Отложено (Технический долг):
-- *Нет.*
+- См. TD-08 (IPC-ответ load_session_details без пагинации) и TD-09 (отставание db_size_bytes/db_modified_unix_ms от -wal до checkpoint).
 
 ### Подсистема: Desktop UI & Frontend (`desktop`, `src/`)
 #### Готово (подтверждено кодом и тестами):
@@ -227,6 +227,8 @@
 | TD-05 | engine/discovery | тихое None при mtime до UNIX-эпохи в `discovery.rs` | недостижимо на практике | заменить на фиксацию problem при обнаружении файла |
 | TD-06 | infra/lint | `cargo fmt --check` падает на исторических файлах domain/types.rs, db_reader.rs, tests/step_decoder_test.rs | отложено | запустить форматирование отдельной задачей |
 | TD-07 | test/lint | `cargo clippy --all-targets -D warnings` падает на tests/*.rs (линты Rust 1.97: needless_borrows_for_generic_args, cloned_ref_to_slice_refs, identity_op, type_complexity; в tests/domain_test.rs, step_decoder_test.rs, step_decoder_steps_test.rs, discovery_test.rs, proto_wire_test.rs) | тесты принадлежат верификатору, гейт clippy для кода: `--bins --lib` | чинит верификатор |
+| TD-08 | interfaces/ipc | load_session_details возвращает все шаги одним ответом; для больших баз (до ~77 МБ) IPC-ответ очень большой; постраничная/ленивая загрузка — позже по плану | плановая оптимизация MVP-1 | реализовать постраничную/потоковую загрузку шагов |
+| TD-09 | engine/discovery | db_size_bytes/db_modified_unix_ms не учитывают -wal; признак свежести живой сессии отстаёт до checkpoint | легковесный режим Skip без открытия БД | агрегировать размер и mtime активного .db-wal при его наличии |
 
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
