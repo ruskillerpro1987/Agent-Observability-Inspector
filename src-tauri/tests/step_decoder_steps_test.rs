@@ -123,7 +123,7 @@ fn err_31(text: &[u8]) -> Vec<u8> {
 // пара «вызов + результат» с заданным текстом вывода
 fn pair(tool: &str, args: &str, status: i64, tail: &[Vec<u8>]) -> Vec<RawStepRow> {
     let call = call_msg("c1", tool, args);
-    vec![model_step_with(1, &[], &[call.clone()]), result_step_with(2, status, &call, tail)]
+    vec![model_step_with(1, &[], std::slice::from_ref(&call)), result_step_with(2, status, &call, tail)]
 }
 
 fn decode_pair(tool: &str, args: &str, text: &str) -> Result<DecodedStep, StepDecoderError> {
@@ -471,7 +471,7 @@ fn decode_steps_rejects_duplicate_result_fields() {
 fn decode_steps_result_carries_call_identity_and_status() {
     let call = call_msg("zz9", "my_tool", "{}");
     let steps = vec![
-        model_step_with(10, &[], &[call.clone()]),
+        model_step_with(10, &[], std::slice::from_ref(&call)),
         result_step_with(11, 6, &call, &[out_140(b"hi")]),
     ];
     let out = decode_steps(&steps).expect("decode");
@@ -655,7 +655,7 @@ fn decode_steps_returns_one_entry_per_step_in_order() {
         step(0, 14, 3, None),                // пользовательский запрос: полезная нагрузка не читается
         step(1, 101, 3, Some(vec![0xFF])),   // входящее сообщение: мусор не мешает
         step(2, 17, 3, Some(vec![0x00])),    // неизвестный тип
-        model_step_with(3, &[enc_len(3, b"th")], &[call.clone()]),
+        model_step_with(3, &[enc_len(3, b"th")], std::slice::from_ref(&call)),
         result_step_with(4, 3, &call, &[out_140(b"out")]),
     ];
     let out = decode_steps(&steps).expect("decode");
@@ -689,7 +689,7 @@ fn decode_steps_propagates_linking_errors_and_missing_payloads() {
     );
     // дубликат id вызова
     assert_eq!(
-        decode_steps(&[model_step_with(1, &[], &[call.clone()]), model_step_with(2, &[], &[call.clone()])]),
+        decode_steps(&[model_step_with(1, &[], std::slice::from_ref(&call)), model_step_with(2, &[], std::slice::from_ref(&call))]),
         Err(StepDecoderError::DuplicateCallId { call_id: "c".into(), first_step_idx: 1, second_step_idx: 2 })
     );
     // отсутствующий payload у шагов 15 и 132

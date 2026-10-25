@@ -430,7 +430,8 @@ fn shape(f: &WireField) -> (u32, char, u64) {
 fn proto_wire_real_top_level_shape_of_known_steps() {
     let data = read_session_db(&fixtures_dir().join("7363ff4a-5f34-40b5-85c8-0b899c254816.db"))
         .expect("read fixture");
-    let expected: Vec<(usize, Vec<(u32, char, u64)>)> = vec![
+    type ExpectedField = (u32, char, u64);
+    let expected: Vec<(usize, Vec<ExpectedField>)> = vec![
         (0, vec![(1, 'V', 14), (4, 'V', 3), (5, 'L', 152), (19, 'L', 4431)]),
         (1, vec![(1, 'V', 15), (4, 'V', 3), (5, 'L', 352), (20, 'L', 8556)]),
         (

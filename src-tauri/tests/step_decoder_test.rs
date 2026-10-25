@@ -9,6 +9,10 @@ use antigravity_inspector_lib::engine::step_decoder::{
 };
 use serde_json::{json, Value};
 
+type CallView<'a> = (&'a str, i64, String, Option<i64>, Option<i64>);
+type WantView<'a> = (&'a str, i64, &'a str, Option<i64>, Option<i64>);
+type SummaryView<'a> = (&'a str, i64, usize, Option<i64>, Option<i64>);
+
 // Эталоны этого файла получены НЕЗАВИСИМО от Rust-кода:
 // - tests/fixtures/step_decoder_golden.json сгенерирован Python-скриптом (свой разбор protobuf wire
 //   + json.loads) прямо из 6 реальных баз;
@@ -149,12 +153,12 @@ fn step_decoder_root_file_calls_have_exact_paths_and_ranges() {
     let arg_str = |c: &DecodedToolCall, k: &str| c.call.arguments.get(k).and_then(Value::as_str).map(str::to_string);
     let arg_int = |c: &DecodedToolCall, k: &str| c.call.arguments.get(k).and_then(Value::as_i64);
 
-    let views: Vec<(&str, i64, String, Option<i64>, Option<i64>)> = calls
+    let views: Vec<CallView<'_>> = calls
         .iter()
         .filter(|c| c.call.tool_name == "view_file")
         .map(|c| (c.call.call_id.as_str(), c.call_step_idx, arg_str(c, "AbsolutePath").unwrap(), arg_int(c, "StartLine"), arg_int(c, "EndLine")))
         .collect();
-    let want_views: Vec<(&str, i64, &str, Option<i64>, Option<i64>)> = vec![
+    let want_views: Vec<WantView<'_>> = vec![
         ("call_1565415", 1, r"f:\AI\Antigravity\PROJECT_RULES.md", None, None),
         ("call_1565421", 1, r"C:\Users\Admin\.gemini\config\skills\orchestration\SKILL.md", None, None),
         ("call_3518868", 4, r"f:\AI\Antigravity\.agents\skills\task-analysis\SKILL.md", None, None),
@@ -316,7 +320,7 @@ fn step_decoder_pairs_by_call_id_not_by_position() {
         result_step(14, 3, &b),
     ];
     let got = decode_tool_calls(&steps).expect("decode");
-    let summary: Vec<(&str, i64, usize, Option<i64>, Option<i64>)> = got
+    let summary: Vec<SummaryView<'_>> = got
         .iter()
         .map(|d| (d.call.call_id.as_str(), d.call_step_idx, d.call_index_in_step, d.result_step_idx, d.result_status))
         .collect();
@@ -349,7 +353,7 @@ fn step_decoder_unpaired_call_has_no_result() {
 fn step_decoder_orphan_result_is_an_error() {
     let a = call_msg("call_1", "run_command", "{}", None);
     let ghost = call_msg("call_999", "run_command", "{}", None);
-    let steps = vec![model_step(1, &[a.clone()]), result_step(2, 3, &a), result_step(5, 3, &ghost)];
+    let steps = vec![model_step(1, std::slice::from_ref(&a)), result_step(2, 3, &a), result_step(5, 3, &ghost)];
     assert_eq!(
         decode_tool_calls(&steps),
         Err(StepDecoderError::OrphanResult { result_step_idx: 5, call_id: "call_999".to_string() })
@@ -368,12 +372,12 @@ fn step_decoder_duplicate_ids_are_errors() {
     );
     // в разных шагах
     assert_eq!(
-        decode_tool_calls(&[model_step(3, &[a.clone()]), model_step(7, &[b])]),
+        decode_tool_calls(&[model_step(3, std::slice::from_ref(&a)), model_step(7, &[b])]),
         Err(StepDecoderError::DuplicateCallId { call_id: "call_1".to_string(), first_step_idx: 3, second_step_idx: 7 })
     );
     // два результата на один вызов
     assert_eq!(
-        decode_tool_calls(&[model_step(1, &[a.clone()]), result_step(2, 3, &a), result_step(4, 3, &a)]),
+        decode_tool_calls(&[model_step(1, std::slice::from_ref(&a)), result_step(2, 3, &a), result_step(4, 3, &a)]),
         Err(StepDecoderError::DuplicateResultCallId {
             call_id: "call_1".to_string(),
             first_result_step_idx: 2,
@@ -426,7 +430,7 @@ fn step_decoder_keeps_unknown_tools_and_ignores_other_step_types() {
     let steps = vec![
         step(0, 14, 3, Some(enc_var(1, 14))),
         step(1, 101, 3, Some(ignored_payload)),
-        model_step(2, &[u.clone()]),
+        model_step(2, std::slice::from_ref(&u)),
         // шаг модели с .20, но без вызовов (финальный ответ)
         step(3, 15, 3, Some(cat(&[enc_var(1, 15), enc_len(20, &enc_len(3, b"final answer"))]))),
         result_step(4, 3, &u),
@@ -562,7 +566,7 @@ fn step_decoder_detects_mismatch_between_call_and_result() {
     // другое имя
     let other_name = call_msg("c1", "run_command", r#"{"AbsolutePath":"a"}"#, None);
     assert_eq!(
-        decode_tool_calls(&[model_step(1, &[call.clone()]), result_step(2, 3, &other_name)]),
+        decode_tool_calls(&[model_step(1, std::slice::from_ref(&call)), result_step(2, 3, &other_name)]),
         Err(StepDecoderError::ResultCallMismatch {
             call_id: "c1".to_string(),
             call_step_idx: 1,
@@ -573,7 +577,7 @@ fn step_decoder_detects_mismatch_between_call_and_result() {
     // другие аргументы
     let other_args = call_msg("c1", "view_file", r#"{"AbsolutePath":"b"}"#, None);
     assert_eq!(
-        decode_tool_calls(&[model_step(1, &[call.clone()]), result_step(2, 3, &other_args)]),
+        decode_tool_calls(&[model_step(1, std::slice::from_ref(&call)), result_step(2, 3, &other_args)]),
         Err(StepDecoderError::ResultCallMismatch {
             call_id: "c1".to_string(),
             call_step_idx: 1,

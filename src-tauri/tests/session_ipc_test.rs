@@ -309,7 +309,7 @@ fn list_empty_roots_is_empty_not_error() {
 fn list_missing_root_is_typed_error() {
     let missing = std::env::temp_dir().join(format!("agi_ipc_missing_{}", std::process::id()));
     let _ = fs::remove_dir_all(&missing);
-    let e = list_err(&[missing.clone()]);
+    let e = list_err(std::slice::from_ref(&missing));
     assert_eq!(e.code.as_deref(), Some("root_not_found"));
     assert_eq!(e.message, format!("discovery root not found: {}", missing.display()));
 }
@@ -504,7 +504,7 @@ fn details_marks_orphan_with_parent_missing() {
 fn details_propagates_discovery_errors() {
     let missing = std::env::temp_dir().join(format!("agi_ipc_missing2_{}", std::process::id()));
     let _ = fs::remove_dir_all(&missing);
-    let e = details_err(&[missing.clone()], "x");
+    let e = details_err(std::slice::from_ref(&missing), "x");
     assert_eq!(e.code.as_deref(), Some("root_not_found"));
     assert_eq!(e.message, format!("discovery root not found: {}", missing.display()));
 }

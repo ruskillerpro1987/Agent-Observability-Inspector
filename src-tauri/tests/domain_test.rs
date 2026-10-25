@@ -177,22 +177,22 @@ fn domain_golden_roundtrip_analysis_status() {
     let verified: AnalysisStatus =
         serde_json::from_value(golden["analysis_status_verified"].clone()).unwrap();
     assert_eq!(verified, AnalysisStatus::Verified);
-    assert_eq!(serde_json::to_value(&verified).unwrap(), "Verified");
+    assert_eq!(serde_json::to_value(verified).unwrap(), "Verified");
 
     let skipped: AnalysisStatus =
         serde_json::from_value(golden["analysis_status_skipped"].clone()).unwrap();
     assert_eq!(skipped, AnalysisStatus::Skipped);
-    assert_eq!(serde_json::to_value(&skipped).unwrap(), "Skipped");
+    assert_eq!(serde_json::to_value(skipped).unwrap(), "Skipped");
 
     let unavailable: AnalysisStatus =
         serde_json::from_value(golden["analysis_status_unavailable"].clone()).unwrap();
     assert_eq!(unavailable, AnalysisStatus::Unavailable);
-    assert_eq!(serde_json::to_value(&unavailable).unwrap(), "Unavailable");
+    assert_eq!(serde_json::to_value(unavailable).unwrap(), "Unavailable");
 
     let failed: AnalysisStatus =
         serde_json::from_value(golden["analysis_status_failed"].clone()).unwrap();
     assert_eq!(failed, AnalysisStatus::Failed);
-    assert_eq!(serde_json::to_value(&failed).unwrap(), "Failed");
+    assert_eq!(serde_json::to_value(failed).unwrap(), "Failed");
 }
 
 #[test]
@@ -202,17 +202,17 @@ fn domain_golden_roundtrip_file_coverage_status() {
     let full: FileCoverageStatus =
         serde_json::from_value(golden["file_coverage_status_full_read"].clone()).unwrap();
     assert_eq!(full, FileCoverageStatus::FullRead);
-    assert_eq!(serde_json::to_value(&full).unwrap(), "FullRead");
+    assert_eq!(serde_json::to_value(full).unwrap(), "FullRead");
 
     let partial: FileCoverageStatus =
         serde_json::from_value(golden["file_coverage_status_partial_read"].clone()).unwrap();
     assert_eq!(partial, FileCoverageStatus::PartialRead);
-    assert_eq!(serde_json::to_value(&partial).unwrap(), "PartialRead");
+    assert_eq!(serde_json::to_value(partial).unwrap(), "PartialRead");
 
     let never: FileCoverageStatus =
         serde_json::from_value(golden["file_coverage_status_never_opened"].clone()).unwrap();
     assert_eq!(never, FileCoverageStatus::NeverOpened);
-    assert_eq!(serde_json::to_value(&never).unwrap(), "NeverOpened");
+    assert_eq!(serde_json::to_value(never).unwrap(), "NeverOpened");
 }
 
 #[test]
@@ -236,7 +236,7 @@ fn domain_step_type_from_code() {
     assert_eq!(StepType::Unknown(23).code(), 23);
 
     assert_eq!(
-        serde_json::to_value(&StepType::Unknown(17)).unwrap(),
+        serde_json::to_value(StepType::Unknown(17)).unwrap(),
         serde_json::json!({ "Unknown": 17 })
     );
 }
