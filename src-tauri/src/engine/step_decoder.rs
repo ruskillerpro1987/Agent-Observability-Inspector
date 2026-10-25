@@ -638,7 +638,7 @@ pub fn decode_steps(steps: &[RawStepRow]) -> Result<Vec<DecodedStep>, StepDecode
                 let copy_raw = optional_unique_str(&msg_20, step.idx, CTX_20, 8)?;
 
                 let thoughts = match thoughts_raw {
-                    Some(s) if s.is_empty() => {
+                    Some("") => {
                         return Err(StepDecoderError::EmptyStringField {
                             step_idx: step.idx,
                             context: CTX_20,
@@ -650,7 +650,7 @@ pub fn decode_steps(steps: &[RawStepRow]) -> Result<Vec<DecodedStep>, StepDecode
                 };
 
                 let final_response = match final_raw {
-                    Some(s) if s.is_empty() => {
+                    Some("") => {
                         return Err(StepDecoderError::EmptyStringField {
                             step_idx: step.idx,
                             context: CTX_20,
