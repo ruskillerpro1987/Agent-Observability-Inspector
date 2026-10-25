@@ -557,3 +557,53 @@ test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
    Duration  1.92s (transform 161ms, setup 0ms, collect 552ms, tests 369ms, environment 989ms, prepare 698ms)
 ```
 
+### RUN-831 — step 1.6b npm test
+- Время: 2026-10-25T11:06:42.612Z · длительность 3.5s
+- HEAD: `02e88bc` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-831.log` (sha256 706f87d0b68b420f)
+
+```text
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/App.test.tsx (10 tests) 337ms
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  12:06:43
+   Duration  2.35s (transform 321ms, setup 0ms, collect 698ms, tests 357ms, environment 1.33s, prepare 851ms)
+```
+
+### RUN-832 — capture UNIT_RESULTS.md
+- Время: 2026-10-25T11:12:33.299Z · длительность 3.5s
+- HEAD: `13b006b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-832.log` (sha256 0e199ddd4454fb47)
+
+```text
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/smoke.test.ts (8 tests) 11ms
+ ✓ src/App.test.tsx (10 tests) 341ms
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  12:12:34
+   Duration  2.34s (transform 347ms, setup 0ms, collect 740ms, tests 365ms, environment 1.32s, prepare 899ms)
+```
+
