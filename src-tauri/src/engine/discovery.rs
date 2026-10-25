@@ -25,6 +25,8 @@ pub struct DiscoveredSession {
     pub cascade_id: String,
     pub trajectory_id: Option<String>,
     pub db_path: Option<PathBuf>,
+    pub db_size_bytes: Option<u64>,
+    pub db_modified_unix_ms: Option<i64>,
     pub brain_dir: Option<PathBuf>,
     pub parent_id: Option<String>,
     pub parent_missing: bool,
@@ -32,10 +34,36 @@ pub struct DiscoveredSession {
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
+pub struct DiscoveryProblem {
+    pub path: String,
+    pub error: DiscoveryError,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq)]
 pub struct SessionGraph {
     pub sessions: BTreeMap<String, DiscoveredSession>,
     pub root_ids: Vec<String>,
     pub children: BTreeMap<String, Vec<String>>,
+    pub problems: Vec<DiscoveryProblem>,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum IdentityMode {
+    Read,
+    Skip,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub struct DiscoveryOptions {
+    pub identity: IdentityMode,
+}
+
+impl Default for DiscoveryOptions {
+    fn default() -> Self {
+        Self {
+            identity: IdentityMode::Read,
+        }
+    }
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -160,89 +188,90 @@ pub fn parse_subagent_descriptor(
         detail,
     };
 
-    let value: serde_json::Value =
+    let val: serde_json::Value =
         serde_json::from_str(json_text).map_err(|e| err(format!("invalid JSON: {e}")))?;
 
-    let obj = value
+    let obj = val
         .as_object()
         .ok_or_else(|| err("descriptor is not a JSON object".to_string()))?;
 
-    // conversationId
-    let conv_val = obj
+    // 1. conversationId
+    let cid_val = obj
         .get("conversationId")
         .ok_or_else(|| err("missing field `conversationId`".to_string()))?;
-    let conv_id = conv_val
+    let cid = cid_val
         .as_str()
         .ok_or_else(|| err("field `conversationId` must be a string".to_string()))?;
-    if conv_id != file_stem {
+
+    if cid != file_stem {
         return Err(err(format!(
-            "conversationId `{conv_id}` does not match file name `{file_stem}`"
+            "conversationId `{cid}` does not match file name `{file_stem}`"
         )));
     }
 
-    // subagentDescriptor
-    let sub_val = obj
+    // 2. subagentDescriptor
+    let sub_desc_val = obj
         .get("subagentDescriptor")
         .ok_or_else(|| err("missing field `subagentDescriptor`".to_string()))?;
-    let sub_obj = sub_val
+    let sub_desc_obj = sub_desc_val
         .as_object()
         .ok_or_else(|| err("field `subagentDescriptor` must be an object".to_string()))?;
 
-    // typeName
-    let type_val = sub_obj
+    // 2a. typeName
+    let type_name_val = sub_desc_obj
         .get("typeName")
         .ok_or_else(|| err("missing field `subagentDescriptor.typeName`".to_string()))?;
-    let type_name = type_val
+    let type_name = type_name_val
         .as_str()
         .ok_or_else(|| err("field `subagentDescriptor.typeName` must be a string".to_string()))?;
 
-    // role
-    let role_val = sub_obj
+    // 2b. role
+    let role_val = sub_desc_obj
         .get("role")
         .ok_or_else(|| err("missing field `subagentDescriptor.role`".to_string()))?;
     let role = role_val
         .as_str()
         .ok_or_else(|| err("field `subagentDescriptor.role` must be a string".to_string()))?;
 
-    // state
+    // 3. state
     let state_val = obj
         .get("state")
         .ok_or_else(|| err("missing field `state`".to_string()))?;
     let state_str = state_val
         .as_str()
         .ok_or_else(|| err("field `state` must be a string".to_string()))?;
+
     let state = match state_str {
         "SUBAGENT_STATE_ALIVE" => SubagentState::Alive,
         "SUBAGENT_STATE_KILLED" => SubagentState::Killed,
         other => SubagentState::Unknown(other.to_string()),
     };
 
-    // spawnStepIndex
+    // 4. spawnStepIndex
     let spawn_val = obj
         .get("spawnStepIndex")
         .ok_or_else(|| err("missing field `spawnStepIndex`".to_string()))?;
-    let spawn_step_index = match spawn_val.as_i64() {
-        Some(idx) => {
-            if idx < 0 {
-                return Err(err(
-                    "field `spawnStepIndex` must be a non-negative integer".to_string(),
-                ));
-            }
-            idx
-        }
-        None => return Err(err("field `spawnStepIndex` must be an integer".to_string())),
-    };
+    let spawn_num = spawn_val
+        .as_i64()
+        .ok_or_else(|| err("field `spawnStepIndex` must be an integer".to_string()))?;
+    if spawn_num < 0 {
+        return Err(err(
+            "field `spawnStepIndex` must be a non-negative integer".to_string()
+        ));
+    }
+    let spawn_step_index = spawn_num;
 
-    // workspaceUris
+    // 5. workspaceUris
     let uris_val = obj
         .get("workspaceUris")
         .ok_or_else(|| err("missing field `workspaceUris`".to_string()))?;
     let uris_arr = uris_val
         .as_array()
         .ok_or_else(|| err("field `workspaceUris` must be an array of strings".to_string()))?;
-    let mut workspace_uris = Vec::with_capacity(uris_arr.len());
-    for elem in uris_arr {
-        let uri = elem
+
+    let mut workspace_uris = Vec::new();
+    for item in uris_arr {
+        let uri = item
             .as_str()
             .ok_or_else(|| err("field `workspaceUris` must be an array of strings".to_string()))?;
         workspace_uris.push(uri.to_string());
@@ -257,7 +286,22 @@ pub fn parse_subagent_descriptor(
     })
 }
 
+struct DiscoveredDbEntry {
+    path: PathBuf,
+    trajectory_id: Option<String>,
+    parent_cascade_id: Option<String>,
+    size_bytes: Option<u64>,
+    modified_unix_ms: Option<i64>,
+}
+
 pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryError> {
+    discover_sessions_with(roots, &DiscoveryOptions::default())
+}
+
+pub fn discover_sessions_with(
+    roots: &[PathBuf],
+    options: &DiscoveryOptions,
+) -> Result<SessionGraph, DiscoveryError> {
     for root in roots {
         match std::fs::metadata(root) {
             Ok(m) => {
@@ -282,10 +326,10 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
         }
     }
 
-    let mut db_sessions: BTreeMap<String, (PathBuf, crate::engine::db_reader::SessionIdentity)> =
-        BTreeMap::new();
+    let mut db_sessions: BTreeMap<String, DiscoveredDbEntry> = BTreeMap::new();
     let mut descriptors: BTreeMap<String, (PathBuf, String, SubagentDescriptor)> = BTreeMap::new();
     let mut brain_dirs: BTreeMap<String, PathBuf> = BTreeMap::new();
+    let mut problems: Vec<DiscoveryProblem> = Vec::new();
 
     // 1. Scan conversations/*.db
     for root in roots {
@@ -308,34 +352,120 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
                 let db_path = entry.path();
                 let file_stem = match db_path.file_stem().and_then(|s| s.to_str()) {
                     Some(s) => s.to_string(),
-                    None => continue,
+                    None => {
+                        problems.push(DiscoveryProblem {
+                            path: db_path.display().to_string(),
+                            error: DiscoveryError::Io {
+                                path: db_path.display().to_string(),
+                                detail: "invalid UTF-8 in file name".to_string(),
+                            },
+                        });
+                        continue;
+                    }
                 };
 
-                let identity = read_session_identity(&db_path).map_err(|source| {
-                    DiscoveryError::Db {
-                        path: db_path.display().to_string(),
-                        source,
+                let (db_size_bytes, db_modified_unix_ms) = match std::fs::metadata(&db_path) {
+                    Ok(m) => {
+                        let size = Some(m.len());
+                        let mod_ms = match m.modified() {
+                            Ok(sys_time) => match sys_time.duration_since(std::time::UNIX_EPOCH) {
+                                Ok(d) => Some(d.as_millis() as i64),
+                                Err(_) => None,
+                            },
+                            Err(e) => {
+                                problems.push(DiscoveryProblem {
+                                    path: db_path.display().to_string(),
+                                    error: DiscoveryError::Io {
+                                        path: db_path.display().to_string(),
+                                        detail: e.to_string(),
+                                    },
+                                });
+                                None
+                            }
+                        };
+                        (size, mod_ms)
                     }
-                })?;
+                    Err(e) => {
+                        problems.push(DiscoveryProblem {
+                            path: db_path.display().to_string(),
+                            error: DiscoveryError::Io {
+                                path: db_path.display().to_string(),
+                                detail: e.to_string(),
+                            },
+                        });
+                        (None, None)
+                    }
+                };
 
-                if file_stem != identity.trajectory_meta.cascade_id {
-                    return Err(DiscoveryError::DbNameMismatch {
-                        path: db_path.display().to_string(),
-                        file_stem,
-                        cascade_id: identity.trajectory_meta.cascade_id,
-                    });
+                match options.identity {
+                    IdentityMode::Skip => {
+                        let cascade_id = file_stem;
+                        if let Some(first) = db_sessions.get(&cascade_id) {
+                            return Err(DiscoveryError::DuplicateSession {
+                                cascade_id,
+                                first_path: first.path.display().to_string(),
+                                second_path: db_path.display().to_string(),
+                            });
+                        }
+                        db_sessions.insert(
+                            cascade_id,
+                            DiscoveredDbEntry {
+                                path: db_path,
+                                trajectory_id: None,
+                                parent_cascade_id: None,
+                                size_bytes: db_size_bytes,
+                                modified_unix_ms: db_modified_unix_ms,
+                            },
+                        );
+                    }
+                    IdentityMode::Read => {
+                        let identity = match read_session_identity(&db_path) {
+                            Ok(id) => id,
+                            Err(source) => {
+                                problems.push(DiscoveryProblem {
+                                    path: db_path.display().to_string(),
+                                    error: DiscoveryError::Db {
+                                        path: db_path.display().to_string(),
+                                        source,
+                                    },
+                                });
+                                continue;
+                            }
+                        };
+
+                        if file_stem != identity.trajectory_meta.cascade_id {
+                            problems.push(DiscoveryProblem {
+                                path: db_path.display().to_string(),
+                                error: DiscoveryError::DbNameMismatch {
+                                    path: db_path.display().to_string(),
+                                    file_stem,
+                                    cascade_id: identity.trajectory_meta.cascade_id,
+                                },
+                            });
+                            continue;
+                        }
+
+                        let cascade_id = identity.trajectory_meta.cascade_id;
+                        if let Some(first) = db_sessions.get(&cascade_id) {
+                            return Err(DiscoveryError::DuplicateSession {
+                                cascade_id,
+                                first_path: first.path.display().to_string(),
+                                second_path: db_path.display().to_string(),
+                            });
+                        }
+
+                        db_sessions.insert(
+                            cascade_id,
+                            DiscoveredDbEntry {
+                                path: db_path,
+                                trajectory_id: Some(identity.trajectory_meta.trajectory_id),
+                                parent_cascade_id: identity.parent_cascade_id,
+                                size_bytes: db_size_bytes,
+                                modified_unix_ms: db_modified_unix_ms,
+                            },
+                        );
+                    }
                 }
-
-                let cascade_id = identity.trajectory_meta.cascade_id.clone();
-                if let Some((first_path, _)) = db_sessions.get(&cascade_id) {
-                    return Err(DiscoveryError::DuplicateSession {
-                        cascade_id,
-                        first_path: first_path.display().to_string(),
-                        second_path: db_path.display().to_string(),
-                    });
-                }
-
-                db_sessions.insert(cascade_id, (db_path, identity));
             }
         }
     }
@@ -354,7 +484,10 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
                     continue;
                 }
                 let parent_id = parent_entry.file_name().to_string_lossy().to_string();
-                let subagents_dir = parent_entry.path().join(".system_generated").join("subagents");
+                let subagents_dir = parent_entry
+                    .path()
+                    .join(".system_generated")
+                    .join("subagents");
                 if let Some(mut sub_entries) = read_dir_optional(&subagents_dir)? {
                     sub_entries.sort_by_key(|e| e.file_name());
                     for sub_entry in sub_entries {
@@ -373,29 +506,60 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
                         let json_path = sub_entry.path();
                         let file_stem = match json_path.file_stem().and_then(|s| s.to_str()) {
                             Some(s) => s.to_string(),
-                            None => continue,
+                            None => {
+                                problems.push(DiscoveryProblem {
+                                    path: json_path.display().to_string(),
+                                    error: DiscoveryError::Io {
+                                        path: json_path.display().to_string(),
+                                        detail: "invalid UTF-8 in file name".to_string(),
+                                    },
+                                });
+                                continue;
+                            }
                         };
 
-                        let bytes = std::fs::read(&json_path).map_err(|e| DiscoveryError::Io {
-                            path: json_path.display().to_string(),
-                            detail: e.to_string(),
-                        })?;
+                        let bytes = match std::fs::read(&json_path) {
+                            Ok(b) => b,
+                            Err(e) => {
+                                problems.push(DiscoveryProblem {
+                                    path: json_path.display().to_string(),
+                                    error: DiscoveryError::Io {
+                                        path: json_path.display().to_string(),
+                                        detail: e.to_string(),
+                                    },
+                                });
+                                continue;
+                            }
+                        };
 
                         let text = match std::str::from_utf8(&bytes) {
                             Ok(t) => t,
                             Err(_) => {
-                                return Err(DiscoveryError::InvalidDescriptor {
+                                problems.push(DiscoveryProblem {
                                     path: json_path.display().to_string(),
-                                    detail: "file is not valid UTF-8".to_string(),
+                                    error: DiscoveryError::InvalidDescriptor {
+                                        path: json_path.display().to_string(),
+                                        detail: "file is not valid UTF-8".to_string(),
+                                    },
                                 });
+                                continue;
                             }
                         };
 
-                        let desc = parse_subagent_descriptor(
+                        let desc = match parse_subagent_descriptor(
                             text,
                             &file_stem,
                             &json_path.display().to_string(),
-                        )?;
+                        ) {
+                            Ok(d) => d,
+                            Err(e) => {
+                                problems.push(DiscoveryProblem {
+                                    path: json_path.display().to_string(),
+                                    error: e,
+                                });
+                                continue;
+                            }
+                        };
 
                         let child_id = file_stem;
                         if let Some((first_path, _, _)) = descriptors.get(&child_id) {
@@ -459,13 +623,16 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
         let desc_entry = descriptors.remove(id);
         let brain_dir = brain_dirs.remove(id);
 
-        let (db_path, trajectory_id, db_parent) = match db_entry {
-            Some((p, ident)) => (
-                Some(p),
-                Some(ident.trajectory_meta.trajectory_id),
-                ident.parent_cascade_id,
+        let (db_path, trajectory_id, db_parent, db_size_bytes, db_modified_unix_ms) = match db_entry
+        {
+            Some(entry) => (
+                Some(entry.path),
+                entry.trajectory_id,
+                entry.parent_cascade_id,
+                entry.size_bytes,
+                entry.modified_unix_ms,
             ),
-            None => (None, None, None),
+            None => (None, None, None, None, None),
         };
 
         let (descriptor, desc_parent) = match desc_entry {
@@ -495,6 +662,8 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
                 cascade_id: id.clone(),
                 trajectory_id,
                 db_path,
+                db_size_bytes,
+                db_modified_unix_ms,
                 brain_dir,
                 parent_id,
                 parent_missing: false,
@@ -573,7 +742,10 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
     for (id, session) in &sessions {
         if let Some(parent_id) = &session.parent_id {
             if !session.parent_missing {
-                children.entry(parent_id.clone()).or_default().push(id.clone());
+                children
+                    .entry(parent_id.clone())
+                    .or_default()
+                    .push(id.clone());
             }
         }
     }
@@ -594,9 +766,17 @@ pub fn discover_sessions(roots: &[PathBuf]) -> Result<SessionGraph, DiscoveryErr
         });
     }
 
+    // 9. Sort problems
+    problems.sort_by(|a, b| {
+        a.path
+            .cmp(&b.path)
+            .then_with(|| a.error.to_string().cmp(&b.error.to_string()))
+    });
+
     Ok(SessionGraph {
         sessions,
         root_ids,
         children,
+        problems,
     })
 }
