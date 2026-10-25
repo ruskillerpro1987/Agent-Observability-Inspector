@@ -20,8 +20,12 @@ struct TempDbCopy {
 
 impl TempDbCopy {
     fn of(src: &Path) -> Self {
-        let name = src.file_name().expect("fixture filename missing").to_string_lossy();
-        let db = std::env::temp_dir().join(format!("ag-domain-test-{}-{}", std::process::id(), name));
+        let name = src
+            .file_name()
+            .expect("fixture filename missing")
+            .to_string_lossy();
+        let db =
+            std::env::temp_dir().join(format!("ag-domain-test-{}-{}", std::process::id(), name));
         fs::copy(src, &db).unwrap_or_else(|e| panic!("failed to copy {src:?}: {e}"));
         TempDbCopy { db }
     }
@@ -75,7 +79,10 @@ fn domain_trajectory_meta_matches_real_fixture() {
 
     assert_eq!(from_db, from_golden);
     assert_eq!(from_db.cascade_id, "7363ff4a-5f34-40b5-85c8-0b899c254816");
-    assert_eq!(from_db.trajectory_id, "11679288-bb7a-4662-bebd-296b56fb2b0c");
+    assert_eq!(
+        from_db.trajectory_id,
+        "11679288-bb7a-4662-bebd-296b56fb2b0c"
+    );
     assert_eq!(from_db.trajectory_type, 4);
     assert_eq!(from_db.source, 1);
 }
@@ -84,7 +91,8 @@ fn domain_trajectory_meta_matches_real_fixture() {
 fn domain_golden_roundtrip_trajectory_meta() {
     let golden = load_golden();
     let expected = &golden["trajectory_meta"];
-    let parsed: TrajectoryMeta = serde_json::from_value(expected.clone()).expect("parse TrajectoryMeta");
+    let parsed: TrajectoryMeta =
+        serde_json::from_value(expected.clone()).expect("parse TrajectoryMeta");
     let serialized = serde_json::to_value(&parsed).expect("serialize TrajectoryMeta");
     assert_eq!(serialized, *expected);
 }
@@ -101,14 +109,18 @@ fn domain_golden_roundtrip_file_read_range() {
     let partial_expected = &golden["file_read_range_partial"];
     let partial_parsed: FileReadRange =
         serde_json::from_value(partial_expected.clone()).expect("parse file_read_range_partial");
-    assert_eq!(serde_json::to_value(&partial_parsed).unwrap(), *partial_expected);
+    assert_eq!(
+        serde_json::to_value(&partial_parsed).unwrap(),
+        *partial_expected
+    );
 }
 
 #[test]
 fn domain_golden_roundtrip_tool_call_info() {
     let golden = load_golden();
     let expected = &golden["tool_call_info"];
-    let parsed: ToolCallInfo = serde_json::from_value(expected.clone()).expect("parse ToolCallInfo");
+    let parsed: ToolCallInfo =
+        serde_json::from_value(expected.clone()).expect("parse ToolCallInfo");
     let serialized = serde_json::to_value(&parsed).expect("serialize ToolCallInfo");
     assert_eq!(serialized, *expected);
     assert_eq!(parsed.call_id, "call_3184980");
@@ -167,7 +179,10 @@ fn domain_golden_roundtrip_step_type() {
 
     let unknown: StepType = serde_json::from_value(golden["step_type_unknown"].clone()).unwrap();
     assert_eq!(unknown, StepType::Unknown(17));
-    assert_eq!(serde_json::to_value(&unknown).unwrap(), serde_json::json!({ "Unknown": 17 }));
+    assert_eq!(
+        serde_json::to_value(&unknown).unwrap(),
+        serde_json::json!({ "Unknown": 17 })
+    );
 }
 
 #[test]
@@ -344,7 +359,10 @@ fn domain_golden_roundtrip_tool_result_info_view_file() {
     let expected = &golden["tool_result_info_view_file"];
     let parsed: ToolResultInfo = serde_json::from_value(expected.clone()).expect("parse");
     assert_eq!(parsed.exit_code, None);
-    assert_eq!(parsed.file_range, Some(FileReadRange::new(1, 4, 8).unwrap()));
+    assert_eq!(
+        parsed.file_range,
+        Some(FileReadRange::new(1, 4, 8).unwrap())
+    );
     let serialized = serde_json::to_value(&parsed).expect("serialize");
     assert_eq!(serialized, *expected);
     assert!(serialized.as_object().unwrap().contains_key("exit_code"));

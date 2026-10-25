@@ -30,7 +30,11 @@ fn parse(buf: &[u8]) -> Result<WireMessage<'_>, WireError> {
 }
 
 fn varint_field(number: u32, value: u64) -> WireField<'static> {
-    WireField { number, wire_type: WireType::Varint, value: WireValue::Varint(value) }
+    WireField {
+        number,
+        wire_type: WireType::Varint,
+        value: WireValue::Varint(value),
+    }
 }
 
 // 1
@@ -89,7 +93,11 @@ fn proto_wire_decodes_varint_values() {
         let mut buf = vec![0x08];
         buf.extend_from_slice(&bytes);
         let msg = parse(&buf).unwrap_or_else(|e| panic!("{bytes:02X?} failed: {e}"));
-        assert_eq!(msg.fields, vec![varint_field(1, expected)], "bytes {bytes:02X?}");
+        assert_eq!(
+            msg.fields,
+            vec![varint_field(1, expected)],
+            "bytes {bytes:02X?}"
+        );
     }
 }
 
@@ -103,27 +111,55 @@ fn proto_wire_rejects_varint_overflow_with_offset() {
         // varint значения начинается со смещения 1
         let mut buf = vec![0x08];
         buf.extend_from_slice(bytes);
-        assert_eq!(parse(&buf), Err(WireError::VarintOverflow { offset: 1 }), "{bytes:02X?}");
+        assert_eq!(
+            parse(&buf),
+            Err(WireError::VarintOverflow { offset: 1 }),
+            "{bytes:02X?}"
+        );
     }
     // переполнение в самом теге: смещение 0
-    assert_eq!(parse(&nine_ff_two), Err(WireError::VarintOverflow { offset: 0 }));
+    assert_eq!(
+        parse(&nine_ff_two),
+        Err(WireError::VarintOverflow { offset: 0 })
+    );
 }
 
 // 4
 #[test]
 fn proto_wire_rejects_bad_tags_with_offsets() {
-    assert_eq!(parse(&[0x00]), Err(WireError::ZeroFieldNumber { offset: 0 }));
-    assert_eq!(parse(&[0x02]), Err(WireError::ZeroFieldNumber { offset: 0 }));
+    assert_eq!(
+        parse(&[0x00]),
+        Err(WireError::ZeroFieldNumber { offset: 0 })
+    );
+    assert_eq!(
+        parse(&[0x02]),
+        Err(WireError::ZeroFieldNumber { offset: 0 })
+    );
     // поле 0 с wire type 3: сначала проверяется номер поля
-    assert_eq!(parse(&[0x03]), Err(WireError::ZeroFieldNumber { offset: 0 }));
-    assert_eq!(parse(&[0x08, 0x01, 0x00]), Err(WireError::ZeroFieldNumber { offset: 2 }));
+    assert_eq!(
+        parse(&[0x03]),
+        Err(WireError::ZeroFieldNumber { offset: 0 })
+    );
+    assert_eq!(
+        parse(&[0x08, 0x01, 0x00]),
+        Err(WireError::ZeroFieldNumber { offset: 2 })
+    );
 
     for wt in [3u8, 4, 6, 7] {
         let tag = (1u8 << 3) | wt;
-        assert_eq!(parse(&[tag]), Err(WireError::InvalidWireType { offset: 0, wire_type: wt }));
+        assert_eq!(
+            parse(&[tag]),
+            Err(WireError::InvalidWireType {
+                offset: 0,
+                wire_type: wt
+            })
+        );
         assert_eq!(
             parse(&[0x08, 0x01, tag]),
-            Err(WireError::InvalidWireType { offset: 2, wire_type: wt })
+            Err(WireError::InvalidWireType {
+                offset: 2,
+                wire_type: wt
+            })
         );
     }
 
@@ -133,11 +169,17 @@ fn proto_wire_rejects_bad_tags_with_offsets() {
     assert_eq!(msg.fields, vec![varint_field(536_870_911, 1)]);
     // 536870912 недопустим
     let too_big = [0x80, 0x80, 0x80, 0x80, 0x10, 0x01];
-    assert_eq!(parse(&too_big), Err(WireError::FieldNumberTooLarge { offset: 0 }));
+    assert_eq!(
+        parse(&too_big),
+        Err(WireError::FieldNumberTooLarge { offset: 0 })
+    );
     // то же самое не в начале буфера: смещение указывает на начало тега
     let mut shifted = vec![0x08, 0x01];
     shifted.extend_from_slice(&too_big);
-    assert_eq!(parse(&shifted), Err(WireError::FieldNumberTooLarge { offset: 2 }));
+    assert_eq!(
+        parse(&shifted),
+        Err(WireError::FieldNumberTooLarge { offset: 2 })
+    );
 }
 
 // 5
@@ -145,24 +187,41 @@ fn proto_wire_rejects_bad_tags_with_offsets() {
 fn proto_wire_reports_truncation_with_exact_errors() {
     assert_eq!(parse(&[0x80]), Err(WireError::UnexpectedEof { offset: 0 }));
     assert_eq!(parse(&[0x08]), Err(WireError::UnexpectedEof { offset: 1 }));
-    assert_eq!(parse(&[0x08, 0x80]), Err(WireError::UnexpectedEof { offset: 1 }));
+    assert_eq!(
+        parse(&[0x08, 0x80]),
+        Err(WireError::UnexpectedEof { offset: 1 })
+    );
     assert_eq!(
         parse(&[0x09, 1, 2, 3, 4, 5, 6, 7]),
         Err(WireError::UnexpectedEof { offset: 1 })
     );
-    assert_eq!(parse(&[0x0D, 1, 2, 3]), Err(WireError::UnexpectedEof { offset: 1 }));
+    assert_eq!(
+        parse(&[0x0D, 1, 2, 3]),
+        Err(WireError::UnexpectedEof { offset: 1 })
+    );
     assert_eq!(parse(&[0x0A]), Err(WireError::UnexpectedEof { offset: 1 }));
-    assert_eq!(parse(&[0x0A, 0x80]), Err(WireError::UnexpectedEof { offset: 1 }));
+    assert_eq!(
+        parse(&[0x0A, 0x80]),
+        Err(WireError::UnexpectedEof { offset: 1 })
+    );
     assert_eq!(
         parse(&[0x0A, 0x05, 0x61, 0x62]),
-        Err(WireError::LengthExceedsBuffer { offset: 2, length: 5, available: 2 })
+        Err(WireError::LengthExceedsBuffer {
+            offset: 2,
+            length: 5,
+            available: 2
+        })
     );
     let mut huge = vec![0x0A];
     huge.extend_from_slice(&[0xFF; 9]);
     huge.push(0x01);
     assert_eq!(
         parse(&huge),
-        Err(WireError::LengthExceedsBuffer { offset: 11, length: u64::MAX, available: 0 })
+        Err(WireError::LengthExceedsBuffer {
+            offset: 11,
+            length: u64::MAX,
+            available: 0
+        })
     );
 }
 
@@ -178,7 +237,8 @@ fn proto_wire_every_prefix_is_ok_only_at_field_boundaries() {
                 assert_eq!(msg.fields.len(), count, "prefix {k}");
             }
             None => match result {
-                Err(WireError::UnexpectedEof { .. }) | Err(WireError::LengthExceedsBuffer { .. }) => {}
+                Err(WireError::UnexpectedEof { .. })
+                | Err(WireError::LengthExceedsBuffer { .. }) => {}
                 other => panic!("prefix {k} must fail with Eof/LengthExceeds, got {other:?}"),
             },
         }
@@ -200,7 +260,10 @@ fn proto_wire_handles_empty_zero_length_and_repeated_fields() {
     let ones: Vec<&WireField> = msg.fields_with_number(1).collect();
     assert_eq!(ones, vec![&varint_field(1, 1), &varint_field(1, 2)]);
     assert_eq!(msg.field(1), Some(&varint_field(1, 1)));
-    assert_eq!(msg.field(2).map(|f| f.value), Some(WireValue::LengthDelimited(b"a")));
+    assert_eq!(
+        msg.field(2).map(|f| f.value),
+        Some(WireValue::LengthDelimited(b"a"))
+    );
     assert_eq!(msg.field(9), None);
     assert_eq!(msg.fields_with_number(9).count(), 0);
 }
@@ -239,11 +302,20 @@ fn proto_wire_error_display_exact() {
         "field number exceeds 536870911 at offset 0"
     );
     assert_eq!(
-        WireError::InvalidWireType { offset: 3, wire_type: 6 }.to_string(),
+        WireError::InvalidWireType {
+            offset: 3,
+            wire_type: 6
+        }
+        .to_string(),
         "unsupported wire type 6 at offset 3"
     );
     assert_eq!(
-        WireError::LengthExceedsBuffer { offset: 2, length: 5, available: 2 }.to_string(),
+        WireError::LengthExceedsBuffer {
+            offset: 2,
+            length: 5,
+            available: 2
+        }
+        .to_string(),
         "length-delimited payload of 5 bytes exceeds remaining 2 bytes at offset 2"
     );
     assert_eq!(
@@ -266,9 +338,15 @@ fn proto_wire_as_str_and_as_nested() {
 
     let bad = [0x0A, 0x03, b'a', b'b', 0xFF];
     let m = parse(&bad).unwrap();
-    assert_eq!(m.fields[0].as_str(), Err(WireError::InvalidUtf8 { valid_up_to: 2 }));
+    assert_eq!(
+        m.fields[0].as_str(),
+        Err(WireError::InvalidUtf8 { valid_up_to: 2 })
+    );
     let m = parse(&[0x0A, 0x02, 0xFF, 0xFE]).unwrap();
-    assert_eq!(m.fields[0].as_str(), Err(WireError::InvalidUtf8 { valid_up_to: 0 }));
+    assert_eq!(
+        m.fields[0].as_str(),
+        Err(WireError::InvalidUtf8 { valid_up_to: 0 })
+    );
 
     // вложенное сообщение: поле 3 содержит SAMPLE целиком
     let mut outer = vec![0x1A, SAMPLE.len() as u8];
@@ -284,7 +362,10 @@ fn proto_wire_as_str_and_as_nested() {
 
     // ошибки вложенного разбора: смещение считается от начала вложенного среза
     let m = parse(&[0x0A, 0x01, 0x08]).unwrap();
-    assert_eq!(m.fields[0].as_nested(), Err(WireError::UnexpectedEof { offset: 1 }));
+    assert_eq!(
+        m.fields[0].as_nested(),
+        Err(WireError::UnexpectedEof { offset: 1 })
+    );
 }
 
 // 11
@@ -315,7 +396,10 @@ fn inspect_single(payload: &[u8]) -> DelimitedView<'_> {
 fn proto_wire_inspect_delimited_classifies_honestly() {
     // чистый текст, не разбирается как protobuf ('l' = wire type 4)
     assert_eq!(inspect_single(b"hello"), DelimitedView::CleanText("hello"));
-    assert_eq!(inspect_single(b"line1\nline2"), DelimitedView::CleanText("line1\nline2"));
+    assert_eq!(
+        inspect_single(b"line1\nline2"),
+        DelimitedView::CleanText("line1\nline2")
+    );
     // \t допустим как «непечатный, но разрешённый»
     assert_eq!(inspect_single(b"a\tb"), DelimitedView::CleanText("a\tb"));
     assert_eq!(
@@ -329,7 +413,9 @@ fn proto_wire_inspect_delimited_classifies_honestly() {
         inspect_single(b" A"),
         DelimitedView::Ambiguous {
             text: " A",
-            nested: WireMessage { fields: vec![varint_field(4, 65)] },
+            nested: WireMessage {
+                fields: vec![varint_field(4, 65)]
+            },
         }
     );
     // не текст (0x08, 0x96), но валидное сообщение
@@ -338,7 +424,10 @@ fn proto_wire_inspect_delimited_classifies_honestly() {
         DelimitedView::Nested(WireMessage::parse(&SAMPLE[..12]).unwrap())
     );
     // бинарный шум
-    assert_eq!(inspect_single(&[0xFF, 0xFE]), DelimitedView::Binary(&[0xFF, 0xFE]));
+    assert_eq!(
+        inspect_single(&[0xFF, 0xFE]),
+        DelimitedView::Binary(&[0xFF, 0xFE])
+    );
     // валидный UTF-8, но с управляющим символом и не сообщение: бинарный
     assert_eq!(inspect_single(b"a\x00"), DelimitedView::Binary(b"a\x00"));
     assert_eq!(inspect_single(b"a\x7f"), DelimitedView::Binary(b"a\x7f"));
@@ -394,7 +483,9 @@ fn proto_wire_parses_every_real_payload_and_matches_step_columns() {
         let mut payload_count = 0usize;
         let mut field_count = 0usize;
         for step in &data.steps {
-            let Some(payload) = step.step_payload.as_deref() else { continue };
+            let Some(payload) = step.step_payload.as_deref() else {
+                continue;
+            };
             payload_count += 1;
             let msg = WireMessage::parse(payload)
                 .unwrap_or_else(|e| panic!("{name} idx {}: {e}", step.idx));
@@ -412,7 +503,11 @@ fn proto_wire_parses_every_real_payload_and_matches_step_columns() {
                 step.idx
             );
         }
-        assert_eq!((payload_count, field_count), (payloads, total_fields), "{name}");
+        assert_eq!(
+            (payload_count, field_count),
+            (payloads, total_fields),
+            "{name}"
+        );
     }
 }
 
@@ -432,8 +527,14 @@ fn proto_wire_real_top_level_shape_of_known_steps() {
         .expect("read fixture");
     type ExpectedField = (u32, char, u64);
     let expected: Vec<(usize, Vec<ExpectedField>)> = vec![
-        (0, vec![(1, 'V', 14), (4, 'V', 3), (5, 'L', 152), (19, 'L', 4431)]),
-        (1, vec![(1, 'V', 15), (4, 'V', 3), (5, 'L', 352), (20, 'L', 8556)]),
+        (
+            0,
+            vec![(1, 'V', 14), (4, 'V', 3), (5, 'L', 152), (19, 'L', 4431)],
+        ),
+        (
+            1,
+            vec![(1, 'V', 15), (4, 'V', 3), (5, 'L', 352), (20, 'L', 8556)],
+        ),
         (
             17,
             vec![
@@ -457,7 +558,10 @@ fn proto_wire_real_top_level_shape_of_known_steps() {
                 (140, 'L', 1410),
             ],
         ),
-        (102, vec![(1, 'V', 15), (4, 'V', 3), (5, 'L', 356), (20, 'L', 29335)]),
+        (
+            102,
+            vec![(1, 'V', 15), (4, 'V', 3), (5, 'L', 356), (20, 'L', 29335)],
+        ),
     ];
     for (idx, want) in expected {
         let step = &data.steps[idx];
@@ -472,9 +576,21 @@ fn proto_wire_real_top_level_shape_of_known_steps() {
             Some(WireValue::LengthDelimited(b)) => Some(b.to_vec()),
             _ => None,
         };
-        assert_eq!(blob(5), step.metadata, "idx {idx}: field 5 == metadata column");
-        assert_eq!(blob(133), step.permissions, "idx {idx}: field 133 == permissions column");
-        assert_eq!(blob(31), step.error_details, "idx {idx}: field 31 == error_details column");
+        assert_eq!(
+            blob(5),
+            step.metadata,
+            "idx {idx}: field 5 == metadata column"
+        );
+        assert_eq!(
+            blob(133),
+            step.permissions,
+            "idx {idx}: field 133 == permissions column"
+        );
+        assert_eq!(
+            blob(31),
+            step.error_details,
+            "idx {idx}: field 31 == error_details column"
+        );
     }
 }
 
@@ -525,9 +641,14 @@ fn proto_wire_real_nested_navigation_on_tool_result_step() {
     );
 
     // честная классификация: .140 - вложенное сообщение, а не текст
-    assert!(matches!(f140.inspect_delimited(), Ok(DelimitedView::Nested(_))));
+    assert!(matches!(
+        f140.inspect_delimited(),
+        Ok(DelimitedView::Nested(_))
+    ));
     assert_eq!(
         m140_2.field(1).unwrap().inspect_delimited(),
-        Ok(DelimitedView::CleanText("Error searching libraries: TypeError: fetch failed"))
+        Ok(DelimitedView::CleanText(
+            "Error searching libraries: TypeError: fetch failed"
+        ))
     );
 }

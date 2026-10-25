@@ -1,7 +1,9 @@
 use std::collections::HashMap;
 use std::fmt;
 
-use crate::domain::{DecodedStep, FileReadRange, RawStepRow, StepType, ToolCallInfo, ToolResultInfo};
+use crate::domain::{
+    DecodedStep, FileReadRange, RawStepRow, StepType, ToolCallInfo, ToolResultInfo,
+};
 use crate::engine::proto_wire::{WireError, WireField, WireMessage};
 
 #[derive(Debug, Clone, PartialEq)]
@@ -319,13 +321,12 @@ fn parse_arguments_json(
     step_idx: i64,
     call_id: &str,
 ) -> Result<serde_json::Map<String, serde_json::Value>, StepDecoderError> {
-    let value: serde_json::Value = serde_json::from_str(raw_args).map_err(|err| {
-        StepDecoderError::InvalidArgumentsJson {
+    let value: serde_json::Value =
+        serde_json::from_str(raw_args).map_err(|err| StepDecoderError::InvalidArgumentsJson {
             step_idx,
             call_id: call_id.to_string(),
             detail: err.to_string(),
-        }
-    })?;
+        })?;
     match value {
         serde_json::Value::Object(map) => Ok(map),
         _ => Err(StepDecoderError::ArgumentsNotJsonObject {
@@ -361,7 +362,11 @@ pub fn decode_tool_calls(steps: &[RawStepRow]) -> Result<Vec<DecodedToolCall>, S
             let payload = require_payload(step)?;
             let top = parse_top(payload, step.idx)?;
             let Some(field_20) = top.field(20) else {
-                return Err(StepDecoderError::MissingField { step_idx: step.idx, context: "step_payload", field_number: 20 });
+                return Err(StepDecoderError::MissingField {
+                    step_idx: step.idx,
+                    context: "step_payload",
+                    field_number: 20,
+                });
             };
             let msg_20 = parse_nested(field_20, step.idx, ".20")?;
 
@@ -410,7 +415,10 @@ pub fn decode_tool_calls(steps: &[RawStepRow]) -> Result<Vec<DecodedToolCall>, S
             let parsed = parse_call_message(field_4, step.idx, ".5.4")?;
 
             let Some(&pos) = call_pos_by_id.get(&parsed.call_id) else {
-                return Err(StepDecoderError::OrphanResult { result_step_idx: step.idx, call_id: parsed.call_id });
+                return Err(StepDecoderError::OrphanResult {
+                    result_step_idx: step.idx,
+                    call_id: parsed.call_id,
+                });
             };
 
             let entry = &mut decoded_calls[pos];
@@ -513,7 +521,10 @@ pub fn parse_run_command_exit(
         return Ok(CommandExitStatus::MissingExitCode);
     }
     let after_leading_nl = &text[1..];
-    let first_line = after_leading_nl.split('\n').next().unwrap_or(after_leading_nl);
+    let first_line = after_leading_nl
+        .split('\n')
+        .next()
+        .unwrap_or(after_leading_nl);
     let after_prefix = &first_line[EXIT_PREFIX.len() - 1..];
     let bad_exit = || StepDecoderError::InvalidExitCode {
         step_idx,

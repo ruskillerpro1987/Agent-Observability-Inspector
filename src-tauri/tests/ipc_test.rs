@@ -1,5 +1,7 @@
 use antigravity_inspector_lib::domain::DomainError;
-use antigravity_inspector_lib::interfaces::ipc_commands::{get_system_status, IpcError, SystemStatus};
+use antigravity_inspector_lib::interfaces::ipc_commands::{
+    get_system_status, IpcError, SystemStatus,
+};
 use serde_json::Value;
 use std::fs;
 use std::path::{Path, PathBuf};
@@ -23,7 +25,8 @@ fn load_golden() -> Value {
 fn ipc_system_status_golden_roundtrip() {
     let golden = load_golden();
     let expected = &golden["system_status"];
-    let parsed: SystemStatus = serde_json::from_value(expected.clone()).expect("parse SystemStatus");
+    let parsed: SystemStatus =
+        serde_json::from_value(expected.clone()).expect("parse SystemStatus");
     assert_eq!(parsed.app_version, "0.1.0");
     assert_eq!(parsed.session_count, 0);
 

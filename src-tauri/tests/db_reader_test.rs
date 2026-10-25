@@ -1,10 +1,10 @@
+use rusqlite::Connection;
 use std::collections::BTreeMap;
 use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::Duration;
-use rusqlite::Connection;
 
-use antigravity_inspector_lib::domain::{TrajectoryMeta};
+use antigravity_inspector_lib::domain::TrajectoryMeta;
 use antigravity_inspector_lib::engine::db_reader::{
     read_session_db, read_session_db_with, retry_with_backoff, DbReaderError, ReadOptions,
 };
@@ -45,7 +45,10 @@ fn db_reader_reads_all_steps_in_order() {
 
     for (i, step) in data.steps.iter().enumerate() {
         assert_eq!(step.idx, i as i64, "step at {i} has idx {}", step.idx);
-        assert!(!step.has_subtrajectory, "fixture step {i} has has_subtrajectory = 0");
+        assert!(
+            !step.has_subtrajectory,
+            "fixture step {i} has has_subtrajectory = 0"
+        );
     }
 
     let mut by_type = BTreeMap::new();
@@ -141,22 +144,40 @@ fn db_reader_reads_gen_and_executor_metadata() {
         assert_eq!(row.idx, i as i64);
     }
     assert_eq!(data.gen_metadata[0].size, 1288);
-    assert_eq!(data.gen_metadata[0].data.as_ref().map(|d| d.len()), Some(1288));
+    assert_eq!(
+        data.gen_metadata[0].data.as_ref().map(|d| d.len()),
+        Some(1288)
+    );
 
     assert_eq!(data.gen_metadata[1].size, 1284);
-    assert_eq!(data.gen_metadata[1].data.as_ref().map(|d| d.len()), Some(1284));
+    assert_eq!(
+        data.gen_metadata[1].data.as_ref().map(|d| d.len()),
+        Some(1284)
+    );
 
     assert_eq!(data.gen_metadata[2].size, 1292);
-    assert_eq!(data.gen_metadata[2].data.as_ref().map(|d| d.len()), Some(1292));
+    assert_eq!(
+        data.gen_metadata[2].data.as_ref().map(|d| d.len()),
+        Some(1292)
+    );
 
     assert_eq!(data.gen_metadata[22].size, 493218);
-    assert_eq!(data.gen_metadata[22].data.as_ref().map(|d| d.len()), Some(493218));
+    assert_eq!(
+        data.gen_metadata[22].data.as_ref().map(|d| d.len()),
+        Some(493218)
+    );
 
     assert_eq!(data.executor_metadata.len(), 2);
     assert_eq!(data.executor_metadata[0].idx, 0);
-    assert_eq!(data.executor_metadata[0].data.as_ref().map(|d| d.len()), Some(57687));
+    assert_eq!(
+        data.executor_metadata[0].data.as_ref().map(|d| d.len()),
+        Some(57687)
+    );
     assert_eq!(data.executor_metadata[1].idx, 1);
-    assert_eq!(data.executor_metadata[1].data.as_ref().map(|d| d.len()), Some(57687));
+    assert_eq!(
+        data.executor_metadata[1].data.as_ref().map(|d| d.len()),
+        Some(57687)
+    );
 }
 
 // 5. db_reader_reads_every_fixture
@@ -221,10 +242,27 @@ fn db_reader_reads_every_fixture() {
         let data = read_session_db(&p).unwrap_or_else(|e| panic!("failed on {}: {e}", case.name));
         assert_eq!(data.steps.len(), case.steps, "steps on {}", case.name);
         assert_eq!(data.gen_metadata.len(), case.gen, "gen on {}", case.name);
-        assert_eq!(data.executor_metadata.len(), case.exec, "exec on {}", case.name);
-        assert_eq!(data.trajectory_meta.trajectory_id, case.trajectory_id, "traj on {}", case.name);
-        assert_eq!(data.trajectory_meta.cascade_id, case.name, "cascade on {}", case.name);
-        assert_eq!(data.trajectory_meta.trajectory_type, 4, "type on {}", case.name);
+        assert_eq!(
+            data.executor_metadata.len(),
+            case.exec,
+            "exec on {}",
+            case.name
+        );
+        assert_eq!(
+            data.trajectory_meta.trajectory_id, case.trajectory_id,
+            "traj on {}",
+            case.name
+        );
+        assert_eq!(
+            data.trajectory_meta.cascade_id, case.name,
+            "cascade on {}",
+            case.name
+        );
+        assert_eq!(
+            data.trajectory_meta.trajectory_type, 4,
+            "type on {}",
+            case.name
+        );
         assert_eq!(data.trajectory_meta.source, 1, "source on {}", case.name);
     }
 }
@@ -234,13 +272,19 @@ fn db_reader_reads_every_fixture() {
 fn db_reader_does_not_modify_fixture() {
     let path = root_fixture_path();
     let bytes_before = fs::read(&path).expect("read before");
-    let mtime_before = fs::metadata(&path).expect("metadata before").modified().expect("mtime before");
+    let mtime_before = fs::metadata(&path)
+        .expect("metadata before")
+        .modified()
+        .expect("mtime before");
     assert_eq!(bytes_before.len(), 2097152);
 
     let _data = read_session_db(&path).expect("read_session_db failed");
 
     let bytes_after = fs::read(&path).expect("read after");
-    let mtime_after = fs::metadata(&path).expect("metadata after").modified().expect("mtime after");
+    let mtime_after = fs::metadata(&path)
+        .expect("metadata after")
+        .modified()
+        .expect("mtime after");
 
     assert_eq!(bytes_before, bytes_after);
     assert_eq!(mtime_before, mtime_after);
@@ -265,7 +309,10 @@ fn db_reader_leaves_no_sidecar_files() {
         v
     };
     let before = list(&dir);
-    assert_eq!(before, vec!["7363ff4a-5f34-40b5-85c8-0b899c254816.db".to_string()]);
+    assert_eq!(
+        before,
+        vec!["7363ff4a-5f34-40b5-85c8-0b899c254816.db".to_string()]
+    );
 
     let data = read_session_db(&copy).expect("read_session_db failed");
     assert_eq!(data.steps.len(), 103);
@@ -277,7 +324,8 @@ fn db_reader_leaves_no_sidecar_files() {
 // 8. db_reader_cleans_up_snapshot_dir
 #[test]
 fn db_reader_cleans_up_snapshot_dir() {
-    let temp_root = std::env::temp_dir().join(format!("test-snapshot-clean-{}", std::process::id()));
+    let temp_root =
+        std::env::temp_dir().join(format!("test-snapshot-clean-{}", std::process::id()));
     let _ = fs::remove_dir_all(&temp_root);
     fs::create_dir_all(&temp_root).expect("create_dir_all temp_root");
 
@@ -307,11 +355,8 @@ fn db_reader_cleans_up_snapshot_dir() {
         [],
     )
     .unwrap();
-    conn.execute(
-        "INSERT INTO trajectory_meta VALUES ('t', 'c', 4, 1);",
-        [],
-    )
-    .unwrap();
+    conn.execute("INSERT INTO trajectory_meta VALUES ('t', 'c', 4, 1);", [])
+        .unwrap();
     drop(conn);
 
     let res_err = read_session_db_with(&schema_err_db, &opts);
@@ -339,12 +384,14 @@ fn db_reader_reads_uncheckpointed_wal_data() {
     fs::copy(root_fixture_path(), &db_copy).expect("copy root fixture");
 
     let writer = Connection::open(&db_copy).expect("open writer");
-    writer.execute_batch(
-        "PRAGMA journal_mode=WAL;
+    writer
+        .execute_batch(
+            "PRAGMA journal_mode=WAL;
          PRAGMA wal_autocheckpoint=0;
          INSERT INTO steps (idx, step_type, status, has_subtrajectory, step_payload, step_format)
-         VALUES (103, 14, 3, 1, X'0A', 0);"
-    ).expect("execute batch in WAL");
+         VALUES (103, 14, 3, 1, X'0A', 0);",
+        )
+        .expect("execute batch in WAL");
 
     let mut wal_path_os = db_copy.as_os_str().to_os_string();
     wal_path_os.push("-wal");
@@ -522,31 +569,46 @@ fn db_reader_error_display_exact() {
         path: "/path/to/db".to_string(),
         detail: "bad header".to_string(),
     };
-    assert_eq!(e2.to_string(), "not a SQLite database: /path/to/db: bad header");
+    assert_eq!(
+        e2.to_string(),
+        "not a SQLite database: /path/to/db: bad header"
+    );
 
     let e3 = DbReaderError::Sqlite {
         path: "/path/to/db".to_string(),
         detail: "disk I/O error".to_string(),
     };
-    assert_eq!(e3.to_string(), "SQLite error while reading /path/to/db: disk I/O error");
+    assert_eq!(
+        e3.to_string(),
+        "SQLite error while reading /path/to/db: disk I/O error"
+    );
 
     let e4 = DbReaderError::Io {
         path: "/path/to/db".to_string(),
         detail: "permission denied".to_string(),
     };
-    assert_eq!(e4.to_string(), "I/O error while reading /path/to/db: permission denied");
+    assert_eq!(
+        e4.to_string(),
+        "I/O error while reading /path/to/db: permission denied"
+    );
 
     let e5 = DbReaderError::Schema {
         path: "/path/to/db".to_string(),
         detail: "missing column idx".to_string(),
     };
-    assert_eq!(e5.to_string(), "unexpected database schema in /path/to/db: missing column idx");
+    assert_eq!(
+        e5.to_string(),
+        "unexpected database schema in /path/to/db: missing column idx"
+    );
 
     let e6 = DbReaderError::LockTimeout {
         path: "/path/to/db".to_string(),
         attempts: 5,
     };
-    assert_eq!(e6.to_string(), "database /path/to/db stayed locked after 5 attempts");
+    assert_eq!(
+        e6.to_string(),
+        "database /path/to/db stayed locked after 5 attempts"
+    );
 }
 
 // 17. db_reader_errors_on_wrong_trajectory_meta_rows
@@ -567,7 +629,8 @@ fn db_reader_errors_on_wrong_trajectory_meta_rows() {
         )
         .unwrap();
         for r in rows {
-            conn.execute(&format!("INSERT INTO trajectory_meta VALUES {r};"), []).unwrap();
+            conn.execute(&format!("INSERT INTO trajectory_meta VALUES {r};"), [])
+                .unwrap();
         }
         path
     };

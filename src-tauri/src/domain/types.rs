@@ -1,5 +1,5 @@
-use serde::{Deserialize, Serialize};
 use crate::domain::errors::DomainError;
+use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct TrajectoryMeta {

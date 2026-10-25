@@ -9,8 +9,8 @@ use antigravity_inspector_lib::engine::db_reader::DbReaderError;
 use antigravity_inspector_lib::engine::discovery::DiscoveryError;
 use antigravity_inspector_lib::interfaces::ipc_commands::IpcError;
 use antigravity_inspector_lib::interfaces::session_ipc::{
-    default_roots, discovery_error_code, list_sessions_from_roots, load_session_details_from_roots, resolve_roots,
-    SessionDetailsDto, SessionListDto,
+    default_roots, discovery_error_code, list_sessions_from_roots, load_session_details_from_roots,
+    resolve_roots, SessionDetailsDto, SessionListDto,
 };
 use serde_json::{json, Value};
 
@@ -24,12 +24,17 @@ const SUBS: [&str; 5] = [
 ];
 
 fn fixtures() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("tests").join("fixtures")
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("tests")
+        .join("fixtures")
 }
 
 fn read_json(rel: &str) -> Value {
-    serde_json::from_str(&fs::read_to_string(fixtures().join(rel)).unwrap_or_else(|e| panic!("{rel}: {e}")))
-        .unwrap_or_else(|e| panic!("{rel}: {e}"))
+    serde_json::from_str(
+        &fs::read_to_string(fixtures().join(rel)).unwrap_or_else(|e| panic!("{rel}: {e}")),
+    )
+    .unwrap_or_else(|e| panic!("{rel}: {e}"))
 }
 
 // ---------- временные каталоги и синтетические данные ----------
@@ -41,7 +46,8 @@ struct TempDir(PathBuf);
 impl TempDir {
     fn new(tag: &str) -> Self {
         let n = COUNTER.fetch_add(1, Ordering::SeqCst);
-        let dir = std::env::temp_dir().join(format!("agi_ipc_test_{}_{}_{}", std::process::id(), tag, n));
+        let dir =
+            std::env::temp_dir().join(format!("agi_ipc_test_{}_{}_{}", std::process::id(), tag, n));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("mkdir");
         TempDir(dir)
@@ -58,7 +64,12 @@ impl TempDir {
         p
     }
     fn subagents(&self, parent: &str) -> PathBuf {
-        let p = self.0.join("brain").join(parent).join(".system_generated").join("subagents");
+        let p = self
+            .0
+            .join("brain")
+            .join(parent)
+            .join(".system_generated")
+            .join("subagents");
         fs::create_dir_all(&p).unwrap();
         p
     }
@@ -87,7 +98,12 @@ fn blob_with_parent(parent: Option<&str>) -> Vec<u8> {
 
 /// Полная синтетическая база: все таблицы, которые читает read_session_db, + blob.
 /// steps: (idx, step_type, step_payload).
-fn make_full_db(path: &Path, meta_cascade_id: &str, blob: &[u8], steps: &[(i64, i64, Option<Vec<u8>>)]) {
+fn make_full_db(
+    path: &Path,
+    meta_cascade_id: &str,
+    blob: &[u8],
+    steps: &[(i64, i64, Option<Vec<u8>>)],
+) {
     let _ = fs::remove_file(path);
     let c = rusqlite::Connection::open(path).unwrap();
     c.execute_batch(
@@ -103,7 +119,11 @@ fn make_full_db(path: &Path, meta_cascade_id: &str, blob: &[u8], steps: &[(i64, 
         rusqlite::params![format!("traj-{meta_cascade_id}"), meta_cascade_id],
     )
     .unwrap();
-    c.execute("INSERT INTO trajectory_metadata_blob VALUES ('main', ?1)", rusqlite::params![blob]).unwrap();
+    c.execute(
+        "INSERT INTO trajectory_metadata_blob VALUES ('main', ?1)",
+        rusqlite::params![blob],
+    )
+    .unwrap();
     for (idx, ty, payload) in steps {
         c.execute(
             "INSERT INTO steps VALUES (?1, ?2, 3, 0, NULL, NULL, NULL, NULL, NULL, ?3, 1)",
@@ -114,7 +134,12 @@ fn make_full_db(path: &Path, meta_cascade_id: &str, blob: &[u8], steps: &[(i64, 
 }
 
 fn add_session(root: &TempDir, id: &str, parent: Option<&str>) {
-    make_full_db(&root.conv().join(format!("{id}.db")), id, &blob_with_parent(parent), &[]);
+    make_full_db(
+        &root.conv().join(format!("{id}.db")),
+        id,
+        &blob_with_parent(parent),
+        &[],
+    );
 }
 
 fn descriptor_json(id: &str, state: &str, spawn: i64) -> String {
@@ -124,18 +149,28 @@ fn descriptor_json(id: &str, state: &str, spawn: i64) -> String {
 }
 
 fn add_descriptor(root: &TempDir, parent: &str, child: &str, state: &str, spawn: i64) {
-    fs::write(root.subagents(parent).join(format!("{child}.json")), descriptor_json(child, state, spawn)).unwrap();
+    fs::write(
+        root.subagents(parent).join(format!("{child}.json")),
+        descriptor_json(child, state, spawn),
+    )
+    .unwrap();
 }
 
 /// Реальные 6 фикстур: .db → <root>/conversations, дескрипторы → brain/<родитель>/.system_generated/subagents.
 fn real_root() -> TempDir {
     let root = TempDir::new("real");
     for id in std::iter::once(PARENT).chain(SUBS.iter().copied()) {
-        fs::copy(fixtures().join("antigravity").join(format!("{id}.db")), root.conv().join(format!("{id}.db"))).unwrap();
+        fs::copy(
+            fixtures().join("antigravity").join(format!("{id}.db")),
+            root.conv().join(format!("{id}.db")),
+        )
+        .unwrap();
     }
     for id in SUBS {
         fs::copy(
-            fixtures().join("discovery_descriptors").join(format!("{id}.json")),
+            fixtures()
+                .join("discovery_descriptors")
+                .join(format!("{id}.json")),
             root.subagents(PARENT).join(format!("{id}.json")),
         )
         .unwrap();
@@ -176,7 +211,12 @@ fn list_real_six_sessions_matches_golden() {
     for s in actual["sessions"].as_array_mut().unwrap() {
         let id = s["cascade_id"].as_str().unwrap().to_string();
         let md = fs::metadata(root.path().join("conversations").join(format!("{id}.db"))).unwrap();
-        let ms = md.modified().unwrap().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64;
+        let ms = md
+            .modified()
+            .unwrap()
+            .duration_since(std::time::UNIX_EPOCH)
+            .unwrap()
+            .as_millis() as i64;
         assert_eq!(s["db_modified_unix_ms"].as_i64(), Some(ms), "{id} mtime");
         s["db_modified_unix_ms"] = Value::Null;
     }
@@ -205,10 +245,22 @@ fn list_json_shape_has_all_keys_even_when_null() {
             "trajectory_id"
         ]
     );
-    let sub = v["sessions"].as_array().unwrap().iter().find(|s| !s["subagent"].is_null()).unwrap();
+    let sub = v["sessions"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .find(|s| !s["subagent"].is_null())
+        .unwrap();
     assert_eq!(
         keys(&sub["subagent"]),
-        vec!["role", "spawn_step_index", "state", "state_raw", "type_name", "workspace_uris"]
+        vec![
+            "role",
+            "spawn_step_index",
+            "state",
+            "state_raw",
+            "type_name",
+            "workspace_uris"
+        ]
     );
 }
 
@@ -218,7 +270,11 @@ fn list_is_sorted_by_cascade_id() {
     for id in ["m", "b", "z", "a"] {
         add_session(&r, id, None);
     }
-    let ids: Vec<String> = list_ok(&r.roots()).sessions.into_iter().map(|s| s.cascade_id).collect();
+    let ids: Vec<String> = list_ok(&r.roots())
+        .sessions
+        .into_iter()
+        .map(|s| s.cascade_id)
+        .collect();
     assert_eq!(ids, vec!["a", "b", "m", "z"]);
 }
 
@@ -244,13 +300,24 @@ fn list_descriptor_only_session_has_no_database() {
     add_session(&r, "p", None);
     add_descriptor(&r, "p", "ghost", "SUBAGENT_STATE_ALIVE", 7);
     let dto = list_ok(&r.roots());
-    let g = dto.sessions.iter().find(|s| s.cascade_id == "ghost").unwrap();
+    let g = dto
+        .sessions
+        .iter()
+        .find(|s| s.cascade_id == "ghost")
+        .unwrap();
     assert!(!g.has_database);
     assert_eq!(g.db_size_bytes, None);
     assert_eq!(g.db_modified_unix_ms, None);
     assert_eq!(g.parent_cascade_id.as_deref(), Some("p"));
     assert_eq!(g.subagent.as_ref().unwrap().spawn_step_index, 7);
-    assert_eq!(dto.sessions.iter().find(|s| s.cascade_id == "p").unwrap().child_ids, vec!["ghost"]);
+    assert_eq!(
+        dto.sessions
+            .iter()
+            .find(|s| s.cascade_id == "p")
+            .unwrap()
+            .child_ids,
+        vec!["ghost"]
+    );
 }
 
 #[test]
@@ -261,9 +328,20 @@ fn list_unknown_subagent_state_keeps_raw_text() {
     add_descriptor(&r, "p", "c2", "SUBAGENT_STATE_KILLED", 1);
     add_descriptor(&r, "p", "c3", "SUBAGENT_STATE_ALIVE", 2);
     let dto = list_ok(&r.roots());
-    let get = |id: &str| dto.sessions.iter().find(|s| s.cascade_id == id).unwrap().subagent.clone().unwrap();
+    let get = |id: &str| {
+        dto.sessions
+            .iter()
+            .find(|s| s.cascade_id == id)
+            .unwrap()
+            .subagent
+            .clone()
+            .unwrap()
+    };
     let c1 = get("c1");
-    assert_eq!((c1.state.as_str(), c1.state_raw.as_deref()), ("unknown", Some("SUBAGENT_STATE_PAUSED")));
+    assert_eq!(
+        (c1.state.as_str(), c1.state_raw.as_deref()),
+        ("unknown", Some("SUBAGENT_STATE_PAUSED"))
+    );
     let c2 = get("c2");
     assert_eq!((c2.state.as_str(), c2.state_raw), ("killed", None));
     let c3 = get("c3");
@@ -276,7 +354,11 @@ fn list_orphan_is_root_with_parent_missing() {
     add_session(&r, "child", None);
     add_descriptor(&r, "lost-parent", "child", "SUBAGENT_STATE_ALIVE", 3);
     let dto = list_ok(&r.roots());
-    let c = dto.sessions.iter().find(|s| s.cascade_id == "child").unwrap();
+    let c = dto
+        .sessions
+        .iter()
+        .find(|s| s.cascade_id == "child")
+        .unwrap();
     assert_eq!(c.parent_cascade_id.as_deref(), Some("lost-parent"));
     assert!(c.parent_missing);
     assert!(dto.root_ids.contains(&"child".to_string()));
@@ -294,7 +376,11 @@ fn list_reports_invalid_descriptor_as_problem_and_keeps_the_rest() {
     let p = &dto.problems[0];
     assert_eq!(p.code, "invalid_descriptor");
     assert_eq!(p.path, bad.display().to_string());
-    assert!(p.message.starts_with("invalid subagent descriptor "), "{}", p.message);
+    assert!(
+        p.message.starts_with("invalid subagent descriptor "),
+        "{}",
+        p.message
+    );
     assert!(dto.sessions.iter().any(|s| s.cascade_id == "ok1"));
     assert!(!dto.sessions.iter().any(|s| s.cascade_id == "bad"));
 }
@@ -311,7 +397,10 @@ fn list_missing_root_is_typed_error() {
     let _ = fs::remove_dir_all(&missing);
     let e = list_err(std::slice::from_ref(&missing));
     assert_eq!(e.code.as_deref(), Some("root_not_found"));
-    assert_eq!(e.message, format!("discovery root not found: {}", missing.display()));
+    assert_eq!(
+        e.message,
+        format!("discovery root not found: {}", missing.display())
+    );
 }
 
 #[test]
@@ -340,33 +429,74 @@ fn list_structural_errors_keep_code_and_discovery_text() {
     add_descriptor(&c, "b", "a", "SUBAGENT_STATE_ALIVE", 0);
     let e = list_err(&c.roots());
     assert_eq!(e.code.as_deref(), Some("cycle_detected"));
-    assert_eq!(e.message, DiscoveryError::CycleDetected { cycle: vec!["a".to_string(), "b".to_string()] }.to_string());
+    assert_eq!(
+        e.message,
+        DiscoveryError::CycleDetected {
+            cycle: vec!["a".to_string(), "b".to_string()]
+        }
+        .to_string()
+    );
 }
 
 #[test]
 fn discovery_error_codes_are_stable_for_every_variant() {
     let s = |x: &str| x.to_string();
     let cases: Vec<(DiscoveryError, &str)> = vec![
-        (DiscoveryError::RootNotFound { path: s("p") }, "root_not_found"),
-        (DiscoveryError::Io { path: s("p"), detail: s("d") }, "io"),
         (
-            DiscoveryError::Db { path: s("p"), source: DbReaderError::NotFound { path: s("p") } },
+            DiscoveryError::RootNotFound { path: s("p") },
+            "root_not_found",
+        ),
+        (
+            DiscoveryError::Io {
+                path: s("p"),
+                detail: s("d"),
+            },
+            "io",
+        ),
+        (
+            DiscoveryError::Db {
+                path: s("p"),
+                source: DbReaderError::NotFound { path: s("p") },
+            },
             "db",
         ),
         (
-            DiscoveryError::DbNameMismatch { path: s("p"), file_stem: s("a"), cascade_id: s("b") },
+            DiscoveryError::DbNameMismatch {
+                path: s("p"),
+                file_stem: s("a"),
+                cascade_id: s("b"),
+            },
             "db_name_mismatch",
         ),
-        (DiscoveryError::InvalidDescriptor { path: s("p"), detail: s("d") }, "invalid_descriptor"),
         (
-            DiscoveryError::ParentMismatch { cascade_id: s("a"), db_parent: s("b"), descriptor_parent: s("c") },
+            DiscoveryError::InvalidDescriptor {
+                path: s("p"),
+                detail: s("d"),
+            },
+            "invalid_descriptor",
+        ),
+        (
+            DiscoveryError::ParentMismatch {
+                cascade_id: s("a"),
+                db_parent: s("b"),
+                descriptor_parent: s("c"),
+            },
             "parent_mismatch",
         ),
         (
-            DiscoveryError::DuplicateSession { cascade_id: s("a"), first_path: s("f"), second_path: s("g") },
+            DiscoveryError::DuplicateSession {
+                cascade_id: s("a"),
+                first_path: s("f"),
+                second_path: s("g"),
+            },
             "duplicate_session",
         ),
-        (DiscoveryError::CycleDetected { cycle: vec![s("a")] }, "cycle_detected"),
+        (
+            DiscoveryError::CycleDetected {
+                cycle: vec![s("a")],
+            },
+            "cycle_detected",
+        ),
     ];
     for (err, code) in cases {
         assert_eq!(discovery_error_code(&err), code, "{err}");
@@ -384,16 +514,28 @@ fn details_of_every_real_session_match_goldens() {
         let dto = details_ok(&root.roots(), id);
         let exp = &golden["details"][id];
         assert_eq!(dto.cascade_id, id);
-        assert_eq!(serde_json::to_value(&dto.trajectory).unwrap(), exp["trajectory"], "{id} trajectory");
+        assert_eq!(
+            serde_json::to_value(&dto.trajectory).unwrap(),
+            exp["trajectory"],
+            "{id} trajectory"
+        );
         assert_eq!(
             dto.parent_cascade_id.as_deref(),
             exp["parent_cascade_id"].as_str(),
             "{id} parent"
         );
         assert!(!dto.parent_missing, "{id}");
-        assert_eq!(dto.step_count, exp["step_count"].as_u64().unwrap(), "{id} step_count");
+        assert_eq!(
+            dto.step_count,
+            exp["step_count"].as_u64().unwrap(),
+            "{id} step_count"
+        );
         assert_eq!(dto.steps.len() as u64, dto.step_count, "{id}");
-        assert_eq!(serde_json::to_value(&dto.steps).unwrap(), steps_golden[format!("{id}.db")], "{id} steps");
+        assert_eq!(
+            serde_json::to_value(&dto.steps).unwrap(),
+            steps_golden[format!("{id}.db")],
+            "{id} steps"
+        );
     }
 }
 
@@ -403,26 +545,43 @@ fn details_json_shape_has_exact_keys() {
     let v = serde_json::to_value(details_ok(&root.roots(), SUBS[0])).unwrap();
     assert_eq!(
         keys(&v),
-        vec!["cascade_id", "parent_cascade_id", "parent_missing", "step_count", "steps", "trajectory"]
+        vec![
+            "cascade_id",
+            "parent_cascade_id",
+            "parent_missing",
+            "step_count",
+            "steps",
+            "trajectory"
+        ]
     );
-    assert_eq!(keys(&v["trajectory"]), vec!["cascade_id", "source", "trajectory_id", "trajectory_type"]);
+    assert_eq!(
+        keys(&v["trajectory"]),
+        vec!["cascade_id", "source", "trajectory_id", "trajectory_type"]
+    );
 }
 
 #[test]
 fn details_dto_roundtrips_through_json() {
     let root = real_root();
     let dto = details_ok(&root.roots(), SUBS[1]);
-    let back: SessionDetailsDto = serde_json::from_value(serde_json::to_value(&dto).unwrap()).unwrap();
+    let back: SessionDetailsDto =
+        serde_json::from_value(serde_json::to_value(&dto).unwrap()).unwrap();
     assert_eq!(back, dto);
     let list = list_ok(&root.roots());
-    let back: SessionListDto = serde_json::from_value(serde_json::to_value(&list).unwrap()).unwrap();
+    let back: SessionListDto =
+        serde_json::from_value(serde_json::to_value(&list).unwrap()).unwrap();
     assert_eq!(back, list);
 }
 
 #[test]
 fn details_unknown_session_is_typed_error_and_ids_are_never_paths() {
     let root = real_root();
-    for id in ["no-such-session", "../evil", "", "conversations/7363ff4a-5f34-40b5-85c8-0b899c254816"] {
+    for id in [
+        "no-such-session",
+        "../evil",
+        "",
+        "conversations/7363ff4a-5f34-40b5-85c8-0b899c254816",
+    ] {
         let e = details_err(&root.roots(), id);
         assert_eq!(e.code.as_deref(), Some("session_not_found"), "{id:?}");
         assert_eq!(e.message, format!("session not found: {id}"));
@@ -436,7 +595,10 @@ fn details_of_descriptor_only_session_is_typed_error() {
     add_descriptor(&r, "p", "ghost", "SUBAGENT_STATE_ALIVE", 1);
     let e = details_err(&r.roots(), "ghost");
     assert_eq!(e.code.as_deref(), Some("session_without_database"));
-    assert_eq!(e.message, "session ghost has no database (known only from a subagent descriptor)");
+    assert_eq!(
+        e.message,
+        "session ghost has no database (known only from a subagent descriptor)"
+    );
 }
 
 #[test]
@@ -451,17 +613,30 @@ fn details_of_corrupt_database_is_db_error() {
 #[test]
 fn details_detects_database_identity_mismatch() {
     let r = TempDir::new("ident");
-    make_full_db(&r.conv().join("a.db"), "other-id", &blob_with_parent(None), &[]);
+    make_full_db(
+        &r.conv().join("a.db"),
+        "other-id",
+        &blob_with_parent(None),
+        &[],
+    );
     let e = details_err(&r.roots(), "a");
     assert_eq!(e.code.as_deref(), Some("identity_mismatch"));
-    assert_eq!(e.message, "database of session a reports cascade_id other-id");
+    assert_eq!(
+        e.message,
+        "database of session a reports cascade_id other-id"
+    );
 }
 
 #[test]
 fn details_reports_step_decoder_errors_with_exact_text() {
     let r = TempDir::new("decode");
     // шаг модели (type 15) без step_payload — декодер обязан отказать
-    make_full_db(&r.conv().join("a.db"), "a", &blob_with_parent(None), &[(0, 15, None)]);
+    make_full_db(
+        &r.conv().join("a.db"),
+        "a",
+        &blob_with_parent(None),
+        &[(0, 15, None)],
+    );
     let e = details_err(&r.roots(), "a");
     assert_eq!(e.code.as_deref(), Some("step_decode"));
     assert_eq!(e.message, "step 0 (type 15) is missing step_payload");
@@ -481,8 +656,14 @@ fn details_works_across_multiple_roots_and_keeps_unknown_step_types() {
     let roots = vec![a.path().to_path_buf(), b.path().to_path_buf()];
     let dto = details_ok(&roots, "second");
     assert_eq!(dto.step_count, 2);
-    assert_eq!(dto.steps.iter().map(|s| s.idx).collect::<Vec<_>>(), vec![0, 1]);
-    assert_eq!(serde_json::to_value(&dto.steps[0].step_type).unwrap(), json!({"Unknown": 999}));
+    assert_eq!(
+        dto.steps.iter().map(|s| s.idx).collect::<Vec<_>>(),
+        vec![0, 1]
+    );
+    assert_eq!(
+        serde_json::to_value(&dto.steps[0].step_type).unwrap(),
+        json!({"Unknown": 999})
+    );
     assert_eq!(dto.trajectory.cascade_id, "second");
     // в быстром режиме родитель из базы неизвестен, дескриптора нет → None
     assert_eq!(dto.parent_cascade_id, None);
@@ -491,7 +672,12 @@ fn details_works_across_multiple_roots_and_keeps_unknown_step_types() {
 #[test]
 fn details_marks_orphan_with_parent_missing() {
     let r = TempDir::new("orphan2");
-    make_full_db(&r.conv().join("child.db"), "child", &blob_with_parent(None), &[]);
+    make_full_db(
+        &r.conv().join("child.db"),
+        "child",
+        &blob_with_parent(None),
+        &[],
+    );
     add_descriptor(&r, "lost", "child", "SUBAGENT_STATE_ALIVE", 0);
     let dto = details_ok(&r.roots(), "child");
     assert_eq!(dto.parent_cascade_id.as_deref(), Some("lost"));
@@ -506,16 +692,26 @@ fn details_propagates_discovery_errors() {
     let _ = fs::remove_dir_all(&missing);
     let e = details_err(std::slice::from_ref(&missing), "x");
     assert_eq!(e.code.as_deref(), Some("root_not_found"));
-    assert_eq!(e.message, format!("discovery root not found: {}", missing.display()));
+    assert_eq!(
+        e.message,
+        format!("discovery root not found: {}", missing.display())
+    );
 }
 
 // ---------- корни ----------
 
 #[test]
 fn resolve_roots_uses_explicit_roots_in_order_and_ignores_home() {
-    let got = resolve_roots(Some(vec!["b".to_string(), "a".to_string()]), Some(PathBuf::from("home"))).unwrap();
+    let got = resolve_roots(
+        Some(vec!["b".to_string(), "a".to_string()]),
+        Some(PathBuf::from("home")),
+    )
+    .unwrap();
     assert_eq!(got, vec![PathBuf::from("b"), PathBuf::from("a")]);
-    assert_eq!(resolve_roots(Some(vec![]), None).unwrap(), Vec::<PathBuf>::new());
+    assert_eq!(
+        resolve_roots(Some(vec![]), None).unwrap(),
+        Vec::<PathBuf>::new()
+    );
 }
 
 #[test]
@@ -529,10 +725,19 @@ fn resolve_roots_defaults_to_gemini_antigravity_under_home() {
 #[test]
 fn resolve_roots_errors_are_typed() {
     let e = resolve_roots(None, None).unwrap_err();
-    assert_eq!((e.code.as_deref(), e.message.as_str()), (Some("home_unavailable"), "cannot determine home directory"));
-    for bad in [vec!["".to_string()], vec!["ok".to_string(), "  ".to_string()]] {
+    assert_eq!(
+        (e.code.as_deref(), e.message.as_str()),
+        (Some("home_unavailable"), "cannot determine home directory")
+    );
+    for bad in [
+        vec!["".to_string()],
+        vec!["ok".to_string(), "  ".to_string()],
+    ] {
         let e = resolve_roots(Some(bad), Some(PathBuf::from("h"))).unwrap_err();
-        assert_eq!((e.code.as_deref(), e.message.as_str()), (Some("invalid_roots"), "root path must not be empty"));
+        assert_eq!(
+            (e.code.as_deref(), e.message.as_str()),
+            (Some("invalid_roots"), "root path must not be empty")
+        );
     }
 }
 
@@ -542,11 +747,18 @@ fn resolve_roots_errors_are_typed() {
 fn ipc_error_code_is_optional_and_backward_compatible() {
     let old: IpcError = serde_json::from_value(json!({"message": "boom"})).unwrap();
     assert_eq!(old.code, None);
-    assert_eq!(serde_json::to_value(&old).unwrap(), json!({"message": "boom"}));
+    assert_eq!(
+        serde_json::to_value(&old).unwrap(),
+        json!({"message": "boom"})
+    );
     let coded = IpcError::new("x_code", "text");
     assert_eq!(coded.code.as_deref(), Some("x_code"));
     assert_eq!(coded.message, "text");
-    assert_eq!(serde_json::to_value(&coded).unwrap(), json!({"message": "text", "code": "x_code"}));
-    let back: IpcError = serde_json::from_value(json!({"message": "text", "code": "x_code"})).unwrap();
+    assert_eq!(
+        serde_json::to_value(&coded).unwrap(),
+        json!({"message": "text", "code": "x_code"})
+    );
+    let back: IpcError =
+        serde_json::from_value(json!({"message": "text", "code": "x_code"})).unwrap();
     assert_eq!(back, coded);
 }

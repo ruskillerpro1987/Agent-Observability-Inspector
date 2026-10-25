@@ -242,11 +242,11 @@ impl<'a> WireMessage<'a> {
 impl<'a> WireField<'a> {
     pub fn as_str(&self) -> Result<&'a str, WireError> {
         match self.value {
-            WireValue::LengthDelimited(bytes) => std::str::from_utf8(bytes).map_err(|e| {
-                WireError::InvalidUtf8 {
+            WireValue::LengthDelimited(bytes) => {
+                std::str::from_utf8(bytes).map_err(|e| WireError::InvalidUtf8 {
                     valid_up_to: e.valid_up_to(),
-                }
-            }),
+                })
+            }
             _ => Err(WireError::NotLengthDelimited {
                 wire_type: self.wire_type as u8,
             }),
@@ -273,7 +273,11 @@ impl<'a> WireField<'a> {
         };
 
         let clean_text = match std::str::from_utf8(bytes) {
-            Ok(s) if !s.chars().any(|c| c.is_control() && c != '\n' && c != '\r' && c != '\t') => {
+            Ok(s)
+                if !s
+                    .chars()
+                    .any(|c| c.is_control() && c != '\n' && c != '\r' && c != '\t') =>
+            {
                 Some(s)
             }
             _ => None,

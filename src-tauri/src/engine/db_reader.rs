@@ -1,11 +1,9 @@
+use rusqlite::{Connection, OpenFlags};
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::time::Duration;
-use rusqlite::{Connection, OpenFlags};
 
-use crate::domain::{
-    RawExecutorMetadataRow, RawGenMetadataRow, RawStepRow, TrajectoryMeta,
-};
+use crate::domain::{RawExecutorMetadataRow, RawGenMetadataRow, RawStepRow, TrajectoryMeta};
 
 static SNAPSHOT_COUNTER: AtomicU64 = AtomicU64::new(0);
 
@@ -54,7 +52,9 @@ impl std::fmt::Display for DbReaderError {
             DbReaderError::Sqlite { path, detail } => {
                 write!(f, "SQLite error while reading {path}: {detail}")
             }
-            DbReaderError::Io { path, detail } => write!(f, "I/O error while reading {path}: {detail}"),
+            DbReaderError::Io { path, detail } => {
+                write!(f, "I/O error while reading {path}: {detail}")
+            }
             DbReaderError::Schema { path, detail } => {
                 write!(f, "unexpected database schema in {path}: {detail}")
             }
@@ -153,7 +153,8 @@ fn map_sqlite_err(path: &Path, err: rusqlite::Error) -> InternalAttemptError {
                 detail,
             })
         }
-        rusqlite::Error::FromSqlConversionFailure(_, _, _) | rusqlite::Error::QueryReturnedNoRows => {
+        rusqlite::Error::FromSqlConversionFailure(_, _, _)
+        | rusqlite::Error::QueryReturnedNoRows => {
             InternalAttemptError::Permanent(DbReaderError::Schema {
                 path: path_str,
                 detail: err.to_string(),
@@ -209,14 +210,12 @@ fn create_snapshot(path: &Path, root: Option<&Path>) -> Result<SnapshotDir, Inte
     let dir = target_root.join(format!("ag-snapshot-{pid}-{now}-{id}"));
     std::fs::create_dir_all(&dir).map_err(|e| map_io_err(path, e))?;
 
-    let file_name = path
-        .file_name()
-        .ok_or_else(|| {
-            InternalAttemptError::Permanent(DbReaderError::Io {
-                path: path.display().to_string(),
-                detail: "invalid database file name".to_string(),
-            })
-        })?;
+    let file_name = path.file_name().ok_or_else(|| {
+        InternalAttemptError::Permanent(DbReaderError::Io {
+            path: path.display().to_string(),
+            detail: "invalid database file name".to_string(),
+        })
+    })?;
 
     let db_dst = dir.join(file_name);
     std::fs::copy(path, &db_dst).map_err(|e| map_io_err(path, e))?;
@@ -232,7 +231,10 @@ fn create_snapshot(path: &Path, root: Option<&Path>) -> Result<SnapshotDir, Inte
         std::fs::copy(&wal_src, &wal_dst).map_err(|e| map_io_err(path, e))?;
     }
 
-    Ok(SnapshotDir { dir, db_path: db_dst })
+    Ok(SnapshotDir {
+        dir,
+        db_path: db_dst,
+    })
 }
 
 fn read_session_from_snapshot(
@@ -319,11 +321,16 @@ fn read_session_from_snapshot(
             _ => false,
         };
         let metadata: Option<Vec<u8>> = row.get(4).map_err(|e| map_sqlite_err(original_path, e))?;
-        let error_details: Option<Vec<u8>> = row.get(5).map_err(|e| map_sqlite_err(original_path, e))?;
-        let permissions: Option<Vec<u8>> = row.get(6).map_err(|e| map_sqlite_err(original_path, e))?;
-        let task_details: Option<Vec<u8>> = row.get(7).map_err(|e| map_sqlite_err(original_path, e))?;
-        let render_info: Option<Vec<u8>> = row.get(8).map_err(|e| map_sqlite_err(original_path, e))?;
-        let step_payload: Option<Vec<u8>> = row.get(9).map_err(|e| map_sqlite_err(original_path, e))?;
+        let error_details: Option<Vec<u8>> =
+            row.get(5).map_err(|e| map_sqlite_err(original_path, e))?;
+        let permissions: Option<Vec<u8>> =
+            row.get(6).map_err(|e| map_sqlite_err(original_path, e))?;
+        let task_details: Option<Vec<u8>> =
+            row.get(7).map_err(|e| map_sqlite_err(original_path, e))?;
+        let render_info: Option<Vec<u8>> =
+            row.get(8).map_err(|e| map_sqlite_err(original_path, e))?;
+        let step_payload: Option<Vec<u8>> =
+            row.get(9).map_err(|e| map_sqlite_err(original_path, e))?;
         let step_format: i64 = row.get(10).map_err(|e| map_sqlite_err(original_path, e))?;
 
         steps.push(RawStepRow {
@@ -388,7 +395,10 @@ pub fn read_session_db(path: &Path) -> Result<RawSessionData, DbReaderError> {
     read_session_db_with(path, &ReadOptions::default())
 }
 
-pub fn read_session_db_with(path: &Path, opts: &ReadOptions) -> Result<RawSessionData, DbReaderError> {
+pub fn read_session_db_with(
+    path: &Path,
+    opts: &ReadOptions,
+) -> Result<RawSessionData, DbReaderError> {
     if !path.exists() {
         return Err(DbReaderError::NotFound {
             path: path.display().to_string(),
@@ -406,7 +416,13 @@ pub fn read_session_db_with(path: &Path, opts: &ReadOptions) -> Result<RawSessio
     finish_attempts(
         path,
         opts.max_attempts,
-        retry_with_backoff(opts.max_attempts, opts.base_delay_ms, op, is_transient_err, sleep_fn),
+        retry_with_backoff(
+            opts.max_attempts,
+            opts.base_delay_ms,
+            op,
+            is_transient_err,
+            sleep_fn,
+        ),
     )
 }
 
@@ -585,7 +601,13 @@ pub fn read_session_identity_with(
     finish_attempts(
         path,
         opts.max_attempts,
-        retry_with_backoff(opts.max_attempts, opts.base_delay_ms, op, is_transient_err, sleep_fn),
+        retry_with_backoff(
+            opts.max_attempts,
+            opts.base_delay_ms,
+            op,
+            is_transient_err,
+            sleep_fn,
+        ),
     )
 }
 
@@ -604,8 +626,15 @@ mod tests {
 
     #[test]
     fn db_reader_unit_io_errors_classified_transient_or_permanent() {
-        for kind in [ErrorKind::PermissionDenied, ErrorKind::WouldBlock, ErrorKind::Interrupted] {
-            assert!(is_transient(&map_io_err(p(), Error::from(kind))), "{kind:?} must be transient");
+        for kind in [
+            ErrorKind::PermissionDenied,
+            ErrorKind::WouldBlock,
+            ErrorKind::Interrupted,
+        ] {
+            assert!(
+                is_transient(&map_io_err(p(), Error::from(kind))),
+                "{kind:?} must be transient"
+            );
         }
         for code in [32, 33] {
             assert!(
@@ -614,18 +643,24 @@ mod tests {
             );
         }
         match map_io_err(p(), Error::from(ErrorKind::NotFound)) {
-            InternalAttemptError::Permanent(DbReaderError::Io { path, .. }) => assert_eq!(path, "x.db"),
+            InternalAttemptError::Permanent(DbReaderError::Io { path, .. }) => {
+                assert_eq!(path, "x.db")
+            }
             other => panic!("NotFound must be a permanent Io error, got {other:?}"),
         }
     }
 
     #[test]
     fn db_reader_unit_sqlite_errors_classified() {
-        let mk = |code: i32| {
-            rusqlite::Error::SqliteFailure(rusqlite::ffi::Error::new(code), None)
-        };
-        assert!(is_transient(&map_sqlite_err(p(), mk(rusqlite::ffi::SQLITE_BUSY))));
-        assert!(is_transient(&map_sqlite_err(p(), mk(rusqlite::ffi::SQLITE_LOCKED))));
+        let mk = |code: i32| rusqlite::Error::SqliteFailure(rusqlite::ffi::Error::new(code), None);
+        assert!(is_transient(&map_sqlite_err(
+            p(),
+            mk(rusqlite::ffi::SQLITE_BUSY)
+        )));
+        assert!(is_transient(&map_sqlite_err(
+            p(),
+            mk(rusqlite::ffi::SQLITE_LOCKED)
+        )));
         assert!(matches!(
             map_sqlite_err(p(), mk(rusqlite::ffi::SQLITE_NOTADB)),
             InternalAttemptError::Permanent(DbReaderError::NotSqlite { .. })
@@ -638,16 +673,24 @@ mod tests {
 
     #[test]
     fn db_reader_unit_exhausted_transient_becomes_lock_timeout() {
-        let transient: Result<(), InternalAttemptError> = Err(InternalAttemptError::Transient("busy".into()));
+        let transient: Result<(), InternalAttemptError> =
+            Err(InternalAttemptError::Transient("busy".into()));
         assert_eq!(
             finish_attempts(p(), 5, transient),
-            Err(DbReaderError::LockTimeout { path: "x.db".to_string(), attempts: 5 })
+            Err(DbReaderError::LockTimeout {
+                path: "x.db".to_string(),
+                attempts: 5
+            })
         );
         let permanent: Result<(), InternalAttemptError> =
-            Err(InternalAttemptError::Permanent(DbReaderError::NotFound { path: "y.db".to_string() }));
+            Err(InternalAttemptError::Permanent(DbReaderError::NotFound {
+                path: "y.db".to_string(),
+            }));
         assert_eq!(
             finish_attempts(p(), 5, permanent),
-            Err(DbReaderError::NotFound { path: "y.db".to_string() })
+            Err(DbReaderError::NotFound {
+                path: "y.db".to_string()
+            })
         );
         assert_eq!(finish_attempts(p(), 5, Ok(3)), Ok(3));
     }

@@ -6,8 +6,8 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use antigravity_inspector_lib::engine::db_reader::{read_session_identity, DbReaderError};
 use antigravity_inspector_lib::engine::discovery::{
-    discover_sessions, discover_sessions_with, parse_subagent_descriptor, DiscoveryError, DiscoveryOptions,
-    DiscoveryProblem, IdentityMode, SessionGraph, SubagentState,
+    discover_sessions, discover_sessions_with, parse_subagent_descriptor, DiscoveryError,
+    DiscoveryOptions, DiscoveryProblem, IdentityMode, SessionGraph, SubagentState,
 };
 
 const PARENT: &str = "7363ff4a-5f34-40b5-85c8-0b899c254816";
@@ -20,7 +20,10 @@ const SUBS: [&str; 5] = [
 ];
 
 fn fixtures() -> PathBuf {
-    Path::new(env!("CARGO_MANIFEST_DIR")).join("..").join("tests").join("fixtures")
+    Path::new(env!("CARGO_MANIFEST_DIR"))
+        .join("..")
+        .join("tests")
+        .join("fixtures")
 }
 
 // ---------- временные каталоги и синтетические данные ----------
@@ -32,7 +35,12 @@ struct TempDir(PathBuf);
 impl TempDir {
     fn new(tag: &str) -> Self {
         let n = COUNTER.fetch_add(1, Ordering::SeqCst);
-        let dir = std::env::temp_dir().join(format!("agi_disc_test_{}_{}_{}", std::process::id(), tag, n));
+        let dir = std::env::temp_dir().join(format!(
+            "agi_disc_test_{}_{}_{}",
+            std::process::id(),
+            tag,
+            n
+        ));
         let _ = fs::remove_dir_all(&dir);
         fs::create_dir_all(&dir).expect("mkdir");
         TempDir(dir)
@@ -46,7 +54,12 @@ impl TempDir {
         p
     }
     fn subagents(&self, parent: &str) -> PathBuf {
-        let p = self.0.join("brain").join(parent).join(".system_generated").join("subagents");
+        let p = self
+            .0
+            .join("brain")
+            .join(parent)
+            .join(".system_generated")
+            .join("subagents");
         fs::create_dir_all(&p).unwrap();
         p
     }
@@ -87,7 +100,11 @@ fn make_db(path: &Path, trajectory_id: &str, cascade_id: &str, blob: &[u8]) {
         rusqlite::params![trajectory_id, cascade_id],
     )
     .unwrap();
-    c.execute("INSERT INTO trajectory_metadata_blob VALUES ('main', ?1)", rusqlite::params![blob]).unwrap();
+    c.execute(
+        "INSERT INTO trajectory_metadata_blob VALUES ('main', ?1)",
+        rusqlite::params![blob],
+    )
+    .unwrap();
 }
 
 fn blob_with_parent(parent: Option<&str>) -> Vec<u8> {
@@ -100,7 +117,12 @@ fn blob_with_parent(parent: Option<&str>) -> Vec<u8> {
 }
 
 fn add_session(root: &TempDir, id: &str, parent: Option<&str>) {
-    make_db(&root.conv().join(format!("{id}.db")), &format!("traj-{id}"), id, &blob_with_parent(parent));
+    make_db(
+        &root.conv().join(format!("{id}.db")),
+        &format!("traj-{id}"),
+        id,
+        &blob_with_parent(parent),
+    );
 }
 
 fn descriptor_json(id: &str, state: &str, spawn: i64) -> String {
@@ -110,19 +132,29 @@ fn descriptor_json(id: &str, state: &str, spawn: i64) -> String {
 }
 
 fn add_descriptor(root: &TempDir, parent: &str, child: &str, spawn: i64) {
-    fs::write(root.subagents(parent).join(format!("{child}.json")), descriptor_json(child, "SUBAGENT_STATE_ALIVE", spawn)).unwrap();
+    fs::write(
+        root.subagents(parent).join(format!("{child}.json")),
+        descriptor_json(child, "SUBAGENT_STATE_ALIVE", spawn),
+    )
+    .unwrap();
 }
 
 /// Реальные 6 фикстур: .db копируются в <root>/conversations, дескрипторы — в brain/<родитель>/.system_generated/subagents.
 fn real_root(with_descriptors: bool) -> TempDir {
     let root = TempDir::new("real");
     for id in std::iter::once(PARENT).chain(SUBS.iter().copied()) {
-        fs::copy(fixtures().join("antigravity").join(format!("{id}.db")), root.conv().join(format!("{id}.db"))).unwrap();
+        fs::copy(
+            fixtures().join("antigravity").join(format!("{id}.db")),
+            root.conv().join(format!("{id}.db")),
+        )
+        .unwrap();
     }
     if with_descriptors {
         for id in SUBS {
             fs::copy(
-                fixtures().join("discovery_descriptors").join(format!("{id}.json")),
+                fixtures()
+                    .join("discovery_descriptors")
+                    .join(format!("{id}.json")),
                 root.subagents(PARENT).join(format!("{id}.json")),
             )
             .unwrap();
@@ -145,23 +177,43 @@ fn ok_of(roots: &[PathBuf]) -> SessionGraph {
 fn discovery_real_six_sessions_match_golden() {
     let root = real_root(true);
     let g = ok_of(&[root.path().to_path_buf()]);
-    let golden: serde_json::Value =
-        serde_json::from_str(&fs::read_to_string(fixtures().join("discovery_golden.json")).unwrap()).unwrap();
+    let golden: serde_json::Value = serde_json::from_str(
+        &fs::read_to_string(fixtures().join("discovery_golden.json")).unwrap(),
+    )
+    .unwrap();
 
     assert_eq!(g.sessions.len(), 6);
     let gs = golden["sessions"].as_object().unwrap();
-    assert_eq!(g.sessions.keys().cloned().collect::<Vec<_>>(), gs.keys().cloned().collect::<Vec<_>>());
+    assert_eq!(
+        g.sessions.keys().cloned().collect::<Vec<_>>(),
+        gs.keys().cloned().collect::<Vec<_>>()
+    );
     for (id, exp) in gs {
         let s = &g.sessions[id];
         assert_eq!(&s.cascade_id, id);
-        assert_eq!(s.trajectory_id.as_deref(), exp["trajectory_id"].as_str(), "{id} trajectory_id");
-        assert_eq!(s.parent_id.as_deref(), exp["parent_id"].as_str(), "{id} parent_id");
+        assert_eq!(
+            s.trajectory_id.as_deref(),
+            exp["trajectory_id"].as_str(),
+            "{id} trajectory_id"
+        );
+        assert_eq!(
+            s.parent_id.as_deref(),
+            exp["parent_id"].as_str(),
+            "{id} parent_id"
+        );
         assert!(!s.parent_missing, "{id}");
-        assert_eq!(s.db_path, Some(root.path().join("conversations").join(format!("{id}.db"))), "{id} db_path");
+        assert_eq!(
+            s.db_path,
+            Some(root.path().join("conversations").join(format!("{id}.db"))),
+            "{id} db_path"
+        );
         match exp["descriptor"].as_object() {
             None => assert!(s.descriptor.is_none(), "{id}"),
             Some(d) => {
-                let sd = s.descriptor.as_ref().unwrap_or_else(|| panic!("{id}: нет descriptor"));
+                let sd = s
+                    .descriptor
+                    .as_ref()
+                    .unwrap_or_else(|| panic!("{id}: нет descriptor"));
                 assert_eq!(sd.type_name, d["type_name"].as_str().unwrap());
                 assert_eq!(sd.role, d["role"].as_str().unwrap());
                 let state = match d["state"].as_str().unwrap() {
@@ -171,16 +223,33 @@ fn discovery_real_six_sessions_match_golden() {
                 };
                 assert_eq!(sd.state, state, "{id}");
                 assert_eq!(sd.spawn_step_index, d["spawn_step_index"].as_i64().unwrap());
-                let uris: Vec<&str> = d["workspace_uris"].as_array().unwrap().iter().map(|x| x.as_str().unwrap()).collect();
+                let uris: Vec<&str> = d["workspace_uris"]
+                    .as_array()
+                    .unwrap()
+                    .iter()
+                    .map(|x| x.as_str().unwrap())
+                    .collect();
                 assert_eq!(sd.workspace_uris, uris);
             }
         }
     }
-    let roots: Vec<&str> = golden["root_ids"].as_array().unwrap().iter().map(|x| x.as_str().unwrap()).collect();
+    let roots: Vec<&str> = golden["root_ids"]
+        .as_array()
+        .unwrap()
+        .iter()
+        .map(|x| x.as_str().unwrap())
+        .collect();
     assert_eq!(g.root_ids, roots);
     let mut exp_children: BTreeMap<String, Vec<String>> = BTreeMap::new();
     for (k, v) in golden["children"].as_object().unwrap() {
-        exp_children.insert(k.clone(), v.as_array().unwrap().iter().map(|x| x.as_str().unwrap().to_string()).collect());
+        exp_children.insert(
+            k.clone(),
+            v.as_array()
+                .unwrap()
+                .iter()
+                .map(|x| x.as_str().unwrap().to_string())
+                .collect(),
+        );
     }
     assert_eq!(g.children, exp_children);
 }
@@ -210,19 +279,34 @@ fn discovery_is_deterministic_regardless_of_root_order() {
     let g1 = ok_of(&r1);
     let g2 = ok_of(&r2);
     assert_eq!(g1, g2);
-    assert_eq!(g1.root_ids, vec![PARENT.to_string(), "zzzz-other".to_string()]);
+    assert_eq!(
+        g1.root_ids,
+        vec![PARENT.to_string(), "zzzz-other".to_string()]
+    );
 }
 
 // ---------- read_session_identity ----------
 
 #[test]
 fn identity_reads_meta_and_parent_from_real_fixtures() {
-    let p = read_session_identity(&fixtures().join("antigravity").join(format!("{PARENT}.db"))).unwrap();
+    let p = read_session_identity(&fixtures().join("antigravity").join(format!("{PARENT}.db")))
+        .unwrap();
     assert_eq!(p.trajectory_meta.cascade_id, PARENT);
-    assert_eq!(p.trajectory_meta.trajectory_id, "11679288-bb7a-4662-bebd-296b56fb2b0c");
+    assert_eq!(
+        p.trajectory_meta.trajectory_id,
+        "11679288-bb7a-4662-bebd-296b56fb2b0c"
+    );
     assert_eq!(p.parent_cascade_id, None);
-    let c = read_session_identity(&fixtures().join("antigravity").join(format!("{}.db", SUBS[0]))).unwrap();
-    assert_eq!(c.trajectory_meta.trajectory_id, "072776f0-0eae-46f3-bb3a-8d4e7a635a17");
+    let c = read_session_identity(
+        &fixtures()
+            .join("antigravity")
+            .join(format!("{}.db", SUBS[0])),
+    )
+    .unwrap();
+    assert_eq!(
+        c.trajectory_meta.trajectory_id,
+        "072776f0-0eae-46f3-bb3a-8d4e7a635a17"
+    );
     assert_eq!(c.parent_cascade_id.as_deref(), Some(PARENT));
 }
 
@@ -234,7 +318,10 @@ fn identity_rejects_bad_parent_field_and_blob_shapes() {
         ("пустая строка в .5", pb_string(5, b"")),
         ("не UTF-8 в .5", pb_string(5, &[0xff, 0xfe])),
         ("varint в .5", pb_varint(5, 1)),
-        ("дубликат .5", [pb_string(5, b"a"), pb_string(5, b"b")].concat()),
+        (
+            "дубликат .5",
+            [pb_string(5, b"a"), pb_string(5, b"b")].concat(),
+        ),
         ("битый protobuf", vec![0x2a, 0x05, b'a']),
     ];
     for (name, blob) in cases {
@@ -248,18 +335,29 @@ fn identity_rejects_bad_parent_field_and_blob_shapes() {
     make_db(&p, "t", "x", &blob_with_parent(None));
     {
         let c = rusqlite::Connection::open(&p).unwrap();
-        c.execute("DELETE FROM trajectory_metadata_blob", []).unwrap();
+        c.execute("DELETE FROM trajectory_metadata_blob", [])
+            .unwrap();
     }
-    assert!(matches!(read_session_identity(&p), Err(DbReaderError::Schema { .. })));
+    assert!(matches!(
+        read_session_identity(&p),
+        Err(DbReaderError::Schema { .. })
+    ));
     // отсутствие таблицы
     make_db(&p, "t", "x", &blob_with_parent(None));
     {
         let c = rusqlite::Connection::open(&p).unwrap();
-        c.execute("DROP TABLE trajectory_metadata_blob", []).unwrap();
+        c.execute("DROP TABLE trajectory_metadata_blob", [])
+            .unwrap();
     }
-    assert!(matches!(read_session_identity(&p), Err(DbReaderError::Schema { .. })));
+    assert!(matches!(
+        read_session_identity(&p),
+        Err(DbReaderError::Schema { .. })
+    ));
     // отсутствующий файл
-    assert!(matches!(read_session_identity(&dir.path().join("none.db")), Err(DbReaderError::NotFound { .. })));
+    assert!(matches!(
+        read_session_identity(&dir.path().join("none.db")),
+        Err(DbReaderError::NotFound { .. })
+    ));
 }
 
 // ---------- структура графа ----------
@@ -280,7 +378,10 @@ fn parent_missing_marks_orphan_as_root() {
     let r = TempDir::new("orphan");
     add_session(&r, "child", Some("ghost-parent"));
     let g = ok_of(&[r.path().to_path_buf()]);
-    assert_eq!(g.sessions["child"].parent_id.as_deref(), Some("ghost-parent"));
+    assert_eq!(
+        g.sessions["child"].parent_id.as_deref(),
+        Some("ghost-parent")
+    );
     assert!(g.sessions["child"].parent_missing);
     assert_eq!(g.root_ids, vec!["child".to_string()]);
     assert!(g.children.is_empty());
@@ -304,7 +405,10 @@ fn descriptor_without_database_creates_phantom_session() {
     assert_eq!(g.children["p"], vec!["c".to_string()]);
     assert_eq!(g.root_ids, vec!["p".to_string()]);
     // у родителя brain-папка есть (создана для subagents/), у «p» без db она тоже есть
-    assert_eq!(g.sessions["p"].brain_dir, Some(r.path().join("brain").join("p")));
+    assert_eq!(
+        g.sessions["p"].brain_dir,
+        Some(r.path().join("brain").join("p"))
+    );
 }
 
 #[test]
@@ -327,7 +431,10 @@ fn brain_dir_is_none_without_directory_and_foreign_brain_dirs_are_ignored() {
     assert_eq!(g.sessions["a"].brain_dir, None);
     r.brain("a");
     let g = ok_of(&[r.path().to_path_buf()]);
-    assert_eq!(g.sessions["a"].brain_dir, Some(r.path().join("brain").join("a")));
+    assert_eq!(
+        g.sessions["a"].brain_dir,
+        Some(r.path().join("brain").join("a"))
+    );
 }
 
 #[test]
@@ -366,7 +473,11 @@ fn same_brain_dir_in_two_roots_is_a_duplicate_error() {
     let second = r2.path().join("brain").join("a").display().to_string();
     assert_eq!(
         err_of(&[r1.path().to_path_buf(), r2.path().to_path_buf()]),
-        DiscoveryError::DuplicateSession { cascade_id: "a".to_string(), first_path: first, second_path: second }
+        DiscoveryError::DuplicateSession {
+            cascade_id: "a".to_string(),
+            first_path: first,
+            second_path: second
+        }
     );
 }
 
@@ -389,7 +500,11 @@ fn children_are_sorted_by_spawn_step_index_then_id() {
 fn unknown_state_is_preserved_not_rejected() {
     let r = TempDir::new("state");
     add_session(&r, "p", None);
-    fs::write(r.subagents("p").join("c.json"), descriptor_json("c", "SUBAGENT_STATE_PAUSED", 0)).unwrap();
+    fs::write(
+        r.subagents("p").join("c.json"),
+        descriptor_json("c", "SUBAGENT_STATE_PAUSED", 0),
+    )
+    .unwrap();
     let g = ok_of(&[r.path().to_path_buf()]);
     assert_eq!(
         g.sessions["c"].descriptor.as_ref().unwrap().state,
@@ -422,13 +537,18 @@ fn root_errors_are_typed() {
     let missing = r.path().join("nope");
     assert_eq!(
         err_of(std::slice::from_ref(&missing)),
-        DiscoveryError::RootNotFound { path: missing.display().to_string() }
+        DiscoveryError::RootNotFound {
+            path: missing.display().to_string()
+        }
     );
     let file = r.path().join("file.txt");
     fs::write(&file, b"x").unwrap();
     assert_eq!(
         err_of(std::slice::from_ref(&file)),
-        DiscoveryError::Io { path: file.display().to_string(), detail: "not a directory".to_string() }
+        DiscoveryError::Io {
+            path: file.display().to_string(),
+            detail: "not a directory".to_string()
+        }
     );
     // существующий корень без conversations/ и brain/ — пустой граф, не ошибка
     let g = ok_of(&[r.path().to_path_buf()]);
@@ -442,13 +562,20 @@ fn broken_database_is_a_problem_not_a_failure() {
     let r = TempDir::new("broken");
     add_session(&r, "good", None);
     let bad = r.conv().join("bad.db");
-    fs::write(&bad, b"this is definitely not sqlite, just some text padding padding padding").unwrap();
+    fs::write(
+        &bad,
+        b"this is definitely not sqlite, just some text padding padding padding",
+    )
+    .unwrap();
     let g = ok_of(&[r.path().to_path_buf()]);
     assert_eq!(g.sessions.keys().collect::<Vec<_>>(), vec!["good"]);
     assert_eq!(g.problems.len(), 1);
     assert_eq!(g.problems[0].path, bad.display().to_string());
     match &g.problems[0].error {
-        DiscoveryError::Db { path, source: DbReaderError::NotSqlite { .. } } => assert_eq!(path, &bad.display().to_string()),
+        DiscoveryError::Db {
+            path,
+            source: DbReaderError::NotSqlite { .. },
+        } => assert_eq!(path, &bad.display().to_string()),
         other => panic!("{other:?}"),
     }
 }
@@ -458,12 +585,21 @@ fn database_without_metadata_blob_table_is_a_problem() {
     let r = TempDir::new("noblob");
     let p = r.conv().join("a.db");
     make_db(&p, "t", "a", &blob_with_parent(None));
-    rusqlite::Connection::open(&p).unwrap().execute("DROP TABLE trajectory_metadata_blob", []).unwrap();
+    rusqlite::Connection::open(&p)
+        .unwrap()
+        .execute("DROP TABLE trajectory_metadata_blob", [])
+        .unwrap();
     let g = ok_of(&[r.path().to_path_buf()]);
     assert!(g.sessions.is_empty());
     assert_eq!(g.problems.len(), 1);
     assert_eq!(g.problems[0].path, p.display().to_string());
-    assert!(matches!(&g.problems[0].error, DiscoveryError::Db { source: DbReaderError::Schema { .. }, .. }));
+    assert!(matches!(
+        &g.problems[0].error,
+        DiscoveryError::Db {
+            source: DbReaderError::Schema { .. },
+            ..
+        }
+    ));
 }
 
 #[test]
@@ -494,13 +630,24 @@ fn problems_are_sorted_by_path_and_good_sessions_survive() {
     add_session(&r, "ok2", Some("ok1"));
     let z = r.conv().join("zzz.db");
     let b = r.conv().join("bbb.db");
-    fs::write(&z, b"garbage garbage garbage garbage garbage garbage garbage").unwrap();
-    fs::write(&b, b"garbage garbage garbage garbage garbage garbage garbage").unwrap();
+    fs::write(
+        &z,
+        b"garbage garbage garbage garbage garbage garbage garbage",
+    )
+    .unwrap();
+    fs::write(
+        &b,
+        b"garbage garbage garbage garbage garbage garbage garbage",
+    )
+    .unwrap();
     let g = ok_of(&[r.path().to_path_buf()]);
     assert_eq!(g.sessions.keys().collect::<Vec<_>>(), vec!["ok1", "ok2"]);
     assert_eq!(g.children["ok1"], vec!["ok2".to_string()]);
     let paths: Vec<&str> = g.problems.iter().map(|p| p.path.as_str()).collect();
-    assert_eq!(paths, vec![b.display().to_string(), z.display().to_string()]);
+    assert_eq!(
+        paths,
+        vec![b.display().to_string(), z.display().to_string()]
+    );
 }
 
 #[test]
@@ -513,8 +660,18 @@ fn duplicate_database_across_roots_is_an_error() {
         err_of(&[a.path().to_path_buf(), b.path().to_path_buf()]),
         DiscoveryError::DuplicateSession {
             cascade_id: "same".to_string(),
-            first_path: a.path().join("conversations").join("same.db").display().to_string(),
-            second_path: b.path().join("conversations").join("same.db").display().to_string(),
+            first_path: a
+                .path()
+                .join("conversations")
+                .join("same.db")
+                .display()
+                .to_string(),
+            second_path: b
+                .path()
+                .join("conversations")
+                .join("same.db")
+                .display()
+                .to_string(),
         }
     );
 }
@@ -527,8 +684,20 @@ fn duplicate_descriptor_in_two_parents_is_an_error() {
     add_descriptor(&r, "p1", "c", 1);
     add_descriptor(&r, "p2", "c", 2);
     // каталоги brain обходятся по имени: p1 раньше p2
-    let first = r.path().join("brain").join("p1").join(".system_generated").join("subagents").join("c.json");
-    let second = r.path().join("brain").join("p2").join(".system_generated").join("subagents").join("c.json");
+    let first = r
+        .path()
+        .join("brain")
+        .join("p1")
+        .join(".system_generated")
+        .join("subagents")
+        .join("c.json");
+    let second = r
+        .path()
+        .join("brain")
+        .join("p2")
+        .join(".system_generated")
+        .join("subagents")
+        .join("c.json");
     assert_eq!(
         err_of(&[r.path().to_path_buf()]),
         DiscoveryError::DuplicateSession {
@@ -574,14 +743,21 @@ fn cycles_are_detected_with_canonical_rotation() {
     // самоссылка
     let r = TempDir::new("cyc1");
     add_session(&r, "a", Some("a"));
-    assert_eq!(err_of(&[r.path().to_path_buf()]), DiscoveryError::CycleDetected { cycle: vec!["a".to_string()] });
+    assert_eq!(
+        err_of(&[r.path().to_path_buf()]),
+        DiscoveryError::CycleDetected {
+            cycle: vec!["a".to_string()]
+        }
+    );
     // цикл из двух
     let r = TempDir::new("cyc2");
     add_session(&r, "b", Some("a"));
     add_session(&r, "a", Some("b"));
     assert_eq!(
         err_of(&[r.path().to_path_buf()]),
-        DiscoveryError::CycleDetected { cycle: vec!["a".to_string(), "b".to_string()] }
+        DiscoveryError::CycleDetected {
+            cycle: vec!["a".to_string(), "b".to_string()]
+        }
     );
     // цикл из трёх (c → b → d → c) с «хвостом» a → c (a < b, поэтому обход начинается с a); ротация начинается с наименьшего id
     let r = TempDir::new("cyc3");
@@ -591,7 +767,9 @@ fn cycles_are_detected_with_canonical_rotation() {
     add_session(&r, "d", Some("c"));
     assert_eq!(
         err_of(&[r.path().to_path_buf()]),
-        DiscoveryError::CycleDetected { cycle: vec!["b".to_string(), "d".to_string(), "c".to_string()] }
+        DiscoveryError::CycleDetected {
+            cycle: vec!["b".to_string(), "d".to_string(), "c".to_string()]
+        }
     );
 }
 
@@ -635,23 +813,94 @@ fn descriptor_parser_reports_exact_problems() {
     assert!(desc_err("{oops").starts_with("invalid JSON: "));
     assert_eq!(desc_err("[1]"), "descriptor is not a JSON object");
     assert_eq!(desc_err("\"x\""), "descriptor is not a JSON object");
-    assert_eq!(ok(&|v| { v.as_object_mut().unwrap().remove("conversationId"); }), "missing field `conversationId`");
-    assert_eq!(ok(&|v| v["conversationId"] = serde_json::json!(5)), "field `conversationId` must be a string");
-    assert_eq!(ok(&|v| { v.as_object_mut().unwrap().remove("subagentDescriptor"); }), "missing field `subagentDescriptor`");
-    assert_eq!(ok(&|v| v["subagentDescriptor"] = serde_json::json!("x")), "field `subagentDescriptor` must be an object");
-    assert_eq!(ok(&|v| { v["subagentDescriptor"].as_object_mut().unwrap().remove("typeName"); }), "missing field `subagentDescriptor.typeName`");
-    assert_eq!(ok(&|v| v["subagentDescriptor"]["typeName"] = serde_json::json!(1)), "field `subagentDescriptor.typeName` must be a string");
-    assert_eq!(ok(&|v| { v["subagentDescriptor"].as_object_mut().unwrap().remove("role"); }), "missing field `subagentDescriptor.role`");
-    assert_eq!(ok(&|v| v["subagentDescriptor"]["role"] = serde_json::json!(null)), "field `subagentDescriptor.role` must be a string");
-    assert_eq!(ok(&|v| { v.as_object_mut().unwrap().remove("state"); }), "missing field `state`");
-    assert_eq!(ok(&|v| v["state"] = serde_json::json!(1)), "field `state` must be a string");
-    assert_eq!(ok(&|v| { v.as_object_mut().unwrap().remove("spawnStepIndex"); }), "missing field `spawnStepIndex`");
-    assert_eq!(ok(&|v| v["spawnStepIndex"] = serde_json::json!("1")), "field `spawnStepIndex` must be an integer");
-    assert_eq!(ok(&|v| v["spawnStepIndex"] = serde_json::json!(1.5)), "field `spawnStepIndex` must be an integer");
-    assert_eq!(ok(&|v| v["spawnStepIndex"] = serde_json::json!(-1)), "field `spawnStepIndex` must be a non-negative integer");
-    assert_eq!(ok(&|v| { v.as_object_mut().unwrap().remove("workspaceUris"); }), "missing field `workspaceUris`");
-    assert_eq!(ok(&|v| v["workspaceUris"] = serde_json::json!("u")), "field `workspaceUris` must be an array of strings");
-    assert_eq!(ok(&|v| v["workspaceUris"] = serde_json::json!(["u", 2])), "field `workspaceUris` must be an array of strings");
+    assert_eq!(
+        ok(&|v| {
+            v.as_object_mut().unwrap().remove("conversationId");
+        }),
+        "missing field `conversationId`"
+    );
+    assert_eq!(
+        ok(&|v| v["conversationId"] = serde_json::json!(5)),
+        "field `conversationId` must be a string"
+    );
+    assert_eq!(
+        ok(&|v| {
+            v.as_object_mut().unwrap().remove("subagentDescriptor");
+        }),
+        "missing field `subagentDescriptor`"
+    );
+    assert_eq!(
+        ok(&|v| v["subagentDescriptor"] = serde_json::json!("x")),
+        "field `subagentDescriptor` must be an object"
+    );
+    assert_eq!(
+        ok(&|v| {
+            v["subagentDescriptor"]
+                .as_object_mut()
+                .unwrap()
+                .remove("typeName");
+        }),
+        "missing field `subagentDescriptor.typeName`"
+    );
+    assert_eq!(
+        ok(&|v| v["subagentDescriptor"]["typeName"] = serde_json::json!(1)),
+        "field `subagentDescriptor.typeName` must be a string"
+    );
+    assert_eq!(
+        ok(&|v| {
+            v["subagentDescriptor"]
+                .as_object_mut()
+                .unwrap()
+                .remove("role");
+        }),
+        "missing field `subagentDescriptor.role`"
+    );
+    assert_eq!(
+        ok(&|v| v["subagentDescriptor"]["role"] = serde_json::json!(null)),
+        "field `subagentDescriptor.role` must be a string"
+    );
+    assert_eq!(
+        ok(&|v| {
+            v.as_object_mut().unwrap().remove("state");
+        }),
+        "missing field `state`"
+    );
+    assert_eq!(
+        ok(&|v| v["state"] = serde_json::json!(1)),
+        "field `state` must be a string"
+    );
+    assert_eq!(
+        ok(&|v| {
+            v.as_object_mut().unwrap().remove("spawnStepIndex");
+        }),
+        "missing field `spawnStepIndex`"
+    );
+    assert_eq!(
+        ok(&|v| v["spawnStepIndex"] = serde_json::json!("1")),
+        "field `spawnStepIndex` must be an integer"
+    );
+    assert_eq!(
+        ok(&|v| v["spawnStepIndex"] = serde_json::json!(1.5)),
+        "field `spawnStepIndex` must be an integer"
+    );
+    assert_eq!(
+        ok(&|v| v["spawnStepIndex"] = serde_json::json!(-1)),
+        "field `spawnStepIndex` must be a non-negative integer"
+    );
+    assert_eq!(
+        ok(&|v| {
+            v.as_object_mut().unwrap().remove("workspaceUris");
+        }),
+        "missing field `workspaceUris`"
+    );
+    assert_eq!(
+        ok(&|v| v["workspaceUris"] = serde_json::json!("u")),
+        "field `workspaceUris` must be an array of strings"
+    );
+    assert_eq!(
+        ok(&|v| v["workspaceUris"] = serde_json::json!(["u", 2])),
+        "field `workspaceUris` must be an array of strings"
+    );
     assert_eq!(
         ok(&|v| v["conversationId"] = serde_json::json!("other")),
         "conversationId `other` does not match file name `c`"
@@ -701,7 +950,9 @@ fn invalid_descriptor_does_not_count_as_duplicate_or_phantom() {
 // ---------- режим Skip (быстрый список без открытия баз) и факты о файлах ----------
 
 fn skip() -> DiscoveryOptions {
-    DiscoveryOptions { identity: IdentityMode::Skip }
+    DiscoveryOptions {
+        identity: IdentityMode::Skip,
+    }
 }
 
 #[test]
@@ -715,10 +966,22 @@ fn skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_data
         let s = &g.sessions[id];
         assert_eq!(s.parent_id.as_deref(), Some(PARENT), "{id}");
         assert!(s.descriptor.is_some(), "{id}");
-        assert_eq!(s.trajectory_id, None, "{id}: trajectory_id не читается в режиме Skip");
+        assert_eq!(
+            s.trajectory_id, None,
+            "{id}: trajectory_id не читается в режиме Skip"
+        );
     }
     assert_eq!(g.sessions[PARENT].trajectory_id, None);
-    assert_eq!(g.children[PARENT], vec![SUBS[0].to_string(), SUBS[3].to_string(), SUBS[1].to_string(), SUBS[2].to_string(), SUBS[4].to_string()]);
+    assert_eq!(
+        g.children[PARENT],
+        vec![
+            SUBS[0].to_string(),
+            SUBS[3].to_string(),
+            SUBS[1].to_string(),
+            SUBS[2].to_string(),
+            SUBS[4].to_string()
+        ]
+    );
 }
 
 #[test]
@@ -728,14 +991,21 @@ fn skip_mode_without_descriptors_has_no_parent_links() {
     assert_eq!(g.sessions.len(), 6);
     assert_eq!(g.root_ids.len(), 6);
     assert!(g.children.is_empty());
-    assert!(g.sessions.values().all(|s| s.parent_id.is_none() && s.descriptor.is_none()));
+    assert!(g
+        .sessions
+        .values()
+        .all(|s| s.parent_id.is_none() && s.descriptor.is_none()));
 }
 
 #[test]
 fn skip_mode_never_opens_a_database_even_a_broken_one() {
     let r = TempDir::new("skipbroken");
     let bad = r.conv().join("not-a-db.db");
-    fs::write(&bad, b"garbage garbage garbage garbage garbage garbage garbage").unwrap();
+    fs::write(
+        &bad,
+        b"garbage garbage garbage garbage garbage garbage garbage",
+    )
+    .unwrap();
     let g = discover_sessions_with(&[r.path().to_path_buf()], &skip()).unwrap();
     assert!(g.problems.is_empty());
     assert_eq!(g.sessions.keys().collect::<Vec<_>>(), vec!["not-a-db"]);
@@ -748,7 +1018,8 @@ fn skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources() {
     let r2 = TempDir::new("skipdup2");
     fs::write(r1.conv().join("a.db"), b"x").unwrap();
     fs::write(r2.conv().join("a.db"), b"y").unwrap();
-    let e = discover_sessions_with(&[r1.path().to_path_buf(), r2.path().to_path_buf()], &skip()).unwrap_err();
+    let e = discover_sessions_with(&[r1.path().to_path_buf(), r2.path().to_path_buf()], &skip())
+        .unwrap_err();
     assert!(matches!(e, DiscoveryError::DuplicateSession { .. }));
     // цикл по дескрипторам: a -> b -> a
     let r = TempDir::new("skipcycle");
@@ -757,7 +1028,12 @@ fn skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources() {
     add_descriptor(&r, "a", "b", 1);
     add_descriptor(&r, "b", "a", 1);
     let e = discover_sessions_with(&[r.path().to_path_buf()], &skip()).unwrap_err();
-    assert_eq!(e, DiscoveryError::CycleDetected { cycle: vec!["a".to_string(), "b".to_string()] });
+    assert_eq!(
+        e,
+        DiscoveryError::CycleDetected {
+            cycle: vec!["a".to_string(), "b".to_string()]
+        }
+    );
 }
 
 #[test]
@@ -766,8 +1042,19 @@ fn file_facts_size_and_modified_time_come_from_the_file_system() {
     add_session(&r, "a", None);
     let p = r.conv().join("a.db");
     let len = fs::metadata(&p).unwrap().len();
-    let ms = fs::metadata(&p).unwrap().modified().unwrap().duration_since(std::time::UNIX_EPOCH).unwrap().as_millis() as i64;
-    for opts in [DiscoveryOptions { identity: IdentityMode::Read }, skip()] {
+    let ms = fs::metadata(&p)
+        .unwrap()
+        .modified()
+        .unwrap()
+        .duration_since(std::time::UNIX_EPOCH)
+        .unwrap()
+        .as_millis() as i64;
+    for opts in [
+        DiscoveryOptions {
+            identity: IdentityMode::Read,
+        },
+        skip(),
+    ] {
         let g = discover_sessions_with(&[r.path().to_path_buf()], &opts).unwrap();
         assert_eq!(g.sessions["a"].db_size_bytes, Some(len));
         assert_eq!(g.sessions["a"].db_modified_unix_ms, Some(ms));
@@ -789,7 +1076,12 @@ fn file_facts_modified_time_before_unix_epoch_is_negative_not_lost() {
     let f = fs::OpenOptions::new().write(true).open(&p).unwrap();
     f.set_modified(std::time::UNIX_EPOCH - day).unwrap();
     drop(f);
-    for opts in [DiscoveryOptions { identity: IdentityMode::Read }, skip()] {
+    for opts in [
+        DiscoveryOptions {
+            identity: IdentityMode::Read,
+        },
+        skip(),
+    ] {
         let g = discover_sessions_with(&[r.path().to_path_buf()], &opts).unwrap();
         assert_eq!(g.sessions["a"].db_modified_unix_ms, Some(-86_400_000));
         assert!(g.problems.is_empty());
@@ -806,26 +1098,61 @@ fn real_six_sessions_have_no_problems() {
 #[test]
 fn discovery_error_display_exact() {
     let cases: Vec<(DiscoveryError, &str)> = vec![
-        (DiscoveryError::RootNotFound { path: "R".into() }, "discovery root not found: R"),
-        (DiscoveryError::Io { path: "P".into(), detail: "D".into() }, "I/O error during discovery at P: D"),
         (
-            DiscoveryError::Db { path: "P".into(), source: DbReaderError::NotFound { path: "Q".into() } },
+            DiscoveryError::RootNotFound { path: "R".into() },
+            "discovery root not found: R",
+        ),
+        (
+            DiscoveryError::Io {
+                path: "P".into(),
+                detail: "D".into(),
+            },
+            "I/O error during discovery at P: D",
+        ),
+        (
+            DiscoveryError::Db {
+                path: "P".into(),
+                source: DbReaderError::NotFound { path: "Q".into() },
+            },
             "cannot read session database P: database file not found: Q",
         ),
         (
-            DiscoveryError::DbNameMismatch { path: "P".into(), file_stem: "S".into(), cascade_id: "C".into() },
+            DiscoveryError::DbNameMismatch {
+                path: "P".into(),
+                file_stem: "S".into(),
+                cascade_id: "C".into(),
+            },
             "database file name `S` does not match cascade_id `C` stored in P",
         ),
-        (DiscoveryError::InvalidDescriptor { path: "P".into(), detail: "D".into() }, "invalid subagent descriptor P: D"),
         (
-            DiscoveryError::ParentMismatch { cascade_id: "C".into(), db_parent: "A".into(), descriptor_parent: "B".into() },
+            DiscoveryError::InvalidDescriptor {
+                path: "P".into(),
+                detail: "D".into(),
+            },
+            "invalid subagent descriptor P: D",
+        ),
+        (
+            DiscoveryError::ParentMismatch {
+                cascade_id: "C".into(),
+                db_parent: "A".into(),
+                descriptor_parent: "B".into(),
+            },
             "parent mismatch for session C: database says A, descriptor says B",
         ),
         (
-            DiscoveryError::DuplicateSession { cascade_id: "C".into(), first_path: "X".into(), second_path: "Y".into() },
+            DiscoveryError::DuplicateSession {
+                cascade_id: "C".into(),
+                first_path: "X".into(),
+                second_path: "Y".into(),
+            },
             "duplicate session C: X and Y",
         ),
-        (DiscoveryError::CycleDetected { cycle: vec!["a".into(), "b".into()] }, "cycle in session parents: a -> b"),
+        (
+            DiscoveryError::CycleDetected {
+                cycle: vec!["a".into(), "b".into()],
+            },
+            "cycle in session parents: a -> b",
+        ),
     ];
     for (e, s) in cases {
         assert_eq!(e.to_string(), s);

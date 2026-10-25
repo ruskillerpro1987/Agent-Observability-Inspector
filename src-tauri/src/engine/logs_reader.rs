@@ -1,9 +1,9 @@
+use serde_json::Value;
 use std::collections::BTreeMap;
 use std::fmt;
 use std::fs::File;
 use std::io::{BufRead, BufReader};
 use std::path::Path;
-use serde_json::Value;
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum DataOrigin {
@@ -179,32 +179,64 @@ impl fmt::Display for LogsReaderError {
         match self {
             LogsReaderError::NotFound { path } => write!(f, "file not found: {path}"),
             LogsReaderError::Io { path, detail } => write!(f, "I/O error for {path}: {detail}"),
-            LogsReaderError::InvalidUtf8 { path, line_number: Some(ln) } => {
+            LogsReaderError::InvalidUtf8 {
+                path,
+                line_number: Some(ln),
+            } => {
                 write!(f, "invalid UTF-8 in {path} at line {ln}")
             }
-            LogsReaderError::InvalidUtf8 { path, line_number: None } => {
+            LogsReaderError::InvalidUtf8 {
+                path,
+                line_number: None,
+            } => {
                 write!(f, "invalid UTF-8 in {path}")
             }
             LogsReaderError::EmptyLine { path, line_number } => {
                 write!(f, "empty line in {path} at line {line_number}")
             }
-            LogsReaderError::InvalidJsonLine { path, line_number, detail } => {
+            LogsReaderError::InvalidJsonLine {
+                path,
+                line_number,
+                detail,
+            } => {
                 write!(f, "invalid JSON in {path} at line {line_number}: {detail}")
             }
             LogsReaderError::LineNotObject { path, line_number } => {
                 write!(f, "line {line_number} of {path} is not a JSON object")
             }
-            LogsReaderError::MissingField { path, line_number, field } => {
+            LogsReaderError::MissingField {
+                path,
+                line_number,
+                field,
+            } => {
                 write!(f, "missing field '{field}' in {path} at line {line_number}")
             }
-            LogsReaderError::InvalidFieldType { path, line_number, field, expected } => {
-                write!(f, "field '{field}' in {path} at line {line_number} must be {expected}")
+            LogsReaderError::InvalidFieldType {
+                path,
+                line_number,
+                field,
+                expected,
+            } => {
+                write!(
+                    f,
+                    "field '{field}' in {path} at line {line_number} must be {expected}"
+                )
             }
-            LogsReaderError::NegativeStepIndex { path, line_number, step_index } => {
-                write!(f, "negative step_index {step_index} in {path} at line {line_number}")
+            LogsReaderError::NegativeStepIndex {
+                path,
+                line_number,
+                step_index,
+            } => {
+                write!(
+                    f,
+                    "negative step_index {step_index} in {path} at line {line_number}"
+                )
             }
             LogsReaderError::InvalidTaskLogFileName { path, file_name } => {
-                write!(f, "unexpected entry '{file_name}' in task log directory {path}")
+                write!(
+                    f,
+                    "unexpected entry '{file_name}' in task log directory {path}"
+                )
             }
         }
     }
@@ -259,12 +291,14 @@ fn validate_and_parse_entry(
         line_number,
         field: "source",
     })?;
-    let source_str = source_val.as_str().ok_or(LogsReaderError::InvalidFieldType {
-        path: path_str.to_string(),
-        line_number,
-        field: "source",
-        expected: "a string",
-    })?;
+    let source_str = source_val
+        .as_str()
+        .ok_or(LogsReaderError::InvalidFieldType {
+            path: path_str.to_string(),
+            line_number,
+            field: "source",
+            expected: "a string",
+        })?;
     let source = TranscriptSource::from_str_val(source_str);
 
     // 3. type
@@ -287,12 +321,14 @@ fn validate_and_parse_entry(
         line_number,
         field: "status",
     })?;
-    let status_str = status_val.as_str().ok_or(LogsReaderError::InvalidFieldType {
-        path: path_str.to_string(),
-        line_number,
-        field: "status",
-        expected: "a string",
-    })?;
+    let status_str = status_val
+        .as_str()
+        .ok_or(LogsReaderError::InvalidFieldType {
+            path: path_str.to_string(),
+            line_number,
+            field: "status",
+            expected: "a string",
+        })?;
     let status = TranscriptStatus::from_str_val(status_str);
 
     // 5. created_at
@@ -412,24 +448,22 @@ fn validate_and_parse_entry(
                     field: "tool_calls",
                     expected: "an array of {name: string, args: object}",
                 })?;
-                let name = obj
-                    .get("name")
-                    .and_then(|v| v.as_str())
-                    .ok_or(LogsReaderError::InvalidFieldType {
+                let name = obj.get("name").and_then(|v| v.as_str()).ok_or(
+                    LogsReaderError::InvalidFieldType {
                         path: path_str.to_string(),
                         line_number,
                         field: "tool_calls",
                         expected: "an array of {name: string, args: object}",
-                    })?;
-                let args = obj
-                    .get("args")
-                    .and_then(|v| v.as_object())
-                    .ok_or(LogsReaderError::InvalidFieldType {
+                    },
+                )?;
+                let args = obj.get("args").and_then(|v| v.as_object()).ok_or(
+                    LogsReaderError::InvalidFieldType {
                         path: path_str.to_string(),
                         line_number,
                         field: "tool_calls",
                         expected: "an array of {name: string, args: object}",
-                    })?;
+                    },
+                )?;
                 calls.push(TranscriptToolCall {
                     name: name.to_string(),
                     args: args.clone(),
@@ -457,24 +491,22 @@ fn validate_and_parse_entry(
                     field: "media",
                     expected: "an array of {mime_type: string, uri: string}",
                 })?;
-                let mime_type = obj
-                    .get("mime_type")
-                    .and_then(|v| v.as_str())
-                    .ok_or(LogsReaderError::InvalidFieldType {
+                let mime_type = obj.get("mime_type").and_then(|v| v.as_str()).ok_or(
+                    LogsReaderError::InvalidFieldType {
                         path: path_str.to_string(),
                         line_number,
                         field: "media",
                         expected: "an array of {mime_type: string, uri: string}",
-                    })?;
-                let uri = obj
-                    .get("uri")
-                    .and_then(|v| v.as_str())
-                    .ok_or(LogsReaderError::InvalidFieldType {
+                    },
+                )?;
+                let uri = obj.get("uri").and_then(|v| v.as_str()).ok_or(
+                    LogsReaderError::InvalidFieldType {
                         path: path_str.to_string(),
                         line_number,
                         field: "media",
                         expected: "an array of {mime_type: string, uri: string}",
-                    })?;
+                    },
+                )?;
                 medias.push(TranscriptMedia {
                     mime_type: mime_type.to_string(),
                     uri: uri.to_string(),
@@ -553,12 +585,13 @@ pub fn read_transcript_jsonl(path: &Path) -> Result<TranscriptReport, LogsReader
 
     loop {
         let mut line_buf = Vec::new();
-        let bytes_read = reader
-            .read_until(b'\n', &mut line_buf)
-            .map_err(|e| LogsReaderError::Io {
-                path: path_str.clone(),
-                detail: e.to_string(),
-            })?;
+        let bytes_read =
+            reader
+                .read_until(b'\n', &mut line_buf)
+                .map_err(|e| LogsReaderError::Io {
+                    path: path_str.clone(),
+                    detail: e.to_string(),
+                })?;
 
         if bytes_read == 0 {
             break;

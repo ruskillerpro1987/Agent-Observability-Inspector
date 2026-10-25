@@ -110,7 +110,10 @@ struct TempCopy {
 
 impl TempCopy {
     fn of(src: &Path) -> Self {
-        let name = src.file_name().expect("у фикстуры нет имени").to_string_lossy();
+        let name = src
+            .file_name()
+            .expect("у фикстуры нет имени")
+            .to_string_lossy();
         let db = std::env::temp_dir().join(format!("ag-fixture-{}-{}", std::process::id(), name));
         fs::copy(src, &db).unwrap_or_else(|e| panic!("не удалось скопировать {src:?}: {e}"));
         TempCopy { db }
@@ -133,13 +136,25 @@ fn check_fixture(fx: &Fixture) {
 
     // Имя файла = cascade_id (правило идентификации сессии).
     let stem = src.file_stem().unwrap().to_string_lossy().to_string();
-    assert_eq!(stem, fx.cascade_id, "имя файла должно совпадать с cascade_id");
+    assert_eq!(
+        stem, fx.cascade_id,
+        "имя файла должно совпадать с cascade_id"
+    );
 
     // Точный размер и сигнатура SQLite.
     let len = fs::metadata(&src).unwrap().len();
-    assert_eq!(len, fx.size, "размер {} изменился — фикстуру подменили или усекли", fx.rel_path);
+    assert_eq!(
+        len, fx.size,
+        "размер {} изменился — фикстуру подменили или усекли",
+        fx.rel_path
+    );
     let bytes = fs::read(&src).unwrap();
-    assert_eq!(&bytes[..16], b"SQLite format 3\0", "{}: нет сигнатуры SQLite", fx.rel_path);
+    assert_eq!(
+        &bytes[..16],
+        b"SQLite format 3\0",
+        "{}: нет сигнатуры SQLite",
+        fx.rel_path
+    );
 
     // Открываем КОПИЮ только для чтения.
     let copy = TempCopy::of(&src);
@@ -168,10 +183,17 @@ fn check_fixture(fx: &Fixture) {
         })
         .unwrap();
     assert_eq!(count, fx.steps, "{}: число шагов", fx.rel_path);
-    assert_eq!((min_idx, max_idx), (0, fx.steps - 1), "{}: idx должны идти 0..N-1 без пропусков", fx.rel_path);
+    assert_eq!(
+        (min_idx, max_idx),
+        (0, fx.steps - 1),
+        "{}: idx должны идти 0..N-1 без пропусков",
+        fx.rel_path
+    );
 
     let step0: i64 = conn
-        .query_row("SELECT step_type FROM steps WHERE idx = 0", [], |r| r.get(0))
+        .query_row("SELECT step_type FROM steps WHERE idx = 0", [], |r| {
+            r.get(0)
+        })
         .unwrap();
     assert_eq!(step0, fx.step0_type, "{}: тип шага 0", fx.rel_path);
 
@@ -182,13 +204,23 @@ fn check_fixture(fx: &Fixture) {
         .unwrap()
         .collect::<Result<_, _>>()
         .unwrap();
-    assert_eq!(by_type, fx.by_type.to_vec(), "{}: разбивка шагов по типам", fx.rel_path);
+    assert_eq!(
+        by_type,
+        fx.by_type.to_vec(),
+        "{}: разбивка шагов по типам",
+        fx.rel_path
+    );
 
     // Оригинал рядом не должен обрасти побочными файлами SQLite.
     for suffix in ["-wal", "-shm"] {
         let mut p = src.clone().into_os_string();
         p.push(suffix);
-        assert!(!PathBuf::from(p).exists(), "рядом с {} появился файл {}", fx.rel_path, suffix);
+        assert!(
+            !PathBuf::from(p).exists(),
+            "рядом с {} появился файл {}",
+            fx.rel_path,
+            suffix
+        );
     }
 }
 
@@ -225,10 +257,19 @@ fn subagent_research_git_fixture_is_intact() {
 #[test]
 fn real_session_sample_is_byte_identical_to_root_fixture() {
     let root = repo_root();
-    let sample = fs::read(root.join(REAL_SESSION_SAMPLE)).expect("real_session_sample.db отсутствует");
+    let sample =
+        fs::read(root.join(REAL_SESSION_SAMPLE)).expect("real_session_sample.db отсутствует");
     let original = fs::read(root.join(ROOT.rel_path)).expect("корневая фикстура отсутствует");
-    assert_eq!(sample.len() as u64, ROOT.size, "размер real_session_sample.db");
-    assert!(sample == original, "real_session_sample.db должен быть побайтовой копией {}", ROOT.rel_path);
+    assert_eq!(
+        sample.len() as u64,
+        ROOT.size,
+        "размер real_session_sample.db"
+    );
+    assert!(
+        sample == original,
+        "real_session_sample.db должен быть побайтовой копией {}",
+        ROOT.rel_path
+    );
 }
 
 #[test]
@@ -242,5 +283,8 @@ fn fixture_directory_contains_exactly_the_expected_databases() {
         .chain(SUBAGENTS.iter())
         .map(|f| format!("{}.db", f.cascade_id))
         .collect();
-    assert_eq!(found, expected, "в {FIXTURE_DIR} лишние или недостающие файлы (старые снимки, -wal, -shm)");
+    assert_eq!(
+        found, expected,
+        "в {FIXTURE_DIR} лишние или недостающие файлы (старые снимки, -wal, -shm)"
+    );
 }
