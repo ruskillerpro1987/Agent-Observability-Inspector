@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-23.
+> **Дата обновления:** 2026-10-25.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -146,14 +146,16 @@
   - Мутационный аудит основного прогона: 27 мутаций на коммите `3d2699e` для `discovery.rs` и `db_reader.rs` (`MUT-001`–`MUT-007`, `MUT-009`–`MUT-027`, `MUT-029`), все KILLED (журнал: `artifacts/test-evidence/RUN_LOG.2026-10-24T22-27-29-154Z.md`).
   - Мутационный аудит после усиления тестов (коммит `4118e84`, 3 мутации по сканированию `brain/`): `MUT-001` KILLED, `MUT-002` KILLED, `MUT-003` SURVIVED на Windows. Причина: `read_dir` по пути «обычный файл/.system_generated/subagents» на Windows возвращает NotFound, обрабатываемый как отсутствие каталога, поэтому проверка `is_dir` при сканировании `brain/<parent_id>` там эквивалентна отсутствию проверки; на Linux мутант убивается тестом `regular_files_in_brain_are_ignored_and_never_become_brain_dir`. Платформенно-эквивалентный мутант, принят верификатором; перепроверить при кроссплатформенной проверке (см. TD-04).
 - Усилено обнаружение сессий (`src-tauri/src/engine/discovery.rs`, `src-tauri/tests/discovery_test.rs`):
-  - **Статус:** Шаг 1.6b реализован (код `13b006b`).
+  - **Статус:** Шаг 1.6b: ACCEPTED (код `13b006b`, clippy fix `38af7ad`).
   - Публичный API расширен: `DiscoveredSession` (`db_size_bytes: Option<u64>`, `db_modified_unix_ms: Option<i64>`), `SessionGraph` (`problems: Vec<DiscoveryProblem>`), `DiscoveryProblem` (`path: String`, `error: DiscoveryError`), `IdentityMode` (`Read`, `Skip`), `DiscoveryOptions` (`identity: IdentityMode`, `Default` = `Read`), `discover_sessions_with(roots, &DiscoveryOptions)`.
   - Семантика:
     - Режим `Skip`: не открывает и не копирует базы, `cascade_id` берётся из имени файла, `trajectory_id = None`, связи родителей только из дескрипторов.
     - Режим `Read`: ошибки чтения баз, `DbNameMismatch` и невалидные/нечитаемые дескрипторы собираются как `DiscoveryProblem` без обрыва обхода; структурные ошибки (`RootNotFound`, `DuplicateSession`, `ParentMismatch`, `CycleDetected`) возвращают `Err`.
     - `problems` детерминированно отсортированы по `(path, error.to_string())`.
   - Счётчики тестов на коммите `13b006b`: Rust 149 passed (3 lib + 17 db_reader + 37 discovery + 14 domain + 8 fixture + 4 ipc + 16 logs_reader + 16 proto_wire + 20 step_decoder_steps + 14 step_decoder), 0 failed; `cargo check --tests` exit 0; Vitest 26 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-832`); `npx tsc --noEmit` exit 0; `npm run build` exit 0.
-  - Мутационный аудит: 10 мутантов для `src-tauri/src/engine/discovery.rs` (MUT-A–MUT-J) — все 10 KILLED.
+  - Мутационный аудит верификатора на реальном коде агента: 14 мутантов, 12 KILLED, 2 SURVIVED: (а) вторичный ключ сортировки problems по тексту ошибки (нет теста с двумя проблемами на один путь), (б) время изменения до 1970 → тихое None (недостижимо на практике). Мутации агента: 10 мутантов (MUT-A–MUT-J) — все 10 KILLED.
+  - Замеры реального каталога: 501 .db, 2 419 998 720 байт, медиана 3 031 040, максимум 77 271 040; -wal суммарно 163 992 байт; копирование топ-5 баз 22–55 мс на файл. Это причина режима Skip для списка сессий.
+  - Наблюдение пользователя: пока агент работает, -wal растёт до ~32 МБ и позже переносится в .db (checkpoint). Поэтому снимок обязан копировать .db вместе с -wal.
 
 #### Известные ограничения:
 - LockTimeout/transient-классификация io-ошибок Windows (32/33) проверена только unit-тестами (запуск на Windows); retry_with_backoff паникует при max_attempts == 0.
@@ -213,6 +215,9 @@
 | TD-02 | infra/test | verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**) | Исторический дизайн verify_task | Добавить поддержку cargo test и src-tauri в verify_task.mjs |
 | TD-03 | frontend/deps | npm audit: 3 уязвимости (1 moderate: @vitest/mocker GHSA-82fw-gwwq-j7x9; 2 critical: tinypool GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr), только dev-зависимость vitest ≤ 4.1.10 (в проекте 3.2.7); исправление требует апгрейда до vitest 5.x (breaking) | отложено, апгрейд делать отдельной задачей с прогоном всех тестов | Погасить при плановом апгрейде Vitest до 5.x с полной регрессией |
 | TD-04 | engine/discovery | имена файлов conversations/*.db и subagents/*.json не в UTF-8 молча пропускаются (`None => continue`), в детекторе циклов один unwrap на инварианте; на Windows не воспроизводится, тестом не покрыто | отложено | при кроссплатформенной проверке (Linux/macOS) заменить на явную ошибку Io/InvalidDescriptor и покрыть тестом |
+| TD-05 | engine/discovery | тихое None при mtime до UNIX-эпохи в `discovery.rs` | недостижимо на практике | заменить на фиксацию problem при обнаружении файла |
+| TD-06 | infra/lint | `cargo fmt --check` падает на исторических файлах domain/types.rs, db_reader.rs, tests/step_decoder_test.rs | отложено | запустить форматирование отдельной задачей |
+| TD-07 | test/lint | `cargo clippy --all-targets -D warnings` падает на tests/*.rs (линты Rust 1.97: needless_borrows_for_generic_args, cloned_ref_to_slice_refs, identity_op, type_complexity; в tests/domain_test.rs, step_decoder_test.rs, step_decoder_steps_test.rs, discovery_test.rs, proto_wire_test.rs) | тесты принадлежат верификатору, гейт clippy для кода: `--bins --lib` | чинит верификатор |
 
 ## 4. Ближайшие вехи (Next Milestones)
 1. **Шаг 0.2**: Доменные модели и статусы достоверности (`domain/types.rs`, `domain/honesty.rs`, `domain/errors.rs`, `src/types/domain.ts`). Принят (код 11ccaa7, тесты заменены в b545d35).
@@ -222,5 +227,5 @@
 5. **Шаг 1.3**: Декодирование вызовов инструментов и их аргументов (`step_decoder.rs` — ч. 1). Принят и запушен (код `a5a6e1a`, свидетельства `91404ce`, 26 Vitest (`RUN-450`) + 76 Rust тестов (`3+17+14+8+4+16+14=76`, `RUN-447`), мутации `MUT-001`–`MUT-030` KILLED, верификация `verify_task` `RUN-451`).
 6. **Шаг 1.4**: Декодирование рассуждений (CoT), ответов инструмента и финального отчёта (`step_decoder.rs` — ч. 2). Принят и запушен (код `96c632c`, `.gitattributes` `bbffe79`, свидетельства `1e0ddb4` / `4541971`, 26 Vitest (`RUN-542`) + 96 Rust тестов (`3+17+14+8+4+16+20+14=96`, `RUN-539`, `RUN-544`), мутации `MUT-001`–`MUT-026` KILLED, верификация `verify_task` `RUN-543`, `RUN-545`).
 7. **Шаг 1.5**: Парсер JSONL-транскриптов и логов задач субагентов (`logs_reader.rs`). Принят и запушен (код `fe4d2e5`, свидетельства `58437ec`, 26 Vitest (`RUN-717`) + 112 Rust тестов (`3+17+14+8+4+16+16+20+14=112`, `RUN-635`), мутации `MUT-001`–`MUT-026` KILLED, верификация `verify_task` `RUN-719`).
-8. **Шаг 1.6 / 1.6b**: Обнаружение сессий и сборка графа субагентов (`discovery.rs`, `read_session_identity`, режим `Skip`, трекинг `DiscoveryProblem`). Код `13b006b`, свидетельства коммит `13b006b`, 26 Vitest (`RUN-832`) + 149 Rust тестов, 10 мутаций KILLED.
-9. **Шаг 2.1 (следующая веха)**: IPC-команды сессий и Zustand Store с защитой от гонок (Epoch Guard).
+8. **Шаг 1.6 / 1.6b**: Обнаружение сессий и сборка графа субагентов (`discovery.rs`, `read_session_identity`, режим `Skip`, трекинг `DiscoveryProblem`). ACCEPTED (код `13b006b`, clippy fix `38af7ad`, свидетельства `17c6b01`, 26 Vitest (`RUN-832`) + 149 Rust тестов, аудит верификатора 14 мутантов: 12 KILLED, 2 SURVIVED).
+9. **Шаг 2.1 (следующая веха)**: 2.1-A (Rust IPC-команды сессий: list_sessions_fast без открытия баз, get_session_steps с декодированием), затем 2.1-B (Zustand store с Epoch Guard).
