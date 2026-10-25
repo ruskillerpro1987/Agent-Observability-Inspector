@@ -607,3 +607,28 @@ test result: ok. 29 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
    Duration  2.34s (transform 347ms, setup 0ms, collect 740ms, tests 365ms, environment 1.32s, prepare 899ms)
 ```
 
+### RUN-833 — capture UNIT_RESULTS.md
+- Время: 2026-10-25T15:42:36.068Z · длительность 3.0s
+- HEAD: `38af7ad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-833.log` (sha256 1ac4ca730e1d9b99)
+
+```text
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/smoke.test.ts (8 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 331ms
+ Test Files  5 passed (5)
+      Tests  26 passed (26)
+   Start at  16:42:36
+   Duration  1.92s (transform 209ms, setup 0ms, collect 560ms, tests 350ms, environment 970ms, prepare 774ms)
+```
+
