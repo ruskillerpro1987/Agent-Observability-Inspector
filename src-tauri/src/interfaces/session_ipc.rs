@@ -1,0 +1,241 @@
+use serde::{Deserialize, Serialize};
+use std::path::{Path, PathBuf};
+use tauri::Manager;
+
+use crate::domain::{DecodedStep, TrajectoryMeta};
+use crate::engine::db_reader::read_session_db;
+use crate::engine::discovery::{
+    discover_sessions_with, DiscoveryError, DiscoveryOptions, IdentityMode, SubagentState,
+};
+use crate::engine::step_decoder::decode_steps;
+use crate::interfaces::ipc_commands::IpcError;
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct SubagentDto {
+    pub type_name: String,
+    pub role: String,
+    pub state: String,
+    pub state_raw: Option<String>,
+    pub spawn_step_index: i64,
+    pub workspace_uris: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct SessionSummaryDto {
+    pub cascade_id: String,
+    pub trajectory_id: Option<String>,
+    pub parent_cascade_id: Option<String>,
+    pub parent_missing: bool,
+    pub has_database: bool,
+    pub db_size_bytes: Option<u64>,
+    pub db_modified_unix_ms: Option<i64>,
+    pub has_brain_dir: bool,
+    pub subagent: Option<SubagentDto>,
+    pub child_ids: Vec<String>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct ProblemDto {
+    pub path: String,
+    pub code: String,
+    pub message: String,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct SessionListDto {
+    pub sessions: Vec<SessionSummaryDto>,
+    pub root_ids: Vec<String>,
+    pub problems: Vec<ProblemDto>,
+}
+
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct SessionDetailsDto {
+    pub cascade_id: String,
+    pub trajectory: TrajectoryMeta,
+    pub parent_cascade_id: Option<String>,
+    pub parent_missing: bool,
+    pub step_count: u64,
+    pub steps: Vec<DecodedStep>,
+}
+
+pub fn discovery_error_code(e: &DiscoveryError) -> &'static str {
+    match e {
+        DiscoveryError::RootNotFound { .. } => "root_not_found",
+        DiscoveryError::Io { .. } => "io",
+        DiscoveryError::Db { .. } => "db",
+        DiscoveryError::DbNameMismatch { .. } => "db_name_mismatch",
+        DiscoveryError::InvalidDescriptor { .. } => "invalid_descriptor",
+        DiscoveryError::ParentMismatch { .. } => "parent_mismatch",
+        DiscoveryError::DuplicateSession { .. } => "duplicate_session",
+        DiscoveryError::CycleDetected { .. } => "cycle_detected",
+    }
+}
+
+pub fn default_roots(home: &Path) -> Vec<PathBuf> {
+    vec![home.join(".gemini").join("antigravity")]
+}
+
+pub fn resolve_roots(
+    roots: Option<Vec<String>>,
+    home: Option<PathBuf>,
+) -> Result<Vec<PathBuf>, IpcError> {
+    match roots {
+        Some(list) => {
+            let mut out = Vec::with_capacity(list.len());
+            for item in list {
+                if item.trim().is_empty() {
+                    return Err(IpcError::new(
+                        "invalid_roots",
+                        "root path must not be empty",
+                    ));
+                }
+                out.push(PathBuf::from(item));
+            }
+            Ok(out)
+        }
+        None => match home {
+            Some(h) => Ok(default_roots(&h)),
+            None => Err(IpcError::new(
+                "home_unavailable",
+                "cannot determine home directory",
+            )),
+        },
+    }
+}
+
+pub fn list_sessions_from_roots(roots: &[PathBuf]) -> Result<SessionListDto, IpcError> {
+    let graph = discover_sessions_with(
+        roots,
+        &DiscoveryOptions {
+            identity: IdentityMode::Skip,
+        },
+    )
+    .map_err(|e| IpcError::new(discovery_error_code(&e), e.to_string()))?;
+
+    let mut sessions = Vec::with_capacity(graph.sessions.len());
+    for (cascade_id, session) in graph.sessions {
+        let child_ids = graph.children.get(&cascade_id).cloned().unwrap_or_default();
+        let subagent = session.descriptor.map(|d| {
+            let (state, state_raw) = match d.state {
+                SubagentState::Alive => ("alive".to_string(), None),
+                SubagentState::Killed => ("killed".to_string(), None),
+                SubagentState::Unknown(raw) => ("unknown".to_string(), Some(raw)),
+            };
+            SubagentDto {
+                type_name: d.type_name,
+                role: d.role,
+                state,
+                state_raw,
+                spawn_step_index: d.spawn_step_index,
+                workspace_uris: d.workspace_uris,
+            }
+        });
+
+        sessions.push(SessionSummaryDto {
+            cascade_id: session.cascade_id,
+            trajectory_id: session.trajectory_id,
+            parent_cascade_id: session.parent_id,
+            parent_missing: session.parent_missing,
+            has_database: session.db_path.is_some(),
+            db_size_bytes: session.db_size_bytes,
+            db_modified_unix_ms: session.db_modified_unix_ms,
+            has_brain_dir: session.brain_dir.is_some(),
+            subagent,
+            child_ids,
+        });
+    }
+
+    let problems = graph
+        .problems
+        .into_iter()
+        .map(|p| ProblemDto {
+            path: p.path,
+            code: discovery_error_code(&p.error).to_string(),
+            message: p.error.to_string(),
+        })
+        .collect();
+
+    Ok(SessionListDto {
+        sessions,
+        root_ids: graph.root_ids,
+        problems,
+    })
+}
+
+pub fn load_session_details_from_roots(
+    roots: &[PathBuf],
+    session_id: &str,
+) -> Result<SessionDetailsDto, IpcError> {
+    let graph = discover_sessions_with(
+        roots,
+        &DiscoveryOptions {
+            identity: IdentityMode::Skip,
+        },
+    )
+    .map_err(|e| IpcError::new(discovery_error_code(&e), e.to_string()))?;
+
+    let discovered = graph.sessions.get(session_id).ok_or_else(|| {
+        IpcError::new(
+            "session_not_found",
+            format!("session not found: {session_id}"),
+        )
+    })?;
+
+    let db_path = discovered.db_path.as_deref().ok_or_else(|| {
+        IpcError::new(
+            "session_without_database",
+            format!("session {session_id} has no database (known only from a subagent descriptor)"),
+        )
+    })?;
+
+    let raw = read_session_db(db_path).map_err(|e| IpcError::new("db", e.to_string()))?;
+
+    if raw.trajectory_meta.cascade_id != session_id {
+        return Err(IpcError::new(
+            "identity_mismatch",
+            format!(
+                "database of session {session_id} reports cascade_id {}",
+                raw.trajectory_meta.cascade_id
+            ),
+        ));
+    }
+
+    let steps =
+        decode_steps(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
+
+    Ok(SessionDetailsDto {
+        cascade_id: session_id.to_string(),
+        trajectory: raw.trajectory_meta,
+        parent_cascade_id: discovered.parent_id.clone(),
+        parent_missing: discovered.parent_missing,
+        step_count: steps.len() as u64,
+        steps,
+    })
+}
+
+#[tauri::command]
+pub async fn list_antigravity_sessions(
+    app: tauri::AppHandle,
+    roots: Option<Vec<String>>,
+) -> Result<SessionListDto, IpcError> {
+    let home = app.path().home_dir().ok();
+    let resolved = resolve_roots(roots, home)?;
+    tauri::async_runtime::spawn_blocking(move || list_sessions_from_roots(&resolved))
+        .await
+        .map_err(|e| IpcError::new("internal", e.to_string()))?
+}
+
+#[tauri::command]
+pub async fn load_session_details(
+    app: tauri::AppHandle,
+    session_id: String,
+    roots: Option<Vec<String>>,
+) -> Result<SessionDetailsDto, IpcError> {
+    let home = app.path().home_dir().ok();
+    let resolved = resolve_roots(roots, home)?;
+    tauri::async_runtime::spawn_blocking(move || {
+        load_session_details_from_roots(&resolved, &session_id)
+    })
+    .await
+    .map_err(|e| IpcError::new("internal", e.to_string()))?
+}

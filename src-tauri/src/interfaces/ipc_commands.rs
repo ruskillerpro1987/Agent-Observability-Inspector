@@ -1,5 +1,5 @@
-use serde::{Deserialize, Serialize};
 use crate::domain::DomainError;
+use serde::{Deserialize, Serialize};
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct SystemStatus {
@@ -10,12 +10,24 @@ pub struct SystemStatus {
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct IpcError {
     pub message: String,
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub code: Option<String>,
+}
+
+impl IpcError {
+    pub fn new(code: &str, message: impl Into<String>) -> Self {
+        Self {
+            message: message.into(),
+            code: Some(code.to_string()),
+        }
+    }
 }
 
 impl From<&DomainError> for IpcError {
     fn from(err: &DomainError) -> Self {
         Self {
             message: err.to_string(),
+            code: None,
         }
     }
 }

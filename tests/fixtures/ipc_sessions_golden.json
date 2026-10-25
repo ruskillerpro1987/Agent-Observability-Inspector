@@ -1,0 +1,195 @@
+{
+ "details": {
+  "1641be95-b9a3-48c2-8b8f-2b57efce3ab5": {
+   "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_count": 6,
+   "trajectory": {
+    "cascade_id": "1641be95-b9a3-48c2-8b8f-2b57efce3ab5",
+    "source": 1,
+    "trajectory_id": "072776f0-0eae-46f3-bb3a-8d4e7a635a17",
+    "trajectory_type": 4
+   }
+  },
+  "4e1543fd-4ce5-4034-8430-ae487152a9f7": {
+   "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_count": 4,
+   "trajectory": {
+    "cascade_id": "4e1543fd-4ce5-4034-8430-ae487152a9f7",
+    "source": 1,
+    "trajectory_id": "e8f4cd62-4e35-441d-8732-a81bc63ede29",
+    "trajectory_type": 4
+   }
+  },
+  "7363ff4a-5f34-40b5-85c8-0b899c254816": {
+   "parent_cascade_id": null,
+   "step_count": 103,
+   "trajectory": {
+    "cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "source": 1,
+    "trajectory_id": "11679288-bb7a-4662-bebd-296b56fb2b0c",
+    "trajectory_type": 4
+   }
+  },
+  "809fe23d-dde9-4f82-b1d0-bb1fd5a48bff": {
+   "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_count": 6,
+   "trajectory": {
+    "cascade_id": "809fe23d-dde9-4f82-b1d0-bb1fd5a48bff",
+    "source": 1,
+    "trajectory_id": "674c81ef-f598-45f8-aa5d-38a981eb927a",
+    "trajectory_type": 4
+   }
+  },
+  "a82eeb88-6993-4ddc-b480-60184910fb1b": {
+   "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_count": 14,
+   "trajectory": {
+    "cascade_id": "a82eeb88-6993-4ddc-b480-60184910fb1b",
+    "source": 1,
+    "trajectory_id": "5859c3f0-06d8-4afb-bca6-c5e9738166c5",
+    "trajectory_type": 4
+   }
+  },
+  "f9c94f6c-6520-4766-a10f-9340f645b258": {
+   "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_count": 8,
+   "trajectory": {
+    "cascade_id": "f9c94f6c-6520-4766-a10f-9340f645b258",
+    "source": 1,
+    "trajectory_id": "45314be9-c05c-49fd-935b-a8f149c738e9",
+    "trajectory_type": 4
+   }
+  }
+ },
+ "list": {
+  "problems": [],
+  "root_ids": [
+   "7363ff4a-5f34-40b5-85c8-0b899c254816"
+  ],
+  "sessions": [
+   {
+    "cascade_id": "1641be95-b9a3-48c2-8b8f-2b57efce3ab5",
+    "child_ids": [],
+    "db_modified_unix_ms": null,
+    "db_size_bytes": 622592,
+    "has_brain_dir": false,
+    "has_database": true,
+    "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "parent_missing": false,
+    "subagent": {
+     "role": "Git Status Auditor",
+     "spawn_step_index": 24,
+     "state": "alive",
+     "state_raw": null,
+     "type_name": "research",
+     "workspace_uris": [
+      "file:///f%3A/AI/Antigravity"
+     ]
+    },
+    "trajectory_id": null
+   },
+   {
+    "cascade_id": "4e1543fd-4ce5-4034-8430-ae487152a9f7",
+    "child_ids": [],
+    "db_modified_unix_ms": null,
+    "db_size_bytes": 753664,
+    "has_brain_dir": false,
+    "has_database": true,
+    "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "parent_missing": false,
+    "subagent": {
+     "role": "Self Mirror Subagent",
+     "spawn_step_index": 78,
+     "state": "alive",
+     "state_raw": null,
+     "type_name": "self",
+     "workspace_uris": [
+      "file:///f%3A/AI/Antigravity"
+     ]
+    },
+    "trajectory_id": null
+   },
+   {
+    "cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "child_ids": [
+     "1641be95-b9a3-48c2-8b8f-2b57efce3ab5",
+     "a82eeb88-6993-4ddc-b480-60184910fb1b",
+     "4e1543fd-4ce5-4034-8430-ae487152a9f7",
+     "809fe23d-dde9-4f82-b1d0-bb1fd5a48bff",
+     "f9c94f6c-6520-4766-a10f-9340f645b258"
+    ],
+    "db_modified_unix_ms": null,
+    "db_size_bytes": 2097152,
+    "has_brain_dir": true,
+    "has_database": true,
+    "parent_cascade_id": null,
+    "parent_missing": false,
+    "subagent": null,
+    "trajectory_id": null
+   },
+   {
+    "cascade_id": "809fe23d-dde9-4f82-b1d0-bb1fd5a48bff",
+    "child_ids": [],
+    "db_modified_unix_ms": null,
+    "db_size_bytes": 753664,
+    "has_brain_dir": false,
+    "has_database": true,
+    "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "parent_missing": false,
+    "subagent": {
+     "role": "Icon Generator Subagent",
+     "spawn_step_index": 78,
+     "state": "killed",
+     "state_raw": null,
+     "type_name": "image-generator",
+     "workspace_uris": [
+      "file:///f%3A/AI/Antigravity"
+     ]
+    },
+    "trajectory_id": null
+   },
+   {
+    "cascade_id": "a82eeb88-6993-4ddc-b480-60184910fb1b",
+    "child_ids": [],
+    "db_modified_unix_ms": null,
+    "db_size_bytes": 786432,
+    "has_brain_dir": false,
+    "has_database": true,
+    "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "parent_missing": false,
+    "subagent": {
+     "role": "Root Directory Auditor",
+     "spawn_step_index": 24,
+     "state": "alive",
+     "state_raw": null,
+     "type_name": "research",
+     "workspace_uris": [
+      "file:///f%3A/AI/Antigravity"
+     ]
+    },
+    "trajectory_id": null
+   },
+   {
+    "cascade_id": "f9c94f6c-6520-4766-a10f-9340f645b258",
+    "child_ids": [],
+    "db_modified_unix_ms": null,
+    "db_size_bytes": 622592,
+    "has_brain_dir": false,
+    "has_database": true,
+    "parent_cascade_id": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    "parent_missing": false,
+    "subagent": {
+     "role": "File Reader Subagent",
+     "spawn_step_index": 78,
+     "state": "alive",
+     "state_raw": null,
+     "type_name": "test-reader",
+     "workspace_uris": [
+      "file:///f%3A/AI/Antigravity"
+     ]
+    },
+    "trajectory_id": null
+   }
+  ]
+ }
+}

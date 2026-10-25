@@ -6,7 +6,9 @@ pub mod interfaces;
 pub fn run() {
     tauri::Builder::default()
         .invoke_handler(tauri::generate_handler![
-            interfaces::ipc_commands::get_system_status
+            interfaces::ipc_commands::get_system_status,
+            interfaces::session_ipc::list_antigravity_sessions,
+            interfaces::session_ipc::load_session_details
         ])
         .setup(|_app| Ok(()))
         .run(tauri::generate_context!())
