@@ -1,0 +1,92 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.sessions.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/services/ipcClient.sessions.test.ts (35 tests | 2 failed) 20ms
+   ✓ listAntigravitySessions > I1: без аргументов: команда list_antigravity_sessions, roots: null (ровно один ключ) 3ms
+   ✓ listAntigravitySessions > I2: roots передаются как есть 0ms
+   ✓ listAntigravitySessions > I3: пустой массив roots не превращается в null (это осознанный «ноль корней») 0ms
+   ✓ listAntigravitySessions > I4: результат возвращается без изменений (та же ссылка) 1ms
+   ✓ loadSessionDetails > I5: аргументы Tauri: sessionId (camelCase!) и roots: null 0ms
+   ✓ loadSessionDetails > I6: roots передаются как есть 0ms
+   ✓ loadSessionDetails > I7: id не модифицируется (без trim/lowercase/кодирования) 0ms
+   ✓ loadSessionDetails > I8: результат возвращается без изменений 0ms
+   ✓ нормализация ошибок команд > E: list: строка 1ms
+   ✓ нормализация ошибок команд > E: details: строка 0ms
+   ✓ нормализация ошибок команд > E: list: Error 0ms
+   ✓ нормализация ошибок команд > E: details: Error 0ms
+   × нормализация ошибок команд > E: list: объект {message, code} 7ms
+     → expected null to be 'session_not_found' // Object.is equality
+   × нормализация ошибок команд > E: details: объект {message, code} 1ms
+     → expected null to be 'session_not_found' // Object.is equality
+   ✓ нормализация ошибок команд > E: list: объект {message} без code 0ms
+   ✓ нормализация ошибок команд > E: details: объект {message} без code 0ms
+   ✓ нормализация ошибок команд > E: list: объект с нестроковым code 0ms
+   ✓ нормализация ошибок команд > E: details: объект с нестроковым code 0ms
+   ✓ нормализация ошибок команд > E: list: объект с code: null 0ms
+   ✓ нормализация ошибок команд > E: details: объект с code: null 0ms
+   ✓ нормализация ошибок команд > E: list: объект без message 0ms
+   ✓ нормализация ошибок команд > E: details: объект без message 0ms
+   ✓ нормализация ошибок команд > E: list: объект с нестроковым message 0ms
+   ✓ нормализация ошибок команд > E: details: объект с нестроковым message 0ms
+   ✓ нормализация ошибок команд > E: list: число 0ms
+   ✓ нормализация ошибок команд > E: details: число 0ms
+   ✓ нормализация ошибок команд > E: list: null 0ms
+   ✓ нормализация ошибок команд > E: details: null 0ms
+   ✓ нормализация ошибок команд > E: list: undefined 0ms
+   ✓ нормализация ошибок команд > E: details: undefined 0ms
+   ✓ нормализация ошибок команд > E2: IpcCommandError проходит насквозь той же ссылкой 0ms
+   ✓ нормализация ошибок команд > E3: IpcCommandError: name и code доступны 0ms
+   ✓ getSystemStatus не изменился > G1: успех: команда get_system_status без аргументов 0ms
+   ✓ getSystemStatus не изменился > G2: ошибка-строка превращается в обычную Error (НЕ IpcCommandError) 0ms
+   ✓ getSystemStatus не изменился > G3: ошибка-объект с message превращается в Error с этим message 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/ipcClient.sessions.test.ts > нормализация ошибок команд > E: list: объект {message, code}
+AssertionError: expected null to be 'session_not_found' // Object.is equality
+
+- Expected: 
+"session_not_found"
+
++ Received: 
+null
+
+ ❯ src/services/ipcClient.sessions.test.ts:107:43
+    105|       expect(e).toBeInstanceOf(Error);
+    106|       expect((e as IpcCommandError).message).toBe(message);
+    107|       expect((e as IpcCommandError).code).toBe(code);
+       |                                           ^
+    108|     });
+    109| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/services/ipcClient.sessions.test.ts > нормализация ошибок команд > E: details: объект {message, code}
+AssertionError: expected null to be 'session_not_found' // Object.is equality
+
+- Expected: 
+"session_not_found"
+
++ Received: 
+null
+
+ ❯ src/services/ipcClient.sessions.test.ts:115:43
+    113|       expect(e).toBeInstanceOf(IpcCommandError);
+    114|       expect((e as IpcCommandError).message).toBe(message);
+    115|       expect((e as IpcCommandError).code).toBe(code);
+       |                                           ^
+    116|     });
+    117|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 33 passed (35)
+   Start at  05:23:38
+   Duration  695ms (transform 72ms, setup 0ms, collect 84ms, tests 20ms, environment 0ms, prepare 219ms)
+

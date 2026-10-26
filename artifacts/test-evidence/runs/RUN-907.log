@@ -1,0 +1,158 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/store/useSessionStore.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/store/useSessionStore.test.ts (34 tests | 4 failed) 19ms
+   ✓ useSessionStore: начальное состояние > S1: исходное состояние честно пустое, эпохи равны 0 1ms
+   ✓ useSessionStore: список сессий > L1: loadSessions: loading -> success, данные кладутся как есть, ipc вызван один раз с roots 1ms
+   ✓ useSessionStore: список сессий > L2: loadSessions без аргументов зовёт ipc без roots 0ms
+   ✓ useSessionStore: список сессий > L3: ошибка с кодом бэкенда сохраняет message и code 0ms
+   ✓ useSessionStore: список сессий > L4: обычная Error и не-Error дают code === null и сохраняют текст 0ms
+   ✓ useSessionStore: список сессий > L5: ошибка перезагрузки не стирает прошлый список (но статус честно error) 0ms
+   ✓ useSessionStore: список сессий > L6: успешная перезагрузка очищает прошлую ошибку 0ms
+   ✓ useSessionStore: список сессий > L6b: при начале новой загрузки прошлая ошибка очищается сразу (до ответа) 0ms
+   ✓ useSessionStore: список сессий > L7: listEpoch растёт ровно на 1 за каждый вызов loadSessions и не трогает requestEpoch 0ms
+   × useSessionStore: список сессий > L8: два запроса списка, второй завершился раньше первого: побеждает последний ЗАПРОШЕННЫЙ 8ms
+     → expected { sessions: [ { …(10) } ], …(2) } to be { sessions: [ { …(10) } ], …(2) } // Object.is equality
+   × useSessionStore: список сессий > L9: устаревший успех не завершает загрузку и не подменяет данные, пока нет ответа на последний запрос 1ms
+     → expected 'success' to be 'loading' // Object.is equality
+   ✓ useSessionStore: список сессий > L10: устаревшая ошибка не портит успешный результат и не показывается 0ms
+   ✓ useSessionStore: список сессий > L11: устаревшая ошибка не меняет статус loading, пока последний запрос в пути 0ms
+   × useSessionStore: список сессий > L12: актуальная ошибка не затирается запоздавшим успехом более старого запроса 1ms
+     → expected 'success' to be 'error' // Object.is equality
+   ✓ useSessionStore: детали сессии и Epoch Guard > D1: selectSession: сразу selectedId/loading/details=null, затем success; ipc вызван с id и roots 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D2: быстрое переключение A -> B, ответ B пришёл раньше A: остаются данные B 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D3: запоздавший успех A до ответа B не показывается и не завершает загрузку 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D4: запоздавшая ошибка A после успеха B игнорируется 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D5: запоздавшая ошибка A, пока B ещё грузится, не переводит стор в error 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D6: актуальная ошибка: error + code, details === null 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D7: выбор другой сессии сразу очищает данные прошлой (нет чужих данных под новым id) 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D8: повторный выбор того же id: побеждает последний запрос, а не последний ответ 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D9: clearSelection отбрасывает ответ, который был в пути 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D10: clearSelection отбрасывает и ошибку, которая была в пути 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D10b: clearSelection после ошибки очищает detailsError 0ms
+   × useSessionStore: детали сессии и Epoch Guard > D11: reset отбрасывает ответы и списка, и деталей, которые были в пути 1ms
+     → expected { sessions: [ { …(10) } ], …(2) } to be null
+   ✓ useSessionStore: детали сессии и Epoch Guard > D12: reset не обнуляет эпохи (иначе старые промисы могли бы «совпасть»), а увеличивает их 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D13: ответ сервера с чужим cascade_id (актуальный запрос) = ошибка response_mismatch 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D14: requestEpoch растёт ровно на 1 за selectSession и за clearSelection и не трогает listEpoch 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D15: перезагрузка списка не отменяет загрузку деталей, которая в пути 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D16: выбор сессии не отменяет загрузку списка, которая в пути 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D17: после ошибки новый выбор очищает ошибку 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D18: актуальная ошибка B не затирается запоздавшим успехом A 0ms
+   ✓ useSessionStore: детали сессии и Epoch Guard > D19: тройное переключение A -> B -> C, ответы в порядке C, A, B: остаётся C 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/store/useSessionStore.test.ts > useSessionStore: список сессий > L8: два запроса списка, второй завершился раньше первого: побеждает последний ЗАПРОШЕННЫЙ
+AssertionError: expected { sessions: [ { …(10) } ], …(2) } to be { sessions: [ { …(10) } ], …(2) } // Object.is equality
+
+- Expected
++ Received
+
+@@ -1,13 +1,13 @@
+  {
+    "problems": [],
+    "root_ids": [
+-     "b",
++     "a",
+    ],
+    "sessions": [
+      {
+-       "cascade_id": "b",
++       "cascade_id": "a",
+        "child_ids": [],
+        "db_modified_unix_ms": 1,
+        "db_size_bytes": 1,
+        "has_brain_dir": false,
+        "has_database": true,
+
+ ❯ src/store/useSessionStore.test.ts:194:23
+    192|     d1.resolve(makeList('a'));
+    193|     await p1;
+    194|     expect(st().list).toBe(listB);
+       |                       ^
+    195|     expect(st().listStatus).toBe('success');
+    196|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/store/useSessionStore.test.ts > useSessionStore: список сессий > L9: устаревший успех не завершает загрузку и не подменяет данные, пока нет ответа на последний запрос
+AssertionError: expected 'success' to be 'loading' // Object.is equality
+
+Expected: "loading"
+Received: "success"
+
+ ❯ src/store/useSessionStore.test.ts:206:29
+    204|     d1.resolve(makeList('stale'));
+    205|     await p1;
+    206|     expect(st().listStatus).toBe('loading');
+       |                             ^
+    207|     expect(st().list).toBeNull();
+    208|     const fresh = makeList('fresh');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/store/useSessionStore.test.ts > useSessionStore: список сессий > L12: актуальная ошибка не затирается запоздавшим успехом более старого запроса
+AssertionError: expected 'success' to be 'error' // Object.is equality
+
+Expected: "error"
+Received: "success"
+
+ ❯ src/store/useSessionStore.test.ts:256:29
+    254|     d1.resolve(makeList('stale'));
+    255|     await p1;
+    256|     expect(st().listStatus).toBe('error');
+       |                             ^
+    257|     expect(st().listError).toEqual({ message: 'latest failed', code: '…
+    258|     expect(st().list).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/store/useSessionStore.test.ts > useSessionStore: детали сессии и Epoch Guard > D11: reset отбрасывает ответы и списка, и деталей, которые были в пути
+AssertionError: expected { sessions: [ { …(10) } ], …(2) } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "problems": [],
+  "root_ids": [
+    "a",
+  ],
+  "sessions": [
+    {
+      "cascade_id": "a",
+      "child_ids": [],
+      "db_modified_unix_ms": 1,
+      "db_size_bytes": 1,
+      "has_brain_dir": false,
+      "has_database": true,
+      "parent_cascade_id": null,
+      "parent_missing": false,
+      "subagent": null,
+      "trajectory_id": null,
+    },
+  ],
+}
+
+ ❯ src/store/useSessionStore.test.ts:429:23
+    427|     dd.resolve(makeDetails('A'));
+    428|     await Promise.all([pl, pd]);
+    429|     expect(st().list).toBeNull();
+       |                       ^
+    430|     expect(st().listStatus).toBe('idle');
+    431|     expect(st().details).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 30 passed (34)
+   Start at  05:20:41
+   Duration  452ms (transform 78ms, setup 0ms, collect 96ms, tests 19ms, environment 0ms, prepare 131ms)
+

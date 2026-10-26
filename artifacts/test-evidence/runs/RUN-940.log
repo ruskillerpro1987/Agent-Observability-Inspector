@@ -1,0 +1,80 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.sessions.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/services/ipcClient.sessions.test.ts (35 tests | 1 failed) 15ms
+   ✓ listAntigravitySessions > I1: без аргументов: команда list_antigravity_sessions, roots: null (ровно один ключ) 2ms
+   ✓ listAntigravitySessions > I2: roots передаются как есть 0ms
+   ✓ listAntigravitySessions > I3: пустой массив roots не превращается в null (это осознанный «ноль корней») 0ms
+   ✓ listAntigravitySessions > I4: результат возвращается без изменений (та же ссылка) 1ms
+   ✓ loadSessionDetails > I5: аргументы Tauri: sessionId (camelCase!) и roots: null 0ms
+   ✓ loadSessionDetails > I6: roots передаются как есть 0ms
+   ✓ loadSessionDetails > I7: id не модифицируется (без trim/lowercase/кодирования) 0ms
+   ✓ loadSessionDetails > I8: результат возвращается без изменений 0ms
+   ✓ нормализация ошибок команд > E: list: строка 0ms
+   ✓ нормализация ошибок команд > E: details: строка 0ms
+   ✓ нормализация ошибок команд > E: list: Error 0ms
+   ✓ нормализация ошибок команд > E: details: Error 0ms
+   ✓ нормализация ошибок команд > E: list: объект {message, code} 0ms
+   ✓ нормализация ошибок команд > E: details: объект {message, code} 0ms
+   ✓ нормализация ошибок команд > E: list: объект {message} без code 0ms
+   ✓ нормализация ошибок команд > E: details: объект {message} без code 0ms
+   ✓ нормализация ошибок команд > E: list: объект с нестроковым code 0ms
+   ✓ нормализация ошибок команд > E: details: объект с нестроковым code 0ms
+   ✓ нормализация ошибок команд > E: list: объект с code: null 0ms
+   ✓ нормализация ошибок команд > E: details: объект с code: null 0ms
+   ✓ нормализация ошибок команд > E: list: объект без message 0ms
+   ✓ нормализация ошибок команд > E: details: объект без message 0ms
+   ✓ нормализация ошибок команд > E: list: объект с нестроковым message 0ms
+   ✓ нормализация ошибок команд > E: details: объект с нестроковым message 0ms
+   ✓ нормализация ошибок команд > E: list: число 0ms
+   ✓ нормализация ошибок команд > E: details: число 0ms
+   ✓ нормализация ошибок команд > E: list: null 0ms
+   ✓ нормализация ошибок команд > E: details: null 0ms
+   ✓ нормализация ошибок команд > E: list: undefined 0ms
+   ✓ нормализация ошибок команд > E: details: undefined 0ms
+   × нормализация ошибок команд > E2: IpcCommandError проходит насквозь той же ссылкой 6ms
+     → expected IpcCommandError: same { code: 'db' } to be IpcCommandError: same { code: 'db' } // Object.is equality
+
+If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+Expected: IpcCommandError: same { code: 'db' }
+Received: serializes to the same string
+
+   ✓ нормализация ошибок команд > E3: IpcCommandError: name и code доступны 0ms
+   ✓ getSystemStatus не изменился > G1: успех: команда get_system_status без аргументов 0ms
+   ✓ getSystemStatus не изменился > G2: ошибка-строка превращается в обычную Error (НЕ IpcCommandError) 0ms
+   ✓ getSystemStatus не изменился > G3: ошибка-объект с message превращается в Error с этим message 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/ipcClient.sessions.test.ts > нормализация ошибок команд > E2: IpcCommandError проходит насквозь той же ссылкой
+AssertionError: expected IpcCommandError: same { code: 'db' } to be IpcCommandError: same { code: 'db' } // Object.is equality
+
+If it should pass with deep equality, replace "toBe" with "toStrictEqual"
+
+Expected: IpcCommandError: same { code: 'db' }
+Received: serializes to the same string
+
+
+Compared values have no visual difference.
+
+ ❯ src/services/ipcClient.sessions.test.ts:122:53
+    120|     const original = new IpcCommandError('same', 'db');
+    121|     invokeMock.mockRejectedValueOnce(original);
+    122|     expect(await caught(listAntigravitySessions())).toBe(original);
+       |                                                     ^
+    123|   });
+    124| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 passed (35)
+   Start at  05:24:32
+   Duration  514ms (transform 58ms, setup 0ms, collect 70ms, tests 15ms, environment 0ms, prepare 158ms)
+
