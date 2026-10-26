@@ -51,6 +51,7 @@
 #### Готово (подтверждено кодом и тестами):
 - Каркас Tauri v2 + Rust (`src-tauri/Cargo.toml`, `src-tauri/src/lib.rs`, `src-tauri/src/main.rs`, `src-tauri/build.rs`, `src-tauri/tauri.conf.json`, `src-tauri/icons/`).
 - Каркас React 19 + TypeScript + Vitest (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/App.tsx`, `src/main.tsx`).
+- Шаг 2.1-C: Исправлено расхождение портов dev-запуска (порт 5173≠1420) и EBUSY вотчера Vite на `src-tauri/target`. В `src-tauri/tauri.conf.json` поле `build.devUrl` установлено в `"http://localhost:1420"`, в `vite.config.ts` настроен `server.watch.ignored: ['**/src-tauri/**']`. Контракт зафиксирован тестом `tests/dev_config.test.ts` (коммит C1 `d53951a`, Vitest 110 passed, 0 failed, 5 мутаций MUT-001–MUT-005 KILLED, процесс `antigravity-inspector` проверен при `cargo tauri dev`).
 - Typecheck (`npx tsc --noEmit`, RUN-051), build (`npm run build`, RUN-052) и проверка Rust-типов (`cargo check --tests --manifest-path src-tauri/Cargo.toml`, RUN-053) проходят чисто на коммите `5c2032d` (код выхода 0).
 #### В процессе:
 - *Нет.*
@@ -248,4 +249,5 @@
 8. **Шаг 1.6 / 1.6b**: Обнаружение сессий и сборка графа субагентов (`discovery.rs`, `read_session_identity`, режим `Skip`, трекинг `DiscoveryProblem`). ACCEPTED (код `13b006b`, clippy fix `38af7ad`, свидетельства `17c6b01`, 26 Vitest (`RUN-832`) + 149 Rust тестов, аудит верификатора 14 мутантов: 12 KILLED, 2 SURVIVED).
 9. **Шаг 2.1-A / 2.0-H**: Rust IPC-команды сессий и шаг гигиены 2.0-H (закрытие техдолга TD-04 (unwrap), TD-05, TD-06, TD-07, коммиты 2c9c164, 0c840ae, 3104e76; 177 Rust + 26 Vitest, 4 мутации KILLED, verify_task RUN-878 TASK DONE. Верификатор подтвердил хеши входных и отформатированных тестов, 5 независимых мутантов по правкам discovery.rs убиты).
 10. **Шаг 2.1-B**: Zustand store с защитой от гонок (Epoch Guard), методы ipcClient, TS-типы сессий. Принят (код `7b85f46`, свидетельства `RUN-951`, 103 Vitest + 177 Rust тестов, 14 мутаций MUT-001–MUT-013, MUT-015 KILLED, verify_task RUN-952 TASK DONE).
-11. **Шаг 2.2 (следующая веха)**: Сайдбар сессий и навигатор по субагентам (`SessionSidebar.tsx`, `SubagentTree.tsx`).
+11. **Шаг 2.1-C**: Исправление расхождения портов dev-запуска (порт 5173≠1420) и EBUSY вотчера Vite на `src-tauri/target`. Принят (код `d53951a`, Vitest 110 passed (`RUN-978`), 5 мутаций MUT-001–MUT-005 KILLED).
+12. **Шаг 2.2 (следующая веха)**: Сайдбар сессий и навигатор по субагентам (`SessionSidebar.tsx`, `SubagentTree.tsx`).

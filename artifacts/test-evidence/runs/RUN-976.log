@@ -1,0 +1,57 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/dev_config.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/dev_config.test.ts (7 tests | 2 failed) 10ms
+   ✓ dev config contract (vite <-> tauri) > V1: Vite задаёт порт явно и strictPort === true (иначе при занятом порте он уедет на другой, и Tauri его не найдёт) 1ms
+   ✓ dev config contract (vite <-> tauri) > V2: tauri.conf.json build.devUrl указывает на порт Vite (localhost) 1ms
+   ✓ dev config contract (vite <-> tauri) > V3: beforeDevCommand запускает Vite через npm run dev 0ms
+   ✓ dev config contract (vite <-> tauri) > V4: порт Vite зафиксирован как 1420 (менять только осознанно вместе с devUrl) 0ms
+   ✓ dev config contract (vite <-> tauri) > V5: frontendDist и beforeBuildCommand согласованы со сборкой Vite 0ms
+   × dev config contract (vite <-> tauri) > V6: Vite не следит за src-tauri (иначе EBUSY на .dll из target/ роняет dev-сервер на Windows) 6ms
+     → expected false to be true // Object.is equality
+   × dev config contract (vite <-> tauri) > V7: игнор src-tauri не должен зацепить исходники фронтенда (шаблон не содержит src/ целиком) 1ms
+     → expected '**' not to be '**' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/dev_config.test.ts > dev config contract (vite <-> tauri) > V6: Vite не следит за src-tauri (иначе EBUSY на .dll из target/ роняет dev-сервер на Windows)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/dev_config.test.ts:46:80
+     44|     const asStrings = patterns.filter((p): p is string => typeof p ===…
+     45|     expect(asStrings.length).toBeGreaterThan(0);
+     46|     expect(asStrings.some((p) => p.replace(/\\/g, '/').includes('src-t…
+       |                                                                                ^
+     47|   });
+     48| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/dev_config.test.ts > dev config contract (vite <-> tauri) > V7: игнор src-tauri не должен зацепить исходники фронтенда (шаблон не содержит src/ целиком)
+AssertionError: expected '**' not to be '**' // Object.is equality
+ ❯ tests/dev_config.test.ts:55:21
+     53|       expect(typeof p).toBe('string');
+     54|       expect(p).not.toMatch(/^\*\*\/src\/?\*{0,2}$/);
+     55|       expect(p).not.toBe('**');
+       |                     ^
+     56|       expect(p).not.toBe('**/*');
+     57|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  16:21:06
+   Duration  660ms (transform 42ms, setup 0ms, collect 276ms, tests 10ms, environment 0ms, prepare 134ms)
+

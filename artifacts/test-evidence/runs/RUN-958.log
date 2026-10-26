@@ -1,0 +1,37 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/dev_config.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/dev_config.test.ts (7 tests | 1 failed) 8ms
+   ✓ dev config contract (vite <-> tauri) > V1: Vite задаёт порт явно и strictPort === true (иначе при занятом порте он уедет на другой, и Tauri его не найдёт) 1ms
+   ✓ dev config contract (vite <-> tauri) > V2: tauri.conf.json build.devUrl указывает на порт Vite (localhost) 1ms
+   ✓ dev config contract (vite <-> tauri) > V3: beforeDevCommand запускает Vite через npm run dev 0ms
+   ✓ dev config contract (vite <-> tauri) > V4: порт Vite зафиксирован как 1420 (менять только осознанно вместе с devUrl) 0ms
+   ✓ dev config contract (vite <-> tauri) > V5: frontendDist и beforeBuildCommand согласованы со сборкой Vite 0ms
+   × dev config contract (vite <-> tauri) > V6: Vite не следит за src-tauri (иначе EBUSY на .dll из target/ роняет dev-сервер на Windows) 4ms
+     → expected 0 to be greater than 0
+   ✓ dev config contract (vite <-> tauri) > V7: игнор src-tauri не должен зацепить исходники фронтенда (шаблон не содержит src/ целиком) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/dev_config.test.ts > dev config contract (vite <-> tauri) > V6: Vite не следит за src-tauri (иначе EBUSY на .dll из target/ роняет dev-сервер на Windows)
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/dev_config.test.ts:45:30
+     43|     const patterns = Array.isArray(ignored) ? ignored : ignored === un…
+     44|     const asStrings = patterns.filter((p): p is string => typeof p ===…
+     45|     expect(asStrings.length).toBeGreaterThan(0);
+       |                              ^
+     46|     expect(asStrings.some((p) => p.replace(/\\/g, '/').includes('src-t…
+     47|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  16:15:10
+   Duration  589ms (transform 37ms, setup 0ms, collect 254ms, tests 8ms, environment 0ms, prepare 107ms)
+
