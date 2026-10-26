@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import type { SessionDetails, SessionList } from '../types/sessions';
 
 export interface SystemStatus {
   app_version: string;
@@ -7,6 +8,43 @@ export interface SystemStatus {
 
 export interface IpcError {
   message: string;
+}
+
+export class IpcCommandError extends Error {
+  override readonly name = 'IpcCommandError';
+  readonly code: string | null;
+
+  constructor(message: string, code: string | null = null) {
+    super(message);
+    this.code = code;
+  }
+}
+
+function normalizeIpcError(err: unknown): IpcCommandError {
+  if (err instanceof IpcCommandError) {
+    return err;
+  }
+  if (typeof err === 'string') {
+    return new IpcCommandError(err, null);
+  }
+  if (err instanceof Error) {
+    return new IpcCommandError(err.message, null);
+  }
+  if (err !== null && typeof err === 'object') {
+    if ('message' in err && typeof (err as { message: unknown }).message === 'string') {
+      const code =
+        'code' in err && typeof (err as { code: unknown }).code === 'string'
+          ? (err as { code: string }).code
+          : null;
+      return new IpcCommandError((err as { message: string }).message, code);
+    }
+    try {
+      return new IpcCommandError(JSON.stringify(err), null);
+    } catch {
+      return new IpcCommandError(String(err), null);
+    }
+  }
+  return new IpcCommandError(String(err), null);
 }
 
 export async function getSystemStatus(): Promise<SystemStatus> {
@@ -28,5 +66,27 @@ export async function getSystemStatus(): Promise<SystemStatus> {
       throw err;
     }
     throw new Error(String(err));
+  }
+}
+
+export async function listAntigravitySessions(roots?: string[]): Promise<SessionList> {
+  try {
+    return await invoke<SessionList>('list_antigravity_sessions', { roots: roots ?? null });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
+  }
+}
+
+export async function loadSessionDetails(
+  sessionId: string,
+  roots?: string[],
+): Promise<SessionDetails> {
+  try {
+    return await invoke<SessionDetails>('load_session_details', {
+      sessionId,
+      roots: roots ?? null,
+    });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
   }
 }
