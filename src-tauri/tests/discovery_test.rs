@@ -888,10 +888,12 @@ fn descriptor_parser_reports_exact_problems() {
         "field `spawnStepIndex` must be a non-negative integer"
     );
     assert_eq!(
-        ok(&|v| {
-            v.as_object_mut().unwrap().remove("workspaceUris");
-        }),
-        "missing field `workspaceUris`"
+        ok(&|v| v["workspaceUris"] = serde_json::json!(null)),
+        "field `workspaceUris` must be an array of strings"
+    );
+    assert_eq!(
+        ok(&|v| v["workspaceUris"] = serde_json::json!({"a": 1})),
+        "field `workspaceUris` must be an array of strings"
     );
     assert_eq!(
         ok(&|v| v["workspaceUris"] = serde_json::json!("u")),
@@ -1157,4 +1159,170 @@ fn discovery_error_display_exact() {
     for (e, s) in cases {
         assert_eq!(e.to_string(), s);
     }
+}
+
+// ---------- шаг 2.1-D: реальные дескрипторы без workspaceUris ----------
+
+const REAL_TOP: &str = "4dddb7de-e5f3-4ae6-8f09-385d50447ff2";
+const REAL_MID: &str = "6c8c9cd8-f549-4add-938c-9611919cb1f7";
+const REAL_LEAF_A: &str = "0e5b7a2f-662d-43ed-b3a4-854a9d70f952";
+const REAL_LEAF_B: &str = "1b7b7cde-625b-4346-8236-b03ea909aba2";
+
+// Дословное содержимое трёх файлов с реальной машины (включая пробелы после запятых).
+const REAL_DESC_MID: &str = r#"{"conversationId":"6c8c9cd8-f549-4add-938c-9611919cb1f7", "subagentDescriptor":{"typeName":"DeepCoder", "role":"Theme and UI Developer"}, "state":"SUBAGENT_STATE_ALIVE", "spawnStepIndex":2}"#;
+const REAL_DESC_LEAF_A: &str = r#"{"conversationId":"0e5b7a2f-662d-43ed-b3a4-854a9d70f952", "subagentDescriptor":{"typeName":"DeepCoderWorkerL0", "role":"Layer 0 Worker"}, "state":"SUBAGENT_STATE_ALIVE", "spawnStepIndex":3}"#;
+const REAL_DESC_LEAF_B: &str = r#"{"conversationId":"1b7b7cde-625b-4346-8236-b03ea909aba2", "subagentDescriptor":{"typeName":"DeepCoderImprovementWorker", "role":"Improvement Worker"}, "state":"SUBAGENT_STATE_ALIVE", "spawnStepIndex":9}"#;
+
+#[test]
+fn real_descriptors_without_workspace_uris_parse_with_empty_list() {
+    let cases = [
+        (
+            REAL_DESC_MID,
+            REAL_MID,
+            "DeepCoder",
+            "Theme and UI Developer",
+            2,
+        ),
+        (
+            REAL_DESC_LEAF_A,
+            REAL_LEAF_A,
+            "DeepCoderWorkerL0",
+            "Layer 0 Worker",
+            3,
+        ),
+        (
+            REAL_DESC_LEAF_B,
+            REAL_LEAF_B,
+            "DeepCoderImprovementWorker",
+            "Improvement Worker",
+            9,
+        ),
+    ];
+    for (json, id, type_name, role, spawn) in cases {
+        let d = parse_subagent_descriptor(json, id, "P")
+            .unwrap_or_else(|e| panic!("реальный дескриптор {id} должен разбираться: {e}"));
+        assert_eq!(d.type_name, type_name);
+        assert_eq!(d.role, role);
+        assert_eq!(d.state, SubagentState::Alive);
+        assert_eq!(d.spawn_step_index, spawn);
+        assert!(
+            d.workspace_uris.is_empty(),
+            "без поля список должен быть пустым: {id}"
+        );
+    }
+}
+
+#[test]
+fn present_workspace_uris_are_still_preserved_in_order() {
+    let d = parse_subagent_descriptor(
+        r#"{"conversationId":"c","subagentDescriptor":{"typeName":"t","role":"r"},"state":"SUBAGENT_STATE_ALIVE","spawnStepIndex":0,"workspaceUris":["file:///b","file:///a"]}"#,
+        "c",
+        "P",
+    )
+    .unwrap();
+    assert_eq!(
+        d.workspace_uris,
+        vec!["file:///b".to_string(), "file:///a".to_string()]
+    );
+}
+
+#[test]
+fn nested_real_chain_without_workspace_uris_is_linked_with_no_problems() {
+    let root = TempDir::new("real-chain");
+    add_session(&root, REAL_TOP, None);
+    add_session(&root, REAL_MID, Some(REAL_TOP));
+    add_session(&root, REAL_LEAF_A, Some(REAL_MID));
+    add_session(&root, REAL_LEAF_B, Some(REAL_MID));
+    fs::write(
+        root.subagents(REAL_TOP).join(format!("{REAL_MID}.json")),
+        REAL_DESC_MID,
+    )
+    .unwrap();
+    fs::write(
+        root.subagents(REAL_MID).join(format!("{REAL_LEAF_A}.json")),
+        REAL_DESC_LEAF_A,
+    )
+    .unwrap();
+    fs::write(
+        root.subagents(REAL_MID).join(format!("{REAL_LEAF_B}.json")),
+        REAL_DESC_LEAF_B,
+    )
+    .unwrap();
+
+    let g = ok_of(&[root.path().to_path_buf()]);
+    assert!(
+        g.problems.is_empty(),
+        "не должно быть проблем: {:?}",
+        g.problems
+    );
+    assert_eq!(g.root_ids, vec![REAL_TOP.to_string()]);
+    assert_eq!(g.children.get(REAL_TOP), Some(&vec![REAL_MID.to_string()]));
+    assert_eq!(
+        g.children.get(REAL_MID),
+        Some(&vec![REAL_LEAF_A.to_string(), REAL_LEAF_B.to_string()]),
+        "дети упорядочены по spawnStepIndex (3, 9)"
+    );
+    for id in [REAL_MID, REAL_LEAF_A, REAL_LEAF_B] {
+        let s = &g.sessions[id];
+        let d = s
+            .descriptor
+            .as_ref()
+            .unwrap_or_else(|| panic!("у {id} должен быть дескриптор"));
+        assert!(d.workspace_uris.is_empty());
+        assert!(!s.parent_missing);
+    }
+    assert_eq!(g.sessions[REAL_MID].parent_id.as_deref(), Some(REAL_TOP));
+    assert!(g.sessions[REAL_TOP].descriptor.is_none());
+}
+
+#[test]
+fn nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field() {
+    // Дескриптор без workspaceUris раньше отбрасывался, и субагент всплывал как корень.
+    let root = TempDir::new("real-chain-desc-only");
+    add_session(&root, REAL_TOP, None);
+    add_session(&root, REAL_MID, None);
+    fs::write(
+        root.subagents(REAL_TOP).join(format!("{REAL_MID}.json")),
+        REAL_DESC_MID,
+    )
+    .unwrap();
+
+    let g = ok_of(&[root.path().to_path_buf()]);
+    assert!(g.problems.is_empty(), "{:?}", g.problems);
+    assert_eq!(g.root_ids, vec![REAL_TOP.to_string()]);
+    assert_eq!(g.sessions[REAL_MID].parent_id.as_deref(), Some(REAL_TOP));
+    assert_eq!(g.children.get(REAL_TOP), Some(&vec![REAL_MID.to_string()]));
+}
+
+#[test]
+fn skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems() {
+    // Именно этот режим использует список сессий в интерфейсе (IPC list_antigravity_sessions).
+    let root = TempDir::new("real-chain-skip");
+    for id in [REAL_TOP, REAL_MID, REAL_LEAF_A, REAL_LEAF_B] {
+        fs::write(root.conv().join(format!("{id}.db")), b"not a database").unwrap();
+    }
+    fs::write(
+        root.subagents(REAL_TOP).join(format!("{REAL_MID}.json")),
+        REAL_DESC_MID,
+    )
+    .unwrap();
+    fs::write(
+        root.subagents(REAL_MID).join(format!("{REAL_LEAF_A}.json")),
+        REAL_DESC_LEAF_A,
+    )
+    .unwrap();
+    fs::write(
+        root.subagents(REAL_MID).join(format!("{REAL_LEAF_B}.json")),
+        REAL_DESC_LEAF_B,
+    )
+    .unwrap();
+
+    let g = discover_sessions_with(&[root.path().to_path_buf()], &skip()).unwrap();
+    assert!(g.problems.is_empty(), "{:?}", g.problems);
+    assert_eq!(g.root_ids, vec![REAL_TOP.to_string()]);
+    assert_eq!(g.children.get(REAL_TOP), Some(&vec![REAL_MID.to_string()]));
+    assert_eq!(
+        g.children.get(REAL_MID),
+        Some(&vec![REAL_LEAF_A.to_string(), REAL_LEAF_B.to_string()])
+    );
 }

@@ -262,20 +262,23 @@ pub fn parse_subagent_descriptor(
     let spawn_step_index = spawn_num;
 
     // 5. workspaceUris
-    let uris_val = obj
-        .get("workspaceUris")
-        .ok_or_else(|| err("missing field `workspaceUris`".to_string()))?;
-    let uris_arr = uris_val
-        .as_array()
-        .ok_or_else(|| err("field `workspaceUris` must be an array of strings".to_string()))?;
+    let workspace_uris = match obj.get("workspaceUris") {
+        None => Vec::new(),
+        Some(uris_val) => {
+            let uris_arr = uris_val.as_array().ok_or_else(|| {
+                err("field `workspaceUris` must be an array of strings".to_string())
+            })?;
 
-    let mut workspace_uris = Vec::new();
-    for item in uris_arr {
-        let uri = item
-            .as_str()
-            .ok_or_else(|| err("field `workspaceUris` must be an array of strings".to_string()))?;
-        workspace_uris.push(uri.to_string());
-    }
+            let mut workspace_uris = Vec::new();
+            for item in uris_arr {
+                let uri = item.as_str().ok_or_else(|| {
+                    err("field `workspaceUris` must be an array of strings".to_string())
+                })?;
+                workspace_uris.push(uri.to_string());
+            }
+            workspace_uris
+        }
+    };
 
     Ok(SubagentDescriptor {
         type_name: type_name.to_string(),
