@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-25.
+> **Дата обновления:** 2026-10-26.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -193,8 +193,15 @@
   - Тесты: 27 тестов в `src-tauri/tests/session_ipc_test.rs`, эталонные фикстуры `tests/fixtures/ipc_sessions_golden.json` и `tests/fixtures/gen_ipc_sessions_golden.py`.
   - Счётчики тестов на коммите 3104e76 (Шаг гигиены 2.0-H): Rust `3 + 17 + 38 + 14 + 8 + 4 + 16 + 16 + 27 + 20 + 14 = 177` passed, 0 failed (`RUN-896`); `cargo check` (`RUN-835`, exit 0); `cargo clippy --all-targets -D warnings` (`RUN-897`, exit 0); `cargo fmt --check` (exit 0); Vitest 26 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-898`); `npx tsc --noEmit` (`RUN-883`, exit 0); `npm run build` (`RUN-840`, exit 0); `verify_task --base 848ecb1 --solo` (`RUN-878`, `TASK DONE`, роли не разделены). Ранее на cbbdb2b: 176 Rust.
   - Мутационный аудит: 12 обязательных мутаций `MUT-001`–`MUT-012` для `session_ipc.rs` и `ipc_commands.rs` — все 12 `KILLED`, 0 `SURVIVED`.
+- Реализован Zustand-стор сессий с Epoch Guard, методы ipcClient и TS-типы сессий (`src/store/useSessionStore.ts`, `src/services/ipcClient.ts`, `src/types/sessions.ts`):
+  - **Статус:** Шаг 2.1-B реализован (код `7b85f46`).
+  - TypeScript-типы сессий (`src/types/sessions.ts`): точное зеркало Rust DTO (`SubagentInfo`, `SessionSummary`, `SessionProblem`, `SessionList`, `SessionDetails`, `SUBAGENT_STATE_VARIANTS`). Контракт проверен тестами `tests/sessions_contract.test.ts` (8 тестов) против эталона `tests/fixtures/ipc_sessions_golden.json` без `as`-приведений.
+  - IPC-клиент (`src/services/ipcClient.ts`): реализованы методы `listAntigravitySessions` и `loadSessionDetails` (вызовы Tauri с ключами `{ roots: roots ?? null }` и `{ sessionId, roots: roots ?? null }`), класс `IpcCommandError` (`name = 'IpcCommandError'`, `code: string | null`), нормализация ошибок invoke (passthrough для `IpcCommandError`, строка, Error, объект с message и code, JSON.stringify, String). Поведение и ошибки `getSystemStatus` не затронуты. 35 тестов в `src/services/ipcClient.sessions.test.ts`.
+  - Zustand-стор (`src/store/useSessionStore.ts`): независимые счётчики эпох `listEpoch` и `requestEpoch` (начальные 0), защита от гонок при параллельных/запоздавших ответах и ошибках (Epoch Guard), очистка details при выборе новой сессии, детекция несовпадения `cascade_id` (`response_mismatch`), инкремент обеих эпох при `reset()`. 34 теста в `src/store/useSessionStore.test.ts`.
+  - Мутационный аудит: 14 мутаций `MUT-001`–`MUT-013`, `MUT-015` (все 14 `KILLED`, 0 `SURVIVED` на `7b85f46`).
+  - Счётчики тестов на коммите `7b85f46`: Vitest 103 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-951`); Rust 177 passed, 0 failed (`RUN-902`); typecheck `npx tsc --noEmit` (`RUN-899`, exit 0); сборка `npm run build` (`RUN-901`, exit 0); приёмка `node scripts/verify_task.mjs --base a9d8da6 --solo` (`RUN-952`, `TASK DONE`, роли не разделены).
 #### В процессе:
-- *Шаг 2.1-B (Zustand store).*
+- *Нет.*
 #### Отложено (Технический долг):
 - См. TD-08 (IPC-ответ load_session_details без пагинации) и TD-09 (отставание db_size_bytes/db_modified_unix_ms от -wal до checkpoint).
 
@@ -240,4 +247,5 @@
 7. **Шаг 1.5**: Парсер JSONL-транскриптов и логов задач субагентов (`logs_reader.rs`). Принят и запушен (код `fe4d2e5`, свидетельства `58437ec`, 26 Vitest (`RUN-717`) + 112 Rust тестов (`3+17+14+8+4+16+16+20+14=112`, `RUN-635`), мутации `MUT-001`–`MUT-026` KILLED, верификация `verify_task` `RUN-719`).
 8. **Шаг 1.6 / 1.6b**: Обнаружение сессий и сборка графа субагентов (`discovery.rs`, `read_session_identity`, режим `Skip`, трекинг `DiscoveryProblem`). ACCEPTED (код `13b006b`, clippy fix `38af7ad`, свидетельства `17c6b01`, 26 Vitest (`RUN-832`) + 149 Rust тестов, аудит верификатора 14 мутантов: 12 KILLED, 2 SURVIVED).
 9. **Шаг 2.1-A / 2.0-H**: Rust IPC-команды сессий и шаг гигиены 2.0-H (закрытие техдолга TD-04 (unwrap), TD-05, TD-06, TD-07, коммиты 2c9c164, 0c840ae, 3104e76; 177 Rust + 26 Vitest, 4 мутации KILLED, verify_task RUN-878 TASK DONE. Верификатор подтвердил хеши входных и отформатированных тестов, 5 независимых мутантов по правкам discovery.rs убиты).
-10. **Шаг 2.1-B (следующая веха)**: Zustand store с защитой от гонок (Epoch Guard).
+10. **Шаг 2.1-B**: Zustand store с защитой от гонок (Epoch Guard), методы ipcClient, TS-типы сессий. Выполнен (код `7b85f46`, свидетельства `RUN-951`, 103 Vitest + 177 Rust тестов, 14 мутаций MUT-001–MUT-013, MUT-015 KILLED, verify_task RUN-952 TASK DONE).
+11. **Шаг 2.2 (следующая веха)**: Сайдбар сессий и навигатор по субагентам (`SessionSidebar.tsx`, `SubagentTree.tsx`).
