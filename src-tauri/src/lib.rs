@@ -8,7 +8,8 @@ pub fn run() {
         .invoke_handler(tauri::generate_handler![
             interfaces::ipc_commands::get_system_status,
             interfaces::session_ipc::list_antigravity_sessions,
-            interfaces::session_ipc::load_session_details
+            interfaces::session_ipc::load_session_details,
+            interfaces::session_ipc::open_session_db
         ])
         .setup(|_app| Ok(()))
         .run(tauri::generate_context!())

@@ -213,6 +213,41 @@ pub fn load_session_details_from_roots(
     })
 }
 
+pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcError> {
+    if path.trim().is_empty() {
+        return Err(IpcError::new(
+            "invalid_path",
+            "database path must not be empty",
+        ));
+    }
+
+    let p = Path::new(path);
+    if !p.exists() {
+        return Err(IpcError::new(
+            "file_not_found",
+            format!("database file not found: {path}"),
+        ));
+    }
+
+    if !p.is_file() {
+        return Err(IpcError::new("not_a_file", format!("not a file: {path}")));
+    }
+
+    let raw = read_session_db(p).map_err(|e| IpcError::new("db", e.to_string()))?;
+
+    let steps =
+        decode_steps(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
+
+    Ok(SessionDetailsDto {
+        cascade_id: raw.trajectory_meta.cascade_id.clone(),
+        trajectory: raw.trajectory_meta,
+        parent_cascade_id: None,
+        parent_missing: false,
+        step_count: steps.len() as u64,
+        steps,
+    })
+}
+
 #[tauri::command]
 pub async fn list_antigravity_sessions(
     app: tauri::AppHandle,
@@ -238,4 +273,11 @@ pub async fn load_session_details(
     })
     .await
     .map_err(|e| IpcError::new("internal", e.to_string()))?
+}
+
+#[tauri::command]
+pub async fn open_session_db(path: String) -> Result<SessionDetailsDto, IpcError> {
+    tauri::async_runtime::spawn_blocking(move || open_session_db_from_path(&path))
+        .await
+        .map_err(|e| IpcError::new("internal", e.to_string()))?
 }
