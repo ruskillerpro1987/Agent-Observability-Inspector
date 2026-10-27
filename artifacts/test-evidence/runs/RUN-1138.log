@@ -1,0 +1,231 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests | 3 failed) 340ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка 155ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B2: клик открывает диалог один раз и передаёт выбранный путь в openDbFile одним аргументом 16ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B3: отмена диалога (null): ничего не открывается, ошибки нет 11ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B4: ошибка диалога: role="alert" с текстом и кодом, файл не открывается; следующая попытка очищает сообщение 19ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B5: ошибка диалога без кода показывается без пустых скобок 14ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B6: пока диалог открыт, кнопка недоступна; после ответа снова доступна (повторный клик не открывает второй диалог) 21ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B7: после ошибки диалога кнопка снова доступна 17ms
+   ✓ SessionSidebar: открытый файл > B8: без открытого файла секции «Открытый файл» нет 3ms
+   × SessionSidebar: открытый файл > B9: с открытым файлом: секция показывает имя файла (без каталога), первые 8 символов id и число шагов 12ms
+     → Unable to find an element with the text: сессия (1).db. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Открытый файл"
+>
+  <span
+    title="D:\\Мои сессии\\сессия (1).db"
+  >
+    D:\Мои сессии\сессия (1).db
+  </span>
+  <span>
+    f00dcafe
+  </span>
+  <span>
+    шагов: 
+    42
+  </span>
+  <button
+    aria-label="Закрыть файл"
+    type="button"
+  >
+    Закрыть файл
+  </button>
+</section>
+   × SessionSidebar: открытый файл > B10: полный путь доступен в подсказке (title) имени файла 6ms
+     → Unable to find an element with the text: сессия (1).db. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Открытый файл"
+>
+  <span
+    title="D:\\Мои сессии\\сессия (1).db"
+  >
+    D:\Мои сессии\сессия (1).db
+  </span>
+  <span>
+    f00dcafe
+  </span>
+  <span>
+    шагов: 
+    1
+  </span>
+  <button
+    aria-label="Закрыть файл"
+    type="button"
+  >
+    Закрыть файл
+  </button>
+</section>
+   × SessionSidebar: открытый файл > B11: имя берётся и из пути с «/» 5ms
+     → Unable to find an element with the text: x.db. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Открытый файл"
+>
+  <span
+    title="/home/user/data/x.db"
+  >
+    /home/user/data/x.db
+  </span>
+  <span>
+    f00dcafe
+  </span>
+  <span>
+    шагов: 
+    1
+  </span>
+  <button
+    aria-label="Закрыть файл"
+    type="button"
+  >
+    Закрыть файл
+  </button>
+</section>
+   ✓ SessionSidebar: открытый файл > B12: пока детали ещё не пришли/устарели, «шагов:» в секции нет 4ms
+   ✓ SessionSidebar: открытый файл > B12b: детали другой сессии (не того файла): «шагов:» в секции нет 4ms
+   ✓ SessionSidebar: открытый файл > B12c: детали файла при статусе loading: «шагов:» в секции нет 5ms
+   ✓ SessionSidebar: открытый файл > B12c: детали файла при статусе error: «шагов:» в секции нет 5ms
+   ✓ SessionSidebar: открытый файл > B12c: детали файла при статусе idle: «шагов:» в секции нет 5ms
+   ✓ SessionSidebar: открытый файл > B13: кнопка «Закрыть файл» вызывает clearSelection ровно один раз без аргументов 5ms
+   ✓ SessionSidebar: открытый файл > B14: файл, не входящий в список, не подсвечивает ни один элемент дерева; шагов у дерева нет 8ms
+   ✓ SessionSidebar: открытый файл > B15: файл с cascade_id из списка подсвечивает эту сессию в дереве и показывает шаги у неё 7ms
+   ✓ SessionSidebar: ошибка загрузки деталей > B16: ошибка деталей (в т.ч. открытия файла) показывается role="alert" с текстом и кодом 4ms
+   ✓ SessionSidebar: ошибка загрузки деталей > B17: ошибка деталей без кода: без скобок 4ms
+   ✓ SessionSidebar: ошибка загрузки деталей > B18: без ошибки деталей (idle/loading/success) alert нет 6ms
+   ✓ SessionSidebar: ошибка загрузки деталей > B19: ошибка списка и ошибка деталей показываются одновременно, раздельно 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.open.test.tsx > SessionSidebar: открытый файл > B9: с открытым файлом: секция показывает имя файла (без каталога), первые 8 символов id и число шагов
+TestingLibraryElementError: Unable to find an element with the text: сессия (1).db. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Открытый файл"
+>
+  <span
+    title="D:\\Мои сессии\\сессия (1).db"
+  >
+    D:\Мои сессии\сессия (1).db
+  </span>
+  <span>
+    f00dcafe
+  </span>
+  <span>
+    шагов: 
+    42
+  </span>
+  <button
+    aria-label="Закрыть файл"
+    type="button"
+  >
+    Закрыть файл
+  </button>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SessionSidebar.open.test.tsx:175:28
+    173|     render(<SessionSidebar />);
+    174|     const section = screen.getByRole('region', { name: 'Открытый файл'…
+    175|     expect(within(section).getByText('сессия (1).db')).toBeTruthy();
+       |                            ^
+    176|     expect(section.textContent).toContain(FILE_ID.slice(0, 8));
+    177|     expect(section.textContent).toContain('шагов: 42');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.open.test.tsx > SessionSidebar: открытый файл > B10: полный путь доступен в подсказке (title) имени файла
+TestingLibraryElementError: Unable to find an element with the text: сессия (1).db. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Открытый файл"
+>
+  <span
+    title="D:\\Мои сессии\\сессия (1).db"
+  >
+    D:\Мои сессии\сессия (1).db
+  </span>
+  <span>
+    f00dcafe
+  </span>
+  <span>
+    шагов: 
+    1
+  </span>
+  <button
+    aria-label="Закрыть файл"
+    type="button"
+  >
+    Закрыть файл
+  </button>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SessionSidebar.open.test.tsx:185:74
+    183|     seed({ selectedId: FILE_ID, openedFile: { path: FILE, cascadeId: F…
+    184|     render(<SessionSidebar />);
+    185|     expect(within(screen.getByRole('region', { name: 'Открытый файл' }…
+       |                                                                          ^
+    186|   });
+    187| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.open.test.tsx > SessionSidebar: открытый файл > B11: имя берётся и из пути с «/»
+TestingLibraryElementError: Unable to find an element with the text: x.db. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Открытый файл"
+>
+  <span
+    title="/home/user/data/x.db"
+  >
+    /home/user/data/x.db
+  </span>
+  <span>
+    f00dcafe
+  </span>
+  <span>
+    шагов: 
+    1
+  </span>
+  <button
+    aria-label="Закрыть файл"
+    type="button"
+  >
+    Закрыть файл
+  </button>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SessionSidebar.open.test.tsx:197:28
+    195|     render(<SessionSidebar />);
+    196|     const section = screen.getByRole('region', { name: 'Открытый файл'…
+    197|     expect(within(section).getByText('x.db')).toBeTruthy();
+       |                            ^
+    198|     expect(section.textContent).not.toContain('/home');
+    199|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 20 passed (23)
+   Start at  21:28:57
+   Duration  1.93s (transform 111ms, setup 0ms, collect 333ms, tests 340ms, environment 868ms, prepare 141ms)
+

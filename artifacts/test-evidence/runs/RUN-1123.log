@@ -1,0 +1,53 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/store/useSessionStore.open.test.ts (17 tests | 1 failed) 14ms
+   ✓ openDbFile: начало и успех > O1: исходное состояние: открытого файла нет 1ms
+   ✓ openDbFile: начало и успех > O2: сразу после вызова: loading, прежний выбор и детали сброшены, эпоха +1, ipc вызван один раз с одним путём 1ms
+   ✓ openDbFile: начало и успех > O3: успех: selectedId = cascade_id из ответа, openedFile {path, cascadeId}, детали как есть 0ms
+   ✓ openDbFile: начало и успех > O4: открытие файла не использует обнаружение: loadSessionDetails не вызывается, список не трогается 0ms
+   ✓ openDbFile: начало и успех > O5: файл с тем же cascade_id, что есть в списке, тоже открывается, и выбранной становится эта сессия 0ms
+   ✓ openDbFile: ошибки > O6: IpcCommandError: message и code сохраняются, выбора и файла нет 0ms
+   ✓ openDbFile: ошибки > O7: обычный Error и строка: code = null 0ms
+   ✓ openDbFile: ошибки > O8: после ошибки новая успешная попытка очищает ошибку 0ms
+   × openDbFile: ошибки > O9: неудачное открытие не оставляет прежний открытый файл 6ms
+     → expected { path: 'a.db', cascadeId: 'A' } to be null
+   ✓ openDbFile: защита от гонок (общий счётчик requestEpoch) > O10: два открытия подряд: поздний ответ первого игнорируется 0ms
+   ✓ openDbFile: защита от гонок (общий счётчик requestEpoch) > O11: поздняя ОШИБКА первого открытия не портит результат второго 0ms
+   ✓ openDbFile: защита от гонок (общий счётчик requestEpoch) > O12: выбор сессии из списка после открытия файла: ответ файла игнорируется, openedFile остаётся null 0ms
+   ✓ openDbFile: защита от гонок (общий счётчик requestEpoch) > O13: открытие файла после выбора сессии: ответ сессии игнорируется 0ms
+   ✓ openedFile: сброс другими действиями > O14: selectSession сразу очищает openedFile 0ms
+   ✓ openedFile: сброс другими действиями > O15: clearSelection очищает openedFile и выбор 0ms
+   ✓ openedFile: сброс другими действиями > O16: clearSelection во время открытия отменяет его: поздний ответ игнорируется 0ms
+   ✓ openedFile: сброс другими действиями > O17: reset очищает openedFile, а поздний ответ после reset игнорируется 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/store/useSessionStore.open.test.ts > openDbFile: ошибки > O9: неудачное открытие не оставляет прежний открытый файл
+AssertionError: expected { path: 'a.db', cascadeId: 'A' } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "cascadeId": "A",
+  "path": "a.db",
+}
+
+ ❯ src/store/useSessionStore.open.test.ts:179:29
+    177|     openMock.mockRejectedValueOnce(new IpcCommandError('nope', 'db'));
+    178|     await st().openDbFile('b.db');
+    179|     expect(st().openedFile).toBeNull();
+       |                             ^
+    180|     expect(st().selectedId).toBeNull();
+    181|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  21:27:56
+   Duration  467ms (transform 66ms, setup 0ms, collect 92ms, tests 14ms, environment 0ms, prepare 111ms)
+

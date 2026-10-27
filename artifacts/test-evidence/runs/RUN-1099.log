@@ -1,0 +1,9 @@
+   Compiling tauri-plugin v2.7.2
+    Checking windows_x86_64_msvc v0.53.1
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Checking windows-targets v0.53.5
+    Checking windows-sys v0.60.2
+   Compiling tauri-plugin-fs v2.7.1
+   Compiling tauri-plugin-dialog v2.8.3
+    Checking rfd v0.16.1
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.08s

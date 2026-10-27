@@ -1,0 +1,73 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/services/ipcClient.open.test.ts (10 tests | 2 failed) 14ms
+   × openSessionDb > P1: вызывает команду open_session_db с единственным ключом path и возвращает ответ как есть 9ms
+     → expected [ 'load_session_details', …(1) ] to deeply equal [ 'open_session_db', …(1) ]
+   × openSessionDb > P2: путь передаётся без изменений (пробелы, кириллица, пустая строка тоже: проверку делает бэкенд) 1ms
+     → expected [ 'load_session_details', …(1) ] to deeply equal [ 'open_session_db', …(1) ]
+   ✓ openSessionDb > P3: объект ошибки {code, message} от бэкенда становится IpcCommandError с кодом 1ms
+   ✓ openSessionDb > P4: строка, Error и объект без message нормализуются так же, как в других командах 0ms
+   ✓ openSessionDb > P5: не вызывает диалог 0ms
+   ✓ pickSessionDbPath > P6: открывает диалог ровно один раз: один файл, не каталог, фильтр по расширению db 1ms
+   ✓ pickSessionDbPath > P7: возвращает выбранный путь как есть 0ms
+   ✓ pickSessionDbPath > P8: отмена выбора даёт null и не считается ошибкой 0ms
+   ✓ pickSessionDbPath > P9: ошибка диалога становится IpcCommandError (строка и Error) 0ms
+   ✓ pickSessionDbPath > P10: выбор пути сам ничего не открывает и не вызывает бэкенд 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/ipcClient.open.test.ts > openSessionDb > P1: вызывает команду open_session_db с единственным ключом path и возвращает ответ как есть
+AssertionError: expected [ 'load_session_details', …(1) ] to deeply equal [ 'open_session_db', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "open_session_db",
++   "load_session_details",
+    {
+      "path": "C:\\data\\a.db",
+    },
+  ]
+
+ ❯ src/services/ipcClient.open.test.ts:37:38
+     35|     const res = await openSessionDb('C:\\data\\a.db');
+     36|     expect(invokeMock).toHaveBeenCalledTimes(1);
+     37|     expect(invokeMock.mock.calls[0]).toEqual(['open_session_db', { pat…
+       |                                      ^
+     38|     expect(Object.keys(invokeMock.mock.calls[0][1] as object)).toEqual…
+     39|     expect(res).toBe(DETAILS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/services/ipcClient.open.test.ts > openSessionDb > P2: путь передаётся без изменений (пробелы, кириллица, пустая строка тоже: проверку делает бэкенд)
+AssertionError: expected [ 'load_session_details', …(1) ] to deeply equal [ 'open_session_db', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "open_session_db",
++   "load_session_details",
+    {
+      "path": "D:\\Мои сессии\\сессия (1).db",
+    },
+  ]
+
+ ❯ src/services/ipcClient.open.test.ts:46:44
+     44|       invokeMock.mockResolvedValueOnce(DETAILS);
+     45|       await openSessionDb(path);
+     46|       expect(invokeMock.mock.calls.at(-1)).toEqual(['open_session_db',…
+       |                                            ^
+     47|     }
+     48|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  21:26:40
+   Duration  416ms (transform 53ms, setup 0ms, collect 63ms, tests 14ms, environment 0ms, prepare 124ms)
+

@@ -1,0 +1,117 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/store/useSessionStore.open.test.ts (17 tests | 4 failed) 20ms
+   ✓ openDbFile: начало и успех > O1: исходное состояние: открытого файла нет 1ms
+   ✓ openDbFile: начало и успех > O2: сразу после вызова: loading, прежний выбор и детали сброшены, эпоха +1, ipc вызван один раз с одним путём 1ms
+   ✓ openDbFile: начало и успех > O3: успех: selectedId = cascade_id из ответа, openedFile {path, cascadeId}, детали как есть 0ms
+   ✓ openDbFile: начало и успех > O4: открытие файла не использует обнаружение: loadSessionDetails не вызывается, список не трогается 1ms
+   ✓ openDbFile: начало и успех > O5: файл с тем же cascade_id, что есть в списке, тоже открывается, и выбранной становится эта сессия 0ms
+   ✓ openDbFile: ошибки > O6: IpcCommandError: message и code сохраняются, выбора и файла нет 1ms
+   ✓ openDbFile: ошибки > O7: обычный Error и строка: code = null 0ms
+   ✓ openDbFile: ошибки > O8: после ошибки новая успешная попытка очищает ошибку 0ms
+   ✓ openDbFile: ошибки > O9: неудачное открытие не оставляет прежний открытый файл 0ms
+   × openDbFile: защита от гонок (общий счётчик requestEpoch) > O10: два открытия подряд: поздний ответ первого игнорируется 8ms
+     → expected { path: 'a.db', cascadeId: 'A' } to deeply equal { path: 'b.db', cascadeId: 'B' }
+   ✓ openDbFile: защита от гонок (общий счётчик requestEpoch) > O11: поздняя ОШИБКА первого открытия не портит результат второго 0ms
+   × openDbFile: защита от гонок (общий счётчик requestEpoch) > O12: выбор сессии из списка после открытия файла: ответ файла игнорируется, openedFile остаётся null 2ms
+     → expected 'F' to be 'S' // Object.is equality
+   ✓ openDbFile: защита от гонок (общий счётчик requestEpoch) > O13: открытие файла после выбора сессии: ответ сессии игнорируется 0ms
+   ✓ openedFile: сброс другими действиями > O14: selectSession сразу очищает openedFile 0ms
+   ✓ openedFile: сброс другими действиями > O15: clearSelection очищает openedFile и выбор 0ms
+   × openedFile: сброс другими действиями > O16: clearSelection во время открытия отменяет его: поздний ответ игнорируется 1ms
+     → expected { path: 'f.db', cascadeId: 'F' } to be null
+   × openedFile: сброс другими действиями > O17: reset очищает openedFile, а поздний ответ после reset игнорируется 1ms
+     → expected { path: 'g.db', cascadeId: 'G' } to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/store/useSessionStore.open.test.ts > openDbFile: защита от гонок (общий счётчик requestEpoch) > O10: два открытия подряд: поздний ответ первого игнорируется
+AssertionError: expected { path: 'a.db', cascadeId: 'A' } to deeply equal { path: 'b.db', cascadeId: 'B' }
+
+- Expected
++ Received
+
+  {
+-   "cascadeId": "B",
+-   "path": "b.db",
++   "cascadeId": "A",
++   "path": "a.db",
+  }
+
+ ❯ src/store/useSessionStore.open.test.ts:196:29
+    194|     await pa;
+    195|     await flush();
+    196|     expect(st().openedFile).toEqual({ path: 'b.db', cascadeId: 'B' });
+       |                             ^
+    197|     expect(st().selectedId).toBe('B');
+    198|     expect(st().details?.cascade_id).toBe('B');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/store/useSessionStore.open.test.ts > openDbFile: защита от гонок (общий счётчик requestEpoch) > O12: выбор сессии из списка после открытия файла: ответ файла игнорируется, openedFile остаётся null
+AssertionError: expected 'F' to be 'S' // Object.is equality
+
+Expected: "S"
+Received: "F"
+
+ ❯ src/store/useSessionStore.open.test.ts:229:29
+    227|     await pf;
+    228|     await flush();
+    229|     expect(st().selectedId).toBe('S');
+       |                             ^
+    230|     expect(st().openedFile).toBeNull();
+    231|     expect(st().details?.cascade_id).toBe('S');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/store/useSessionStore.open.test.ts > openedFile: сброс другими действиями > O16: clearSelection во время открытия отменяет его: поздний ответ игнорируется
+AssertionError: expected { path: 'f.db', cascadeId: 'F' } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "cascadeId": "F",
+  "path": "f.db",
+}
+
+ ❯ src/store/useSessionStore.open.test.ts:284:29
+    282|     await pf;
+    283|     await flush();
+    284|     expect(st().openedFile).toBeNull();
+       |                             ^
+    285|     expect(st().selectedId).toBeNull();
+    286|     expect(st().detailsStatus).toBe('idle');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/store/useSessionStore.open.test.ts > openedFile: сброс другими действиями > O17: reset очищает openedFile, а поздний ответ после reset игнорируется
+AssertionError: expected { path: 'g.db', cascadeId: 'G' } to be null
+
+- Expected: 
+null
+
++ Received: 
+{
+  "cascadeId": "G",
+  "path": "g.db",
+}
+
+ ❯ src/store/useSessionStore.open.test.ts:300:29
+    298|     await pf;
+    299|     await flush();
+    300|     expect(st().openedFile).toBeNull();
+       |                             ^
+    301|     expect(st().details).toBeNull();
+    302|     expect(st().detailsStatus).toBe('idle');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 13 passed (17)
+   Start at  21:26:58
+   Duration  486ms (transform 65ms, setup 0ms, collect 94ms, tests 20ms, environment 0ms, prepare 112ms)
+
