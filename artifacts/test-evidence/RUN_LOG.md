@@ -1647,3 +1647,22 @@ test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 TASK DONE
 ```
 
+### RUN-1094 — TASK verify final
+- Время: 2026-10-27T06:20:16.391Z · длительность 0.6s
+- HEAD: `795e2b5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 0151518 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1094.log` (sha256 37f083d04ac35722)
+
+```text
+Задача 0151518..795e2b5 · последний коммит с кодом d16ce05 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1092 на d16ce05: 172 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1092 на d16ce05: 172 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 46
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
