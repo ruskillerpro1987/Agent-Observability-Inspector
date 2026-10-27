@@ -115,7 +115,7 @@ describe('SessionSidebar: кнопка «Открыть .db»', () => {
     pickMock.mockRejectedValueOnce(new IpcCommandError('dialog.open not allowed', 'denied'));
     render(<SessionSidebar />);
     await clickAndSettle(openBtn());
-    expect(screen.getByRole('alert').textContent).toContain('dialog.open not allowed (denied)');
+    expect(screen.getByRole('alert').textContent).toBe('dialog.open not allowed (denied)');
     expect(openDbFile).not.toHaveBeenCalled();
     pickMock.mockResolvedValueOnce(null);
     await clickAndSettle(openBtn());
@@ -127,8 +127,7 @@ describe('SessionSidebar: кнопка «Открыть .db»', () => {
     pickMock.mockRejectedValueOnce(new IpcCommandError('plain failure', null));
     render(<SessionSidebar />);
     await clickAndSettle(openBtn());
-    expect(screen.getByRole('alert').textContent).toContain('plain failure');
-    expect(screen.getByRole('alert').textContent).not.toContain('(');
+    expect(screen.getByRole('alert').textContent).toBe('plain failure');
   });
 
   it('B6: пока диалог открыт, кнопка недоступна; после ответа снова доступна (повторный клик не открывает второй диалог)', async () => {
@@ -246,14 +245,13 @@ describe('SessionSidebar: ошибка загрузки деталей', () => {
   it('B16: ошибка деталей (в т.ч. открытия файла) показывается role="alert" с текстом и кодом', () => {
     seed({ detailsStatus: 'error', details: null, detailsError: { message: 'database file not found: x.db', code: 'file_not_found' } });
     render(<SessionSidebar />);
-    expect(screen.getByRole('alert').textContent).toContain('database file not found: x.db (file_not_found)');
+    expect(screen.getByRole('alert').textContent).toBe('database file not found: x.db (file_not_found)');
   });
 
   it('B17: ошибка деталей без кода: без скобок', () => {
     seed({ detailsStatus: 'error', details: null, detailsError: { message: 'oops', code: null } });
     render(<SessionSidebar />);
-    expect(screen.getByRole('alert').textContent).toContain('oops');
-    expect(screen.getByRole('alert').textContent).not.toContain('(');
+    expect(screen.getByRole('alert').textContent).toBe('oops');
   });
 
   it('B18: без ошибки деталей (idle/loading/success) alert нет', () => {
