@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 294ms
+
+ Test Files  1 passed (1)
+      Tests  23 passed (23)
+   Start at  21:40:10
+   Duration  1.73s (transform 100ms, setup 0ms, collect 267ms, tests 294ms, environment 841ms, prepare 108ms)
+
