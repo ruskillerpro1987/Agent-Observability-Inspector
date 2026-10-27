@@ -1,0 +1,120 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ src/App.test.tsx (10 tests) 417ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 667ms
+ ❯ src/components/sidebar/SubagentTree.test.tsx (31 tests | 3 failed) 888ms
+   ✓ formatBytes > F1: границы форматирования 2ms
+   × SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы) 234ms
+     → expected '0' to be '1' // Object.is equality
+   ✓ SubagentTree: структура > T2: порядок корней берётся из root_ids, а не из порядка sessions 19ms
+   ✓ SubagentTree: структура > T3: узел с детьми: aria-expanded="false" и кнопка «Развернуть»; лист: ни aria-expanded, ни кнопки раскрытия 29ms
+   × SubagentTree: структура > T4: раскрытие показывает детей в порядке child_ids с aria-level на 1 глубже; повторный клик скрывает 42ms
+     → expected '1' to be '2' // Object.is equality
+   × SubagentTree: структура > T5: вложенность до 3 уровней: дети MID идут в порядке child_ids [LEAF_A, LEAF_B] на уровне 3 63ms
+     → expected [ '0', '1', '2', '2', '0' ] to deeply equal [ '1', '2', '3', '3', '1' ]
+   ✓ SubagentTree: структура > T6: порядок детей определяется child_ids, а не порядком в sessions 45ms
+   ✓ SubagentTree: выбор > T7: клик по основной кнопке вызывает onSelect ровно один раз с полным id; клик по «Развернуть» не вызывает 46ms
+   ✓ SubagentTree: выбор > T8: вложенный узел тоже выбирается по своему id 34ms
+   ✓ SubagentTree: выбор > T9: aria-selected="true" только у выбранного узла 11ms
+   ✓ SubagentTree: выбор > T10: выбранный вложенный узел: предки раскрыты уже при первой отрисовке 31ms
+   ✓ SubagentTree: выбор > T11: смена selectedId на вложенный узел раскрывает предков и не сворачивает раскрытое ранее 61ms
+   ✓ SubagentTree: выбор > T12: предка выбранного узла можно свернуть вручную, и он не раскрывается снова без смены выбора 34ms
+   ✓ SubagentTree: выбор > T12b: обновление list при том же selectedId не раскрывает заново предка, свёрнутого вручную 31ms
+   ✓ SubagentTree: выбор > T12c: выбор вложенного узла раскрывает его предков, не сворачивая раскрытое вручную в другой ветке 38ms
+   ✓ SubagentTree: выбор > T13: новая ссылка на list с тем же содержимым (обновление списка) сохраняет раскрытие 23ms
+   ✓ SubagentTree: подписи и бейджи > T14: корень показывает первые 8 символов id; подчинённый: роль · тип и состояние словами 25ms
+   ✓ SubagentTree: подписи и бейджи > T15: неизвестное строковое состояние показывается как есть, без падения 7ms
+   ✓ SubagentTree: подписи и бейджи > T16: бейджи: размер БД, «нет БД», «родитель не найден» показываются только когда применимы 34ms
+   ✓ SubagentTree: подписи и бейджи > T17: stepCounts: «шагов: N» только у узла, для которого число известно 13ms
+   ✓ SubagentTree: подписи и бейджи > T18: без stepCounts ни у кого нет «шагов:» 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T19: root_ids и child_ids с неизвестными id пропускаются без падения 9ms
+   ✓ SubagentTree: устойчивость к странным данным > T20: цикл (A -> B -> A) не зависает; повторно A внутри B не показывается 16ms
+   ✓ SubagentTree: устойчивость к странным данным > T21: сессия, недостижимая из root_ids, не отображается 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T22: пустой список: дерево есть, узлов нет 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T23: один и тот же id в root_ids дважды не дублируется 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T24: выбранный id, которого нет в списке, не ломает отрисовку и ничего не выделяет 7ms
+   ✓ SubagentTree: устойчивость к странным данным > T25: stepCounts со значением 0 показывает «шагов: 0» (ноль не считается «неизвестно») 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T27: родитель выбранного узла отсутствует в списке: цепочка обрывается без ошибки 6ms
+   ✓ ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)
+AssertionError: expected '0' to be '1' // Object.is equality
+
+Expected: "1"
+Received: "0"
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:43:69
+     41|     expect(items()).toHaveLength(2);
+     42|     expect(shownShortIds()).toEqual(idsShort([TOP, OTHER]));
+     43|     for (const li of items()) expect(li.getAttribute('aria-level')).to…
+       |                                                                     ^
+     44|   });
+     45| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: структура > T4: раскрытие показывает детей в порядке child_ids с aria-level на 1 глубже; повторный клик скрывает
+AssertionError: expected '1' to be '2' // Object.is equality
+
+Expected: "2"
+Received: "1"
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:68:51
+     66|     expect(items()).toHaveLength(3);
+     67|     expect(items()[0].getAttribute('aria-expanded')).toBe('true');
+     68|     expect(items()[1].getAttribute('aria-level')).toBe('2');
+       |                                                   ^
+     69|     expect(shownShortIds().slice(0, 2)).toEqual(idsShort([TOP, MID]));
+     70|     fireEvent.click(screen.getByRole('button', { name: 'Свернуть' }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: структура > T5: вложенность до 3 уровней: дети MID идут в порядке child_ids [LEAF_A, LEAF_B] на уровне 3
+AssertionError: expected [ '0', '1', '2', '2', '0' ] to deeply equal [ '1', '2', '3', '3', '1' ]
+
+- Expected
++ Received
+
+  [
++   "0",
+    "1",
+    "2",
+-   "3",
+-   "3",
+-   "1",
++   "2",
++   "0",
+  ]
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:80:64
+     78|     fireEvent.click(screen.getAllByRole('button', { name: 'Развернуть'…
+     79|     expect(shownShortIds()).toEqual(idsShort([TOP, MID, LEAF_A, LEAF_B…
+     80|     expect(items().map((li) => li.getAttribute('aria-level'))).toEqual…
+       |                                                                ^
+     81|   });
+     82| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  3 failed | 169 passed (172)
+   Start at  01:31:51
+   Duration  3.27s (transform 761ms, setup 0ms, collect 2.41s, tests 2.04s, environment 4.82s, prepare 1.86s)
+

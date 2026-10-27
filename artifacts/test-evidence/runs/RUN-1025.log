@@ -1,0 +1,80 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/App.test.tsx (10 tests) 374ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 398ms
+ ❯ src/components/sidebar/SubagentTree.test.tsx (31 tests | 1 failed) 535ms
+   ✓ formatBytes > F1: границы форматирования 2ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы) 146ms
+   ✓ SubagentTree: структура > T2: порядок корней берётся из root_ids, а не из порядка sessions 14ms
+   ✓ SubagentTree: структура > T3: узел с детьми: aria-expanded="false" и кнопка «Развернуть»; лист: ни aria-expanded, ни кнопки раскрытия 16ms
+   ✓ SubagentTree: структура > T4: раскрытие показывает детей в порядке child_ids с aria-level на 1 глубже; повторный клик скрывает 36ms
+   ✓ SubagentTree: структура > T5: вложенность до 3 уровней: дети MID идут в порядке child_ids [LEAF_A, LEAF_B] на уровне 3 26ms
+   ✓ SubagentTree: структура > T6: порядок детей определяется child_ids, а не порядком в sessions 21ms
+   ✓ SubagentTree: выбор > T7: клик по основной кнопке вызывает onSelect ровно один раз с полным id; клик по «Развернуть» не вызывает 15ms
+   ✓ SubagentTree: выбор > T8: вложенный узел тоже выбирается по своему id 15ms
+   ✓ SubagentTree: выбор > T9: aria-selected="true" только у выбранного узла 4ms
+   ✓ SubagentTree: выбор > T10: выбранный вложенный узел: предки раскрыты уже при первой отрисовке 14ms
+   ✓ SubagentTree: выбор > T11: смена selectedId на вложенный узел раскрывает предков и не сворачивает раскрытое ранее 31ms
+   ✓ SubagentTree: выбор > T12: предка выбранного узла можно свернуть вручную, и он не раскрывается снова без смены выбора 16ms
+   ✓ SubagentTree: выбор > T12b: обновление list при том же selectedId не раскрывает заново предка, свёрнутого вручную 20ms
+   ✓ SubagentTree: выбор > T12c: выбор вложенного узла раскрывает его предков, не сворачивая раскрытое вручную в другой ветке 31ms
+   ✓ SubagentTree: выбор > T13: новая ссылка на list с тем же содержимым (обновление списка) сохраняет раскрытие 15ms
+   ✓ SubagentTree: подписи и бейджи > T14: корень показывает первые 8 символов id; подчинённый: роль · тип и состояние словами 19ms
+   ✓ SubagentTree: подписи и бейджи > T15: неизвестное строковое состояние показывается как есть, без падения 5ms
+   ✓ SubagentTree: подписи и бейджи > T16: бейджи: размер БД, «нет БД», «родитель не найден» показываются только когда применимы 21ms
+   ✓ SubagentTree: подписи и бейджи > T17: stepCounts: «шагов: N» только у узла, для которого число известно 12ms
+   ✓ SubagentTree: подписи и бейджи > T18: без stepCounts ни у кого нет «шагов:» 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T19: root_ids и child_ids с неизвестными id пропускаются без падения 8ms
+   ✓ SubagentTree: устойчивость к странным данным > T20: цикл (A -> B -> A) не зависает; повторно A внутри B не показывается 9ms
+   ✓ SubagentTree: устойчивость к странным данным > T21: сессия, недостижимая из root_ids, не отображается 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T22: пустой список: дерево есть, узлов нет 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T23: один и тот же id в root_ids дважды не дублируется 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T24: выбранный id, которого нет в списке, не ломает отрисовку и ничего не выделяет 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T25: stepCounts со значением 0 показывает «шагов: 0» (ноль не считается «неизвестно») 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T27: родитель выбранного узла отсутствует в списке: цепочка обрывается без ошибки 4ms
+   × ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 8ms
+     → expected [ 'ghost-parent' ] to deeply equal []
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает
+AssertionError: expected [ 'ghost-parent' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "ghost-parent",
++ ]
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:309:44
+    307|     expect(ancestorIds(chain(), TOP)).toEqual([]);
+    308|     const ghost = listOf([sess('child001', { parent_cascade_id: 'ghost…
+    309|     expect(ancestorIds(ghost, 'child001')).toEqual([]);
+       |                                            ^
+    310|     expect(ancestorIds(ghost, 'unknown-id')).toEqual([]);
+    311|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:31:35
+   Duration  2.82s (transform 773ms, setup 0ms, collect 2.23s, tests 1.37s, environment 4.70s, prepare 1.89s)
+

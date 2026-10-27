@@ -1,0 +1,117 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ src/App.test.tsx (10 tests) 435ms
+ ❯ src/components/sidebar/SessionSidebar.test.tsx (31 tests | 3 failed) 583ms
+   × SessionSidebar: загрузка списка > S1: при монтировании в состоянии idle список запрашивается ровно один раз, без аргументов 37ms
+     → expected "spy" to be called 1 times, but got 0 times
+   × SessionSidebar: загрузка списка > S2: при монтировании в состоянии loading автозагрузки нет 8ms
+     → expected "spy" to not be called at all, but actually been called 1 times
+
+Received: 
+
+  1st spy call:
+
+    Array []
+
+
+Number of calls: 1
+
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии success автозагрузки нет 9ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии error автозагрузки нет 3ms
+   × SessionSidebar: загрузка списка > S3: повторная отрисовка не вызывает загрузку второй раз 10ms
+     → expected "spy" to be called 1 times, but got 0 times
+   ✓ SessionSidebar: загрузка списка > S4: пока списка нет (idle/loading): role="status" «Загрузка сессий…», дерева и alert нет 173ms
+   ✓ SessionSidebar: загрузка списка > S5: ошибка без списка: role="alert" с текстом и кодом, «Загрузка…» и дерева нет 8ms
+   ✓ SessionSidebar: загрузка списка > S6: ошибка без кода не печатает скобки 7ms
+   ✓ SessionSidebar: загрузка списка > S7: «Повторить» в блоке ошибки вызывает загрузку списка 22ms
+   ✓ SessionSidebar: загрузка списка > S8: ошибка при уже загруженном списке: показываются и alert, и дерево (старые данные не пропадают) 12ms
+   ✓ SessionSidebar: загрузка списка > S9: пустой список: текст «Сессий не найдено», дерева нет 5ms
+   ✓ SessionSidebar: загрузка списка > S9b: сессии есть, но ни одной не достижимо из корней: «Сессий не найдено» не показывается 2ms
+   ✓ SessionSidebar: загрузка списка > S10: успех: дерево с корнями из root_ids, статуса и alert нет 12ms
+   ✓ SessionSidebar: обновление > S11: кнопка «Обновить список» вызывает загрузку и доступна, когда загрузки нет 19ms
+   ✓ SessionSidebar: обновление > S12: во время загрузки кнопка «Обновить список» недоступна, при этом прежний список виден 15ms
+   ✓ SessionSidebar: выбор сессии > S13: клик по корню вызывает selectSession(id) ровно один раз с единственным аргументом 14ms
+   ✓ SessionSidebar: выбор сессии > S14: клик по вложенному субагенту (после раскрытия) выбирает именно его 34ms
+   ✓ SessionSidebar: выбор сессии > S15: клик по уже выбранной сессии ничего не вызывает (нет лишней перезагрузки) 13ms
+   ✓ SessionSidebar: выбор сессии > S16: клик по раскрытию/сворачиванию не выбирает сессию 43ms
+   ✓ SessionSidebar: выбор сессии > S17: выбранный в сторе вложенный узел подсвечен (aria-selected), предки раскрыты уже при первой отрисовке 17ms
+   ✓ SessionSidebar: выбор сессии > S18: выбор, сделанный в сторе уже после показа (например, из другого места), раскрывает предков 38ms
+   ✓ SessionSidebar: число шагов и проблемы > S19: для выбранной сессии с загруженными деталями показывается «шагов: N» только у неё 19ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка: «шагов:» не показывается ни у кого 7ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка: «шагов:» не показывается ни у кого 5ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: покой: «шагов:» не показывается ни у кого 5ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка при устаревших деталях той же сессии: «шагов:» не показывается ни у кого 6ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка при деталях той же сессии: «шагов:» не показывается ни у кого 6ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого 7ms
+   ✓ SessionSidebar: число шагов и проблемы > S21: проблемы сканирования: сводка с числом и каждая проблема с путём и сообщением 8ms
+   ✓ SessionSidebar: число шагов и проблемы > S22: без проблем сводки нет 5ms
+   ✓ SessionSidebar: число шагов и проблемы > S23: список из одной сессии без детей и субагента: никаких кнопок раскрытия 11ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 770ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: загрузка списка > S1: при монтировании в состоянии idle список запрашивается ровно один раз, без аргументов
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:50:26
+     48|     seed({ listStatus: 'idle', list: null });
+     49|     render(<SessionSidebar />);
+     50|     expect(loadSessions).toHaveBeenCalledTimes(1);
+       |                          ^
+     51|     expect(loadSessions.mock.calls[0]).toEqual([]);
+     52|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: загрузка списка > S2: при монтировании в состоянии loading автозагрузки нет
+AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+
+Received: 
+
+  1st spy call:
+
+    Array []
+
+
+Number of calls: 1
+
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:57:30
+     55|     seed({ listStatus: status, list: status === 'success' ? chain() : …
+     56|     render(<SessionSidebar />);
+     57|     expect(loadSessions).not.toHaveBeenCalled();
+       |                              ^
+     58|   });
+     59| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: загрузка списка > S3: повторная отрисовка не вызывает загрузку второй раз
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:64:26
+     62|     const { rerender } = render(<SessionSidebar />);
+     63|     rerender(<SessionSidebar />);
+     64|     expect(loadSessions).toHaveBeenCalledTimes(1);
+       |                          ^
+     65|   });
+     66| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  3 failed | 169 passed (172)
+   Start at  01:32:58
+   Duration  3.51s (transform 972ms, setup 0ms, collect 2.70s, tests 1.86s, environment 6.14s, prepare 1.95s)
+

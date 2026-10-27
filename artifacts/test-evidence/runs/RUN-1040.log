@@ -1,0 +1,95 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 372ms
+ ❯ src/components/sidebar/SessionSidebar.test.tsx (31 tests | 1 failed) 380ms
+   ✓ SessionSidebar: загрузка списка > S1: при монтировании в состоянии idle список запрашивается ровно один раз, без аргументов 27ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии loading автозагрузки нет 3ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии success автозагрузки нет 5ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии error автозагрузки нет 3ms
+   ✓ SessionSidebar: загрузка списка > S3: повторная отрисовка не вызывает загрузку второй раз 5ms
+   ✓ SessionSidebar: загрузка списка > S4: пока списка нет (idle/loading): role="status" «Загрузка сессий…», дерева и alert нет 113ms
+   ✓ SessionSidebar: загрузка списка > S5: ошибка без списка: role="alert" с текстом и кодом, «Загрузка…» и дерева нет 6ms
+   ✓ SessionSidebar: загрузка списка > S6: ошибка без кода не печатает скобки 6ms
+   ✓ SessionSidebar: загрузка списка > S7: «Повторить» в блоке ошибки вызывает загрузку списка 21ms
+   ✓ SessionSidebar: загрузка списка > S8: ошибка при уже загруженном списке: показываются и alert, и дерево (старые данные не пропадают) 10ms
+   ✓ SessionSidebar: загрузка списка > S9: пустой список: текст «Сессий не найдено», дерева нет 4ms
+   ✓ SessionSidebar: загрузка списка > S9b: сессии есть, но ни одной не достижимо из корней: «Сессий не найдено» не показывается 2ms
+   ✓ SessionSidebar: загрузка списка > S10: успех: дерево с корнями из root_ids, статуса и alert нет 10ms
+   ✓ SessionSidebar: обновление > S11: кнопка «Обновить список» вызывает загрузку и доступна, когда загрузки нет 14ms
+   ✓ SessionSidebar: обновление > S12: во время загрузки кнопка «Обновить список» недоступна, при этом прежний список виден 11ms
+   ✓ SessionSidebar: выбор сессии > S13: клик по корню вызывает selectSession(id) ровно один раз с единственным аргументом 9ms
+   ✓ SessionSidebar: выбор сессии > S14: клик по вложенному субагенту (после раскрытия) выбирает именно его 18ms
+   × SessionSidebar: выбор сессии > S15: клик по уже выбранной сессии ничего не вызывает (нет лишней перезагрузки) 12ms
+     → expected "spy" to not be called at all, but actually been called 1 times
+
+Received: 
+
+  1st spy call:
+
+    Array [
+      "aaaaaaaa-0000-4000-8000-000000000001",
+    ]
+
+
+Number of calls: 1
+
+   ✓ SessionSidebar: выбор сессии > S16: клик по раскрытию/сворачиванию не выбирает сессию 19ms
+   ✓ SessionSidebar: выбор сессии > S17: выбранный в сторе вложенный узел подсвечен (aria-selected), предки раскрыты уже при первой отрисовке 11ms
+   ✓ SessionSidebar: выбор сессии > S18: выбор, сделанный в сторе уже после показа (например, из другого места), раскрывает предков 19ms
+   ✓ SessionSidebar: число шагов и проблемы > S19: для выбранной сессии с загруженными деталями показывается «шагов: N» только у неё 10ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка: «шагов:» не показывается ни у кого 3ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: покой: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка при устаревших деталях той же сессии: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка при деталях той же сессии: «шагов:» не показывается ни у кого 3ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого 5ms
+   ✓ SessionSidebar: число шагов и проблемы > S21: проблемы сканирования: сводка с числом и каждая проблема с путём и сообщением 6ms
+   ✓ SessionSidebar: число шагов и проблемы > S22: без проблем сводки нет 3ms
+   ✓ SessionSidebar: число шагов и проблемы > S23: список из одной сессии без детей и субагента: никаких кнопок раскрытия 7ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 508ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: выбор сессии > S15: клик по уже выбранной сессии ничего не вызывает (нет лишней перезагрузки)
+AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+
+Received: 
+
+  1st spy call:
+
+    Array [
+      "aaaaaaaa-0000-4000-8000-000000000001",
+    ]
+
+
+Number of calls: 1
+
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:175:31
+    173|     render(<SessionSidebar />);
+    174|     fireEvent.click(mainButton(OTHER));
+    175|     expect(selectSession).not.toHaveBeenCalled();
+       |                               ^
+    176|   });
+    177| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:33:18
+   Duration  2.73s (transform 845ms, setup 0ms, collect 2.32s, tests 1.33s, environment 4.64s, prepare 1.87s)
+

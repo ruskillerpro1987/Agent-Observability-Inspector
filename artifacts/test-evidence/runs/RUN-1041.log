@@ -1,0 +1,24 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 18ms
+ ✓ tests/smoke.test.ts (8 tests) 10ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 475ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 552ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 768ms
+
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:33:22
+   Duration  4.07s (transform 1.15s, setup 0ms, collect 3.24s, tests 1.87s, environment 7.13s, prepare 2.34s)
+

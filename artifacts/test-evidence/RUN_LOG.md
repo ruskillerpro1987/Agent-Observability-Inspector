@@ -1,853 +1,1257 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-10-26T19:38:14.631Z, HEAD `ff41037`
+> Сессия начата 2026-10-27T00:29:22.558Z, HEAD `5354244`
 
-### RUN-979 — cargo test full
-- Время: 2026-10-26T19:38:20.736Z · длительность 16.5s
-- HEAD: `ff41037` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-979.log` (sha256 b18cac46e2b1c35e)
-
-```text
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
-test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
-test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 20 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-de663f95552b024d.exe)
-running 14 tests
-test step_decoder_error_display_exact ... ok
-test step_decoder_orphan_result_is_an_error ... ok
-test step_decoder_duplicate_ids_are_errors ... ok
-test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
-test step_decoder_pairs_by_call_id_not_by_position ... ok
-test step_decoder_detects_mismatch_between_call_and_result ... ok
-test step_decoder_reports_missing_and_empty_required_fields ... ok
-test step_decoder_unpaired_call_has_no_result ... ok
-test step_decoder_wraps_wire_errors_with_context ... ok
-test step_decoder_validates_arguments_json ... ok
-test step_decoder_real_session_without_some_result_steps_reports_none ... ok
-test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
-test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
-test step_decoder_matches_golden_for_every_real_fixture ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-980 — npm test vitest
-- Время: 2026-10-26T19:39:29.800Z · длительность 3.1s
-- HEAD: `ff41037` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-980.log` (sha256 01bfb4df249a540a)
-
-```text
- Test Files  9 passed (9)
-      Tests  110 passed (110)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/domain_contract.test.ts (3 tests) 5ms
- ✓ tests/sessions_contract.test.ts (8 tests) 8ms
- ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
- ✓ src/store/useSessionStore.test.ts (34 tests) 15ms
- ✓ tests/smoke.test.ts (8 tests) 9ms
- ✓ tests/multiply.test.mjs (3 tests) 3ms
- ✓ tests/sum.test.mjs (2 tests) 3ms
- ✓ tests/dev_config.test.ts (7 tests) 7ms
- ✓ src/App.test.tsx (10 tests) 304ms
- Test Files  9 passed (9)
-      Tests  110 passed (110)
-   Start at  20:39:30
-   Duration  2.09s (transform 627ms, setup 0ms, collect 1.70s, tests 372ms, environment 1.18s, prepare 1.40s)
-```
-
-### RUN-981 — typecheck tsc
-- Время: 2026-10-26T19:39:38.016Z · длительность 2.1s
-- HEAD: `ff41037` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+### RUN-1010 — typecheck
+- Время: 2026-10-27T00:29:30.820Z · длительность 2.2s
+- HEAD: `5354244` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 7
 - Команда: `npx tsc --noEmit`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-981.log` (sha256 e3b0c44298fc1c14)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1010.log` (sha256 e3b0c44298fc1c14)
 
 ```text
 
 ```
 
-### MUT-001 — MUT-1 default non-empty Vec (начат)
-### RUN-982 — MUT-001 baseline
-- Время: 2026-10-26T19:41:36.872Z · длительность 7.1s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-982.log` (sha256 4a5657f019afb4db)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
---- tail ---
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test real_six_sessions_have_no_problems ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-```
-
-### RUN-983 — MUT-001 mutant
-- Время: 2026-10-26T19:41:44.057Z · длительность 1.2s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-983.log` (sha256 7dae07edab5470e3)
-
-```text
-error[E0425]: cannot find value `x` in this scope
-error: could not compile `antigravity-inspector` (lib) due to 1 previous error
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-error[E0425]: cannot find value `x` in this scope
-   --> src\engine\discovery.rs:266:22
-    |
-266 |         None => vec![x.to_string()],
-    |                      ^ not found in this scope
-For more information about this error, try `rustc --explain E0425`.
-error: could not compile `antigravity-inspector` (lib) due to 1 previous error
-```
-
-### RUN-984 — MUT-001 restored
-- Время: 2026-10-26T19:41:45.347Z · длительность 6.6s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-984.log` (sha256 7c510176bca9901b)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
---- tail ---
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test real_six_sessions_have_no_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
-```
-
-### MUT-001 — итог: MUT-1 default non-empty Vec
-- HEAD: `2767319`
-- blob: `57be4f028e8f16076613841260772cabdf66e047`
-- Файл: `src-tauri/src/engine/discovery.rs` (sha256: a2222c62660c7de70ad926c30772eb57269c18ad44aa311b84385493c78b7055 · sha256 до/после: a2222c62660c / a2222c62660c)
-- Мутация: `None => Vec::new(),` → `None => vec![x.to_string()],`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Прогоны: baseline RUN-982 (exit 0) · mutant RUN-983 (exit 101) · restored RUN-984 (exit 0)
-- **Вердикт: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)**
-
-### MUT-002 — MUT-1: default non-empty Vec (начат)
-### RUN-985 — MUT-002 baseline
-- Время: 2026-10-26T19:42:19.795Z · длительность 6.8s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-985.log` (sha256 ee995d859124fe76)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
---- tail ---
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test real_six_sessions_have_no_problems ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-```
-
-### RUN-986 — MUT-002 mutant
-- Время: 2026-10-26T19:42:26.670Z · длительность 7.0s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-986.log` (sha256 9ce5dee23fe03474)
-
-```text
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... FAILED
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... FAILED
-thread 'real_descriptors_without_workspace_uris_parse_with_empty_list' (15392) panicked at tests\discovery_test.rs:1208:9:
-thread 'nested_real_chain_without_workspace_uris_is_linked_with_no_problems' (10172) panicked at tests\discovery_test.rs:1271:9:
-test result: FAILED. 41 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-error: test failed, to rerun pass `--test discovery_test`
---- tail ---
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test real_six_sessions_have_no_problems ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... FAILED
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-failures:
----- real_descriptors_without_workspace_uris_parse_with_empty_list stdout ----
-thread 'real_descriptors_without_workspace_uris_parse_with_empty_list' (15392) panicked at tests\discovery_test.rs:1208:9:
-без поля список должен быть пустым: 6c8c9cd8-f549-4add-938c-9611919cb1f7
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- nested_real_chain_without_workspace_uris_is_linked_with_no_problems stdout ----
-thread 'nested_real_chain_without_workspace_uris_is_linked_with_no_problems' (10172) panicked at tests\discovery_test.rs:1271:9:
-assertion failed: d.workspace_uris.is_empty()
-failures:
-    nested_real_chain_without_workspace_uris_is_linked_with_no_problems
-    real_descriptors_without_workspace_uris_parse_with_empty_list
-test result: FAILED. 41 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-error: test failed, to rerun pass `--test discovery_test`
-```
-
-### RUN-987 — MUT-002 restored
-- Время: 2026-10-26T19:42:33.813Z · длительность 7.0s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-987.log` (sha256 8121391fed2e0eda)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
---- tail ---
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test real_six_sessions_have_no_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
-```
-
-### MUT-002 — итог: MUT-1: default non-empty Vec
-- HEAD: `2767319`
-- blob: `57be4f028e8f16076613841260772cabdf66e047`
-- Файл: `src-tauri/src/engine/discovery.rs` (sha256: a2222c62660c7de70ad926c30772eb57269c18ad44aa311b84385493c78b7055 · sha256 до/после: a2222c62660c / a2222c62660c)
-- Мутация: `None => Vec::new(),` → `None => vec!["x".to_string()],`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Прогоны: baseline RUN-985 (exit 0) · mutant RUN-986 (exit 101) · restored RUN-987 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 43 failed)**
-
-### MUT-003 — MUT-2: omit workspace_uris.push (начат)
-### RUN-988 — MUT-003 baseline
-- Время: 2026-10-26T19:42:59.288Z · длительность 9.5s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-988.log` (sha256 ee08f313a9a321a2)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
---- tail ---
-test discovery_is_deterministic_regardless_of_root_order ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test root_errors_are_typed ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test real_six_sessions_have_no_problems ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
-```
-
-### RUN-989 — MUT-003 mutant
-- Время: 2026-10-26T19:43:08.926Z · длительность 7.9s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-989.log` (sha256 1b55e21adb33028e)
-
-```text
-test discovery_real_six_sessions_match_golden ... FAILED
-test present_workspace_uris_are_still_preserved_in_order ... FAILED
-thread 'discovery_real_six_sessions_match_golden' (24580) panicked at tests\discovery_test.rs:232:17:
-thread 'present_workspace_uris_are_still_preserved_in_order' (22412) panicked at tests\discovery_test.rs:1223:5:
-test result: FAILED. 41 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
-error: test failed, to rerun pass `--test discovery_test`
---- tail ---
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-failures:
----- discovery_real_six_sessions_match_golden stdout ----
-thread 'discovery_real_six_sessions_match_golden' (24580) panicked at tests\discovery_test.rs:232:17:
-assertion `left == right` failed
-  left: []
- right: ["file:///f%3A/AI/Antigravity"]
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
----- present_workspace_uris_are_still_preserved_in_order stdout ----
-thread 'present_workspace_uris_are_still_preserved_in_order' (22412) panicked at tests\discovery_test.rs:1223:5:
-assertion `left == right` failed
-  left: []
- right: ["file:///b", "file:///a"]
-failures:
-    discovery_real_six_sessions_match_golden
-    present_workspace_uris_are_still_preserved_in_order
-test result: FAILED. 41 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
-error: test failed, to rerun pass `--test discovery_test`
-```
-
-### RUN-990 — MUT-003 restored
-- Время: 2026-10-26T19:43:16.918Z · длительность 7.3s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-990.log` (sha256 8a2ea6fb35c48a1c)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
---- tail ---
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test real_six_sessions_have_no_problems ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-```
-
-### MUT-003 — итог: MUT-2: omit workspace_uris.push
-- HEAD: `2767319`
-- blob: `57be4f028e8f16076613841260772cabdf66e047`
-- Файл: `src-tauri/src/engine/discovery.rs` (sha256: a2222c62660c7de70ad926c30772eb57269c18ad44aa311b84385493c78b7055 · sha256 до/после: a2222c62660c / a2222c62660c)
-- Мутация: `workspace_uris.push(uri.to_string());` → `// removed push`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Прогоны: baseline RUN-988 (exit 0) · mutant RUN-989 (exit 101) · restored RUN-990 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 43 failed)**
-
-### MUT-004 — MUT-3: reverse workspace_uris order (начат)
-### RUN-991 — MUT-004 baseline
-- Время: 2026-10-26T19:43:43.766Z · длительность 7.6s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-991.log` (sha256 e86fa7e1b5929c0e)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
---- tail ---
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test real_six_sessions_have_no_problems ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
-```
-
-### RUN-992 — MUT-004 mutant
-- Время: 2026-10-26T19:43:51.453Z · длительность 7.5s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-992.log` (sha256 72a48a38140eb4ff)
-
-```text
-test present_workspace_uris_are_still_preserved_in_order ... FAILED
-thread 'present_workspace_uris_are_still_preserved_in_order' (8112) panicked at tests\discovery_test.rs:1223:5:
-test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
-error: test failed, to rerun pass `--test discovery_test`
---- tail ---
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test real_six_sessions_have_no_problems ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-failures:
----- present_workspace_uris_are_still_preserved_in_order stdout ----
-thread 'present_workspace_uris_are_still_preserved_in_order' (8112) panicked at tests\discovery_test.rs:1223:5:
-assertion `left == right` failed
-  left: ["file:///a", "file:///b"]
- right: ["file:///b", "file:///a"]
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    present_workspace_uris_are_still_preserved_in_order
-test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
-error: test failed, to rerun pass `--test discovery_test`
-```
-
-### RUN-993 — MUT-004 restored
-- Время: 2026-10-26T19:43:59.086Z · длительность 7.1s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-993.log` (sha256 cb44fe683df767d8)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
---- tail ---
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test real_six_sessions_have_no_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
-```
-
-### MUT-004 — итог: MUT-3: reverse workspace_uris order
-- HEAD: `2767319`
-- blob: `57be4f028e8f16076613841260772cabdf66e047`
-- Файл: `src-tauri/src/engine/discovery.rs` (sha256: a2222c62660c7de70ad926c30772eb57269c18ad44aa311b84385493c78b7055 · sha256 до/после: a2222c62660c / a2222c62660c)
-- Мутация: `workspace_uris.push(uri.to_string());` → `workspace_uris.insert(0, uri.to_string());`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Прогоны: baseline RUN-991 (exit 0) · mutant RUN-992 (exit 101) · restored RUN-993 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 43 failed)**
-
-### MUT-005 — MUT-4: accept null workspaceUris as empty (начат)
-### RUN-994 — MUT-005 baseline
-- Время: 2026-10-26T19:44:25.253Z · длительность 7.0s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-994.log` (sha256 ed0ce10087d2cee1)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
---- tail ---
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test real_six_sessions_have_no_problems ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-```
-
-### RUN-995 — MUT-005 mutant
-- Время: 2026-10-26T19:44:32.302Z · длительность 7.8s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-995.log` (sha256 6b8182a66acb7584)
-
-```text
-test descriptor_parser_reports_exact_problems ... FAILED
-thread 'descriptor_parser_reports_exact_problems' (27572) panicked at tests\discovery_test.rs:784:18:
-test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
-error: test failed, to rerun pass `--test discovery_test`
---- tail ---
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test real_six_sessions_have_no_problems ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-failures:
----- descriptor_parser_reports_exact_problems stdout ----
-thread 'descriptor_parser_reports_exact_problems' (27572) panicked at tests\discovery_test.rs:784:18:
-ожидалась InvalidDescriptor для {"conversationId":"c","spawnStepIndex":1,"state":"S","subagentDescriptor":{"role":"r","typeName":"t"},"workspaceUris":null}: Ok(SubagentDescriptor { type_name: "t", role: "r", state: Unknown("S"), spawn_step_index: 1, workspace_uris: [] })
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    descriptor_parser_reports_exact_problems
-test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
-error: test failed, to rerun pass `--test discovery_test`
-```
-
-### RUN-996 — MUT-005 restored
-- Время: 2026-10-26T19:44:40.162Z · длительность 9.4s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-996.log` (sha256 86f5778f1e02f73d)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
---- tail ---
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test non_session_entries_are_ignored ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test root_errors_are_typed ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test real_six_sessions_have_no_problems ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
-```
-
-### MUT-005 — итог: MUT-4: accept null workspaceUris as empty
-- HEAD: `2767319`
-- blob: `57be4f028e8f16076613841260772cabdf66e047`
-- Файл: `src-tauri/src/engine/discovery.rs` (sha256: a2222c62660c7de70ad926c30772eb57269c18ad44aa311b84385493c78b7055 · sha256 до/после: a2222c62660c / a2222c62660c)
-- Мутация: `let workspace_uris = match obj.get("workspaceUris") {` → `let workspace_uris = match obj.get("workspaceUris").filter(|v| !v.is_null()) {`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Прогоны: baseline RUN-994 (exit 0) · mutant RUN-995 (exit 101) · restored RUN-996 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 43 failed)**
-
-### MUT-006 — MUT-5: unwrap_or empty string on non-string array item (начат)
-### RUN-997 — MUT-006 baseline
-- Время: 2026-10-26T19:45:07.702Z · длительность 7.2s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-997.log` (sha256 8919761b4128d959)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
---- tail ---
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test real_six_sessions_have_no_problems ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
-```
-
-### RUN-998 — MUT-006 mutant
-- Время: 2026-10-26T19:45:15.010Z · длительность 8.0s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-998.log` (sha256 1f64214b3e72aaea)
-
-```text
-test descriptor_parser_reports_exact_problems ... FAILED
-thread 'descriptor_parser_reports_exact_problems' (26144) panicked at tests\discovery_test.rs:784:18:
-test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
-error: test failed, to rerun pass `--test discovery_test`
---- tail ---
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test real_six_sessions_have_no_problems ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-failures:
----- descriptor_parser_reports_exact_problems stdout ----
-thread 'descriptor_parser_reports_exact_problems' (26144) panicked at tests\discovery_test.rs:784:18:
-ожидалась InvalidDescriptor для {"conversationId":"c","spawnStepIndex":1,"state":"S","subagentDescriptor":{"role":"r","typeName":"t"},"workspaceUris":["u",2]}: Ok(SubagentDescriptor { type_name: "t", role: "r", state: Unknown("S"), spawn_step_index: 1, workspace_uris: ["u", ""] })
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    descriptor_parser_reports_exact_problems
-test result: FAILED. 42 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
-error: test failed, to rerun pass `--test discovery_test`
-```
-
-### RUN-999 — MUT-006 restored
-- Время: 2026-10-26T19:45:23.079Z · длительность 9.0s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-999.log` (sha256 4157ce3b92e4f1b1)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
---- tail ---
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
-test children_are_sorted_by_spawn_step_index_then_id ... ok
-test non_session_entries_are_ignored ... ok
-test present_workspace_uris_are_still_preserved_in_order ... ok
-test parent_missing_marks_orphan_as_root ... ok
-test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test root_errors_are_typed ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
-test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
-test real_six_sessions_have_no_problems ... ok
-test root_session_without_field_5_has_no_parent ... ok
-test skip_mode_never_opens_a_database_even_a_broken_one ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
-test unknown_state_is_preserved_not_rejected ... ok
-test identity_rejects_bad_parent_field_and_blob_shapes ... ok
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
-```
-
-### MUT-006 — итог: MUT-5: unwrap_or empty string on non-string array item
-- HEAD: `2767319`
-- blob: `57be4f028e8f16076613841260772cabdf66e047`
-- Файл: `src-tauri/src/engine/discovery.rs` (sha256: a2222c62660c7de70ad926c30772eb57269c18ad44aa311b84385493c78b7055 · sha256 до/после: a2222c62660c / a2222c62660c)
-- Мутация: `                let uri = item.as_str().ok_or_else(|| {
-                    err("field 'workspaceUris' must be an array of strings".to_string())
-                })?;` → `                let uri = item.as_str().unwrap_or("");`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test discovery_test`
-- Прогоны: baseline RUN-997 (exit 0) · mutant RUN-998 (exit 101) · restored RUN-999 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 43 failed)**
-
-### RUN-1000 — capture UNIT_RESULTS.md
-- Время: 2026-10-26T19:45:53.288Z · длительность 3.6s
-- HEAD: `2767319` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-1011 — vitest full suite
+- Время: 2026-10-27T00:29:37.262Z · длительность 3.8s
+- HEAD: `5354244` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 7
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1000.log` (sha256 56b1626363695d2f)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1011.log` (sha256 9546cd2429835f3c)
 
 ```text
- Test Files  9 passed (9)
-      Tests  110 passed (110)
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
 --- tail ---
 > antigravity-inspector@0.1.0 test
 > node scripts/require_evidence.mjs && vitest
  RUN  v3.2.7 F:/AI/Antigravity
  ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
  ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/App.test.tsx (10 tests) 373ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 367ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 523ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:29:38
+   Duration  2.71s (transform 622ms, setup 0ms, collect 2.04s, tests 1.33s, environment 4.51s, prepare 1.79s)
+```
+
+### RUN-1012 — cargo clippy
+- Время: 2026-10-27T00:29:45.992Z · длительность 2.1s
+- HEAD: `5354244` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 7
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1012.log` (sha256 ab354b285e19879e)
+
+```text
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.96s
+```
+
+### RUN-1013 — cargo fmt
+- Время: 2026-10-27T00:29:53.180Z · длительность 0.3s
+- HEAD: `5354244` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 7
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1013.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-1014 — npm run build
+- Время: 2026-10-27T00:29:56.764Z · длительность 3.1s
+- HEAD: `5354244` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 7
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1014.log` (sha256 53aa1746b1150a33)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 31 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                  0.34 kB │ gzip:  0.25 kB
+dist/assets/index-DeMoYlQf.js  225.53 kB │ gzip: 70.34 kB
+✓ built in 859ms
+```
+
+### MUT-001 — formatBytes boundary 1024 (начат)
+### RUN-1015 — MUT-001 baseline
+- Время: 2026-10-27T00:30:35.473Z · длительность 5.4s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1015.log` (sha256 ceb47cc3e0e3c3a5)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 424ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 589ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 794ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:30:36
+   Duration  4.10s (transform 1.04s, setup 0ms, collect 2.93s, tests 1.87s, environment 6.71s, prepare 2.67s)
+```
+
+### RUN-1016 — MUT-001 mutant
+- Время: 2026-10-27T00:30:41.009Z · длительность 5.2s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1016.log` (sha256 a02a488d9e2d0aa9)
+
+```text
+   × formatBytes > F1: границы форматирования 13ms
+AssertionError: expected '1024 Б' to be '1.0 КБ' // Object.is equality
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+--- tail ---
+   ✓ SubagentTree: устойчивость к странным данным > T21: сессия, недостижимая из root_ids, не отображается 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T22: пустой список: дерево есть, узлов нет 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T23: один и тот же id в root_ids дважды не дублируется 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T24: выбранный id, которого нет в списке, не ломает отрисовку и ничего не выделяет 6ms
+   ✓ SubagentTree: устойчивость к странным данным > T25: stepCounts со значением 0 показывает «шагов: 0» (ноль не считается «неизвестно») 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T27: родитель выбранного узла отсутствует в списке: цепочка обрывается без ошибки 7ms
+   ✓ ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > formatBytes > F1: границы форматирования
+AssertionError: expected '1024 Б' to be '1.0 КБ' // Object.is equality
+Expected: "1.0 КБ"
+Received: "1024 Б"
+ ❯ src/components/sidebar/SubagentTree.test.tsx:29:31
+     27|     expect(formatBytes(0)).toBe('0 Б');
+     28|     expect(formatBytes(1023)).toBe('1023 Б');
+     29|     expect(formatBytes(1024)).toBe('1.0 КБ');
+       |                               ^
+     30|     expect(formatBytes(622592)).toBe('608.0 КБ');
+     31|     expect(formatBytes(1024 * 1024 - 1)).toBe('1024.0 КБ');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:30:42
+   Duration  3.85s (transform 827ms, setup 0ms, collect 2.43s, tests 1.91s, environment 6.44s, prepare 2.48s)
+```
+
+### RUN-1017 — MUT-001 restored
+- Время: 2026-10-27T00:30:46.300Z · длительность 4.9s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1017.log` (sha256 1894e889ed9d9a84)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 441ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 559ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 820ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:30:47
+   Duration  3.65s (transform 864ms, setup 0ms, collect 2.71s, tests 1.89s, environment 6.15s, prepare 2.35s)
+```
+
+### MUT-001 — итог: formatBytes boundary 1024
+- HEAD: `b10a839`
+- blob: `0334a184e3f47b3202195e44e13716c8176ff814`
+- Файл: `src/components/sidebar/formatBytes.ts` (sha256: 2a25fe266979494afc013710e33d419e1877a5363ca399a5b3aa47f0c90d25ed · sha256 до/после: 2a25fe266979 / 2a25fe266979)
+- Мутация: `n < KIB` → `n <= KIB`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1015 (exit 0) · mutant RUN-1016 (exit 1) · restored RUN-1017 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 172 failed)**
+
+### MUT-002 — formatBytes boundary 1 MiB (начат)
+### RUN-1018 — MUT-002 baseline
+- Время: 2026-10-27T00:30:55.110Z · длительность 3.7s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1018.log` (sha256 2b6524dc2e136abf)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 6ms
+ ✓ src/App.test.tsx (10 tests) 388ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 387ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 521ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:30:55
+   Duration  2.68s (transform 604ms, setup 0ms, collect 2.07s, tests 1.36s, environment 4.37s, prepare 1.86s)
+```
+
+### RUN-1019 — MUT-002 mutant
+- Время: 2026-10-27T00:30:58.884Z · длительность 3.9s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1019.log` (sha256 66f1011bccd65f8c)
+
+```text
+   × formatBytes > F1: границы форматирования 13ms
+AssertionError: expected '1024.0 КБ' to be '1.0 МБ' // Object.is equality
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+--- tail ---
+   ✓ SubagentTree: устойчивость к странным данным > T21: сессия, недостижимая из root_ids, не отображается 2ms
+   ✓ SubagentTree: устойчивость к странным данным > T22: пустой список: дерево есть, узлов нет 2ms
+   ✓ SubagentTree: устойчивость к странным данным > T23: один и тот же id в root_ids дважды не дублируется 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T24: выбранный id, которого нет в списке, не ломает отрисовку и ничего не выделяет 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T25: stepCounts со значением 0 показывает «шагов: 0» (ноль не считается «неизвестно») 2ms
+   ✓ SubagentTree: устойчивость к странным данным > T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T27: родитель выбранного узла отсутствует в списке: цепочка обрывается без ошибки 4ms
+   ✓ ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > formatBytes > F1: границы форматирования
+AssertionError: expected '1024.0 КБ' to be '1.0 МБ' // Object.is equality
+Expected: "1.0 МБ"
+Received: "1024.0 КБ"
+ ❯ src/components/sidebar/SubagentTree.test.tsx:32:38
+     30|     expect(formatBytes(622592)).toBe('608.0 КБ');
+     31|     expect(formatBytes(1024 * 1024 - 1)).toBe('1024.0 КБ');
+     32|     expect(formatBytes(1024 * 1024)).toBe('1.0 МБ');
+       |                                      ^
+     33|     expect(formatBytes(1536 * 1024)).toBe('1.5 МБ');
+     34|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:30:59
+   Duration  2.87s (transform 647ms, setup 0ms, collect 2.16s, tests 1.50s, environment 4.57s, prepare 1.80s)
+```
+
+### RUN-1020 — MUT-002 restored
+- Время: 2026-10-27T00:31:02.910Z · длительность 4.1s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1020.log` (sha256 a594da5a09aa3cea)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 407ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 482ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 675ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:31:03
+   Duration  2.96s (transform 963ms, setup 0ms, collect 2.50s, tests 1.63s, environment 4.92s, prepare 1.84s)
+```
+
+### MUT-002 — итог: formatBytes boundary 1 MiB
+- HEAD: `b10a839`
+- blob: `0334a184e3f47b3202195e44e13716c8176ff814`
+- Файл: `src/components/sidebar/formatBytes.ts` (sha256: 2a25fe266979494afc013710e33d419e1877a5363ca399a5b3aa47f0c90d25ed · sha256 до/после: 2a25fe266979 / 2a25fe266979)
+- Мутация: `n < MIB` → `n <= MIB`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1018 (exit 0) · mutant RUN-1019 (exit 1) · restored RUN-1020 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 172 failed)**
+
+### MUT-003 — child_ids reverse order (начат)
+### RUN-1021 — MUT-003 baseline
+- Время: 2026-10-27T00:31:12.041Z · длительность 4.0s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1021.log` (sha256 9ee6cd94bb2de75e)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 13ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 5ms
+ ✓ src/App.test.tsx (10 tests) 370ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 418ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 560ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:31:13
+   Duration  2.80s (transform 815ms, setup 0ms, collect 2.28s, tests 1.41s, environment 4.60s, prepare 1.94s)
+```
+
+### RUN-1022 — MUT-003 mutant
+- Время: 2026-10-27T00:31:16.090Z · длительность 3.8s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1022.log` (sha256 b249c17078dba95f)
+
+```text
+   × SessionSidebar: выбор сессии > S17: выбранный в сторе вложенный узел подсвечен (aria-selected), предки раскрыты уже при первой отрисовке 18ms
+   × SessionSidebar: выбор сессии > S18: выбор, сделанный в сторе уже после показа (например, из другого места), раскрывает предков 23ms
+   × SubagentTree: структура > T5: вложенность до 3 уровней: дети MID идут в порядке child_ids [LEAF_A, LEAF_B] на уровне 3 40ms
+   × SubagentTree: структура > T6: порядок детей определяется child_ids, а не порядком в sessions 23ms
+   × SubagentTree: выбор > T10: выбранный вложенный узел: предки раскрыты уже при первой отрисовке 12ms
+   × SubagentTree: выбор > T11: смена selectedId на вложенный узел раскрывает предков и не сворачивает раскрытое ранее 22ms
+AssertionError: expected 'false' to be 'true' // Object.is equality
+AssertionError: expected 'false' to be 'true' // Object.is equality
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+ Test Files  2 failed | 9 passed (11)
+      Tests  6 failed | 166 passed (172)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: выбор > T11: смена selectedId на вложенный узел раскрывает предков и не сворачивает раскрытое ранее
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+- Expected
++ Received
+  [
+    "4dddb7de",
+    "6c8c9cd8",
+-   "0e5b7a2f",
+    "1b7b7cde",
++   "0e5b7a2f",
+    "aaaaaaaa",
+  ]
+ ❯ src/components/sidebar/SubagentTree.test.tsx:133:29
+    131|     expect(items()).toHaveLength(3);
+    132|     rerender(<SubagentTree list={list} selectedId={LEAF_A} onSelect={n…
+    133|     expect(shownShortIds()).toEqual(idsShort([TOP, MID, LEAF_A, LEAF_B…
+       |                             ^
+    134|     rerender(<SubagentTree list={list} selectedId={OTHER} onSelect={no…
+    135|     expect(items()).toHaveLength(5);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+ Test Files  2 failed | 9 passed (11)
+      Tests  6 failed | 166 passed (172)
+   Start at  01:31:16
+   Duration  2.78s (transform 751ms, setup 0ms, collect 2.15s, tests 1.41s, environment 4.60s, prepare 1.80s)
+```
+
+### RUN-1023 — MUT-003 restored
+- Время: 2026-10-27T00:31:19.992Z · длительность 3.9s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1023.log` (sha256 a645c15e5d1f58b5)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
  ✓ tests/sessions_contract.test.ts (8 tests) 8ms
  ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
  ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 404ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 405ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 528ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:31:20
+   Duration  2.82s (transform 624ms, setup 0ms, collect 2.14s, tests 1.40s, environment 4.73s, prepare 1.75s)
+```
+
+### MUT-003 — итог: child_ids reverse order
+- HEAD: `b10a839`
+- blob: `15866f7c154949865ecb299cf7a1c71502ff77a4`
+- Файл: `src/components/sidebar/sessionTree.ts` (sha256: 67e25b226c50feb276573b3881a413748bf64fb5a38f4b5674d2d1d3ffdf2ad4 · sha256 до/после: 67e25b226c50 / 67e25b226c50)
+- Мутация: `for (const childId of session.child_ids) {` → `for (const childId of [...session.child_ids].reverse()) {`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1021 (exit 0) · mutant RUN-1022 (exit 1) · restored RUN-1023 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 6 из 172 failed)**
+
+### MUT-004 — ancestorIds pushes missing parent (начат)
+### RUN-1024 — MUT-004 baseline
+- Время: 2026-10-27T00:31:29.141Z · длительность 4.9s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1024.log` (sha256 86ccc4f0200d6d73)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ src/App.test.tsx (10 tests) 440ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 599ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 779ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:31:30
+   Duration  3.76s (transform 1.10s, setup 0ms, collect 2.97s, tests 1.89s, environment 6.48s, prepare 2.00s)
+```
+
+### RUN-1025 — MUT-004 mutant
+- Время: 2026-10-27T00:31:34.165Z · длительность 3.9s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1025.log` (sha256 e0a4c1b4f0fd5b42)
+
+```text
+   × ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 8ms
+AssertionError: expected [ 'ghost-parent' ] to deeply equal []
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+--- tail ---
+   ✓ SubagentTree: устойчивость к странным данным > T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T27: родитель выбранного узла отсутствует в списке: цепочка обрывается без ошибки 4ms
+   × ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 8ms
+     → expected [ 'ghost-parent' ] to deeply equal []
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает
+AssertionError: expected [ 'ghost-parent' ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "ghost-parent",
++ ]
+ ❯ src/components/sidebar/SubagentTree.test.tsx:309:44
+    307|     expect(ancestorIds(chain(), TOP)).toEqual([]);
+    308|     const ghost = listOf([sess('child001', { parent_cascade_id: 'ghost…
+    309|     expect(ancestorIds(ghost, 'child001')).toEqual([]);
+       |                                            ^
+    310|     expect(ancestorIds(ghost, 'unknown-id')).toEqual([]);
+    311|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:31:35
+   Duration  2.82s (transform 773ms, setup 0ms, collect 2.23s, tests 1.37s, environment 4.70s, prepare 1.89s)
+```
+
+### RUN-1026 — MUT-004 restored
+- Время: 2026-10-27T00:31:38.195Z · длительность 4.0s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1026.log` (sha256 0d483e7a0246036b)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 375ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 406ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 567ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:31:39
+   Duration  2.99s (transform 643ms, setup 0ms, collect 2.27s, tests 1.41s, environment 5.09s, prepare 2.04s)
+```
+
+### MUT-004 — итог: ancestorIds pushes missing parent
+- HEAD: `b10a839`
+- blob: `15866f7c154949865ecb299cf7a1c71502ff77a4`
+- Файл: `src/components/sidebar/sessionTree.ts` (sha256: 67e25b226c50feb276573b3881a413748bf64fb5a38f4b5674d2d1d3ffdf2ad4 · sha256 до/после: 67e25b226c50 / 67e25b226c50)
+- Мутация: `if (!parentSession) {` → `if (!parentSession) { result.push(parentId);`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1024 (exit 0) · mutant RUN-1025 (exit 1) · restored RUN-1026 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 172 failed)**
+
+### MUT-005 — aria-level 0-based instead of 1-based (начат)
+### RUN-1027 — MUT-005 baseline
+- Время: 2026-10-27T00:31:46.352Z · длительность 3.8s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1027.log` (sha256 78dd85ffed3a63ad)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 385ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 383ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 530ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:31:47
+   Duration  2.72s (transform 892ms, setup 0ms, collect 2.34s, tests 1.36s, environment 4.52s, prepare 1.80s)
+```
+
+### RUN-1028 — MUT-005 mutant
+- Время: 2026-10-27T00:31:50.199Z · длительность 4.4s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1028.log` (sha256 00828cd262588502)
+
+```text
+   × SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы) 234ms
+   × SubagentTree: структура > T4: раскрытие показывает детей в порядке child_ids с aria-level на 1 глубже; повторный клик скрывает 42ms
+   × SubagentTree: структура > T5: вложенность до 3 уровней: дети MID идут в порядке child_ids [LEAF_A, LEAF_B] на уровне 3 63ms
+AssertionError: expected '0' to be '1' // Object.is equality
+AssertionError: expected '1' to be '2' // Object.is equality
+AssertionError: expected [ '0', '1', '2', '2', '0' ] to deeply equal [ '1', '2', '3', '3', '1' ]
+ Test Files  1 failed | 10 passed (11)
+      Tests  3 failed | 169 passed (172)
+--- tail ---
+AssertionError: expected [ '0', '1', '2', '2', '0' ] to deeply equal [ '1', '2', '3', '3', '1' ]
+- Expected
++ Received
+  [
++   "0",
+    "1",
+    "2",
+-   "3",
+-   "3",
+-   "1",
++   "2",
++   "0",
+  ]
+ ❯ src/components/sidebar/SubagentTree.test.tsx:80:64
+     78|     fireEvent.click(screen.getAllByRole('button', { name: 'Развернуть'…
+     79|     expect(shownShortIds()).toEqual(idsShort([TOP, MID, LEAF_A, LEAF_B…
+     80|     expect(items().map((li) => li.getAttribute('aria-level'))).toEqual…
+       |                                                                ^
+     81|   });
+     82| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  3 failed | 169 passed (172)
+   Start at  01:31:51
+   Duration  3.27s (transform 761ms, setup 0ms, collect 2.41s, tests 2.04s, environment 4.82s, prepare 1.86s)
+```
+
+### RUN-1029 — MUT-005 restored
+- Время: 2026-10-27T00:31:54.653Z · длительность 5.3s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1029.log` (sha256 31bc4b4e9dd1476e)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ src/App.test.tsx (10 tests) 497ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 592ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 774ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:31:55
+   Duration  3.99s (transform 728ms, setup 0ms, collect 3.05s, tests 1.93s, environment 6.46s, prepare 2.28s)
+```
+
+### MUT-005 — итог: aria-level 0-based instead of 1-based
+- HEAD: `b10a839`
+- blob: `cd3e8f3a4596769b59a6e09844336076c6975bb5`
+- Файл: `src/components/sidebar/SubagentTree.tsx` (sha256: 265d63bc8c8b0f5ded9ffb9dca239dbab1d5c823684fc89debb36785b62c7b60 · sha256 до/после: 265d63bc8c8b / 265d63bc8c8b)
+- Мутация: `aria-level={node.depth + 1}` → `aria-level={node.depth}`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1027 (exit 0) · mutant RUN-1028 (exit 1) · restored RUN-1029 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 172 failed)**
+
+### MUT-006 — aria-expanded set on leaves (начат)
+### RUN-1030 — MUT-006 baseline
+- Время: 2026-10-27T00:32:12.873Z · длительность 4.7s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1030.log` (sha256 72060f43885c8e68)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 20ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ src/App.test.tsx (10 tests) 538ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 706ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 921ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:32:13
+   Duration  3.60s (transform 1.05s, setup 0ms, collect 2.99s, tests 2.24s, environment 5.56s, prepare 2.09s)
+```
+
+### RUN-1031 — MUT-006 mutant
+- Время: 2026-10-27T00:32:17.684Z · длительность 5.6s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1031.log` (sha256 ff7efb411b84ddde)
+
+```text
+   × SubagentTree: структура > T3: узел с детьми: aria-expanded="false" и кнопка «Развернуть»; лист: ни aria-expanded, ни кнопки раскрытия 29ms
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+--- tail ---
+   ✓ SubagentTree: устойчивость к странным данным > T23: один и тот же id в root_ids дважды не дублируется 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T24: выбранный id, которого нет в списке, не ломает отрисовку и ничего не выделяет 6ms
+   ✓ SubagentTree: устойчивость к странным данным > T25: stepCounts со значением 0 показывает «шагов: 0» (ноль не считается «неизвестно») 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T27: родитель выбранного узла отсутствует в списке: цепочка обрывается без ошибки 6ms
+   ✓ ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: структура > T3: узел с детьми: aria-expanded="false" и кнопка «Развернуть»; лист: ни aria-expanded, ни кнопки раскрытия
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+- false
++ true
+ ❯ src/components/sidebar/SubagentTree.test.tsx:58:49
+     56|     expect(top.getAttribute('aria-expanded')).toBe('false');
+     57|     expect(within(top).getByRole('button', { name: 'Развернуть' })).to…
+     58|     expect(other.hasAttribute('aria-expanded')).toBe(false);
+       |                                                 ^
+     59|     expect(within(other).queryByRole('button', { name: 'Развернуть' })…
+     60|     expect(within(other).queryByRole('button', { name: 'Свернуть' })).…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:32:18
+   Duration  4.22s (transform 715ms, setup 0ms, collect 2.53s, tests 2.10s, environment 6.90s, prepare 2.55s)
+```
+
+### RUN-1032 — MUT-006 restored
+- Время: 2026-10-27T00:32:23.402Z · длительность 5.6s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1032.log` (sha256 7638e22adf41c2e3)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/App.test.tsx (10 tests) 548ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 690ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 919ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:32:24
+   Duration  4.26s (transform 876ms, setup 0ms, collect 2.95s, tests 2.23s, environment 7.23s, prepare 2.26s)
+```
+
+### MUT-006 — итог: aria-expanded set on leaves
+- HEAD: `b10a839`
+- blob: `cd3e8f3a4596769b59a6e09844336076c6975bb5`
+- Файл: `src/components/sidebar/SubagentTree.tsx` (sha256: 265d63bc8c8b0f5ded9ffb9dca239dbab1d5c823684fc89debb36785b62c7b60 · sha256 до/после: 265d63bc8c8b / 265d63bc8c8b)
+- Мутация: `aria-expanded={hasChildren ? (isExpanded ? 'true' : 'false') : undefined}` → `aria-expanded={isExpanded ? 'true' : 'false'}`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1030 (exit 0) · mutant RUN-1031 (exit 1) · restored RUN-1032 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 172 failed)**
+
+### MUT-007 — subagent alive state unhandled (начат)
+### RUN-1033 — MUT-007 baseline
+- Время: 2026-10-27T00:32:33.552Z · длительность 4.1s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1033.log` (sha256 214ee2fd87e706e6)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 5ms
+ ✓ src/App.test.tsx (10 tests) 429ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 551ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 751ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:32:34
+   Duration  3.02s (transform 761ms, setup 0ms, collect 2.41s, tests 1.80s, environment 4.58s, prepare 1.99s)
+```
+
+### RUN-1034 — MUT-007 mutant
+- Время: 2026-10-27T00:32:37.816Z · длительность 5.1s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1034.log` (sha256 543b0467dc29ab51)
+
+```text
+   × SubagentTree: подписи и бейджи > T14: корень показывает первые 8 символов id; подчинённый: роль · тип и состояние словами 51ms
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+--- tail ---
+        >
+          <span>
+            aaaaaaaa
+          </span>
+        </button>
+      </li>
+    </ul>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SubagentTree.test.tsx:190:19
+    188|     expect(root.textContent).toContain(TOP.slice(0, 8));
+    189|     expect(root.textContent).not.toContain(TOP.slice(0, 9));
+    190|     expect(screen.getByRole('button', { name: /Theme and UI Developer …
+       |                   ^
+    191|     expect(screen.getByRole('button', { name: /Layer 0 Worker · DeepCo…
+    192|     expect(screen.getByRole('button', { name: /Improvement Worker · De…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:32:38
+   Duration  3.91s (transform 794ms, setup 0ms, collect 2.57s, tests 1.98s, environment 6.32s, prepare 2.52s)
+```
+
+### RUN-1035 — MUT-007 restored
+- Время: 2026-10-27T00:32:43.067Z · длительность 5.0s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1035.log` (sha256 cd69e337f893eee2)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 18ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 418ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 608ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 787ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:32:44
+   Duration  3.79s (transform 1.12s, setup 0ms, collect 2.93s, tests 1.89s, environment 6.30s, prepare 2.17s)
+```
+
+### MUT-007 — итог: subagent alive state unhandled
+- HEAD: `b10a839`
+- blob: `cd3e8f3a4596769b59a6e09844336076c6975bb5`
+- Файл: `src/components/sidebar/SubagentTree.tsx` (sha256: 265d63bc8c8b0f5ded9ffb9dca239dbab1d5c823684fc89debb36785b62c7b60 · sha256 до/после: 265d63bc8c8b / 265d63bc8c8b)
+- Мутация: `if (state === 'active' || state === 'alive') {` → `if (state === 'active') {`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1033 (exit 0) · mutant RUN-1034 (exit 1) · restored RUN-1035 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 172 failed)**
+
+### MUT-008 — mount condition loading instead of idle (начат)
+### RUN-1036 — MUT-008 baseline
+- Время: 2026-10-27T00:32:53.595Z · длительность 3.8s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1036.log` (sha256 08444c26debcd3c9)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 6ms
+ ✓ src/App.test.tsx (10 tests) 379ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 396ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 539ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:32:54
+   Duration  2.79s (transform 766ms, setup 0ms, collect 2.22s, tests 1.38s, environment 4.63s, prepare 1.96s)
+```
+
+### RUN-1037 — MUT-008 mutant
+- Время: 2026-10-27T00:32:57.503Z · длительность 4.6s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1037.log` (sha256 2428326bf894a1f7)
+
+```text
+   × SessionSidebar: загрузка списка > S1: при монтировании в состоянии idle список запрашивается ровно один раз, без аргументов 37ms
+   × SessionSidebar: загрузка списка > S2: при монтировании в состоянии loading автозагрузки нет 8ms
+   × SessionSidebar: загрузка списка > S3: повторная отрисовка не вызывает загрузку второй раз 10ms
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ Test Files  1 failed | 10 passed (11)
+      Tests  3 failed | 169 passed (172)
+--- tail ---
+  1st spy call:
+    Array []
+Number of calls: 1
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:57:30
+     55|     seed({ listStatus: status, list: status === 'success' ? chain() : …
+     56|     render(<SessionSidebar />);
+     57|     expect(loadSessions).not.toHaveBeenCalled();
+       |                              ^
+     58|   });
+     59| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: загрузка списка > S3: повторная отрисовка не вызывает загрузку второй раз
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:64:26
+     62|     const { rerender } = render(<SessionSidebar />);
+     63|     rerender(<SessionSidebar />);
+     64|     expect(loadSessions).toHaveBeenCalledTimes(1);
+       |                          ^
+     65|   });
+     66| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  3 failed | 169 passed (172)
+   Start at  01:32:58
+   Duration  3.51s (transform 972ms, setup 0ms, collect 2.70s, tests 1.86s, environment 6.14s, prepare 1.95s)
+```
+
+### RUN-1038 — MUT-008 restored
+- Время: 2026-10-27T00:33:02.182Z · длительность 5.2s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1038.log` (sha256 942018872c69d7e7)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 439ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 588ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 784ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:33:03
+   Duration  4.04s (transform 1.12s, setup 0ms, collect 2.79s, tests 1.88s, environment 6.07s, prepare 2.45s)
+```
+
+### MUT-008 — итог: mount condition loading instead of idle
+- HEAD: `b10a839`
+- blob: `bd7bc1a9b5fae5be57c40776a3bccab2a5fd7aa0`
+- Файл: `src/components/sidebar/SessionSidebar.tsx` (sha256: e77f4155efc6bc2f025cd7bef7ade5a103873a0c063ab9972ea9d03759b8ce31 · sha256 до/после: e77f4155efc6 / e77f4155efc6)
+- Мутация: `if (listStatus === 'idle') {` → `if (listStatus === 'loading') {`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1036 (exit 0) · mutant RUN-1037 (exit 1) · restored RUN-1038 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 172 failed)**
+
+### MUT-009 — selectSession ignores id === selectedId (начат)
+### RUN-1039 — MUT-009 baseline
+- Время: 2026-10-27T00:33:11.554Z · длительность 5.5s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1039.log` (sha256 b6d2e37b3258e739)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 472ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 536ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 753ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:33:12
+   Duration  4.20s (transform 1.66s, setup 0ms, collect 3.60s, tests 1.83s, environment 7.00s, prepare 2.65s)
+```
+
+### RUN-1040 — MUT-009 mutant
+- Время: 2026-10-27T00:33:17.142Z · длительность 3.9s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1040.log` (sha256 4c2d0b987b96e0c5)
+
+```text
+   × SessionSidebar: выбор сессии > S15: клик по уже выбранной сессии ничего не вызывает (нет лишней перезагрузки) 12ms
+AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+--- tail ---
+   ✓ SessionSidebar: число шагов и проблемы > S21: проблемы сканирования: сводка с числом и каждая проблема с путём и сообщением 6ms
+   ✓ SessionSidebar: число шагов и проблемы > S22: без проблем сводки нет 3ms
+   ✓ SessionSidebar: число шагов и проблемы > S23: список из одной сессии без детей и субагента: никаких кнопок раскрытия 7ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 508ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: выбор сессии > S15: клик по уже выбранной сессии ничего не вызывает (нет лишней перезагрузки)
+AssertionError: expected "spy" to not be called at all, but actually been called 1 times
+Received: 
+  1st spy call:
+    Array [
+      "aaaaaaaa-0000-4000-8000-000000000001",
+    ]
+Number of calls: 1
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:175:31
+    173|     render(<SessionSidebar />);
+    174|     fireEvent.click(mainButton(OTHER));
+    175|     expect(selectSession).not.toHaveBeenCalled();
+       |                               ^
+    176|   });
+    177| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:33:18
+   Duration  2.73s (transform 845ms, setup 0ms, collect 2.32s, tests 1.33s, environment 4.64s, prepare 1.87s)
+```
+
+### RUN-1041 — MUT-009 restored
+- Время: 2026-10-27T00:33:21.169Z · длительность 5.4s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1041.log` (sha256 3f871c8b8d44347c)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 18ms
+ ✓ tests/smoke.test.ts (8 tests) 10ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 475ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 552ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 768ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:33:22
+   Duration  4.07s (transform 1.15s, setup 0ms, collect 3.24s, tests 1.87s, environment 7.13s, prepare 2.34s)
+```
+
+### MUT-009 — итог: selectSession ignores id === selectedId
+- HEAD: `b10a839`
+- blob: `bd7bc1a9b5fae5be57c40776a3bccab2a5fd7aa0`
+- Файл: `src/components/sidebar/SessionSidebar.tsx` (sha256: e77f4155efc6bc2f025cd7bef7ade5a103873a0c063ab9972ea9d03759b8ce31 · sha256 до/после: e77f4155efc6 / e77f4155efc6)
+- Мутация: `if (id === selectedId) {` → `if (false) {`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1039 (exit 0) · mutant RUN-1040 (exit 1) · restored RUN-1041 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 172 failed)**
+
+### MUT-010 — stepCounts ignores cascade_id match (начат)
+### RUN-1042 — MUT-010 baseline
+- Время: 2026-10-27T00:33:30.941Z · длительность 3.7s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1042.log` (sha256 b9131f15c525b23b)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 5ms
+ ✓ src/App.test.tsx (10 tests) 376ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 392ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 570ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:33:31
+   Duration  2.63s (transform 611ms, setup 0ms, collect 2.02s, tests 1.40s, environment 4.36s, prepare 1.81s)
+```
+
+### RUN-1043 — MUT-010 mutant
+- Время: 2026-10-27T00:33:34.719Z · длительность 3.7s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1043.log` (sha256 706d19153cd011bc)
+
+```text
+   × SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого 15ms
+AssertionError: expected [ <span></span> ] to have a length of +0 but got 1
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+--- tail ---
+   × SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого 15ms
+     → expected [ <span></span> ] to have a length of +0 but got 1
+   ✓ SessionSidebar: число шагов и проблемы > S21: проблемы сканирования: сводка с числом и каждая проблема с путём и сообщением 6ms
+   ✓ SessionSidebar: число шагов и проблемы > S22: без проблем сводки нет 3ms
+   ✓ SessionSidebar: число шагов и проблемы > S23: список из одной сессии без детей и субагента: никаких кнопок раскрытия 8ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 557ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого
+AssertionError: expected [ <span></span> ] to have a length of +0 but got 1
+- Expected
++ Received
+- 0
++ 1
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:226:45
+    224|     seed({ listStatus: 'success', list: chain(), selectedId: MID, ...e…
+    225|     render(<SessionSidebar />);
+    226|     expect(screen.queryAllByText(/шагов:/)).toHaveLength(0);
+       |                                             ^
+    227|   });
+    228| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:33:35
+   Duration  2.68s (transform 624ms, setup 0ms, collect 2.12s, tests 1.46s, environment 4.28s, prepare 1.83s)
+```
+
+### RUN-1044 — MUT-010 restored
+- Время: 2026-10-27T00:33:38.473Z · длительность 3.8s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1044.log` (sha256 ed0c50f9e028b66f)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 443ms
+ ✓ src/App.test.tsx (10 tests) 414ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 590ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:33:39
+   Duration  2.77s (transform 572ms, setup 0ms, collect 2.16s, tests 1.52s, environment 4.49s, prepare 1.74s)
+```
+
+### MUT-010 — итог: stepCounts ignores cascade_id match
+- HEAD: `b10a839`
+- blob: `bd7bc1a9b5fae5be57c40776a3bccab2a5fd7aa0`
+- Файл: `src/components/sidebar/SessionSidebar.tsx` (sha256: e77f4155efc6bc2f025cd7bef7ade5a103873a0c063ab9972ea9d03759b8ce31 · sha256 до/после: e77f4155efc6 / e77f4155efc6)
+- Мутация: `details.cascade_id === selectedId` → `true`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1042 (exit 0) · mutant RUN-1043 (exit 1) · restored RUN-1044 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 172 failed)**
+
+### RUN-1045 — capture UNIT_RESULTS.md
+- Время: 2026-10-27T00:33:50.128Z · длительность 3.7s
+- HEAD: `b10a839` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1045.log` (sha256 9a5ee6406bda999d)
+
+```text
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
  ✓ tests/multiply.test.mjs (3 tests) 3ms
  ✓ tests/dev_config.test.ts (7 tests) 6ms
- ✓ tests/sum.test.mjs (2 tests) 3ms
- ✓ src/App.test.tsx (10 tests) 371ms
- Test Files  9 passed (9)
-      Tests  110 passed (110)
-   Start at  20:45:54
-   Duration  2.40s (transform 858ms, setup 0ms, collect 1.95s, tests 436ms, environment 1.32s, prepare 1.70s)
+ ✓ src/App.test.tsx (10 tests) 366ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 361ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 504ms
+ Test Files  11 passed (11)
+      Tests  172 passed (172)
+   Start at  01:33:51
+   Duration  2.66s (transform 808ms, setup 0ms, collect 2.13s, tests 1.30s, environment 4.42s, prepare 1.90s)
 ```
 

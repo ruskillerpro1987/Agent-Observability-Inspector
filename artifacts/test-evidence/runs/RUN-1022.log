@@ -1,0 +1,227 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/smoke.test.ts (8 tests) 10ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ❯ src/components/sidebar/SessionSidebar.test.tsx (31 tests | 2 failed) 405ms
+   ✓ SessionSidebar: загрузка списка > S1: при монтировании в состоянии idle список запрашивается ровно один раз, без аргументов 23ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии loading автозагрузки нет 4ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии success автозагрузки нет 7ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии error автозагрузки нет 4ms
+   ✓ SessionSidebar: загрузка списка > S3: повторная отрисовка не вызывает загрузку второй раз 7ms
+   ✓ SessionSidebar: загрузка списка > S4: пока списка нет (idle/loading): role="status" «Загрузка сессий…», дерева и alert нет 127ms
+   ✓ SessionSidebar: загрузка списка > S5: ошибка без списка: role="alert" с текстом и кодом, «Загрузка…» и дерева нет 8ms
+   ✓ SessionSidebar: загрузка списка > S6: ошибка без кода не печатает скобки 6ms
+   ✓ SessionSidebar: загрузка списка > S7: «Повторить» в блоке ошибки вызывает загрузку списка 18ms
+   ✓ SessionSidebar: загрузка списка > S8: ошибка при уже загруженном списке: показываются и alert, и дерево (старые данные не пропадают) 12ms
+   ✓ SessionSidebar: загрузка списка > S9: пустой список: текст «Сессий не найдено», дерева нет 3ms
+   ✓ SessionSidebar: загрузка списка > S9b: сессии есть, но ни одной не достижимо из корней: «Сессий не найдено» не показывается 2ms
+   ✓ SessionSidebar: загрузка списка > S10: успех: дерево с корнями из root_ids, статуса и alert нет 9ms
+   ✓ SessionSidebar: обновление > S11: кнопка «Обновить список» вызывает загрузку и доступна, когда загрузки нет 14ms
+   ✓ SessionSidebar: обновление > S12: во время загрузки кнопка «Обновить список» недоступна, при этом прежний список виден 11ms
+   ✓ SessionSidebar: выбор сессии > S13: клик по корню вызывает selectSession(id) ровно один раз с единственным аргументом 10ms
+   ✓ SessionSidebar: выбор сессии > S14: клик по вложенному субагенту (после раскрытия) выбирает именно его 22ms
+   ✓ SessionSidebar: выбор сессии > S15: клик по уже выбранной сессии ничего не вызывает (нет лишней перезагрузки) 10ms
+   ✓ SessionSidebar: выбор сессии > S16: клик по раскрытию/сворачиванию не выбирает сессию 17ms
+   × SessionSidebar: выбор сессии > S17: выбранный в сторе вложенный узел подсвечен (aria-selected), предки раскрыты уже при первой отрисовке 18ms
+     → expected 'false' to be 'true' // Object.is equality
+   × SessionSidebar: выбор сессии > S18: выбор, сделанный в сторе уже после показа (например, из другого места), раскрывает предков 23ms
+     → expected 'false' to be 'true' // Object.is equality
+   ✓ SessionSidebar: число шагов и проблемы > S19: для выбранной сессии с загруженными деталями показывается «шагов: N» только у неё 11ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка: «шагов:» не показывается ни у кого 6ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: покой: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка при устаревших деталях той же сессии: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка при деталях той же сессии: «шагов:» не показывается ни у кого 5ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S21: проблемы сканирования: сводка с числом и каждая проблема с путём и сообщением 5ms
+   ✓ SessionSidebar: число шагов и проблемы > S22: без проблем сводки нет 2ms
+   ✓ SessionSidebar: число шагов и проблемы > S23: список из одной сессии без детей и субагента: никаких кнопок раскрытия 5ms
+ ✓ src/App.test.tsx (10 tests) 390ms
+ ❯ src/components/sidebar/SubagentTree.test.tsx (31 tests | 4 failed) 547ms
+   ✓ formatBytes > F1: границы форматирования 1ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы) 160ms
+   ✓ SubagentTree: структура > T2: порядок корней берётся из root_ids, а не из порядка sessions 13ms
+   ✓ SubagentTree: структура > T3: узел с детьми: aria-expanded="false" и кнопка «Развернуть»; лист: ни aria-expanded, ни кнопки раскрытия 18ms
+   ✓ SubagentTree: структура > T4: раскрытие показывает детей в порядке child_ids с aria-level на 1 глубже; повторный клик скрывает 37ms
+   × SubagentTree: структура > T5: вложенность до 3 уровней: дети MID идут в порядке child_ids [LEAF_A, LEAF_B] на уровне 3 40ms
+     → expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+   × SubagentTree: структура > T6: порядок детей определяется child_ids, а не порядком в sessions 23ms
+     → expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+   ✓ SubagentTree: выбор > T7: клик по основной кнопке вызывает onSelect ровно один раз с полным id; клик по «Развернуть» не вызывает 13ms
+   ✓ SubagentTree: выбор > T8: вложенный узел тоже выбирается по своему id 14ms
+   ✓ SubagentTree: выбор > T9: aria-selected="true" только у выбранного узла 6ms
+   × SubagentTree: выбор > T10: выбранный вложенный узел: предки раскрыты уже при первой отрисовке 12ms
+     → expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+   × SubagentTree: выбор > T11: смена selectedId на вложенный узел раскрывает предков и не сворачивает раскрытое ранее 22ms
+     → expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+   ✓ SubagentTree: выбор > T12: предка выбранного узла можно свернуть вручную, и он не раскрывается снова без смены выбора 26ms
+   ✓ SubagentTree: выбор > T12b: обновление list при том же selectedId не раскрывает заново предка, свёрнутого вручную 17ms
+   ✓ SubagentTree: выбор > T12c: выбор вложенного узла раскрывает его предков, не сворачивая раскрытое вручную в другой ветке 19ms
+   ✓ SubagentTree: выбор > T13: новая ссылка на list с тем же содержимым (обновление списка) сохраняет раскрытие 10ms
+   ✓ SubagentTree: подписи и бейджи > T14: корень показывает первые 8 символов id; подчинённый: роль · тип и состояние словами 17ms
+   ✓ SubagentTree: подписи и бейджи > T15: неизвестное строковое состояние показывается как есть, без падения 5ms
+   ✓ SubagentTree: подписи и бейджи > T16: бейджи: размер БД, «нет БД», «родитель не найден» показываются только когда применимы 25ms
+   ✓ SubagentTree: подписи и бейджи > T17: stepCounts: «шагов: N» только у узла, для которого число известно 13ms
+   ✓ SubagentTree: подписи и бейджи > T18: без stepCounts ни у кого нет «шагов:» 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T19: root_ids и child_ids с неизвестными id пропускаются без падения 10ms
+   ✓ SubagentTree: устойчивость к странным данным > T20: цикл (A -> B -> A) не зависает; повторно A внутри B не показывается 13ms
+   ✓ SubagentTree: устойчивость к странным данным > T21: сессия, недостижимая из root_ids, не отображается 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T22: пустой список: дерево есть, узлов нет 2ms
+   ✓ SubagentTree: устойчивость к странным данным > T23: один и тот же id в root_ids дважды не дублируется 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T24: выбранный id, которого нет в списке, не ломает отрисовку и ничего не выделяет 3ms
+   ✓ SubagentTree: устойчивость к странным данным > T25: stepCounts со значением 0 показывает «шагов: 0» (ноль не считается «неизвестно») 4ms
+   ✓ SubagentTree: устойчивость к странным данным > T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается 5ms
+   ✓ SubagentTree: устойчивость к странным данным > T27: родитель выбранного узла отсутствует в списке: цепочка обрывается без ошибки 5ms
+   ✓ ancestorIds > T28: цепочка предков от ближайшего к корню; отсутствующий родитель в неё не попадает 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: выбор сессии > S17: выбранный в сторе вложенный узел подсвечен (aria-selected), предки раскрыты уже при первой отрисовке
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:191:54
+    189|     expect(items()).toHaveLength(5);
+    190|     expect(items().filter((li) => li.getAttribute('aria-selected') ===…
+    191|     expect(items()[3].getAttribute('aria-selected')).toBe('true');
+       |                                                      ^
+    192|   });
+    193| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: выбор сессии > S18: выбор, сделанный в сторе уже после показа (например, из другого места), раскрывает предков
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:204:54
+    202|     });
+    203|     expect(items()).toHaveLength(5);
+    204|     expect(items()[3].getAttribute('aria-selected')).toBe('true');
+       |                                                      ^
+    205|   });
+    206| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: структура > T5: вложенность до 3 уровней: дети MID идут в порядке child_ids [LEAF_A, LEAF_B] на уровне 3
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "4dddb7de",
+    "6c8c9cd8",
+-   "0e5b7a2f",
+    "1b7b7cde",
++   "0e5b7a2f",
+    "aaaaaaaa",
+  ]
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:79:29
+     77|     fireEvent.click(screen.getByRole('button', { name: 'Развернуть' })…
+     78|     fireEvent.click(screen.getAllByRole('button', { name: 'Развернуть'…
+     79|     expect(shownShortIds()).toEqual(idsShort([TOP, MID, LEAF_A, LEAF_B…
+       |                             ^
+     80|     expect(items().map((li) => li.getAttribute('aria-level'))).toEqual…
+     81|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: структура > T6: порядок детей определяется child_ids, а не порядком в sessions
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "4dddb7de",
+    "6c8c9cd8",
+-   "1b7b7cde",
+    "0e5b7a2f",
++   "1b7b7cde",
+    "aaaaaaaa",
+  ]
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:91:29
+     89|     render(<SubagentTree list={swapped} selectedId={MID} onSelect={noo…
+     90|     fireEvent.click(screen.getAllByRole('button', { name: 'Развернуть'…
+     91|     expect(shownShortIds()).toEqual(idsShort([TOP, MID, LEAF_B, LEAF_A…
+       |                             ^
+     92|   });
+     93| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: выбор > T10: выбранный вложенный узел: предки раскрыты уже при первой отрисовке
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "4dddb7de",
+    "6c8c9cd8",
+-   "0e5b7a2f",
+    "1b7b7cde",
++   "0e5b7a2f",
+    "aaaaaaaa",
+  ]
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:122:29
+    120|   it('T10: выбранный вложенный узел: предки раскрыты уже при первой от…
+    121|     render(<SubagentTree list={chain()} selectedId={LEAF_B} onSelect={…
+    122|     expect(shownShortIds()).toEqual(idsShort([TOP, MID, LEAF_A, LEAF_B…
+       |                             ^
+    123|     expect(items().filter((li) => li.getAttribute('aria-selected') ===…
+    124|     expect(items()[3].getAttribute('aria-selected')).toBe('true');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/components/sidebar/SubagentTree.test.tsx > SubagentTree: выбор > T11: смена selectedId на вложенный узел раскрывает предков и не сворачивает раскрытое ранее
+AssertionError: expected [ '4dddb7de', '6c8c9cd8', …(3) ] to deeply equal [ '4dddb7de', '6c8c9cd8', …(3) ]
+
+- Expected
++ Received
+
+  [
+    "4dddb7de",
+    "6c8c9cd8",
+-   "0e5b7a2f",
+    "1b7b7cde",
++   "0e5b7a2f",
+    "aaaaaaaa",
+  ]
+
+ ❯ src/components/sidebar/SubagentTree.test.tsx:133:29
+    131|     expect(items()).toHaveLength(3);
+    132|     rerender(<SubagentTree list={list} selectedId={LEAF_A} onSelect={n…
+    133|     expect(shownShortIds()).toEqual(idsShort([TOP, MID, LEAF_A, LEAF_B…
+       |                             ^
+    134|     rerender(<SubagentTree list={list} selectedId={OTHER} onSelect={no…
+    135|     expect(items()).toHaveLength(5);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  2 failed | 9 passed (11)
+      Tests  6 failed | 166 passed (172)
+   Start at  01:31:16
+   Duration  2.78s (transform 751ms, setup 0ms, collect 2.15s, tests 1.41s, environment 4.60s, prepare 1.80s)
+

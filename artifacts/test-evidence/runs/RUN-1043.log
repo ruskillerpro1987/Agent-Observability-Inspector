@@ -1,0 +1,78 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 15ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/App.test.tsx (10 tests) 396ms
+ ❯ src/components/sidebar/SessionSidebar.test.tsx (31 tests | 1 failed) 439ms
+   ✓ SessionSidebar: загрузка списка > S1: при монтировании в состоянии idle список запрашивается ровно один раз, без аргументов 28ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии loading автозагрузки нет 4ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии success автозагрузки нет 6ms
+   ✓ SessionSidebar: загрузка списка > S2: при монтировании в состоянии error автозагрузки нет 2ms
+   ✓ SessionSidebar: загрузка списка > S3: повторная отрисовка не вызывает загрузку второй раз 5ms
+   ✓ SessionSidebar: загрузка списка > S4: пока списка нет (idle/loading): role="status" «Загрузка сессий…», дерева и alert нет 142ms
+   ✓ SessionSidebar: загрузка списка > S5: ошибка без списка: role="alert" с текстом и кодом, «Загрузка…» и дерева нет 8ms
+   ✓ SessionSidebar: загрузка списка > S6: ошибка без кода не печатает скобки 7ms
+   ✓ SessionSidebar: загрузка списка > S7: «Повторить» в блоке ошибки вызывает загрузку списка 20ms
+   ✓ SessionSidebar: загрузка списка > S8: ошибка при уже загруженном списке: показываются и alert, и дерево (старые данные не пропадают) 12ms
+   ✓ SessionSidebar: загрузка списка > S9: пустой список: текст «Сессий не найдено», дерева нет 4ms
+   ✓ SessionSidebar: загрузка списка > S9b: сессии есть, но ни одной не достижимо из корней: «Сессий не найдено» не показывается 3ms
+   ✓ SessionSidebar: загрузка списка > S10: успех: дерево с корнями из root_ids, статуса и alert нет 9ms
+   ✓ SessionSidebar: обновление > S11: кнопка «Обновить список» вызывает загрузку и доступна, когда загрузки нет 13ms
+   ✓ SessionSidebar: обновление > S12: во время загрузки кнопка «Обновить список» недоступна, при этом прежний список виден 12ms
+   ✓ SessionSidebar: выбор сессии > S13: клик по корню вызывает selectSession(id) ровно один раз с единственным аргументом 9ms
+   ✓ SessionSidebar: выбор сессии > S14: клик по вложенному субагенту (после раскрытия) выбирает именно его 22ms
+   ✓ SessionSidebar: выбор сессии > S15: клик по уже выбранной сессии ничего не вызывает (нет лишней перезагрузки) 9ms
+   ✓ SessionSidebar: выбор сессии > S16: клик по раскрытию/сворачиванию не выбирает сессию 19ms
+   ✓ SessionSidebar: выбор сессии > S17: выбранный в сторе вложенный узел подсвечен (aria-selected), предки раскрыты уже при первой отрисовке 11ms
+   ✓ SessionSidebar: выбор сессии > S18: выбор, сделанный в сторе уже после показа (например, из другого места), раскрывает предков 24ms
+   ✓ SessionSidebar: число шагов и проблемы > S19: для выбранной сессии с загруженными деталями показывается «шагов: N» только у неё 15ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: покой: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: загрузка при устаревших деталях той же сессии: «шагов:» не показывается ни у кого 4ms
+   ✓ SessionSidebar: число шагов и проблемы > S20: ошибка при деталях той же сессии: «шагов:» не показывается ни у кого 5ms
+   × SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого 15ms
+     → expected [ <span></span> ] to have a length of +0 but got 1
+   ✓ SessionSidebar: число шагов и проблемы > S21: проблемы сканирования: сводка с числом и каждая проблема с путём и сообщением 6ms
+   ✓ SessionSidebar: число шагов и проблемы > S22: без проблем сводки нет 3ms
+   ✓ SessionSidebar: число шагов и проблемы > S23: список из одной сессии без детей и субагента: никаких кнопок раскрытия 8ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 557ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.test.tsx > SessionSidebar: число шагов и проблемы > S20: детали чужой сессии: «шагов:» не показывается ни у кого
+AssertionError: expected [ <span></span> ] to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/components/sidebar/SessionSidebar.test.tsx:226:45
+    224|     seed({ listStatus: 'success', list: chain(), selectedId: MID, ...e…
+    225|     render(<SessionSidebar />);
+    226|     expect(screen.queryAllByText(/шагов:/)).toHaveLength(0);
+       |                                             ^
+    227|   });
+    228| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 10 passed (11)
+      Tests  1 failed | 171 passed (172)
+   Start at  01:33:35
+   Duration  2.68s (transform 624ms, setup 0ms, collect 2.12s, tests 1.46s, environment 4.28s, prepare 1.83s)
+

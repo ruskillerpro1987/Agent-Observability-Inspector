@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-26.
+> **Дата обновления:** 2026-10-27.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -219,8 +219,16 @@
 - Чувствительность тестов подтверждена мутациями на коммите `c991b02`: `MUT-045` (граница session_count <= 1, KILLED T9), `MUT-046` (useEffect без deps, KILLED T10), `MUT-047` (граница session_count > 1, KILLED T9), `MUT-050` (префикс ErrorBanner, KILLED T5, T6).
 - Общий сьют тестов проекта: 26 Vitest-тестов (`artifacts/test-evidence/UNIT_RESULTS.md` на коммите `c991b02`, RUN-210 / RUN-211: 26 passed, 0 failed) и 26 Rust-тестов (`cargo test`, RUN-191: 14 domain + 8 fixture + 4 ipc, 26 passed, 0 failed).
 - Статус Шага 0.3: принят (усилен внешним верификатором). Код-коммит `c991b02`; свидетельства коммит `194e962`; верификация `verify_task` выполнена в режиме `--solo` (RUN-212: TASK DONE).
+- Сайдбар сессий и навигатор по субагентам (Шаг 2.2-A, `src/components/sidebar/formatBytes.ts`, `src/components/sidebar/sessionTree.ts`, `src/components/sidebar/SubagentTree.tsx`, `src/components/sidebar/SessionSidebar.tsx`):
+  - `formatBytes(n)`: форматирование размера байт (Б, КБ, МБ) с одной цифрой после точки.
+  - `sessionTree`: функции `buildSessionTree(list)` (построение дерева с защитой от циклов и дубликатов, пропуск недостижимых/неизвестных id, глубина depth) и `ancestorIds(list, id)` (цепочка предков от ближайшего родителя к корню с обрывом на неизвестных родителях и циклах).
+  - `SubagentTree`: ARIA treeitem с aria-level, aria-selected, aria-expanded (только для узлов с детьми); кнопки раскрытия/сворачивания; основная кнопка с префиксом 8 символов ID, описанием роли, типа и состояния субагента, бейджами (размер БД, «нет БД», «родитель не найден», «шагов: N»); сохранение раскрытия при обновлении списка сессий через listRef.
+  - `SessionSidebar`: интеграция с `useSessionStore`, кнопка обновления, блок ошибки role="alert" с кнопкой «Повторить», сообщение «Сессий не найдено», блок проблем сканирования `<details>`, фильтрация повторного выбора `id === selectedId`, передача `stepCounts` только для `selectedId` при валидных `details.cascade_id`.
+  - Тесты: 31 тест в `src/components/sidebar/SubagentTree.test.tsx` и 31 тест в `src/components/sidebar/SessionSidebar.test.tsx` (суммарно 62 новых теста, общее число Vitest-тестов: 172 passed, 0 failed; Rust-тесты: 182 passed, 0 failed).
+  - Мутационный аудит: 10 мутаций `MUT-001`–`MUT-010` на коммите `b10a839` (все 10 `KILLED`, 0 `SURVIVED`, 0 `INVALID`).
+  - Статус Шага 2.2-A: реализован на коммите `b10a839`. Свидетельства: `artifacts/test-evidence/UNIT_RESULTS.md` на `b10a839`.
 #### В процессе:
-- *Не начата (ожидает Блока 4).*
+- *Нет.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -251,4 +259,5 @@
 10. **Шаг 2.1-B**: Zustand store с защитой от гонок (Epoch Guard), методы ipcClient, TS-типы сессий. Принят (код `7b85f46`, свидетельства `RUN-951`, 103 Vitest + 177 Rust тестов, 14 мутаций MUT-001–MUT-013, MUT-015 KILLED, verify_task RUN-952 TASK DONE).
 11. **Шаг 2.1-C**: Исправление расхождения портов dev-запуска (порт 5173≠1420) и EBUSY вотчера Vite на `src-tauri/target`. Принят (код `d53951a`, Vitest 110 passed (`RUN-978`), 5 мутаций MUT-001–MUT-005 KILLED).
 12. **Шаг 2.1-D**: Поле `workspaceUris` в дескрипторе субагента сделано необязательным (причина: реальные дескрипторы без workspaceUris). Принят (код `2767319`, Rust 182 + Vitest 110; проверка в окне подтвердила problems: 0 и цепочку 4dddb7de → 6c8c9cd8 → два вложенных субагента (корней 421, сессий 507)).
-13. **Шаг 2.2 (следующая веха)**: Сайдбар сессий и навигатор по субагентам (`SessionSidebar.tsx`, `SubagentTree.tsx`).
+13. **Шаг 2.2-A**: Сайдбар сессий и навигатор по субагентам (`SessionSidebar.tsx`, `SubagentTree.tsx`). Реализован (код `b10a839`, 172 Vitest + 182 Rust, 10 мутаций MUT-001–MUT-010 KILLED).
+14. **Шаг 2.2-B (следующая веха)**: Кнопка «Открыть .db», ручной выбор файла БД / директории.
