@@ -201,6 +201,13 @@
   - Zustand-стор (`src/store/useSessionStore.ts`): независимые счётчики эпох `listEpoch` и `requestEpoch` (начальные 0), защита от гонок при параллельных/запоздавших ответах и ошибках (Epoch Guard), очистка details при выборе новой сессии, детекция несовпадения `cascade_id` (`response_mismatch`), инкремент обеих эпох при `reset()`. 34 теста в `src/store/useSessionStore.test.ts`.
   - Мутационный аудит: 14 мутаций `MUT-001`–`MUT-013`, `MUT-015` (все 14 `KILLED`, 0 `SURVIVED` на `7b85f46`).
   - Счётчики тестов на коммите `7b85f46`: Vitest 103 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-951`); Rust 177 passed, 0 failed (`RUN-902`); typecheck `npx tsc --noEmit` (`RUN-899`, exit 0); сборка `npm run build` (`RUN-901`, exit 0); приёмка `node scripts/verify_task.mjs --base a9d8da6 --solo` (`RUN-952`, `TASK DONE`, роли не разделены).
+- **Шаг 2.2-B1**: Открытие произвольного `.db`-файла без обнаружения (`src-tauri/src/interfaces/session_ipc.rs`, `src-tauri/src/interfaces/mod.rs`, `src-tauri/src/lib.rs`, `src-tauri/tests/open_db_test.rs`):
+  - Реализована функция `open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcError>` с проверками: пустой/пробельный путь (`invalid_path`), несуществующий файл (`file_not_found`), директория (`not_a_file`), ошибка чтения SQLite (`db`), ошибка декодирования шагов (`step_decode`).
+  - Возвращает `SessionDetailsDto` с `cascade_id` из `raw.trajectory_meta.cascade_id`, `parent_cascade_id = None`, `parent_missing = false`, `step_count = steps.len() as u64`. Имя файла не сверяется, обнаружение сессий не вызывается.
+  - Реализована Tauri-команда `open_session_db(path: String) -> Result<SessionDetailsDto, IpcError>` через `spawn_blocking`.
+  - Тесты: 14 Rust-тестов в `src-tauri/tests/open_db_test.rs` (o1–o14, все passed). Всего в проекте 196 Rust-тестов (`RUN-1048`, `RUN-1055`) + 172 Vitest (`RUN-1053`, `RUN-1092`).
+  - Мутационный аудит: 11 мутаций `MUT-001`–`MUT-005`, `MUT-007`–`MUT-012` `KILLED` на коммите `d16ce05`.
+  - Приёмка: `node scripts/verify_task.mjs --base 0151518 --solo` (`RUN-1093`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -260,4 +267,5 @@
 11. **Шаг 2.1-C**: Исправление расхождения портов dev-запуска (порт 5173≠1420) и EBUSY вотчера Vite на `src-tauri/target`. Принят (код `d53951a`, Vitest 110 passed (`RUN-978`), 5 мутаций MUT-001–MUT-005 KILLED).
 12. **Шаг 2.1-D**: Поле `workspaceUris` в дескрипторе субагента сделано необязательным (причина: реальные дескрипторы без workspaceUris). Принят (код `2767319`, Rust 182 + Vitest 110; проверка в окне подтвердила problems: 0 и цепочку 4dddb7de → 6c8c9cd8 → два вложенных субагента (корней 421, сессий 507)).
 13. **Шаг 2.2-A**: Сайдбар сессий и навигатор по субагентам (`SessionSidebar.tsx`, `SubagentTree.tsx`). Принят (код `b10a839`, свидетельства `650245e`, 172 Vitest + 182 Rust, MUT-001–MUT-010 KILLED; верификатор: 62 теста прошли на коде агента, 37 независимых мутаций, 36 убиты, 1 эквивалентная).
-14. **Шаг 2.2-B (следующая веха)**: Кнопка «Открыть .db», ручной выбор файла БД / директории.
+14. **Шаг 2.2-B1**: Открытие произвольного .db-файла (Rust бэкенд, `open_session_db_from_path`, tauri-команда `open_session_db`). Реализован (код `d16ce05`, 196 Rust (`RUN-1048`, `RUN-1055`) + 172 Vitest (`RUN-1053`, `RUN-1092`), 11 мутаций MUT-001–MUT-005, MUT-007–MUT-012 KILLED, verify_task `RUN-1093` TASK DONE).
+15. **Шаг 2.2-B2 (следующая веха)**: Кнопка «Открыть .db», ручной выбор файла БД / директории на фронтенде.

@@ -1,0 +1,18 @@
+Diff in \\?\F:\AI\Antigravity\src-tauri\src\interfaces\session_ipc.rs:230:
+     }
+ 
+     if !p.is_file() {
+-        return Err(IpcError::new(
+-            "not_a_file",
+-            format!("not a file: {path}"),
+-        ));
++        return Err(IpcError::new("not_a_file", format!("not a file: {path}")));
+     }
+ 
+     let raw = read_session_db(p).map_err(|e| IpcError::new("db", e.to_string()))?;
+Diff in \\?\F:\AI\Antigravity\src-tauri\src\interfaces\session_ipc.rs:284:
+         .await
+         .map_err(|e| IpcError::new("internal", e.to_string()))?
+ }
+-
+ 

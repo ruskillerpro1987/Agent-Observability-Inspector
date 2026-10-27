@@ -1,0 +1,103 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 5.96s
+     Running tests\open_db_test.rs (src-tauri\target\debug\deps\open_db_test-b9f43e39b3176113.exe)
+
+running 14 tests
+test o2_opened_file_has_no_parent_info_even_for_a_subagent ... FAILED
+test o10_non_sqlite_file_is_db_error ... FAILED
+test o14_failed_open_also_leaves_the_directory_untouched ... ok
+test o6_json_shape_has_exact_keys_and_roundtrips ... FAILED
+test o7_empty_or_blank_path_is_invalid_path ... ok
+test o8_missing_file_is_file_not_found_with_the_given_path ... ok
+test o4_file_name_and_directory_do_not_matter_spaces_and_cyrillic_work ... FAILED
+test o1_every_real_fixture_opens_directly_and_matches_goldens ... FAILED
+test o13_opening_never_changes_the_file_or_creates_files_next_to_it ... FAILED
+test o3_result_equals_discovery_based_details_except_parent_fields ... FAILED
+test o11_foreign_sqlite_database_is_db_error_not_empty_success ... FAILED
+test o5_name_that_disagrees_with_cascade_id_is_not_an_error ... FAILED
+test o12_step_decoder_errors_keep_exact_text ... FAILED
+test o9_directory_is_not_a_file ... FAILED
+
+failures:
+
+---- o2_opened_file_has_no_parent_info_even_for_a_subagent stdout ----
+
+thread 'o2_opened_file_has_no_parent_info_even_for_a_subagent' (27156) panicked at tests\open_db_test.rs:69:56:
+open F:\AI\Antigravity\src-tauri\..\tests\fixtures\antigravity\1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: IpcError { message: "not a file: F:\\AI\\Antigravity\\src-tauri\\..\\tests\\fixtures\\antigravity\\1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db", code: Some("not_a_file") }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- o10_non_sqlite_file_is_db_error stdout ----
+
+thread 'o10_non_sqlite_file_is_db_error' (26036) panicked at tests\open_db_test.rs:263:5:
+assertion `left == right` failed
+  left: Some("not_a_file")
+ right: Some("db")
+
+---- o6_json_shape_has_exact_keys_and_roundtrips stdout ----
+
+thread 'o6_json_shape_has_exact_keys_and_roundtrips' (8668) panicked at tests\open_db_test.rs:69:56:
+open F:\AI\Antigravity\src-tauri\..\tests\fixtures\antigravity\4e1543fd-4ce5-4034-8430-ae487152a9f7.db: IpcError { message: "not a file: F:\\AI\\Antigravity\\src-tauri\\..\\tests\\fixtures\\antigravity\\4e1543fd-4ce5-4034-8430-ae487152a9f7.db", code: Some("not_a_file") }
+
+---- o4_file_name_and_directory_do_not_matter_spaces_and_cyrillic_work stdout ----
+
+thread 'o4_file_name_and_directory_do_not_matter_spaces_and_cyrillic_work' (9880) panicked at tests\open_db_test.rs:69:56:
+open C:\Users\Admin\AppData\Local\Temp\agi_open_db_26716_name_6\Папка с пробелами\вложенная (2)\сессия 1.sqlite: IpcError { message: "not a file: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_open_db_26716_name_6\\Папка с пробелами\\вложенная (2)\\сессия 1.sqlite", code: Some("not_a_file") }
+
+---- o1_every_real_fixture_opens_directly_and_matches_goldens stdout ----
+
+thread 'o1_every_real_fixture_opens_directly_and_matches_goldens' (240) panicked at tests\open_db_test.rs:69:56:
+open F:\AI\Antigravity\src-tauri\..\tests\fixtures\antigravity\7363ff4a-5f34-40b5-85c8-0b899c254816.db: IpcError { message: "not a file: F:\\AI\\Antigravity\\src-tauri\\..\\tests\\fixtures\\antigravity\\7363ff4a-5f34-40b5-85c8-0b899c254816.db", code: Some("not_a_file") }
+
+---- o13_opening_never_changes_the_file_or_creates_files_next_to_it stdout ----
+
+thread 'o13_opening_never_changes_the_file_or_creates_files_next_to_it' (18940) panicked at tests\open_db_test.rs:69:56:
+open C:\Users\Admin\AppData\Local\Temp\agi_open_db_26716_ro_3\real.db: IpcError { message: "not a file: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_open_db_26716_ro_3\\real.db", code: Some("not_a_file") }
+
+---- o3_result_equals_discovery_based_details_except_parent_fields stdout ----
+
+thread 'o3_result_equals_discovery_based_details_except_parent_fields' (27384) panicked at tests\open_db_test.rs:69:56:
+open C:\Users\Admin\AppData\Local\Temp\agi_open_db_26716_diff_5\conversations\7363ff4a-5f34-40b5-85c8-0b899c254816.db: IpcError { message: "not a file: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_open_db_26716_diff_5\\conversations\\7363ff4a-5f34-40b5-85c8-0b899c254816.db", code: Some("not_a_file") }
+
+---- o11_foreign_sqlite_database_is_db_error_not_empty_success stdout ----
+
+thread 'o11_foreign_sqlite_database_is_db_error_not_empty_success' (11292) panicked at tests\open_db_test.rs:275:5:
+assertion `left == right` failed
+  left: Some("not_a_file")
+ right: Some("db")
+
+---- o5_name_that_disagrees_with_cascade_id_is_not_an_error stdout ----
+
+thread 'o5_name_that_disagrees_with_cascade_id_is_not_an_error' (4676) panicked at tests\open_db_test.rs:69:56:
+open C:\Users\Admin\AppData\Local\Temp\agi_open_db_26716_mismatch_7\a.db: IpcError { message: "not a file: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_open_db_26716_mismatch_7\\a.db", code: Some("not_a_file") }
+
+---- o12_step_decoder_errors_keep_exact_text stdout ----
+
+thread 'o12_step_decoder_errors_keep_exact_text' (23632) panicked at tests\open_db_test.rs:285:5:
+assertion `left == right` failed
+  left: Some("not_a_file")
+ right: Some("step_decode")
+
+---- o9_directory_is_not_a_file stdout ----
+
+thread 'o9_directory_is_not_a_file' (21388) panicked at tests\open_db_test.rs:253:5:
+assertion `left == right` failed
+  left: Some("db")
+ right: Some("not_a_file")
+
+
+failures:
+    o10_non_sqlite_file_is_db_error
+    o11_foreign_sqlite_database_is_db_error_not_empty_success
+    o12_step_decoder_errors_keep_exact_text
+    o13_opening_never_changes_the_file_or_creates_files_next_to_it
+    o1_every_real_fixture_opens_directly_and_matches_goldens
+    o2_opened_file_has_no_parent_info_even_for_a_subagent
+    o3_result_equals_discovery_based_details_except_parent_fields
+    o4_file_name_and_directory_do_not_matter_spaces_and_cyrillic_work
+    o5_name_that_disagrees_with_cascade_id_is_not_an_error
+    o6_json_shape_has_exact_keys_and_roundtrips
+    o9_directory_is_not_a_file
+
+test result: FAILED. 3 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
+
+error: test failed, to rerun pass `--test open_db_test`
