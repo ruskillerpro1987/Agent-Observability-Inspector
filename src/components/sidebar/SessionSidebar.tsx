@@ -1,5 +1,6 @@
-import React, { useEffect, useMemo } from 'react';
-import { useSessionStore } from '../../store/useSessionStore';
+import React, { useEffect, useMemo, useState } from 'react';
+import { IpcCommandError, pickSessionDbPath } from '../../services/ipcClient';
+import { type StoreError, useSessionStore } from '../../store/useSessionStore';
 import { SubagentTree } from './SubagentTree';
 
 export function SessionSidebar(): React.JSX.Element {
@@ -7,10 +8,17 @@ export function SessionSidebar(): React.JSX.Element {
   const listStatus = useSessionStore((state) => state.listStatus);
   const listError = useSessionStore((state) => state.listError);
   const selectedId = useSessionStore((state) => state.selectedId);
+  const openedFile = useSessionStore((state) => state.openedFile);
   const details = useSessionStore((state) => state.details);
   const detailsStatus = useSessionStore((state) => state.detailsStatus);
+  const detailsError = useSessionStore((state) => state.detailsError);
   const loadSessions = useSessionStore((state) => state.loadSessions);
   const selectSession = useSessionStore((state) => state.selectSession);
+  const openDbFile = useSessionStore((state) => state.openDbFile);
+  const clearSelection = useSessionStore((state) => state.clearSelection);
+
+  const [picking, setPicking] = useState(false);
+  const [pickError, setPickError] = useState<StoreError | null>(null);
 
   useEffect(() => {
     if (listStatus === 'idle') {
@@ -26,6 +34,23 @@ export function SessionSidebar(): React.JSX.Element {
     void selectSession(id);
   };
 
+  const handleOpenDb = async () => {
+    setPicking(true);
+    setPickError(null);
+    try {
+      const path = await pickSessionDbPath();
+      if (path !== null) {
+        void openDbFile(path);
+      }
+    } catch (err: unknown) {
+      const code = err instanceof IpcCommandError ? err.code : null;
+      const message = err instanceof Error ? err.message : String(err);
+      setPickError({ message, code });
+    } finally {
+      setPicking(false);
+    }
+  };
+
   const stepCounts = useMemo(() => {
     if (
       selectedId &&
@@ -37,6 +62,10 @@ export function SessionSidebar(): React.JSX.Element {
     }
     return undefined;
   }, [selectedId, detailsStatus, details]);
+
+  const openedFileName = openedFile
+    ? openedFile.path.replace(/^.*[\\/]/, '')
+    : null;
 
   return (
     <aside aria-label="Боковая панель сессий">
@@ -50,7 +79,52 @@ export function SessionSidebar(): React.JSX.Element {
         >
           Обновить список
         </button>
+        <button
+          type="button"
+          aria-label="Открыть файл .db"
+          disabled={picking}
+          onClick={() => void handleOpenDb()}
+        >
+          Открыть .db…
+        </button>
       </div>
+
+      {pickError && (
+        <div role="alert">
+          <p>
+            {pickError.message}
+            {pickError.code !== null && ` (${pickError.code})`}
+          </p>
+        </div>
+      )}
+
+      {detailsError && (
+        <div role="alert">
+          <p>
+            {detailsError.message}
+            {detailsError.code !== null && ` (${detailsError.code})`}
+          </p>
+        </div>
+      )}
+
+      {openedFile && (
+        <section aria-label="Открытый файл">
+          <span title={openedFile.path}>{openedFileName}</span>
+          <span>{openedFile.cascadeId.slice(0, 8)}</span>
+          {detailsStatus === 'success' &&
+            details !== null &&
+            details.cascade_id === openedFile.cascadeId && (
+              <span>шагов: {details.step_count}</span>
+            )}
+          <button
+            type="button"
+            aria-label="Закрыть файл"
+            onClick={() => clearSelection()}
+          >
+            Закрыть файл
+          </button>
+        </section>
+      )}
 
       {listError && (
         <div role="alert">

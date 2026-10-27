@@ -1,4 +1,5 @@
 import { invoke } from '@tauri-apps/api/core';
+import { open } from '@tauri-apps/plugin-dialog';
 import type { SessionDetails, SessionList } from '../types/sessions';
 
 export interface SystemStatus {
@@ -85,6 +86,26 @@ export async function loadSessionDetails(
     return await invoke<SessionDetails>('load_session_details', {
       sessionId,
       roots: roots ?? null,
+    });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
+  }
+}
+
+export async function openSessionDb(path: string): Promise<SessionDetails> {
+  try {
+    return await invoke<SessionDetails>('open_session_db', { path });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
+  }
+}
+
+export async function pickSessionDbPath(): Promise<string | null> {
+  try {
+    return await open({
+      multiple: false,
+      directory: false,
+      filters: [{ name: 'Antigravity DB', extensions: ['db'] }],
     });
   } catch (err: unknown) {
     throw normalizeIpcError(err);

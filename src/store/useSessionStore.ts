@@ -3,6 +3,7 @@ import {
   IpcCommandError,
   listAntigravitySessions,
   loadSessionDetails,
+  openSessionDb,
 } from '../services/ipcClient';
 import type { SessionDetails, SessionList } from '../types/sessions';
 
@@ -13,12 +14,18 @@ export interface StoreError {
   code: string | null;
 }
 
+export interface OpenedFile {
+  path: string;
+  cascadeId: string;
+}
+
 export interface SessionState {
   list: SessionList | null;
   listStatus: RequestStatus;
   listError: StoreError | null;
   listEpoch: number;
   selectedId: string | null;
+  openedFile: OpenedFile | null;
   details: SessionDetails | null;
   detailsStatus: RequestStatus;
   detailsError: StoreError | null;
@@ -26,6 +33,7 @@ export interface SessionState {
 
   loadSessions: (roots?: string[]) => Promise<void>;
   selectSession: (id: string, roots?: string[]) => Promise<void>;
+  openDbFile: (path: string) => Promise<void>;
   clearSelection: () => void;
   reset: () => void;
 }
@@ -46,6 +54,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
   listError: null,
   listEpoch: 0,
   selectedId: null,
+  openedFile: null,
   details: null,
   detailsStatus: 'idle',
   detailsError: null,
@@ -84,6 +93,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
     set({
       requestEpoch: epoch,
       selectedId: id,
+      openedFile: null,
       details: null,
       detailsStatus: 'loading',
       detailsError: null,
@@ -121,10 +131,45 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
     }
   },
 
+  openDbFile: async (path: string) => {
+    const epoch = get().requestEpoch + 1;
+    set({
+      requestEpoch: epoch,
+      selectedId: null,
+      openedFile: null,
+      details: null,
+      detailsStatus: 'loading',
+      detailsError: null,
+    });
+    try {
+      const details = await openSessionDb(path);
+      if (get().requestEpoch !== epoch) {
+        return;
+      }
+      set({
+        selectedId: details.cascade_id,
+        openedFile: { path, cascadeId: details.cascade_id },
+        details,
+        detailsStatus: 'success',
+        detailsError: null,
+      });
+    } catch (err: unknown) {
+      if (get().requestEpoch !== epoch) {
+        return;
+      }
+      set({
+        details: null,
+        detailsStatus: 'error',
+        detailsError: toStoreError(err),
+      });
+    }
+  },
+
   clearSelection: () => {
     set({
       requestEpoch: get().requestEpoch + 1,
       selectedId: null,
+      openedFile: null,
       details: null,
       detailsStatus: 'idle',
       detailsError: null,
@@ -138,6 +183,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       listError: null,
       listEpoch: get().listEpoch + 1,
       selectedId: null,
+      openedFile: null,
       details: null,
       detailsStatus: 'idle',
       detailsError: null,
