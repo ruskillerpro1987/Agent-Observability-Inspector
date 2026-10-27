@@ -1277,3 +1277,25 @@ AssertionError: expected [ <span></span> ] to have a length of +0 but got 1
 TASK DONE
 ```
 
+### RUN-1047 — verify check
+- Время: 2026-10-27T00:35:38.570Z · длительность 1.0s
+- HEAD: `136e01b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 5354244 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1047.log` (sha256 2063543bb00b19db)
+
+```text
+Задача 5354244..136e01b · последний коммит с кодом b10a839 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1015 на b10a839: 172 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1045 на b10a839: 172 passed, 0 failed
+✔ Мутации [src/components/sidebar/SessionSidebar.tsx]: MUT-008, MUT-009, MUT-010 KILLED на b10a839
+✔ Мутации [src/components/sidebar/SubagentTree.tsx]: MUT-005, MUT-006, MUT-007 KILLED на b10a839
+✔ Мутации [src/components/sidebar/formatBytes.ts]: MUT-001, MUT-002 KILLED на b10a839
+✔ Мутации [src/components/sidebar/sessionTree.ts]: MUT-003, MUT-004 KILLED на b10a839
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 37
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
