@@ -270,7 +270,7 @@
   - Код-коммит `1f1605f`; тесты верификатора `src/components/stream/estimateStepHeight.test.ts` (20) и `src/components/stream/StepCard.style.test.tsx` (6) не изменялись (SHA-256 проверены).
   - Счётчики на коммите `1f1605f`: Vitest 343 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1395`); Rust `cargo test` 196 passed, 0 failed (`RUN-1362`); `npx tsc --noEmit` (`RUN-1361`, exit 0); `npm run build` (`RUN-1363`, exit 0).
   - Мутационный аудит на коммите `1f1605f`: 10 мутаций `MUT-001`–`MUT-010` — все `KILLED` (`StepStream.tsx`: `MUT-001`, `MUT-002`; `StepCard.tsx`: `MUT-003`–`MUT-006`; `estimateStepHeight.ts`: `MUT-007`–`MUT-009`; `stepFormat.ts`: `MUT-010`).
-  - Статус: шаг 2.3-D, ожидает приёмки верификатором.
+  - Статус: принят верификатором (код 1f1605f, evidence ab93916; verify_task RUN-1396 TASK DONE).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -308,4 +308,4 @@
 15. **Шаг 2.2-B2**: Диалог выбора `.db`, стор открытого файла, кнопка и секция открытого файла в сайдбаре (`src/services/ipcClient.ts`, `src/store/useSessionStore.ts`, `src/components/sidebar/SessionSidebar.tsx`, `src-tauri/capabilities/default.json`). Принят на коммите `3c52f5c` (свидетельства `artifacts/test-evidence/UNIT_RESULTS.md`, 229 Vitest (`RUN-1102`, `RUN-1143`) + 196 Rust (`RUN-1104`), 12 мутаций `MUT-001`–`MUT-012` `KILLED`, `verify_task` `RUN-1144` `TASK DONE`; верификатор: 57 тестов (ipcClient/store/sidebar/dialog_setup) прошли на коде агента, 18 независимых мутаций сайдбара, 17 убиты сразу, 1 убита после усиления B4/B5).
 16. **Шаг 2.2-C**: Подключение `SessionSidebar` и панели выбранной сессии `SessionPane` в `App`; экран статуса Шага 0.3 (Loading/Empty/ErrorBanner, вызов `get_system_status` из UI) заменён (`src/App.tsx`, `src/App.css`, `src/components/session/SessionPane.tsx`). Принят (код `560e07e`, 248 Vitest (`RUN-1234`) + `cargo test` (`RUN-1237`), 24 мутации `MUT-019`–`MUT-042` `KILLED`, `verify_task` `RUN-1295` `TASK DONE`; верификатор: 29 тестов (App, SessionPane, ipcClient.status, app_layout) прошли на коде агента, 26 независимых мутаций (24 убиты, 2 эквивалентные) + 5 мутаций раскладки убиты).
 17. **Шаг 2.3**: Лента шагов `StepStream` с виртуализацией (@tanstack/react-virtual), карточки `StepCard`, отступы дерева и раскладка секции «Открытый файл». Принят верификатором (код 511bf43, усиление теста 6f7eb45, evidence 1747a09; verify_task RUN-1357 TASK DONE).
-18. **Шаг 2.3-D**: Исправление «прыгающего» скроллбара ленты шагов (оценка высоты карточек) + оформление карточек (`stepFormat.ts`, `estimateStepHeight.ts`, `StepCard.tsx`, `StepStream.tsx`). Код-коммит `1f1605f`, шаг 2.3-D, ожидает приёмки верификатором.
+18. **Шаг 2.3-D**: Исправление «прыгающего» скроллбара ленты шагов (оценка высоты карточек) + оформление карточек (`stepFormat.ts`, `estimateStepHeight.ts`, `StepCard.tsx`, `StepStream.tsx`). Принят верификатором (код 1f1605f, evidence ab93916; verify_task RUN-1396 TASK DONE).
