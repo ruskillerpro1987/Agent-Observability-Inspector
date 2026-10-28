@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/estimateStepHeight.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/estimateStepHeight.test.ts (20 tests) 5ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  20:06:36
+   Duration  574ms (transform 51ms, setup 0ms, collect 197ms, tests 5ms, environment 0ms, prepare 126ms)
+

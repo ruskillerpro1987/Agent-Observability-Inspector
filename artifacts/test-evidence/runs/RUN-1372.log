@@ -1,0 +1,48 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream src/components/session
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/estimateStepHeight.test.ts (20 tests) 12ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 344ms
+ ❯ src/components/stream/StepCard.style.test.tsx (6 tests | 1 failed) 655ms
+   × StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат) 246ms
+     → expected 'pre' to be 'pre-wrap' // Object.is equality
+   ✓ StepCard: стили > Y2: у карточки есть рамка 1px solid и внутренний отступ 8px, размер считается с учётом рамки 14ms
+   ✓ StepCard: стили > Y3: промпт и ответ (user_prompt/final_response) тоже в ограниченных pre 11ms
+   ✓ StepStream: зазор и оценка высоты > Y4: у каждого элемента ленты нижний отступ 8px (зазор входит в измеряемую высоту, а не в margin) 101ms
+   ✓ StepStream: зазор и оценка высоты > Y5: высота общей области = измеренные (по 100) + оценки остальных шагов, а не фиксированные 160 на шаг 166ms
+   ✓ StepStream: зазор и оценка высоты > Y6: оценка берётся по конкретному шагу: лента из длинных шагов выше ленты из коротких при тех же размерах окна 115ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 774ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 799ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  347ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1142ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  332ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepCard.style.test.tsx > StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)
+AssertionError: expected 'pre' to be 'pre-wrap' // Object.is equality
+
+Expected: "pre-wrap"
+Received: "pre"
+
+ ❯ src/components/stream/StepCard.style.test.tsx:22:38
+     20|       expect(pres.length).toBeGreaterThan(0);
+     21|       pres.forEach((pre) => {
+     22|         expect(pre.style.whiteSpace).toBe('pre-wrap');
+       |                                      ^
+     23|         expect(pre.style.overflowWrap).toBe('anywhere');
+     24|         expect(pre.style.maxHeight).toBe('240px');
+ ❯ src/components/stream/StepCard.style.test.tsx:21:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 93 passed (94)
+   Start at  20:02:05
+   Duration  3.34s (transform 333ms, setup 0ms, collect 2.24s, tests 3.72s, environment 6.80s, prepare 1.02s)
+

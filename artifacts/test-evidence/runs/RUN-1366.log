@@ -1,0 +1,63 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream src/components/session
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/estimateStepHeight.test.ts (20 tests) 9ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 329ms
+ ❯ src/components/stream/StepCard.style.test.tsx (6 tests | 2 failed) 663ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  335ms
+   ✓ StepCard: стили > Y2: у карточки есть рамка 1px solid и внутренний отступ 8px, размер считается с учётом рамки 13ms
+   ✓ StepCard: стили > Y3: промпт и ответ (user_prompt/final_response) тоже в ограниченных pre 11ms
+   ✓ StepStream: зазор и оценка высоты > Y4: у каждого элемента ленты нижний отступ 8px (зазор входит в измеряемую высоту, а не в margin) 84ms
+   × StepStream: зазор и оценка высоты > Y5: высота общей области = измеренные (по 100) + оценки остальных шагов, а не фиксированные 160 на шаг 167ms
+     → expected 1260 to be 1318 // Object.is equality
+   × StepStream: зазор и оценка высоты > Y6: оценка берётся по конкретному шагу: лента из длинных шагов выше ленты из коротких при тех же размерах окна 52ms
+     → expected 5740 to be greater than 5740
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 696ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 749ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  358ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1085ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  317ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepCard.style.test.tsx > StepStream: зазор и оценка высоты > Y5: высота общей области = измеренные (по 100) + оценки остальных шагов, а не фиксированные 160 на шаг
+AssertionError: expected 1260 to be 1318 // Object.is equality
+
+- Expected
++ Received
+
+- 1318
++ 1260
+
+ ❯ src/components/stream/StepCard.style.test.tsx:68:46
+     66|     return import('./estimateStepHeight').then(({ estimateStepHeight }…
+     67|       const rest = steps.slice(n).reduce((s, st) => s + estimateStepHe…
+     68|       expect(parseFloat(inner.style.height)).toBe(n * 100 + rest);
+       |                                              ^
+     69|       expect(parseFloat(inner.style.height)).not.toBe(n * 100 + (steps…
+     70|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/stream/StepCard.style.test.tsx > StepStream: зазор и оценка высоты > Y6: оценка берётся по конкретному шагу: лента из длинных шагов выше ленты из коротких при тех же размерах окна
+AssertionError: expected 5740 to be greater than 5740
+ ❯ src/components/stream/StepCard.style.test.tsx:81:16
+     79|     render(<StepStream steps={long} />);
+     80|     const hl = parseFloat((screen.getByRole('list').firstElementChild …
+     81|     expect(hl).toBeGreaterThan(hs);
+       |                ^
+     82|   });
+     83| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  2 failed | 92 passed (94)
+   Start at  20:01:14
+   Duration  3.33s (transform 371ms, setup 0ms, collect 1.99s, tests 3.53s, environment 7.28s, prepare 988ms)
+

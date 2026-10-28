@@ -1,0 +1,21 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream src/components/session
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/estimateStepHeight.test.ts (20 tests) 8ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 379ms
+ ✓ src/components/stream/StepCard.style.test.tsx (6 tests) 761ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  353ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 780ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 857ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  361ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1163ms
+
+ Test Files  6 passed (6)
+      Tests  94 passed (94)
+   Start at  20:01:43
+   Duration  3.31s (transform 323ms, setup 0ms, collect 2.18s, tests 3.95s, environment 6.92s, prepare 870ms)
+

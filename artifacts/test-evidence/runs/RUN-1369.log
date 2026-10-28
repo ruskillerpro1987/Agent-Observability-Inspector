@@ -1,0 +1,49 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream src/components/session
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/estimateStepHeight.test.ts (20 tests) 9ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 326ms
+ ❯ src/components/stream/StepCard.style.test.tsx (6 tests | 1 failed) 642ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат) 276ms
+   ✓ StepCard: стили > Y2: у карточки есть рамка 1px solid и внутренний отступ 8px, размер считается с учётом рамки 8ms
+   ✓ StepCard: стили > Y3: промпт и ответ (user_prompt/final_response) тоже в ограниченных pre 9ms
+   × StepStream: зазор и оценка высоты > Y4: у каждого элемента ленты нижний отступ 8px (зазор входит в измеряемую высоту, а не в margin) 91ms
+     → expected '' to be '8px' // Object.is equality
+   ✓ StepStream: зазор и оценка высоты > Y5: высота общей области = измеренные (по 100) + оценки остальных шагов, а не фиксированные 160 на шаг 171ms
+   ✓ StepStream: зазор и оценка высоты > Y6: оценка берётся по конкретному шагу: лента из длинных шагов выше ленты из коротких при тех же размерах окна 86ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 721ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 751ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  309ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1134ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepCard.style.test.tsx > StepStream: зазор и оценка высоты > Y4: у каждого элемента ленты нижний отступ 8px (зазор входит в измеряемую высоту, а не в margin)
+AssertionError: expected '' to be '8px' // Object.is equality
+
+- Expected
++ Received
+
+- 8px
+
+ ❯ src/components/stream/StepCard.style.test.tsx:53:38
+     51|     expect(items.length).toBeGreaterThan(0);
+     52|     items.forEach((li) => {
+     53|       expect(li.style.paddingBottom).toBe('8px');
+       |                                      ^
+     54|       expect(li.style.boxSizing).toBe('border-box');
+     55|       expect(li.style.marginBottom).toBe('');
+ ❯ src/components/stream/StepCard.style.test.tsx:52:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 93 passed (94)
+   Start at  20:01:39
+   Duration  3.32s (transform 268ms, setup 0ms, collect 1.90s, tests 3.58s, environment 6.87s, prepare 1.01s)
+

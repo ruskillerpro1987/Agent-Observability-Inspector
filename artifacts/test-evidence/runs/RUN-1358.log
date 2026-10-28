@@ -1,0 +1,78 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 912ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 950ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  387ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 978ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  466ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 977ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1170ms
+ ✓ src/App.test.tsx (17 tests) 1511ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  343ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1548ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  397ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 13ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 290ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 235ms
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/estimateStepHeight.test.ts [ src/components/stream/estimateStepHeight.test.ts ]
+Error: Cannot find module './estimateStepHeight' imported from 'F:/AI/Antigravity/src/components/stream/estimateStepHeight.test.ts'
+ ❯ src/components/stream/estimateStepHeight.test.ts:5:1
+      3| import { describe, expect, it } from 'vitest';
+      4| import type { DecodedStep, ToolResultInfo } from '../../types/domain';
+      5| import { estimateStepHeight } from './estimateStepHeight';
+       | ^
+      6| import { realStep } from '../../../tests/_stream_helpers';
+      7| 
+
+Caused by: Error: Failed to load url ./estimateStepHeight (resolved id: ./estimateStepHeight) in F:/AI/Antigravity/src/components/stream/estimateStepHeight.test.ts. Does the file exist?
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:36043:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/stream/StepCard.style.test.tsx [ src/components/stream/StepCard.style.test.tsx ]
+Error: Failed to resolve import "./estimateStepHeight" from "src/components/stream/StepCard.style.test.tsx". Does the file exist?
+  Plugin: vite:import-analysis
+  File: F:/AI/Antigravity/src/components/stream/StepCard.style.test.tsx:66:18
+  80 |      const list = screen.getByRole("list", { name: "Лента шагов" });
+  81 |      const inner = list.firstElementChild;
+  82 |      return import("./estimateStepHeight").then(({ estimateStepHeight }) => {
+     |                    ^
+  83 |        const rest = steps.slice(n).reduce((s, st) => s + estimateStepHeight(st), 0);
+  84 |        expect(parseFloat(inner.style.height)).toBe(n * 100 + rest);
+ ❯ TransformPluginContext._formatLog node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:42846:41
+ ❯ TransformPluginContext.error node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:42843:16
+ ❯ normalizeUrl node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:40820:23
+ ❯ node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:40939:37
+ ❯ TransformPluginContext.transform node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:40866:7
+ ❯ EnvironmentPluginContainer.transform node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:42641:18
+ ❯ loadAndTransform node_modules/vite/dist/node/chunks/dep-3O3b9SCF.js:36053:27
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 23 passed (25)
+      Tests  317 passed (317)
+   Start at  19:57:32
+   Duration  6.62s (transform 1.55s, setup 0ms, collect 5.93s, tests 8.69s, environment 17.31s, prepare 4.13s)
+

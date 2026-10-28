@@ -1,0 +1,48 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream src/components/session
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/estimateStepHeight.test.ts (20 tests) 10ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 317ms
+ ❯ src/components/stream/StepCard.style.test.tsx (6 tests | 1 failed) 609ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат) 291ms
+   × StepCard: стили > Y2: у карточки есть рамка 1px solid и внутренний отступ 8px, размер считается с учётом рамки 17ms
+     → expected '' to contain '1px solid'
+   ✓ StepCard: стили > Y3: промпт и ответ (user_prompt/final_response) тоже в ограниченных pre 11ms
+   ✓ StepStream: зазор и оценка высоты > Y4: у каждого элемента ленты нижний отступ 8px (зазор входит в измеряемую высоту, а не в margin) 83ms
+   ✓ StepStream: зазор и оценка высоты > Y5: высота общей области = измеренные (по 100) + оценки остальных шагов, а не фиксированные 160 на шаг 138ms
+   ✓ StepStream: зазор и оценка высоты > Y6: оценка берётся по конкретному шагу: лента из длинных шагов выше ленты из коротких при тех же размерах окна 68ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 670ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 726ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  316ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1055ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepCard.style.test.tsx > StepCard: стили > Y2: у карточки есть рамка 1px solid и внутренний отступ 8px, размер считается с учётом рамки
+AssertionError: expected '' to contain '1px solid'
+
+- Expected
++ Received
+
+- 1px solid
+
+ ❯ src/components/stream/StepCard.style.test.tsx:34:28
+     32|     render(<StepCard step={realStep(0)} />);
+     33|     const a = screen.getByRole('article', { name: 'Шаг 0' });
+     34|     expect(a.style.border).toContain('1px solid');
+       |                            ^
+     35|     expect(a.style.padding).toBe('8px');
+     36|     expect(a.style.boxSizing).toBe('border-box');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 93 passed (94)
+   Start at  20:03:34
+   Duration  3.39s (transform 414ms, setup 0ms, collect 2.33s, tests 3.39s, environment 7.37s, prepare 920ms)
+

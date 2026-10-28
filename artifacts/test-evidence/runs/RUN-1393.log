@@ -1,0 +1,77 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/estimateStepHeight.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/estimateStepHeight.test.ts (20 tests | 2 failed) 13ms
+   ✓ estimateStepHeight: формула > E1: пустой шаг = 64 (база карточки 56 + зазор 8) 1ms
+   ✓ estimateStepHeight: формула > E2: промпт из одной строки: 64 + 24 + (1*18+16) = 122 0ms
+   ✓ estimateStepHeight: формула > E3: пустая строка тоже одна строка: 122; null — секции нет 0ms
+   ✓ estimateStepHeight: формула > E3b: то же для final_response: пустая строка — секция есть (122), null — нет (64) 0ms
+   ✓ estimateStepHeight: формула > E4: число строк считается по \n: три строки → 64 + 24 + (3*18+16) = 158 0ms
+   ✓ estimateStepHeight: формула > E5: блок текста ограничен 240: 100 строк → 64 + 24 + 240 = 328 0ms
+   ✓ estimateStepHeight: формула > E5b: граница: 12 строк = 12*18+16 = 232 (< 240), 13 строк = 250 → 240 0ms
+   ✓ estimateStepHeight: формула > E6: промпт и ответ складываются 0ms
+   ✓ estimateStepHeight: формула > E7: вызов без аргументов: 64 + 80 + 24 = 168 0ms
+   ✓ estimateStepHeight: формула > E8: вызов с двумя аргументами (строка в 1 строку и объект): 64 + 80 + (32+34) + (32+block(JSON)) 0ms
+   ✓ estimateStepHeight: формула > E9: булево/число/null аргумент считаются через JSON (одна строка → 34) 0ms
+   ✓ estimateStepHeight: формула > E10: два вызова складываются 0ms
+   ✓ estimateStepHeight: формула > E11: результат: короткий текст 1 строка: 64 + 120 + 34 = 218 0ms
+   ✓ estimateStepHeight: формула > E12: результат: код выхода +24, диапазон строк +24 (независимо) 0ms
+   × estimateStepHeight: формула > E13: длинный результат оценивается по первым 300 символам и +24 за пометку 7ms
+     → expected 278 to be 296 // Object.is equality
+   × estimateStepHeight: формула > E13b: ровно 300 символов — без пометки; 301 — с пометкой 1ms
+     → expected 242 to be 218 // Object.is equality
+   ✓ estimateStepHeight: свойства > E14: всегда конечное положительное целое 1ms
+   ✓ estimateStepHeight: свойства > E15: реальный шаг 12 (две write_to_file с длинным кодом) больше пустого шага и больше реального шага 0 0ms
+   ✓ estimateStepHeight: свойства > E16: реальный шаг 0 (UserPrompt без текста) = 64 0ms
+   ✓ estimateStepHeight: свойства > E17: функция не меняет шаг 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/estimateStepHeight.test.ts > estimateStepHeight: формула > E13: длинный результат оценивается по первым 300 символам и +24 за пометку
+AssertionError: expected 278 to be 296 // Object.is equality
+
+- Expected
++ Received
+
+- 296
++ 278
+
+ ❯ src/components/stream/estimateStepHeight.test.ts:85:73
+     83|     const shown = text.slice(0, 300);
+     84|     expect(shown.split('\n').length).toBe(4); // 3 перевода строки в п…
+     85|     expect(estimateStepHeight(step({ tool_result: result({ text }) }))…
+       |                                                                         ^
+     86|   });
+     87| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/stream/estimateStepHeight.test.ts > estimateStepHeight: формула > E13b: ровно 300 символов — без пометки; 301 — с пометкой
+AssertionError: expected 242 to be 218 // Object.is equality
+
+- Expected
++ Received
+
+- 218
++ 242
+
+ ❯ src/components/stream/estimateStepHeight.test.ts:89:90
+     87| 
+     88|   it('E13b: ровно 300 символов — без пометки; 301 — с пометкой', () =>…
+     89|     expect(estimateStepHeight(step({ tool_result: result({ text: 'x'.r…
+       |                                                                                          ^
+     90|     expect(estimateStepHeight(step({ tool_result: result({ text: 'x'.r…
+     91|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  20:06:52
+   Duration  604ms (transform 57ms, setup 0ms, collect 198ms, tests 13ms, environment 0ms, prepare 134ms)
+
