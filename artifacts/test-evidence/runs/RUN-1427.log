@@ -1,0 +1,110 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream src/components/session
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ❯ src/components/stream/estimateStepHeight.test.ts (24 tests | 3 failed) 20ms
+   ✓ estimateStepHeight: формула > E1: пустой шаг = 48 (рамка и заголовок 40 + зазор 8) 2ms
+   ✓ estimateStepHeight: формула > E2: промпт из одной строки: 48 + 6 + (1*16+8) = 78 0ms
+   ✓ estimateStepHeight: формула > E3: пустая строка тоже одна строка: 78; null — секции нет 0ms
+   ✓ estimateStepHeight: формула > E3b: то же для final_response: пустая строка — секция есть (78), null — нет (48) 0ms
+   ✓ estimateStepHeight: формула > E4: число строк считается по \n: три строки → 48 + 6 + (3*16+8) = 110 0ms
+   ✓ estimateStepHeight: формула > E4b: пустые строки между абзацами считаются: "a\n\nb" = 3 строки → 110 0ms
+   ✓ estimateStepHeight: формула > E5: блок текста ограничен 240: 100 строк → 48 + 6 + 240 = 294 0ms
+   ✓ estimateStepHeight: формула > E5b: граница: 14 строк = 14*16+8 = 232 (< 240), 15 строк = 248 → 240 0ms
+   × estimateStepHeight: формула > E5c: перенос длинных строк: до 110 символов — одна строка, 111 — две, 220 — две, 221 — три 9ms
+     → expected 78 to be 94 // Object.is equality
+   × estimateStepHeight: формула > E5d: перенос считается по каждой строке отдельно: 111 символов + \n + 5 символов = 2 + 1 = 3 строки 1ms
+     → expected 94 to be 110 // Object.is equality
+   ✓ estimateStepHeight: формула > E6: промпт и ответ складываются 0ms
+   ✓ estimateStepHeight: формула > E7: вызов без аргументов: 48 + 42 + 18 = 108 0ms
+   ✓ estimateStepHeight: формула > E8: вызов с двумя аргументами (строка в 1 строку и объект): 48 + 42 + (18+24) + (18+block(JSON)) 0ms
+   ✓ estimateStepHeight: формула > E9: булево/число/null аргумент считаются через JSON (одна строка → 24) 0ms
+   ✓ estimateStepHeight: формула > E9b: вызов ровно с одним аргументом: 48 + 42 + (18+24) = 132, пометки «Без аргументов» нет 0ms
+   ✓ estimateStepHeight: формула > E10: два вызова складываются 0ms
+   ✓ estimateStepHeight: формула > E11: результат: короткий текст 1 строка: 48 + 60 + 24 = 132 0ms
+   ✓ estimateStepHeight: формула > E12: результат: код выхода +18, диапазон строк +18 (независимо) 0ms
+   ✓ estimateStepHeight: формула > E13: длинный результат оценивается по первым 300 символам и +18 за пометку 0ms
+   × estimateStepHeight: формула > E13b: ровно 300 символов — без пометки; 301 — с пометкой (строка 300 символов = 3 экранные строки) 1ms
+     → expected 148 to be 164 // Object.is equality
+   ✓ estimateStepHeight: свойства > E14: всегда конечное положительное целое 1ms
+   ✓ estimateStepHeight: свойства > E15: реальный шаг 12 (две write_to_file с длинным кодом) больше реального шага 0 и больше 500 0ms
+   ✓ estimateStepHeight: свойства > E16: реальный шаг 0 (UserPrompt без текста) = 48 0ms
+   ✓ estimateStepHeight: свойства > E17: функция не меняет шаг 0ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 365ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 712ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 634ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  327ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 792ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  381ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1098ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  313ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/estimateStepHeight.test.ts > estimateStepHeight: формула > E5c: перенос длинных строк: до 110 символов — одна строка, 111 — две, 220 — две, 221 — три
+AssertionError: expected 78 to be 94 // Object.is equality
+
+- Expected
++ Received
+
+- 94
++ 78
+
+ ❯ src/components/stream/estimateStepHeight.test.ts:54:20
+     52|     const h = (n: number) => estimateStepHeight(step({ final_response:…
+     53|     expect(h(110)).toBe(48 + 6 + 24);
+     54|     expect(h(111)).toBe(48 + 6 + 40);
+       |                    ^
+     55|     expect(h(220)).toBe(48 + 6 + 40);
+     56|     expect(h(221)).toBe(48 + 6 + 56);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/stream/estimateStepHeight.test.ts > estimateStepHeight: формула > E5d: перенос считается по каждой строке отдельно: 111 символов + \n + 5 символов = 2 + 1 = 3 строки
+AssertionError: expected 94 to be 110 // Object.is equality
+
+- Expected
++ Received
+
+- 110
++ 94
+
+ ❯ src/components/stream/estimateStepHeight.test.ts:60:87
+     58| 
+     59|   it('E5d: перенос считается по каждой строке отдельно: 111 символов +…
+     60|     expect(estimateStepHeight(step({ final_response: 'x'.repeat(111) +…
+       |                                                                                       ^
+     61|   });
+     62| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/stream/estimateStepHeight.test.ts > estimateStepHeight: формула > E13b: ровно 300 символов — без пометки; 301 — с пометкой (строка 300 символов = 3 экранные строки)
+AssertionError: expected 148 to be 164 // Object.is equality
+
+- Expected
++ Received
+
+- 164
++ 148
+
+ ❯ src/components/stream/estimateStepHeight.test.ts:109:90
+    107| 
+    108|   it('E13b: ровно 300 символов — без пометки; 301 — с пометкой (строка…
+    109|     expect(estimateStepHeight(step({ tool_result: result({ text: 'x'.r…
+       |                                                                                          ^
+    110|     expect(estimateStepHeight(step({ tool_result: result({ text: 'x'.r…
+    111|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  3 failed | 98 passed (101)
+   Start at  21:28:52
+   Duration  3.15s (transform 327ms, setup 0ms, collect 2.11s, tests 3.62s, environment 6.61s, prepare 1.12s)
+
