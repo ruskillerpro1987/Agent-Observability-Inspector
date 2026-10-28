@@ -1282,3 +1282,25 @@ AssertionError: expected 242 to be 218 // Object.is equality
    Duration  7.15s (transform 1.55s, setup 0ms, collect 7.12s, tests 9.89s, environment 17.67s, prepare 4.45s)
 ```
 
+### RUN-1396 — TASK-verify
+- Время: 2026-10-28T19:09:20.672Z · длительность 0.7s
+- HEAD: `ab93916` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 6144cb7 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1396.log` (sha256 e026fa7a7decc673)
+
+```text
+Задача 6144cb7..ab93916 · последний коммит с кодом 1f1605f · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1364 на 1f1605f: 343 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1395 на 1f1605f: 343 passed, 0 failed
+✔ Мутации [src/components/stream/StepCard.tsx]: MUT-003, MUT-004, MUT-005, MUT-006 KILLED на 1f1605f
+✔ Мутации [src/components/stream/StepStream.tsx]: MUT-001, MUT-002 KILLED на 1f1605f
+✔ Мутации [src/components/stream/estimateStepHeight.ts]: MUT-007, MUT-008, MUT-009 KILLED на 1f1605f
+✔ Мутации [src/components/stream/stepFormat.ts]: MUT-010 KILLED на 1f1605f
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 38
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
