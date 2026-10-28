@@ -2623,3 +2623,24 @@ AssertionError: expected 108 to be 132 // Object.is equality
    Duration  5.66s (transform 1.16s, setup 0ms, collect 5.48s, tests 8.01s, environment 13.31s, prepare 3.67s)
 ```
 
+### RUN-1433 — TASK-verify
+- Время: 2026-10-28T20:30:49.672Z · длительность 0.6s
+- HEAD: `6eac36a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 558328b --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1433.log` (sha256 083f83443ead900a)
+
+```text
+Задача 558328b..6eac36a · последний коммит с кодом ab3a1c7 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1432 на ab3a1c7: 350 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1432 на ab3a1c7: 350 passed, 0 failed
+✔ Мутации [src/components/stream/StepCard.css]: MUT-011, MUT-012, MUT-013, MUT-014 KILLED на ab3a1c7
+✔ Мутации [src/components/stream/StepCard.tsx]: MUT-015, MUT-016 KILLED на ab3a1c7
+✔ Мутации [src/components/stream/estimateStepHeight.ts]: MUT-017, MUT-018, MUT-019, MUT-020 KILLED на ab3a1c7
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 75
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
