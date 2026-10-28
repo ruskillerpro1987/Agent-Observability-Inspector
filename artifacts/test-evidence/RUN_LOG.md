@@ -976,3 +976,26 @@ AssertionError: expected false to be true // Object.is equality
    Duration  6.21s (transform 2.09s, setup 0ms, collect 6.08s, tests 7.26s, environment 14.45s, prepare 3.61s)
 ```
 
+### RUN-1331 — TASK-verify
+- Время: 2026-10-28T09:28:55.082Z · длительность 0.8s
+- HEAD: `3a86297` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 9d3635a --solo`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1331.log` (sha256 81e8fb9930ad5637)
+
+```text
+Задача 9d3635a..3a86297 · последний коммит с кодом 511bf43 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1330 на 511bf43: 317 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1330 на 511bf43: 317 passed, 0 failed
+✔ Мутации [src/components/session/SessionPane.tsx]: MUT-005 KILLED на 511bf43
+✔ Мутации [src/components/sidebar/SessionSidebar.tsx]: MUT-007 KILLED на 511bf43
+✔ Мутации [src/components/sidebar/SubagentTree.tsx]: MUT-006 KILLED на 511bf43
+✔ Мутации [src/components/stream/StepCard.tsx]: MUT-001, MUT-002 KILLED на 511bf43
+✘ Мутации [src/components/stream/StepStream.tsx]: MUT-003 SURVIVED на 511bf43 — тесты не ловят изменение
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-003 — причина «нет KILLED перезапуска»
+✔ Целостность runs/*.log: проверено записей: 35
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK NOT DONE (2)
+```
+
