@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepCard.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 304ms
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  12:55:18
+   Duration  1.67s (transform 65ms, setup 0ms, collect 220ms, tests 304ms, environment 820ms, prepare 105ms)
+

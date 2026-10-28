@@ -1,0 +1,1010 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.stream.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/SessionPane.stream.test.tsx (8 tests | 1 failed) 310ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии 147ms
+   ✓ SessionPane: лента шагов > P2: показаны шаги именно этой сессии (реальные шаги 7363ff4a) 75ms
+   ✓ SessionPane: лента шагов > P3: при статусе idle ленты нет, даже если в сторе остались старые детали 3ms
+   ✓ SessionPane: лента шагов > P3: при статусе loading ленты нет, даже если в сторе остались старые детали 2ms
+   ✓ SessionPane: лента шагов > P3: при статусе error ленты нет, даже если в сторе остались старые детали 2ms
+   ✓ SessionPane: лента шагов > P4: сессия без шагов — «В сессии нет шагов» 5ms
+   × SessionPane: лента шагов > P5: переключение на другую сессию начинает ленту с начала, а не с прежней позиции прокрутки 47ms
+     → Unable to find an element with the text: B-0. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        4dddb7de
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          5000
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 70vh; overflow: auto;"
+      >
+        <div
+          style="height: 799340px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="624"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99180px);"
+          >
+            <article
+              aria-label="Шаг 624"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  624
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-624
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="625"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99340px);"
+          >
+            <article
+              aria-label="Шаг 625"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  625
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-625
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="626"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99500px);"
+          >
+            <article
+              aria-label="Шаг 626"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  626
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-626
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="627"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99660px);"
+          >
+            <article
+              aria-label="Шаг 627"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  627
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-627
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="628"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99820px);"
+          >
+            <article
+              aria-label="Шаг 628"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  628
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-628
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="629"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99980px);"
+          >
+            <article
+              aria-label="Шаг 629"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  629
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-629
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="630"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100140px);"
+          >
+            <article
+              aria-label="Шаг 630"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  630
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-630
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="631"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100300px);"
+          >
+            <article
+              aria-label="Шаг 631"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  631
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-631
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="632"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100460px);"
+          >
+            <article
+              aria-label="Шаг 632"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  632
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-632
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="633"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100620px);"
+          >
+            <article
+              aria-label="Шаг 633"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  633
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-633
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="634"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100780px);"
+          >
+            <article
+              aria-label="Шаг 634"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  634
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-634
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="635"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100940px);"
+          >
+            <article
+              aria-label="Шаг 635"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  635
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-635
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="636"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(101100px);"
+          >
+            <article
+              aria-label="Шаг 636"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  636
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-636
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="637"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(101260px);"
+          >
+            <article
+              aria-label="Шаг 637"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  637
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-637
+                </pre>
+              </section>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+   ✓ SessionPane: лента шагов > P6: сведения о сессии (Шагов, Идентификатор) по-прежнему на месте 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.stream.test.tsx > SessionPane: лента шагов > P5: переключение на другую сессию начинает ленту с начала, а не с прежней позиции прокрутки
+TestingLibraryElementError: Unable to find an element with the text: B-0. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        4dddb7de
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          5000
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 70vh; overflow: auto;"
+      >
+        <div
+          style="height: 799340px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="624"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99180px);"
+          >
+            <article
+              aria-label="Шаг 624"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  624
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-624
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="625"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99340px);"
+          >
+            <article
+              aria-label="Шаг 625"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  625
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-625
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="626"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99500px);"
+          >
+            <article
+              aria-label="Шаг 626"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  626
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-626
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="627"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99660px);"
+          >
+            <article
+              aria-label="Шаг 627"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  627
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-627
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="628"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99820px);"
+          >
+            <article
+              aria-label="Шаг 628"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  628
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-628
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="629"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(99980px);"
+          >
+            <article
+              aria-label="Шаг 629"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  629
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-629
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="630"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100140px);"
+          >
+            <article
+              aria-label="Шаг 630"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  630
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-630
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="631"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100300px);"
+          >
+            <article
+              aria-label="Шаг 631"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  631
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-631
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="632"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100460px);"
+          >
+            <article
+              aria-label="Шаг 632"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  632
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-632
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="633"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100620px);"
+          >
+            <article
+              aria-label="Шаг 633"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  633
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-633
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="634"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100780px);"
+          >
+            <article
+              aria-label="Шаг 634"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  634
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-634
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="635"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(100940px);"
+          >
+            <article
+              aria-label="Шаг 635"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  635
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-635
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="636"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(101100px);"
+          >
+            <article
+              aria-label="Шаг 636"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  636
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-636
+                </pre>
+              </section>
+            </article>
+          </div>
+          <div
+            data-index="637"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; transform: translateY(101260px);"
+          >
+            <article
+              aria-label="Шаг 637"
+            >
+              <header>
+                <strong>
+                  Шаг 
+                  637
+                </strong>
+                 · 
+                Ход модели
+                 ·
+                 
+                <span>
+                  Статус: 
+                  выполнен
+                </span>
+              </header>
+              <section
+                aria-label="Ответ модели"
+              >
+                <pre>
+                  B-637
+                </pre>
+              </section>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.stream.test.tsx:75:19
+     73|     expect(screen.queryByText('A-0')).toBeNull();
+     74|     act(() => seed({ details: details(B, makeSteps(5000, 'B')) }));
+     75|     expect(screen.getByText('B-0')).toBeTruthy();
+       |                   ^
+     76|     expect(screen.queryByText(/^A-/)).toBeNull();
+     77|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:56:10
+   Duration  1.73s (transform 71ms, setup 0ms, collect 233ms, tests 310ms, environment 846ms, prepare 115ms)
+

@@ -1,0 +1,72 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepCard.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/StepCard.test.tsx (38 tests | 1 failed) 285ms
+   ✓ StepCard: заголовок и статус > C1: заголовок «Шаг N · тип · Статус», N берётся из idx шага 98ms
+   ✓ StepCard: заголовок и статус > C2: тип UserPrompt подписан «Промпт пользователя» 6ms
+   ✓ StepCard: заголовок и статус > C2: тип ModelTurn подписан «Ход модели» 5ms
+   ✓ StepCard: заголовок и статус > C2: тип ToolResult подписан «Результат инструмента» 3ms
+   ✓ StepCard: заголовок и статус > C2: тип IncomingMessage подписан «Входящее сообщение» 4ms
+   ✓ StepCard: заголовок и статус > C2b: неизвестный тип показывает свой номер 3ms
+   ✓ StepCard: заголовок и статус > C3: статус шага 3 подписан «выполнен» 4ms
+   ✓ StepCard: заголовок и статус > C3: статус шага 7 подписан «ошибка» 3ms
+   ✓ StepCard: заголовок и статус > C3: статус шага 6 подписан «отменён» 3ms
+   ✓ StepCard: заголовок и статус > C3: статус шага 42 подписан «статус 42» 3ms
+   ✓ StepCard: заголовок и статус > C3: статус шага 0 подписан «статус 0» 2ms
+   ✓ StepCard: заголовок и статус > C3b: статус результата подписывается отдельно от статуса шага (реальный шаг 59: ошибка view_file) 7ms
+   ✓ StepCard: заголовок и статус > C3c: реальный шаг 51: отменённая команда — статус «отменён», кода выхода нет 4ms
+   ✓ StepCard: промпт и ответ > C4: текст промпта показан целиком в секции «Промпт» 4ms
+   ✓ StepCard: промпт и ответ > C4b: реальный шаг 0 (user_prompt = null): секции «Промпт» нет, карточка не падает 2ms
+   ✓ StepCard: промпт и ответ > C4c: пустая строка в user_prompt — секция показывается (null и "" различаются) 3ms
+   ✓ StepCard: промпт и ответ > C5: финальный ответ реального шага 47 показан целиком, без усечения 4ms
+   ✓ StepCard: промпт и ответ > C5b: без финального ответа секции «Ответ модели» нет 6ms
+   ✓ StepCard: промпт и ответ > C5c: размышления (thoughts) в карточку не попадают — это задача инспектора (шаг 2.4) 4ms
+   ✓ StepCard: промпт и ответ > C6: HTML в тексте не превращается в разметку 3ms
+   ✓ StepCard: вызовы инструментов > C7: реальный шаг 18 — шесть вызовов показаны отдельными секциями с именем и call_id 16ms
+   ✓ StepCard: вызовы инструментов > C8: реальный шаг 1 — каждый аргумент каждого вызова показан без потерь (ключ → значение) 7ms
+   ✓ StepCard: вызовы инструментов > C8: реальный шаг 12 — каждый аргумент каждого вызова показан без потерь (ключ → значение) 11ms
+   ✓ StepCard: вызовы инструментов > C8: реальный шаг 18 — каждый аргумент каждого вызова показан без потерь (ключ → значение) 14ms
+   ✓ StepCard: вызовы инструментов > C9: реальный шаг 12 — вложенный объект ArtifactMetadata и булевы значения не теряются 11ms
+   ✓ StepCard: вызовы инструментов > C9b: false, 0, пустая строка и null показываются, а не пропадают 3ms
+   ✓ StepCard: вызовы инструментов > C10: вызов без аргументов — «Без аргументов», списка нет 3ms
+   ✓ StepCard: вызовы инструментов > C10b: длинный аргумент (CodeContent реального шага 12) не усекается 10ms
+   ✓ StepCard: вызовы инструментов > C11: у шага без вызовов и результата секций вызовов/результата нет 3ms
+   ✓ StepCard: результат вызова > C12: реальный шаг 2 (view_file) — бейдж «1..154 из 154», имя инструмента, call_id 4ms
+   ✓ StepCard: результат вызова > C12b: частичное чтение: 1..100 из 500 — бейдж показывает все три числа 2ms
+   ✓ StepCard: результат вызова > C12c: диапазон из середины файла: 201..300 из 900 2ms
+   ✓ StepCard: результат вызова > C13: без file_range бейджа нет (реальный шаг 23 — run_command) 1ms
+   ✓ StepCard: результат вызова > C14: код выхода показывается, в том числе 0; для null его нет 9ms
+   ✓ StepCard: результат вызова > C15: длинный результат усечён до 300 символов с пометкой «Показано 300 из N символов» (реальный шаг 2) 3ms
+   × StepCard: результат вызова > C15b: граница — ровно 300 символов показываются целиком без пометки, 301 — усечены 9ms
+     → expected 'run_commandИдентификатор вызова: call…' not to contain 'Показано'
+   ✓ StepCard: результат вызова > C15c: короткий результат реального шага 13 показан целиком, без пометки 4ms
+   ✓ StepCard: результат вызова > C15d: пустой текст результата не ломает карточку 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepCard.test.tsx > StepCard: результат вызова > C15b: граница — ровно 300 символов показываются целиком без пометки, 301 — усечены
+AssertionError: expected 'run_commandИдентификатор вызова: call…' not to contain 'Показано'
+
+Expected: "Показано"
+Received: "run_commandИдентификатор вызова: call_1Статус результата: выполненxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxZПоказано 300 из 300 символов"
+
+ ❯ src/components/stream/StepCard.test.tsx:272:33
+    270|     let res = within(card(7)).getByRole('region', { name: 'Результат в…
+    271|     expect(res.querySelector('pre')?.textContent).toBe(t300);
+    272|     expect(res.textContent).not.toContain('Показано');
+       |                                 ^
+    273|     unmount();
+    274|     const t301 = t300 + 'Q';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 37 passed (38)
+   Start at  12:55:39
+   Duration  1.69s (transform 68ms, setup 0ms, collect 206ms, tests 285ms, environment 835ms, prepare 121ms)
+
