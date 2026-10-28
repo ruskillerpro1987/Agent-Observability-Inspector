@@ -999,3 +999,265 @@ AssertionError: expected false to be true // Object.is equality
 TASK NOT DONE (2)
 ```
 
+### RUN-1332 — step-2.3-step-stream-fix
+- Время: 2026-10-28T10:18:07.400Z · длительность 6.5s
+- HEAD: `cfadc40` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1332.log` (sha256 31d865f89e6530f4)
+
+```text
+ Test Files  23 passed (23)
+      Tests  317 passed (317)
+--- tail ---
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  408ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 929ms
+ ✓ src/App.test.tsx (17 tests) 1069ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1221ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  305ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 11ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 12ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 12ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 4ms
+ ✓ tests/app_layout.test.ts (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 229ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 208ms
+ Test Files  23 passed (23)
+      Tests  317 passed (317)
+   Start at  11:18:08
+   Duration  5.47s (transform 1.22s, setup 0ms, collect 5.07s, tests 6.74s, environment 13.23s, prepare 3.36s)
+```
+
+### MUT-008 — stepstream-remove-overscan-fixed (начат)
+### RUN-1333 — MUT-008 baseline
+- Время: 2026-10-28T10:19:25.406Z · длительность 2.8s
+- HEAD: `6f7eb45` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1333.log` (sha256 4b7fb9510505362a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepStream.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 503ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  11:19:26
+   Duration  1.82s (transform 57ms, setup 0ms, collect 211ms, tests 503ms, environment 779ms, prepare 102ms)
+```
+
+### RUN-1334 — MUT-008 mutant
+- Время: 2026-10-28T10:19:28.294Z · длительность 2.7s
+- HEAD: `6f7eb45` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1334.log` (sha256 35eba8bcc06a91d3)
+
+```text
+   × StepStream: виртуализация > S3: запас (overscan = 5): при видимых 6 карточках в DOM их 11, а не 6 и не 7 (дефолт библиотеки) 24ms
+AssertionError: expected 7 to be greater than or equal to 10
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+--- tail ---
+   ✓ StepStream: виртуализация > S6: прокрутка вниз заменяет окно: начала уже нет, в DOM карточки из глубины 27ms
+   ✓ StepStream: виртуализация > S7: до конца ленты можно доскроллить: последний шаг достижим 17ms
+   ✓ StepStream: виртуализация > S8: прокрутка обратно наверх возвращает начало 29ms
+   ✓ StepStream: виртуализация > S9: в карточках из глубины ленты показан именно их текст (шаг ↔ карточка не перепутаны) 22ms
+   ✓ StepStream: виртуализация > S10: длинная лента даёт прокручиваемый контейнер с ограниченной высотой 17ms
+   ✓ StepStream: содержимое > S11: показаны реальные шаги: «Шаг 0» — промпт пользователя, «Шаг 1» — ход модели с вызовами 40ms
+   ✓ StepStream: содержимое > S12: номер в заголовке — это idx шага, а не позиция в массиве 16ms
+   ✓ StepStream: содержимое > S13: новый набор шагов заменяет старый (старых карточек нет) 16ms
+   ✓ StepStream: содержимое > S14: лента не меняет переданный массив шагов (заморожен — ошибки нет) 8ms
+   ✓ StepStream: содержимое > S15: один шаг — одна карточка 5ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/StepStream.test.tsx > StepStream: виртуализация > S3: запас (overscan = 5): при видимых 6 карточках в DOM их 11, а не 6 и не 7 (дефолт библиотеки)
+AssertionError: expected 7 to be greater than or equal to 10
+ ❯ src/components/stream/StepStream.test.tsx:46:15
+     44|     // Без явного overscan библиотека берёт 1 (даёт 7), с overscan 0 б…
+     45|     const n = screen.queryAllByRole('article').length;
+     46|     expect(n).toBeGreaterThanOrEqual(10);
+       |               ^
+     47|     expect(n).toBeLessThanOrEqual(12);
+     48|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  11:19:29
+   Duration  1.79s (transform 58ms, setup 0ms, collect 200ms, tests 410ms, environment 821ms, prepare 105ms)
+```
+
+### RUN-1335 — MUT-008 restored
+- Время: 2026-10-28T10:19:31.125Z · длительность 2.8s
+- HEAD: `6f7eb45` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1335.log` (sha256 b086e5ca4bc767dc)
+
+```text
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepStream.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 529ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  11:19:31
+   Duration  1.88s (transform 58ms, setup 0ms, collect 200ms, tests 529ms, environment 795ms, prepare 118ms)
+```
+
+### MUT-008 — итог: stepstream-remove-overscan-fixed
+- HEAD: `6f7eb45`
+- blob: `fb505553b56b86acf94e2a82769295d21849f0bf`
+- Файл: `src/components/stream/StepStream.tsx` (sha256: 0dfb1fd25af00589366435c0d94bac4a7efd0669c1a504361fba01cc4157a78d · sha256 до/после: 0dfb1fd25af0 / 0dfb1fd25af0)
+- Мутация: `    overscan: OVERSCAN,` → ``
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Прогоны: baseline RUN-1333 (exit 0) · mutant RUN-1334 (exit 1) · restored RUN-1335 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 15 failed)**
+
+### MUT-009 — stepstream-zero-overscan-fixed (начат)
+### RUN-1336 — MUT-009 baseline
+- Время: 2026-10-28T10:19:41.369Z · длительность 2.8s
+- HEAD: `6f7eb45` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1336.log` (sha256 63c4326491bd4007)
+
+```text
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepStream.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 508ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  11:19:42
+   Duration  1.81s (transform 58ms, setup 0ms, collect 205ms, tests 508ms, environment 781ms, prepare 100ms)
+```
+
+### RUN-1337 — MUT-009 mutant
+- Время: 2026-10-28T10:19:44.267Z · длительность 2.7s
+- HEAD: `6f7eb45` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1337.log` (sha256 b7d33a62e95823c3)
+
+```text
+   × StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все 100ms
+   × StepStream: виртуализация > S3: запас (overscan = 5): при видимых 6 карточках в DOM их 11, а не 6 и не 7 (дефолт библиотеки) 19ms
+AssertionError: expected 6 to be greater than or equal to 7
+AssertionError: expected 6 to be greater than or equal to 10
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/StepStream.test.tsx > StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все
+AssertionError: expected 6 to be greater than or equal to 7
+ ❯ src/components/stream/StepStream.test.tsx:34:15
+     32|     render(<StepStream steps={makeSteps(5000)} />);
+     33|     const n = screen.queryAllByRole('article').length;
+     34|     expect(n).toBeGreaterThanOrEqual(7);
+       |               ^
+     35|     expect(n).toBeLessThan(60);
+     36|     expect(labels()).toContain('Шаг 0');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/stream/StepStream.test.tsx > StepStream: виртуализация > S3: запас (overscan = 5): при видимых 6 карточках в DOM их 11, а не 6 и не 7 (дефолт библиотеки)
+AssertionError: expected 6 to be greater than or equal to 10
+ ❯ src/components/stream/StepStream.test.tsx:46:15
+     44|     // Без явного overscan библиотека берёт 1 (даёт 7), с overscan 0 б…
+     45|     const n = screen.queryAllByRole('article').length;
+     46|     expect(n).toBeGreaterThanOrEqual(10);
+       |               ^
+     47|     expect(n).toBeLessThanOrEqual(12);
+     48|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 13 passed (15)
+   Start at  11:19:45
+   Duration  1.71s (transform 58ms, setup 0ms, collect 207ms, tests 361ms, environment 805ms, prepare 107ms)
+```
+
+### RUN-1338 — MUT-009 restored
+- Время: 2026-10-28T10:19:47.060Z · длительность 2.8s
+- HEAD: `6f7eb45` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1338.log` (sha256 4905cb4912fcdef6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepStream.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 508ms
+ Test Files  1 passed (1)
+      Tests  15 passed (15)
+   Start at  11:19:47
+   Duration  1.85s (transform 57ms, setup 0ms, collect 199ms, tests 508ms, environment 781ms, prepare 111ms)
+```
+
+### MUT-009 — итог: stepstream-zero-overscan-fixed
+- HEAD: `6f7eb45`
+- blob: `fb505553b56b86acf94e2a82769295d21849f0bf`
+- Файл: `src/components/stream/StepStream.tsx` (sha256: 0dfb1fd25af00589366435c0d94bac4a7efd0669c1a504361fba01cc4157a78d · sha256 до/после: 0dfb1fd25af0 / 0dfb1fd25af0)
+- Мутация: `    overscan: OVERSCAN,` → `    overscan: 0,`
+- Команда: `npm test -- --run src/components/stream/StepStream.test.tsx`
+- Прогоны: baseline RUN-1336 (exit 0) · mutant RUN-1337 (exit 1) · restored RUN-1338 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 15 failed)**
+
+### RUN-1339 — capture UNIT_RESULTS.md
+- Время: 2026-10-28T10:20:01.066Z · длительность 6.1s
+- HEAD: `6f7eb45` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1339.log` (sha256 1c01d6afb4827fa6)
+
+```text
+ Test Files  23 passed (23)
+      Tests  317 passed (317)
+--- tail ---
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 779ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  363ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 943ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1226ms
+ ✓ src/App.test.tsx (17 tests) 1214ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 12ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 10ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/app_layout.test.ts (3 tests) 4ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 180ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 175ms
+ Test Files  23 passed (23)
+      Tests  317 passed (317)
+   Start at  11:20:01
+   Duration  5.16s (transform 1.07s, setup 0ms, collect 4.81s, tests 6.70s, environment 12.68s, prepare 3.21s)
+```
+
