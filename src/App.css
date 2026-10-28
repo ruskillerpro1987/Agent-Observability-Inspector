@@ -1,0 +1,3 @@
+.layout { display: flex; gap: 16px; align-items: flex-start; }
+.layout > aside { flex: 0 0 360px; max-height: 80vh; overflow: auto; }
+.layout > section { flex: 1 1 auto; min-width: 0; }

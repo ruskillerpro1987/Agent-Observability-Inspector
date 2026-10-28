@@ -1,0 +1,43 @@
+import React from 'react';
+import { useSessionStore } from '../../store/useSessionStore';
+import type { SessionDetails } from '../../types/sessions';
+
+function parentLabel(details: SessionDetails): string {
+  if (details.parent_cascade_id === null) {
+    return 'нет';
+  }
+  if (details.parent_missing) {
+    return `${details.parent_cascade_id} (не найдена)`;
+  }
+  return details.parent_cascade_id;
+}
+
+export function SessionPane(): React.JSX.Element {
+  const details = useSessionStore((state) => state.details);
+  const detailsStatus = useSessionStore((state) => state.detailsStatus);
+
+  return (
+    <section aria-label="Выбранная сессия">
+      {detailsStatus === 'idle' && (
+        <p>Выберите сессию в списке слева или откройте файл .db</p>
+      )}
+      {detailsStatus === 'loading' && <p role="status">Загрузка сессии…</p>}
+      {detailsStatus === 'error' && <p>Сессия не загружена.</p>}
+      {detailsStatus === 'success' && details !== null && (
+        <>
+          <h2>Сессия {details.cascade_id.slice(0, 8)}</h2>
+          <dl>
+            <dt>Идентификатор сессии</dt>
+            <dd>{details.cascade_id}</dd>
+            <dt>Траектория</dt>
+            <dd>{details.trajectory.trajectory_id}</dd>
+            <dt>Шагов</dt>
+            <dd>{details.step_count}</dd>
+            <dt>Родительская сессия</dt>
+            <dd>{parentLabel(details)}</dd>
+          </dl>
+        </>
+      )}
+    </section>
+  );
+}
