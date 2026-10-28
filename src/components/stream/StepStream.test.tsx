@@ -38,10 +38,13 @@ describe('StepStream: виртуализация', () => {
     expect(labels()).not.toContain('Шаг 2500');
   });
 
-  it('S3: окно шире видимой области (есть запас — прокрутка без белых полос)', () => {
+  it('S3: запас (overscan = 5): при видимых 6 карточках в DOM их 11, а не 6 и не 7 (дефолт библиотеки)', () => {
     render(<StepStream steps={makeSteps(5000)} />);
-    // видимая область 600 при высоте карточки 100 = 6 карточек; запас должен добавлять ещё
-    expect(screen.queryAllByRole('article').length).toBeGreaterThan(6);
+    // видимая область 600 при высоте карточки 100 = 6 карточек; overscan 5 добавляет ещё 5 снизу.
+    // Без явного overscan библиотека берёт 1 (даёт 7), с overscan 0 будет 6.
+    const n = screen.queryAllByRole('article').length;
+    expect(n).toBeGreaterThanOrEqual(10);
+    expect(n).toBeLessThanOrEqual(12);
   });
 
   it('S4: у ленты роль list и имя «Лента шагов», каждая карточка в listitem с data-index', () => {
