@@ -1800,3 +1800,26 @@ AssertionError: expected false to be true // Object.is equality
    Duration  5.43s (transform 1.12s, setup 0ms, collect 5.03s, tests 7.30s, environment 13.31s, prepare 3.31s)
 ```
 
+### RUN-1357 — TASK-verify
+- Время: 2026-10-28T11:58:37.058Z · длительность 1.5s
+- HEAD: `1747a09` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 9d3635a --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1357.log` (sha256 0adf0ad4d11977b3)
+
+```text
+Задача 9d3635a..1747a09 · последний коммит с кодом 6f7eb45 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1339 на 6f7eb45: 317 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1356 на 6f7eb45: 317 passed, 0 failed
+✔ Мутации [src/components/session/SessionPane.tsx]: MUT-012 KILLED на 6f7eb45
+✔ Мутации [src/components/sidebar/SessionSidebar.tsx]: MUT-014 KILLED на 6f7eb45
+✔ Мутации [src/components/sidebar/SubagentTree.tsx]: MUT-013 KILLED на 6f7eb45
+✔ Мутации [src/components/stream/StepCard.tsx]: MUT-010, MUT-011 KILLED на 6f7eb45
+✔ Мутации [src/components/stream/StepStream.tsx]: MUT-008, MUT-009 KILLED на 6f7eb45
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на 6f7eb45 или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 61
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
