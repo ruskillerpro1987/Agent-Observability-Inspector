@@ -1,0 +1,134 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 20ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 20ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 14ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 19ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 14ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 9ms
+ ❯ src/components/session/SessionPane.test.tsx (7 tests | 1 failed) 500ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка 277ms
+   ✓ SessionPane: состояния > C2: загрузка: role="status" «Загрузка сессии…», подсказки и данных нет 75ms
+   ✓ SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар) 22ms
+   × SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями 64ms
+     → Unable to find an element with the text: Траектория, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектории
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   ✓ SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает 14ms
+   ✓ SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой 14ms
+   ✓ SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования 33ms
+ ✓ tests/domain_contract.test.ts (3 tests) 7ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 989ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  410ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 1022ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1147ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  303ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 11ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/App.test.tsx (17 tests) 1495ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  407ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями
+TestingLibraryElementError: Unable to find an element with the text: Траектория, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектории
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:75:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 247 passed (248)
+   Start at  05:02:31
+   Duration  4.91s (transform 1.18s, setup 0ms, collect 4.51s, tests 5.30s, environment 10.70s, prepare 3.91s)
+

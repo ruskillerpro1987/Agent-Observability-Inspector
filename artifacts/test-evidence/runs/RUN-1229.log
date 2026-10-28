@@ -1,0 +1,77 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 18ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 456ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 762ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 771ms
+ ❯ tests/app_layout.test.ts (3 tests | 1 failed) 12ms
+   × раскладка приложения > L1: App.tsx подключает ./App.css, а файл существует 9ms
+     → expected 'import React from \'react\';\nimport …' to match /import\s+['"]\.\/App\.css…/App\.css['"]
+   ✓ раскладка приложения > L2: в App.css есть .layout с display: flex, а боковая панель не сжимается до нуля 1ms
+   ✓ раскладка приложения > L3: App.tsx оборачивает сайдбар и панель в элемент с классом layout 1ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 5ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1081ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  305ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ src/App.test.tsx (17 tests) 1254ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  343ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_layout.test.ts > раскладка приложения > L1: App.tsx подключает ./App.css, а файл существует
+AssertionError: expected 'import React from \'react\';\nimport …' to match /import\s+['"]\.\/App\.css…/App\.css['"]
+
+- Expected: 
+/import\s+['"]\.\/App\.css['"]/
+
++ Received: 
+"import React from 'react';
+import { SessionPane } from './components/session/SessionPane';
+import { SessionSidebar } from './components/sidebar/SessionSidebar';
+
+export function App(): React.JSX.Element {
+  return (
+    <main className=\"container\">
+      <h1>Agent Observability Inspector</h1>
+      <p>Pure Antigravity Edition</p>
+      <div className=\"layout\">
+        <SessionSidebar />
+        <SessionPane />
+      </div>
+    </main>
+  );
+}
+
+export default App;
+"
+
+ ❯ tests/app_layout.test.ts:13:33
+     11| describe('раскладка приложения', () => {
+     12|   it('L1: App.tsx подключает ./App.css, а файл существует', () => {
+     13|     expect(read('src/App.tsx')).toMatch(/import\s+['"]\.\/App\.css['"]…
+       |                                 ^
+     14|     expect(existsSync(join(root, 'src', 'App.css'))).toBe(true);
+     15|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 247 passed (248)
+   Start at  04:58:49
+   Duration  3.78s (transform 830ms, setup 0ms, collect 3.43s, tests 4.45s, environment 8.22s, prepare 3.01s)
+

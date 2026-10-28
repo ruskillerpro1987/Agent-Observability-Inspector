@@ -1,0 +1,61 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 18ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 20ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 14ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 14ms
+ ✓ tests/smoke.test.ts (8 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 10ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 8ms
+ ❯ src/components/session/SessionPane.test.tsx (7 tests | 1 failed) 403ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка 255ms
+   ✓ SessionPane: состояния > C2: загрузка: role="status" «Загрузка сессии…», подсказки и данных нет 22ms
+   ✓ SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар) 13ms
+   × SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями 40ms
+     → expected '—' to be 'нет' // Object.is equality
+   ✓ SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает 17ms
+   ✓ SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой 20ms
+   ✓ SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования 32ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 862ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  391ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 1005ms
+   ✓ SessionSidebar: загрузка списка > S4: пока списка нет (idle/loading): role="status" «Загрузка сессий…», дерева и alert нет  334ms
+ ✓ tests/app_layout.test.ts (3 tests) 6ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1112ms
+ ✓ tests/multiply.test.mjs (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/App.test.tsx (17 tests) 1458ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  370ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями
+AssertionError: expected '—' to be 'нет' // Object.is equality
+
+Expected: "нет"
+Received: "—"
+
+ ❯ src/components/session/SessionPane.test.tsx:77:42
+     75|     expect(value('Траектория')).toBe('traj-xyz');
+     76|     expect(value('Шагов')).toBe('380');
+     77|     expect(value('Родительская сессия')).toBe('нет');
+       |                                          ^
+     78|     expect(within(pane()).getAllByRole('term')).toHaveLength(4);
+     79|     expect(pane().textContent).not.toContain('Выберите сессию');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 247 passed (248)
+   Start at  05:03:44
+   Duration  4.50s (transform 1.08s, setup 0ms, collect 4.55s, tests 4.98s, environment 10.37s, prepare 3.39s)
+

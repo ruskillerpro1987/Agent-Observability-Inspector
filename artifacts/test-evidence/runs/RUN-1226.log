@@ -1,0 +1,203 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ❯ tests/smoke.test.ts (8 tests | 1 failed) 21ms
+   ✓ App: реально отрисованная разметка > корневой элемент — <main class="container"> 2ms
+   × App: реально отрисованная разметка > содержит заголовок и подзаголовок приложения 13ms
+     → expected '<main class="container"><h1>Agent Obs…' to contain '<p>Pure Antigravity Edition</p>'
+   ✓ App: реально отрисованная разметка > default-экспорт — тот же компонент, что и именованный (его импортирует main.tsx) 0ms
+   ✓ renderApp: монтирование в корневой контейнер > без document (среда без DOM) возвращает false и не создаёт React-root 1ms
+   ✓ renderApp: монтирование в корневой контейнер > если контейнера #root нет, возвращает false и не создаёт React-root 2ms
+   ✓ renderApp: монтирование в корневой контейнер > монтирует <App/> внутри <StrictMode> именно в найденный контейнер #root 2ms
+   ✓ index.html: точка входа > содержит контейнер с id="root", в который монтирует renderApp 0ms
+   ✓ index.html: точка входа > подключает /src/main.tsx как модуль 0ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 403ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 810ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  343ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 890ms
+   ✓ SessionSidebar: загрузка списка > S4: пока списка нет (idle/loading): role="status" «Загрузка сессий…», дерева и alert нет  367ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1000ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ❯ src/App.test.tsx (17 tests | 1 failed) 1230ms
+   × App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте 381ms
+     → Unable to find an element with the text: Pure Antigravity Edition. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              disabled=""
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <p
+            role="status"
+          >
+            Загрузка сессий…
+          </p>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   ✓ App: каркас и запуск > A2: при запуске список сессий запрашивается ровно один раз; get_system_status не вызывается никогда 86ms
+   ✓ App: каркас и запуск > A3: устаревших текстов шага 0.3 нет ни в одном состоянии 29ms
+   ✓ App: каркас и запуск > A4: пока список грузится: «Загрузка сессий…» в сайдбаре и подсказка в панели, alert нет 16ms
+   ✓ App: каркас и запуск > A5: ошибка списка: alert с текстом и кодом, панель по-прежнему с подсказкой 29ms
+   ✓ App: каркас и запуск > A6: пустой список: «Сессий не найдено» 18ms
+   ✓ App: каркас и запуск > A7: модуль App экспортирует только App и default (без остатков статус-экрана) 1ms
+   ✓ App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве 118ms
+   ✓ App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз 74ms
+   ✓ App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI) 108ms
+   ✓ App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.» 60ms
+   ✓ App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя 78ms
+   ✓ App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл» 48ms
+   ✓ App: открытие произвольного .db > A14: отмена диалога ничего не запускает и ничего не показывает 29ms
+   ✓ App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет 48ms
+   ✓ App: открытие произвольного .db > A16: «Закрыть файл» возвращает панель к подсказке и убирает секцию 61ms
+   ✓ App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте
+TestingLibraryElementError: Unable to find an element with the text: Pure Antigravity Edition. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              disabled=""
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <p
+            role="status"
+          >
+            Загрузка сессий…
+          </p>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:83:19
+     81|     expect(container.querySelector('main.container')).not.toBeNull();
+     82|     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe…
+     83|     expect(screen.getByText('Pure Antigravity Edition')).toBeTruthy();
+       |                   ^
+     84|     expect(screen.getByRole('complementary', { name: 'Боковая панель с…
+     85|     expect(pane()).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/smoke.test.ts > App: реально отрисованная разметка > содержит заголовок и подзаголовок приложения
+AssertionError: expected '<main class="container"><h1>Agent Obs…' to contain '<p>Pure Antigravity Edition</p>'
+
+Expected: "<p>Pure Antigravity Edition</p>"
+Received: "<main class="container"><h1>Agent Observability Inspector</h1><p>Antigravity Edition</p><div class="layout"><aside aria-label="Боковая панель сессий"><div><h2>Сессии</h2><button type="button" aria-label="Обновить список">Обновить список</button><button type="button" aria-label="Открыть файл .db">Открыть .db…</button></div><p role="status">Загрузка сессий…</p></aside><section aria-label="Выбранная сессия"><p>Выберите сессию в списке слева или откройте файл .db</p></section></div></main>"
+
+ ❯ tests/smoke.test.ts:46:18
+     44|   it('содержит заголовок и подзаголовок приложения', () => {
+     45|     expect(html).toContain('<h1>Agent Observability Inspector</h1>');
+     46|     expect(html).toContain('<p>Pure Antigravity Edition</p>');
+       |                  ^
+     47|   });
+     48| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 16 passed (18)
+      Tests  2 failed | 246 passed (248)
+   Start at  04:58:35
+   Duration  3.68s (transform 925ms, setup 0ms, collect 3.70s, tests 4.46s, environment 7.87s, prepare 2.78s)
+

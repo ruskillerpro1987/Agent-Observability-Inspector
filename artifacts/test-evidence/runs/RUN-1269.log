@@ -1,0 +1,508 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 12ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 22ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 20ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 16ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 12ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 11ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ❯ src/components/session/SessionPane.test.tsx (7 tests | 3 failed) 534ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка  374ms
+   ✓ SessionPane: состояния > C2: загрузка: role="status" «Загрузка сессии…», подсказки и данных нет 23ms
+   ✓ SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар) 22ms
+   × SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями 41ms
+     → Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   × SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает 14ms
+     → Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      0
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   ✓ SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой 25ms
+   × SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования 34ms
+     → Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 913ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  347ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 978ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1360ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  418ms
+ ❯ src/App.test.tsx (17 tests | 2 failed) 1491ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  334ms
+   ✓ App: каркас и запуск > A2: при запуске список сессий запрашивается ровно один раз; get_system_status не вызывается никогда 77ms
+   ✓ App: каркас и запуск > A3: устаревших текстов шага 0.3 нет ни в одном состоянии 84ms
+   ✓ App: каркас и запуск > A4: пока список грузится: «Загрузка сессий…» в сайдбаре и подсказка в панели, alert нет 24ms
+   ✓ App: каркас и запуск > A5: ошибка списка: alert с текстом и кодом, панель по-прежнему с подсказкой 37ms
+   ✓ App: каркас и запуск > A6: пустой список: «Сессий не найдено» 14ms
+   ✓ App: каркас и запуск > A7: модуль App экспортирует только App и default (без остатков статус-экрана) 0ms
+   × App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве 119ms
+     → Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7de
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   ✓ App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз 137ms
+   ✓ App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI) 138ms
+   ✓ App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.» 59ms
+   ✓ App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя 101ms
+   × App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл» 72ms
+     → Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    f00dcafe
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      42
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   ✓ App: открытие произвольного .db > A14: отмена диалога ничего не запускает и ничего не показывает 59ms
+   ✓ App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет 66ms
+   ✓ App: открытие произвольного .db > A16: «Закрыть файл» возвращает панель к подсказке и убирает секцию 79ms
+   ✓ App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии 88ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве
+TestingLibraryElementError: Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7de
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:162:27
+    160|     });
+    161|     await within(pane()).findByText('Сессия ' + TOP.slice(0, 8));
+    162|     expect(within(pane()).getByText('Шагов', { selector: 'dt' }).nextE…
+       |                           ^
+    163|     expect(within(screen.getByRole('tree')).getAllByText(/шагов: 380/)…
+    164|     expect(screen.queryByRole('alert')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл»
+TestingLibraryElementError: Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    f00dcafe
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      42
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:251:27
+    249|     expect(calls('open_session_db')[0]).toEqual(['open_session_db', { …
+    250|     expect(calls('load_session_details')).toHaveLength(0);
+    251|     expect(within(pane()).getByText('Шагов', { selector: 'dt' }).nextE…
+       |                           ^
+    252|     const section = screen.getByRole('region', { name: 'Открытый файл'…
+    253|     expect(within(section).getByText('сессия (1).db')).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями
+TestingLibraryElementError: Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:76:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает
+TestingLibraryElementError: Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      0
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:85:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования
+TestingLibraryElementError: Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-xyz
+    </dd>
+    <dt>
+      Шаги
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:104:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed | 16 passed (18)
+      Tests  5 failed | 243 passed (248)
+   Start at  05:03:08
+   Duration  4.71s (transform 1.21s, setup 0ms, collect 4.80s, tests 5.42s, environment 10.50s, prepare 3.42s)
+

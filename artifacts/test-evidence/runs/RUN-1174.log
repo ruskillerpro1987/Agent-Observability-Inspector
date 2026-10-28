@@ -1,0 +1,996 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ❯ src/components/session/SessionPane.test.tsx (7 tests | 1 failed) 350ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка 207ms
+   ✓ SessionPane: состояния > C2: загрузка: role="status" «Загрузка сессии…», подсказки и данных нет 16ms
+   × SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар) 28ms
+     → expected <p role="alert"></p> to be null
+   ✓ SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями 54ms
+   ✓ SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает 7ms
+   ✓ SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой 15ms
+   ✓ SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования 22ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 606ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 612ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 784ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ❯ src/App.test.tsx (17 tests | 2 failed) 2861ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте 247ms
+   ✓ App: каркас и запуск > A2: при запуске список сессий запрашивается ровно один раз; get_system_status не вызывается никогда 58ms
+   ✓ App: каркас и запуск > A3: устаревших текстов шага 0.3 нет ни в одном состоянии 48ms
+   ✓ App: каркас и запуск > A4: пока список грузится: «Загрузка сессий…» в сайдбаре и подсказка в панели, alert нет 13ms
+   ✓ App: каркас и запуск > A5: ошибка списка: alert с текстом и кодом, панель по-прежнему с подсказкой 32ms
+   ✓ App: каркас и запуск > A6: пустой список: «Сессий не найдено» 15ms
+   ✓ App: каркас и запуск > A7: модуль App экспортирует только App и default (без остатков статус-экрана) 1ms
+   ✓ App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве 79ms
+   ✓ App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз 70ms
+   ✓ App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI) 84ms
+   × App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.» 1033ms
+     → Found multiple elements with the role "alert"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="alert"
+>
+  <p>
+    session X has no database
+     (session_without_database)
+  </p>
+</div>
+
+Ignored nodes: comments, script, style
+<p
+  role="alert"
+>
+  Сессия не загружена.
+</p>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              session X has no database
+               (session_without_database)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="true"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              session X has no database
+               (session_without_database)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="true"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   ✓ App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя 31ms
+   ✓ App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл» 29ms
+   ✓ App: открытие произвольного .db > A14: отмена диалога ничего не запускает и ничего не показывает 20ms
+   × App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет 1021ms
+     → Found multiple elements with the role "alert"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="alert"
+>
+  <p>
+    database file not found: C:\x.db
+     (file_not_found)
+  </p>
+</div>
+
+Ignored nodes: comments, script, style
+<p
+  role="alert"
+>
+  Сессия не загружена.
+</p>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              database file not found: C:\x.db
+               (file_not_found)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              database file not found: C:\x.db
+               (file_not_found)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   ✓ App: открытие произвольного .db > A16: «Закрыть файл» возвращает панель к подсказке и убирает секцию 31ms
+   ✓ App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии 48ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.»
+TestingLibraryElementError: Found multiple elements with the role "alert"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="alert"
+>
+  <p>
+    session X has no database
+     (session_without_database)
+  </p>
+</div>
+
+Ignored nodes: comments, script, style
+<p
+  role="alert"
+>
+  Сессия не загружена.
+</p>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              session X has no database
+               (session_without_database)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="true"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              session X has no database
+               (session_without_database)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="true"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:213:32
+    211|     await screen.findByRole('tree');
+    212|     fireEvent.click(mainButton(TOP));
+    213|     const alert = await screen.findByRole('alert');
+       |                                ^
+    214|     expect(alert.textContent).toBe('session X has no database (session…
+    215|     expect(pane().textContent).toBe('Сессия не загружена.');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет
+TestingLibraryElementError: Found multiple elements with the role "alert"
+
+Here are the matching elements:
+
+Ignored nodes: comments, script, style
+<div
+  role="alert"
+>
+  <p>
+    database file not found: C:\x.db
+     (file_not_found)
+  </p>
+</div>
+
+Ignored nodes: comments, script, style
+<p
+  role="alert"
+>
+  Сессия не загружена.
+</p>
+
+(If this is intentional, then use the `*AllBy*` variant of the query (like `queryAllByText`, `getAllByText`, or `findAllByText`)).
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              database file not found: C:\x.db
+               (file_not_found)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <aside
+          aria-label="Боковая панель сессий"
+        >
+          <div>
+            <h2>
+              Сессии
+            </h2>
+            <button
+              aria-label="Обновить список"
+              type="button"
+            >
+              Обновить список
+            </button>
+            <button
+              aria-label="Открыть файл .db"
+              type="button"
+            >
+              Открыть .db…
+            </button>
+          </div>
+          <div
+            role="alert"
+          >
+            <p>
+              database file not found: C:\x.db
+               (file_not_found)
+            </p>
+          </div>
+          <ul
+            aria-label="Дерево сессий"
+            role="tree"
+          >
+            <li
+              aria-expanded="false"
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                aria-label="Развернуть"
+                type="button"
+              >
+                ▸
+              </button>
+              <button
+                type="button"
+              >
+                <span>
+                  4dddb7de
+                </span>
+                 
+                <span>
+                  608.0 КБ
+                </span>
+              </button>
+            </li>
+            <li
+              aria-level="1"
+              aria-selected="false"
+              role="treeitem"
+            >
+              <button
+                type="button"
+              >
+                <span>
+                  aaaaaaaa
+                </span>
+              </button>
+            </li>
+          </ul>
+        </aside>
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p
+            role="alert"
+          >
+            Сессия не загружена.
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:288:32
+    286|       await Promise.resolve();
+    287|     });
+    288|     const alert = await screen.findByRole('alert');
+       |                                ^
+    289|     expect(alert.textContent).toBe('database file not found: C:\\x.db …
+    290|     expect(pane().textContent).toBe('Сессия не загружена.');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар)
+AssertionError: expected <p role="alert"></p> to be null
+
+- Expected: 
+null
+
++ Received: 
+<p
+  role="alert"
+>
+  Сессия не загружена.
+</p>
+
+ ❯ src/components/session/SessionPane.test.tsx:66:41
+     64|     render(<SessionPane />);
+     65|     expect(pane().textContent).toBe('Сессия не загружена.');
+     66|     expect(screen.queryByRole('alert')).toBeNull();
+       |                                         ^
+     67|     expect(pane().textContent).not.toContain('boom');
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed | 16 passed (18)
+      Tests  3 failed | 245 passed (248)
+   Start at  04:53:47
+   Duration  4.91s (transform 805ms, setup 0ms, collect 3.10s, tests 5.32s, environment 6.51s, prepare 2.39s)
+

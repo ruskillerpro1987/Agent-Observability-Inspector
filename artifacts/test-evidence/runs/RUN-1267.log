@@ -1,0 +1,34 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 19ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 13ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 14ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 13ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ tests/smoke.test.ts (8 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 453ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 8ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 899ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  389ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 1013ms
+ ✓ tests/sum.test.mjs (2 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1353ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  321ms
+ ✓ src/App.test.tsx (17 tests) 1538ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  326ms
+
+ Test Files  18 passed (18)
+      Tests  248 passed (248)
+   Start at  05:02:55
+   Duration  4.67s (transform 1.21s, setup 0ms, collect 4.50s, tests 5.39s, environment 10.30s, prepare 3.60s)
+

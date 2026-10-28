@@ -1,0 +1,93 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 22ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 12ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 14ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 12ms
+ ✓ tests/smoke.test.ts (8 tests) 11ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ❯ src/components/session/SessionPane.test.tsx (7 tests | 1 failed) 458ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка  306ms
+   ✓ SessionPane: состояния > C2: загрузка: role="status" «Загрузка сессии…», подсказки и данных нет 15ms
+   ✓ SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар) 16ms
+   ✓ SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями 49ms
+   ✓ SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает 11ms
+   × SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой 23ms
+     → expected '4dddb7de-e5f3-4ae6-8f09-385d50447ff2 …' to be '4dddb7de-e5f3-4ae6-8f09-385d50447ff2' // Object.is equality
+   ✓ SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования 35ms
+ ✓ tests/app_layout.test.ts (3 tests) 6ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 861ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 931ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  412ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1122ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ❯ src/App.test.tsx (17 tests | 1 failed) 1564ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  371ms
+   ✓ App: каркас и запуск > A2: при запуске список сессий запрашивается ровно один раз; get_system_status не вызывается никогда 116ms
+   ✓ App: каркас и запуск > A3: устаревших текстов шага 0.3 нет ни в одном состоянии 80ms
+   ✓ App: каркас и запуск > A4: пока список грузится: «Загрузка сессий…» в сайдбаре и подсказка в панели, alert нет 16ms
+   ✓ App: каркас и запуск > A5: ошибка списка: alert с текстом и кодом, панель по-прежнему с подсказкой 34ms
+   ✓ App: каркас и запуск > A6: пустой список: «Сессий не найдено» 11ms
+   ✓ App: каркас и запуск > A7: модуль App экспортирует только App и default (без остатков статус-экрана) 0ms
+   ✓ App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве 120ms
+   ✓ App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз 100ms
+   ✓ App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI) 171ms
+   ✓ App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.» 66ms
+   × App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя 108ms
+     → expected '4dddb7de-e5f3-4ae6-8f09-385d50447ff2 …' to be '4dddb7de-e5f3-4ae6-8f09-385d50447ff2' // Object.is equality
+   ✓ App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл» 66ms
+   ✓ App: открытие произвольного .db > A14: отмена диалога ничего не запускает и ничего не показывает 39ms
+   ✓ App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет 67ms
+   ✓ App: открытие произвольного .db > A16: «Закрыть файл» возвращает панель к подсказке и убирает секцию 103ms
+   ✓ App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя
+AssertionError: expected '4dddb7de-e5f3-4ae6-8f09-385d50447ff2 …' to be '4dddb7de-e5f3-4ae6-8f09-385d50447ff2' // Object.is equality
+
+Expected: "4dddb7de-e5f3-4ae6-8f09-385d50447ff2"
+Received: "4dddb7de-e5f3-4ae6-8f09-385d50447ff2 (не найдена)"
+
+ ❯ src/App.test.tsx:229:113
+    227|     fireEvent.click(mainButton(MID));
+    228|     await within(pane()).findByText('Сессия ' + MID.slice(0, 8));
+    229|     expect(within(pane()).getByText('Родительская сессия', { selector:…
+       |                                                                                                                 ^
+    230|     expect(LEAF_A).toBeTruthy();
+    231|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой
+AssertionError: expected '4dddb7de-e5f3-4ae6-8f09-385d50447ff2 …' to be '4dddb7de-e5f3-4ae6-8f09-385d50447ff2' // Object.is equality
+
+Expected: "4dddb7de-e5f3-4ae6-8f09-385d50447ff2"
+Received: "4dddb7de-e5f3-4ae6-8f09-385d50447ff2 (не найдена)"
+
+ ❯ src/components/session/SessionPane.test.tsx:91:42
+     89|     seed({ detailsStatus: 'success', details: details({ parent_cascade…
+     90|     const { unmount } = render(<SessionPane />);
+     91|     expect(value('Родительская сессия')).toBe(PARENT);
+       |                                          ^
+     92|     unmount();
+     93|     seed({ detailsStatus: 'success', details: details({ parent_cascade…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 16 passed (18)
+      Tests  2 failed | 246 passed (248)
+   Start at  05:04:02
+   Duration  4.62s (transform 1.08s, setup 0ms, collect 4.40s, tests 5.07s, environment 10.49s, prepare 3.71s)
+

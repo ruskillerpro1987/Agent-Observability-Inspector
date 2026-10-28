@@ -1,0 +1,2026 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 13ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/smoke.test.ts (8 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 339ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ❯ tests/app_layout.test.ts (3 tests | 1 failed) 12ms
+   ✓ раскладка приложения > L1: App.tsx подключает ./App.css, а файл существует 2ms
+   ✓ раскладка приложения > L2: в App.css есть .layout с display: flex, а боковая панель не сжимается до нуля 1ms
+   × раскладка приложения > L3: App.tsx оборачивает сайдбар и панель в элемент с классом layout 8ms
+     → expected 'import React from \'react\';\nimport …' to match /className="la…/>[\s\S]*<SessionPane\s*\
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 766ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 784ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  361ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 986ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  311ms
+ ✓ tests/multiply.test.mjs (3 tests) 2ms
+ ❯ src/App.test.tsx (17 tests | 16 failed) 14487ms
+   × App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте 307ms
+     → Unable to find an accessible element with the role "complementary" and name "Боковая панель сессий"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="container"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Agent Observability Inspector":
+  <h1 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: каркас и запуск > A2: при запуске список сессий запрашивается ровно один раз; get_system_status не вызывается никогда 1015ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: каркас и запуск > A3: устаревших текстов шага 0.3 нет ни в одном состоянии 1014ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: каркас и запуск > A4: пока список грузится: «Загрузка сессий…» в сайдбаре и подсказка в панели, alert нет 3ms
+     → Unable to find an element with the text: Загрузка сессий…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: каркас и запуск > A5: ошибка списка: alert с текстом и кодом, панель по-прежнему с подсказкой 1011ms
+     → Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: каркас и запуск > A6: пустой список: «Сессий не найдено» 1011ms
+     → Unable to find an element with the text: Сессий не найдено. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   ✓ App: каркас и запуск > A7: модуль App экспортирует только App и default (без остатков статус-экрана) 1ms
+   × App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве 1015ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз 1011ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI) 1011ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.» 1013ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя 1013ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл» 1011ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: открытие произвольного .db > A14: отмена диалога ничего не запускает и ничего не показывает 1012ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет 1012ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: открытие произвольного .db > A16: «Закрыть файл» возвращает панель к подсказке и убирает секцию 1014ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+   × App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии 1013ms
+     → Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте
+TestingLibraryElementError: Unable to find an accessible element with the role "complementary" and name "Боковая панель сессий"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="container"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Agent Observability Inspector":
+  <h1 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:84:19
+     82|     expect(screen.getByRole('heading', { level: 1 }).textContent).toBe…
+     83|     expect(screen.getByText('Pure Antigravity Edition')).toBeTruthy();
+     84|     expect(screen.getByRole('complementary', { name: 'Боковая панель с…
+       |                   ^
+     85|     expect(pane()).toBeTruthy();
+     86|     await screen.findByRole('tree');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  src/App.test.tsx > App: каркас и запуск > A2: при запуске список сессий запрашивается ровно один раз; get_system_status не вызывается никогда
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:92:18
+     90|     route({ list_antigravity_sessions: () => chain() });
+     91|     render(<App />);
+     92|     await screen.findByRole('tree');
+       |                  ^
+     93|     await new Promise((r) => setTimeout(r, 30));
+     94|     expect(invokeMock).toHaveBeenCalledTimes(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  src/App.test.tsx > App: каркас и запуск > A3: устаревших текстов шага 0.3 нет ни в одном состоянии
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:106:18
+    104|     expect(screen.queryByText(/Сессий обнаружено/)).toBeNull();
+    105|     d.resolve(chain());
+    106|     await screen.findByRole('tree');
+       |                  ^
+    107|     expect(screen.queryByText(STALE)).toBeNull();
+    108|     expect(screen.queryByText(/Сессий обнаружено/)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  src/App.test.tsx > App: каркас и запуск > A4: пока список грузится: «Загрузка сессий…» в сайдбаре и подсказка в панели, alert нет
+TestingLibraryElementError: Unable to find an element with the text: Загрузка сессий…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.test.tsx:115:19
+    113|     invokeMock.mockReturnValueOnce(new Promise(() => {}) as never);
+    114|     render(<App />);
+    115|     expect(screen.getByText('Загрузка сессий…')).toBeTruthy();
+       |                   ^
+    116|     expect(pane().textContent).toBe('Выберите сессию в списке слева ил…
+    117|     expect(screen.queryByRole('alert')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  src/App.test.tsx > App: каркас и запуск > A5: ошибка списка: alert с текстом и кодом, панель по-прежнему с подсказкой
+TestingLibraryElementError: Unable to find role="alert"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:127:26
+    125|     });
+    126|     render(<App />);
+    127|     expect((await screen.findByRole('alert')).textContent).toContain('…
+       |                          ^
+    128|     expect(pane().textContent).toContain('Выберите сессию');
+    129|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  src/App.test.tsx > App: каркас и запуск > A6: пустой список: «Сессий не найдено»
+TestingLibraryElementError: Unable to find an element with the text: Сессий не найдено. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:134:18
+    132|     route({ list_antigravity_sessions: () => ({ sessions: [], root_ids…
+    133|     render(<App />);
+    134|     await screen.findByText('Сессий не найдено');
+       |                  ^
+    135|     expect(screen.queryByRole('tree')).toBeNull();
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:152:18
+    150|     });
+    151|     render(<App />);
+    152|     await screen.findByRole('tree');
+       |                  ^
+    153|     fireEvent.click(mainButton(TOP));
+    154|     expect(calls('load_session_details')).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:170:18
+    168|     route({ list_antigravity_sessions: () => chain(), load_session_det…
+    169|     render(<App />);
+    170|     await screen.findByRole('tree');
+       |                  ^
+    171|     fireEvent.click(mainButton(TOP));
+    172|     await within(pane()).findByText('Сессия ' + TOP.slice(0, 8));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI)
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:186:18
+    184|     });
+    185|     render(<App />);
+    186|     await screen.findByRole('tree');
+       |                  ^
+    187|     fireEvent.click(mainButton(TOP));
+    188|     fireEvent.click(screen.getByRole('button', { name: new RegExp('^aa…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.»
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:211:18
+    209|     });
+    210|     render(<App />);
+    211|     await screen.findByRole('tree');
+       |                  ^
+    212|     fireEvent.click(mainButton(TOP));
+    213|     const alert = await screen.findByRole('alert');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:225:18
+    223|     });
+    224|     render(<App />);
+    225|     await screen.findByRole('tree');
+       |                  ^
+    226|     fireEvent.click(screen.getByRole('button', { name: 'Развернуть' })…
+    227|     fireEvent.click(mainButton(MID));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл»
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:241:18
+    239|     route({ list_antigravity_sessions: () => chain(), open_session_db:…
+    240|     render(<App />);
+    241|     await screen.findByRole('tree');
+       |                  ^
+    242|     await act(async () => {
+    243|       fireEvent.click(screen.getByRole('button', { name: 'Открыть файл…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A14: отмена диалога ничего не запускает и ничего не показывает
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:261:18
+    259|     route({ list_antigravity_sessions: () => chain() });
+    260|     render(<App />);
+    261|     await screen.findByRole('tree');
+       |                  ^
+    262|     await act(async () => {
+    263|       fireEvent.click(screen.getByRole('button', { name: 'Открыть файл…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:282:18
+    280|     });
+    281|     render(<App />);
+    282|     await screen.findByRole('tree');
+       |                  ^
+    283|     await act(async () => {
+    284|       fireEvent.click(screen.getByRole('button', { name: 'Открыть файл…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A16: «Закрыть файл» возвращает панель к подсказке и убирает секцию
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:298:18
+    296|     route({ list_antigravity_sessions: () => chain(), open_session_db:…
+    297|     render(<App />);
+    298|     await screen.findByRole('tree');
+       |                  ^
+    299|     await act(async () => {
+    300|       fireEvent.click(screen.getByRole('button', { name: 'Открыть файл…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии
+TestingLibraryElementError: Unable to find role="tree"
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <h1>
+        Agent Observability Inspector
+      </h1>
+      <p>
+        Pure Antigravity Edition
+      </p>
+      <div
+        class="layout"
+      >
+        <section
+          aria-label="Выбранная сессия"
+        >
+          <p>
+            Выберите сессию в списке слева или откройте файл .db
+          </p>
+        </section>
+      </div>
+    </main>
+  </div>
+</body>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:318:18
+    316|     });
+    317|     render(<App />);
+    318|     await screen.findByRole('tree');
+       |                  ^
+    319|     await act(async () => {
+    320|       fireEvent.click(screen.getByRole('button', { name: 'Открыть файл…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  tests/app_layout.test.ts > раскладка приложения > L3: App.tsx оборачивает сайдбар и панель в элемент с классом layout
+AssertionError: expected 'import React from \'react\';\nimport …' to match /className="la…/>[\s\S]*<SessionPane\s*\
+
+- Expected: 
+/className="layout"[\s\S]*<SessionSidebar\s*\/>[\s\S]*<SessionPane\s*\/>[\s\S]*<\/div>/
+
++ Received: 
+"import React from 'react';
+import { SessionPane } from './components/session/SessionPane';
+import { SessionSidebar } from './components/sidebar/SessionSidebar';
+import './App.css';
+
+export function App(): React.JSX.Element {
+  return (
+    <main className=\"container\">
+      <h1>Agent Observability Inspector</h1>
+      <p>Pure Antigravity Edition</p>
+      <div className=\"layout\">
+        <SessionPane />
+      </div>
+    </main>
+  );
+}
+
+export default App;
+"
+
+ ❯ tests/app_layout.test.ts:24:33
+     22| 
+     23|   it('L3: App.tsx оборачивает сайдбар и панель в элемент с классом lay…
+     24|     expect(read('src/App.tsx')).toMatch(/className="layout"[\s\S]*<Ses…
+       |                                 ^
+     25|   });
+     26| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  2 failed | 16 passed (18)
+      Tests  17 failed | 231 passed (248)
+   Start at  04:57:52
+   Duration  16.98s (transform 996ms, setup 0ms, collect 3.51s, tests 17.48s, environment 8.25s, prepare 2.78s)
+

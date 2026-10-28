@@ -1,0 +1,63 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 359ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ❯ tests/app_layout.test.ts (3 tests | 1 failed) 13ms
+   ✓ раскладка приложения > L1: App.tsx подключает ./App.css, а файл существует 3ms
+   × раскладка приложения > L2: в App.css есть .layout с display: flex, а боковая панель не сжимается до нуля 8ms
+     → expected '.layout { display: flex; gap: 16px; a…' to match /aside[^{]*\{[^}]*flex\s*:\s*0\s+0\s+\…/
+   ✓ раскладка приложения > L3: App.tsx оборачивает сайдбар и панель в элемент с классом layout 0ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 760ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 810ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  380ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1007ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  316ms
+ ✓ tests/sum.test.mjs (2 tests) 2ms
+ ✓ src/App.test.tsx (17 tests) 1146ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  315ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_layout.test.ts > раскладка приложения > L2: в App.css есть .layout с display: flex, а боковая панель не сжимается до нуля
+AssertionError: expected '.layout { display: flex; gap: 16px; a…' to match /aside[^{]*\{[^}]*flex\s*:\s*0\s+0\s+\…/
+
+- Expected: 
+/aside[^{]*\{[^}]*flex\s*:\s*0\s+0\s+\d+px/
+
++ Received: 
+".layout { display: flex; gap: 16px; align-items: flex-start; }
+.layout > aside { flex: 1 1 360px; max-height: 80vh; overflow: auto; }
+.layout > section { flex: 1 1 auto; min-width: 0; }
+"
+
+ ❯ tests/app_layout.test.ts:20:17
+     18|     const css = read('src/App.css');
+     19|     expect(css).toMatch(/\.layout\s*\{[^}]*display\s*:\s*flex/);
+     20|     expect(css).toMatch(/aside[^{]*\{[^}]*flex\s*:\s*0\s+0\s+\d+px/);
+       |                 ^
+     21|   });
+     22| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 17 passed (18)
+      Tests  1 failed | 247 passed (248)
+   Start at  04:56:54
+   Duration  3.56s (transform 801ms, setup 0ms, collect 3.56s, tests 4.20s, environment 7.88s, prepare 2.72s)
+

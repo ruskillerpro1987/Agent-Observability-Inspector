@@ -1,0 +1,1030 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 20ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 19ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 23ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 13ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 13ms
+ ✓ tests/smoke.test.ts (8 tests) 14ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 12ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ❯ src/components/session/SessionPane.test.tsx (7 tests | 1 failed) 447ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка  314ms
+   ✓ SessionPane: состояния > C2: загрузка: role="status" «Загрузка сессии…», подсказки и данных нет 18ms
+   ✓ SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар) 11ms
+   × SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями 29ms
+     → expected 'Сессия 6c8c9cd' to be 'Сессия 6c8c9cd8' // Object.is equality
+   ✓ SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает 14ms
+   ✓ SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой 26ms
+   ✓ SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования 33ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 10ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 958ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1158ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 1158ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  438ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ❯ src/App.test.tsx (17 tests | 6 failed) 7140ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  321ms
+   ✓ App: каркас и запуск > A2: при запуске список сессий запрашивается ровно один раз; get_system_status не вызывается никогда 135ms
+   ✓ App: каркас и запуск > A3: устаревших текстов шага 0.3 нет ни в одном состоянии 54ms
+   ✓ App: каркас и запуск > A4: пока список грузится: «Загрузка сессий…» в сайдбаре и подсказка в панели, alert нет 23ms
+   ✓ App: каркас и запуск > A5: ошибка списка: alert с текстом и кодом, панель по-прежнему с подсказкой 56ms
+   ✓ App: каркас и запуск > A6: пустой список: «Сессий не найдено» 45ms
+   ✓ App: каркас и запуск > A7: модуль App экспортирует только App и default (без остатков статус-экрана) 1ms
+   × App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве 1175ms
+     → Unable to find an element with the text: Сессия 4dddb7de. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   × App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз 1037ms
+     → Unable to find an element with the text: Сессия 4dddb7de. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      1
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      1
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   × App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI) 1043ms
+     → Unable to find an element with the text: Сессия aaaaaaaa. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    aaaaaaa
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      5
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    aaaaaaa
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      5
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   ✓ App: выбор сессии из списка > A11: ошибка загрузки сессии: alert с текстом и кодом в сайдбаре, в панели «Сессия не загружена.» 31ms
+   × App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя 1043ms
+     → Unable to find an element with the text: Сессия 6c8c9cd8. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      12
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      12
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+  </dl>
+</section>
+   × App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл» 1039ms
+     → Unable to find an element with the text: Сессия f00dcafe. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    f00dcaf
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      42
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    f00dcaf
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      42
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+   ✓ App: открытие произвольного .db > A14: отмена диалога ничего не запускает и ничего не показывает 23ms
+   ✓ App: открытие произвольного .db > A15: ошибка открытия: alert с кодом, панель «Сессия не загружена.», секции файла нет 25ms
+   ✓ App: открытие произвольного .db > A16: «Закрыть файл» возвращает панель к подсказке и убирает секцию 46ms
+   × App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии 1042ms
+     → Unable to find an element with the text: Сессия 4dddb7de. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A8: клик по корню: load_session_details с {sessionId, roots: null}, загрузка, затем данные в панели и «шагов:» в дереве
+TestingLibraryElementError: Unable to find an element with the text: Сессия 4dddb7de. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:161:26
+    159|       await Promise.resolve();
+    160|     });
+    161|     await within(pane()).findByText('Сессия ' + TOP.slice(0, 8));
+       |                          ^
+    162|     expect(within(pane()).getByText('Шагов', { selector: 'dt' }).nextE…
+    163|     expect(within(screen.getByRole('tree')).getAllByText(/шагов: 380/)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A9: повторный клик по уже выбранной сессии не вызывает загрузку второй раз
+TestingLibraryElementError: Unable to find an element with the text: Сессия 4dddb7de. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      1
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      1
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:172:26
+    170|     await screen.findByRole('tree');
+    171|     fireEvent.click(mainButton(TOP));
+    172|     await within(pane()).findByText('Сессия ' + TOP.slice(0, 8));
+       |                          ^
+    173|     fireEvent.click(mainButton(TOP));
+    174|     expect(calls('load_session_details')).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A10: быстрое переключение A -> B: поздний ответ A не затирает панель (Epoch Guard сквозь весь UI)
+TestingLibraryElementError: Unable to find an element with the text: Сессия aaaaaaaa. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    aaaaaaa
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      5
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    aaaaaaa
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-aaaaaaaa-0000-4000-8000-000000000001
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      5
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:193:26
+    191|       await Promise.resolve();
+    192|     });
+    193|     await within(pane()).findByText('Сессия aaaaaaaa');
+       |                          ^
+    194|     await act(async () => {
+    195|       dTop.resolve(details(TOP, 999));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/App.test.tsx > App: выбор сессии из списка > A12: вложенный субагент выбирается после раскрытия предка, панель показывает родителя
+TestingLibraryElementError: Unable to find an element with the text: Сессия 6c8c9cd8. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      12
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-6c8c9cd8-f549-4add-938c-9611919cb1f7
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      12
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+  </dl>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:228:26
+    226|     fireEvent.click(screen.getByRole('button', { name: 'Развернуть' })…
+    227|     fireEvent.click(mainButton(MID));
+    228|     await within(pane()).findByText('Сессия ' + MID.slice(0, 8));
+       |                          ^
+    229|     expect(within(pane()).getByText('Родительская сессия', { selector:…
+    230|     expect(LEAF_A).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A13: кнопка → диалог → open_session_db {path} → панель с данными и секция «Открытый файл»
+TestingLibraryElementError: Unable to find an element with the text: Сессия f00dcafe. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    f00dcaf
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      42
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    f00dcaf
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-f00dcafe-1111-4222-8333-444455556666
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      42
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:247:26
+    245|       await Promise.resolve();
+    246|     });
+    247|     await within(pane()).findByText('Сессия ' + FILE_ID.slice(0, 8));
+       |                          ^
+    248|     expect(calls('open_session_db')).toHaveLength(1);
+    249|     expect(calls('open_session_db')[0]).toEqual(['open_session_db', { …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/App.test.tsx > App: открытие произвольного .db > A17: после открытия файла выбор сессии из списка заменяет его: секции файла нет, данные выбранной сессии
+TestingLibraryElementError: Unable to find an element with the text: Сессия 4dddb7de. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    4dddb7d
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      traj-4dddb7de-e5f3-4ae6-8f09-385d50447ff2
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      380
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+</section>
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/App.test.tsx:326:26
+    324|     await screen.findByRole('region', { name: 'Открытый файл' });
+    325|     fireEvent.click(mainButton(TOP));
+    326|     await within(pane()).findByText('Сессия ' + TOP.slice(0, 8));
+       |                          ^
+    327|     expect(screen.queryByRole('region', { name: 'Открытый файл' })).to…
+    328|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями
+AssertionError: expected 'Сессия 6c8c9cd' to be 'Сессия 6c8c9cd8' // Object.is equality
+
+Expected: "Сессия 6c8c9cd8"
+Received: "Сессия 6c8c9cd"
+
+ ❯ src/components/session/SessionPane.test.tsx:73:75
+     71|     seed({ detailsStatus: 'success', details: details(), selectedId: I…
+     72|     render(<SessionPane />);
+     73|     expect(within(pane()).getByRole('heading', { level: 2 }).textConte…
+       |                                                                           ^
+     74|     expect(value('Идентификатор сессии')).toBe(ID);
+     75|     expect(value('Траектория')).toBe('traj-xyz');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed | 16 passed (18)
+      Tests  7 failed | 241 passed (248)
+   Start at  05:01:48
+   Duration  10.61s (transform 1.24s, setup 0ms, collect 4.75s, tests 11.01s, environment 11.48s, prepare 4.16s)
+
