@@ -1261,3 +1261,26 @@ AssertionError: expected 6 to be greater than or equal to 10
    Duration  5.16s (transform 1.07s, setup 0ms, collect 4.81s, tests 6.70s, environment 12.68s, prepare 3.21s)
 ```
 
+### RUN-1340 — TASK-verify
+- Время: 2026-10-28T10:21:28.037Z · длительность 1.2s
+- HEAD: `6725c62` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 9d3635a --solo`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1340.log` (sha256 8b5b5851e0b5e9c3)
+
+```text
+Задача 9d3635a..6725c62 · последний коммит с кодом 6f7eb45 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1339 на 6f7eb45: 317 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1339 на 6f7eb45: 317 passed, 0 failed
+✘ Мутации [src/components/session/SessionPane.tsx]: нет KILLED на 6f7eb45 (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/components/sidebar/SessionSidebar.tsx]: нет KILLED на 6f7eb45 (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/components/sidebar/SubagentTree.tsx]: нет KILLED на 6f7eb45 (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/components/stream/StepCard.tsx]: нет KILLED на 6f7eb45 (есть мутации на других коммитах — код менялся после них)
+✔ Мутации [src/components/stream/StepStream.tsx]: MUT-008, MUT-009 KILLED на 6f7eb45
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на 6f7eb45 или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 44
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK NOT DONE (4)
+```
+
