@@ -1,0 +1,40 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/sidebar/SessionSidebar.layout.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests | 1 failed) 161ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L1: имя файла, короткий id и «шагов: N» лежат в трёх разных блоках (p/div), а не подряд в одной строке 114ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L2: порядок в секции: имя, id, шаги, затем кнопка «Закрыть файл» 8ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L3: без деталей блока «шагов» нет вовсе (пустого абзаца не остаётся) 6ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L4: кнопка «Закрыть файл» по-прежнему вызывает clearSelection 16ms
+   × SubagentTree: отступы по глубине > L5: отступ слева = 16px на уровень вложенности (корень 0, потомок 16, правнук 32) 16ms
+     → expected '8px' to be '16px' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.layout.test.tsx > SubagentTree: отступы по глубине > L5: отступ слева = 16px на уровень вложенности (корень 0, потомок 16, правнук 32)
+AssertionError: expected '8px' to be '16px' // Object.is equality
+
+Expected: "16px"
+Received: "8px"
+
+ ❯ src/components/sidebar/SessionSidebar.layout.test.tsx:94:60
+     92|     byLevel(1).forEach((li) => expect(li.style.marginLeft).toBe('0px')…
+     93|     expect(byLevel(2).length).toBe(1);
+     94|     byLevel(2).forEach((li) => expect(li.style.marginLeft).toBe('16px'…
+       |                                                            ^
+     95|     expect(byLevel(3).length).toBe(2);
+     96|     byLevel(3).forEach((li) => expect(li.style.marginLeft).toBe('32px'…
+ ❯ src/components/sidebar/SessionSidebar.layout.test.tsx:94:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  10:26:12
+   Duration  1.58s (transform 75ms, setup 0ms, collect 227ms, tests 161ms, environment 798ms, prepare 131ms)
+

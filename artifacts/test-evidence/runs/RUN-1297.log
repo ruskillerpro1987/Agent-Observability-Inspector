@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 287ms
+
+ Test Files  1 passed (1)
+      Tests  38 passed (38)
+   Start at  10:20:06
+   Duration  1.67s (transform 68ms, setup 0ms, collect 212ms, tests 287ms, environment 823ms, prepare 112ms)
+

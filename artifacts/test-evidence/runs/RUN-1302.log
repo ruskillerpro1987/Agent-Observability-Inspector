@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 232ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 424ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 436ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 541ms
+
+ Test Files  4 passed (4)
+      Tests  90 passed (90)
+   Start at  10:21:33
+   Duration  2.24s (transform 264ms, setup 0ms, collect 1.24s, tests 1.63s, environment 4.04s, prepare 535ms)
+

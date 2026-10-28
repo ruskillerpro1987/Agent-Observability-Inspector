@@ -1,0 +1,43 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/sidebar/SessionSidebar.layout.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests | 1 failed) 151ms
+   × SessionSidebar: секция «Открытый файл» не слипается > L1: имя файла, короткий id и «шагов: N» лежат в трёх разных блоках (p/div), а не подряд в одной строке 111ms
+     → expected false to be true // Object.is equality
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L2: порядок в секции: имя, id, шаги, затем кнопка «Закрыть файл» 8ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L3: без деталей блока «шагов» нет вовсе (пустого абзаца не остаётся) 6ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L4: кнопка «Закрыть файл» по-прежнему вызывает clearSelection 15ms
+   ✓ SubagentTree: отступы по глубине > L5: отступ слева = 16px на уровень вложенности (корень 0, потомок 16, правнук 32) 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.layout.test.tsx > SessionSidebar: секция «Открытый файл» не слипается > L1: имя файла, короткий id и «шагов: N» лежат в трёх разных блоках (p/div), а не подряд в одной строке
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/components/sidebar/SessionSidebar.layout.test.tsx:51:35
+     49|       expect(b).not.toBeNull();
+     50|       expect(b).not.toBe(section);
+     51|       expect(section.contains(b)).toBe(true);
+       |                                   ^
+     52|     });
+     53|     expect(new Set(blocks).size).toBe(3);
+ ❯ src/components/sidebar/SessionSidebar.layout.test.tsx:48:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  10:26:48
+   Duration  1.54s (transform 75ms, setup 0ms, collect 222ms, tests 151ms, environment 839ms, prepare 113ms)
+

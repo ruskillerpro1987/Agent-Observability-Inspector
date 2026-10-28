@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-27.
+> **Дата обновления:** 2026-10-28.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -251,6 +251,16 @@
   - Счётчики на коммите `560e07e`: Vitest 248 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1234`); `npx tsc --noEmit` (`RUN-1235`), `npm run build` (`RUN-1236`), `cargo test` (`RUN-1237`), `cargo clippy --all-targets -D warnings` (`RUN-1238`), `cargo fmt --check` (`RUN-1239`) — все exit 0.
   - Мутационный аудит на коммите `560e07e`: 24 мутации `MUT-019`–`MUT-042` — все `KILLED` (`App.tsx`: `MUT-019`–`MUT-024`; `SessionPane.tsx`: `MUT-025`–`MUT-040`; `App.css`: `MUT-041`, `MUT-042`). Ранее `MUT-001`–`MUT-018` (те же мутации до коммита) — `KILLED`, но не на `560e07e`.
   - Приёмка: `node scripts/verify_task.mjs --base 58cc7e5 --solo` (`RUN-1295`, `TASK DONE`, роли не разделены). Ожидает приёмки верификатором.
+- **Шаг 2.3**: Лента шагов `StepStream` с виртуализацией, карточки шагов `StepCard` и правки сайдбара (`package.json`, `package-lock.json`, `src/components/stream/StepCard.tsx`, `src/components/stream/StepStream.tsx`, `src/components/session/SessionPane.tsx`, `src/components/sidebar/SessionSidebar.tsx`, `src/components/sidebar/SubagentTree.tsx`):
+  - Подключена библиотека виртуализации `@tanstack/react-virtual` (v3.13.19 в `dependencies`).
+  - Реализован компонент `StepCard`: `<article aria-label="Шаг {idx}">`, заголовок `<header><strong>Шаг {idx}</strong> · {тип} · <span>Статус: {статус}</span></header>`, секция «Промпт» (`user_prompt !== null`, включая пустую строку), секция «Ответ модели» (`final_response !== null`), вызовы инструментов (секции «Вызов инструмента» с именем, call_id, «Без аргументов» или `<dl>` пар ключ-значение без усечения аргументов), результат вызова (`tool_result !== null`, секция «Результат вызова» с именем, call_id, статусом результата, кодом выхода, диапазоном строк `file_range` и усечением текста до 300 символов при превышении с пометкой `Показано 300 из N символов`), без показа `thoughts` в карточке.
+  - Реализован компонент `StepStream`: виртуализация через `useVirtualizer` (`@tanstack/react-virtual`, `estimateSize: 160`, `overscan: 5`, `getItemKey: steps[i].idx`), ранний возврат `<p>В сессии нет шагов</p>` при пустом массиве после вызова хука, контейнер `<div role="list" aria-label="Лента шагов">` со скроллом и высотой `70vh`, элементы `<div role="listitem" data-index={index}>`.
+  - В `SessionPane.tsx` подключена лента `<StepStream key={details.cascade_id} steps={details.steps} />` после `</dl>` в ветке `success`.
+  - В `SessionSidebar.tsx` секция «Открытый файл» разделена на 3 отдельных абзаца `<p><span>...</span></p>` для имени, 8-значного id и счётчика шагов.
+  - В `SubagentTree.tsx` к каждому `<li role="treeitem">` добавлен отступ `style={{ marginLeft: `${node.depth * 16}px` }}`.
+  - Счётчики на коммите `511bf43`: Vitest 317 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1330`); Rust `cargo test` 196 passed, 0 failed (`RUN-1306`); `npx tsc --noEmit` (`RUN-1303`, exit 0); `npm run build` (`RUN-1308`, exit 0).
+  - Мутационный аудит на коммите `511bf43`: 6 мутаций убиты тестами (`MUT-001`, `MUT-002`, `MUT-004`, `MUT-005`, `MUT-006`, `MUT-007` — `KILLED`; исследовательская `MUT-003` — `SURVIVED`, зафиксировала дефолтный `overscan: 1` в `@tanstack/react-virtual`).
+  - Статус: ожидает приёмки верификатором.
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -287,3 +297,4 @@
 14. **Шаг 2.2-B1**: Открытие произвольного .db-файла (Rust бэкенд, `open_session_db_from_path`, tauri-команда `open_session_db`). Принят (код `d16ce05`, 196 Rust (`RUN-1048`, `RUN-1055`) + 172 Vitest (`RUN-1053`, `RUN-1092`), 11 мутаций MUT-001–MUT-005, MUT-007–MUT-012 KILLED, verify_task `RUN-1093` TASK DONE; верификатор: 14 тестов open_db_test.rs прошли на коде агента, 196 Rust, 16 независимых мутаций убиты).
 15. **Шаг 2.2-B2**: Диалог выбора `.db`, стор открытого файла, кнопка и секция открытого файла в сайдбаре (`src/services/ipcClient.ts`, `src/store/useSessionStore.ts`, `src/components/sidebar/SessionSidebar.tsx`, `src-tauri/capabilities/default.json`). Принят на коммите `3c52f5c` (свидетельства `artifacts/test-evidence/UNIT_RESULTS.md`, 229 Vitest (`RUN-1102`, `RUN-1143`) + 196 Rust (`RUN-1104`), 12 мутаций `MUT-001`–`MUT-012` `KILLED`, `verify_task` `RUN-1144` `TASK DONE`; верификатор: 57 тестов (ipcClient/store/sidebar/dialog_setup) прошли на коде агента, 18 независимых мутаций сайдбара, 17 убиты сразу, 1 убита после усиления B4/B5).
 16. **Шаг 2.2-C**: Подключение `SessionSidebar` и панели выбранной сессии `SessionPane` в `App`; экран статуса Шага 0.3 (Loading/Empty/ErrorBanner, вызов `get_system_status` из UI) заменён (`src/App.tsx`, `src/App.css`, `src/components/session/SessionPane.tsx`). Принят (код `560e07e`, 248 Vitest (`RUN-1234`) + `cargo test` (`RUN-1237`), 24 мутации `MUT-019`–`MUT-042` `KILLED`, `verify_task` `RUN-1295` `TASK DONE`; верификатор: 29 тестов (App, SessionPane, ipcClient.status, app_layout) прошли на коде агента, 26 независимых мутаций (24 убиты, 2 эквивалентные) + 5 мутаций раскладки убиты).
+17. **Шаг 2.3**: Лента шагов `StepStream` с виртуализацией (@tanstack/react-virtual), карточки `StepCard`, отступы дерева и раскладка секции «Открытый файл». Реализован (код `511bf43`, 317 Vitest + 196 Rust тестов, 6 мутаций KILLED, статус: ожидает приёмки верификатором).
