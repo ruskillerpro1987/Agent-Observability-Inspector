@@ -1,7 +1,8 @@
 import React from 'react';
 import type { DecodedStep, StepType } from '../../types/domain';
+import { formatArgument, PRE_MAX_HEIGHT, RESULT_PREVIEW_LIMIT } from './stepFormat';
 
-export const RESULT_PREVIEW_LIMIT = 300;
+export { RESULT_PREVIEW_LIMIT };
 
 export function stepTypeLabel(step_type: StepType): string {
   if (typeof step_type === 'string') {
@@ -35,9 +36,23 @@ export function statusLabel(status: number): string {
   }
 }
 
+const PRE_STYLE: React.CSSProperties = {
+  whiteSpace: 'pre-wrap',
+  overflowWrap: 'anywhere',
+  maxHeight: PRE_MAX_HEIGHT,
+  overflow: 'auto',
+  margin: 0,
+};
+
+const CARD_STYLE: React.CSSProperties = {
+  border: '1px solid #bbb', borderRadius: 4,
+  padding: 8,
+  boxSizing: 'border-box',
+};
+
 export function StepCard({ step }: { step: DecodedStep }): React.JSX.Element {
   return (
-    <article aria-label={`Шаг ${step.idx}`}>
+    <article aria-label={`Шаг ${step.idx}`} style={CARD_STYLE}>
       <header>
         <strong>Шаг {step.idx}</strong> · {stepTypeLabel(step.step_type)} ·{' '}
         <span>Статус: {statusLabel(step.status)}</span>
@@ -45,13 +60,13 @@ export function StepCard({ step }: { step: DecodedStep }): React.JSX.Element {
 
       {step.user_prompt !== null && (
         <section aria-label="Промпт">
-          <pre>{step.user_prompt}</pre>
+          <pre style={PRE_STYLE}>{step.user_prompt}</pre>
         </section>
       )}
 
       {step.final_response !== null && (
         <section aria-label="Ответ модели">
-          <pre>{step.final_response}</pre>
+          <pre style={PRE_STYLE}>{step.final_response}</pre>
         </section>
       )}
 
@@ -75,8 +90,8 @@ export function StepCard({ step }: { step: DecodedStep }): React.JSX.Element {
                   <React.Fragment key={k}>
                     <dt>{k}</dt>
                     <dd>
-                      <pre>
-                        {typeof v === 'string' ? v : JSON.stringify(v, null, 2)}
+                      <pre style={PRE_STYLE}>
+                        {formatArgument(v)}
                       </pre>
                     </dd>
                   </React.Fragment>
@@ -105,7 +120,7 @@ export function StepCard({ step }: { step: DecodedStep }): React.JSX.Element {
               </span>
             </p>
           )}
-          <pre>
+          <pre style={PRE_STYLE}>
             {step.tool_result.text.length > RESULT_PREVIEW_LIMIT
               ? step.tool_result.text.slice(0, RESULT_PREVIEW_LIMIT)
               : step.tool_result.text}

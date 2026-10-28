@@ -2,8 +2,8 @@ import React, { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { DecodedStep } from '../../types/domain';
 import { StepCard } from './StepCard';
+import { estimateStepHeight } from './estimateStepHeight';
 
-export const ESTIMATED_CARD_HEIGHT = 160;
 export const OVERSCAN = 5;
 
 export interface StepStreamProps {
@@ -16,7 +16,7 @@ export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
   const virtualizer = useVirtualizer({
     count: steps.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: () => ESTIMATED_CARD_HEIGHT,
+    estimateSize: (index) => estimateStepHeight(steps[index]),
     overscan: OVERSCAN,
     getItemKey: (index: number) => steps[index].idx,
   });
@@ -51,6 +51,8 @@ export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
               left: 0,
               width: '100%',
               transform: `translateY(${virtualItem.start}px)`,
+              boxSizing: 'border-box',
+              paddingBottom: 8,
             }}
           >
             <StepCard step={steps[virtualItem.index]} />
