@@ -1,6 +1,7 @@
 import React from 'react';
 import { useSessionStore } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
+import { StepStream } from '../stream/StepStream';
 
 function parentLabel(details: SessionDetails): string {
   if (details.parent_cascade_id === null) {
@@ -36,6 +37,7 @@ export function SessionPane(): React.JSX.Element {
             <dt>Родительская сессия</dt>
             <dd>{parentLabel(details)}</dd>
           </dl>
+          <StepStream key={details.cascade_id} steps={details.steps} />
         </>
       )}
     </section>

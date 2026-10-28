@@ -109,12 +109,18 @@ export function SessionSidebar(): React.JSX.Element {
 
       {openedFile && (
         <section aria-label="Открытый файл">
-          <span title={openedFile.path}>{openedFileName}</span>
-          <span>{openedFile.cascadeId.slice(0, 8)}</span>
+          <p>
+            <span title={openedFile.path}>{openedFileName}</span>
+          </p>
+          <p>
+            <span>{openedFile.cascadeId.slice(0, 8)}</span>
+          </p>
           {detailsStatus === 'success' &&
             details !== null &&
             details.cascade_id === openedFile.cascadeId && (
-              <span>шагов: {details.step_count}</span>
+              <p>
+                <span>шагов: {details.step_count}</span>
+              </p>
             )}
           <button
             type="button"

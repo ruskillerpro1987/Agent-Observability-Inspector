@@ -96,6 +96,7 @@ export function SubagentTree({
             aria-level={node.depth + 1}
             aria-selected={isSelected ? 'true' : 'false'}
             aria-expanded={hasChildren ? (isExpanded ? 'true' : 'false') : undefined}
+            style={{ marginLeft: `${node.depth * 16}px` }}
           >
             {hasChildren && (
               <button
