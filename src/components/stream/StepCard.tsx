@@ -1,6 +1,7 @@
 import React from 'react';
 import type { DecodedStep, StepType } from '../../types/domain';
 import { formatArgument, PRE_MAX_HEIGHT, RESULT_PREVIEW_LIMIT } from './stepFormat';
+import './StepCard.css';
 
 export { RESULT_PREVIEW_LIMIT };
 
@@ -52,7 +53,7 @@ const CARD_STYLE: React.CSSProperties = {
 
 export function StepCard({ step }: { step: DecodedStep }): React.JSX.Element {
   return (
-    <article aria-label={`Шаг ${step.idx}`} style={CARD_STYLE}>
+    <article className="step-card" aria-label={`Шаг ${step.idx}`} style={CARD_STYLE}>
       <header>
         <strong>Шаг {step.idx}</strong> · {stepTypeLabel(step.step_type)} ·{' '}
         <span>Статус: {statusLabel(step.status)}</span>

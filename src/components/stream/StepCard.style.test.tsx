@@ -36,6 +36,11 @@ describe('StepCard: стили', () => {
     expect(a.style.boxSizing).toBe('border-box');
   });
 
+  it('Y2b: корневой элемент карточки имеет класс step-card', () => {
+    render(<StepCard step={realStep(0)} />);
+    expect(screen.getByRole('article', { name: 'Шаг 0' }).classList.contains('step-card')).toBe(true);
+  });
+
   it('Y3: промпт и ответ (user_prompt/final_response) тоже в ограниченных pre', () => {
     render(<StepCard step={{ ...realStep(0), user_prompt: 'x\n'.repeat(500), final_response: 'y\n'.repeat(500) }} />);
     const pres = Array.from(screen.getByRole('article').querySelectorAll('pre'));
