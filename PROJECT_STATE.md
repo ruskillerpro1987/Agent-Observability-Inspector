@@ -280,7 +280,7 @@
   - Мутационный аудит на коммите `ab3a1c7`: 10 мутаций `MUT-011`–`MUT-020` — все `KILLED` (`StepCard.css`: `MUT-011`–`MUT-014`; `StepCard.tsx`: `MUT-015`, `MUT-016`; `estimateStepHeight.ts`: `MUT-017`–`MUT-020`).
   - Статус: принят верификатором (код ab3a1c7, evidence 6eac36a; verify_task RUN-1433 TASK DONE).
 - **Шаг 2.4-A**: ANSI-парсер и стриппер для вкладки «терминал» инспектора (чистая функция без UI, `src/components/inspector/ansi.ts`, `tests/ansi.test.ts`):
-  - Статус: шаг 2.4-A «ожидает приёмки верификатором».
+  - Статус: принят верификатором (код 66ae973, evidence c9d471a; verify_task RUN-1572 TASK DONE).
   - Первичный код-коммит: `835f71b`.
   - Доработка по замечанию верификатора: код-коммит `66ae973`. Дефект: битая CSI-последовательность отбрасывала весь оставшийся вывод. В `parseAnsi` исправлена ветка `!isFinal`: при `j < len` (встретился символ вне 0x20–0x7e до финального байта) начало CSI отбрасывается, `i = j`, `textStart = i`, текст сохраняется; при `j >= len` (оборванная в самом конце входа CSI) последовательность отбрасывается.
   - Реализованы интерфейсы `AnsiStyle` (`{fg, bg, bold, italic, underline}`), `AnsiSpan` (`AnsiStyle & {text}`), чистые функции `parseAnsi(input)` и `stripAnsi(input)` без UI и без новых зависимостей.
@@ -331,4 +331,4 @@
 17. **Шаг 2.3**: Лента шагов `StepStream` с виртуализацией (@tanstack/react-virtual), карточки `StepCard`, отступы дерева и раскладка секции «Открытый файл». Принят верификатором (код 511bf43, усиление теста 6f7eb45, evidence 1747a09; verify_task RUN-1357 TASK DONE).
 18. **Шаг 2.3-D**: Исправление «прыгающего» скроллбара ленты шагов (оценка высоты карточек) + оформление карточек (`stepFormat.ts`, `estimateStepHeight.ts`, `StepCard.tsx`, `StepStream.tsx`). Принят верификатором (код 1f1605f, evidence ab93916; verify_task RUN-1396 TASK DONE).
 19. **Шаг 2.3-E**: Калибровка оценки высоты карточек ленты по измерениям в Chromium (`StepCard.css`, `StepCard.tsx`, `estimateStepHeight.ts`). Принят верификатором (код ab3a1c7, evidence 6eac36a; verify_task RUN-1433 TASK DONE).
-20. **Шаг 2.4-A**: ANSI-парсер для вкладки «терминал» инспектора (чистая функция без UI, `src/components/inspector/ansi.ts`, `tests/ansi.test.ts`). Ожидает приёмки верификатором (код `835f71b`, 389 Vitest passed, 16 мутаций `MUT-001`–`MUT-016` KILLED, verify_task `RUN-1547` TASK DONE).
+20. **Шаг 2.4-A**: ANSI-парсер для вкладки «терминал» инспектора (чистая функция без UI, `src/components/inspector/ansi.ts`, `tests/ansi.test.ts`). Принят верификатором (код 66ae973, evidence c9d471a; verify_task RUN-1572 TASK DONE).
