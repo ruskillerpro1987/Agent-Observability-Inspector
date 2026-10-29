@@ -1,0 +1,109 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/themes.test.ts (31 tests | 5 failed) 28ms
+   × contrastRatio (WCAG 2.x) > чёрный на белом = 21 6ms
+     → expected 19 to be close to 21, received difference is 2, but expected 0.000005
+   ✓ contrastRatio (WCAG 2.x) > одинаковые цвета = 1 0ms
+   ✓ contrastRatio (WCAG 2.x) > не зависит от порядка аргументов 0ms
+   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 1ms
+     → expected 4.397588370769078 to be close to 4.4778, received difference is 0.08021162923092184, but expected 0.0005
+   × contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 1ms
+     → expected 3.617669459253618 to be close to 3.9985, received difference is 0.3808305407463819, but expected 0.0005
+   × contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов) 1ms
+     → expected 13.304 to be close to 15.3, received difference is 1.9960000000000004, but expected 0.05
+   ✓ contrastRatio (WCAG 2.x) > известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов) 0ms
+   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 0ms
+     → expected 1.0273174285193953 to be close to 1.0304, received difference is 0.0030825714806046456, but expected 0.00005
+   ✓ contrastRatio (WCAG 2.x) > регистр hex не важен 0ms
+   ✓ contrastRatio (WCAG 2.x) > некорректный цвет → ошибка (Fail Loudly) 1ms
+   ✓ resolveTheme > явный выбор не зависит от системы 0ms
+   ✓ resolveTheme > system следует за системой 0ms
+   ✓ cssVarName > kebab-case с префиксом --aoi- 0ms
+   ✓ cssVarName > имена переменных уникальны 0ms
+   ✓ токены тем > набор ключей ровно такой 1ms
+   ✓ токены тем > все значения — #rrggbb строчными 1ms
+   ✓ токены тем > тёмная тема темнее светлой, без чистого чёрного 0ms
+   ✓ токены тем > поверхности внутри темы различимы (3 разных значения) 0ms
+   ✓ токены тем > граница видна на поверхностях (контраст ≥ 1.2) 0ms
+   ✓ токены тем > основной текст: контраст ≥ 7 на всех поверхностях 0ms
+   ✓ токены тем > второстепенный текст: контраст ≥ 4.5, но мягче основного 0ms
+   ✓ токены тем > текст на акцентной заливке: ≥ 4.5 0ms
+   ✓ токены тем > цвета статусов читаемы как текст: ≥ 4.5 на всех поверхностях 1ms
+   ✓ токены тем > кольцо фокуса: ≥ 3 на всех поверхностях 0ms
+   ✓ токены тем > статусы ok / error / cancelled различаются между собой в каждой теме 0ms
+   ✓ токены тем > темы различаются: bg, bgPanel, text, border не совпадают 0ms
+   ✓ applyTheme > ставит data-theme и все 12 переменных, значения = токены 7ms
+   ✓ applyTheme > color-scheme совпадает с темой 1ms
+   ✓ applyTheme > повторное применение полностью заменяет значения 1ms
+   ✓ applyTheme > не трогает чужие inline-стили 2ms
+   ✓ applyTheme > работает на documentElement 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > чёрный на белом = 21
+AssertionError: expected 19 to be close to 21, received difference is 2, but expected 0.000005
+ ❯ tests/themes.test.ts:17:49
+     15| describe('contrastRatio (WCAG 2.x)', () => {
+     16|   it('чёрный на белом = 21', () => {
+     17|     expect(contrastRatio('#000000', '#ffffff')).toBeCloseTo(21, 5);
+       |                                                 ^
+     18|   });
+     19|   it('одинаковые цвета = 1', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48
+AssertionError: expected 4.397588370769078 to be close to 4.4778, received difference is 0.08021162923092184, but expected 0.0005
+ ❯ tests/themes.test.ts:26:49
+     24|   });
+     25|   it('известное значение: #777777 на белом ≈ 4.48', () => {
+     26|     expect(contrastRatio('#777777', '#ffffff')).toBeCloseTo(4.4778, 3);
+       |                                                 ^
+     27|   });
+     28|   it('известное значение: #ff0000 на белом ≈ 4.0', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0
+AssertionError: expected 3.617669459253618 to be close to 3.9985, received difference is 0.3808305407463819, but expected 0.0005
+ ❯ tests/themes.test.ts:29:49
+     27|   });
+     28|   it('известное значение: #ff0000 на белом ≈ 4.0', () => {
+     29|     expect(contrastRatio('#ff0000', '#ffffff')).toBeCloseTo(3.9985, 3);
+       |                                                 ^
+     30|   });
+     31|   it('известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса канал…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов)
+AssertionError: expected 13.304 to be close to 15.3, received difference is 1.9960000000000004, but expected 0.05
+ ❯ tests/themes.test.ts:32:49
+     30|   });
+     31|   it('известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса канал…
+     32|     expect(contrastRatio('#00ff00', '#000000')).toBeCloseTo(15.3, 1);
+       |                                                 ^
+     33|   });
+     34|   it('известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
+AssertionError: expected 1.0273174285193953 to be close to 1.0304, received difference is 0.0030825714806046456, but expected 0.00005
+ ❯ tests/themes.test.ts:38:49
+     36|   });
+     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
+     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
+       |                                                 ^
+     39|   });
+     40|   it('регистр hex не важен', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 26 passed (31)
+   Start at  17:05:02
+   Duration  1.24s (transform 41ms, setup 0ms, collect 41ms, tests 28ms, environment 825ms, prepare 131ms)
+

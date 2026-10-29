@@ -1,0 +1,57 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/themes.test.ts (31 tests | 1 failed) 23ms
+   ✓ contrastRatio (WCAG 2.x) > чёрный на белом = 21 1ms
+   ✓ contrastRatio (WCAG 2.x) > одинаковые цвета = 1 0ms
+   ✓ contrastRatio (WCAG 2.x) > не зависит от порядка аргументов 0ms
+   ✓ contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 0ms
+   ✓ contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 0ms
+   ✓ contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов) 0ms
+   ✓ contrastRatio (WCAG 2.x) > известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов) 0ms
+   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 4ms
+     → expected 1.0346662493535774 to be close to 1.0304, received difference is 0.004266249353577445, but expected 0.00005
+   ✓ contrastRatio (WCAG 2.x) > регистр hex не важен 0ms
+   ✓ contrastRatio (WCAG 2.x) > некорректный цвет → ошибка (Fail Loudly) 1ms
+   ✓ resolveTheme > явный выбор не зависит от системы 0ms
+   ✓ resolveTheme > system следует за системой 0ms
+   ✓ cssVarName > kebab-case с префиксом --aoi- 0ms
+   ✓ cssVarName > имена переменных уникальны 0ms
+   ✓ токены тем > набор ключей ровно такой 1ms
+   ✓ токены тем > все значения — #rrggbb строчными 1ms
+   ✓ токены тем > тёмная тема темнее светлой, без чистого чёрного 0ms
+   ✓ токены тем > поверхности внутри темы различимы (3 разных значения) 0ms
+   ✓ токены тем > граница видна на поверхностях (контраст ≥ 1.2) 0ms
+   ✓ токены тем > основной текст: контраст ≥ 7 на всех поверхностях 0ms
+   ✓ токены тем > второстепенный текст: контраст ≥ 4.5, но мягче основного 0ms
+   ✓ токены тем > текст на акцентной заливке: ≥ 4.5 0ms
+   ✓ токены тем > цвета статусов читаемы как текст: ≥ 4.5 на всех поверхностях 0ms
+   ✓ токены тем > кольцо фокуса: ≥ 3 на всех поверхностях 0ms
+   ✓ токены тем > статусы ok / error / cancelled различаются между собой в каждой теме 0ms
+   ✓ токены тем > темы различаются: bg, bgPanel, text, border не совпадают 0ms
+   ✓ applyTheme > ставит data-theme и все 12 переменных, значения = токены 7ms
+   ✓ applyTheme > color-scheme совпадает с темой 1ms
+   ✓ applyTheme > повторное применение полностью заменяет значения 1ms
+   ✓ applyTheme > не трогает чужие inline-стили 1ms
+   ✓ applyTheme > работает на documentElement 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
+AssertionError: expected 1.0346662493535774 to be close to 1.0304, received difference is 0.004266249353577445, but expected 0.00005
+ ❯ tests/themes.test.ts:38:49
+     36|   });
+     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
+     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
+       |                                                 ^
+     39|   });
+     40|   it('регистр hex не важен', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 30 passed (31)
+   Start at  17:05:26
+   Duration  1.25s (transform 40ms, setup 0ms, collect 40ms, tests 23ms, environment 838ms, prepare 137ms)
+

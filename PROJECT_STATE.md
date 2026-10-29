@@ -292,6 +292,13 @@
   - Счётчики тестов на коммите `66ae973`: Vitest 392 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1555`, `RUN-1570`); `npx tsc --noEmit` (`RUN-1556`, exit 0); `npm run build` (`RUN-1557`, exit 0). Ранее на `835f71b`: 389 passed (`RUN-1495`, `RUN-1546`).
   - Мутационный аудит: 16 мутаций `MUT-001`–`MUT-016` на `835f71b` (KILLED); 4 мутации доработки `MUT-017`–`MUT-020` на коммите `66ae973` — все 4 `KILLED` (`MUT-017` граница 0x7e/0x7f, `MUT-018` граница 0x40, `MUT-019` сохранение текста после битой CSI, `MUT-020` смещение `i = j` на `j+1`).
   - Приёмка: `node scripts/evidence.mjs --label "TASK verify" -- "node scripts/verify_task.mjs --base 304a9ca --solo"` (`RUN-1571`, `TASK DONE`, роли не разделены).
+- **Шаг 2.5-A**: Темы оформления (токены, WCAG-контраст) и хранилище раскладки (`src/theme/themes.ts`, `src/store/useLayoutStore.ts`, `tests/themes.test.ts`, `tests/useLayoutStore.test.ts`):
+  - **Статус:** ожидает приёмки верификатором (код-коммит `6068fbd`).
+  - Реализован модуль тем `themes.ts` (12 токенов TOKEN_KEYS, палитры light/dark, `resolveTheme`, расчет контраста `contrastRatio` по WCAG 2.x с валидацией `#rrggbb`, `cssVarName`, `applyTheme` с `color-scheme` и dataset.theme без изменения сторонних inline-стилей).
+  - Реализован Zustand-стор `useLayoutStore.ts` (`LAYOUT_STORAGE_KEY = 'aoi.layout.v1'`, границы LEFT 200/320/600, RIGHT 240/360/700, поля `theme`, `leftCollapsed`, `rightCollapsed`, `leftWidth`, `rightWidth`, действия `setTheme`, `toggleLeft`, `toggleRight`, `setLeftWidth`, `setRightWidth`, `reset`; зажим и округление ширин, защита от NaN/±Infinity; персистентность ровно 5 полей в localStorage; безопасная обработка исключений getItem/setItem и битого JSON; чистый импорт без записей в хранилище).
+  - Тесты верификатора: `tests/themes.test.ts` (31 тест), `tests/useLayoutStore.test.ts` (24 теста). SHA-256 проверены.
+  - Счётчики тестов на коммите `6068fbd`: Vitest 447 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1638`); `npx tsc --noEmit` exit 0; `npm run build` exit 0.
+  - Мутационный аудит на коммите `6068fbd`: 18 мутаций `MUT-021`–`MUT-038` — все `KILLED` (`themes.ts`: `MUT-021`–`MUT-027`; `useLayoutStore.ts`: `MUT-028`–`MUT-038`).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -332,3 +339,4 @@
 18. **Шаг 2.3-D**: Исправление «прыгающего» скроллбара ленты шагов (оценка высоты карточек) + оформление карточек (`stepFormat.ts`, `estimateStepHeight.ts`, `StepCard.tsx`, `StepStream.tsx`). Принят верификатором (код 1f1605f, evidence ab93916; verify_task RUN-1396 TASK DONE).
 19. **Шаг 2.3-E**: Калибровка оценки высоты карточек ленты по измерениям в Chromium (`StepCard.css`, `StepCard.tsx`, `estimateStepHeight.ts`). Принят верификатором (код ab3a1c7, evidence 6eac36a; verify_task RUN-1433 TASK DONE).
 20. **Шаг 2.4-A**: ANSI-парсер для вкладки «терминал» инспектора (чистая функция без UI, `src/components/inspector/ansi.ts`, `tests/ansi.test.ts`). Принят верификатором (код 66ae973, evidence c9d471a; verify_task RUN-1572 TASK DONE).
+21. **Шаг 2.5-A**: Темы (токены, контраст) и хранилище раскладки (`src/theme/themes.ts`, `src/store/useLayoutStore.ts`, `tests/themes.test.ts`, `tests/useLayoutStore.test.ts`). Реализован на коммите `6068fbd`, ожидает приёмки верификатором.

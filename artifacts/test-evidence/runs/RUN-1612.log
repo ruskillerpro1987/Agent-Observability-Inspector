@@ -1,0 +1,101 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/useLayoutStore.test.ts (24 tests | 3 failed) 91ms
+   × константы > ключ хранилища и границы ширин 25ms
+     → expected [ 240, 360, 699 ] to deeply equal [ 240, 360, 700 ]
+   ✓ значения по умолчанию > пустое хранилище → defaults 2ms
+   ✓ значения по умолчанию > импорт модуля ничего не пишет в хранилище 2ms
+   ✓ действия > setTheme 2ms
+   ✓ действия > toggleLeft / toggleRight независимы и обратимы 2ms
+   ✓ действия > setLeftWidth: значение в диапазоне сохраняется, округляется до целого 2ms
+   ✓ действия > setLeftWidth: границы 200..600 включительно, за границей — зажим 2ms
+   × действия > setRightWidth: границы 240..700 включительно, за границей — зажим 2ms
+     → expected 699 to be 700 // Object.is equality
+   ✓ действия > ширины левой и правой панелей независимы 2ms
+   ✓ действия > NaN и ±Infinity игнорируются (состояние и хранилище не меняются) 2ms
+   ✓ действия > схлопывание не меняет ширину (после разворота ширина прежняя) 1ms
+   ✓ действия > reset возвращает defaults и перезаписывает хранилище 1ms
+   ✓ сохранение > каждое действие пишет в localStorage ровно 5 полей 2ms
+   ✓ сохранение > в хранилище попадает уже зажатое значение 1ms
+   ✓ сохранение > сохранённое состояние восстанавливается после перезагрузки модуля 1ms
+   ✓ сохранение > цикл: действие → «перезапуск» → то же состояние 3ms
+   ✓ устойчивость к плохим данным > битый JSON → defaults, без исключения 1ms
+   ✓ устойчивость к плохим данным > не объект (null, число, массив, строка) → defaults 17ms
+   ✓ устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 2ms
+   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 3ms
+   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
+     → expected 699 to be 700 // Object.is equality
+   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 2ms
+   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 6ms
+   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/useLayoutStore.test.ts > константы > ключ хранилища и границы ширин
+AssertionError: expected [ 240, 360, 699 ] to deeply equal [ 240, 360, 700 ]
+
+- Expected
++ Received
+
+  [
+    240,
+    360,
+-   700,
++   699,
+  ]
+
+ ❯ tests/useLayoutStore.test.ts:21:57
+     19|     expect(m.LAYOUT_STORAGE_KEY).toBe(KEY);
+     20|     expect([m.LEFT_MIN, m.LEFT_DEFAULT, m.LEFT_MAX]).toEqual([200, 320…
+     21|     expect([m.RIGHT_MIN, m.RIGHT_DEFAULT, m.RIGHT_MAX]).toEqual([240, …
+       |                                                         ^
+     22|   });
+     23| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/useLayoutStore.test.ts > действия > setRightWidth: границы 240..700 включительно, за границей — зажим
+AssertionError: expected 699 to be 700 // Object.is equality
+
+- Expected
++ Received
+
+- 700
++ 699
+
+ ❯ tests/useLayoutStore.test.ts:83:22
+     81|     const set = (n: number) => { useLayoutStore.getState().setRightWid…
+     82|     expect(set(240)).toBe(240);
+     83|     expect(set(700)).toBe(700);
+       |                      ^
+     84|     expect(set(239)).toBe(240);
+     85|     expect(set(701)).toBe(700);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
+AssertionError: expected 699 to be 700 // Object.is equality
+
+- Expected
++ Received
+
+- 700
++ 699
+
+ ❯ tests/useLayoutStore.test.ts:211:50
+    209|     const { useLayoutStore } = await fresh();
+    210|     expect(useLayoutStore.getState().leftWidth).toBe(200);
+    211|     expect(useLayoutStore.getState().rightWidth).toBe(700);
+       |                                                  ^
+    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
+    213|     const again = await fresh();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 21 passed (24)
+   Start at  16:59:37
+   Duration  1.34s (transform 45ms, setup 0ms, collect 35ms, tests 91ms, environment 832ms, prepare 126ms)
+

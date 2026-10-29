@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/themes.test.ts (31 tests) 21ms
+
+ Test Files  1 passed (1)
+      Tests  31 passed (31)
+   Start at  17:05:49
+   Duration  1.26s (transform 42ms, setup 0ms, collect 40ms, tests 21ms, environment 829ms, prepare 140ms)
+

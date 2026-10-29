@@ -1,0 +1,121 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/useLayoutStore.test.ts (24 tests | 4 failed) 75ms
+   × константы > ключ хранилища и границы ширин 23ms
+     → expected [ 200, 320, 599 ] to deeply equal [ 200, 320, 600 ]
+   ✓ значения по умолчанию > пустое хранилище → defaults 2ms
+   ✓ значения по умолчанию > импорт модуля ничего не пишет в хранилище 1ms
+   ✓ действия > setTheme 2ms
+   ✓ действия > toggleLeft / toggleRight независимы и обратимы 2ms
+   ✓ действия > setLeftWidth: значение в диапазоне сохраняется, округляется до целого 1ms
+   × действия > setLeftWidth: границы 200..600 включительно, за границей — зажим 2ms
+     → expected 599 to be 600 // Object.is equality
+   ✓ действия > setRightWidth: границы 240..700 включительно, за границей — зажим 2ms
+   ✓ действия > ширины левой и правой панелей независимы 1ms
+   ✓ действия > NaN и ±Infinity игнорируются (состояние и хранилище не меняются) 2ms
+   ✓ действия > схлопывание не меняет ширину (после разворота ширина прежняя) 1ms
+   ✓ действия > reset возвращает defaults и перезаписывает хранилище 1ms
+   ✓ сохранение > каждое действие пишет в localStorage ровно 5 полей 1ms
+   × сохранение > в хранилище попадает уже зажатое значение 1ms
+     → expected 599 to be 600 // Object.is equality
+   ✓ сохранение > сохранённое состояние восстанавливается после перезагрузки модуля 2ms
+   ✓ сохранение > цикл: действие → «перезапуск» → то же состояние 2ms
+   ✓ устойчивость к плохим данным > битый JSON → defaults, без исключения 1ms
+   ✓ устойчивость к плохим данным > не объект (null, число, массив, строка) → defaults 5ms
+   ✓ устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 2ms
+   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 2ms
+   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 8ms
+     → expected 599 to be 600 // Object.is equality
+   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 2ms
+   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 3ms
+   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/useLayoutStore.test.ts > константы > ключ хранилища и границы ширин
+AssertionError: expected [ 200, 320, 599 ] to deeply equal [ 200, 320, 600 ]
+
+- Expected
++ Received
+
+  [
+    200,
+    320,
+-   600,
++   599,
+  ]
+
+ ❯ tests/useLayoutStore.test.ts:20:54
+     18|     const m = await fresh();
+     19|     expect(m.LAYOUT_STORAGE_KEY).toBe(KEY);
+     20|     expect([m.LEFT_MIN, m.LEFT_DEFAULT, m.LEFT_MAX]).toEqual([200, 320…
+       |                                                      ^
+     21|     expect([m.RIGHT_MIN, m.RIGHT_DEFAULT, m.RIGHT_MAX]).toEqual([240, …
+     22|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/useLayoutStore.test.ts > действия > setLeftWidth: границы 200..600 включительно, за границей — зажим
+AssertionError: expected 599 to be 600 // Object.is equality
+
+- Expected
++ Received
+
+- 600
++ 599
+
+ ❯ tests/useLayoutStore.test.ts:73:22
+     71|     const set = (n: number) => { useLayoutStore.getState().setLeftWidt…
+     72|     expect(set(200)).toBe(200);
+     73|     expect(set(600)).toBe(600);
+       |                      ^
+     74|     expect(set(199)).toBe(200);
+     75|     expect(set(601)).toBe(600);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/useLayoutStore.test.ts > сохранение > в хранилище попадает уже зажатое значение
+AssertionError: expected 599 to be 600 // Object.is equality
+
+- Expected
++ Received
+
+- 600
++ 599
+
+ ❯ tests/useLayoutStore.test.ts:153:78
+    151|     const { useLayoutStore } = await fresh();
+    152|     useLayoutStore.getState().setLeftWidth(5000);
+    153|     expect(JSON.parse(window.localStorage.getItem(KEY) as string).left…
+       |                                                                              ^
+    154|   });
+    155|   it('сохранённое состояние восстанавливается после перезагрузки модул…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
+AssertionError: expected 599 to be 600 // Object.is equality
+
+- Expected
++ Received
+
+- 600
++ 599
+
+ ❯ tests/useLayoutStore.test.ts:214:55
+    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
+    213|     const again = await fresh();
+    214|     expect(again.useLayoutStore.getState().leftWidth).toBe(600);
+       |                                                       ^
+    215|     expect(again.useLayoutStore.getState().rightWidth).toBe(240);
+    216|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 20 passed (24)
+   Start at  17:06:29
+   Duration  1.31s (transform 43ms, setup 0ms, collect 35ms, tests 75ms, environment 839ms, prepare 128ms)
+

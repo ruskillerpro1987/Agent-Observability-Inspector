@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/useLayoutStore.test.ts (24 tests) 73ms
+
+ Test Files  1 passed (1)
+      Tests  24 passed (24)
+   Start at  17:08:01
+   Duration  1.77s (transform 53ms, setup 0ms, collect 40ms, tests 73ms, environment 1.12s, prepare 164ms)
+
