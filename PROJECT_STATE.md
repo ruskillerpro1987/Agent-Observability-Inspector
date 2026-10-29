@@ -281,16 +281,17 @@
   - Статус: принят верификатором (код ab3a1c7, evidence 6eac36a; verify_task RUN-1433 TASK DONE).
 - **Шаг 2.4-A**: ANSI-парсер и стриппер для вкладки «терминал» инспектора (чистая функция без UI, `src/components/inspector/ansi.ts`, `tests/ansi.test.ts`):
   - Статус: шаг 2.4-A «ожидает приёмки верификатором».
-  - Код-коммит: `835f71b`.
+  - Первичный код-коммит: `835f71b`.
+  - Доработка по замечанию верификатора: код-коммит `66ae973`. Дефект: битая CSI-последовательность отбрасывала весь оставшийся вывод. В `parseAnsi` исправлена ветка `!isFinal`: при `j < len` (встретился символ вне 0x20–0x7e до финального байта) начало CSI отбрасывается, `i = j`, `textStart = i`, текст сохраняется; при `j >= len` (оборванная в самом конце входа CSI) последовательность отбрасывается.
   - Реализованы интерфейсы `AnsiStyle` (`{fg, bg, bold, italic, underline}`), `AnsiSpan` (`AnsiStyle & {text}`), чистые функции `parseAnsi(input)` и `stripAnsi(input)` без UI и без новых зависимостей.
   - Контракт цвета: палитра хранится строкой `'p<N>'` (30–37→p0–p7, 90–97→p8–p15, bg 40–47→p0–p7, bg 100–107→p8–p15, 38;5;N / 48;5;N→pN), truecolor хранится как `'#rrggbb'` строчными шестнадцатеричными символами.
   - Сбросы: полный сброс 0 (и пустые параметры `ESC[m`, `ESC[;m`), частичные сбросы (22 bold off, 23 italic off, 24 underline off, 39 fg reset, 49 bg reset).
   - Вырезание не-SGR CSI, OSC (BEL / ST), двухсимвольных escape (`ESC c`, `ESC M`) и оборванных escape в конце строки.
   - Соседние спаны с одинаковым стилем склеиваются, пустые спаны не создаются.
-  - Тесты: 39 тестов в `tests/ansi.test.ts` (SHA-256 проверен: `59317675fed824863ff6c2ca5f145b4b89fdcc4bf3cfdbc04bb58556e2e3ba84`).
-  - Счётчики тестов на коммите `835f71b`: Vitest 389 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1495`, `RUN-1546`); `npx tsc --noEmit` (`RUN-1496`, exit 0); `npm run build` (`RUN-1497`, exit 0).
-  - Мутационный аудит на коммите `835f71b`: 16 мутаций `MUT-001`–`MUT-016` (все 16 `KILLED`, 0 `SURVIVED`, 0 `INVALID`).
-  - Приёмка: `node scripts/evidence.mjs --label "TASK verify" -- "node scripts/verify_task.mjs --base 304a9ca --solo"` (`RUN-1547`, `TASK DONE`, роли не разделены).
+  - Тесты: 42 теста в `tests/ansi.test.ts` (заменены верификатором, SHA-256: `4058770628897fedcc93fd46ae24e9ae06572c67d36fb85c15af79ebf0dbad80`).
+  - Счётчики тестов на коммите `66ae973`: Vitest 392 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1555`, `RUN-1570`); `npx tsc --noEmit` (`RUN-1556`, exit 0); `npm run build` (`RUN-1557`, exit 0). Ранее на `835f71b`: 389 passed (`RUN-1495`, `RUN-1546`).
+  - Мутационный аудит: 16 мутаций `MUT-001`–`MUT-016` на `835f71b` (KILLED); 4 мутации доработки `MUT-017`–`MUT-020` на коммите `66ae973` — все 4 `KILLED` (`MUT-017` граница 0x7e/0x7f, `MUT-018` граница 0x40, `MUT-019` сохранение текста после битой CSI, `MUT-020` смещение `i = j` на `j+1`).
+  - Приёмка: `node scripts/evidence.mjs --label "TASK verify" -- "node scripts/verify_task.mjs --base 304a9ca --solo"` (`RUN-1571`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):

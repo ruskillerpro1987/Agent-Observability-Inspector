@@ -2200,3 +2200,796 @@ TASK DONE
 TASK DONE
 ```
 
+### RUN-1549 — step 2: baseline ansi test
+- Время: 2026-10-29T13:44:08.139Z · длительность 1.6s
+- HEAD: `7c68ffa` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/ansi.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1549.log` (sha256 c54b1a148ae97081)
+
+```text
+   × parseAnsi: не-SGR последовательности вырезаются > битая CSI (управляющий символ внутри) не съедает остаток вывода 5ms
+   × parseAnsi: не-SGR последовательности вырезаются > битая CSI с не-ASCII символом внутри тоже не съедает остаток 1ms
+   × parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет 0ms
+AssertionError: expected 'a' to be 'a\nb' // Object.is equality
+AssertionError: expected 'a' to be 'aЖb' // Object.is equality
+AssertionError: expected 'a' to be 'a\u007fb' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  3 failed | 39 passed (42)
+--- tail ---
+Received: "a"
+ ❯ tests/ansi.test.ts:168:38
+    166|   });
+    167|   it('битая CSI с не-ASCII символом внутри тоже не съедает остаток', (…
+    168|     expect(stripAnsi(`a${ESC}[1Жb`)).toBe('aЖb');
+       |                                      ^
+    169|   });
+    170|   it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет'…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  tests/ansi.test.ts > parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет
+AssertionError: expected 'a' to be 'a\u007fb' // Object.is equality
+Expected: "ab"
+Received: "a"
+ ❯ tests/ansi.test.ts:172:41
+    170|   it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет'…
+    171|     expect(stripAnsi(`a${ESC}[1~b`)).toBe('ab');
+    172|     expect(stripAnsi(`a${ESC}[1\x7fb`)).toBe('a\x7fb');
+       |                                         ^
+    173|     expect(stripAnsi(`a${ESC}[1@b`)).toBe('ab');
+    174|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 39 passed (42)
+   Start at  14:44:09
+   Duration  375ms (transform 43ms, setup 0ms, collect 45ms, tests 28ms, environment 0ms, prepare 114ms)
+```
+
+### RUN-1550 — test ansi after fix
+- Время: 2026-10-29T13:45:45.374Z · длительность 1.6s
+- HEAD: `7c68ffa` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/ansi.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1550.log` (sha256 5b68a4cd38d0449d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/ansi.test.ts (42 tests) 21ms
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+   Start at  14:45:46
+   Duration  372ms (transform 45ms, setup 0ms, collect 46ms, tests 21ms, environment 0ms, prepare 111ms)
+```
+
+### RUN-1551 — test ansi
+- Время: 2026-10-29T13:47:45.583Z · длительность 1.6s
+- HEAD: `7c68ffa` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/ansi.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1551.log` (sha256 4275209bbe031678)
+
+```text
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/ansi.test.ts (42 tests) 21ms
+ Test Files  1 passed (1)
+      Tests  42 passed (42)
+   Start at  14:47:46
+   Duration  354ms (transform 41ms, setup 0ms, collect 44ms, tests 21ms, environment 0ms, prepare 96ms)
+```
+
+### RUN-1552 — full vitest
+- Время: 2026-10-29T13:47:51.518Z · длительность 6.5s
+- HEAD: `7c68ffa` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1552.log` (sha256 2155aeec4361e96e)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/App.test.tsx (17 tests) 1201ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 11ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/ansi.test.ts (42 tests) 34ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 547ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 666ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 759ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:47:52
+   Duration  5.56s (transform 1.08s, setup 0ms, collect 5.44s, tests 6.97s, environment 12.95s, prepare 3.52s)
+```
+
+### RUN-1553 — typecheck
+- Время: 2026-10-29T13:48:01.965Z · длительность 2.3s
+- HEAD: `7c68ffa` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1553.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-1554 — build
+- Время: 2026-10-29T13:48:07.837Z · длительность 3.2s
+- HEAD: `7c68ffa` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1554.log` (sha256 76038dcfc92c8d58)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.28 kB
+dist/assets/index-B7u7GsQe.css    0.56 kB │ gzip:  0.27 kB
+dist/assets/index-CbDpmP69.js   274.09 kB │ gzip: 85.04 kB
+✓ built in 821ms
+```
+
+### RUN-1555 — green gate UNIT
+- Время: 2026-10-29T13:48:42.564Z · длительность 6.3s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1555.log` (sha256 a54f695df9ef2a5c)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1360ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  302ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 8ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 308ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 341ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 532ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:48:43
+   Duration  5.43s (transform 1.16s, setup 0ms, collect 5.61s, tests 7.64s, environment 12.87s, prepare 3.70s)
+```
+
+### RUN-1556 — typecheck on H
+- Время: 2026-10-29T13:48:52.987Z · длительность 2.3s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx tsc --noEmit`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1556.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-1557 — build on H
+- Время: 2026-10-29T13:49:06.043Z · длительность 3.2s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1557.log` (sha256 0a727aa32e392436)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 54 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.28 kB
+dist/assets/index-B7u7GsQe.css    0.56 kB │ gzip:  0.27 kB
+dist/assets/index-CbDpmP69.js   274.09 kB │ gzip: 85.04 kB
+✓ built in 818ms
+```
+
+### MUT-017 — граница 0x7e/0x7f (начат)
+### RUN-1558 — MUT-017 baseline
+- Время: 2026-10-29T13:49:33.150Z · длительность 6.4s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1558.log` (sha256 253c30ba5d59c8be)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1391ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  356ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 10ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 305ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 335ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 584ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:49:33
+   Duration  5.41s (transform 1.01s, setup 0ms, collect 5.33s, tests 7.70s, environment 13.25s, prepare 3.69s)
+```
+
+### RUN-1559 — MUT-017 mutant
+- Время: 2026-10-29T13:49:39.585Z · длительность 6.6s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1559.log` (sha256 1712d33afbeb6e85)
+
+```text
+   × parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет 9ms
+AssertionError: expected 'ab' to be 'a\u007fb' // Object.is equality
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 391 passed (392)
+--- tail ---
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 320ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 310ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 572ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  325ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/ansi.test.ts > parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет
+AssertionError: expected 'ab' to be 'a\u007fb' // Object.is equality
+Expected: "ab"
+Received: "ab"
+ ❯ tests/ansi.test.ts:172:41
+    170|   it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет'…
+    171|     expect(stripAnsi(`a${ESC}[1~b`)).toBe('ab');
+    172|     expect(stripAnsi(`a${ESC}[1\x7fb`)).toBe('a\x7fb');
+       |                                         ^
+    173|     expect(stripAnsi(`a${ESC}[1@b`)).toBe('ab');
+    174|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 391 passed (392)
+   Start at  14:49:40
+   Duration  5.66s (transform 1.17s, setup 0ms, collect 5.70s, tests 7.96s, environment 13.55s, prepare 3.78s)
+```
+
+### RUN-1560 — MUT-017 restored
+- Время: 2026-10-29T13:49:46.235Z · длительность 6.9s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1560.log` (sha256 64827512fc360b9e)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/app_layout.test.ts (3 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 7ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 692ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 811ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  334ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 706ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 922ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 663ms
+ ✓ src/App.test.tsx (17 tests) 1129ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1327ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  303ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 178ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 194ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 364ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:49:47
+   Duration  5.95s (transform 1.14s, setup 0ms, collect 5.33s, tests 7.14s, environment 11.82s, prepare 3.86s)
+```
+
+### MUT-017 — итог: граница 0x7e/0x7f
+- HEAD: `66ae973`
+- blob: `08ca2ad9c317aeb03f2826676f12c1fec126c7fb`
+- Файл: `src/components/inspector/ansi.ts` (sha256: a2c04413ad5f6ccc38222512cd6313e2cf35141a95bd293f8c6bfe45e683fa77 · sha256 до/после: a2c04413ad5f / a2c04413ad5f)
+- Мутация: `code <= 0x7e` → `code <= 0x7f`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1558 (exit 0) · mutant RUN-1559 (exit 1) · restored RUN-1560 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 392 failed)**
+
+### MUT-018 — граница 0x40 (начат)
+### RUN-1561 — MUT-018 baseline
+- Время: 2026-10-29T13:49:57.952Z · длительность 6.4s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1561.log` (sha256 491e1a2a02d00e06)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ tests/ansi.test.ts (42 tests) 35ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1359ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 7ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 319ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 307ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 567ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:49:58
+   Duration  5.49s (transform 1.20s, setup 0ms, collect 5.74s, tests 7.54s, environment 13.11s, prepare 3.66s)
+```
+
+### RUN-1562 — MUT-018 mutant
+- Время: 2026-10-29T13:50:04.461Z · длительность 6.4s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1562.log` (sha256 4f5404b0fc1dc0b0)
+
+```text
+   × parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет 9ms
+AssertionError: expected 'a@b' to be 'ab' // Object.is equality
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 391 passed (392)
+--- tail ---
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 310ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 311ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 593ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/ansi.test.ts > parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет
+AssertionError: expected 'a@b' to be 'ab' // Object.is equality
+Expected: "ab"
+Received: "a@b"
+ ❯ tests/ansi.test.ts:173:38
+    171|     expect(stripAnsi(`a${ESC}[1~b`)).toBe('ab');
+    172|     expect(stripAnsi(`a${ESC}[1\x7fb`)).toBe('a\x7fb');
+    173|     expect(stripAnsi(`a${ESC}[1@b`)).toBe('ab');
+       |                                      ^
+    174|   });
+    175|   it('ESC посреди текста не ломает последующий текст', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 26 passed (27)
+      Tests  1 failed | 391 passed (392)
+   Start at  14:50:05
+   Duration  5.44s (transform 1.19s, setup 0ms, collect 5.50s, tests 7.76s, environment 13.06s, prepare 3.72s)
+```
+
+### RUN-1563 — MUT-018 restored
+- Время: 2026-10-29T13:50:10.915Z · длительность 6.7s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1563.log` (sha256 ddf11c0298aacb0f)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ tests/sessions_contract.test.ts (8 tests) 7ms
+ ✓ tests/app_layout.test.ts (3 tests) 4ms
+ ✓ tests/domain_contract.test.ts (3 tests) 4ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 884ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 650ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 735ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 738ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 839ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  350ms
+ ✓ src/App.test.tsx (17 tests) 1120ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1362ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 185ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 203ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 376ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:50:11
+   Duration  5.79s (transform 1.15s, setup 0ms, collect 5.16s, tests 7.24s, environment 11.69s, prepare 3.58s)
+```
+
+### MUT-018 — итог: граница 0x40
+- HEAD: `66ae973`
+- blob: `08ca2ad9c317aeb03f2826676f12c1fec126c7fb`
+- Файл: `src/components/inspector/ansi.ts` (sha256: a2c04413ad5f6ccc38222512cd6313e2cf35141a95bd293f8c6bfe45e683fa77 · sha256 до/после: a2c04413ad5f / a2c04413ad5f)
+- Мутация: `code >= 0x40` → `code >= 0x41`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1561 (exit 0) · mutant RUN-1562 (exit 1) · restored RUN-1563 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 392 failed)**
+
+### MUT-019 — сохранение текста после битой CSI (начат)
+### RUN-1564 — MUT-019 baseline
+- Время: 2026-10-29T13:50:24.424Z · длительность 6.4s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1564.log` (sha256 f7435aaae55ee411)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ tests/ansi.test.ts (42 tests) 35ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1343ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 15ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 11ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 340ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 299ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 566ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:50:25
+   Duration  5.42s (transform 1.18s, setup 0ms, collect 5.44s, tests 7.70s, environment 13.04s, prepare 3.61s)
+```
+
+### RUN-1565 — MUT-019 mutant
+- Время: 2026-10-29T13:50:30.877Z · длительность 6.4s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1565.log` (sha256 0aef52693e9c2bef)
+
+```text
+   × parseAnsi: не-SGR последовательности вырезаются > битая CSI (управляющий символ внутри) не съедает остаток вывода 8ms
+   × parseAnsi: не-SGR последовательности вырезаются > битая CSI с не-ASCII символом внутри тоже не съедает остаток 2ms
+   × parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет 1ms
+AssertionError: expected 'a' to be 'a\nb' // Object.is equality
+AssertionError: expected 'a' to be 'aЖb' // Object.is equality
+AssertionError: expected 'a' to be 'a\u007fb' // Object.is equality
+ Test Files  1 failed | 26 passed (27)
+      Tests  3 failed | 389 passed (392)
+--- tail ---
+Received: "a"
+ ❯ tests/ansi.test.ts:168:38
+    166|   });
+    167|   it('битая CSI с не-ASCII символом внутри тоже не съедает остаток', (…
+    168|     expect(stripAnsi(`a${ESC}[1Жb`)).toBe('aЖb');
+       |                                      ^
+    169|   });
+    170|   it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет'…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  tests/ansi.test.ts > parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет
+AssertionError: expected 'a' to be 'a\u007fb' // Object.is equality
+Expected: "ab"
+Received: "a"
+ ❯ tests/ansi.test.ts:172:41
+    170|   it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет'…
+    171|     expect(stripAnsi(`a${ESC}[1~b`)).toBe('ab');
+    172|     expect(stripAnsi(`a${ESC}[1\x7fb`)).toBe('a\x7fb');
+       |                                         ^
+    173|     expect(stripAnsi(`a${ESC}[1@b`)).toBe('ab');
+    174|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 26 passed (27)
+      Tests  3 failed | 389 passed (392)
+   Start at  14:50:31
+   Duration  5.52s (transform 1.18s, setup 0ms, collect 5.58s, tests 8.02s, environment 13.36s, prepare 3.62s)
+```
+
+### RUN-1566 — MUT-019 restored
+- Время: 2026-10-29T13:50:37.397Z · длительность 7.0s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1566.log` (sha256 f20f96cc31ec85ed)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 757ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  323ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 908ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  418ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 815ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 790ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 982ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1434ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  308ms
+ ✓ src/App.test.tsx (17 tests) 1269ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  354ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 187ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 187ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 361ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:50:38
+   Duration  6.06s (transform 1.20s, setup 0ms, collect 5.24s, tests 7.84s, environment 11.81s, prepare 3.86s)
+```
+
+### MUT-019 — итог: сохранение текста после битой CSI
+- HEAD: `66ae973`
+- blob: `08ca2ad9c317aeb03f2826676f12c1fec126c7fb`
+- Файл: `src/components/inspector/ansi.ts` (sha256: a2c04413ad5f6ccc38222512cd6313e2cf35141a95bd293f8c6bfe45e683fa77 · sha256 до/после: a2c04413ad5f / a2c04413ad5f)
+- Мутация: `            i = j;
+            textStart = i;` → `            i = j;
+            textStart = len;`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1564 (exit 0) · mutant RUN-1565 (exit 1) · restored RUN-1566 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 392 failed)**
+
+### MUT-020 — смещение i = j на j+1 (начат)
+### RUN-1567 — MUT-020 baseline
+- Время: 2026-10-29T13:50:49.435Z · длительность 6.4s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1567.log` (sha256 ef3612d9bd5425cc)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1387ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  319ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 11ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 296ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 341ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 574ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:50:50
+   Duration  5.44s (transform 1.27s, setup 0ms, collect 5.61s, tests 7.56s, environment 13.12s, prepare 3.74s)
+```
+
+### RUN-1568 — MUT-020 mutant
+- Время: 2026-10-29T13:50:55.927Z · длительность 7.3s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1568.log` (sha256 e64353f49936fa84)
+
+```text
+   × parseAnsi: не-SGR последовательности вырезаются > битая CSI (управляющий символ внутри) не съедает остаток вывода 10ms
+   × parseAnsi: не-SGR последовательности вырезаются > битая CSI с не-ASCII символом внутри тоже не съедает остаток 2ms
+   × parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет 1ms
+AssertionError: expected 'ab' to be 'a\nb' // Object.is equality
+AssertionError: expected 'ab' to be 'aЖb' // Object.is equality
+AssertionError: expected 'ab' to be 'a\u007fb' // Object.is equality
+ Test Files  1 failed | 26 passed (27)
+      Tests  3 failed | 389 passed (392)
+--- tail ---
+Received: "ab"
+ ❯ tests/ansi.test.ts:168:38
+    166|   });
+    167|   it('битая CSI с не-ASCII символом внутри тоже не съедает остаток', (…
+    168|     expect(stripAnsi(`a${ESC}[1Жb`)).toBe('aЖb');
+       |                                      ^
+    169|   });
+    170|   it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет'…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  tests/ansi.test.ts > parseAnsi: не-SGR последовательности вырезаются > граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет
+AssertionError: expected 'ab' to be 'a\u007fb' // Object.is equality
+Expected: "ab"
+Received: "ab"
+ ❯ tests/ansi.test.ts:172:41
+    170|   it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет'…
+    171|     expect(stripAnsi(`a${ESC}[1~b`)).toBe('ab');
+    172|     expect(stripAnsi(`a${ESC}[1\x7fb`)).toBe('a\x7fb');
+       |                                         ^
+    173|     expect(stripAnsi(`a${ESC}[1@b`)).toBe('ab');
+    174|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 26 passed (27)
+      Tests  3 failed | 389 passed (392)
+   Start at  14:50:56
+   Duration  5.73s (transform 1.38s, setup 0ms, collect 6.13s, tests 8.08s, environment 13.81s, prepare 3.79s)
+```
+
+### RUN-1569 — MUT-020 restored
+- Время: 2026-10-29T13:51:03.304Z · длительность 6.9s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1569.log` (sha256 c7c833b5fbd13d9a)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/domain_contract.test.ts (3 tests) 4ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 743ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 663ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 817ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  365ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 645ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 915ms
+ ✓ src/App.test.tsx (17 tests) 1101ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1359ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  315ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 195ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 220ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 363ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:51:04
+   Duration  5.79s (transform 930ms, setup 0ms, collect 4.81s, tests 7.17s, environment 11.77s, prepare 3.57s)
+```
+
+### MUT-020 — итог: смещение i = j на j+1
+- HEAD: `66ae973`
+- blob: `08ca2ad9c317aeb03f2826676f12c1fec126c7fb`
+- Файл: `src/components/inspector/ansi.ts` (sha256: a2c04413ad5f6ccc38222512cd6313e2cf35141a95bd293f8c6bfe45e683fa77 · sha256 до/после: a2c04413ad5f / a2c04413ad5f)
+- Мутация: `i = j;` → `i = j + 1;`
+- Команда: `npm test`
+- Прогоны: baseline RUN-1567 (exit 0) · mutant RUN-1568 (exit 1) · restored RUN-1569 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 392 failed)**
+
+### RUN-1570 — capture UNIT_RESULTS.md
+- Время: 2026-10-29T13:51:16.638Z · длительность 7.5s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1570.log` (sha256 609afc2005118515)
+
+```text
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+--- tail ---
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 8ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 477ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L1: имя файла, короткий id и «шагов: N» лежат в трёх разных блоках (p/div), а не подряд в одной строке  338ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 521ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 1011ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  556ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ Test Files  27 passed (27)
+      Tests  392 passed (392)
+   Start at  14:51:17
+   Duration  6.45s (transform 1.55s, setup 0ms, collect 7.40s, tests 8.40s, environment 13.35s, prepare 4.02s)
+```
+
+### RUN-1571 — TASK verify
+- Время: 2026-10-29T13:51:40.402Z · длительность 0.8s
+- HEAD: `66ae973` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 304a9ca --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1571.log` (sha256 c27c882a3a945060)
+
+```text
+Задача 304a9ca..66ae973 · последний коммит с кодом 66ae973 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1555 на 66ae973: 392 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1570 на 66ae973: 392 passed, 0 failed
+✔ Мутации [src/components/inspector/ansi.ts]: MUT-017, MUT-018, MUT-019, MUT-020 KILLED на 66ae973
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 76
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
