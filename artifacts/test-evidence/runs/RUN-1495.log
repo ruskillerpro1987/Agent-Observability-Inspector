@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 805ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  355ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 842ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 889ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 923ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  413ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1012ms
+ ✓ src/App.test.tsx (17 tests) 1360ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  309ms
+ ✓ tests/ansi.test.ts (39 tests) 40ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1600ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  335ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 18ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 11ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 378ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 364ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 674ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  327ms
+
+ Test Files  27 passed (27)
+      Tests  389 passed (389)
+   Start at  12:26:01
+   Duration  6.34s (transform 1.49s, setup 0ms, collect 6.28s, tests 9.02s, environment 15.17s, prepare 4.13s)
+
