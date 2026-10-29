@@ -159,6 +159,19 @@ describe('parseAnsi: не-SGR последовательности выреза�
     expect(stripAnsi(`ok${ESC}[31`)).toBe('ok');
     expect(stripAnsi(`ok${ESC}]0;title`)).toBe('ok');
   });
+  it('битая CSI (управляющий символ внутри) не съедает остаток вывода', () => {
+    expect(stripAnsi(`a${ESC}[1\nb`)).toBe('a\nb');
+    expect(stripAnsi(`a${ESC}[31\tb${ESC}[0mc`)).toBe('a\tbc');
+    expect(parseAnsi(`${ESC}[1\nplain`)).toEqual([{ text: '\nplain', ...plain }]);
+  });
+  it('битая CSI с не-ASCII символом внутри тоже не съедает остаток', () => {
+    expect(stripAnsi(`a${ESC}[1Жb`)).toBe('aЖb');
+  });
+  it('граница final-байта CSI: ~ (0x7e) — финальный, DEL (0x7f) — нет', () => {
+    expect(stripAnsi(`a${ESC}[1~b`)).toBe('ab');
+    expect(stripAnsi(`a${ESC}[1\x7fb`)).toBe('a\x7fb');
+    expect(stripAnsi(`a${ESC}[1@b`)).toBe('ab');
+  });
   it('ESC посреди текста не ломает последующий текст', () => {
     expect(stripAnsi(`a${ESC}[31mb${ESC}[0mc`)).toBe('abc');
   });

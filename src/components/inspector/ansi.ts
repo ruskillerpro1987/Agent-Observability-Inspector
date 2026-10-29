@@ -186,9 +186,14 @@ export function parseAnsi(input: string): AnsiSpan[] {
           }
         }
         if (!isFinal) {
-          textStart = len;
-          i = len;
-          break;
+          if (j < len) {
+            i = j;
+            textStart = i;
+          } else {
+            i = len;
+            textStart = len;
+            break;
+          }
         }
       } else if (nextChar === ']') {
         let j = i + 2;
