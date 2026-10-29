@@ -2993,3 +2993,22 @@ Received: "ab"
 TASK DONE
 ```
 
+### RUN-1572 — final verify
+- Время: 2026-10-29T13:52:18.790Z · длительность 0.9s
+- HEAD: `c9d471a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 304a9ca --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1572.log` (sha256 8b1d7868bdb41cda)
+
+```text
+Задача 304a9ca..c9d471a · последний коммит с кодом 66ae973 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1555 на 66ae973: 392 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1570 на 66ae973: 392 passed, 0 failed
+✔ Мутации [src/components/inspector/ansi.ts]: MUT-017, MUT-018, MUT-019, MUT-020 KILLED на 66ae973
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 77
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
