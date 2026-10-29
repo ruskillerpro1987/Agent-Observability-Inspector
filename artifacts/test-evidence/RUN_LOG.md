@@ -3578,3 +3578,23 @@ AssertionError: expected [ 'system', false, true, 280, 360 ] to deeply equal [ '
 - Прогоны: baseline RUN-1690 (exit 0) · mutant RUN-1691 (exit 1) · restored RUN-1692 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 2 из 24 failed)**
 
+### RUN-1693 — verify 2.5-A
+- Время: 2026-10-29T16:10:13.660Z · длительность 0.7s
+- HEAD: `5220844` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 8c2e70a --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1693.log` (sha256 489f68bbc6940052)
+
+```text
+Задача 8c2e70a..5220844 · последний коммит с кодом 6068fbd · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1638 на 6068fbd: 447 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1638 на 6068fbd: 447 passed, 0 failed
+✔ Мутации [src/store/useLayoutStore.ts]: MUT-028, MUT-029, MUT-030, MUT-031, MUT-032, MUT-033, MUT-034, MUT-035, MUT-036, MUT-037, MUT-038 KILLED на 6068fbd
+✔ Мутации [src/theme/themes.ts]: MUT-021, MUT-022, MUT-023, MUT-024, MUT-025, MUT-026, MUT-027 KILLED на 6068fbd
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 120
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
