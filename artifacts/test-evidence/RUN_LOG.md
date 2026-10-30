@@ -3695,3 +3695,26 @@ AssertionError: expected '\n  width: 4px;\n  cursor: pointer;\n…' to match /cu
 TASK DONE
 ```
 
+### RUN-1892 — verify_task final
+- Время: 2026-10-30T05:30:41.739Z · длительность 1.2s
+- HEAD: `584e488` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 1b3e6d5 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1892.log` (sha256 2c8a7528b14aed8e)
+
+```text
+Задача 1b3e6d5..584e488 · последний коммит с кодом 9545877 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1890 на 9545877: 522 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1890 на 9545877: 522 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-033, MUT-034, MUT-035 KILLED на 9545877
+✔ Мутации [src/App.tsx]: MUT-028, MUT-029, MUT-030, MUT-031 KILLED на 9545877
+✔ Мутации [src/components/shell/ResizeHandle.tsx]: MUT-024, MUT-025, MUT-026, MUT-027 KILLED на 9545877
+✔ Мутации [src/components/shell/format.ts]: MUT-020, MUT-021, MUT-022, MUT-023 KILLED на 9545877
+✔ Мутации [src/theme/useThemeEffect.ts]: MUT-032 KILLED на 9545877
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 121
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
