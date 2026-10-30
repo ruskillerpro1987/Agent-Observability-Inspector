@@ -1,3598 +1,1997 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-10-29T15:53:22.162Z, HEAD `8c2e70a`
+> Сессия начата 2026-10-30T04:30:59.335Z, HEAD `8d4a1e3`
 
-### RUN-1573 — themes test
-- Время: 2026-10-29T15:55:08.730Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1771 — 1. format.test.ts
+- Время: 2026-10-30T04:31:03.327Z · длительность 1.5s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1573.log` (sha256 5dedcdb8bd4a6e8d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1771.log` (sha256 3334137517bdb65d)
 
 ```text
  Test Files  1 passed (1)
-      Tests  31 passed (31)
+      Tests  32 passed (32)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
+ ✓ src/components/shell/format.test.ts (32 tests) 4ms
  Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:55:09
-   Duration  1.23s (transform 39ms, setup 0ms, collect 42ms, tests 18ms, environment 832ms, prepare 114ms)
+      Tests  32 passed (32)
+   Start at  05:31:04
+   Duration  427ms (transform 39ms, setup 0ms, collect 35ms, tests 4ms, environment 0ms, prepare 141ms)
 ```
 
-### RUN-1574 — useLayoutStore test
-- Время: 2026-10-29T15:55:14.422Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
+### RUN-1772 — 2. app_css.test.ts
+- Время: 2026-10-30T04:31:08.390Z · длительность 1.5s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1574.log` (sha256 9fdf205a071e9795)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1772.log` (sha256 1dad73392ce96a0d)
 
 ```text
  Test Files  1 passed (1)
-      Tests  24 passed (24)
+      Tests  9 passed (9)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 56ms
+ ✓ tests/app_css.test.ts (9 tests) 6ms
  Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:55:15
-   Duration  1.24s (transform 43ms, setup 0ms, collect 36ms, tests 56ms, environment 818ms, prepare 106ms)
+      Tests  9 passed (9)
+   Start at  05:31:09
+   Duration  451ms (transform 34ms, setup 0ms, collect 33ms, tests 6ms, environment 0ms, prepare 125ms)
 ```
 
-### RUN-1575 — full vitest
-- Время: 2026-10-29T15:55:22.473Z · длительность 7.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
+### RUN-1773 — 3. App.shell.test.tsx
+- Время: 2026-10-30T04:31:14.117Z · длительность 3.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1773.log` (sha256 bb7d9bf7db906f1b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 446ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:31:15
+   Duration  2.15s (transform 127ms, setup 0ms, collect 304ms, tests 446ms, environment 994ms, prepare 133ms)
+```
+
+### RUN-1774 — 4. All Vitest
+- Время: 2026-10-30T04:31:21.025Z · длительность 11.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1575.log` (sha256 28b1aae929573423)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1774.log` (sha256 69a6e79eb976334e)
 
 ```text
- Test Files  29 passed (29)
-      Tests  447 passed (447)
+ Test Files  32 passed (32)
+      Tests  522 passed (522)
 --- tail ---
- ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
- ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ tests/themes.test.ts (31 tests) 31ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 829ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  355ms
  ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
- ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
- ✓ tests/dialog_setup.test.ts (7 tests) 10ms
- ✓ tests/themes.test.ts (31 tests) 33ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 129ms
- ✓ tests/sessions_contract.test.ts (8 tests) 8ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 346ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 383ms
- ✓ tests/smoke.test.ts (8 tests) 9ms
- ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 666ms
- ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 8ms
- ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ src/App.shell.test.tsx (34 tests) 1007ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  301ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
  ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/app_css.test.ts (9 tests) 8ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
+ ✓ tests/smoke.test.ts (8 tests) 17ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
  ✓ tests/app_layout.test.ts (3 tests) 5ms
- ✓ tests/dev_config.test.ts (7 tests) 7ms
- ✓ tests/stream_dependency.test.ts (3 tests) 4ms
  ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
- ✓ tests/multiply.test.mjs (3 tests) 3ms
- ✓ tests/sum.test.mjs (2 tests) 3ms
- Test Files  29 passed (29)
-      Tests  447 passed (447)
-   Start at  16:55:23
-   Duration  6.65s (transform 1.30s, setup 0ms, collect 6.13s, tests 9.08s, environment 17.53s, prepare 4.17s)
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ Test Files  32 passed (32)
+      Tests  522 passed (522)
+   Start at  05:31:21
+   Duration  10.41s (transform 2.73s, setup 0ms, collect 8.71s, tests 11.39s, environment 30.36s, prepare 6.03s)
 ```
 
-### RUN-1576 — typecheck
-- Время: 2026-10-29T15:55:56.323Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
+### RUN-1775 — 5. npx tsc --noEmit
+- Время: 2026-10-30T04:31:37.384Z · длительность 4.0s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npx tsc --noEmit`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1576.log` (sha256 e3b0c44298fc1c14)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1775.log` (sha256 e3b0c44298fc1c14)
 
 ```text
 
 ```
 
-### RUN-1577 — build
-- Время: 2026-10-29T15:56:04.214Z · длительность 3.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
+### RUN-1776 — 6. npm run build
+- Время: 2026-10-30T04:31:47.778Z · длительность 4.6s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1577.log` (sha256 956099946503e9cc)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1776.log` (sha256 087babcd86db1607)
 
 ```text
 > antigravity-inspector@0.1.0 build
 > tsc && vite build
 vite v6.4.4 building for production...
 transforming...
-✓ 54 modules transformed.
+✓ 59 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                   0.41 kB │ gzip:  0.28 kB
-dist/assets/index-B7u7GsQe.css    0.56 kB │ gzip:  0.27 kB
-dist/assets/index-CbDpmP69.js   274.09 kB │ gzip: 85.04 kB
-✓ built in 884ms
+dist/assets/index-DEZx3ZUR.css    2.24 kB │ gzip:  0.78 kB
+dist/assets/index-CVsQpAfj.js   281.33 kB │ gzip: 87.31 kB
+✓ built in 1.04s
 ```
 
-### MUT-001 — luminance red weight (начат)
-### RUN-1578 — MUT-001 baseline
-- Время: 2026-10-29T15:56:28.841Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### MUT-001 — склонение: включение 11 в шаг (начат)
+### RUN-1777 — MUT-001 baseline
+- Время: 2026-10-30T04:31:57.315Z · длительность 1.9s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1578.log` (sha256 71364d2d2e7137a5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1777.log` (sha256 155701c803cad307)
 
 ```text
  Test Files  1 passed (1)
-      Tests  31 passed (31)
+      Tests  32 passed (32)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
+ ✓ src/components/shell/format.test.ts (32 tests) 6ms
  Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:56:29
-   Duration  1.24s (transform 39ms, setup 0ms, collect 41ms, tests 18ms, environment 823ms, prepare 126ms)
+      Tests  32 passed (32)
+   Start at  05:31:58
+   Duration  525ms (transform 45ms, setup 0ms, collect 43ms, tests 6ms, environment 0ms, prepare 170ms)
 ```
 
-### RUN-1579 — MUT-001 mutant
-- Время: 2026-10-29T15:56:31.448Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1778 — MUT-001 mutant
+- Время: 2026-10-30T04:31:59.359Z · длительность 2.2s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1579.log` (sha256 634ab7a0a6a84c54)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1778.log` (sha256 ef5c1c8e93dbacb4)
 
 ```text
-   × contrastRatio (WCAG 2.x) > чёрный на белом = 21 6ms
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 1ms
-   × contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 0ms
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 0ms
-AssertionError: expected 23 to be close to 21, received difference is 2, but expected 0.000005
-AssertionError: expected 4.546847463180309 to be close to 4.4778, received difference is 0.06904746318030863, but expected 0.0005
-AssertionError: expected 3.1715388858246008 to be close to 3.9985, received difference is 0.8269611141753992, but expected 0.0005
-AssertionError: expected 1.0333879681903722 to be close to 1.0304, received difference is 0.00298796819037217, but expected 0.00005
+   × pluralSteps > 11 → «11 шагов» 7ms
+   × pluralSteps > 111 → «111 шагов» 1ms
+AssertionError: expected '11 шаг' to be '11 шагов' // Object.is equality
+AssertionError: expected '111 шаг' to be '111 шагов' // Object.is equality
  Test Files  1 failed (1)
-      Tests  4 failed | 27 passed (31)
+      Tests  2 failed | 30 passed (32)
 --- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0
-AssertionError: expected 3.1715388858246008 to be close to 3.9985, received difference is 0.8269611141753992, but expected 0.0005
- ❯ tests/themes.test.ts:29:49
-     27|   });
-     28|   it('известное значение: #ff0000 на белом ≈ 4.0', () => {
-     29|     expect(contrastRatio('#ff0000', '#ffffff')).toBeCloseTo(3.9985, 3);
-       |                                                 ^
-     30|   });
-     31|   it('известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса канал…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.0333879681903722 to be close to 1.0304, received difference is 0.00298796819037217, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 27 passed (31)
-   Start at  16:56:32
-   Duration  1.22s (transform 43ms, setup 0ms, collect 46ms, tests 24ms, environment 812ms, prepare 102ms)
-```
-
-### RUN-1580 — MUT-001 restored
-- Время: 2026-10-29T15:56:34.038Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1580.log` (sha256 3b03ac0dc9d55f43)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:56:35
-   Duration  1.20s (transform 39ms, setup 0ms, collect 41ms, tests 18ms, environment 792ms, prepare 104ms)
-```
-
-### MUT-001 — итог: luminance red weight
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `0.2126` → `0.3126`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1578 (exit 0) · mutant RUN-1579 (exit 1) · restored RUN-1580 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 31 failed)**
-
-### MUT-002 — luminance green weight (начат)
-### RUN-1581 — MUT-002 baseline
-- Время: 2026-10-29T15:56:42.247Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1581.log` (sha256 08e807e41b67e8d9)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:56:43
-   Duration  1.22s (transform 40ms, setup 0ms, collect 42ms, tests 18ms, environment 819ms, prepare 120ms)
-```
-
-### RUN-1582 — MUT-002 mutant
-- Время: 2026-10-29T15:56:44.862Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1582.log` (sha256 1e5e5594bb642b82)
-
-```text
-   × contrastRatio (WCAG 2.x) > чёрный на белом = 21 6ms
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 1ms
-   × contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов) 0ms
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 0ms
-AssertionError: expected 19 to be close to 21, received difference is 2, but expected 0.000005
-AssertionError: expected 4.397588370769078 to be close to 4.4778, received difference is 0.08021162923092184, but expected 0.0005
-AssertionError: expected 3.617669459253618 to be close to 3.9985, received difference is 0.3808305407463819, but expected 0.0005
-AssertionError: expected 13.304 to be close to 15.3, received difference is 1.9960000000000004, but expected 0.05
-AssertionError: expected 1.0273174285193953 to be close to 1.0304, received difference is 0.0030825714806046456, but expected 0.00005
- Test Files  1 failed (1)
-      Tests  5 failed | 26 passed (31)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов)
-AssertionError: expected 13.304 to be close to 15.3, received difference is 1.9960000000000004, but expected 0.05
- ❯ tests/themes.test.ts:32:49
-     30|   });
-     31|   it('известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса канал…
-     32|     expect(contrastRatio('#00ff00', '#000000')).toBeCloseTo(15.3, 1);
-       |                                                 ^
-     33|   });
-     34|   it('известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.0273174285193953 to be close to 1.0304, received difference is 0.0030825714806046456, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 26 passed (31)
-   Start at  16:56:46
-   Duration  1.26s (transform 41ms, setup 0ms, collect 43ms, tests 26ms, environment 817ms, prepare 116ms)
-```
-
-### RUN-1583 — MUT-002 restored
-- Время: 2026-10-29T15:56:47.521Z · длительность 2.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1583.log` (sha256 6c8e806a7ed3369d)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 20ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:56:48
-   Duration  1.36s (transform 46ms, setup 0ms, collect 44ms, tests 20ms, environment 901ms, prepare 130ms)
-```
-
-### MUT-002 — итог: luminance green weight
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `0.7152` → `0.6152`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1581 (exit 0) · mutant RUN-1582 (exit 1) · restored RUN-1583 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 31 failed)**
-
-### MUT-003 — luminance gamma exponent (начат)
-### RUN-1584 — MUT-003 baseline
-- Время: 2026-10-29T15:56:55.065Z · длительность 2.8s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1584.log` (sha256 520c6f16e4944bfd)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 24ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:56:56
-   Duration  1.49s (transform 46ms, setup 0ms, collect 50ms, tests 24ms, environment 1.02s, prepare 139ms)
-```
-
-### RUN-1585 — MUT-003 mutant
-- Время: 2026-10-29T15:56:57.933Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1585.log` (sha256 a6fd98f91ed4bd60)
-
-```text
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 8ms
-   × токены тем > текст на акцентной заливке: ≥ 4.5 0ms
-AssertionError: expected 4.001861001703298 to be close to 4.4778, received difference is 0.4759389982967024, but expected 0.0005
-AssertionError: dark: expected 4.2043824138823 to be greater than or equal to 4.5
- Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48
-AssertionError: expected 4.001861001703298 to be close to 4.4778, received difference is 0.4759389982967024, but expected 0.0005
- ❯ tests/themes.test.ts:26:49
-     24|   });
-     25|   it('известное значение: #777777 на белом ≈ 4.48', () => {
-     26|     expect(contrastRatio('#777777', '#ffffff')).toBeCloseTo(4.4778, 3);
-       |                                                 ^
-     27|   });
-     28|   it('известное значение: #ff0000 на белом ≈ 4.0', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  tests/themes.test.ts > токены тем > текст на акцентной заливке: ≥ 4.5
-AssertionError: dark: expected 4.2043824138823 to be greater than or equal to 4.5
- ❯ tests/themes.test.ts:124:72
-    122|   it('текст на акцентной заливке: ≥ 4.5', () => {
-    123|     for (const n of NAMES) {
-    124|       expect(contrastRatio(THEMES[n].accentText, THEMES[n].accent), n)…
-       |                                                                        ^
-    125|     }
-    126|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
-   Start at  16:56:59
-   Duration  1.26s (transform 42ms, setup 0ms, collect 41ms, tests 27ms, environment 815ms, prepare 139ms)
-```
-
-### RUN-1586 — MUT-003 restored
-- Время: 2026-10-29T15:57:00.556Z · длительность 2.4s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1586.log` (sha256 5fafd4ce195a6315)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:57:01
-   Duration  1.19s (transform 38ms, setup 0ms, collect 40ms, tests 18ms, environment 806ms, prepare 103ms)
-```
-
-### MUT-003 — итог: luminance gamma exponent
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `2.4` → `2.2`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1584 (exit 0) · mutant RUN-1585 (exit 1) · restored RUN-1586 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 31 failed)**
-
-### MUT-004 — srgb linear threshold (начат)
-### RUN-1587 — MUT-004 baseline
-- Время: 2026-10-29T15:57:17.818Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1587.log` (sha256 dcb5fc24c0d7d9b2)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 23ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:57:18
-   Duration  1.34s (transform 46ms, setup 0ms, collect 51ms, tests 23ms, environment 935ms, prepare 117ms)
-```
-
-### RUN-1588 — MUT-004 mutant
-- Время: 2026-10-29T15:57:20.533Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1588.log` (sha256 e642f7776ec6d418)
-
-```text
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 4ms
-AssertionError: expected 1.0346662493535774 to be close to 1.0304, received difference is 0.004266249353577445, but expected 0.00005
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
---- tail ---
-   ✓ токены тем > текст на акцентной заливке: ≥ 4.5 0ms
-   ✓ токены тем > цвета статусов читаемы как текст: ≥ 4.5 на всех поверхностях 0ms
-   ✓ токены тем > кольцо фокуса: ≥ 3 на всех поверхностях 0ms
-   ✓ токены тем > статусы ok / error / cancelled различаются между собой в каждой теме 0ms
-   ✓ токены тем > темы различаются: bg, bgPanel, text, border не совпадают 0ms
-   ✓ applyTheme > ставит data-theme и все 12 переменных, значения = токены 6ms
-   ✓ applyTheme > color-scheme совпадает с темой 1ms
-   ✓ applyTheme > повторное применение полностью заменяет значения 1ms
-   ✓ applyTheme > не трогает чужие inline-стили 2ms
-   ✓ applyTheme > работает на documentElement 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.0346662493535774 to be close to 1.0304, received difference is 0.004266249353577445, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
-   Start at  16:57:21
-   Duration  1.26s (transform 38ms, setup 0ms, collect 40ms, tests 23ms, environment 825ms, prepare 114ms)
-```
-
-### RUN-1589 — MUT-004 restored
-- Время: 2026-10-29T15:57:23.144Z · длительность 2.4s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1589.log` (sha256 21890a7c154602d1)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:57:24
-   Duration  1.20s (transform 39ms, setup 0ms, collect 41ms, tests 18ms, environment 813ms, prepare 101ms)
-```
-
-### MUT-004 — итог: srgb linear threshold
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `0.03928` → `0.01`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1587 (exit 0) · mutant RUN-1588 (exit 1) · restored RUN-1589 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 31 failed)**
-
-### MUT-005 — hex regex 3 to 6 digits (начат)
-### RUN-1590 — MUT-005 baseline
-- Время: 2026-10-29T15:57:31.408Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1590.log` (sha256 8861a2ddf41728dd)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:57:32
-   Duration  1.20s (transform 40ms, setup 0ms, collect 41ms, tests 18ms, environment 795ms, prepare 103ms)
-```
-
-### RUN-1591 — MUT-005 mutant
-- Время: 2026-10-29T15:57:33.956Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1591.log` (sha256 020353fcb85b3484)
-
-```text
-   × contrastRatio (WCAG 2.x) > некорректный цвет → ошибка (Fail Loudly) 6ms
-AssertionError: expected [Function] to throw an error
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
---- tail ---
-   ✓ токены тем > текст на акцентной заливке: ≥ 4.5 0ms
-   ✓ токены тем > цвета статусов читаемы как текст: ≥ 4.5 на всех поверхностях 0ms
-   ✓ токены тем > кольцо фокуса: ≥ 3 на всех поверхностях 0ms
-   ✓ токены тем > статусы ok / error / cancelled различаются между собой в каждой теме 0ms
-   ✓ токены тем > темы различаются: bg, bgPanel, text, border не совпадают 0ms
-   ✓ applyTheme > ставит data-theme и все 12 переменных, значения = токены 7ms
-   ✓ applyTheme > color-scheme совпадает с темой 1ms
-   ✓ applyTheme > повторное применение полностью заменяет значения 1ms
-   ✓ applyTheme > не трогает чужие inline-стили 1ms
-   ✓ applyTheme > работает на documentElement 1ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > некорректный цвет → ошибка (Fail Loudly)
-AssertionError: expected [Function] to throw an error
- ❯ tests/themes.test.ts:45:52
-     43|   it('некорректный цвет → ошибка (Fail Loudly)', () => {
-     44|     expect(() => contrastRatio('red', '#ffffff')).toThrow();
-     45|     expect(() => contrastRatio('#fff', '#ffffff')).toThrow();
-       |                                                    ^
-     46|     expect(() => contrastRatio('#ffffff', '#12345g')).toThrow();
-     47|     expect(() => contrastRatio('#ffffff', '')).toThrow();
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
-   Start at  16:57:35
-   Duration  1.31s (transform 42ms, setup 0ms, collect 42ms, tests 24ms, environment 826ms, prepare 140ms)
-```
-
-### RUN-1592 — MUT-005 restored
-- Время: 2026-10-29T15:57:36.646Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1592.log` (sha256 5a62651636c27d05)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:57:37
-   Duration  1.20s (transform 38ms, setup 0ms, collect 40ms, tests 18ms, environment 807ms, prepare 103ms)
-```
-
-### MUT-005 — итог: hex regex 3 to 6 digits
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `{6}` → `{3,6}`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1590 (exit 0) · mutant RUN-1591 (exit 1) · restored RUN-1592 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 31 failed)**
-
-### MUT-006 — css var prefix (начат)
-### RUN-1593 — MUT-006 baseline
-- Время: 2026-10-29T15:57:44.502Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1593.log` (sha256 79a5e256a3fcf64a)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:57:45
-   Duration  1.22s (transform 39ms, setup 0ms, collect 40ms, tests 19ms, environment 818ms, prepare 114ms)
-```
-
-### RUN-1594 — MUT-006 mutant
-- Время: 2026-10-29T15:57:47.178Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1594.log` (sha256 5f752c30da29cd83)
-
-```text
-   × cssVarName > kebab-case с префиксом --aoi- 6ms
-   × applyTheme > работает на documentElement 1ms
-AssertionError: expected '--theme-bg' to be '--aoi-bg' // Object.is equality
-AssertionError: expected '' to be '#17181c' // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
---- tail ---
- ❯ tests/themes.test.ts:66:30
-     64| describe('cssVarName', () => {
-     65|   it('kebab-case с префиксом --aoi-', () => {
-     66|     expect(cssVarName('bg')).toBe('--aoi-bg');
+Received: "11 шаг"
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
        |                              ^
-     67|     expect(cssVarName('bgPanel')).toBe('--aoi-bg-panel');
-     68|     expect(cssVarName('bgElevated')).toBe('--aoi-bg-elevated');
+     15|     });
+     16|   }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  tests/themes.test.ts > applyTheme > работает на documentElement
-AssertionError: expected '' to be '#17181c' // Object.is equality
-- Expected
-+ Received
-- #17181c
- ❯ tests/themes.test.ts:184:73
-    182|     applyTheme(document.documentElement, 'dark');
-    183|     expect(document.documentElement.dataset.theme).toBe('dark');
-    184|     expect(document.documentElement.style.getPropertyValue('--aoi-bg')…
-       |                                                                         ^
-    185|   });
-    186| });
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 111 → «111 шагов»
+AssertionError: expected '111 шаг' to be '111 шагов' // Object.is equality
+Expected: "111 шагов"
+Received: "111 шаг"
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
  Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
-   Start at  16:57:48
-   Duration  1.23s (transform 42ms, setup 0ms, collect 43ms, tests 25ms, environment 810ms, prepare 120ms)
+      Tests  2 failed | 30 passed (32)
+   Start at  05:32:00
+   Duration  566ms (transform 47ms, setup 0ms, collect 45ms, tests 13ms, environment 0ms, prepare 146ms)
 ```
 
-### RUN-1595 — MUT-006 restored
-- Время: 2026-10-29T15:57:49.790Z · длительность 2.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1779 — MUT-001 restored
+- Время: 2026-10-30T04:32:01.629Z · длительность 1.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1595.log` (sha256 f556cfe91c38b585)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1779.log` (sha256 1b841d9a5ee44f1c)
 
 ```text
  Test Files  1 passed (1)
-      Tests  31 passed (31)
+      Tests  32 passed (32)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
  Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:57:50
-   Duration  1.40s (transform 39ms, setup 0ms, collect 41ms, tests 18ms, environment 920ms, prepare 132ms)
+      Tests  32 passed (32)
+   Start at  05:32:02
+   Duration  505ms (transform 49ms, setup 0ms, collect 48ms, tests 7ms, environment 0ms, prepare 162ms)
 ```
 
-### MUT-006 — итог: css var prefix
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `'--aoi-'` → `'--theme-'`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1593 (exit 0) · mutant RUN-1594 (exit 1) · restored RUN-1595 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 31 failed)**
+### MUT-001 — итог: склонение: включение 11 в шаг
+- HEAD: `8d4a1e3`
+- blob: `36adef764c982d980f6373f157ef0efca194b788`
+- Файл: `src/components/shell/format.ts` (sha256: b2680bee7189f07b4adc93d7060c0a6a084a3d8866717b85bbe2375320a35c59 · sha256 до/после: b2680bee7189 / b2680bee7189)
+- Мутация: `rem100 < 11 || rem100 > 14` → `rem100 <= 11 || rem100 > 14`
+- Команда: `npm test -- src/components/shell/format.test.ts`
+- Прогоны: baseline RUN-1777 (exit 0) · mutant RUN-1778 (exit 1) · restored RUN-1779 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 32 failed)**
 
-### MUT-007 — css var lowercase (начат)
-### RUN-1596 — MUT-007 baseline
-- Время: 2026-10-29T15:58:10.893Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### MUT-002 — склонение: окончание шаг (начат)
+### RUN-1780 — MUT-002 baseline
+- Время: 2026-10-30T04:32:07.891Z · длительность 1.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1596.log` (sha256 bcf0480c18b50630)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1780.log` (sha256 f6c59ea27fbb7f18)
 
 ```text
  Test Files  1 passed (1)
-      Tests  31 passed (31)
+      Tests  32 passed (32)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 20ms
+ ✓ src/components/shell/format.test.ts (32 tests) 5ms
  Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:58:11
-   Duration  1.24s (transform 39ms, setup 0ms, collect 41ms, tests 20ms, environment 815ms, prepare 94ms)
+      Tests  32 passed (32)
+   Start at  05:32:08
+   Duration  534ms (transform 38ms, setup 0ms, collect 38ms, tests 5ms, environment 0ms, prepare 125ms)
 ```
 
-### RUN-1597 — MUT-007 mutant
-- Время: 2026-10-29T15:58:13.560Z · длительность 3.0s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1781 — MUT-002 mutant
+- Время: 2026-10-30T04:32:09.824Z · длительность 1.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1597.log` (sha256 a5d205c9f971e2a6)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1781.log` (sha256 5955156b8c334c95)
 
 ```text
-Error: Transform failed with 1 error:
+   × pluralSteps > 1 → «1 шаг» 6ms
+   × pluralSteps > 2 → «2 шага» 1ms
+   × pluralSteps > 21 → «21 шаг» 1ms
+   × pluralSteps > 22 → «22 шага» 0ms
+   × pluralSteps > 101 → «101 шаг» 1ms
+   × pluralSteps > 102 → «102 шага» 1ms
+   × pluralSteps > 121 → «121 шаг» 1ms
+   × pluralSteps > 1001 → «1001 шаг» 1ms
+   × statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением 1ms
+AssertionError: expected '1 шагов' to be '1 шаг' // Object.is equality
+AssertionError: expected '2 шаг' to be '2 шага' // Object.is equality
+AssertionError: expected '21 шагов' to be '21 шаг' // Object.is equality
+AssertionError: expected '22 шаг' to be '22 шага' // Object.is equality
+AssertionError: expected '101 шагов' to be '101 шаг' // Object.is equality
+AssertionError: expected '102 шаг' to be '102 шага' // Object.is equality
+AssertionError: expected '121 шагов' to be '121 шаг' // Object.is equality
+AssertionError: expected '1001 шагов' to be '1001 шаг' // Object.is equality
+AssertionError: expected 'Сессия aaaaaaaa · 1 шагов' to be 'Сессия aaaaaaaa · 1 шаг' // Object.is equality
  Test Files  1 failed (1)
+      Tests  9 failed | 23 passed (32)
 --- tail ---
+Received: "1001 шагов"
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+ FAIL  src/components/shell/format.test.ts > statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением
+AssertionError: expected 'Сессия aaaaaaaa · 1 шагов' to be 'Сессия aaaaaaaa · 1 шаг' // Object.is equality
+Expected: "Сессия aaaaaaaa · 1 шаг"
+Received: "Сессия aaaaaaaa · 1 шагов"
+ ❯ src/components/shell/format.test.ts:34:89
+     32|     expect(statusBarText({ detailsStatus: 'success', details: d('7363f…
+     33|       .toBe('Сессия 7363ff4a · 356 шагов');
+     34|     expect(statusBarText({ detailsStatus: 'success', details: d('aaaaa…
+       |                                                                                         ^
+     35|     expect(statusBarText({ detailsStatus: 'success', details: d('bbbbb…
+     36|     expect(statusBarText({ detailsStatus: 'success', details: d('ccccc…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+ Test Files  1 failed (1)
+      Tests  9 failed | 23 passed (32)
+   Start at  05:32:10
+   Duration  533ms (transform 40ms, setup 0ms, collect 45ms, tests 17ms, environment 0ms, prepare 122ms)
+```
+
+### RUN-1782 — MUT-002 restored
+- Время: 2026-10-30T04:32:11.730Z · длительность 1.9s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1782.log` (sha256 05adeff13964ca42)
+
+```text
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
-⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/themes.test.ts [ tests/themes.test.ts ]
-Error: Transform failed with 1 error:
-F:/AI/Antigravity/src/theme/themes.ts:86:52: ERROR: Expected ";" but found "label"
-  Plugin: vite:esbuild
-  File: F:/AI/Antigravity/src/theme/themes.ts:86:52
-  Expected ";" but found "label"
-  84 |  
-  85 |  export function cssVarName(key: TokenKey): string {
-  86 |    return '--aoi-' + key.replace(/([A-Z])/g, '-$1')--label;
-     |                                                      ^
-  87 |  }
-  88 |  
- ❯ failureErrorWithLog node_modules/esbuild/lib/main.js:1467:15
- ❯ node_modules/esbuild/lib/main.js:736:50
- ❯ responseCallbacks.<computed> node_modules/esbuild/lib/main.js:603:9
- ❯ handleIncomingPacket node_modules/esbuild/lib/main.js:658:12
- ❯ Socket.readFromStdout node_modules/esbuild/lib/main.js:581:7
+ ✓ src/components/shell/format.test.ts (32 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  05:32:12
+   Duration  577ms (transform 59ms, setup 0ms, collect 62ms, tests 8ms, environment 0ms, prepare 195ms)
+```
+
+### MUT-002 — итог: склонение: окончание шаг
+- HEAD: `8d4a1e3`
+- blob: `36adef764c982d980f6373f157ef0efca194b788`
+- Файл: `src/components/shell/format.ts` (sha256: b2680bee7189f07b4adc93d7060c0a6a084a3d8866717b85bbe2375320a35c59 · sha256 до/после: b2680bee7189 / b2680bee7189)
+- Мутация: `rem10 === 1` → `rem10 === 2`
+- Команда: `npm test -- src/components/shell/format.test.ts`
+- Прогоны: baseline RUN-1780 (exit 0) · mutant RUN-1781 (exit 1) · restored RUN-1782 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 9 из 32 failed)**
+
+### MUT-003 — статус-бар: ветка idle (начат)
+### RUN-1783 — MUT-003 baseline
+- Время: 2026-10-30T04:32:18.969Z · длительность 1.9s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1783.log` (sha256 8c9616ce49240adf)
+
+```text
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/shell/format.test.ts (32 tests) 4ms
+ Test Files  1 passed (1)
+      Tests  32 passed (32)
+   Start at  05:32:20
+   Duration  474ms (transform 38ms, setup 0ms, collect 38ms, tests 4ms, environment 0ms, prepare 132ms)
+```
+
+### RUN-1784 — MUT-003 mutant
+- Время: 2026-10-30T04:32:20.952Z · длительность 1.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1784.log` (sha256 e4bf64710b419725)
+
+```text
+   × statusBarText > loading → «Загрузка сессии» 8ms
+AssertionError: expected 'Сессия не выбрана' to be 'Загрузка сессии' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 31 passed (32)
+--- tail ---
+   ✓ pluralSteps > 1001 → «1001 шаг» 0ms
+   ✓ pluralSteps > 11000 → «11000 шагов» 0ms
+   ✓ statusBarText > idle → «Сессия не выбрана» (даже если details почему-то заполнен) 0ms
+   × statusBarText > loading → «Загрузка сессии» 8ms
+     → expected 'Сессия не выбрана' to be 'Загрузка сессии' // Object.is equality
+   ✓ statusBarText > error → «Сессия не загружена» 0ms
+   ✓ statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением 0ms
+   ✓ statusBarText > success без details (рассинхрон) → «Сессия не выбрана», без исключения 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/shell/format.test.ts > statusBarText > loading → «Загрузка сессии»
+AssertionError: expected 'Сессия не выбрана' to be 'Загрузка сессии' // Object.is equality
+Expected: "Загрузка сессии"
+Received: "Сессия не выбрана"
+ ❯ src/components/shell/format.test.ts:26:72
+     24|   });
+     25|   it('loading → «Загрузка сессии»', () => {
+     26|     expect(statusBarText({ detailsStatus: 'loading', details: null }))…
+       |                                                                        ^
+     27|   });
+     28|   it('error → «Сессия не загружена»', () => {
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  no tests
-   Start at  16:58:15
-   Duration  1.38s (transform 37ms, setup 0ms, collect 0ms, tests 0ms, environment 833ms, prepare 181ms)
+      Tests  1 failed | 31 passed (32)
+   Start at  05:32:22
+   Duration  529ms (transform 46ms, setup 0ms, collect 41ms, tests 14ms, environment 0ms, prepare 149ms)
 ```
 
-### RUN-1598 — MUT-007 restored
-- Время: 2026-10-29T15:58:16.679Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1785 — MUT-003 restored
+- Время: 2026-10-30T04:32:22.870Z · длительность 1.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1598.log` (sha256 01bbb8b549e4e1dc)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1785.log` (sha256 7b5fb8c5eecaeff3)
 
 ```text
  Test Files  1 passed (1)
-      Tests  31 passed (31)
+      Tests  32 passed (32)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
  Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:58:17
-   Duration  1.22s (transform 40ms, setup 0ms, collect 42ms, tests 19ms, environment 798ms, prepare 101ms)
+      Tests  32 passed (32)
+   Start at  05:32:23
+   Duration  461ms (transform 55ms, setup 0ms, collect 55ms, tests 7ms, environment 0ms, prepare 159ms)
 ```
 
-### MUT-007 — итог: css var lowercase
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `.toLowerCase()` → `--label`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1596 (exit 0) · mutant RUN-1597 (exit 1) · restored RUN-1598 (exit 0)
-- **Вердикт: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)**
+### MUT-003 — итог: статус-бар: ветка idle
+- HEAD: `8d4a1e3`
+- blob: `36adef764c982d980f6373f157ef0efca194b788`
+- Файл: `src/components/shell/format.ts` (sha256: b2680bee7189f07b4adc93d7060c0a6a084a3d8866717b85bbe2375320a35c59 · sha256 до/после: b2680bee7189 / b2680bee7189)
+- Мутация: `state.detailsStatus === 'idle'` → `state.detailsStatus === 'loading'`
+- Команда: `npm test -- src/components/shell/format.test.ts`
+- Прогоны: baseline RUN-1783 (exit 0) · mutant RUN-1784 (exit 1) · restored RUN-1785 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 32 failed)**
 
-### MUT-008 — contrast ratio offset (начат)
-### RUN-1599 — MUT-008 baseline
-- Время: 2026-10-29T15:58:26.447Z · длительность 2.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### MUT-004 — статус-бар: разделитель интерпункт (начат)
+### RUN-1786 — MUT-004 baseline
+- Время: 2026-10-30T04:32:30.419Z · длительность 3.1s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1599.log` (sha256 f6b32656bf938102)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1786.log` (sha256 43bf142a0b1395f7)
 
 ```text
  Test Files  1 passed (1)
-      Tests  31 passed (31)
+      Tests  32 passed (32)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 20ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
  Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:58:27
-   Duration  1.32s (transform 37ms, setup 0ms, collect 39ms, tests 20ms, environment 861ms, prepare 103ms)
+      Tests  32 passed (32)
+   Start at  05:32:32
+   Duration  807ms (transform 62ms, setup 0ms, collect 68ms, tests 7ms, environment 0ms, prepare 213ms)
 ```
 
-### RUN-1600 — MUT-008 mutant
-- Время: 2026-10-29T15:58:29.261Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1787 — MUT-004 mutant
+- Время: 2026-10-30T04:32:33.678Z · длительность 2.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1600.log` (sha256 9cc1d28a7bc036f3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1787.log` (sha256 e154efcf8a24853c)
 
 ```text
-   × contrastRatio (WCAG 2.x) > чёрный на белом = 21 6ms
-   × contrastRatio (WCAG 2.x) > одинаковые цвета = 1 1ms
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов) 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов) 0ms
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 0ms
-AssertionError: expected 21.2 to be close to 21, received difference is 0.1999999999999993, but expected 0.000005
-AssertionError: expected 1.0571217794253056 to be close to 1, received difference is 0.05712177942530561, but expected 5e-11
-AssertionError: expected 4.520737924563663 to be close to 4.4778, received difference is 0.04293792456366319, but expected 0.0005
-AssertionError: expected 4.036557501904037 to be close to 3.9985, received difference is 0.03805750190403678, but expected 0.0005
-AssertionError: expected 15.503999999999998 to be close to 15.3, received difference is 0.20399999999999707, but expected 0.05
-AssertionError: expected 2.6439999999999997 to be close to 2.444, received difference is 0.19999999999999973, but expected 0.005
-AssertionError: expected 1.2303526983548836 to be close to 1.0304, received difference is 0.1999526983548836, but expected 0.00005
+   × statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением 9ms
+AssertionError: expected 'Сессия 7363ff4a - 356 шагов' to be 'Сессия 7363ff4a · 356 шагов' // Object.is equality
  Test Files  1 failed (1)
-      Tests  7 failed | 24 passed (31)
+      Tests  1 failed | 31 passed (32)
 --- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов)
-AssertionError: expected 2.6439999999999997 to be close to 2.444, received difference is 0.19999999999999973, but expected 0.005
- ❯ tests/themes.test.ts:35:49
-     33|   });
-     34|   it('известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов…
-     35|     expect(contrastRatio('#0000ff', '#000000')).toBeCloseTo(2.444, 2);
-       |                                                 ^
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.2303526983548836 to be close to 1.0304, received difference is 0.1999526983548836, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+   ✓ pluralSteps > 1001 → «1001 шаг» 0ms
+   ✓ pluralSteps > 11000 → «11000 шагов» 0ms
+   ✓ statusBarText > idle → «Сессия не выбрана» (даже если details почему-то заполнен) 0ms
+   ✓ statusBarText > loading → «Загрузка сессии» 0ms
+   ✓ statusBarText > error → «Сессия не загружена» 0ms
+   × statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением 9ms
+     → expected 'Сессия 7363ff4a - 356 шагов' to be 'Сессия 7363ff4a · 356 шагов' // Object.is equality
+   ✓ statusBarText > success без details (рассинхрон) → «Сессия не выбрана», без исключения 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/shell/format.test.ts > statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением
+AssertionError: expected 'Сессия 7363ff4a - 356 шагов' to be 'Сессия 7363ff4a · 356 шагов' // Object.is equality
+Expected: "Сессия 7363ff4a · 356 шагов"
+Received: "Сессия 7363ff4a - 356 шагов"
+ ❯ src/components/shell/format.test.ts:33:8
+     31|   it('success: первые 8 символов id, разделитель « · », шаги со склоне…
+     32|     expect(statusBarText({ detailsStatus: 'success', details: d('7363f…
+     33|       .toBe('Сессия 7363ff4a · 356 шагов');
+       |        ^
+     34|     expect(statusBarText({ detailsStatus: 'success', details: d('aaaaa…
+     35|     expect(statusBarText({ detailsStatus: 'success', details: d('bbbbb…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  7 failed | 24 passed (31)
-   Start at  16:58:30
-   Duration  1.35s (transform 39ms, setup 0ms, collect 41ms, tests 25ms, environment 870ms, prepare 132ms)
+      Tests  1 failed | 31 passed (32)
+   Start at  05:32:35
+   Duration  719ms (transform 67ms, setup 0ms, collect 77ms, tests 15ms, environment 0ms, prepare 243ms)
 ```
 
-### RUN-1601 — MUT-008 restored
-- Время: 2026-10-29T15:58:31.981Z · длительность 2.4s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1788 — MUT-004 restored
+- Время: 2026-10-30T04:32:36.603Z · длительность 2.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/components/shell/format.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1601.log` (sha256 74103eae6d5d2ad5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1788.log` (sha256 f653883387e0c16c)
 
 ```text
  Test Files  1 passed (1)
-      Tests  31 passed (31)
+      Tests  32 passed (32)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 17ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
  Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  16:58:33
-   Duration  1.12s (transform 38ms, setup 0ms, collect 40ms, tests 17ms, environment 760ms, prepare 98ms)
+      Tests  32 passed (32)
+   Start at  05:32:38
+   Duration  747ms (transform 57ms, setup 0ms, collect 58ms, tests 7ms, environment 0ms, prepare 185ms)
 ```
 
-### MUT-008 — итог: contrast ratio offset
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/theme/themes.ts`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `(lighter + 0.05)` → `(lighter + 0.06)`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1599 (exit 0) · mutant RUN-1600 (exit 1) · restored RUN-1601 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 7 из 31 failed)**
+### MUT-004 — итог: статус-бар: разделитель интерпункт
+- HEAD: `8d4a1e3`
+- blob: `36adef764c982d980f6373f157ef0efca194b788`
+- Файл: `src/components/shell/format.ts` (sha256: b2680bee7189f07b4adc93d7060c0a6a084a3d8866717b85bbe2375320a35c59 · sha256 до/после: b2680bee7189 / b2680bee7189)
+- Мутация: `Сессия ${idPrefix} · ${steps}` → `Сессия ${idPrefix} - ${steps}`
+- Команда: `npm test -- src/components/shell/format.test.ts`
+- Прогоны: baseline RUN-1786 (exit 0) · mutant RUN-1787 (exit 1) · restored RUN-1788 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 32 failed)**
 
-### MUT-009 — left min boundary (начат)
-### RUN-1602 — MUT-009 baseline
-- Время: 2026-10-29T15:58:43.637Z · длительность 2.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
+### MUT-005 — перетаскивание: знак смещения правой ручки (начат)
+### RUN-1789 — MUT-005 baseline
+- Время: 2026-10-30T04:32:51.286Z · длительность 5.0s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1602.log` (sha256 b1cc32dd3e6e006c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1789.log` (sha256 984399b2fd2603a0)
 
 ```text
  Test Files  1 passed (1)
-      Tests  24 passed (24)
+      Tests  34 passed (34)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 56ms
+ ✓ src/App.shell.test.tsx (34 tests) 641ms
  Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:58:44
-   Duration  1.51s (transform 43ms, setup 0ms, collect 37ms, tests 56ms, environment 961ms, prepare 115ms)
+      Tests  34 passed (34)
+   Start at  05:32:52
+   Duration  3.65s (transform 188ms, setup 0ms, collect 536ms, tests 641ms, environment 1.80s, prepare 233ms)
 ```
 
-### RUN-1603 — MUT-009 mutant
-- Время: 2026-10-29T15:58:46.550Z · длительность 3.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
+### RUN-1790 — MUT-005 mutant
+- Время: 2026-10-30T04:32:56.471Z · длительность 5.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1603.log` (sha256 a58789fa49ce54a3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1790.log` (sha256 774ebfa90f979fc5)
 
 ```text
-   × константы > ключ хранилища и границы ширин 43ms
-   × действия > setLeftWidth: границы 200..600 включительно, за границей — зажим 4ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
-AssertionError: expected [ 201, 320, 600 ] to deeply equal [ 200, 320, 600 ]
-AssertionError: expected 201 to be 200 // Object.is equality
-AssertionError: expected 201 to be 200 // Object.is equality
+   × ручки изменения ширины > S16: правая ручка тянется в обратную сторону 30ms
+   × ручки изменения ширины > S17: границы при перетаскивании: зажим 200..600 и 240..700 33ms
+AssertionError: expected '310px' to be '410px' // Object.is equality
+AssertionError: expected '240px' to be '700px' // Object.is equality
  Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
+      Tests  2 failed | 32 passed (34)
 --- tail ---
-     70|     const { useLayoutStore } = await fresh();
-     71|     const set = (n: number) => { useLayoutStore.getState().setLeftWidt…
-     72|     expect(set(200)).toBe(200);
-       |                      ^
-     73|     expect(set(600)).toBe(600);
-     74|     expect(set(199)).toBe(200);
+Received: "310px"
+ ❯ src/App.shell.test.tsx:230:42
+    228|     fireEvent.mouseDown(r, { clientX: 800, button: 0 });
+    229|     fireEvent.mouseMove(window, { clientX: 750 });
+    230|     expect(right(container).style.width).toBe('410px');
+       |                                          ^
+    231|     fireEvent.mouseMove(window, { clientX: 830 });
+    232|     expect(right(container).style.width).toBe('330px');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S17: границы при перетаскивании: зажим 200..600 и 240..700
+AssertionError: expected '240px' to be '700px' // Object.is equality
+Expected: "700px"
+Received: "240px"
+ ❯ src/App.shell.test.tsx:245:42
+    243|     fireEvent.mouseDown(hRight() as HTMLElement, { clientX: 0, button:…
+    244|     fireEvent.mouseMove(window, { clientX: -10000 });
+    245|     expect(right(container).style.width).toBe('700px');
+       |                                          ^
+    246|     fireEvent.mouseMove(window, { clientX: 10000 });
+    247|     expect(right(container).style.width).toBe('240px');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:32:57
+   Duration  3.66s (transform 216ms, setup 0ms, collect 632ms, tests 1.04s, environment 1.38s, prepare 286ms)
+```
+
+### RUN-1791 — MUT-005 restored
+- Время: 2026-10-30T04:33:01.888Z · длительность 4.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1791.log` (sha256 b8c44b232b534e56)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 639ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:33:03
+   Duration  3.03s (transform 181ms, setup 0ms, collect 412ms, tests 639ms, environment 1.37s, prepare 217ms)
+```
+
+### MUT-005 — итог: перетаскивание: знак смещения правой ручки
+- HEAD: `8d4a1e3`
+- blob: `6642f0a342980345371bda4b0e58069e3b109235`
+- Файл: `src/components/shell/ResizeHandle.tsx` (sha256: 5853cf583ad988f538c8f0c294d69eb66f7ddb047fe678b51171107ac6a18138 · sha256 до/после: 5853cf583ad9 / 5853cf583ad9)
+- Мутация: `const nextWidth = side === 'left' ? startWidth + deltaX : startWidth - deltaX;` → `const nextWidth = side === 'left' ? startWidth + deltaX : startWidth + deltaX;`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1789 (exit 0) · mutant RUN-1790 (exit 1) · restored RUN-1791 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 34 failed)**
+
+### MUT-006 — клавиши: шаг с Shift (64) (начат)
+### RUN-1792 — MUT-006 baseline
+- Время: 2026-10-30T04:33:12.515Z · длительность 5.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1792.log` (sha256 7e6db8ff76d8bae3)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 564ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:33:14
+   Duration  3.69s (transform 178ms, setup 0ms, collect 382ms, tests 564ms, environment 1.96s, prepare 223ms)
+```
+
+### RUN-1793 — MUT-006 mutant
+- Время: 2026-10-30T04:33:18.382Z · длительность 3.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1793.log` (sha256 2789a65fc2984884)
+
+```text
+   × ручки изменения ширины > S12: клавиши левой ручки: → +16, ← −16, Shift+→ +64, Home/End 34ms
+   × ручки изменения ширины > S13: клавиши правой ручки зеркальны: ← +16, → −16, Home/End 17ms
+AssertionError: expected '336px' to be '368px' // Object.is equality
+AssertionError: expected '376px' to be '408px' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+--- tail ---
+Received: "336px"
+ ❯ src/App.shell.test.tsx:180:41
+    178|     expect(left(container).style.width).toBe('304px');
+    179|     fireEvent.keyDown(l, { key: 'ArrowRight', shiftKey: true });
+    180|     expect(left(container).style.width).toBe('368px');
+       |                                         ^
+    181|     fireEvent.keyDown(l, { key: 'ArrowLeft', shiftKey: true });
+    182|     expect(left(container).style.width).toBe('304px');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S13: клавиши правой ручки зеркальны: ← +16, → −16, Home/End
+AssertionError: expected '376px' to be '408px' // Object.is equality
+Expected: "408px"
+Received: "376px"
+ ❯ src/App.shell.test.tsx:198:42
+    196|     expect(right(container).style.width).toBe('344px');
+    197|     fireEvent.keyDown(r, { key: 'ArrowLeft', shiftKey: true });
+    198|     expect(right(container).style.width).toBe('408px');
+       |                                          ^
+    199|     fireEvent.keyDown(r, { key: 'Home' });
+    200|     expect(right(container).style.width).toBe('240px');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:33:19
+   Duration  2.20s (transform 136ms, setup 0ms, collect 317ms, tests 534ms, environment 953ms, prepare 122ms)
+```
+
+### RUN-1794 — MUT-006 restored
+- Время: 2026-10-30T04:33:21.813Z · длительность 3.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1794.log` (sha256 bbb11efad1fc378b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 453ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:33:22
+   Duration  2.18s (transform 132ms, setup 0ms, collect 324ms, tests 453ms, environment 923ms, prepare 139ms)
+```
+
+### MUT-006 — итог: клавиши: шаг с Shift (64)
+- HEAD: `8d4a1e3`
+- blob: `6642f0a342980345371bda4b0e58069e3b109235`
+- Файл: `src/components/shell/ResizeHandle.tsx` (sha256: 5853cf583ad988f538c8f0c294d69eb66f7ddb047fe678b51171107ac6a18138 · sha256 до/после: 5853cf583ad9 / 5853cf583ad9)
+- Мутация: `const step = e.shiftKey ? 64 : 16;` → `const step = e.shiftKey ? 32 : 16;`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1792 (exit 0) · mutant RUN-1793 (exit 1) · restored RUN-1794 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 34 failed)**
+
+### MUT-007 — клавиши: шаг без Shift (16) (начат)
+### RUN-1795 — MUT-007 baseline
+- Время: 2026-10-30T04:33:29.377Z · длительность 3.1s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1795.log` (sha256 7aea3293ce021955)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 475ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:33:30
+   Duration  2.05s (transform 126ms, setup 0ms, collect 302ms, tests 475ms, environment 855ms, prepare 150ms)
+```
+
+### RUN-1796 — MUT-007 mutant
+- Время: 2026-10-30T04:33:32.606Z · длительность 7.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1796.log` (sha256 d073b13f7a4869a8)
+
+```text
+   × ручки изменения ширины > S12: клавиши левой ручки: → +16, ← −16, Shift+→ +64, Home/End 29ms
+   × ручки изменения ширины > S13: клавиши правой ручки зеркальны: ← +16, → −16, Home/End 34ms
+   × ручки изменения ширины > S20: ширина сохраняется в localStorage 29ms
+AssertionError: expected '328px' to be '336px' // Object.is equality
+AssertionError: expected '368px' to be '376px' // Object.is equality
+AssertionError: expected 328 to be 336 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  3 failed | 31 passed (34)
+--- tail ---
+    191|     const r = hRight() as HTMLElement;
+    192|     fireEvent.keyDown(r, { key: 'ArrowLeft' });
+    193|     expect(right(container).style.width).toBe('376px');
+       |                                          ^
+    194|     fireEvent.keyDown(r, { key: 'ArrowRight' });
+    195|     fireEvent.keyDown(r, { key: 'ArrowRight' });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 201 to be 200 // Object.is equality
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S20: ширина сохраняется в localStorage
+AssertionError: expected 328 to be 336 // Object.is equality
 - Expected
 + Received
-- 200
-+ 201
- ❯ tests/useLayoutStore.test.ts:210:49
-    208|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 10, r…
-    209|     const { useLayoutStore } = await fresh();
-    210|     expect(useLayoutStore.getState().leftWidth).toBe(200);
-       |                                                 ^
-    211|     expect(useLayoutStore.getState().rightWidth).toBe(700);
-    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
-   Start at  16:58:47
-   Duration  2.21s (transform 80ms, setup 0ms, collect 74ms, tests 124ms, environment 1.36s, prepare 206ms)
-```
-
-### RUN-1604 — MUT-009 restored
-- Время: 2026-10-29T15:58:50.343Z · длительность 4.1s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1604.log` (sha256 8cce65d3ef5b5fbf)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 110ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:58:51
-   Duration  2.46s (transform 76ms, setup 0ms, collect 67ms, tests 110ms, environment 1.71s, prepare 193ms)
-```
-
-### MUT-009 — итог: left min boundary
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: 84161ee61d158090c8ea3f1b1e3fba82c53eb905d160fc28893c123ec88908fc · sha256 до/после: 84161ee61d15 / 84161ee61d15)
-- Мутация: `LEFT_MIN = 200` → `LEFT_MIN = 201`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1602 (exit 0) · mutant RUN-1603 (exit 1) · restored RUN-1604 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 24 failed)**
-
-### MUT-010 — left max boundary (начат)
-### RUN-1605 — MUT-010 baseline
-- Время: 2026-10-29T15:59:04.899Z · длительность 2.4s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1605.log` (sha256 9d4ed03fb1dce88d)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 62ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:59:05
-   Duration  1.18s (transform 49ms, setup 0ms, collect 42ms, tests 62ms, environment 757ms, prepare 113ms)
-```
-
-### RUN-1606 — MUT-010 mutant
-- Время: 2026-10-29T15:59:07.403Z · длительность 3.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1606.log` (sha256 ccb3ecdba9089de8)
-
-```text
-   × константы > ключ хранилища и границы ширин 26ms
-   × действия > setLeftWidth: границы 200..600 включительно, за границей — зажим 2ms
-   × сохранение > в хранилище попадает уже зажатое значение 2ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
-AssertionError: expected [ 200, 320, 599 ] to deeply equal [ 200, 320, 600 ]
-AssertionError: expected 599 to be 600 // Object.is equality
-AssertionError: expected 599 to be 600 // Object.is equality
-AssertionError: expected 599 to be 600 // Object.is equality
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
---- tail ---
-    151|     const { useLayoutStore } = await fresh();
-    152|     useLayoutStore.getState().setLeftWidth(5000);
-    153|     expect(JSON.parse(window.localStorage.getItem(KEY) as string).left…
+- 336
++ 328
+ ❯ src/App.shell.test.tsx:280:78
+    278|     render(<App />);
+    279|     fireEvent.keyDown(hLeft() as HTMLElement, { key: 'ArrowRight' });
+    280|     expect(JSON.parse(window.localStorage.getItem(KEY) as string).left…
        |                                                                              ^
-    154|   });
-    155|   it('сохранённое состояние восстанавливается после перезагрузки модул…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 599 to be 600 // Object.is equality
-- Expected
-+ Received
-- 600
-+ 599
- ❯ tests/useLayoutStore.test.ts:214:55
-    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
-    213|     const again = await fresh();
-    214|     expect(again.useLayoutStore.getState().leftWidth).toBe(600);
-       |                                                       ^
-    215|     expect(again.useLayoutStore.getState().rightWidth).toBe(240);
-    216|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
-   Start at  16:59:08
-   Duration  1.80s (transform 56ms, setup 0ms, collect 43ms, tests 74ms, environment 1.11s, prepare 165ms)
-```
-
-### RUN-1607 — MUT-010 restored
-- Время: 2026-10-29T15:59:11.041Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1607.log` (sha256 a2559a5da7b9d5d9)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 65ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:59:12
-   Duration  1.25s (transform 43ms, setup 0ms, collect 36ms, tests 65ms, environment 800ms, prepare 113ms)
-```
-
-### MUT-010 — итог: left max boundary
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: 84161ee61d158090c8ea3f1b1e3fba82c53eb905d160fc28893c123ec88908fc · sha256 до/после: 84161ee61d15 / 84161ee61d15)
-- Мутация: `LEFT_MAX = 600` → `LEFT_MAX = 599`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1605 (exit 0) · mutant RUN-1606 (exit 1) · restored RUN-1607 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 24 failed)**
-
-### MUT-011 — right min boundary (начат)
-### RUN-1608 — MUT-011 baseline
-- Время: 2026-10-29T15:59:17.718Z · длительность 3.1s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1608.log` (sha256 a5c4fc39a082d64c)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 51ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:59:19
-   Duration  1.48s (transform 48ms, setup 0ms, collect 35ms, tests 51ms, environment 940ms, prepare 175ms)
-```
-
-### RUN-1609 — MUT-011 mutant
-- Время: 2026-10-29T15:59:20.887Z · длительность 3.1s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1609.log` (sha256 de152165a77d580f)
-
-```text
-   × константы > ключ хранилища и границы ширин 27ms
-   × действия > setRightWidth: границы 240..700 включительно, за границей — зажим 2ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 5ms
-AssertionError: expected [ 241, 360, 700 ] to deeply equal [ 240, 360, 700 ]
-AssertionError: expected 241 to be 240 // Object.is equality
-AssertionError: expected 241 to be 240 // Object.is equality
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
---- tail ---
-     80|     const { useLayoutStore } = await fresh();
-     81|     const set = (n: number) => { useLayoutStore.getState().setRightWid…
-     82|     expect(set(240)).toBe(240);
-       |                      ^
-     83|     expect(set(700)).toBe(700);
-     84|     expect(set(239)).toBe(240);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 241 to be 240 // Object.is equality
-- Expected
-+ Received
-- 240
-+ 241
- ❯ tests/useLayoutStore.test.ts:215:56
-    213|     const again = await fresh();
-    214|     expect(again.useLayoutStore.getState().leftWidth).toBe(600);
-    215|     expect(again.useLayoutStore.getState().rightWidth).toBe(240);
-       |                                                        ^
-    216|   });
-    217|   it('нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и …
+    281|   });
+    282| });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
  Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
-   Start at  16:59:22
-   Duration  1.59s (transform 51ms, setup 0ms, collect 35ms, tests 89ms, environment 986ms, prepare 170ms)
+      Tests  3 failed | 31 passed (34)
+   Start at  05:33:34
+   Duration  5.27s (transform 235ms, setup 0ms, collect 630ms, tests 1.11s, environment 2.60s, prepare 239ms)
 ```
 
-### RUN-1610 — MUT-011 restored
-- Время: 2026-10-29T15:59:24.075Z · длительность 2.9s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
+### RUN-1797 — MUT-007 restored
+- Время: 2026-10-30T04:33:40.440Z · длительность 5.6s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1610.log` (sha256 418914db457ef90b)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1797.log` (sha256 f8e4205760f946ab)
 
 ```text
  Test Files  1 passed (1)
-      Tests  24 passed (24)
+      Tests  34 passed (34)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 76ms
+ ✓ src/App.shell.test.tsx (34 tests) 882ms
  Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:59:25
-   Duration  1.50s (transform 48ms, setup 0ms, collect 40ms, tests 76ms, environment 1.06s, prepare 117ms)
+      Tests  34 passed (34)
+   Start at  05:33:42
+   Duration  3.67s (transform 183ms, setup 0ms, collect 531ms, tests 882ms, environment 1.53s, prepare 233ms)
 ```
 
-### MUT-011 — итог: right min boundary
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: 84161ee61d158090c8ea3f1b1e3fba82c53eb905d160fc28893c123ec88908fc · sha256 до/после: 84161ee61d15 / 84161ee61d15)
-- Мутация: `RIGHT_MIN = 240` → `RIGHT_MIN = 241`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1608 (exit 0) · mutant RUN-1609 (exit 1) · restored RUN-1610 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 24 failed)**
+### MUT-007 — итог: клавиши: шаг без Shift (16)
+- HEAD: `8d4a1e3`
+- blob: `6642f0a342980345371bda4b0e58069e3b109235`
+- Файл: `src/components/shell/ResizeHandle.tsx` (sha256: 5853cf583ad988f538c8f0c294d69eb66f7ddb047fe678b51171107ac6a18138 · sha256 до/после: 5853cf583ad9 / 5853cf583ad9)
+- Мутация: `const step = e.shiftKey ? 64 : 16;` → `const step = e.shiftKey ? 64 : 8;`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1795 (exit 0) · mutant RUN-1796 (exit 1) · restored RUN-1797 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 34 failed)**
 
-### MUT-012 — right max boundary (начат)
-### RUN-1611 — MUT-012 baseline
-- Время: 2026-10-29T15:59:32.908Z · длительность 3.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
+### MUT-008 — клавиши: Home переход к минимуму (начат)
+### RUN-1798 — MUT-008 baseline
+- Время: 2026-10-30T04:33:54.488Z · длительность 6.4s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1611.log` (sha256 c1a95e3e0fd5bc35)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1798.log` (sha256 3a5182c94d1da065)
 
 ```text
  Test Files  1 passed (1)
-      Tests  24 passed (24)
+      Tests  34 passed (34)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 63ms
+ ✓ src/App.shell.test.tsx (34 tests) 795ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  350ms
  Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:59:34
-   Duration  1.76s (transform 54ms, setup 0ms, collect 41ms, tests 63ms, environment 1.02s, prepare 171ms)
+      Tests  34 passed (34)
+   Start at  05:33:55
+   Duration  4.68s (transform 204ms, setup 0ms, collect 622ms, tests 795ms, environment 2.29s, prepare 377ms)
 ```
 
-### RUN-1612 — MUT-012 mutant
-- Время: 2026-10-29T15:59:36.503Z · длительность 2.9s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
+### RUN-1799 — MUT-008 mutant
+- Время: 2026-10-30T04:34:01.016Z · длительность 4.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1612.log` (sha256 0753120f83fd56f7)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1799.log` (sha256 06692ab78ae6f689)
 
 ```text
-   × константы > ключ хранилища и границы ширин 25ms
-   × действия > setRightWidth: границы 240..700 включительно, за границей — зажим 2ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
-AssertionError: expected [ 240, 360, 699 ] to deeply equal [ 240, 360, 700 ]
-AssertionError: expected 699 to be 700 // Object.is equality
-AssertionError: expected 699 to be 700 // Object.is equality
+   × ручки изменения ширины > S12: клавиши левой ручки: → +16, ← −16, Shift+→ +64, Home/End 54ms
+   × ручки изменения ширины > S13: клавиши правой ручки зеркальны: ← +16, → −16, Home/End 32ms
+AssertionError: expected '600px' to be '200px' // Object.is equality
+AssertionError: expected '700px' to be '240px' // Object.is equality
  Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
+      Tests  2 failed | 32 passed (34)
 --- tail ---
-     81|     const set = (n: number) => { useLayoutStore.getState().setRightWid…
-     82|     expect(set(240)).toBe(240);
-     83|     expect(set(700)).toBe(700);
-       |                      ^
-     84|     expect(set(239)).toBe(240);
-     85|     expect(set(701)).toBe(700);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 699 to be 700 // Object.is equality
-- Expected
-+ Received
-- 700
-+ 699
- ❯ tests/useLayoutStore.test.ts:211:50
-    209|     const { useLayoutStore } = await fresh();
-    210|     expect(useLayoutStore.getState().leftWidth).toBe(200);
-    211|     expect(useLayoutStore.getState().rightWidth).toBe(700);
-       |                                                  ^
-    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
-    213|     const again = await fresh();
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
-   Start at  16:59:37
-   Duration  1.34s (transform 45ms, setup 0ms, collect 35ms, tests 91ms, environment 832ms, prepare 126ms)
-```
-
-### RUN-1613 — MUT-012 restored
-- Время: 2026-10-29T15:59:39.515Z · длительность 3.1s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1613.log` (sha256 96a35613662bd1be)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 100ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:59:40
-   Duration  1.68s (transform 73ms, setup 0ms, collect 64ms, tests 100ms, environment 1.05s, prepare 111ms)
-```
-
-### MUT-012 — итог: right max boundary
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: 84161ee61d158090c8ea3f1b1e3fba82c53eb905d160fc28893c123ec88908fc · sha256 до/после: 84161ee61d15 / 84161ee61d15)
-- Мутация: `RIGHT_MAX = 700` → `RIGHT_MAX = 699`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1611 (exit 0) · mutant RUN-1612 (exit 1) · restored RUN-1613 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 24 failed)**
-
-### MUT-013 — left width rounding floor instead of round (начат)
-### RUN-1614 — MUT-013 baseline
-- Время: 2026-10-29T15:59:55.563Z · длительность 4.1s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1614.log` (sha256 623103f90c8c0d6e)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 96ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  16:59:57
-   Duration  2.29s (transform 59ms, setup 0ms, collect 50ms, tests 96ms, environment 1.49s, prepare 163ms)
-```
-
-### RUN-1615 — MUT-013 mutant
-- Время: 2026-10-29T15:59:59.930Z · длительность 2.8s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1615.log` (sha256 aa3d35c0ab2b0b9a)
-
-```text
-   × действия > setLeftWidth: значение в диапазоне сохраняется, округляется до целого 7ms
-AssertionError: expected 410 to be 411 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 1ms
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 1ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 2ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > действия > setLeftWidth: значение в диапазоне сохраняется, округляется до целого
-AssertionError: expected 410 to be 411 // Object.is equality
-- Expected
-+ Received
-- 411
-+ 410
- ❯ tests/useLayoutStore.test.ts:67:49
-     65|     expect(useLayoutStore.getState().leftWidth).toBe(410);
-     66|     useLayoutStore.getState().setLeftWidth(410.6);
-     67|     expect(useLayoutStore.getState().leftWidth).toBe(411);
-       |                                                 ^
-     68|   });
-     69|   it('setLeftWidth: границы 200..600 включительно, за границей — зажим…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:00:01
-   Duration  1.33s (transform 45ms, setup 0ms, collect 34ms, tests 73ms, environment 854ms, prepare 136ms)
-```
-
-### RUN-1616 — MUT-013 restored
-- Время: 2026-10-29T16:00:02.835Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1616.log` (sha256 6265cbc980c92907)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 66ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:00:03
-   Duration  1.35s (transform 59ms, setup 0ms, collect 49ms, tests 66ms, environment 835ms, prepare 131ms)
-```
-
-### MUT-013 — итог: left width rounding floor instead of round
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: 84161ee61d158090c8ea3f1b1e3fba82c53eb905d160fc28893c123ec88908fc · sha256 до/после: 84161ee61d15 / 84161ee61d15)
-- Мутация: `const leftWidth = Math.min(LEFT_MAX, Math.max(LEFT_MIN, Math.round(width)));` → `const leftWidth = Math.min(LEFT_MAX, Math.max(LEFT_MIN, Math.floor(width)));`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1614 (exit 0) · mutant RUN-1615 (exit 1) · restored RUN-1616 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-014 — finite check in safeLoad leftWidth (начат)
-### RUN-1617 — MUT-014 baseline
-- Время: 2026-10-29T16:00:27.563Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1617.log` (sha256 3b3e077d0b8b729e)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 59ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:00:28
-   Duration  1.29s (transform 46ms, setup 0ms, collect 40ms, tests 59ms, environment 839ms, prepare 114ms)
-```
-
-### RUN-1618 — MUT-014 mutant
-- Время: 2026-10-29T16:00:30.321Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1618.log` (sha256 3e528e164cceef09)
-
-```text
-   × устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 7ms
-AssertionError: expected 600 to be 320 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-   × устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 7ms
-     → expected 600 to be 320 // Object.is equality
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 2ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default
-AssertionError: expected 600 to be 320 // Object.is equality
-- Expected
-+ Received
-- 320
-+ 600
- ❯ tests/useLayoutStore.test.ts:220:49
-    218|     window.localStorage.setItem(KEY, '{"leftWidth":1e999,"rightWidth":…
-    219|     const { useLayoutStore } = await fresh();
-    220|     expect(useLayoutStore.getState().leftWidth).toBe(320);
-       |                                                 ^
-    221|     expect(useLayoutStore.getState().rightWidth).toBe(360);
-    222|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:00:31
-   Duration  1.28s (transform 43ms, setup 0ms, collect 36ms, tests 64ms, environment 826ms, prepare 111ms)
-```
-
-### RUN-1619 — MUT-014 restored
-- Время: 2026-10-29T16:00:33.000Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1619.log` (sha256 dcf63ea6eb28ce7a)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 59ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:00:34
-   Duration  1.25s (transform 43ms, setup 0ms, collect 35ms, tests 59ms, environment 816ms, prepare 111ms)
-```
-
-### MUT-014 — итог: finite check in safeLoad leftWidth
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: 84161ee61d158090c8ea3f1b1e3fba82c53eb905d160fc28893c123ec88908fc · sha256 до/после: 84161ee61d15 / 84161ee61d15)
-- Мутация: `typeof parsed.leftWidth === 'number' && Number.isFinite(parsed.leftWidth)` → `typeof parsed.leftWidth === 'number'`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1617 (exit 0) · mutant RUN-1618 (exit 1) · restored RUN-1619 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-015 — nan protection in setLeftWidth (начат)
-### RUN-1620 — MUT-015 baseline
-- Время: 2026-10-29T16:00:51.682Z · длительность 2.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1620.log` (sha256 e99ec3e185d39792)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 60ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:00:52
-   Duration  1.39s (transform 44ms, setup 0ms, collect 38ms, tests 60ms, environment 919ms, prepare 117ms)
-```
-
-### RUN-1621 — MUT-015 mutant
-- Время: 2026-10-29T16:00:54.478Z · длительность 2.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1621.log` (sha256 41a344f61b277d25)
-
-```text
-   × действия > NaN и ±Infinity игнорируются (состояние и хранилище не меняются) 8ms
-AssertionError: expected 200 to be 300 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 1ms
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 1ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 3ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > действия > NaN и ±Infinity игнорируются (состояние и хранилище не меняются)
-AssertionError: expected 200 to be 300 // Object.is equality
-- Expected
-+ Received
-- 300
-+ 200
- ❯ tests/useLayoutStore.test.ts:106:49
-    104|       useLayoutStore.getState().setRightWidth(bad);
-    105|     }
-    106|     expect(useLayoutStore.getState().leftWidth).toBe(300);
-       |                                                 ^
-    107|     expect(useLayoutStore.getState().rightWidth).toBe(400);
-    108|     expect(window.localStorage.getItem(KEY)).toBe(before);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:00:55
-   Duration  1.36s (transform 45ms, setup 0ms, collect 37ms, tests 67ms, environment 893ms, prepare 123ms)
-```
-
-### RUN-1622 — MUT-015 restored
-- Время: 2026-10-29T16:00:57.257Z · длительность 2.8s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1622.log` (sha256 069dadbfdae6e7fc)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 57ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:00:58
-   Duration  1.39s (transform 45ms, setup 0ms, collect 36ms, tests 57ms, environment 911ms, prepare 108ms)
-```
-
-### MUT-015 — итог: nan protection in setLeftWidth
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `!Number.isFinite(leftW)` → `false`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1620 (exit 0) · mutant RUN-1621 (exit 1) · restored RUN-1622 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-016 — array in storage fallback (начат)
-### RUN-1623 — MUT-016 baseline
-- Время: 2026-10-29T16:01:05.048Z · длительность 2.7s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1623.log` (sha256 ad84afacb80b1077)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 67ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:06
-   Duration  1.30s (transform 42ms, setup 0ms, collect 37ms, tests 67ms, environment 836ms, prepare 123ms)
-```
-
-### RUN-1624 — MUT-016 mutant
-- Время: 2026-10-29T16:01:07.829Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1624.log` (sha256 535a69136bb71523)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 62ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:08
-   Duration  1.31s (transform 44ms, setup 0ms, collect 36ms, tests 62ms, environment 851ms, prepare 115ms)
-```
-
-### RUN-1625 — MUT-016 restored
-- Время: 2026-10-29T16:01:10.530Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1625.log` (sha256 d04944c5270a6ab4)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 57ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:11
-   Duration  1.27s (transform 42ms, setup 0ms, collect 36ms, tests 57ms, environment 838ms, prepare 102ms)
-```
-
-### MUT-016 — итог: array in storage fallback
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `Array.isArray(parsed)` → `false`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1623 (exit 0) · mutant RUN-1624 (exit 0) · restored RUN-1625 (exit 0)
-- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
-
-### MUT-017 — corrupted storage theme validation (начат)
-### RUN-1626 — MUT-017 baseline
-- Время: 2026-10-29T16:01:20.163Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1626.log` (sha256 0ecd8dc19a3a8215)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 54ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:21
-   Duration  1.25s (transform 42ms, setup 0ms, collect 34ms, tests 54ms, environment 824ms, prepare 113ms)
-```
-
-### RUN-1627 — MUT-017 mutant
-- Время: 2026-10-29T16:01:22.797Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1627.log` (sha256 441908348188920a)
-
-```text
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 7ms
-AssertionError: expected 'solarized' to be 'system' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > не объект (null, число, массив, строка) → defaults 5ms
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 7ms
-     → expected 'solarized' to be 'system' // Object.is equality
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 1ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 2ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются
-AssertionError: expected 'solarized' to be 'system' // Object.is equality
-Expected: "system"
-Received: "solarized"
- ❯ tests/useLayoutStore.test.ts:195:45
-    193|     window.localStorage.setItem(KEY, JSON.stringify({ theme: 'solarize…
-    194|     const { useLayoutStore } = await fresh();
-    195|     expect(useLayoutStore.getState().theme).toBe('system');
-       |                                             ^
-    196|     expect(useLayoutStore.getState().leftWidth).toBe(410);
-    197|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:01:23
-   Duration  1.31s (transform 44ms, setup 0ms, collect 36ms, tests 64ms, environment 867ms, prepare 113ms)
-```
-
-### RUN-1628 — MUT-017 restored
-- Время: 2026-10-29T16:01:25.521Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1628.log` (sha256 abaef0b6c10a3911)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 56ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:26
-   Duration  1.28s (transform 45ms, setup 0ms, collect 36ms, tests 56ms, environment 847ms, prepare 114ms)
-```
-
-### MUT-017 — итог: corrupted storage theme validation
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system'` → `true`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1626 (exit 0) · mutant RUN-1627 (exit 1) · restored RUN-1628 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-018 — corrupted storage theme fallback to light (начат)
-### RUN-1629 — MUT-018 baseline
-- Время: 2026-10-29T16:01:36.215Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1629.log` (sha256 3b671f8ee0e2f477)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 62ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:37
-   Duration  1.27s (transform 47ms, setup 0ms, collect 39ms, tests 62ms, environment 813ms, prepare 129ms)
-```
-
-### RUN-1630 — MUT-018 mutant
-- Время: 2026-10-29T16:01:38.931Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1630.log` (sha256 417acd4ea6fc1339)
-
-```text
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 8ms
-AssertionError: expected 'light' to be 'system' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > не объект (null, число, массив, строка) → defaults 3ms
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 8ms
-     → expected 'light' to be 'system' // Object.is equality
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 5ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 3ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 3ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются
-AssertionError: expected 'light' to be 'system' // Object.is equality
-Expected: "system"
-Received: "light"
- ❯ tests/useLayoutStore.test.ts:195:45
-    193|     window.localStorage.setItem(KEY, JSON.stringify({ theme: 'solarize…
-    194|     const { useLayoutStore } = await fresh();
-    195|     expect(useLayoutStore.getState().theme).toBe('system');
-       |                                             ^
-    196|     expect(useLayoutStore.getState().leftWidth).toBe(410);
-    197|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:01:40
-   Duration  1.27s (transform 45ms, setup 0ms, collect 38ms, tests 67ms, environment 817ms, prepare 112ms)
-```
-
-### RUN-1631 — MUT-018 restored
-- Время: 2026-10-29T16:01:41.640Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1631.log` (sha256 a9023684f386b821)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 55ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:42
-   Duration  1.33s (transform 46ms, setup 0ms, collect 36ms, tests 55ms, environment 848ms, prepare 132ms)
-```
-
-### MUT-018 — итог: corrupted storage theme fallback to light
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `: defaults.theme;` → `: 'light';`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1629 (exit 0) · mutant RUN-1630 (exit 1) · restored RUN-1631 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-019 — save to wrong storage key (начат)
-### RUN-1632 — MUT-019 baseline
-- Время: 2026-10-29T16:01:50.436Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1632.log` (sha256 d586535eeb1dc077)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 66ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:51
-   Duration  1.29s (transform 46ms, setup 0ms, collect 38ms, tests 66ms, environment 835ms, prepare 124ms)
-```
-
-### RUN-1633 — MUT-019 mutant
-- Время: 2026-10-29T16:01:53.161Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1633.log` (sha256 e81eb50417591262)
-
-```text
-   × действия > reset возвращает defaults и перезаписывает хранилище 7ms
-   × сохранение > каждое действие пишет в localStorage ровно 5 полей 7ms
-   × сохранение > в хранилище попадает уже зажатое значение 2ms
-   × сохранение > цикл: действие → «перезапуск» → то же состояние 6ms
-AssertionError: expected null to deeply equal { theme: 'system', …(4) }
-AssertionError: expected null to deeply equal { theme: 'dark', …(4) }
-AssertionError: expected [ 'system', false, false, 320, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
---- tail ---
-AssertionError: expected [ 'system', false, false, 320, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
-- Expected
-+ Received
-  [
--   "dark",
-+   "system",
-    false,
--   true,
--   280,
-+   false,
-+   320,
-    360,
-  ]
- ❯ tests/useLayoutStore.test.ts:172:8
-    170|     const s = m.useLayoutStore.getState();
-    171|     expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s…
-    172|       .toEqual(['dark', false, true, 280, 360]);
-       |        ^
-    173|   });
-    174| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
-   Start at  17:01:54
-   Duration  1.32s (transform 44ms, setup 0ms, collect 35ms, tests 76ms, environment 870ms, prepare 108ms)
-```
-
-### RUN-1634 — MUT-019 restored
-- Время: 2026-10-29T16:01:55.859Z · длительность 2.5s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1634.log` (sha256 61dbc1825f335f57)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 73ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:01:56
-   Duration  1.27s (transform 46ms, setup 0ms, collect 40ms, tests 73ms, environment 826ms, prepare 103ms)
-```
-
-### MUT-019 — итог: save to wrong storage key
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `window.localStorage.setItem(LAYOUT_STORAGE_KEY,` → `window.localStorage.setItem('bad_key',`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1632 (exit 0) · mutant RUN-1633 (exit 1) · restored RUN-1634 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 24 failed)**
-
-### MUT-020 — save payload hardcoded theme (начат)
-### RUN-1635 — MUT-020 baseline
-- Время: 2026-10-29T16:02:07.830Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1635.log` (sha256 6fd5ad8a902d6ec5)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 64ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:02:08
-   Duration  1.31s (transform 50ms, setup 0ms, collect 40ms, tests 64ms, environment 848ms, prepare 126ms)
-```
-
-### RUN-1636 — MUT-020 mutant
-- Время: 2026-10-29T16:02:10.572Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1636.log` (sha256 8a9a9c5af0a6c6b8)
-
-```text
-   × сохранение > каждое действие пишет в localStorage ровно 5 полей 9ms
-   × сохранение > цикл: действие → «перезапуск» → то же состояние 3ms
-AssertionError: expected { theme: 'system', …(4) } to deeply equal { theme: 'dark', …(4) }
-AssertionError: expected [ 'system', false, true, 280, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
- Test Files  1 failed (1)
-      Tests  2 failed | 22 passed (24)
---- tail ---
+Received: "600px"
+ ❯ src/App.shell.test.tsx:184:41
+    182|     expect(left(container).style.width).toBe('304px');
+    183|     fireEvent.keyDown(l, { key: 'Home' });
+    184|     expect(left(container).style.width).toBe('200px');
+       |                                         ^
+    185|     fireEvent.keyDown(l, { key: 'End' });
+    186|     expect(left(container).style.width).toBe('600px');
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  tests/useLayoutStore.test.ts > сохранение > цикл: действие → «перезапуск» → то же состояние
-AssertionError: expected [ 'system', false, true, 280, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
-- Expected
-+ Received
-  [
--   "dark",
-+   "system",
-    false,
-    true,
-    280,
-    360,
-  ]
- ❯ tests/useLayoutStore.test.ts:172:8
-    170|     const s = m.useLayoutStore.getState();
-    171|     expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s…
-    172|       .toEqual(['dark', false, true, 280, 360]);
-       |        ^
-    173|   });
-    174| });
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S13: клавиши правой ручки зеркальны: ← +16, → −16, Home/End
+AssertionError: expected '700px' to be '240px' // Object.is equality
+Expected: "240px"
+Received: "700px"
+ ❯ src/App.shell.test.tsx:200:42
+    198|     expect(right(container).style.width).toBe('408px');
+    199|     fireEvent.keyDown(r, { key: 'Home' });
+    200|     expect(right(container).style.width).toBe('240px');
+       |                                          ^
+    201|     fireEvent.keyDown(r, { key: 'End' });
+    202|     expect(right(container).style.width).toBe('700px');
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
  Test Files  1 failed (1)
-      Tests  2 failed | 22 passed (24)
-   Start at  17:02:11
-   Duration  1.30s (transform 44ms, setup 0ms, collect 34ms, tests 69ms, environment 816ms, prepare 114ms)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:34:02
+   Duration  3.45s (transform 181ms, setup 0ms, collect 527ms, tests 837ms, environment 1.54s, prepare 142ms)
 ```
 
-### RUN-1637 — MUT-020 restored
-- Время: 2026-10-29T16:02:13.261Z · длительность 2.6s
-- HEAD: `8c2e70a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 4
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
+### RUN-1800 — MUT-008 restored
+- Время: 2026-10-30T04:34:05.921Z · длительность 3.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1637.log` (sha256 4484e7c2191d0750)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1800.log` (sha256 6792730253dbd50a)
 
 ```text
  Test Files  1 passed (1)
-      Tests  24 passed (24)
+      Tests  34 passed (34)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 55ms
+ ✓ src/App.shell.test.tsx (34 tests) 518ms
  Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:02:14
-   Duration  1.26s (transform 43ms, setup 0ms, collect 35ms, tests 55ms, environment 833ms, prepare 111ms)
+      Tests  34 passed (34)
+   Start at  05:34:07
+   Duration  2.41s (transform 152ms, setup 0ms, collect 361ms, tests 518ms, environment 1.07s, prepare 169ms)
 ```
 
-### MUT-020 — итог: save payload hardcoded theme
-- HEAD: `8c2e70a`
-- blob: `HEAD:src/store/useLayoutStore.ts`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `theme: state.theme,` → `theme: 'system',`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1635 (exit 0) · mutant RUN-1636 (exit 1) · restored RUN-1637 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 24 failed)**
+### MUT-008 — итог: клавиши: Home переход к минимуму
+- HEAD: `8d4a1e3`
+- blob: `6642f0a342980345371bda4b0e58069e3b109235`
+- Файл: `src/components/shell/ResizeHandle.tsx` (sha256: 5853cf583ad988f538c8f0c294d69eb66f7ddb047fe678b51171107ac6a18138 · sha256 до/после: 5853cf583ad9 / 5853cf583ad9)
+- Мутация: `onChange(min);` → `onChange(max);`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1798 (exit 0) · mutant RUN-1799 (exit 1) · restored RUN-1800 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 34 failed)**
 
-### RUN-1638 — capture UNIT_RESULTS.md
-- Время: 2026-10-29T16:04:20.729Z · длительность 8.1s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### MUT-009 — мышь: фильтр основной кнопки (начат)
+### RUN-1801 — MUT-009 baseline
+- Время: 2026-10-30T04:34:15.533Z · длительность 4.9s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1801.log` (sha256 6fd6aaaccb8f8134)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 636ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:34:17
+   Duration  2.96s (transform 172ms, setup 0ms, collect 425ms, tests 636ms, environment 1.24s, prepare 145ms)
+```
+
+### RUN-1802 — MUT-009 mutant
+- Время: 2026-10-30T04:34:20.594Z · длительность 4.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1802.log` (sha256 f059707769df6723)
+
+```text
+   × ручки изменения ширины > S15: перетаскивание левой ручки мышью: ширина = стартовая + смещение; после mouseup движения игнорируются 22ms
+   × ручки изменения ширины > S16: правая ручка тянется в обратную сторону 18ms
+   × ручки изменения ширины > S17: границы при перетаскивании: зажим 200..600 и 240..700 30ms
+   × ручки изменения ширины > S18: только основная кнопка мыши начинает перетаскивание 31ms
+   × ручки изменения ширины > S18b: mousedown основной кнопкой гасит выделение текста (preventDefault), правой — нет 12ms
+   × ручки изменения ширины > S19: размонтирование во время перетаскивания снимает обработчики 16ms
+AssertionError: expected '320px' to be '370px' // Object.is equality
+AssertionError: expected '360px' to be '410px' // Object.is equality
+AssertionError: expected '320px' to be '600px' // Object.is equality
+AssertionError: expected '420px' to be '320px' // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected 0 to be greater than or equal to 2
+ Test Files  1 failed (1)
+      Tests  6 failed | 28 passed (34)
+--- tail ---
++ Received
+- true
++ false
+ ❯ src/App.shell.test.tsx:260:63
+    258|     render(<App />);
+    259|     const l = hLeft() as HTMLElement;
+    260|     expect(fireEvent.mouseDown(l, { clientX: 1, button: 2 })).toBe(tru…
+       |                                                               ^
+    261|     expect(fireEvent.mouseDown(l, { clientX: 1, button: 0 })).toBe(fal…
+    262|     fireEvent.mouseUp(window);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S19: размонтирование во время перетаскивания снимает обработчики
+AssertionError: expected 0 to be greater than or equal to 2
+ ❯ src/App.shell.test.tsx:270:19
+    268|     fireEvent.mouseDown(hLeft() as HTMLElement, { clientX: 300, button…
+    269|     const added = add.mock.calls.filter((c) => c[0] === 'mousemove' ||…
+    270|     expect(added).toBeGreaterThanOrEqual(2);
+       |                   ^
+    271|     unmount();
+    272|     const removed = rem.mock.calls.filter((c) => c[0] === 'mousemove' …
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+ Test Files  1 failed (1)
+      Tests  6 failed | 28 passed (34)
+   Start at  05:34:21
+   Duration  3.23s (transform 168ms, setup 0ms, collect 403ms, tests 781ms, environment 1.26s, prepare 211ms)
+```
+
+### RUN-1803 — MUT-009 restored
+- Время: 2026-10-30T04:34:25.567Z · длительность 6.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1803.log` (sha256 df1f6bb9671f7f91)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 1027ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  364ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:34:27
+   Duration  4.70s (transform 260ms, setup 0ms, collect 637ms, tests 1.03s, environment 2.31s, prepare 291ms)
+```
+
+### MUT-009 — итог: мышь: фильтр основной кнопки
+- HEAD: `8d4a1e3`
+- blob: `6642f0a342980345371bda4b0e58069e3b109235`
+- Файл: `src/components/shell/ResizeHandle.tsx` (sha256: 5853cf583ad988f538c8f0c294d69eb66f7ddb047fe678b51171107ac6a18138 · sha256 до/после: 5853cf583ad9 / 5853cf583ad9)
+- Мутация: `if (e.button !== 0) {` → `if (e.button === 0) {`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1801 (exit 0) · mutant RUN-1802 (exit 1) · restored RUN-1803 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 6 из 34 failed)**
+
+### MUT-010 — мышь: preventDefault при mousedown (начат)
+### RUN-1804 — MUT-010 baseline
+- Время: 2026-10-30T04:34:38.169Z · длительность 3.6s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1804.log` (sha256 96e434dfdba7a9ff)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 546ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:34:39
+   Duration  2.43s (transform 145ms, setup 0ms, collect 357ms, tests 546ms, environment 1.04s, prepare 121ms)
+```
+
+### RUN-1805 — MUT-010 mutant
+- Время: 2026-10-30T04:34:41.922Z · длительность 4.2s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1805.log` (sha256 dfa158afc3897661)
+
+```text
+   × ручки изменения ширины > S18b: mousedown основной кнопкой гасит выделение текста (preventDefault), правой — нет 16ms
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+--- tail ---
+   ✓ тема > S28: system следует за системой и реагирует на смену 4ms
+   ✓ тема > S29: явная тема игнорирует систему и не держит подписку 10ms
+   ✓ тема > S30: размонтирование снимает подписку на систему 6ms
+   ✓ тема > S31: сохранённая тёмная тема применяется при старте 3ms
+   ✓ строка состояния > S32: idle → «Сессия не выбрана» 4ms
+   ✓ строка состояния > S33: следит за хранилищем: загрузка → успех → ошибка 9ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S18b: mousedown основной кнопкой гасит выделение текста (preventDefault), правой — нет
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+- false
++ true
+ ❯ src/App.shell.test.tsx:261:63
+    259|     const l = hLeft() as HTMLElement;
+    260|     expect(fireEvent.mouseDown(l, { clientX: 1, button: 2 })).toBe(tru…
+    261|     expect(fireEvent.mouseDown(l, { clientX: 1, button: 0 })).toBe(fal…
+       |                                                               ^
+    262|     fireEvent.mouseUp(window);
+    263|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:34:42
+   Duration  2.97s (transform 170ms, setup 0ms, collect 418ms, tests 649ms, environment 1.28s, prepare 284ms)
+```
+
+### RUN-1806 — MUT-010 restored
+- Время: 2026-10-30T04:34:46.293Z · длительность 5.2s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1806.log` (sha256 d32c404c70f67981)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 833ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:34:47
+   Duration  3.67s (transform 169ms, setup 0ms, collect 439ms, tests 833ms, environment 1.65s, prepare 203ms)
+```
+
+### MUT-010 — итог: мышь: preventDefault при mousedown
+- HEAD: `8d4a1e3`
+- blob: `6642f0a342980345371bda4b0e58069e3b109235`
+- Файл: `src/components/shell/ResizeHandle.tsx` (sha256: 5853cf583ad988f538c8f0c294d69eb66f7ddb047fe678b51171107ac6a18138 · sha256 до/после: 5853cf583ad9 / 5853cf583ad9)
+- Мутация: `e.preventDefault();
+
+    if (cleanupRef.current)` → `if (cleanupRef.current)`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1804 (exit 0) · mutant RUN-1805 (exit 1) · restored RUN-1806 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 34 failed)**
+
+### MUT-011 — горячие клавиши: игнорирование input (начат)
+### RUN-1807 — MUT-011 baseline
+- Время: 2026-10-30T04:34:58.064Z · длительность 3.6s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1807.log` (sha256 45f4ec748f99aebc)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 535ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:34:59
+   Duration  2.39s (transform 152ms, setup 0ms, collect 364ms, tests 535ms, environment 990ms, prepare 150ms)
+```
+
+### RUN-1808 — MUT-011 mutant
+- Время: 2026-10-30T04:35:01.789Z · длительность 3.6s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1808.log` (sha256 0460be30d552e839)
+
+```text
+   × горячие клавиши > S23: в полях ввода и select горячие клавиши не срабатывают 15ms
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+--- tail ---
+   ✓ тема > S28: system следует за системой и реагирует на смену 3ms
+   ✓ тема > S29: явная тема игнорирует систему и не держит подписку 6ms
+   ✓ тема > S30: размонтирование снимает подписку на систему 4ms
+   ✓ тема > S31: сохранённая тёмная тема применяется при старте 4ms
+   ✓ строка состояния > S32: idle → «Сессия не выбрана» 3ms
+   ✓ строка состояния > S33: следит за хранилищем: загрузка → успех → ошибка 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.shell.test.tsx > горячие клавиши > S23: в полях ввода и select горячие клавиши не срабатывают
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ src/App.shell.test.tsx:312:67
+    310|     const input = document.createElement('input');
+    311|     document.body.appendChild(input);
+    312|     expect(fireEvent.keyDown(input, { key: 'b', ctrlKey: true })).toBe…
+       |                                                                   ^
+    313|     const ta = document.createElement('textarea');
+    314|     document.body.appendChild(ta);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:35:02
+   Duration  2.39s (transform 163ms, setup 0ms, collect 361ms, tests 548ms, environment 982ms, prepare 155ms)
+```
+
+### RUN-1809 — MUT-011 restored
+- Время: 2026-10-30T04:35:05.471Z · длительность 4.2s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1809.log` (sha256 8bc2f4bb55ec60f9)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 708ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:35:06
+   Duration  2.96s (transform 191ms, setup 0ms, collect 466ms, tests 708ms, environment 1.31s, prepare 155ms)
+```
+
+### MUT-011 — итог: горячие клавиши: игнорирование input
+- HEAD: `8d4a1e3`
+- blob: `2da0b8edcfcc3d22811f67d86948259062eb8f69`
+- Файл: `src/App.tsx` (sha256: 2d0dadf286b3c7ed8251cfe7d0abea78e1d8b11177ec76a7f486122c72ea0a60 · sha256 до/после: 2d0dadf286b3 / 2d0dadf286b3)
+- Мутация: `tag === 'input' ||` → `false ||`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1807 (exit 0) · mutant RUN-1808 (exit 1) · restored RUN-1809 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 34 failed)**
+
+### MUT-012 — горячие клавиши: проверка altKey (начат)
+### RUN-1810 — MUT-012 baseline
+- Время: 2026-10-30T04:35:16.767Z · длительность 6.0s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1810.log` (sha256 791b60c587e3e1ab)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 742ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:35:18
+   Duration  3.90s (transform 228ms, setup 0ms, collect 482ms, tests 742ms, environment 1.53s, prepare 338ms)
+```
+
+### RUN-1811 — MUT-012 mutant
+- Время: 2026-10-30T04:35:22.910Z · длительность 4.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1811.log` (sha256 3dc1051cc3a77394)
+
+```text
+   × горячие клавиши > S21: Ctrl+B — левая панель, Ctrl+Shift+B — правая, Meta+B — как Ctrl 14ms
+   × горячие клавиши > S22: без Ctrl/Meta, с Alt или другой клавишей — ничего не происходит и действие по умолчанию цело 7ms
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+--- tail ---
+    285|   it('S21: Ctrl+B — левая панель, Ctrl+Shift+B — правая, Meta+B — как …
+    286|     const { container } = render(<App />);
+    287|     expect(fireEvent.keyDown(document.body, { key: 'b', ctrlKey: true …
+       |                                                                           ^
+    288|     expect(left(container).hidden).toBe(true);
+    289|     fireEvent.keyDown(document.body, { key: 'b', metaKey: true });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/App.shell.test.tsx > горячие клавиши > S22: без Ctrl/Meta, с Alt или другой клавишей — ничего не происходит и действие по умолчанию цело
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ src/App.shell.test.tsx:300:89
+    298|     const { container } = render(<App />);
+    299|     expect(fireEvent.keyDown(document.body, { key: 'b' })).toBe(true);
+    300|     expect(fireEvent.keyDown(document.body, { key: 'b', ctrlKey: true,…
+       |                                                                                         ^
+    301|     expect(fireEvent.keyDown(document.body, { key: 'k', ctrlKey: true …
+    302|     expect(left(container).hidden).toBe(false);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:35:24
+   Duration  2.63s (transform 130ms, setup 0ms, collect 331ms, tests 553ms, environment 1.11s, prepare 207ms)
+```
+
+### RUN-1812 — MUT-012 restored
+- Время: 2026-10-30T04:35:27.440Z · длительность 6.0s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1812.log` (sha256 e0607843ed9e2b55)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 1362ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  493ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:35:28
+   Duration  4.41s (transform 304ms, setup 0ms, collect 827ms, tests 1.36s, environment 1.68s, prepare 212ms)
+```
+
+### MUT-012 — итог: горячие клавиши: проверка altKey
+- HEAD: `8d4a1e3`
+- blob: `2da0b8edcfcc3d22811f67d86948259062eb8f69`
+- Файл: `src/App.tsx` (sha256: 2d0dadf286b3c7ed8251cfe7d0abea78e1d8b11177ec76a7f486122c72ea0a60 · sha256 до/после: 2d0dadf286b3 / 2d0dadf286b3)
+- Мутация: `if (e.altKey) {` → `if (!e.altKey) {`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1810 (exit 0) · mutant RUN-1811 (exit 1) · restored RUN-1812 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 34 failed)**
+
+### MUT-013 — горячие клавиши: Shift переключает правую панель (начат)
+### RUN-1813 — MUT-013 baseline
+- Время: 2026-10-30T04:35:39.509Z · длительность 8.4s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1813.log` (sha256 a6f4d51bf013a516)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 1454ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  452ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:35:41
+   Duration  5.68s (transform 292ms, setup 0ms, collect 800ms, tests 1.45s, environment 2.35s, prepare 230ms)
+```
+
+### RUN-1814 — MUT-013 mutant
+- Время: 2026-10-30T04:35:48.140Z · длительность 5.9s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1814.log` (sha256 f8883056d6a6afa7)
+
+```text
+   × горячие клавиши > S21: Ctrl+B — левая панель, Ctrl+Shift+B — правая, Meta+B — как Ctrl 21ms
+AssertionError: expected false to be true // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+--- tail ---
+   ✓ тема > S28: system следует за системой и реагирует на смену 5ms
+   ✓ тема > S29: явная тема игнорирует систему и не держит подписку 19ms
+   ✓ тема > S30: размонтирование снимает подписку на систему 26ms
+   ✓ тема > S31: сохранённая тёмная тема применяется при старте 5ms
+   ✓ строка состояния > S32: idle → «Сессия не выбрана» 5ms
+   ✓ строка состояния > S33: следит за хранилищем: загрузка → успех → ошибка 19ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.shell.test.tsx > горячие клавиши > S21: Ctrl+B — левая панель, Ctrl+Shift+B — правая, Meta+B — как Ctrl
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ src/App.shell.test.tsx:292:37
+    290|     expect(left(container).hidden).toBe(false);
+    291|     expect(fireEvent.keyDown(document.body, { key: 'B', ctrlKey: true,…
+    292|     expect(right(container).hidden).toBe(true);
+       |                                     ^
+    293|     expect(left(container).hidden).toBe(false);
+    294|     fireEvent.keyDown(document.body, { key: 'B', metaKey: true, shiftK…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:35:50
+   Duration  3.61s (transform 177ms, setup 0ms, collect 431ms, tests 709ms, environment 1.59s, prepare 171ms)
+```
+
+### RUN-1815 — MUT-013 restored
+- Время: 2026-10-30T04:35:54.249Z · длительность 6.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1815.log` (sha256 2bc729ae8bfd5749)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 1085ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:35:55
+   Duration  4.64s (transform 233ms, setup 0ms, collect 630ms, tests 1.09s, environment 2.11s, prepare 172ms)
+```
+
+### MUT-013 — итог: горячие клавиши: Shift переключает правую панель
+- HEAD: `8d4a1e3`
+- blob: `2da0b8edcfcc3d22811f67d86948259062eb8f69`
+- Файл: `src/App.tsx` (sha256: 2d0dadf286b3c7ed8251cfe7d0abea78e1d8b11177ec76a7f486122c72ea0a60 · sha256 до/после: 2d0dadf286b3 / 2d0dadf286b3)
+- Мутация: `if (e.shiftKey) {
+          useLayoutStore.getState().toggleRight();
+        } else {` → `if (e.shiftKey) {
+          useLayoutStore.getState().toggleLeft();
+        } else {`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1813 (exit 0) · mutant RUN-1814 (exit 1) · restored RUN-1815 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 34 failed)**
+
+### MUT-014 — схлопывание: скрытие левой ручки (начат)
+### RUN-1816 — MUT-014 baseline
+- Время: 2026-10-30T04:36:10.402Z · длительность 6.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1816.log` (sha256 e8bc10b290fa353e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 999ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:36:12
+   Duration  4.32s (transform 204ms, setup 0ms, collect 567ms, tests 999ms, environment 1.91s, prepare 228ms)
+```
+
+### RUN-1817 — MUT-014 mutant
+- Время: 2026-10-30T04:36:16.948Z · длительность 7.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1817.log` (sha256 b92485f7c1bb3519)
+
+```text
+   × ручки изменения ширины > S11: две ручки с aria-значениями; у схлопнутой панели ручки нет 90ms
+AssertionError: expected <div role="separator" …(7)></div> to be null
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+--- tail ---
+- Expected: 
+null
++ Received: 
+<div
+  aria-label="Изменить ширину панели сессий"
+  aria-orientation="vertical"
+  aria-valuemax="600"
+  aria-valuemin="200"
+  aria-valuenow="320"
+  class="resize-handle"
+  role="separator"
+  tabindex="0"
+/>
+ ❯ src/App.shell.test.tsx:166:21
+    164|     expect(r.tabIndex).toBe(0);
+    165|     fireEvent.click(screen.getByRole('button', { name: 'Свернуть панел…
+    166|     expect(hLeft()).toBeNull();
+       |                     ^
+    167|     expect(hRight()).not.toBeNull();
+    168|     fireEvent.click(screen.getByRole('button', { name: 'Свернуть инспе…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:36:18
+   Duration  5.00s (transform 249ms, setup 0ms, collect 631ms, tests 1.30s, environment 2.15s, prepare 355ms)
+```
+
+### RUN-1818 — MUT-014 restored
+- Время: 2026-10-30T04:36:24.398Z · длительность 7.1s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1818.log` (sha256 77fa5f606c67a7db)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 1021ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  421ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:36:26
+   Duration  4.77s (transform 194ms, setup 0ms, collect 609ms, tests 1.02s, environment 2.27s, prepare 216ms)
+```
+
+### MUT-014 — итог: схлопывание: скрытие левой ручки
+- HEAD: `8d4a1e3`
+- blob: `2da0b8edcfcc3d22811f67d86948259062eb8f69`
+- Файл: `src/App.tsx` (sha256: 2d0dadf286b3c7ed8251cfe7d0abea78e1d8b11177ec76a7f486122c72ea0a60 · sha256 до/после: 2d0dadf286b3 / 2d0dadf286b3)
+- Мутация: `{!leftCollapsed && (` → `{true && (`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1816 (exit 0) · mutant RUN-1817 (exit 1) · restored RUN-1818 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 34 failed)**
+
+### MUT-015 — кнопка: aria-expanded левой панели (начат)
+### RUN-1819 — MUT-015 baseline
+- Время: 2026-10-30T04:36:37.613Z · длительность 3.1s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1819.log` (sha256 075d3269e3507389)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 436ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:36:38
+   Duration  1.99s (transform 120ms, setup 0ms, collect 291ms, tests 436ms, environment 881ms, prepare 147ms)
+```
+
+### RUN-1820 — MUT-015 mutant
+- Время: 2026-10-30T04:36:40.774Z · длительность 3.2s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1820.log` (sha256 82c2aaf5431b29d5)
+
+```text
+   × схлопывание > S5: кнопка левой панели: имя, aria-expanded, aria-controls; клик прячет панель 16ms
+AssertionError: expected 'false' to be 'true' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+--- tail ---
+   ✓ тема > S26: выбор темы применяет токены к <html> и сохраняет выбор 6ms
+   ✓ тема > S27: system без matchMedia → светлая, без исключений 4ms
+   ✓ тема > S28: system следует за системой и реагирует на смену 5ms
+   ✓ тема > S29: явная тема игнорирует систему и не держит подписку 6ms
+   ✓ тема > S30: размонтирование снимает подписку на систему 4ms
+   ✓ тема > S31: сохранённая тёмная тема применяется при старте 3ms
+   ✓ строка состояния > S32: idle → «Сессия не выбрана» 3ms
+   ✓ строка состояния > S33: следит за хранилищем: загрузка → успех → ошибка 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/App.shell.test.tsx > схлопывание > S5: кнопка левой панели: имя, aria-expanded, aria-controls; клик прячет панель
+AssertionError: expected 'false' to be 'true' // Object.is equality
+Expected: "true"
+Received: "false"
+ ❯ src/App.shell.test.tsx:101:47
+     99|     const { container } = render(<App />);
+    100|     const btn = screen.getByRole('button', { name: 'Свернуть панель се…
+    101|     expect(btn.getAttribute('aria-expanded')).toBe('true');
+       |                                               ^
+    102|     expect(btn.getAttribute('aria-controls')).toBe(left(container).id);
+    103|     expect(left(container).id).not.toBe('');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 33 passed (34)
+   Start at  05:36:41
+   Duration  2.14s (transform 149ms, setup 0ms, collect 392ms, tests 436ms, environment 941ms, prepare 110ms)
+```
+
+### RUN-1821 — MUT-015 restored
+- Время: 2026-10-30T04:36:44.045Z · длительность 3.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1821.log` (sha256 04045361c7dc4a10)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 459ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:36:45
+   Duration  2.02s (transform 121ms, setup 0ms, collect 286ms, tests 459ms, environment 871ms, prepare 127ms)
+```
+
+### MUT-015 — итог: кнопка: aria-expanded левой панели
+- HEAD: `8d4a1e3`
+- blob: `2da0b8edcfcc3d22811f67d86948259062eb8f69`
+- Файл: `src/App.tsx` (sha256: 2d0dadf286b3c7ed8251cfe7d0abea78e1d8b11177ec76a7f486122c72ea0a60 · sha256 до/после: 2d0dadf286b3 / 2d0dadf286b3)
+- Мутация: `aria-expanded={!leftCollapsed}` → `aria-expanded={leftCollapsed}`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1819 (exit 0) · mutant RUN-1820 (exit 1) · restored RUN-1821 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 34 failed)**
+
+### MUT-016 — тема: снятие слушателя matchMedia (начат)
+### RUN-1822 — MUT-016 baseline
+- Время: 2026-10-30T04:36:56.263Z · длительность 3.6s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1822.log` (sha256 709c0c9b33d1fc72)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 552ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:36:57
+   Duration  2.26s (transform 155ms, setup 0ms, collect 369ms, tests 552ms, environment 902ms, prepare 177ms)
+```
+
+### RUN-1823 — MUT-016 mutant
+- Время: 2026-10-30T04:36:59.962Z · длительность 3.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1823.log` (sha256 3ebcd77f3ce2e9dc)
+
+```text
+   × тема > S29: явная тема игнорирует систему и не держит подписку 12ms
+   × тема > S30: размонтирование снимает подписку на систему 4ms
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected 1 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+--- tail ---
+    369|     fireEvent.change(screen.getByLabelText('Тема'), { target: { value:…
+    370|     expect(document.documentElement.dataset.theme).toBe('light');
+    371|     expect(mm.count()).toBe(0);
+       |                        ^
+    372|     act(() => mm.set(false));
+    373|     act(() => mm.set(true));
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/App.shell.test.tsx > тема > S30: размонтирование снимает подписку на систему
+AssertionError: expected 1 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 1
+ ❯ src/App.shell.test.tsx:384:24
+    382|     expect(mm.count()).toBe(1);
+    383|     unmount();
+    384|     expect(mm.count()).toBe(0);
+       |                        ^
+    385|     expect(mm.mql.removeEventListener).toHaveBeenCalledWith('change', …
+    386|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 32 passed (34)
+   Start at  05:37:00
+   Duration  2.48s (transform 169ms, setup 0ms, collect 426ms, tests 566ms, environment 1.03s, prepare 140ms)
+```
+
+### RUN-1824 — MUT-016 restored
+- Время: 2026-10-30T04:37:03.753Z · длительность 3.3s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1824.log` (sha256 3bb63b2e7dd8fc5e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/App.shell.test.tsx (34 tests) 473ms
+ Test Files  1 passed (1)
+      Tests  34 passed (34)
+   Start at  05:37:04
+   Duration  2.26s (transform 136ms, setup 0ms, collect 337ms, tests 473ms, environment 1.02s, prepare 142ms)
+```
+
+### MUT-016 — итог: тема: снятие слушателя matchMedia
+- HEAD: `8d4a1e3`
+- blob: `92219714eafe7e0a69745a4af9493f99288db14d`
+- Файл: `src/theme/useThemeEffect.ts` (sha256: dc08d99a469ebff667f16a297e2b0a9009264f46523b4dafd9c8002ddf41072a · sha256 до/после: dc08d99a469e / dc08d99a469e)
+- Мутация: `mql.removeEventListener('change', listener);` → `// mql.removeEventListener('change', listener);`
+- Команда: `npm test -- src/App.shell.test.tsx`
+- Прогоны: baseline RUN-1822 (exit 0) · mutant RUN-1823 (exit 1) · restored RUN-1824 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 34 failed)**
+
+### MUT-017 — CSS: border-color карточки шага из токена border (начат)
+### RUN-1825 — MUT-017 baseline
+- Время: 2026-10-30T04:37:13.403Z · длительность 1.6s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1825.log` (sha256 ba8945520f44e4c8)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css.test.ts (9 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:37:14
+   Duration  425ms (transform 32ms, setup 0ms, collect 30ms, tests 5ms, environment 0ms, prepare 148ms)
+```
+
+### RUN-1826 — MUT-017 mutant
+- Время: 2026-10-30T04:37:15.130Z · длительность 1.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1826.log` (sha256 033c8d710fd01995)
+
+```text
+   × App.css: цвета только из токенов > карточка шага: рамка из токена перекрывает inline-значение (!important), фон — elevated 7ms
+AssertionError: expected '\n  border-color: var(--aoi-ok) !impo…' to match /border-color\s*:\s*var\(--aoi-border\…/
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+--- tail ---
+   ✓ App.css: цвета только из токенов > статус-бар: акцентный фон и текст на нём 0ms
+   ✓ App.css: цвета только из токенов > раскладка: .layout — flex, центральная секция сжимается (min-width: 0), панели не сжимаются 0ms
+   ✓ App.css: цвета только из токенов > ручка изменения ширины: курсор col-resize 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/app_css.test.ts > App.css: цвета только из токенов > карточка шага: рамка из токена перекрывает inline-значение (!important), фон — elevated
+AssertionError: expected '\n  border-color: var(--aoi-ok) !impo…' to match /border-color\s*:\s*var\(--aoi-border\…/
+- Expected: 
+/border-color\s*:\s*var\(--aoi-border\)\s*!important/
++ Received: 
+"
+  border-color: var(--aoi-ok) !important;
+  background: var(--aoi-bg-elevated);
+"
+ ❯ tests/app_css.test.ts:36:18
+     34|   it('карточка шага: рамка из токена перекрывает inline-значение (!imp…
+     35|     const card = rule('.step-card');
+     36|     expect(card).toMatch(/border-color\s*:\s*var\(--aoi-border\)\s*!im…
+       |                  ^
+     37|     expect(card).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-el…
+     38|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  05:37:16
+   Duration  564ms (transform 33ms, setup 0ms, collect 33ms, tests 13ms, environment 0ms, prepare 213ms)
+```
+
+### RUN-1827 — MUT-017 restored
+- Время: 2026-10-30T04:37:16.992Z · длительность 2.0s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1827.log` (sha256 54f67546bbfd6d2d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css.test.ts (9 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:37:18
+   Duration  650ms (transform 46ms, setup 0ms, collect 44ms, tests 5ms, environment 0ms, prepare 229ms)
+```
+
+### MUT-017 — итог: CSS: border-color карточки шага из токена border
+- HEAD: `8d4a1e3`
+- blob: `b4be35c98862289c8e33dab391d6018f650b130b`
+- Файл: `src/App.css` (sha256: 01efd66597c54a47024a83cee0bd53b8a148cb76dc85db6c8bc28ebb3902b749 · sha256 до/после: 01efd66597c5 / 01efd66597c5)
+- Мутация: `border-color: var(--aoi-border) !important;` → `border-color: var(--aoi-ok) !important;`
+- Команда: `npm test -- tests/app_css.test.ts`
+- Прогоны: baseline RUN-1825 (exit 0) · mutant RUN-1826 (exit 1) · restored RUN-1827 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 9 failed)**
+
+### MUT-018 — CSS: фон статус-бара из токена accent (начат)
+### RUN-1828 — MUT-018 baseline
+- Время: 2026-10-30T04:37:23.071Z · длительность 1.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1828.log` (sha256 1b60a2a017367176)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css.test.ts (9 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:37:24
+   Duration  516ms (transform 35ms, setup 0ms, collect 32ms, tests 5ms, environment 0ms, prepare 137ms)
+```
+
+### RUN-1829 — MUT-018 mutant
+- Время: 2026-10-30T04:37:24.943Z · длительность 1.9s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1829.log` (sha256 95c87a0593bb4177)
+
+```text
+   × App.css: цвета только из токенов > статус-бар: акцентный фон и текст на нём 9ms
+AssertionError: expected '\n  padding: 4px 16px;\n  font-size: …' to match /background(?:-color)?\s*:\s*var\(--ao…/
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+--- tail ---
+ FAIL  tests/app_css.test.ts > App.css: цвета только из токенов > статус-бар: акцентный фон и текст на нём
+AssertionError: expected '\n  padding: 4px 16px;\n  font-size: …' to match /background(?:-color)?\s*:\s*var\(--ao…/
+- Expected: 
+/background(?:-color)?\s*:\s*var\(--aoi-accent\)/
++ Received: 
+"
+  padding: 4px 16px;
+  font-size: 12px;
+  background: var(--aoi-bg);
+  color: var(--aoi-accent-text);
+  border-top: 1px solid var(--aoi-border);
+  flex: 0 0 auto;
+"
+ ❯ tests/app_css.test.ts:44:16
+     42|   it('статус-бар: акцентный фон и текст на нём', () => {
+     43|     const sb = rule('.status-bar');
+     44|     expect(sb).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-accent\…
+       |                ^
+     45|     expect(sb).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-accent-text\…
+     46|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  05:37:26
+   Duration  580ms (transform 50ms, setup 0ms, collect 44ms, tests 17ms, environment 0ms, prepare 190ms)
+```
+
+### RUN-1830 — MUT-018 restored
+- Время: 2026-10-30T04:37:26.909Z · длительность 1.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1830.log` (sha256 96e1f301386f05c0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css.test.ts (9 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:37:28
+   Duration  546ms (transform 43ms, setup 0ms, collect 40ms, tests 6ms, environment 0ms, prepare 155ms)
+```
+
+### MUT-018 — итог: CSS: фон статус-бара из токена accent
+- HEAD: `8d4a1e3`
+- blob: `b4be35c98862289c8e33dab391d6018f650b130b`
+- Файл: `src/App.css` (sha256: 01efd66597c54a47024a83cee0bd53b8a148cb76dc85db6c8bc28ebb3902b749 · sha256 до/после: 01efd66597c5 / 01efd66597c5)
+- Мутация: `background: var(--aoi-accent);` → `background: var(--aoi-bg);`
+- Команда: `npm test -- tests/app_css.test.ts`
+- Прогоны: baseline RUN-1828 (exit 0) · mutant RUN-1829 (exit 1) · restored RUN-1830 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 9 failed)**
+
+### MUT-019 — CSS: курсор ручки col-resize (начат)
+### RUN-1831 — MUT-019 baseline
+- Время: 2026-10-30T04:37:39.412Z · длительность 1.9s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1831.log` (sha256 98084d30a0997c91)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css.test.ts (9 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:37:40
+   Duration  689ms (transform 41ms, setup 0ms, collect 33ms, tests 6ms, environment 0ms, prepare 123ms)
+```
+
+### RUN-1832 — MUT-019 mutant
+- Время: 2026-10-30T04:37:41.461Z · длительность 1.8s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1832.log` (sha256 5be7de6b28b82f9b)
+
+```text
+   × App.css: цвета только из токенов > ручка изменения ширины: курсор col-resize 9ms
+AssertionError: expected '\n  width: 4px;\n  cursor: pointer;\n…' to match /cursor\s*:\s*col-resize/
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+--- tail ---
+ FAIL  tests/app_css.test.ts > App.css: цвета только из токенов > ручка изменения ширины: курсор col-resize
+AssertionError: expected '\n  width: 4px;\n  cursor: pointer;\n…' to match /cursor\s*:\s*col-resize/
+- Expected: 
+/cursor\s*:\s*col-resize/
++ Received: 
+"
+  width: 4px;
+  cursor: pointer;
+  flex: 0 0 4px;
+  background: var(--aoi-border);
+  user-select: none;
+  transition: background 0.15s ease;
+"
+ ❯ tests/app_css.test.ts:53:36
+     51|   });
+     52|   it('ручка изменения ширины: курсор col-resize', () => {
+     53|     expect(rule('.resize-handle')).toMatch(/cursor\s*:\s*col-resize/);
+       |                                    ^
+     54|   });
+     55| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  05:37:42
+   Duration  483ms (transform 41ms, setup 0ms, collect 43ms, tests 18ms, environment 0ms, prepare 127ms)
+```
+
+### RUN-1833 — MUT-019 restored
+- Время: 2026-10-30T04:37:43.366Z · длительность 1.4s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- tests/app_css.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1833.log` (sha256 01c00f7b7cea0af3)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css.test.ts (9 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:37:44
+   Duration  406ms (transform 31ms, setup 0ms, collect 28ms, tests 5ms, environment 0ms, prepare 131ms)
+```
+
+### MUT-019 — итог: CSS: курсор ручки col-resize
+- HEAD: `8d4a1e3`
+- blob: `b4be35c98862289c8e33dab391d6018f650b130b`
+- Файл: `src/App.css` (sha256: 01efd66597c54a47024a83cee0bd53b8a148cb76dc85db6c8bc28ebb3902b749 · sha256 до/после: 01efd66597c5 / 01efd66597c5)
+- Мутация: `cursor: col-resize;` → `cursor: pointer;`
+- Команда: `npm test -- tests/app_css.test.ts`
+- Прогоны: baseline RUN-1831 (exit 0) · mutant RUN-1832 (exit 1) · restored RUN-1833 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 9 failed)**
+
+### RUN-1834 — capture UNIT_RESULTS.md
+- Время: 2026-10-30T04:37:51.106Z · длительность 12.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1638.log` (sha256 4d60073df0a4076b)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1834.log` (sha256 78826dfe66d7998b)
 
 ```text
- Test Files  29 passed (29)
-      Tests  447 passed (447)
+ Test Files  32 passed (32)
+      Tests  522 passed (522)
 --- tail ---
- ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 841ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  396ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/App.shell.test.tsx (34 tests) 1165ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  400ms
  ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
  ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
- ✓ tests/dialog_setup.test.ts (7 tests) 10ms
- ✓ tests/themes.test.ts (31 tests) 30ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 122ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 333ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 402ms
- ✓ tests/sessions_contract.test.ts (8 tests) 8ms
- ✓ tests/smoke.test.ts (8 tests) 9ms
- ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
  ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
- ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 811ms
-   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  372ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
  ✓ tests/app_layout.test.ts (3 tests) 5ms
- ✓ tests/domain_contract.test.ts (3 tests) 5ms
- ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/app_css.test.ts (9 tests) 9ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
  ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
- ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
  ✓ tests/multiply.test.mjs (3 tests) 3ms
- ✓ tests/dev_config.test.ts (7 tests) 5ms
- Test Files  29 passed (29)
-      Tests  447 passed (447)
-   Start at  17:04:21
-   Duration  7.07s (transform 1.46s, setup 0ms, collect 6.44s, tests 9.71s, environment 18.87s, prepare 4.31s)
+ Test Files  32 passed (32)
+      Tests  522 passed (522)
+   Start at  05:37:52
+   Duration  11.36s (transform 4.03s, setup 0ms, collect 12.03s, tests 15.17s, environment 26.96s, prepare 6.79s)
 ```
 
-### MUT-021 — luminance red weight (начат)
-### RUN-1639 — MUT-021 baseline
-- Время: 2026-10-29T16:04:45.909Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
+### RUN-1835 — TASK-2.5-B verify
+- Время: 2026-10-30T04:38:12.721Z · длительность 0.7s
+- HEAD: `8d4a1e3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 1b3e6d5 --solo`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1639.log` (sha256 9ad38ea9bd8fe14d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1835.log` (sha256 2638e54284d3117c)
 
 ```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 20ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:04:47
-   Duration  1.24s (transform 43ms, setup 0ms, collect 42ms, tests 20ms, environment 824ms, prepare 122ms)
-```
-
-### RUN-1640 — MUT-021 mutant
-- Время: 2026-10-29T16:04:48.538Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1640.log` (sha256 bf87ca4de0998b62)
-
-```text
-   × contrastRatio (WCAG 2.x) > чёрный на белом = 21 6ms
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 1ms
-   × contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 0ms
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 0ms
-AssertionError: expected 23 to be close to 21, received difference is 2, but expected 0.000005
-AssertionError: expected 4.546847463180309 to be close to 4.4778, received difference is 0.06904746318030863, but expected 0.0005
-AssertionError: expected 3.1715388858246008 to be close to 3.9985, received difference is 0.8269611141753992, but expected 0.0005
-AssertionError: expected 1.0333879681903722 to be close to 1.0304, received difference is 0.00298796819037217, but expected 0.00005
- Test Files  1 failed (1)
-      Tests  4 failed | 27 passed (31)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0
-AssertionError: expected 3.1715388858246008 to be close to 3.9985, received difference is 0.8269611141753992, but expected 0.0005
- ❯ tests/themes.test.ts:29:49
-     27|   });
-     28|   it('известное значение: #ff0000 на белом ≈ 4.0', () => {
-     29|     expect(contrastRatio('#ff0000', '#ffffff')).toBeCloseTo(3.9985, 3);
-       |                                                 ^
-     30|   });
-     31|   it('известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса канал…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.0333879681903722 to be close to 1.0304, received difference is 0.00298796819037217, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 27 passed (31)
-   Start at  17:04:49
-   Duration  1.24s (transform 42ms, setup 0ms, collect 43ms, tests 24ms, environment 825ms, prepare 129ms)
-```
-
-### RUN-1641 — MUT-021 restored
-- Время: 2026-10-29T16:04:51.169Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1641.log` (sha256 055ac560d21f27ba)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 20ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:04:52
-   Duration  1.23s (transform 41ms, setup 0ms, collect 42ms, tests 20ms, environment 812ms, prepare 101ms)
-```
-
-### MUT-021 — итог: luminance red weight
-- HEAD: `6068fbd`
-- blob: `97cf9ddb54a7f4033a6a4505a822c2e008f9f32b`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `0.2126` → `0.3126`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1639 (exit 0) · mutant RUN-1640 (exit 1) · restored RUN-1641 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 31 failed)**
-
-### MUT-022 — luminance green weight (начат)
-### RUN-1642 — MUT-022 baseline
-- Время: 2026-10-29T16:04:58.234Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1642.log` (sha256 89965bbda59e8980)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:04:59
-   Duration  1.29s (transform 40ms, setup 0ms, collect 41ms, tests 19ms, environment 878ms, prepare 116ms)
-```
-
-### RUN-1643 — MUT-022 mutant
-- Время: 2026-10-29T16:05:00.904Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1643.log` (sha256 1c46263ba11a422b)
-
-```text
-   × contrastRatio (WCAG 2.x) > чёрный на белом = 21 6ms
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 1ms
-   × contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 1ms
-   × contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов) 1ms
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 0ms
-AssertionError: expected 19 to be close to 21, received difference is 2, but expected 0.000005
-AssertionError: expected 4.397588370769078 to be close to 4.4778, received difference is 0.08021162923092184, but expected 0.0005
-AssertionError: expected 3.617669459253618 to be close to 3.9985, received difference is 0.3808305407463819, but expected 0.0005
-AssertionError: expected 13.304 to be close to 15.3, received difference is 1.9960000000000004, but expected 0.05
-AssertionError: expected 1.0273174285193953 to be close to 1.0304, received difference is 0.0030825714806046456, but expected 0.00005
- Test Files  1 failed (1)
-      Tests  5 failed | 26 passed (31)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов)
-AssertionError: expected 13.304 to be close to 15.3, received difference is 1.9960000000000004, but expected 0.05
- ❯ tests/themes.test.ts:32:49
-     30|   });
-     31|   it('известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса канал…
-     32|     expect(contrastRatio('#00ff00', '#000000')).toBeCloseTo(15.3, 1);
-       |                                                 ^
-     33|   });
-     34|   it('известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.0273174285193953 to be close to 1.0304, received difference is 0.0030825714806046456, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 26 passed (31)
-   Start at  17:05:02
-   Duration  1.24s (transform 41ms, setup 0ms, collect 41ms, tests 28ms, environment 825ms, prepare 131ms)
-```
-
-### RUN-1644 — MUT-022 restored
-- Время: 2026-10-29T16:05:03.557Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1644.log` (sha256 e6c892fb2b050b8a)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:04
-   Duration  1.23s (transform 41ms, setup 0ms, collect 45ms, tests 19ms, environment 828ms, prepare 113ms)
-```
-
-### MUT-022 — итог: luminance green weight
-- HEAD: `6068fbd`
-- blob: `97cf9ddb54a7f4033a6a4505a822c2e008f9f32b`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `0.7152` → `0.6152`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1642 (exit 0) · mutant RUN-1643 (exit 1) · restored RUN-1644 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 31 failed)**
-
-### MUT-023 — luminance gamma exponent (начат)
-### RUN-1645 — MUT-023 baseline
-- Время: 2026-10-29T16:05:10.566Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1645.log` (sha256 fe75a050a179ea86)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 31ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:11
-   Duration  1.25s (transform 46ms, setup 0ms, collect 50ms, tests 31ms, environment 827ms, prepare 118ms)
-```
-
-### RUN-1646 — MUT-023 mutant
-- Время: 2026-10-29T16:05:13.204Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1646.log` (sha256 5200843abf9a6012)
-
-```text
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 6ms
-   × токены тем > текст на акцентной заливке: ≥ 4.5 0ms
-AssertionError: expected 4.001861001703298 to be close to 4.4778, received difference is 0.4759389982967024, but expected 0.0005
-AssertionError: dark: expected 4.2043824138823 to be greater than or equal to 4.5
- Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48
-AssertionError: expected 4.001861001703298 to be close to 4.4778, received difference is 0.4759389982967024, but expected 0.0005
- ❯ tests/themes.test.ts:26:49
-     24|   });
-     25|   it('известное значение: #777777 на белом ≈ 4.48', () => {
-     26|     expect(contrastRatio('#777777', '#ffffff')).toBeCloseTo(4.4778, 3);
-       |                                                 ^
-     27|   });
-     28|   it('известное значение: #ff0000 на белом ≈ 4.0', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  tests/themes.test.ts > токены тем > текст на акцентной заливке: ≥ 4.5
-AssertionError: dark: expected 4.2043824138823 to be greater than or equal to 4.5
- ❯ tests/themes.test.ts:124:72
-    122|   it('текст на акцентной заливке: ≥ 4.5', () => {
-    123|     for (const n of NAMES) {
-    124|       expect(contrastRatio(THEMES[n].accentText, THEMES[n].accent), n)…
-       |                                                                        ^
-    125|     }
-    126|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
-   Start at  17:05:14
-   Duration  1.26s (transform 40ms, setup 0ms, collect 44ms, tests 27ms, environment 836ms, prepare 122ms)
-```
-
-### RUN-1647 — MUT-023 restored
-- Время: 2026-10-29T16:05:15.891Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1647.log` (sha256 ba538334b208d50c)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:16
-   Duration  1.33s (transform 38ms, setup 0ms, collect 39ms, tests 19ms, environment 921ms, prepare 117ms)
-```
-
-### MUT-023 — итог: luminance gamma exponent
-- HEAD: `6068fbd`
-- blob: `97cf9ddb54a7f4033a6a4505a822c2e008f9f32b`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `2.4` → `2.2`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1645 (exit 0) · mutant RUN-1646 (exit 1) · restored RUN-1647 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 31 failed)**
-
-### MUT-024 — srgb linear threshold (начат)
-### RUN-1648 — MUT-024 baseline
-- Время: 2026-10-29T16:05:22.719Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1648.log` (sha256 d30f986ec0515238)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:23
-   Duration  1.25s (transform 44ms, setup 0ms, collect 42ms, tests 19ms, environment 822ms, prepare 126ms)
-```
-
-### RUN-1649 — MUT-024 mutant
-- Время: 2026-10-29T16:05:25.416Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1649.log` (sha256 367dd667d0dd0732)
-
-```text
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 4ms
-AssertionError: expected 1.0346662493535774 to be close to 1.0304, received difference is 0.004266249353577445, but expected 0.00005
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
---- tail ---
-   ✓ токены тем > текст на акцентной заливке: ≥ 4.5 0ms
-   ✓ токены тем > цвета статусов читаемы как текст: ≥ 4.5 на всех поверхностях 0ms
-   ✓ токены тем > кольцо фокуса: ≥ 3 на всех поверхностях 0ms
-   ✓ токены тем > статусы ok / error / cancelled различаются между собой в каждой теме 0ms
-   ✓ токены тем > темы различаются: bg, bgPanel, text, border не совпадают 0ms
-   ✓ applyTheme > ставит data-theme и все 12 переменных, значения = токены 7ms
-   ✓ applyTheme > color-scheme совпадает с темой 1ms
-   ✓ applyTheme > повторное применение полностью заменяет значения 1ms
-   ✓ applyTheme > не трогает чужие inline-стили 1ms
-   ✓ applyTheme > работает на documentElement 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.0346662493535774 to be close to 1.0304, received difference is 0.004266249353577445, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
-   Start at  17:05:26
-   Duration  1.25s (transform 40ms, setup 0ms, collect 40ms, tests 23ms, environment 838ms, prepare 137ms)
-```
-
-### RUN-1650 — MUT-024 restored
-- Время: 2026-10-29T16:05:28.127Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1650.log` (sha256 cba440994761886e)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:29
-   Duration  1.26s (transform 39ms, setup 0ms, collect 40ms, tests 18ms, environment 854ms, prepare 97ms)
-```
-
-### MUT-024 — итог: srgb linear threshold
-- HEAD: `6068fbd`
-- blob: `97cf9ddb54a7f4033a6a4505a822c2e008f9f32b`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `0.03928` → `0.01`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1648 (exit 0) · mutant RUN-1649 (exit 1) · restored RUN-1650 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 31 failed)**
-
-### MUT-025 — hex regex 3 to 6 digits (начат)
-### RUN-1651 — MUT-025 baseline
-- Время: 2026-10-29T16:05:35.343Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1651.log` (sha256 0ec715408fd279ca)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:36
-   Duration  1.25s (transform 39ms, setup 0ms, collect 40ms, tests 19ms, environment 835ms, prepare 111ms)
-```
-
-### RUN-1652 — MUT-025 mutant
-- Время: 2026-10-29T16:05:38.001Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1652.log` (sha256 8fff5c70f89ffe8f)
-
-```text
-   × contrastRatio (WCAG 2.x) > некорректный цвет → ошибка (Fail Loudly) 6ms
-AssertionError: expected [Function] to throw an error
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
---- tail ---
-   ✓ токены тем > текст на акцентной заливке: ≥ 4.5 0ms
-   ✓ токены тем > цвета статусов читаемы как текст: ≥ 4.5 на всех поверхностях 0ms
-   ✓ токены тем > кольцо фокуса: ≥ 3 на всех поверхностях 0ms
-   ✓ токены тем > статусы ok / error / cancelled различаются между собой в каждой теме 0ms
-   ✓ токены тем > темы различаются: bg, bgPanel, text, border не совпадают 0ms
-   ✓ applyTheme > ставит data-theme и все 12 переменных, значения = токены 6ms
-   ✓ applyTheme > color-scheme совпадает с темой 1ms
-   ✓ applyTheme > повторное применение полностью заменяет значения 1ms
-   ✓ applyTheme > не трогает чужие inline-стили 2ms
-   ✓ applyTheme > работает на documentElement 1ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > некорректный цвет → ошибка (Fail Loudly)
-AssertionError: expected [Function] to throw an error
- ❯ tests/themes.test.ts:45:52
-     43|   it('некорректный цвет → ошибка (Fail Loudly)', () => {
-     44|     expect(() => contrastRatio('red', '#ffffff')).toThrow();
-     45|     expect(() => contrastRatio('#fff', '#ffffff')).toThrow();
-       |                                                    ^
-     46|     expect(() => contrastRatio('#ffffff', '#12345g')).toThrow();
-     47|     expect(() => contrastRatio('#ffffff', '')).toThrow();
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 30 passed (31)
-   Start at  17:05:39
-   Duration  1.26s (transform 40ms, setup 0ms, collect 42ms, tests 24ms, environment 820ms, prepare 122ms)
-```
-
-### RUN-1653 — MUT-025 restored
-- Время: 2026-10-29T16:05:40.676Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1653.log` (sha256 da91539823f2061e)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:41
-   Duration  1.27s (transform 41ms, setup 0ms, collect 41ms, tests 19ms, environment 852ms, prepare 114ms)
-```
-
-### MUT-025 — итог: hex regex 3 to 6 digits
-- HEAD: `6068fbd`
-- blob: `97cf9ddb54a7f4033a6a4505a822c2e008f9f32b`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `{6}` → `{3,6}`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1651 (exit 0) · mutant RUN-1652 (exit 1) · restored RUN-1653 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 31 failed)**
-
-### MUT-026 — css var prefix (начат)
-### RUN-1654 — MUT-026 baseline
-- Время: 2026-10-29T16:05:48.533Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1654.log` (sha256 7ed82aabdc1288cd)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 21ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:49
-   Duration  1.26s (transform 42ms, setup 0ms, collect 40ms, tests 21ms, environment 829ms, prepare 140ms)
-```
-
-### RUN-1655 — MUT-026 mutant
-- Время: 2026-10-29T16:05:51.198Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1655.log` (sha256 56d3c615274daa2b)
-
-```text
-   × cssVarName > kebab-case с префиксом --aoi- 6ms
-   × applyTheme > работает на documentElement 2ms
-AssertionError: expected '--theme-bg' to be '--aoi-bg' // Object.is equality
-AssertionError: expected '' to be '#17181c' // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
---- tail ---
- ❯ tests/themes.test.ts:66:30
-     64| describe('cssVarName', () => {
-     65|   it('kebab-case с префиксом --aoi-', () => {
-     66|     expect(cssVarName('bg')).toBe('--aoi-bg');
-       |                              ^
-     67|     expect(cssVarName('bgPanel')).toBe('--aoi-bg-panel');
-     68|     expect(cssVarName('bgElevated')).toBe('--aoi-bg-elevated');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  tests/themes.test.ts > applyTheme > работает на documentElement
-AssertionError: expected '' to be '#17181c' // Object.is equality
-- Expected
-+ Received
-- #17181c
- ❯ tests/themes.test.ts:184:73
-    182|     applyTheme(document.documentElement, 'dark');
-    183|     expect(document.documentElement.dataset.theme).toBe('dark');
-    184|     expect(document.documentElement.style.getPropertyValue('--aoi-bg')…
-       |                                                                         ^
-    185|   });
-    186| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 29 passed (31)
-   Start at  17:05:52
-   Duration  1.26s (transform 42ms, setup 0ms, collect 42ms, tests 26ms, environment 828ms, prepare 128ms)
-```
-
-### RUN-1656 — MUT-026 restored
-- Время: 2026-10-29T16:05:53.886Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1656.log` (sha256 b161e5d34b50826c)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 20ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:05:55
-   Duration  1.25s (transform 41ms, setup 0ms, collect 40ms, tests 20ms, environment 831ms, prepare 106ms)
-```
-
-### MUT-026 — итог: css var prefix
-- HEAD: `6068fbd`
-- blob: `97cf9ddb54a7f4033a6a4505a822c2e008f9f32b`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `'--aoi-'` → `'--theme-'`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1654 (exit 0) · mutant RUN-1655 (exit 1) · restored RUN-1656 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 31 failed)**
-
-### MUT-027 — contrast ratio offset (начат)
-### RUN-1657 — MUT-027 baseline
-- Время: 2026-10-29T16:06:00.493Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1657.log` (sha256 c4e3514274a464cc)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:06:01
-   Duration  1.24s (transform 40ms, setup 0ms, collect 41ms, tests 19ms, environment 825ms, prepare 121ms)
-```
-
-### RUN-1658 — MUT-027 mutant
-- Время: 2026-10-29T16:06:03.115Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1658.log` (sha256 c9149c1586ef9cb4)
-
-```text
-   × contrastRatio (WCAG 2.x) > чёрный на белом = 21 5ms
-   × contrastRatio (WCAG 2.x) > одинаковые цвета = 1 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: #777777 на белом ≈ 4.48 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: #ff0000 на белом ≈ 4.0 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: зелёный #00ff00 на чёрном ≈ 15.3 (веса каналов) 0ms
-   × contrastRatio (WCAG 2.x) > известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов) 0ms
-   × contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304 0ms
-AssertionError: expected 21.2 to be close to 21, received difference is 0.1999999999999993, but expected 0.000005
-AssertionError: expected 1.0571217794253056 to be close to 1, received difference is 0.05712177942530561, but expected 5e-11
-AssertionError: expected 4.520737924563663 to be close to 4.4778, received difference is 0.04293792456366319, but expected 0.0005
-AssertionError: expected 4.036557501904037 to be close to 3.9985, received difference is 0.03805750190403678, but expected 0.0005
-AssertionError: expected 15.503999999999998 to be close to 15.3, received difference is 0.20399999999999707, but expected 0.05
-AssertionError: expected 2.6439999999999997 to be close to 2.444, received difference is 0.19999999999999973, but expected 0.005
-AssertionError: expected 1.2303526983548836 to be close to 1.0304, received difference is 0.1999526983548836, but expected 0.00005
- Test Files  1 failed (1)
-      Tests  7 failed | 24 passed (31)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов)
-AssertionError: expected 2.6439999999999997 to be close to 2.444, received difference is 0.19999999999999973, but expected 0.005
- ❯ tests/themes.test.ts:35:49
-     33|   });
-     34|   it('известное значение: синий #0000ff на чёрном ≈ 2.44 (веса каналов…
-     35|     expect(contrastRatio('#0000ff', '#000000')).toBeCloseTo(2.444, 2);
-       |                                                 ^
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
- FAIL  tests/themes.test.ts > contrastRatio (WCAG 2.x) > известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0304
-AssertionError: expected 1.2303526983548836 to be close to 1.0304, received difference is 0.1999526983548836, but expected 0.00005
- ❯ tests/themes.test.ts:38:49
-     36|   });
-     37|   it('известное значение в линейной зоне sRGB: #050505 на чёрном ≈ 1.0…
-     38|     expect(contrastRatio('#050505', '#000000')).toBeCloseTo(1.0304, 4);
-       |                                                 ^
-     39|   });
-     40|   it('регистр hex не важен', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
- Test Files  1 failed (1)
-      Tests  7 failed | 24 passed (31)
-   Start at  17:06:04
-   Duration  1.26s (transform 38ms, setup 0ms, collect 42ms, tests 24ms, environment 835ms, prepare 108ms)
-```
-
-### RUN-1659 — MUT-027 restored
-- Время: 2026-10-29T16:06:05.775Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/themes.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1659.log` (sha256 7753740e784aaf41)
-
-```text
- Test Files  1 passed (1)
-      Tests  31 passed (31)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  1 passed (1)
-      Tests  31 passed (31)
-   Start at  17:06:06
-   Duration  1.24s (transform 39ms, setup 0ms, collect 40ms, tests 19ms, environment 827ms, prepare 116ms)
-```
-
-### MUT-027 — итог: contrast ratio offset
-- HEAD: `6068fbd`
-- blob: `97cf9ddb54a7f4033a6a4505a822c2e008f9f32b`
-- Файл: `src/theme/themes.ts` (sha256: c30d829addd119dc59b2434ae1f2301b049510ef90f3e3e975d3d11da3a6c3ed · sha256 до/после: c30d829addd1 / c30d829addd1)
-- Мутация: `(lighter + 0.05)` → `(lighter + 0.06)`
-- Команда: `npx vitest run tests/themes.test.ts`
-- Прогоны: baseline RUN-1657 (exit 0) · mutant RUN-1658 (exit 1) · restored RUN-1659 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 7 из 31 failed)**
-
-### MUT-028 — left min boundary (начат)
-### RUN-1660 — MUT-028 baseline
-- Время: 2026-10-29T16:06:13.210Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1660.log` (sha256 7b59bbf88f197f06)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 62ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:06:14
-   Duration  1.29s (transform 42ms, setup 0ms, collect 34ms, tests 62ms, environment 847ms, prepare 116ms)
-```
-
-### RUN-1661 — MUT-028 mutant
-- Время: 2026-10-29T16:06:15.894Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1661.log` (sha256 4607f38d96e54fc5)
-
-```text
-   × константы > ключ хранилища и границы ширин 26ms
-   × действия > setLeftWidth: границы 200..600 включительно, за границей — зажим 2ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-AssertionError: expected [ 201, 320, 600 ] to deeply equal [ 200, 320, 600 ]
-AssertionError: expected 201 to be 200 // Object.is equality
-AssertionError: expected 201 to be 200 // Object.is equality
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
---- tail ---
-     70|     const { useLayoutStore } = await fresh();
-     71|     const set = (n: number) => { useLayoutStore.getState().setLeftWidt…
-     72|     expect(set(200)).toBe(200);
-       |                      ^
-     73|     expect(set(600)).toBe(600);
-     74|     expect(set(199)).toBe(200);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 201 to be 200 // Object.is equality
-- Expected
-+ Received
-- 200
-+ 201
- ❯ tests/useLayoutStore.test.ts:210:49
-    208|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 10, r…
-    209|     const { useLayoutStore } = await fresh();
-    210|     expect(useLayoutStore.getState().leftWidth).toBe(200);
-       |                                                 ^
-    211|     expect(useLayoutStore.getState().rightWidth).toBe(700);
-    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
-   Start at  17:06:17
-   Duration  1.32s (transform 46ms, setup 0ms, collect 38ms, tests 81ms, environment 821ms, prepare 122ms)
-```
-
-### RUN-1662 — MUT-028 restored
-- Время: 2026-10-29T16:06:18.598Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1662.log` (sha256 93739bd3e910c9e0)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 56ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:06:19
-   Duration  1.27s (transform 42ms, setup 0ms, collect 34ms, tests 56ms, environment 827ms, prepare 113ms)
-```
-
-### MUT-028 — итог: left min boundary
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `LEFT_MIN = 200` → `LEFT_MIN = 201`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1660 (exit 0) · mutant RUN-1661 (exit 1) · restored RUN-1662 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 24 failed)**
-
-### MUT-029 — left max boundary (начат)
-### RUN-1663 — MUT-029 baseline
-- Время: 2026-10-29T16:06:25.667Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1663.log` (sha256 ce1b2c5080ebe3a4)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 67ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:06:26
-   Duration  1.32s (transform 43ms, setup 0ms, collect 37ms, tests 67ms, environment 836ms, prepare 112ms)
-```
-
-### RUN-1664 — MUT-029 mutant
-- Время: 2026-10-29T16:06:28.389Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1664.log` (sha256 ae8f61c93f82135c)
-
-```text
-   × константы > ключ хранилища и границы ширин 23ms
-   × действия > setLeftWidth: границы 200..600 включительно, за границей — зажим 2ms
-   × сохранение > в хранилище попадает уже зажатое значение 1ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 8ms
-AssertionError: expected [ 200, 320, 599 ] to deeply equal [ 200, 320, 600 ]
-AssertionError: expected 599 to be 600 // Object.is equality
-AssertionError: expected 599 to be 600 // Object.is equality
-AssertionError: expected 599 to be 600 // Object.is equality
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
---- tail ---
-    151|     const { useLayoutStore } = await fresh();
-    152|     useLayoutStore.getState().setLeftWidth(5000);
-    153|     expect(JSON.parse(window.localStorage.getItem(KEY) as string).left…
-       |                                                                              ^
-    154|   });
-    155|   it('сохранённое состояние восстанавливается после перезагрузки модул…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 599 to be 600 // Object.is equality
-- Expected
-+ Received
-- 600
-+ 599
- ❯ tests/useLayoutStore.test.ts:214:55
-    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
-    213|     const again = await fresh();
-    214|     expect(again.useLayoutStore.getState().leftWidth).toBe(600);
-       |                                                       ^
-    215|     expect(again.useLayoutStore.getState().rightWidth).toBe(240);
-    216|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
-   Start at  17:06:29
-   Duration  1.31s (transform 43ms, setup 0ms, collect 35ms, tests 75ms, environment 839ms, prepare 128ms)
-```
-
-### RUN-1665 — MUT-029 restored
-- Время: 2026-10-29T16:06:31.105Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1665.log` (sha256 a16d3dd4e9802568)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 67ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:06:32
-   Duration  1.28s (transform 45ms, setup 0ms, collect 37ms, tests 67ms, environment 826ms, prepare 121ms)
-```
-
-### MUT-029 — итог: left max boundary
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `LEFT_MAX = 600` → `LEFT_MAX = 599`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1663 (exit 0) · mutant RUN-1664 (exit 1) · restored RUN-1665 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 24 failed)**
-
-### MUT-030 — right min boundary (начат)
-### RUN-1666 — MUT-030 baseline
-- Время: 2026-10-29T16:06:45.483Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1666.log` (sha256 cd20ac9cad4c8714)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 56ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:06:46
-   Duration  1.29s (transform 44ms, setup 0ms, collect 35ms, tests 56ms, environment 825ms, prepare 126ms)
-```
-
-### RUN-1667 — MUT-030 mutant
-- Время: 2026-10-29T16:06:48.174Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1667.log` (sha256 b3786a7307d68f53)
-
-```text
-   × константы > ключ хранилища и границы ширин 27ms
-   × действия > setRightWidth: границы 240..700 включительно, за границей — зажим 2ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-AssertionError: expected [ 241, 360, 700 ] to deeply equal [ 240, 360, 700 ]
-AssertionError: expected 241 to be 240 // Object.is equality
-AssertionError: expected 241 to be 240 // Object.is equality
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
---- tail ---
-     80|     const { useLayoutStore } = await fresh();
-     81|     const set = (n: number) => { useLayoutStore.getState().setRightWid…
-     82|     expect(set(240)).toBe(240);
-       |                      ^
-     83|     expect(set(700)).toBe(700);
-     84|     expect(set(239)).toBe(240);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 241 to be 240 // Object.is equality
-- Expected
-+ Received
-- 240
-+ 241
- ❯ tests/useLayoutStore.test.ts:215:56
-    213|     const again = await fresh();
-    214|     expect(again.useLayoutStore.getState().leftWidth).toBe(600);
-    215|     expect(again.useLayoutStore.getState().rightWidth).toBe(240);
-       |                                                        ^
-    216|   });
-    217|   it('нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и …
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
-   Start at  17:06:49
-   Duration  1.29s (transform 46ms, setup 0ms, collect 37ms, tests 67ms, environment 832ms, prepare 117ms)
-```
-
-### RUN-1668 — MUT-030 restored
-- Время: 2026-10-29T16:06:50.879Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1668.log` (sha256 288d96a5b3a3170a)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 54ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:06:52
-   Duration  1.31s (transform 44ms, setup 0ms, collect 34ms, tests 54ms, environment 830ms, prepare 137ms)
-```
-
-### MUT-030 — итог: right min boundary
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `RIGHT_MIN = 240` → `RIGHT_MIN = 241`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1666 (exit 0) · mutant RUN-1667 (exit 1) · restored RUN-1668 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 24 failed)**
-
-### MUT-031 — right max boundary (начат)
-### RUN-1669 — MUT-031 baseline
-- Время: 2026-10-29T16:06:58.164Z · длительность 2.7s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1669.log` (sha256 f3b779e14ec46574)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 61ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:06:59
-   Duration  1.34s (transform 44ms, setup 0ms, collect 36ms, tests 61ms, environment 862ms, prepare 129ms)
-```
-
-### RUN-1670 — MUT-031 mutant
-- Время: 2026-10-29T16:07:00.907Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1670.log` (sha256 414619a3a88bd650)
-
-```text
-   × константы > ключ хранилища и границы ширин 24ms
-   × действия > setRightWidth: границы 240..700 включительно, за границей — зажим 2ms
-   × устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-AssertionError: expected [ 240, 360, 699 ] to deeply equal [ 240, 360, 700 ]
-AssertionError: expected 699 to be 700 // Object.is equality
-AssertionError: expected 699 to be 700 // Object.is equality
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
---- tail ---
-     81|     const set = (n: number) => { useLayoutStore.getState().setRightWid…
-     82|     expect(set(240)).toBe(240);
-     83|     expect(set(700)).toBe(700);
-       |                      ^
-     84|     expect(set(239)).toBe(240);
-     85|     expect(set(701)).toBe(700);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке
-AssertionError: expected 699 to be 700 // Object.is equality
-- Expected
-+ Received
-- 700
-+ 699
- ❯ tests/useLayoutStore.test.ts:211:50
-    209|     const { useLayoutStore } = await fresh();
-    210|     expect(useLayoutStore.getState().leftWidth).toBe(200);
-    211|     expect(useLayoutStore.getState().rightWidth).toBe(700);
-       |                                                  ^
-    212|     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999,…
-    213|     const again = await fresh();
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 21 passed (24)
-   Start at  17:07:02
-   Duration  1.29s (transform 45ms, setup 0ms, collect 36ms, tests 64ms, environment 816ms, prepare 107ms)
-```
-
-### RUN-1671 — MUT-031 restored
-- Время: 2026-10-29T16:07:03.607Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1671.log` (sha256 d51084fdac98e6ad)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 55ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:04
-   Duration  1.28s (transform 46ms, setup 0ms, collect 36ms, tests 55ms, environment 831ms, prepare 122ms)
-```
-
-### MUT-031 — итог: right max boundary
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `RIGHT_MAX = 700` → `RIGHT_MAX = 699`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1669 (exit 0) · mutant RUN-1670 (exit 1) · restored RUN-1671 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 24 failed)**
-
-### MUT-032 — left width rounding floor instead of round (начат)
-### RUN-1672 — MUT-032 baseline
-- Время: 2026-10-29T16:07:11.813Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1672.log` (sha256 c5761ce8285fca91)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 74ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:12
-   Duration  1.28s (transform 43ms, setup 0ms, collect 36ms, tests 74ms, environment 825ms, prepare 110ms)
-```
-
-### RUN-1673 — MUT-032 mutant
-- Время: 2026-10-29T16:07:14.487Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1673.log` (sha256 2722017a15207608)
-
-```text
-   × действия > setLeftWidth: значение в диапазоне сохраняется, округляется до целого 7ms
-AssertionError: expected 410 to be 411 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 1ms
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 1ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 2ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > действия > setLeftWidth: значение в диапазоне сохраняется, округляется до целого
-AssertionError: expected 410 to be 411 // Object.is equality
-- Expected
-+ Received
-- 411
-+ 410
- ❯ tests/useLayoutStore.test.ts:67:49
-     65|     expect(useLayoutStore.getState().leftWidth).toBe(410);
-     66|     useLayoutStore.getState().setLeftWidth(410.6);
-     67|     expect(useLayoutStore.getState().leftWidth).toBe(411);
-       |                                                 ^
-     68|   });
-     69|   it('setLeftWidth: границы 200..600 включительно, за границей — зажим…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:07:15
-   Duration  1.31s (transform 45ms, setup 0ms, collect 34ms, tests 64ms, environment 836ms, prepare 127ms)
-```
-
-### RUN-1674 — MUT-032 restored
-- Время: 2026-10-29T16:07:17.211Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1674.log` (sha256 46b2a0ea0e26f962)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 77ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:18
-   Duration  1.31s (transform 48ms, setup 0ms, collect 42ms, tests 77ms, environment 827ms, prepare 126ms)
-```
-
-### MUT-032 — итог: left width rounding floor instead of round
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `const leftWidth = Math.min(LEFT_MAX, Math.max(LEFT_MIN, Math.round(leftW)));` → `const leftWidth = Math.min(LEFT_MAX, Math.max(LEFT_MIN, Math.floor(leftW)));`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1672 (exit 0) · mutant RUN-1673 (exit 1) · restored RUN-1674 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-033 — finite check in safeLoad leftWidth (начат)
-### RUN-1675 — MUT-033 baseline
-- Время: 2026-10-29T16:07:29.499Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1675.log` (sha256 e6e3237eb34c3dc1)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 67ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:30
-   Duration  1.29s (transform 42ms, setup 0ms, collect 34ms, tests 67ms, environment 817ms, prepare 124ms)
-```
-
-### RUN-1676 — MUT-033 mutant
-- Время: 2026-10-29T16:07:32.186Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1676.log` (sha256 b3e345840b3ce27e)
-
-```text
-   × устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 7ms
-AssertionError: expected 600 to be 320 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 2ms
-   × устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 7ms
-     → expected 600 to be 320 // Object.is equality
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 2ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default
-AssertionError: expected 600 to be 320 // Object.is equality
-- Expected
-+ Received
-- 320
-+ 600
- ❯ tests/useLayoutStore.test.ts:220:49
-    218|     window.localStorage.setItem(KEY, '{"leftWidth":1e999,"rightWidth":…
-    219|     const { useLayoutStore } = await fresh();
-    220|     expect(useLayoutStore.getState().leftWidth).toBe(320);
-       |                                                 ^
-    221|     expect(useLayoutStore.getState().rightWidth).toBe(360);
-    222|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:07:33
-   Duration  1.28s (transform 47ms, setup 0ms, collect 36ms, tests 61ms, environment 825ms, prepare 125ms)
-```
-
-### RUN-1677 — MUT-033 restored
-- Время: 2026-10-29T16:07:34.881Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1677.log` (sha256 c4ee7ade2711e03b)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 54ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:35
-   Duration  1.27s (transform 44ms, setup 0ms, collect 36ms, tests 54ms, environment 824ms, prepare 107ms)
-```
-
-### MUT-033 — итог: finite check in safeLoad leftWidth
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `typeof parsed.leftWidth === 'number' && Number.isFinite(parsed.leftWidth)` → `typeof parsed.leftWidth === 'number'`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1675 (exit 0) · mutant RUN-1676 (exit 1) · restored RUN-1677 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-034 — nan protection in setLeftWidth (начат)
-### RUN-1678 — MUT-034 baseline
-- Время: 2026-10-29T16:07:41.787Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1678.log` (sha256 de5aae649ceb2563)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 62ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:42
-   Duration  1.28s (transform 46ms, setup 0ms, collect 34ms, tests 62ms, environment 823ms, prepare 130ms)
-```
-
-### RUN-1679 — MUT-034 mutant
-- Время: 2026-10-29T16:07:44.504Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1679.log` (sha256 e035af595d155015)
-
-```text
-   × действия > NaN и ±Infinity игнорируются (состояние и хранилище не меняются) 9ms
-AssertionError: expected 200 to be 300 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 1ms
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 2ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 2ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 2ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > действия > NaN и ±Infinity игнорируются (состояние и хранилище не меняются)
-AssertionError: expected 200 to be 300 // Object.is equality
-- Expected
-+ Received
-- 300
-+ 200
- ❯ tests/useLayoutStore.test.ts:106:49
-    104|       useLayoutStore.getState().setRightWidth(bad);
-    105|     }
-    106|     expect(useLayoutStore.getState().leftWidth).toBe(300);
-       |                                                 ^
-    107|     expect(useLayoutStore.getState().rightWidth).toBe(400);
-    108|     expect(window.localStorage.getItem(KEY)).toBe(before);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:07:45
-   Duration  1.31s (transform 47ms, setup 0ms, collect 39ms, tests 72ms, environment 827ms, prepare 123ms)
-```
-
-### RUN-1680 — MUT-034 restored
-- Время: 2026-10-29T16:07:47.232Z · длительность 2.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1680.log` (sha256 fedc0655cf599cf8)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 60ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:48
-   Duration  1.27s (transform 42ms, setup 0ms, collect 36ms, tests 60ms, environment 834ms, prepare 111ms)
-```
-
-### MUT-034 — итог: nan protection in setLeftWidth
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `!Number.isFinite(leftW)` → `false`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1678 (exit 0) · mutant RUN-1679 (exit 1) · restored RUN-1680 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-035 — corrupted storage theme validation (начат)
-### RUN-1681 — MUT-035 baseline
-- Время: 2026-10-29T16:07:53.978Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1681.log` (sha256 ca2ed5069e2f22de)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 58ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:07:55
-   Duration  1.30s (transform 45ms, setup 0ms, collect 40ms, tests 58ms, environment 830ms, prepare 119ms)
-```
-
-### RUN-1682 — MUT-035 mutant
-- Время: 2026-10-29T16:07:56.700Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1682.log` (sha256 aa29545df02bc6aa)
-
-```text
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 7ms
-AssertionError: expected 'solarized' to be 'system' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > не объект (null, число, массив, строка) → defaults 6ms
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 7ms
-     → expected 'solarized' to be 'system' // Object.is equality
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 7ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 4ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 2ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 7ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 3ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются
-AssertionError: expected 'solarized' to be 'system' // Object.is equality
-Expected: "system"
-Received: "solarized"
- ❯ tests/useLayoutStore.test.ts:195:45
-    193|     window.localStorage.setItem(KEY, JSON.stringify({ theme: 'solarize…
-    194|     const { useLayoutStore } = await fresh();
-    195|     expect(useLayoutStore.getState().theme).toBe('system');
-       |                                             ^
-    196|     expect(useLayoutStore.getState().leftWidth).toBe(410);
-    197|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:07:57
-   Duration  1.35s (transform 47ms, setup 0ms, collect 42ms, tests 84ms, environment 829ms, prepare 112ms)
-```
-
-### RUN-1683 — MUT-035 restored
-- Время: 2026-10-29T16:07:59.441Z · длительность 3.5s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1683.log` (sha256 c365449216a815ab)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 73ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:08:01
-   Duration  1.77s (transform 53ms, setup 0ms, collect 40ms, tests 73ms, environment 1.12s, prepare 164ms)
-```
-
-### MUT-035 — итог: corrupted storage theme validation
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `parsed.theme === 'light' || parsed.theme === 'dark' || parsed.theme === 'system'` → `true`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1681 (exit 0) · mutant RUN-1682 (exit 1) · restored RUN-1683 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-036 — corrupted storage theme fallback to light (начат)
-### RUN-1684 — MUT-036 baseline
-- Время: 2026-10-29T16:08:14.022Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1684.log` (sha256 0e0bf25d4ca48951)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 54ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:08:15
-   Duration  1.30s (transform 45ms, setup 0ms, collect 38ms, tests 54ms, environment 839ms, prepare 117ms)
-```
-
-### RUN-1685 — MUT-036 mutant
-- Время: 2026-10-29T16:08:16.715Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1685.log` (sha256 6ecf44158056f6f7)
-
-```text
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 11ms
-AssertionError: expected 'light' to be 'system' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
---- tail ---
-   ✓ устойчивость к плохим данным > не объект (null, число, массив, строка) → defaults 7ms
-   × устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 11ms
-     → expected 'light' to be 'system' // Object.is equality
-   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 1ms
-   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 3ms
-   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 1ms
-   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 2ms
-   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 2ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/useLayoutStore.test.ts > устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются
-AssertionError: expected 'light' to be 'system' // Object.is equality
-Expected: "system"
-Received: "light"
- ❯ tests/useLayoutStore.test.ts:195:45
-    193|     window.localStorage.setItem(KEY, JSON.stringify({ theme: 'solarize…
-    194|     const { useLayoutStore } = await fresh();
-    195|     expect(useLayoutStore.getState().theme).toBe('system');
-       |                                             ^
-    196|     expect(useLayoutStore.getState().leftWidth).toBe(410);
-    197|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 23 passed (24)
-   Start at  17:08:17
-   Duration  1.28s (transform 44ms, setup 0ms, collect 36ms, tests 77ms, environment 818ms, prepare 109ms)
-```
-
-### RUN-1686 — MUT-036 restored
-- Время: 2026-10-29T16:08:19.440Z · длительность 2.9s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1686.log` (sha256 0fdf0f199ad4adc3)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 56ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:08:20
-   Duration  1.64s (transform 47ms, setup 0ms, collect 38ms, tests 56ms, environment 898ms, prepare 135ms)
-```
-
-### MUT-036 — итог: corrupted storage theme fallback to light
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `: defaults.theme;` → `: 'light';`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1684 (exit 0) · mutant RUN-1685 (exit 1) · restored RUN-1686 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 24 failed)**
-
-### MUT-037 — save to wrong storage key (начат)
-### RUN-1687 — MUT-037 baseline
-- Время: 2026-10-29T16:08:30.992Z · длительность 3.3s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1687.log` (sha256 3d0ccf66d0a099bf)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 62ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:08:32
-   Duration  1.68s (transform 46ms, setup 0ms, collect 36ms, tests 62ms, environment 1.11s, prepare 152ms)
-```
-
-### RUN-1688 — MUT-037 mutant
-- Время: 2026-10-29T16:08:34.370Z · длительность 2.7s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1688.log` (sha256 b3bd27e2ed7e068b)
-
-```text
-   × действия > reset возвращает defaults и перезаписывает хранилище 8ms
-   × сохранение > каждое действие пишет в localStorage ровно 5 полей 2ms
-   × сохранение > в хранилище попадает уже зажатое значение 1ms
-   × сохранение > цикл: действие → «перезапуск» → то же состояние 4ms
-AssertionError: expected null to deeply equal { theme: 'system', …(4) }
-AssertionError: expected null to deeply equal { theme: 'dark', …(4) }
-AssertionError: expected [ 'system', false, false, 320, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
---- tail ---
-AssertionError: expected [ 'system', false, false, 320, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
-- Expected
-+ Received
-  [
--   "dark",
-+   "system",
-    false,
--   true,
--   280,
-+   false,
-+   320,
-    360,
-  ]
- ❯ tests/useLayoutStore.test.ts:172:8
-    170|     const s = m.useLayoutStore.getState();
-    171|     expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s…
-    172|       .toEqual(['dark', false, true, 280, 360]);
-       |        ^
-    173|   });
-    174| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 20 passed (24)
-   Start at  17:08:35
-   Duration  1.34s (transform 46ms, setup 0ms, collect 37ms, tests 65ms, environment 832ms, prepare 122ms)
-```
-
-### RUN-1689 — MUT-037 restored
-- Время: 2026-10-29T16:08:37.126Z · длительность 2.8s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1689.log` (sha256 70b3a17d2d9f1037)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 68ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:08:38
-   Duration  1.39s (transform 51ms, setup 0ms, collect 39ms, tests 68ms, environment 839ms, prepare 115ms)
-```
-
-### MUT-037 — итог: save to wrong storage key
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `window.localStorage.setItem(LAYOUT_STORAGE_KEY,` → `window.localStorage.setItem('bad_key',`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1687 (exit 0) · mutant RUN-1688 (exit 1) · restored RUN-1689 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 24 failed)**
-
-### MUT-038 — save payload hardcoded theme (начат)
-### RUN-1690 — MUT-038 baseline
-- Время: 2026-10-29T16:08:45.277Z · длительность 2.9s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1690.log` (sha256 2e59635e5d24b30a)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 57ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:08:46
-   Duration  1.44s (transform 47ms, setup 0ms, collect 37ms, tests 57ms, environment 854ms, prepare 213ms)
-```
-
-### RUN-1691 — MUT-038 mutant
-- Время: 2026-10-29T16:08:48.315Z · длительность 2.7s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1691.log` (sha256 86b7076a30988f60)
-
-```text
-   × сохранение > каждое действие пишет в localStorage ровно 5 полей 9ms
-   × сохранение > цикл: действие → «перезапуск» → то же состояние 3ms
-AssertionError: expected { theme: 'system', …(4) } to deeply equal { theme: 'dark', …(4) }
-AssertionError: expected [ 'system', false, true, 280, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
- Test Files  1 failed (1)
-      Tests  2 failed | 22 passed (24)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  tests/useLayoutStore.test.ts > сохранение > цикл: действие → «перезапуск» → то же состояние
-AssertionError: expected [ 'system', false, true, 280, 360 ] to deeply equal [ 'dark', false, true, 280, 360 ]
-- Expected
-+ Received
-  [
--   "dark",
-+   "system",
-    false,
-    true,
-    280,
-    360,
-  ]
- ❯ tests/useLayoutStore.test.ts:172:8
-    170|     const s = m.useLayoutStore.getState();
-    171|     expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s…
-    172|       .toEqual(['dark', false, true, 280, 360]);
-       |        ^
-    173|   });
-    174| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 22 passed (24)
-   Start at  17:08:49
-   Duration  1.33s (transform 48ms, setup 0ms, collect 39ms, tests 71ms, environment 859ms, prepare 116ms)
-```
-
-### RUN-1692 — MUT-038 restored
-- Время: 2026-10-29T16:08:51.064Z · длительность 2.6s
-- HEAD: `6068fbd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1692.log` (sha256 02af761deb620199)
-
-```text
- Test Files  1 passed (1)
-      Tests  24 passed (24)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/useLayoutStore.test.ts (24 tests) 57ms
- Test Files  1 passed (1)
-      Tests  24 passed (24)
-   Start at  17:08:52
-   Duration  1.30s (transform 47ms, setup 0ms, collect 39ms, tests 57ms, environment 826ms, prepare 139ms)
-```
-
-### MUT-038 — итог: save payload hardcoded theme
-- HEAD: `6068fbd`
-- blob: `907af3b5bb2094fdbfea6a95d5e8564c9d42ae82`
-- Файл: `src/store/useLayoutStore.ts` (sha256: ef3005889df2e7e7916747e54f4407b5f83dfa3547bbb861ca66e6f4a1f1d864 · sha256 до/после: ef3005889df2 / ef3005889df2)
-- Мутация: `theme: state.theme,` → `theme: 'system',`
-- Команда: `npx vitest run tests/useLayoutStore.test.ts`
-- Прогоны: baseline RUN-1690 (exit 0) · mutant RUN-1691 (exit 1) · restored RUN-1692 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 24 failed)**
-
-### RUN-1693 — verify 2.5-A
-- Время: 2026-10-29T16:10:13.660Z · длительность 0.7s
-- HEAD: `5220844` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 8c2e70a --solo`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1693.log` (sha256 489f68bbc6940052)
-
-```text
-Задача 8c2e70a..5220844 · последний коммит с кодом 6068fbd · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-1638 на 6068fbd: 447 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-1638 на 6068fbd: 447 passed, 0 failed
-✔ Мутации [src/store/useLayoutStore.ts]: MUT-028, MUT-029, MUT-030, MUT-031, MUT-032, MUT-033, MUT-034, MUT-035, MUT-036, MUT-037, MUT-038 KILLED на 6068fbd
-✔ Мутации [src/theme/themes.ts]: MUT-021, MUT-022, MUT-023, MUT-024, MUT-025, MUT-026, MUT-027 KILLED на 6068fbd
+Задача 1b3e6d5..8d4a1e3 · последний коммит с кодом 8d4a1e3 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1774 на 8d4a1e3: 522 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1834 на 8d4a1e3: 522 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-017, MUT-018, MUT-019 KILLED на 8d4a1e3
+✔ Мутации [src/App.tsx]: MUT-011, MUT-012, MUT-013, MUT-014, MUT-015 KILLED на 8d4a1e3
+✔ Мутации [src/components/shell/ResizeHandle.tsx]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009, MUT-010 KILLED на 8d4a1e3
+✔ Мутации [src/components/shell/format.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на 8d4a1e3
+✔ Мутации [src/theme/useThemeEffect.ts]: MUT-016 KILLED на 8d4a1e3
 ✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 120
+✔ Целостность runs/*.log: проверено записей: 64
 ✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
 ~ режим --solo: роли не разделены, независимость не заявляется
 TASK DONE
