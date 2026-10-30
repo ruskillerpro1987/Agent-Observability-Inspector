@@ -53,3 +53,33 @@ describe('App.css: цвета только из токенов', () => {
     expect(rule('.resize-handle')).toMatch(/cursor\s*:\s*col-resize/);
   });
 });
+
+describe('App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B)', () => {
+  const first = (...sels: string[]) => sels.map(rule).find((r) => r !== '') ?? '';
+  it('.container: колонка ровно в высоту окна (height: 100vh|100dvh) с overflow: hidden', () => {
+    const c = rule('.container');
+    expect(c).toMatch(/display\s*:\s*flex/);
+    expect(c).toMatch(/flex-direction\s*:\s*column/);
+    expect(c).toMatch(/(?:^|[;\s])height\s*:\s*100d?vh/);
+    expect(c).toMatch(/overflow\s*:\s*hidden/);
+  });
+  it('.container не использует min-height: 100vh (иначе страница растёт и прокручивается вместе с шапкой)', () => {
+    expect(rule('.container')).not.toMatch(/min-height\s*:\s*100d?vh/);
+  });
+  it('.layout занимает остаток высоты и может сжиматься (flex: 1 …, min-height: 0)', () => {
+    const l = rule('.layout');
+    expect(l).toMatch(/flex\s*:\s*1\s+1\s+(?:auto|0|0px|0%)/);
+    expect(l).toMatch(/min-height\s*:\s*0/);
+  });
+  it('шапка и статус-бар не сжимаются и не растут (flex: 0 0 auto)', () => {
+    expect(first('header', '.app-header')).toMatch(/flex\s*:\s*0\s+0\s+auto/);
+    expect(rule('.status-bar')).toMatch(/flex\s*:\s*0\s+0\s+auto/);
+  });
+  it('прокрутка внутри областей: .panel и центральная секция — overflow: auto|scroll', () => {
+    expect(rule('.panel')).toMatch(/overflow(?:-y)?\s*:\s*(?:auto|scroll)/);
+    expect(css).toMatch(/\.layout\s*>\s*section\s*\{[^}]*overflow(?:-y)?\s*:\s*(?:auto|scroll)/);
+  });
+  it('body без внешних отступов (margin: 0)', () => {
+    expect(rule('body')).toMatch(/(?:^|[;\s])margin\s*:\s*0\s*(?:;|$)/);
+  });
+});

@@ -16,13 +16,15 @@ body {
 .container {
   display: flex;
   flex-direction: column;
-  min-height: 100vh;
+  height: 100vh;
+  overflow: hidden;
 }
 
 header {
   padding: 12px 16px;
   border-bottom: 1px solid var(--aoi-border);
   background: var(--aoi-bg-panel);
+  flex: 0 0 auto;
 }
 
 header h1 {
