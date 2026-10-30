@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import React, { useEffect } from 'react';
+import { useEffect } from 'react';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
