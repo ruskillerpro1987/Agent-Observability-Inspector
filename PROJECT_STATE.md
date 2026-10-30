@@ -311,6 +311,23 @@
   - Тесты верификатора: `src/App.shell.test.tsx` (34 теста), `src/components/shell/format.test.ts` (32 теста), `tests/app_css.test.ts` (9 тестов). SHA-256 проверены.
   - Счётчики тестов на коммите `9545877`: Vitest 522 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1890`); `npx tsc --noEmit` exit 0 (`RUN-1840`); `npm run build` exit 0 (`RUN-1841`).
   - Мутационный аудит на коммите `9545877`: 16 мутаций `MUT-020`–`MUT-035` — все `KILLED` (`format.ts`: `MUT-020`–`MUT-023`; `ResizeHandle.tsx`: `MUT-024`–`MUT-027`; `App.tsx`: `MUT-028`–`MUT-031`; `useThemeEffect.ts`: `MUT-032`; `App.css`: `MUT-033`–`MUT-035`). Ранее на `8d4a1e3`: 19 мутаций `MUT-001`–`MUT-019` `KILLED`.
+- **Шаг 2.5-C**: Устранение лишней прокрутки центральной панели (`SessionPane` / `StepStream`, `src/App.css`, `src/components/stream/StepStream.tsx`):
+  - **Статус:** реализован и верифицирован (код `07bb972`, verify_task `RUN-1941` TASK DONE).
+  - В `src/App.css`:
+    - `.layout > section`: `display: flex; flex-direction: column; box-sizing: border-box; flex: 1 1 auto; min-width: 0; min-height: 0; overflow: hidden; padding: 16px;`
+    - `.layout > section > * { flex: 0 0 auto; }`
+    - `.layout > section > [role="list"] { flex: 1 1 0%; min-height: 0; }`
+    - `.layout > section > h2 { margin: 0 0 8px; font-size: 16px; }`
+    - `.layout > section > dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 16px; margin: 0 0 12px; }`
+    - `.layout > section > dl > dd { margin: 0; }`
+    - `aside { flex: 0 0 360px; }`
+    - Удалено мертвое правило `aside.session-sidebar` (содержало `80vh`).
+  - В `src/components/stream/StepStream.tsx`: инлайн-стиль контейнера прокрутки заменён на `height: '100%', overflow: 'auto'` (без `70vh` и любых `vh`/`px`).
+  - Тесты верификатора: `tests/app_css.test.ts` (22 теста), `src/components/session/SessionPane.layout.test.tsx` (4 теста), `src/components/stream/StepStream.layout.test.tsx` (3 теста). Все SHA-256 сверены.
+  - Измерения в настоящем Chromium подтвердили отсутствие прокрутки у `.layout > section` (`scrollHeight == clientHeight` для 1280×830, 900×500, 1920×1080, 800×320) и совпадение `scrollHeight` документа с высотой окна.
+  - Счётчики тестов на коммите `07bb972`: Vitest 542 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1940`); `npm run typecheck` exit 0 (`RUN-1931`); `npm run build` exit 0 (`RUN-1932`).
+  - Мутационный аудит на коммите `07bb972`: `MUT-001` (KILLED, `StepStream.tsx`), `MUT-002` (KILLED, `App.css`).
+  - Приёмка `verify_task`: `RUN-1941` (`TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -353,3 +370,4 @@
 20. **Шаг 2.4-A**: ANSI-парсер для вкладки «терминал» инспектора (чистая функция без UI, `src/components/inspector/ansi.ts`, `tests/ansi.test.ts`). Принят верификатором (код 66ae973, evidence c9d471a; verify_task RUN-1572 TASK DONE).
 21. **Шаг 2.5-A**: Темы (токены, контраст) и хранилище раскладки (`src/theme/themes.ts`, `src/store/useLayoutStore.ts`, `tests/themes.test.ts`, `tests/useLayoutStore.test.ts`). Принят верификатором (код 6068fbd, evidence 5220844; verify_task RUN-1693 TASK DONE).
 22. **Шаг 2.5-B**: Раскладка из трёх панелей, схлопывание, ручки ширины, горячие клавиши, переключатель темы, статус-бар, CSS на токенах (`src/components/shell/format.ts`, `src/components/shell/ResizeHandle.tsx`, `src/theme/useThemeEffect.ts`, `src/App.tsx`, `src/App.css`). Доработка CSS: закрепление шапки и статус-бара (`flex: 0 0 auto`), `height: 100vh` и `overflow: hidden` в `.container`, тесты `tests/app_css.test.ts`. Принят верификатором (код 12bb2fe, evidence 2cfbe9b; verify_task RUN-1916 TASK DONE).
+23. **Шаг 2.5-C**: Устранение лишней прокрутки центральной панели (лента шагов заполняет остаток высоты, `src/App.css`, `src/components/stream/StepStream.tsx`). Код `07bb972`, Vitest 542 passed, 0 failed, мутации `MUT-001` и `MUT-002` KILLED, `verify_task` `RUN-1941` TASK DONE.
