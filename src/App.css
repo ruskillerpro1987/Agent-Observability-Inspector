@@ -1,3 +1,127 @@
-.layout { display: flex; gap: 16px; align-items: flex-start; }
-.layout > aside { flex: 0 0 360px; max-height: 80vh; overflow: auto; }
-.layout > section { flex: 1 1 auto; min-width: 0; }
+:root {
+  --aoi-font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+  background: var(--aoi-bg);
+  color: var(--aoi-text);
+  font-family: var(--aoi-font-ui);
+  margin: 0;
+}
+
+:focus-visible {
+  outline: 2px solid var(--aoi-focus);
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--aoi-border);
+  background: var(--aoi-bg-panel);
+}
+
+header h1 {
+  margin: 0 0 4px 0;
+  font-size: 18px;
+  line-height: 22px;
+}
+
+header p {
+  margin: 0 0 8px 0;
+  font-size: 12px;
+  color: var(--aoi-text-muted);
+}
+
+.header-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.header-controls button {
+  padding: 4px 8px;
+  font-size: 12px;
+  border: 1px solid var(--aoi-border);
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.header-controls select {
+  padding: 3px 6px;
+  font-size: 12px;
+  border: 1px solid var(--aoi-border);
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
+  border-radius: 4px;
+}
+
+.layout {
+  display: flex;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
+aside.session-sidebar {
+  flex: 0 0 360px;
+  max-height: 80vh;
+  overflow: auto;
+}
+
+.layout > section {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: auto;
+  padding: 16px;
+}
+
+.panel {
+  flex: 0 0 auto;
+  background: var(--aoi-bg-panel);
+  overflow: auto;
+  box-sizing: border-box;
+}
+
+[data-panel="left"] {
+  border-right: 1px solid var(--aoi-border);
+}
+
+[data-panel="right"] {
+  border-left: 1px solid var(--aoi-border);
+  padding: 16px;
+}
+
+.resize-handle {
+  width: 4px;
+  cursor: col-resize;
+  flex: 0 0 4px;
+  background: var(--aoi-border);
+  user-select: none;
+  transition: background 0.15s ease;
+}
+
+.resize-handle:hover,
+.resize-handle:focus-visible {
+  background: var(--aoi-focus);
+}
+
+.status-bar {
+  padding: 4px 16px;
+  font-size: 12px;
+  background: var(--aoi-accent);
+  color: var(--aoi-accent-text);
+  border-top: 1px solid var(--aoi-border);
+  flex: 0 0 auto;
+}
+
+.step-card {
+  border-color: var(--aoi-border) !important;
+  background: var(--aoi-bg-elevated);
+}
