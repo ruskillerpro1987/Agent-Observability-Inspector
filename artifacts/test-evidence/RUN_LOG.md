@@ -691,3 +691,23 @@ AssertionError: expected '\n  flex: 0 0 auto;\n  min-height: 0;…' to match /fl
 TASK DONE
 ```
 
+### RUN-1942 — verify TASK 2.5-C final
+- Время: 2026-10-30T19:49:42.340Z · длительность 0.6s
+- HEAD: `feb98b2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2b8e054 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1942.log` (sha256 f0af19a6c03e3f8d)
+
+```text
+Задача 2b8e054..feb98b2 · последний коммит с кодом 07bb972 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1940 на 07bb972: 542 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1940 на 07bb972: 542 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-002 KILLED на 07bb972
+✔ Мутации [src/components/stream/StepStream.tsx]: MUT-001 KILLED на 07bb972
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 25
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
