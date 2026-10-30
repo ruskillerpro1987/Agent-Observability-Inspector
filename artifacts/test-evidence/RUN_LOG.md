@@ -650,3 +650,22 @@ AssertionError: expected '\n  display: flex;\n  flex: 1 1 auto;…' to match /mi
 TASK DONE
 ```
 
+### RUN-1916 — verify_task final
+- Время: 2026-10-30T09:02:10.844Z · длительность 0.6s
+- HEAD: `2cfbe9b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base origin/main --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1916.log` (sha256 854e767872254b53)
+
+```text
+Задача origin/..2cfbe9b · последний коммит с кодом 12bb2fe · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1914 на 12bb2fe: 528 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1914 на 12bb2fe: 528 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 KILLED на 12bb2fe
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 23
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
