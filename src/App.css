@@ -71,17 +71,44 @@ header p {
   overflow: hidden;
 }
 
-aside.session-sidebar {
-  flex: 0 0 360px;
-  max-height: 80vh;
-  overflow: auto;
-}
-
 .layout > section {
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
   flex: 1 1 auto;
   min-width: 0;
-  overflow: auto;
+  min-height: 0;
+  overflow: hidden;
   padding: 16px;
+}
+
+.layout > section > * {
+  flex: 0 0 auto;
+}
+
+.layout > section > [role="list"] {
+  flex: 1 1 0%;
+  min-height: 0;
+}
+
+.layout > section > h2 {
+  margin: 0 0 8px;
+  font-size: 16px;
+}
+
+.layout > section > dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 2px 16px;
+  margin: 0 0 12px;
+}
+
+.layout > section > dl > dd {
+  margin: 0;
+}
+
+aside {
+  flex: 0 0 360px;
 }
 
 .panel {

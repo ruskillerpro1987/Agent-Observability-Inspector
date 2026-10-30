@@ -75,11 +75,48 @@ describe('App.css: окно не прокручивается целиком, ш
     expect(first('header', '.app-header')).toMatch(/flex\s*:\s*0\s+0\s+auto/);
     expect(rule('.status-bar')).toMatch(/flex\s*:\s*0\s+0\s+auto/);
   });
-  it('прокрутка внутри областей: .panel и центральная секция — overflow: auto|scroll', () => {
+  it('прокрутка: у .panel — overflow auto|scroll; у центральной секции прокрутки нет (overflow: hidden), скроллится только лента', () => {
     expect(rule('.panel')).toMatch(/overflow(?:-y)?\s*:\s*(?:auto|scroll)/);
-    expect(css).toMatch(/\.layout\s*>\s*section\s*\{[^}]*overflow(?:-y)?\s*:\s*(?:auto|scroll)/);
+    expect(css).toMatch(/\.layout\s*>\s*section\s*\{[^}]*overflow\s*:\s*hidden/);
+    expect(css).not.toMatch(/\.layout\s*>\s*section\s*\{[^}]*overflow(?:-y)?\s*:\s*(?:auto|scroll)/);
   });
   it('body без внешних отступов (margin: 0)', () => {
     expect(rule('body')).toMatch(/(?:^|[;\s])margin\s*:\s*0\s*(?:;|$)/);
+  });
+});
+
+describe('App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B)', () => {
+  const sec = () => /\.layout\s*>\s*section\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+  const stream = () => {
+    const m = /\.layout\s*>\s*section\s*>\s*\[role=["']?list["']?\]\s*\{([^}]*)\}/.exec(css);
+    return m ? m[1] : '';
+  };
+  it('центральная секция — flex-колонка', () => {
+    expect(sec()).toMatch(/display\s*:\s*flex/);
+    expect(sec()).toMatch(/flex-direction\s*:\s*column/);
+  });
+  it('секция может сжиматься по высоте (min-height: 0) и считает padding внутри размера (box-sizing: border-box)', () => {
+    expect(sec()).toMatch(/min-height\s*:\s*0/);
+    expect(sec()).toMatch(/box-sizing\s*:\s*border-box/);
+  });
+  it('секция сама не прокручивается ни при каком размере окна (overflow: hidden) и имеет отступ', () => {
+    expect(sec()).toMatch(/overflow\s*:\s*hidden/);
+    expect(sec()).not.toMatch(/overflow-y\s*:\s*(?:auto|scroll)/);
+    expect(sec()).toMatch(/(?:^|[;\s])padding\s*:/);
+  });
+  it('есть правило для ленты `.layout > section > [role="list"]`: flex-grow 1 и min-height: 0', () => {
+    expect(stream()).toMatch(/flex\s*:\s*1\s+1\s+(?:0|0px|0%|auto)\b/);
+    expect(stream()).toMatch(/min-height\s*:\s*0/);
+  });
+  it('заголовок и сведения над лентой не сжимаются: у прочих детей секции flex-shrink: 0', () => {
+    expect(css).toMatch(/\.layout\s*>\s*section\s*>\s*\*\s*\{[^}]*flex\s*:\s*0\s+0\s+auto/);
+  });
+  it('в App.css нет высот в vh/dvh, кроме .container (100vh/100dvh)', () => {
+    const withoutContainer = css.replace(/\.container\s*\{[^}]*\}/, '');
+    expect(withoutContainer).not.toMatch(/\d\s*[dsl]?vh\b/);
+  });
+  it('внутри секции у заголовка нет большого внешнего отступа: h2 margin-top: 0', () => {
+    const m = /\.layout\s*>\s*section\s*>\s*h2\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
+    expect(m).toMatch(/margin(?:-top)?\s*:\s*0(?:px)?(?:\s|;|$)/);
   });
 });

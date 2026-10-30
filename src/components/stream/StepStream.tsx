@@ -30,7 +30,7 @@ export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
       ref={parentRef}
       role="list"
       aria-label="Лента шагов"
-      style={{ height: '70vh', overflow: 'auto' }}
+      style={{ height: '100%', overflow: 'auto' }}
     >
       <div
         style={{
