@@ -1,0 +1,52 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css.test.ts (15 tests | 1 failed) 11ms
+   ✓ App.css: цвета только из токенов > нет цветовых литералов (#hex, rgb(), rgba(), hsl(), hsla()) 1ms
+   ✓ App.css: цвета только из токенов > все var(--aoi-*) ссылаются на существующие токены 1ms
+   ✓ App.css: цвета только из токенов > body: фон и цвет текста из токенов 0ms
+   ✓ App.css: цвета только из токенов > панели используют фон панели, рамки — токен border 0ms
+   ✓ App.css: цвета только из токенов > карточка шага: рамка из токена перекрывает inline-значение (!important), фон — elevated 0ms
+   ✓ App.css: цвета только из токенов > видимый фокус: :focus-visible использует токен focus 0ms
+   ✓ App.css: цвета только из токенов > статус-бар: акцентный фон и текст на нём 0ms
+   ✓ App.css: цвета только из токенов > раскладка: .layout — flex, центральная секция сжимается (min-width: 0), панели не сжимаются 0ms
+   ✓ App.css: цвета только из токенов > ручка изменения ширины: курсор col-resize 0ms
+   ✓ App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > .container: колонка ровно в высоту окна (height: 100vh|100dvh) с overflow: hidden 0ms
+   ✓ App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > .container не использует min-height: 100vh (иначе страница растёт и прокручивается вместе с шапкой) 0ms
+   × App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > .layout занимает остаток высоты и может сжиматься (flex: 1 …, min-height: 0) 5ms
+     → expected '\n  display: flex;\n  flex: 1 1 auto;…' to match /min-height\s*:\s*0/
+   ✓ App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > шапка и статус-бар не сжимаются и не растут (flex: 0 0 auto) 0ms
+   ✓ App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > прокрутка внутри областей: .panel и центральная секция — overflow: auto|scroll 0ms
+   ✓ App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > body без внешних отступов (margin: 0) 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css.test.ts > App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > .layout занимает остаток высоты и может сжиматься (flex: 1 …, min-height: 0)
+AssertionError: expected '\n  display: flex;\n  flex: 1 1 auto;…' to match /min-height\s*:\s*0/
+
+- Expected: 
+/min-height\s*:\s*0/
+
++ Received: 
+"
+  display: flex;
+  flex: 1 1 auto;
+--label  overflow: hidden;
+"
+
+ ❯ tests/app_css.test.ts:72:15
+     70|     const l = rule('.layout');
+     71|     expect(l).toMatch(/flex\s*:\s*1\s+1\s+(?:auto|0|0px|0%)/);
+     72|     expect(l).toMatch(/min-height\s*:\s*0/);
+       |               ^
+     73|   });
+     74|   it('шапка и статус-бар не сжимаются и не растут (flex: 0 0 auto)', (…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  09:59:22
+   Duration  414ms (transform 33ms, setup 0ms, collect 31ms, tests 11ms, environment 0ms, prepare 136ms)
+

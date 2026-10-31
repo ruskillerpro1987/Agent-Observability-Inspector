@@ -1,0 +1,38 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepRow.test.tsx [ src/components/stream/StepRow.test.tsx ]
+Error: Transform failed with 1 error:
+F:/AI/Antigravity/src/components/stream/StepRow.tsx:78:7: ERROR: Expected "..." but found "}"
+  Plugin: vite:esbuild
+  File: F:/AI/Antigravity/src/components/stream/StepRow.tsx:78:7
+  
+  Expected "..." but found "}"
+  76 |        className={selected ? 'step-row step-row--selected' : 'step-row'}
+  77 |        aria-label={`Шаг ${step.idx}`}
+  78 |        {}
+     |         ^
+  79 |        tabIndex={0}
+  80 |        style={{
+  
+ ❯ failureErrorWithLog node_modules/esbuild/lib/main.js:1467:15
+ ❯ node_modules/esbuild/lib/main.js:736:50
+ ❯ responseCallbacks.<computed> node_modules/esbuild/lib/main.js:603:9
+ ❯ handleIncomingPacket node_modules/esbuild/lib/main.js:658:12
+ ❯ Socket.readFromStdout node_modules/esbuild/lib/main.js:581:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:05:52
+   Duration  1.96s (transform 57ms, setup 0ms, collect 0ms, tests 0ms, environment 1.25s, prepare 163ms)
+

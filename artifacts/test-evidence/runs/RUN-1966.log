@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest App.inspector.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/App.inspector.test.tsx (3 tests) 240ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  05:07:53
+   Duration  2.05s (transform 115ms, setup 0ms, collect 310ms, tests 240ms, environment 985ms, prepare 162ms)
+

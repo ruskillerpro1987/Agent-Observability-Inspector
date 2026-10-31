@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest useSessionStore.selection.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  05:06:53
+   Duration  533ms (transform 58ms, setup 0ms, collect 76ms, tests 6ms, environment 0ms, prepare 144ms)
+

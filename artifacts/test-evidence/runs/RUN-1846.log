@@ -1,0 +1,202 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/components/shell/format.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/shell/format.test.ts (32 tests | 9 failed) 13ms
+   ✓ pluralSteps > 0 → «0 шагов» 1ms
+   × pluralSteps > 1 → «1 шаг» 7ms
+     → expected '1 шагов' to be '1 шаг' // Object.is equality
+   × pluralSteps > 2 → «2 шага» 0ms
+     → expected '2 шаг' to be '2 шага' // Object.is equality
+   ✓ pluralSteps > 3 → «3 шага» 0ms
+   ✓ pluralSteps > 4 → «4 шага» 0ms
+   ✓ pluralSteps > 5 → «5 шагов» 0ms
+   ✓ pluralSteps > 10 → «10 шагов» 0ms
+   ✓ pluralSteps > 11 → «11 шагов» 0ms
+   ✓ pluralSteps > 12 → «12 шагов» 0ms
+   ✓ pluralSteps > 13 → «13 шагов» 0ms
+   ✓ pluralSteps > 14 → «14 шагов» 0ms
+   ✓ pluralSteps > 15 → «15 шагов» 0ms
+   ✓ pluralSteps > 20 → «20 шагов» 0ms
+   × pluralSteps > 21 → «21 шаг» 0ms
+     → expected '21 шагов' to be '21 шаг' // Object.is equality
+   × pluralSteps > 22 → «22 шага» 0ms
+     → expected '22 шаг' to be '22 шага' // Object.is equality
+   ✓ pluralSteps > 24 → «24 шага» 0ms
+   ✓ pluralSteps > 25 → «25 шагов» 0ms
+   ✓ pluralSteps > 100 → «100 шагов» 0ms
+   × pluralSteps > 101 → «101 шаг» 0ms
+     → expected '101 шагов' to be '101 шаг' // Object.is equality
+   × pluralSteps > 102 → «102 шага» 0ms
+     → expected '102 шаг' to be '102 шага' // Object.is equality
+   ✓ pluralSteps > 111 → «111 шагов» 0ms
+   ✓ pluralSteps > 112 → «112 шагов» 0ms
+   ✓ pluralSteps > 114 → «114 шагов» 0ms
+   × pluralSteps > 121 → «121 шаг» 0ms
+     → expected '121 шагов' to be '121 шаг' // Object.is equality
+   ✓ pluralSteps > 356 → «356 шагов» 0ms
+   × pluralSteps > 1001 → «1001 шаг» 0ms
+     → expected '1001 шагов' to be '1001 шаг' // Object.is equality
+   ✓ pluralSteps > 11000 → «11000 шагов» 0ms
+   ✓ statusBarText > idle → «Сессия не выбрана» (даже если details почему-то заполнен) 0ms
+   ✓ statusBarText > loading → «Загрузка сессии» 0ms
+   ✓ statusBarText > error → «Сессия не загружена» 0ms
+   × statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением 0ms
+     → expected 'Сессия aaaaaaaa · 1 шагов' to be 'Сессия aaaaaaaa · 1 шаг' // Object.is equality
+   ✓ statusBarText > success без details (рассинхрон) → «Сессия не выбрана», без исключения 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 1 → «1 шаг»
+AssertionError: expected '1 шагов' to be '1 шаг' // Object.is equality
+
+Expected: "1 шаг"
+Received: "1 шагов"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 2 → «2 шага»
+AssertionError: expected '2 шаг' to be '2 шага' // Object.is equality
+
+Expected: "2 шага"
+Received: "2 шаг"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 21 → «21 шаг»
+AssertionError: expected '21 шагов' to be '21 шаг' // Object.is equality
+
+Expected: "21 шаг"
+Received: "21 шагов"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 22 → «22 шага»
+AssertionError: expected '22 шаг' to be '22 шага' // Object.is equality
+
+Expected: "22 шага"
+Received: "22 шаг"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 101 → «101 шаг»
+AssertionError: expected '101 шагов' to be '101 шаг' // Object.is equality
+
+Expected: "101 шаг"
+Received: "101 шагов"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 102 → «102 шага»
+AssertionError: expected '102 шаг' to be '102 шага' // Object.is equality
+
+Expected: "102 шага"
+Received: "102 шаг"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 121 → «121 шаг»
+AssertionError: expected '121 шагов' to be '121 шаг' // Object.is equality
+
+Expected: "121 шаг"
+Received: "121 шагов"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > pluralSteps > 1001 → «1001 шаг»
+AssertionError: expected '1001 шагов' to be '1001 шаг' // Object.is equality
+
+Expected: "1001 шаг"
+Received: "1001 шагов"
+
+ ❯ src/components/shell/format.test.ts:14:30
+     12|   for (const [n, want] of cases) {
+     13|     it(`${n} → «${want}»`, () => {
+     14|       expect(pluralSteps(n)).toBe(want);
+       |                              ^
+     15|     });
+     16|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/components/shell/format.test.ts > statusBarText > success: первые 8 символов id, разделитель « · », шаги со склонением
+AssertionError: expected 'Сессия aaaaaaaa · 1 шагов' to be 'Сессия aaaaaaaa · 1 шаг' // Object.is equality
+
+Expected: "Сессия aaaaaaaa · 1 шаг"
+Received: "Сессия aaaaaaaa · 1 шагов"
+
+ ❯ src/components/shell/format.test.ts:34:89
+     32|     expect(statusBarText({ detailsStatus: 'success', details: d('7363f…
+     33|       .toBe('Сессия 7363ff4a · 356 шагов');
+     34|     expect(statusBarText({ detailsStatus: 'success', details: d('aaaaa…
+       |                                                                                         ^
+     35|     expect(statusBarText({ detailsStatus: 'success', details: d('bbbbb…
+     36|     expect(statusBarText({ detailsStatus: 'success', details: d('ccccc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 23 passed (32)
+   Start at  06:25:22
+   Duration  427ms (transform 35ms, setup 0ms, collect 36ms, tests 13ms, environment 0ms, prepare 120ms)
+

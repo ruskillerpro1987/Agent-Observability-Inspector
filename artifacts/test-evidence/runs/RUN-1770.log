@@ -1,0 +1,13 @@
+Задача 1b3e6d5..8d4a1e3 · последний коммит с кодом 8d4a1e3 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1769 на 8d4a1e3: 522 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1769 на 8d4a1e3: 522 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-018, MUT-019, MUT-020 KILLED на 8d4a1e3
+✔ Мутации [src/App.tsx]: MUT-012, MUT-013, MUT-014, MUT-015, MUT-016 KILLED на 8d4a1e3
+✔ Мутации [src/components/shell/ResizeHandle.tsx]: MUT-006, MUT-007, MUT-008, MUT-009, MUT-010, MUT-011 KILLED на 8d4a1e3
+✘ Мутации [src/components/shell/format.ts]: MUT-001 SURVIVED на 8d4a1e3 — тесты не ловят изменение
+✔ Мутации [src/theme/useThemeEffect.ts]: MUT-017 KILLED на 8d4a1e3
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-001 — причина «нет KILLED перезапуска»
+✔ Целостность runs/*.log: проверено записей: 76
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK NOT DONE (2)

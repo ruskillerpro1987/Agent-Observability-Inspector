@@ -1,0 +1,618 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest App.inspector.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.inspector.test.tsx (3 tests | 3 failed) 207ms
+   × App: инспектор справа > N1: без выбора — заголовок «Инспектор» и подсказка 149ms
+     → expected 'Инспектор' to be 'ИнспекторПодробности шага появятся зд…' // Object.is equality
+   × App: инспектор справа > N2: после выбора шага в панели «Инспектор» появляется его карточка, подсказка исчезает 19ms
+     → Unable to find an accessible element with the role "article" and name "Шаг 3"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Инспектор":
+  <h2 />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<aside
+  aria-label="Инспектор"
+  class="panel"
+  data-panel="right"
+  id="right-panel"
+  style="width: 360px;"
+>
+  <h2>
+    Инспектор
+  </h2>
+</aside>
+   × App: инспектор справа > N3: карточка выбранного шага находится только в правой панели (не в центре и не слева) 38ms
+     → Unable to find an accessible element with the role "article"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="container"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Agent Observability Inspector":
+  <h1 />
+
+  Name "Инспектор":
+  <h2 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Свернуть панель сессий":
+  <button
+    aria-controls="left-panel"
+    aria-expanded="true"
+    aria-label="Свернуть панель сессий"
+    type="button"
+  />
+
+  Name "Свернуть инспектор":
+  <button
+    aria-controls="right-panel"
+    aria-expanded="true"
+    aria-label="Свернуть инспектор"
+    type="button"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Тема":
+  <select
+    aria-label="Тема"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Системная":
+  <option
+    value="system"
+  />
+
+  Name "Светлая":
+  <option
+    value="light"
+  />
+
+  Name "Тёмная":
+  <option
+    value="dark"
+  />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+  />
+
+  Name "Инспектор":
+  <aside
+    aria-label="Инспектор"
+    class="panel"
+    data-panel="right"
+    id="right-panel"
+    style="width: 360px;"
+  />
+
+  --------------------------------------------------
+  separator:
+
+  Name "Изменить ширину панели сессий":
+  <div
+    aria-label="Изменить ширину панели сессий"
+    aria-orientation="vertical"
+    aria-valuemax="600"
+    aria-valuemin="200"
+    aria-valuenow="320"
+    class="resize-handle"
+    role="separator"
+    tabindex="0"
+  />
+
+  Name "Изменить ширину инспектора":
+  <div
+    aria-label="Изменить ширину инспектора"
+    aria-orientation="vertical"
+    aria-valuemax="700"
+    aria-valuemin="240"
+    aria-valuenow="360"
+    class="resize-handle"
+    role="separator"
+    tabindex="0"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "Строка состояния":
+  <footer
+    aria-label="Строка состояния"
+    class="status-bar"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <header>
+        <h1>
+          Agent Observability Inspector
+        </h1>
+        <p>
+          Pure Antigravity Edition
+        </p>
+        <div
+          class="header-controls"
+        >
+          <button
+            aria-controls="left-panel"
+            aria-expanded="true"
+            aria-label="Свернуть панель сессий"
+            type="button"
+          >
+            Свернуть панель сессий
+          </button>
+          <button
+            aria-controls="right-panel"
+            aria-expanded="true"
+            aria-label="Свернуть инспектор"
+            type="button"
+          >
+            Свернуть инспектор
+          </button>
+          <label>
+            Тема
+            <select
+              aria-label="Тема"
+            >
+              <option
+                value="system"
+              >
+                Системная
+              </option>
+              <option
+                value="light"
+              >
+                Светлая
+              </option>
+              <option
+                value="dark"
+              >
+                Тёмная
+              </option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <div
+        class="layout"
+      >
+        <div
+          class="panel"
+          data-panel="left"
+          id="left-panel"
+          style="width: 320px;"
+        >
+          <aside
+            aria-label="Боковая панель сессий"
+          />
+        </div>
+        <div
+          aria-label="Изменить ширину панели сессий"
+          aria-orientation="vertical"
+          aria-valuemax="600"
+          aria-valuemin="200"
+          aria-valuenow="320"
+          class="resize-handle"
+          role="separator"
+          tabindex="0"
+        />
+        <section
+          aria-label="Выбранная сессия"
+        />
+        <div
+          aria-label="Изменить ширину инспектора"
+          aria-orientation="vertical"
+          aria-valuemax="700"
+          aria-valuemin="240"
+          aria-valuenow="360"
+          class="resize-handle"
+          role="separator"
+          tabindex="0"
+        />
+        <aside
+          aria-label="Инспектор"
+          class="panel"
+          data-panel="right"
+          id="right-panel"
+          style="width: 360px;"
+        >
+          <h2>
+            Инспектор
+          </h2>
+        </aside>
+      </div>
+      <footer
+        aria-label="Строка состояния"
+        class="status-bar"
+      >
+        Сессия c · 5 шагов
+      </footer>
+    </main>
+  </div>
+</body>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.inspector.test.tsx > App: инспектор справа > N1: без выбора — заголовок «Инспектор» и подсказка
+AssertionError: expected 'Инспектор' to be 'ИнспекторПодробности шага появятся зд…' // Object.is equality
+
+Expected: "ИнспекторПодробности шага появятся здесь"
+Received: "Инспектор"
+
+ ❯ src/App.inspector.test.tsx:32:32
+     30|     render(<App />);
+     31|     expect(within(insp()).getByRole('heading', { level: 2 }).textConte…
+     32|     expect(insp().textContent).toBe('ИнспекторПодробности шага появятс…
+       |                                ^
+     33|   });
+     34|   it('N2: после выбора шага в панели «Инспектор» появляется его карточ…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/App.inspector.test.tsx > App: инспектор справа > N2: после выбора шага в панели «Инспектор» появляется его карточка, подсказка исчезает
+TestingLibraryElementError: Unable to find an accessible element with the role "article" and name "Шаг 3"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Инспектор":
+  <h2 />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<aside
+  aria-label="Инспектор"
+  class="panel"
+  data-panel="right"
+  id="right-panel"
+  style="width: 360px;"
+>
+  <h2>
+    Инспектор
+  </h2>
+</aside>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.inspector.test.tsx:42:27
+     40|     render(<App />);
+     41|     act(() => useSessionStore.getState().selectStep(3));
+     42|     expect(within(insp()).getByRole('article', { name: 'Шаг 3' })).toB…
+       |                           ^
+     43|     expect(within(insp()).queryByText('Подробности шага появятся здесь…
+     44|     expect(within(insp()).getByRole('heading', { level: 2 }).textConte…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/App.inspector.test.tsx > App: инспектор справа > N3: карточка выбранного шага находится только в правой панели (не в центре и не слева)
+TestingLibraryElementError: Unable to find an accessible element with the role "article"
+
+Here are the accessible roles:
+
+  main:
+
+  Name "":
+  <main
+    class="container"
+  />
+
+  --------------------------------------------------
+  banner:
+
+  Name "":
+  <header />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Agent Observability Inspector":
+  <h1 />
+
+  Name "Инспектор":
+  <h2 />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  button:
+
+  Name "Свернуть панель сессий":
+  <button
+    aria-controls="left-panel"
+    aria-expanded="true"
+    aria-label="Свернуть панель сессий"
+    type="button"
+  />
+
+  Name "Свернуть инспектор":
+  <button
+    aria-controls="right-panel"
+    aria-expanded="true"
+    aria-label="Свернуть инспектор"
+    type="button"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Тема":
+  <select
+    aria-label="Тема"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Системная":
+  <option
+    value="system"
+  />
+
+  Name "Светлая":
+  <option
+    value="light"
+  />
+
+  Name "Тёмная":
+  <option
+    value="dark"
+  />
+
+  --------------------------------------------------
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+  />
+
+  Name "Инспектор":
+  <aside
+    aria-label="Инспектор"
+    class="panel"
+    data-panel="right"
+    id="right-panel"
+    style="width: 360px;"
+  />
+
+  --------------------------------------------------
+  separator:
+
+  Name "Изменить ширину панели сессий":
+  <div
+    aria-label="Изменить ширину панели сессий"
+    aria-orientation="vertical"
+    aria-valuemax="600"
+    aria-valuemin="200"
+    aria-valuenow="320"
+    class="resize-handle"
+    role="separator"
+    tabindex="0"
+  />
+
+  Name "Изменить ширину инспектора":
+  <div
+    aria-label="Изменить ширину инспектора"
+    aria-orientation="vertical"
+    aria-valuemax="700"
+    aria-valuemin="240"
+    aria-valuenow="360"
+    class="resize-handle"
+    role="separator"
+    tabindex="0"
+  />
+
+  --------------------------------------------------
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  --------------------------------------------------
+  contentinfo:
+
+  Name "Строка состояния":
+  <footer
+    aria-label="Строка состояния"
+    class="status-bar"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <main
+      class="container"
+    >
+      <header>
+        <h1>
+          Agent Observability Inspector
+        </h1>
+        <p>
+          Pure Antigravity Edition
+        </p>
+        <div
+          class="header-controls"
+        >
+          <button
+            aria-controls="left-panel"
+            aria-expanded="true"
+            aria-label="Свернуть панель сессий"
+            type="button"
+          >
+            Свернуть панель сессий
+          </button>
+          <button
+            aria-controls="right-panel"
+            aria-expanded="true"
+            aria-label="Свернуть инспектор"
+            type="button"
+          >
+            Свернуть инспектор
+          </button>
+          <label>
+            Тема
+            <select
+              aria-label="Тема"
+            >
+              <option
+                value="system"
+              >
+                Системная
+              </option>
+              <option
+                value="light"
+              >
+                Светлая
+              </option>
+              <option
+                value="dark"
+              >
+                Тёмная
+              </option>
+            </select>
+          </label>
+        </div>
+      </header>
+      <div
+        class="layout"
+      >
+        <div
+          class="panel"
+          data-panel="left"
+          id="left-panel"
+          style="width: 320px;"
+        >
+          <aside
+            aria-label="Боковая панель сессий"
+          />
+        </div>
+        <div
+          aria-label="Изменить ширину панели сессий"
+          aria-orientation="vertical"
+          aria-valuemax="600"
+          aria-valuemin="200"
+          aria-valuenow="320"
+          class="resize-handle"
+          role="separator"
+          tabindex="0"
+        />
+        <section
+          aria-label="Выбранная сессия"
+        />
+        <div
+          aria-label="Изменить ширину инспектора"
+          aria-orientation="vertical"
+          aria-valuemax="700"
+          aria-valuemin="240"
+          aria-valuenow="360"
+          class="resize-handle"
+          role="separator"
+          tabindex="0"
+        />
+        <aside
+          aria-label="Инспектор"
+          class="panel"
+          data-panel="right"
+          id="right-panel"
+          style="width: 360px;"
+        >
+          <h2>
+            Инспектор
+          </h2>
+        </aside>
+      </div>
+      <footer
+        aria-label="Строка состояния"
+        class="status-bar"
+      >
+        Сессия c · 5 шагов
+      </footer>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/App.inspector.test.tsx:54:19
+     52|     render(<App />);
+     53|     act(() => useSessionStore.getState().selectStep(1));
+     54|     expect(screen.getAllByRole('article')).toHaveLength(1);
+       |                   ^
+     55|     expect(insp().contains(screen.getByRole('article'))).toBe(true);
+     56|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  05:07:49
+   Duration  2.05s (transform 115ms, setup 0ms, collect 335ms, tests 207ms, environment 954ms, prepare 167ms)
+

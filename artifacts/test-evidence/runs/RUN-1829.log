@@ -1,0 +1,53 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest tests/app_css.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css.test.ts (9 tests | 1 failed) 17ms
+   ✓ App.css: цвета только из токенов > нет цветовых литералов (#hex, rgb(), rgba(), hsl(), hsla()) 2ms
+   ✓ App.css: цвета только из токенов > все var(--aoi-*) ссылаются на существующие токены 1ms
+   ✓ App.css: цвета только из токенов > body: фон и цвет текста из токенов 1ms
+   ✓ App.css: цвета только из токенов > панели используют фон панели, рамки — токен border 0ms
+   ✓ App.css: цвета только из токенов > карточка шага: рамка из токена перекрывает inline-значение (!important), фон — elevated 0ms
+   ✓ App.css: цвета только из токенов > видимый фокус: :focus-visible использует токен focus 0ms
+   × App.css: цвета только из токенов > статус-бар: акцентный фон и текст на нём 9ms
+     → expected '\n  padding: 4px 16px;\n  font-size: …' to match /background(?:-color)?\s*:\s*var\(--ao…/
+   ✓ App.css: цвета только из токенов > раскладка: .layout — flex, центральная секция сжимается (min-width: 0), панели не сжимаются 0ms
+   ✓ App.css: цвета только из токенов > ручка изменения ширины: курсор col-resize 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css.test.ts > App.css: цвета только из токенов > статус-бар: акцентный фон и текст на нём
+AssertionError: expected '\n  padding: 4px 16px;\n  font-size: …' to match /background(?:-color)?\s*:\s*var\(--ao…/
+
+- Expected: 
+/background(?:-color)?\s*:\s*var\(--aoi-accent\)/
+
++ Received: 
+"
+  padding: 4px 16px;
+  font-size: 12px;
+  background: var(--aoi-bg);
+  color: var(--aoi-accent-text);
+  border-top: 1px solid var(--aoi-border);
+  flex: 0 0 auto;
+"
+
+ ❯ tests/app_css.test.ts:44:16
+     42|   it('статус-бар: акцентный фон и текст на нём', () => {
+     43|     const sb = rule('.status-bar');
+     44|     expect(sb).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-accent\…
+       |                ^
+     45|     expect(sb).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-accent-text\…
+     46|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  05:37:26
+   Duration  580ms (transform 50ms, setup 0ms, collect 44ms, tests 17ms, environment 0ms, prepare 190ms)
+

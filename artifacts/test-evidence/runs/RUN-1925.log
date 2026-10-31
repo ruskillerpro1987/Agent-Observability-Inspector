@@ -1,0 +1,60 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 1189ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 1484ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1701ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  317ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 1719ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  812ms
+   ✓ SessionPane: лента шагов > P2: показаны шаги именно этой сессии (реальные шаги 7363ff4a)  436ms
+   ✓ SessionPane: лента шагов > P5: переключение на другую сессию начинает ленту с начала, а не с прежней позиции прокрутки  335ms
+ ✓ src/App.shell.test.tsx (34 tests) 1726ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  476ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 2168ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  471ms
+ ✓ src/App.test.tsx (17 tests) 2552ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  810ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 491ms
+   ✓ SessionPane: структура для вёрстки > L1: заголовок, список сведений и лента — прямые дети секции (не в обёртках)  422ms
+ ✓ src/components/stream/StepCard.style.test.tsx (7 tests) 1029ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  438ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 608ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка  380ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 96ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 454ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L1: имя файла, короткий id и «шагов: N» лежат в трёх разных блоках (p/div), а не подряд в одной строке  310ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 406ms
+   ✓ StepStream: высота определяется контейнером > H2: inline-высота контейнера прокрутки — 100% (остаток задаёт flex в App.css), overflow: auto  321ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 1182ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  543ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 12ms
+ ✓ tests/ansi.test.ts (42 tests) 45ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 13ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 13ms
+ ✓ tests/app_css.test.ts (22 tests) 12ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 11ms
+ ✓ tests/smoke.test.ts (8 tests) 13ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/themes.test.ts (31 tests) 39ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+
+ Test Files  34 passed (34)
+      Tests  542 passed (542)
+   Start at  20:41:56
+   Duration  12.58s (transform 3.28s, setup 0ms, collect 11.91s, tests 17.05s, environment 34.50s, prepare 7.57s)
+

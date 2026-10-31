@@ -1,0 +1,105 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/App.shell.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.shell.test.tsx (34 tests | 3 failed) 433ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар 139ms
+   ✓ каркас > S2: инспектор — честная заглушка без выдуманных данных 16ms
+   ✓ каркас > S3: ширины по умолчанию 320 и 360, панели видимы 8ms
+   ✓ каркас > S4: ширины берутся из хранилища и обновляются вместе с ним 7ms
+   ✓ схлопывание > S5: кнопка левой панели: имя, aria-expanded, aria-controls; клик прячет панель 22ms
+   ✓ схлопывание > S6: то же для инспектора; панели независимы 17ms
+   ✓ схлопывание > S7: схлопнутая левая панель не доступна, но остаётся смонтированной (состояние сайдбара не теряется) 23ms
+   ✓ схлопывание > S8: схлопнутая панель сохраняет ширину после разворота 19ms
+   ✓ схлопывание > S9: схлопывание записывается в localStorage 8ms
+   ✓ схлопывание > S10: восстановление: сохранённое схлопнутое состояние применяется при старте 7ms
+   ✓ ручки изменения ширины > S11: две ручки с aria-значениями; у схлопнутой панели ручки нет 17ms
+   × ручки изменения ширины > S12: клавиши левой ручки: → +16, ← −16, Shift+→ +64, Home/End 14ms
+     → expected '328px' to be '336px' // Object.is equality
+   × ручки изменения ширины > S13: клавиши правой ручки зеркальны: ← +16, → −16, Home/End 8ms
+     → expected '368px' to be '376px' // Object.is equality
+   ✓ ручки изменения ширины > S14: прочие клавиши ничего не меняют; обработанные стрелки гасят действие по умолчанию 9ms
+   ✓ ручки изменения ширины > S15: перетаскивание левой ручки мышью: ширина = стартовая + смещение; после mouseup движения игнорируются 8ms
+   ✓ ручки изменения ширины > S16: правая ручка тянется в обратную сторону 8ms
+   ✓ ручки изменения ширины > S17: границы при перетаскивании: зажим 200..600 и 240..700 14ms
+   ✓ ручки изменения ширины > S18: только основная кнопка мыши начинает перетаскивание 6ms
+   ✓ ручки изменения ширины > S18b: mousedown основной кнопкой гасит выделение текста (preventDefault), правой — нет 6ms
+   ✓ ручки изменения ширины > S19: размонтирование во время перетаскивания снимает обработчики 6ms
+   × ручки изменения ширины > S20: ширина сохраняется в localStorage 8ms
+     → expected 328 to be 336 // Object.is equality
+   ✓ горячие клавиши > S21: Ctrl+B — левая панель, Ctrl+Shift+B — правая, Meta+B — как Ctrl 8ms
+   ✓ горячие клавиши > S22: без Ctrl/Meta, с Alt или другой клавишей — ничего не происходит и действие по умолчанию цело 3ms
+   ✓ горячие клавиши > S23: в полях ввода и select горячие клавиши не срабатывают 4ms
+   ✓ горячие клавиши > S24: размонтирование снимает обработчик горячих клавиш 6ms
+   ✓ тема > S25: переключатель «Тема»: select с тремя вариантами, по умолчанию «system» 3ms
+   ✓ тема > S26: выбор темы применяет токены к <html> и сохраняет выбор 6ms
+   ✓ тема > S27: system без matchMedia → светлая, без исключений 3ms
+   ✓ тема > S28: system следует за системой и реагирует на смену 3ms
+   ✓ тема > S29: явная тема игнорирует систему и не держит подписку 7ms
+   ✓ тема > S30: размонтирование снимает подписку на систему 3ms
+   ✓ тема > S31: сохранённая тёмная тема применяется при старте 3ms
+   ✓ строка состояния > S32: idle → «Сессия не выбрана» 3ms
+   ✓ строка состояния > S33: следит за хранилищем: загрузка → успех → ошибка 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S12: клавиши левой ручки: → +16, ← −16, Shift+→ +64, Home/End
+AssertionError: expected '328px' to be '336px' // Object.is equality
+
+Expected: "336px"
+Received: "328px"
+
+ ❯ src/App.shell.test.tsx:175:41
+    173|     const l = hLeft() as HTMLElement;
+    174|     fireEvent.keyDown(l, { key: 'ArrowRight' });
+    175|     expect(left(container).style.width).toBe('336px');
+       |                                         ^
+    176|     fireEvent.keyDown(l, { key: 'ArrowLeft' });
+    177|     fireEvent.keyDown(l, { key: 'ArrowLeft' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S13: клавиши правой ручки зеркальны: ← +16, → −16, Home/End
+AssertionError: expected '368px' to be '376px' // Object.is equality
+
+Expected: "376px"
+Received: "368px"
+
+ ❯ src/App.shell.test.tsx:193:42
+    191|     const r = hRight() as HTMLElement;
+    192|     fireEvent.keyDown(r, { key: 'ArrowLeft' });
+    193|     expect(right(container).style.width).toBe('376px');
+       |                                          ^
+    194|     fireEvent.keyDown(r, { key: 'ArrowRight' });
+    195|     fireEvent.keyDown(r, { key: 'ArrowRight' });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/App.shell.test.tsx > ручки изменения ширины > S20: ширина сохраняется в localStorage
+AssertionError: expected 328 to be 336 // Object.is equality
+
+- Expected
++ Received
+
+- 336
++ 328
+
+ ❯ src/App.shell.test.tsx:280:78
+    278|     render(<App />);
+    279|     fireEvent.keyDown(hLeft() as HTMLElement, { key: 'ArrowRight' });
+    280|     expect(JSON.parse(window.localStorage.getItem(KEY) as string).left…
+       |                                                                              ^
+    281|   });
+    282| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 31 passed (34)
+   Start at  05:26:45
+   Duration  2.01s (transform 128ms, setup 0ms, collect 291ms, tests 433ms, environment 869ms, prepare 151ms)
+

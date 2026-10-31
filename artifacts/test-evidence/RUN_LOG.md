@@ -1,55 +1,619 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-10-30T19:16:28.329Z, HEAD `2b8e054`
+> Сессия начата 2026-10-31T04:00:33.240Z, HEAD `d05d446`
 
-### RUN-1917 — typecheck baseline
-- Время: 2026-10-30T19:16:34.702Z · длительность 3.1s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
-- Команда: `npx tsc --noEmit`
+### RUN-1943 — typecheck
+- Время: 2026-10-31T04:00:37.458Z · длительность 2.9s
+- HEAD: `d05d446` · изменённых отслеживаемых файлов: 9 · неотслеживаемых в watch_paths: 7
+- Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1917.log` (sha256 e3b0c44298fc1c14)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1943.log` (sha256 0683456be1c7d093)
 
 ```text
-
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
 ```
 
-### RUN-1918 — baseline
-- Время: 2026-10-30T19:16:54.640Z · длительность 11.9s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1918.log` (sha256 38b1ac0763ddf185)
+### RUN-1944 — build
+- Время: 2026-10-31T04:00:44.035Z · длительность 4.8s
+- HEAD: `d05d446` · изменённых отслеживаемых файлов: 9 · неотслеживаемых в watch_paths: 7
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1944.log` (sha256 bf82612523602aea)
 
 ```text
-   × App.css: окно не прокручивается целиком, шапка и статус-бар закреплены (живая проверка 2.5-B) > прокрутка: у .panel — overflow auto|scroll; у центральной секции прокрутки нет (overflow: hidden), скроллится только лента 8ms
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > центральная секция — flex-колонка 1ms
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > секция может сжиматься по высоте (min-height: 0) и считает padding внутри размера (box-sizing: border-box) 1ms
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > секция сама не прокручивается ни при каком размере окна (overflow: hidden) и имеет отступ 1ms
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > есть правило для ленты `.layout > section > [role="list"]`: flex-grow 1 и min-height: 0 1ms
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > заголовок и сведения над лентой не сжимаются: у прочих детей секции flex-shrink: 0 1ms
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > в App.css нет высот в vh/dvh, кроме .container (100vh/100dvh) 1ms
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > внутри секции у заголовка нет большого внешнего отступа: h2 margin-top: 0 1ms
-   × StepStream: высота определяется контейнером > H1: в исходнике ленты нет высот в vh/dvh/svh/lvh 9ms
-   × StepStream: высота определяется контейнером > H2: inline-высота контейнера прокрутки — 100% (остаток задаёт flex в App.css), overflow: auto 199ms
-   × StepStream: высота определяется контейнером > H3: контейнер не использует фиксированные px/vh/max-height 22ms
-AssertionError: expected ':root {\n  --aoi-font-ui: -apple-syst…' to match /\.layout\s*>\s*section\s*\{[^}]*overf…/
-AssertionError: expected '\n  flex: 1 1 auto;\n  min-width: 0;\…' to match /display\s*:\s*flex/
-AssertionError: expected '\n  flex: 1 1 auto;\n  min-width: 0;\…' to match /min-height\s*:\s*0/
-AssertionError: expected '\n  flex: 1 1 auto;\n  min-width: 0;\…' to match /overflow\s*:\s*hidden/
-AssertionError: expected '' to match /flex\s*:\s*1\s+1\s+(?:0|0px|0%|auto)\b/
-AssertionError: expected ':root {\n  --aoi-font-ui: -apple-syst…' to match /\.layout\s*>\s*section\s*>\s*\*\s*\{[…/
-AssertionError: expected ':root {\n  --aoi-font-ui: -apple-syst…' not to match /\d\s*[dsl]?vh\b/
-AssertionError: expected '' to match /margin(?:-top)?\s*:\s*0(?:px)?(?:\s|;…/
-AssertionError: expected 'import React, { useRef } from \'react…' not to match /\d\s*[dsl]?vh\b/
- Test Files  2 failed | 32 passed (34)
-      Tests  11 failed | 531 passed (542)
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 60 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:  0.28 kB
+dist/assets/index-_Ad3pnDs.css    3.09 kB │ gzip:  0.97 kB
+dist/assets/index-tfrvEKTK.js   282.48 kB │ gzip: 87.56 kB
+✓ built in 1.23s
+```
+
+### RUN-1945 — full test suite
+- Время: 2026-10-31T04:00:56.204Z · длительность 13.5s
+- HEAD: `d05d446` · изменённых отслеживаемых файлов: 9 · неотслеживаемых в watch_paths: 7
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1945.log` (sha256 2168d27be30c1633)
+
+```text
+ Test Files  38 passed (38)
+      Tests  587 passed (587)
 --- tail ---
-  --------------------------------------------------
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 374ms
+   ✓ SessionPane: структура для вёрстки > L1: заголовок, список сведений и лента — прямые дети секции (не в обёртках)  324ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/app_css.test.ts (30 tests) 14ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ src/App.inspector.test.tsx (3 tests) 357ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 367ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/smoke.test.ts (8 tests) 11ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ Test Files  38 passed (38)
+      Tests  587 passed (587)
+   Start at  05:00:57
+   Duration  12.33s (transform 3.06s, setup 0ms, collect 10.85s, tests 13.99s, environment 36.49s, prepare 7.25s)
+```
+
+### MUT-001 — ROW_HEIGHT 56->60 (начат)
+### RUN-1946 — MUT-001 baseline
+- Время: 2026-10-31T04:05:28.314Z · длительность 5.3s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1946.log` (sha256 a1ce13fa9765488c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 319ms
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  05:05:30
+   Duration  3.25s (transform 134ms, setup 0ms, collect 401ms, tests 319ms, environment 1.71s, prepare 430ms)
+```
+
+### RUN-1947 — MUT-001 mutant
+- Время: 2026-10-31T04:05:33.767Z · длительность 4.2s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1947.log` (sha256 2b3733da4af05d1c)
+
+```text
+   × StepRow: размеры > R1: константы: высота 56, зазор 8, шаг ленты 64 10ms
+   × StepRow: размеры > R2: высота карточки задана жёстко (56px), с учётом рамки, лишнее скрыто — высота не зависит от содержимого 200ms
+AssertionError: expected 60 to be 56 // Object.is equality
+AssertionError: expected '60px' to be '56px' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+--- tail ---
++ 60
+ ❯ src/components/stream/StepRow.test.tsx:21:24
+     19| describe('StepRow: размеры', () => {
+     20|   it('R1: константы: высота 56, зазор 8, шаг ленты 64', () => {
+     21|     expect(ROW_HEIGHT).toBe(56);
+       |                        ^
+     22|     expect(ROW_GAP).toBe(8);
+     23|     expect(ROW_STRIDE).toBe(64);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/stream/StepRow.test.tsx > StepRow: размеры > R2: высота карточки задана жёстко (56px), с учётом рамки, лишнее скрыто — высота не зависит от содержимого
+AssertionError: expected '60px' to be '56px' // Object.is equality
+Expected: "56px"
+Received: "60px"
+ ❯ src/components/stream/StepRow.test.tsx:27:28
+     25|   it('R2: высота карточки задана жёстко (56px), с учётом рамки, лишнее…
+     26|     const a = row(base({ idx: 3, final_response: 'x\n'.repeat(500) }));
+     27|     expect(a.style.height).toBe('56px');
+       |                            ^
+     28|     expect(a.style.boxSizing).toBe('border-box');
+     29|     expect(a.style.overflow).toBe('hidden');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  05:05:35
+   Duration  2.68s (transform 104ms, setup 0ms, collect 422ms, tests 309ms, environment 1.34s, prepare 177ms)
+```
+
+### RUN-1948 — MUT-001 restored
+- Время: 2026-10-31T04:05:38.120Z · длительность 3.8s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1948.log` (sha256 7fc88e6c2d25a3c0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 213ms
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  05:05:39
+   Duration  2.17s (transform 72ms, setup 0ms, collect 239ms, tests 213ms, environment 1.26s, prepare 143ms)
+```
+
+### MUT-001 — итог: ROW_HEIGHT 56->60
+- HEAD: `ca4329b`
+- blob: `dda3c9654f5d8baa6639b384a16fbb5ed18bbcf5`
+- Файл: `src/components/stream/StepRow.tsx` (sha256: 16f7a6c35015aea7b15bb8a062a901c8f7f6da9c9e6168d0f06eae54e5a059f9 · sha256 до/после: 16f7a6c35015 / 16f7a6c35015)
+- Мутация: `export const ROW_HEIGHT = 56;` → `export const ROW_HEIGHT = 60;`
+- Команда: `npm test -- StepRow.test.tsx`
+- Прогоны: baseline RUN-1946 (exit 0) · mutant RUN-1947 (exit 1) · restored RUN-1948 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 22 failed)**
+
+### MUT-002 — remove aria-current (начат)
+### RUN-1949 — MUT-002 baseline
+- Время: 2026-10-31T04:05:47.147Z · длительность 4.5s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1949.log` (sha256 2b7b65dd3759d75f)
+
+```text
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 192ms
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  05:05:48
+   Duration  2.74s (transform 89ms, setup 0ms, collect 274ms, tests 192ms, environment 1.49s, prepare 170ms)
+```
+
+### RUN-1950 — MUT-002 mutant
+- Время: 2026-10-31T04:05:51.788Z · длительность 3.3s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1950.log` (sha256 d432ef8aca6903cd)
+
+```text
+Error: Transform failed with 1 error:
+ Test Files  1 failed (1)
+--- tail ---
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/StepRow.test.tsx [ src/components/stream/StepRow.test.tsx ]
+Error: Transform failed with 1 error:
+F:/AI/Antigravity/src/components/stream/StepRow.tsx:78:7: ERROR: Expected "..." but found "}"
+  Plugin: vite:esbuild
+  File: F:/AI/Antigravity/src/components/stream/StepRow.tsx:78:7
+  Expected "..." but found "}"
+  76 |        className={selected ? 'step-row step-row--selected' : 'step-row'}
+  77 |        aria-label={`Шаг ${step.idx}`}
+  78 |        {}
+     |         ^
+  79 |        tabIndex={0}
+  80 |        style={{
+ ❯ failureErrorWithLog node_modules/esbuild/lib/main.js:1467:15
+ ❯ node_modules/esbuild/lib/main.js:736:50
+ ❯ responseCallbacks.<computed> node_modules/esbuild/lib/main.js:603:9
+ ❯ handleIncomingPacket node_modules/esbuild/lib/main.js:658:12
+ ❯ Socket.readFromStdout node_modules/esbuild/lib/main.js:581:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  05:05:52
+   Duration  1.96s (transform 57ms, setup 0ms, collect 0ms, tests 0ms, environment 1.25s, prepare 163ms)
+```
+
+### RUN-1951 — MUT-002 restored
+- Время: 2026-10-31T04:05:55.169Z · длительность 3.4s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1951.log` (sha256 9e3ff63f29bd115d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 211ms
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  05:05:56
+   Duration  2.14s (transform 80ms, setup 0ms, collect 276ms, tests 211ms, environment 1.05s, prepare 204ms)
+```
+
+### MUT-002 — итог: remove aria-current
+- HEAD: `ca4329b`
+- blob: `dda3c9654f5d8baa6639b384a16fbb5ed18bbcf5`
+- Файл: `src/components/stream/StepRow.tsx` (sha256: 16f7a6c35015aea7b15bb8a062a901c8f7f6da9c9e6168d0f06eae54e5a059f9 · sha256 до/после: 16f7a6c35015 / 16f7a6c35015)
+- Мутация: `{...(selected ? { 'aria-current': 'true' as const } : {})}` → `{}`
+- Команда: `npm test -- StepRow.test.tsx`
+- Прогоны: baseline RUN-1949 (exit 0) · mutant RUN-1950 (exit 1) · restored RUN-1951 (exit 0)
+- **Вердикт: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)**
+
+### MUT-003 — aria-current undefined (начат)
+### RUN-1952 — MUT-003 baseline
+- Время: 2026-10-31T04:06:17.135Z · длительность 3.1s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1952.log` (sha256 306a4e65d5a094f7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 169ms
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  05:06:18
+   Duration  1.87s (transform 77ms, setup 0ms, collect 271ms, tests 169ms, environment 1.00s, prepare 155ms)
+```
+
+### RUN-1953 — MUT-003 mutant
+- Время: 2026-10-31T04:06:20.295Z · длительность 3.1s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1953.log` (sha256 22dbf6126bb71241)
+
+```text
+   × StepRow: выбор > R20: выбранная карточка: aria-current="true" и класс step-row--selected; невыбранная — без них 10ms
+AssertionError: expected null to be 'true' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+--- tail ---
+   ✓ StepRow: выбор > R17: Enter и пробел выбирают шаг, прочие клавиши — нет 5ms
+   ✓ StepRow: выбор > R18: пробел не прокручивает ленту (действие по умолчанию отменено) 4ms
+   ✓ StepRow: выбор > R19: карточка доступна с клавиатуры (tabIndex 0) 4ms
+   × StepRow: выбор > R20: выбранная карточка: aria-current="true" и класс step-row--selected; невыбранная — без них 10ms
+     → expected null to be 'true' // Object.is equality
+   ✓ StepRow: выбор > R21: внутри карточки нет вложенных интерактивных элементов (кнопок, ссылок) 7ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/StepRow.test.tsx > StepRow: выбор > R20: выбранная карточка: aria-current="true" и класс step-row--selected; невыбранная — без них
+AssertionError: expected null to be 'true' // Object.is equality
+- Expected: 
+"true"
++ Received: 
+null
+ ❯ src/components/stream/StepRow.test.tsx:134:46
+    132|     cleanup();
+    133|     const sel = row(base({ idx: 1 }), true);
+    134|     expect(sel.getAttribute('aria-current')).toBe('true');
+       |                                              ^
+    135|     expect(sel.classList.contains('step-row--selected')).toBe(true);
+    136|     cleanup();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  05:06:21
+   Duration  1.96s (transform 74ms, setup 0ms, collect 226ms, tests 169ms, environment 1.01s, prepare 197ms)
+```
+
+### RUN-1954 — MUT-003 restored
+- Время: 2026-10-31T04:06:23.470Z · длительность 3.1s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepRow.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1954.log` (sha256 6fd7d8cb3689dc06)
+
+```text
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepRow.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 158ms
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  05:06:24
+   Duration  1.88s (transform 72ms, setup 0ms, collect 235ms, tests 158ms, environment 1.08s, prepare 133ms)
+```
+
+### MUT-003 — итог: aria-current undefined
+- HEAD: `ca4329b`
+- blob: `dda3c9654f5d8baa6639b384a16fbb5ed18bbcf5`
+- Файл: `src/components/stream/StepRow.tsx` (sha256: 16f7a6c35015aea7b15bb8a062a901c8f7f6da9c9e6168d0f06eae54e5a059f9 · sha256 до/после: 16f7a6c35015 / 16f7a6c35015)
+- Мутация: `{...(selected ? { 'aria-current': 'true' as const } : {})}` → `aria-current={undefined}`
+- Команда: `npm test -- StepRow.test.tsx`
+- Прогоны: baseline RUN-1952 (exit 0) · mutant RUN-1953 (exit 1) · restored RUN-1954 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 22 failed)**
+
+### MUT-004 — no selectedStepIdx reset in selectSession (начат)
+### RUN-1955 — MUT-004 baseline
+- Время: 2026-10-31T04:06:52.030Z · длительность 1.8s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- useSessionStore.selection.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1955.log` (sha256 748209721a9333a4)
+
+```text
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest useSessionStore.selection.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  05:06:53
+   Duration  533ms (transform 58ms, setup 0ms, collect 76ms, tests 6ms, environment 0ms, prepare 144ms)
+```
+
+### RUN-1956 — MUT-004 mutant
+- Время: 2026-10-31T04:06:53.922Z · длительность 1.9s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- useSessionStore.selection.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1956.log` (sha256 1135d1da773d7150)
+
+```text
+   × useSessionStore: выбор сбрасывается при смене сессии > T10: selectSession сбрасывает выбор сразу, на время загрузки новой сессии 8ms
+   × useSessionStore: выбор сбрасывается при смене сессии > T11: в новой сессии тот же idx не остаётся выбранным (выбор не «переезжает») 1ms
+   × useSessionStore: выбор сбрасывается при смене сессии > T14: ошибка загрузки новой сессии тоже оставляет выбор пустым 1ms
+AssertionError: expected 1 to be null
+AssertionError: expected 2 to be null
+AssertionError: expected 1 to be null
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+--- tail ---
+    109|     vi.mocked(ipc.loadSessionDetails).mockResolvedValue(mk('b', [0, 1,…
+    110|     await s().selectSession('b');
+    111|     expect(s().selectedStepIdx).toBeNull();
+       |                                 ^
+    112|   });
+    113|   it('T12: openDbFile сбрасывает выбор', async () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/store/useSessionStore.selection.test.ts > useSessionStore: выбор сбрасывается при смене сессии > T14: ошибка загрузки новой сессии тоже оставляет выбор пустым
+AssertionError: expected 1 to be null
+- Expected: 
+null
++ Received: 
+1
+ ❯ src/store/useSessionStore.selection.test.ts:133:33
+    131|     await s().selectSession('b');
+    132|     expect(s().detailsStatus).toBe('error');
+    133|     expect(s().selectedStepIdx).toBeNull();
+       |                                 ^
+    134|   });
+    135|   it('T15: clearSelection сбрасывает выбор', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  05:06:55
+   Duration  547ms (transform 64ms, setup 0ms, collect 79ms, tests 17ms, environment 0ms, prepare 169ms)
+```
+
+### RUN-1957 — MUT-004 restored
+- Время: 2026-10-31T04:06:55.917Z · длительность 1.7s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- useSessionStore.selection.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1957.log` (sha256 09f8bbeed695eae5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest useSessionStore.selection.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  05:06:56
+   Duration  566ms (transform 78ms, setup 0ms, collect 97ms, tests 6ms, environment 0ms, prepare 158ms)
+```
+
+### MUT-004 — итог: no selectedStepIdx reset in selectSession
+- HEAD: `ca4329b`
+- blob: `6da4b4ff2f97bf581be2e730ceed826412feb5e9`
+- Файл: `src/store/useSessionStore.ts` (sha256: 02b64ac4514605238c13e9c5d064b7c29d8c3bfe75ff724fef5dc5262e6406f2 · sha256 до/после: 02b64ac45146 / 02b64ac45146)
+- Мутация: `  selectSession: async (id: string, roots?: string[]) => {
+    const epoch = get().requestEpoch + 1;
+    set({
+      requestEpoch: epoch,
+      selectedId: id,
+      openedFile: null,
+      details: null,
+      detailsStatus: 'loading',
+      detailsError: null,
+      selectedStepIdx: null,
+    });` → `  selectSession: async (id: string, roots?: string[]) => {
+    const epoch = get().requestEpoch + 1;
+    set({
+      requestEpoch: epoch,
+      selectedId: id,
+      openedFile: null,
+      details: null,
+      detailsStatus: 'loading',
+      detailsError: null,
+    });`
+- Команда: `npm test -- useSessionStore.selection.test.ts`
+- Прогоны: baseline RUN-1955 (exit 0) · mutant RUN-1956 (exit 1) · restored RUN-1957 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 17 failed)**
+
+### MUT-005 — estimateSize 70 instead of ROW_STRIDE (начат)
+### RUN-1958 — MUT-005 baseline
+- Время: 2026-10-31T04:07:02.091Z · длительность 4.0s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepStream.rows.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1958.log` (sha256 c927e9664f9ff0d5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepStream.rows.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 593ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  05:07:03
+   Duration  2.75s (transform 95ms, setup 0ms, collect 297ms, tests 593ms, environment 1.10s, prepare 241ms)
+```
+
+### RUN-1959 — MUT-005 mutant
+- Время: 2026-10-31T04:07:06.202Z · длительность 3.7s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepStream.rows.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1959.log` (sha256 62e057054573de84)
+
+```text
+   × StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых) 164ms
+   × StepStream: фиксированная высота карточек > F2: общая высота = число шагов × 64 для реальных шагов (содержимое не влияет) 19ms
+   × StepStream: фиксированная высота карточек > F4: элемент ленты i стоит ровно на i × 64 (translateY) и имеет высоту 64 с нижним отступом 8 28ms
+   × StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64 64ms
+ FAIL  src/components/stream/StepStream.rows.test.tsx > StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)
+AssertionError: expected '350000px' to be '320000px' // Object.is equality
+     35|   it('F1: общая высота = число шагов × 64 для любых шагов (5000 просты…
+     39|   it('F2: общая высота = число шагов × 64 для реальных шагов (содержим…
+ FAIL  src/components/stream/StepStream.rows.test.tsx > StepStream: фиксированная высота карточек > F2: общая высота = число шагов × 64 для реальных шагов (содержимое не влияет)
+AssertionError: expected '840px' to be '768px' // Object.is equality
+     39|   it('F2: общая высота = число шагов × 64 для реальных шагов (содержим…
+ FAIL  src/components/stream/StepStream.rows.test.tsx > StepStream: фиксированная высота карточек > F4: элемент ленты i стоит ровно на i × 64 (translateY) и имеет высоту 64 с нижним отступом 8
+AssertionError: expected 'translateY(70px)' to be 'translateY(64px)' // Object.is equality
+ FAIL  src/components/stream/StepStream.rows.test.tsx > StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64
+AssertionError: expected 'translateY(99610px)' to be 'translateY(91072px)' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+--- tail ---
+ ❯ src/components/stream/StepStream.rows.test.tsx:54:34
+     52|     const items = screen.getAllByRole('listitem');
+     53|     items.forEach((li, i) => {
+     54|       expect(li.style.transform).toBe(`translateY(${i * ROW_STRIDE}px)…
+       |                                  ^
+     55|       expect(li.style.height).toBe('64px');
+     56|       expect(li.style.paddingBottom).toBe('8px');
+ ❯ src/components/stream/StepStream.rows.test.tsx:53:11
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  src/components/stream/StepStream.rows.test.tsx > StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64
+AssertionError: expected 'translateY(99610px)' to be 'translateY(91072px)' // Object.is equality
+Expected: "translateY(91072px)"
+Received: "translateY(99610px)"
+ ❯ src/components/stream/StepStream.rows.test.tsx:64:32
+     62|     act(() => scrollTo(scroller(), 100000));
+     63|     const li = screen.getAllByRole('listitem')[0];
+     64|     expect(li.style.transform).toBe(`translateY(${Number(li.getAttribu…
+       |                                ^
+     65|   });
+     66| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 8 passed (12)
+   Start at  05:07:07
+   Duration  2.52s (transform 100ms, setup 0ms, collect 296ms, tests 636ms, environment 1.07s, prepare 193ms)
+```
+
+### RUN-1960 — MUT-005 restored
+- Время: 2026-10-31T04:07:10.041Z · длительность 3.7s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepStream.rows.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1960.log` (sha256 89410b30007649df)
+
+```text
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepStream.rows.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 612ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  05:07:11
+   Duration  2.40s (transform 96ms, setup 0ms, collect 294ms, tests 612ms, environment 1.02s, prepare 156ms)
+```
+
+### MUT-005 — итог: estimateSize 70 instead of ROW_STRIDE
+- HEAD: `ca4329b`
+- blob: `776354753d34cd32905707e251e0481e0bc0bd39`
+- Файл: `src/components/stream/StepStream.tsx` (sha256: 742e6b4af9d31af4583d61f8d15d97d2939974c7c400102bd808a5188f6bbee9 · sha256 до/после: 742e6b4af9d3 / 742e6b4af9d3)
+- Мутация: `estimateSize: () => ROW_STRIDE,` → `estimateSize: () => 70,`
+- Команда: `npm test -- StepStream.rows.test.tsx`
+- Прогоны: baseline RUN-1958 (exit 0) · mutant RUN-1959 (exit 1) · restored RUN-1960 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 12 failed)**
+
+### MUT-006 — placeholder text changed (начат)
+### RUN-1961 — MUT-006 baseline
+- Время: 2026-10-31T04:07:25.359Z · длительность 3.4s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepInspector.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1961.log` (sha256 31b3a11f9e57fac8)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepInspector.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 204ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  05:07:26
+   Duration  2.20s (transform 96ms, setup 0ms, collect 329ms, tests 204ms, environment 1.16s, prepare 222ms)
+```
+
+### RUN-1962 — MUT-006 mutant
+- Время: 2026-10-31T04:07:28.941Z · длительность 3.2s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepInspector.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1962.log` (sha256 7caa7bddf2d555f7)
+
+```text
+   × StepInspector > I1: пока шаг не выбран — подсказка, и ничего больше (ни карточки, ни заголовков) 32ms
+   × StepInspector > I2: сессия загружена, но шаг не выбран — по-прежнему подсказка 3ms
+   × StepInspector > I5: выбор меняется — инспектор обновляется сразу 16ms
+   × StepInspector > I7: смена сессии (выбор сброшен, детали заменены) — снова подсказка, а не карточка старой сессии 6ms
+AssertionError: expected 'Пусто' to be 'Подробности шага появятся здесь' // Object.is equality
+AssertionError: expected 'Пусто' to be 'Подробности шага появятся здесь' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  4 failed | 5 passed (9)
+--- tail ---
+TestingLibraryElementError: Unable to find an element with the text: Подробности шага появятся здесь. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
 Ignored nodes: comments, script, style
 <body>
   <div>
     <p>
-      В сессии нет шагов
+      Пусто
     </p>
   </div>
 </body>
@@ -57,655 +621,302 @@ Ignored nodes: comments, script, style
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
  ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
- ❯ src/components/stream/StepStream.layout.test.tsx:26:23
-     24|   it('H3: контейнер не использует фиксированные px/vh/max-height', () …
-     25|     render(<StepStream steps={[]} />);
-     26|     const el = screen.getByRole('list', { name: 'Лента шагов' });
-       |                       ^
-     27|     expect(el.style.maxHeight).toBe('');
-     28|     expect(el.style.minHeight).not.toMatch(/vh|px(?!\b)/);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
- Test Files  2 failed | 32 passed (34)
-      Tests  11 failed | 531 passed (542)
-   Start at  20:16:55
-   Duration  10.52s (transform 3.98s, setup 0ms, collect 12.07s, tests 13.18s, environment 28.92s, prepare 5.55s)
+ ❯ src/components/inspector/StepInspector.test.tsx:79:19
+     77|     act(() => useSessionStore.getState().clearSelection());
+     78|     expect(screen.queryAllByRole('article')).toHaveLength(0);
+     79|     expect(screen.getByText(PLACEHOLDER)).toBeTruthy();
+       |                   ^
+     80|   });
+     81|   it('I8: рассогласование (выбран idx, которого нет в деталях) не роня…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 5 passed (9)
+   Start at  05:07:29
+   Duration  2.02s (transform 90ms, setup 0ms, collect 289ms, tests 247ms, environment 997ms, prepare 183ms)
 ```
 
-### RUN-1919 — test stepstream
-- Время: 2026-10-30T19:21:55.715Z · длительность 4.1s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/components/stream/StepStream.layout.test.tsx src/components/stream/StepStream.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1919.log` (sha256 9b0d0b46f8ecba0a)
-
-```text
-   × StepStream: виртуализация > S1: пустой список — «В сессии нет шагов», ленты нет 144ms
-AssertionError: expected <div role="list" …(2)>…(1)</div> to be null
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-AssertionError: expected <div role="list" …(2)>…(1)</div> to be null
-- Expected: 
-null
-+ Received: 
-<div
-  aria-label="Лента шагов"
-  role="list"
-  style="height: 100%; overflow: auto;"
->
-  <p>
-    В сессии нет шагов
-  </p>
-</div>
- ❯ src/components/stream/StepStream.test.tsx:27:40
-     25|     render(<StepStream steps={[]} />);
-     26|     expect(screen.getByText('В сессии нет шагов')).toBeTruthy();
-     27|     expect(screen.queryByRole('list')).toBeNull();
-       |                                        ^
-     28|     expect(screen.queryAllByRole('article')).toHaveLength(0);
-     29|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 17 passed (18)
-   Start at  20:21:57
-   Duration  2.52s (transform 125ms, setup 0ms, collect 567ms, tests 926ms, environment 2.06s, prepare 259ms)
-```
-
-### RUN-1920 — test app_css
-- Время: 2026-10-30T19:23:24.767Z · длительность 1.7s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run tests/app_css.test.ts`
+### RUN-1963 — MUT-006 restored
+- Время: 2026-10-31T04:07:32.284Z · длительность 3.2s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- StepInspector.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1920.log` (sha256 0e5fd56c4c6b0d41)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1963.log` (sha256 10be54762cb1175c)
 
 ```text
  Test Files  1 passed (1)
-      Tests  22 passed (22)
+      Tests  9 passed (9)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest StepInspector.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css.test.ts (22 tests) 7ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 197ms
  Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  20:23:25
-   Duration  380ms (transform 32ms, setup 0ms, collect 31ms, tests 7ms, environment 0ms, prepare 117ms)
+      Tests  9 passed (9)
+   Start at  05:07:33
+   Duration  2.01s (transform 91ms, setup 0ms, collect 332ms, tests 197ms, environment 1.01s, prepare 172ms)
 ```
 
-### RUN-1921 — test sessionpane layout
-- Время: 2026-10-30T19:23:31.564Z · длительность 2.8s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/components/session/SessionPane.layout.test.tsx`
+### MUT-006 — итог: placeholder text changed
+- HEAD: `ca4329b`
+- blob: `9cd314fb9207fe1a9d90332557d74b3168d258bd`
+- Файл: `src/components/inspector/StepInspector.tsx` (sha256: be43607785ab9d053ed1f2a3e7d2a439bcf60ea51fbdbb8670404718f360c588 · sha256 до/после: be43607785ab / be43607785ab)
+- Мутация: `  if (selectedStepIdx === null || !details) {
+    return <p>Подробности шага появятся здесь</p>;
+  }
+` → `  if (selectedStepIdx === null || !details) {
+    return <p>Пусто</p>;
+  }
+`
+- Команда: `npm test -- StepInspector.test.tsx`
+- Прогоны: baseline RUN-1961 (exit 0) · mutant RUN-1962 (exit 1) · restored RUN-1963 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 9 failed)**
+
+### MUT-007 — remove StepInspector in App (начат)
+### RUN-1964 — MUT-007 baseline
+- Время: 2026-10-31T04:07:45.454Z · длительность 3.3s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- App.inspector.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1921.log` (sha256 ee7c2b4c397bcce9)
-
-```text
- Test Files  1 passed (1)
-      Tests  4 passed (4)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 122ms
- Test Files  1 passed (1)
-      Tests  4 passed (4)
-   Start at  20:23:32
-   Duration  1.50s (transform 55ms, setup 0ms, collect 200ms, tests 122ms, environment 836ms, prepare 114ms)
-```
-
-### RUN-1922 — full test suite
-- Время: 2026-10-30T19:23:38.763Z · длительность 10.2s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1922.log` (sha256 bee7e4c431010894)
-
-```text
-   × StepStream: виртуализация > S1: пустой список — «В сессии нет шагов», ленты нет 231ms
-   × раскладка приложения > L2: в App.css есть .layout с display: flex, а боковая панель не сжимается до нуля 7ms
-AssertionError: expected ':root {\n  --aoi-font-ui: -apple-syst…' to match /aside[^{]*\{[^}]*flex\s*:\s*0\s+0\s+\…/
-AssertionError: expected <div role="list" …(2)>…(1)</div> to be null
- Test Files  2 failed | 32 passed (34)
-      Tests  2 failed | 540 passed (542)
---- tail ---
-AssertionError: expected <div role="list" …(2)>…(1)</div> to be null
-- Expected: 
-null
-+ Received: 
-<div
-  aria-label="Лента шагов"
-  role="list"
-  style="height: 100%; overflow: auto;"
->
-  <p>
-    В сессии нет шагов
-  </p>
-</div>
- ❯ src/components/stream/StepStream.test.tsx:27:40
-     25|     render(<StepStream steps={[]} />);
-     26|     expect(screen.getByText('В сессии нет шагов')).toBeTruthy();
-     27|     expect(screen.queryByRole('list')).toBeNull();
-       |                                        ^
-     28|     expect(screen.queryAllByRole('article')).toHaveLength(0);
-     29|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  2 failed | 32 passed (34)
-      Tests  2 failed | 540 passed (542)
-   Start at  20:23:39
-   Duration  9.16s (transform 1.96s, setup 0ms, collect 8.58s, tests 12.44s, environment 25.05s, prepare 5.44s)
-```
-
-### RUN-1923 — test layout and css
-- Время: 2026-10-30T19:25:09.708Z · длительность 1.9s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run tests/app_layout.test.ts tests/app_css.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1923.log` (sha256 f0e1270ba21111c7)
-
-```text
- Test Files  2 passed (2)
-      Tests  25 passed (25)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_layout.test.ts (3 tests) 4ms
- ✓ tests/app_css.test.ts (22 tests) 11ms
- Test Files  2 passed (2)
-      Tests  25 passed (25)
-   Start at  20:25:10
-   Duration  505ms (transform 65ms, setup 0ms, collect 87ms, tests 15ms, environment 0ms, prepare 361ms)
-```
-
-### RUN-1924 — build gate
-- Время: 2026-10-30T19:29:36.765Z · длительность 3.9s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1924.log` (sha256 69224aa3c73c5ca1)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 59 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:  0.28 kB
-dist/assets/index-Gjaf56gw.css    2.55 kB │ gzip:  0.85 kB
-dist/assets/index-FbjIWjow.js   281.33 kB │ gzip: 87.31 kB
-✓ built in 923ms
-```
-
-### RUN-1925 — full test suite
-- Время: 2026-10-30T19:41:55.630Z · длительность 13.8s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1925.log` (sha256 6a2b1b56223f3d27)
-
-```text
- Test Files  34 passed (34)
-      Tests  542 passed (542)
---- tail ---
-   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  543ms
- ✓ tests/dialog_setup.test.ts (7 tests) 12ms
- ✓ tests/ansi.test.ts (42 tests) 45ms
- ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
- ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
- ✓ src/services/ipcClient.open.test.ts (10 tests) 13ms
- ✓ src/store/useSessionStore.open.test.ts (17 tests) 13ms
- ✓ tests/app_css.test.ts (22 tests) 12ms
- ✓ tests/sessions_contract.test.ts (8 tests) 8ms
- ✓ src/components/shell/format.test.ts (32 tests) 7ms
- ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 11ms
- ✓ tests/smoke.test.ts (8 tests) 13ms
- ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
- ✓ tests/domain_contract.test.ts (3 tests) 5ms
- ✓ tests/stream_dependency.test.ts (3 tests) 5ms
- ✓ tests/app_layout.test.ts (3 tests) 5ms
- ✓ tests/themes.test.ts (31 tests) 39ms
- ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
- ✓ tests/sum.test.mjs (2 tests) 4ms
- ✓ tests/dev_config.test.ts (7 tests) 8ms
- ✓ tests/multiply.test.mjs (3 tests) 4ms
- Test Files  34 passed (34)
-      Tests  542 passed (542)
-   Start at  20:41:56
-   Duration  12.58s (transform 3.28s, setup 0ms, collect 11.91s, tests 17.05s, environment 34.50s, prepare 7.57s)
-```
-
-### RUN-1926 — typecheck
-- Время: 2026-10-30T19:42:26.192Z · длительность 3.0s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1926.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-1927 — build
-- Время: 2026-10-30T19:42:34.057Z · длительность 4.8s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1927.log` (sha256 373105f6efe48f67)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 59 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:  0.28 kB
-dist/assets/index-Gjaf56gw.css    2.55 kB │ gzip:  0.85 kB
-dist/assets/index-sUvVv2OH.js   281.33 kB │ gzip: 87.31 kB
-✓ built in 1.13s
-```
-
-### RUN-1928 — gate: typecheck
-- Время: 2026-10-30T19:44:40.555Z · длительность 3.0s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1928.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-1929 — gate: build
-- Время: 2026-10-30T19:44:43.802Z · длительность 4.7s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1929.log` (sha256 b8ecb01a7f4a726e)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 59 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:  0.28 kB
-dist/assets/index-Gjaf56gw.css    2.55 kB │ gzip:  0.85 kB
-dist/assets/index-sUvVv2OH.js   281.33 kB │ gzip: 87.31 kB
-✓ built in 1.11s
-```
-
-### RUN-1930 — gate: test
-- Время: 2026-10-30T19:44:54.682Z · длительность 13.3s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1930.log` (sha256 f29f9984bfaa51fe)
-
-```text
- Test Files  34 passed (34)
-      Tests  542 passed (542)
---- tail ---
-   ✓ StepStream: высота определяется контейнером > H2: inline-высота контейнера прокрутки — 100% (остаток задаёт flex в App.css), overflow: auto  324ms
- ✓ tests/ansi.test.ts (42 tests) 42ms
- ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
- ✓ src/services/ipcClient.sessions.test.ts (35 tests) 16ms
- ✓ src/store/useSessionStore.open.test.ts (17 tests) 13ms
- ✓ src/services/ipcClient.open.test.ts (10 tests) 12ms
- ✓ tests/dialog_setup.test.ts (7 tests) 11ms
- ✓ tests/smoke.test.ts (8 tests) 9ms
- ✓ tests/app_css.test.ts (22 tests) 13ms
- ✓ tests/sessions_contract.test.ts (8 tests) 9ms
- ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 10ms
- ✓ src/components/shell/format.test.ts (32 tests) 7ms
- ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
- ✓ tests/domain_contract.test.ts (3 tests) 5ms
- ✓ tests/dev_config.test.ts (7 tests) 11ms
- ✓ tests/stream_dependency.test.ts (3 tests) 4ms
- ✓ tests/app_layout.test.ts (3 tests) 5ms
- ✓ tests/themes.test.ts (31 tests) 35ms
- ✓ tests/multiply.test.mjs (3 tests) 3ms
- ✓ src/components/stream/StepCard.css.test.ts (2 tests) 5ms
- ✓ tests/sum.test.mjs (2 tests) 3ms
- Test Files  34 passed (34)
-      Tests  542 passed (542)
-   Start at  20:44:55
-   Duration  12.09s (transform 2.99s, setup 0ms, collect 10.39s, tests 16.29s, environment 32.97s, prepare 6.90s)
-```
-
-### RUN-1931 — typecheck
-- Время: 2026-10-30T19:46:42.026Z · длительность 2.6s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1931.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-1932 — build
-- Время: 2026-10-30T19:46:49.762Z · длительность 3.8s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1932.log` (sha256 8d7bde2bf23921e3)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 59 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:  0.28 kB
-dist/assets/index-Gjaf56gw.css    2.55 kB │ gzip:  0.85 kB
-dist/assets/index-sUvVv2OH.js   281.33 kB │ gzip: 87.31 kB
-✓ built in 945ms
-```
-
-### RUN-1933 — full test suite
-- Время: 2026-10-30T19:46:58.894Z · длительность 10.1s
-- HEAD: `2b8e054` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1933.log` (sha256 495b7446c8e6750e)
-
-```text
- Test Files  34 passed (34)
-      Tests  542 passed (542)
---- tail ---
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 258ms
- ✓ tests/ansi.test.ts (42 tests) 41ms
- ✓ tests/app_css.test.ts (22 tests) 10ms
- ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
- ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
- ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
- ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
- ✓ tests/dialog_setup.test.ts (7 tests) 11ms
- ✓ src/components/shell/format.test.ts (32 tests) 7ms
- ✓ tests/sessions_contract.test.ts (8 tests) 8ms
- ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 10ms
- ✓ tests/dev_config.test.ts (7 tests) 7ms
- ✓ tests/smoke.test.ts (8 tests) 10ms
- ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
- ✓ tests/domain_contract.test.ts (3 tests) 5ms
- ✓ tests/app_layout.test.ts (3 tests) 5ms
- ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
- ✓ tests/themes.test.ts (31 tests) 33ms
- ✓ tests/stream_dependency.test.ts (3 tests) 4ms
- ✓ tests/sum.test.mjs (2 tests) 3ms
- ✓ tests/multiply.test.mjs (3 tests) 4ms
- Test Files  34 passed (34)
-      Tests  542 passed (542)
-   Start at  20:46:59
-   Duration  9.01s (transform 1.91s, setup 0ms, collect 8.33s, tests 11.92s, environment 25.06s, prepare 5.44s)
-```
-
-### MUT-001 — StepStream 100% height (начат)
-### RUN-1934 — MUT-001 baseline
-- Время: 2026-10-30T19:47:39.891Z · длительность 2.6s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- StepStream.layout`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1934.log` (sha256 abd269e9831075cd)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1964.log` (sha256 71e17c500cc61f4f)
 
 ```text
  Test Files  1 passed (1)
       Tests  3 passed (3)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest StepStream.layout
+> node scripts/require_evidence.mjs && vitest App.inspector.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 163ms
+ ✓ src/App.inspector.test.tsx (3 tests) 214ms
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  20:47:40
-   Duration  1.60s (transform 58ms, setup 0ms, collect 209ms, tests 163ms, environment 861ms, prepare 124ms)
+   Start at  05:07:46
+   Duration  2.04s (transform 118ms, setup 0ms, collect 336ms, tests 214ms, environment 1.02s, prepare 145ms)
 ```
 
-### RUN-1935 — MUT-001 mutant
-- Время: 2026-10-30T19:47:42.634Z · длительность 2.7s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- StepStream.layout`
+### RUN-1965 — MUT-007 mutant
+- Время: 2026-10-31T04:07:48.813Z · длительность 3.2s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- App.inspector.test.tsx`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1935.log` (sha256 deee509ca76c475c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1965.log` (sha256 dad77593db19cb20)
 
 ```text
-   × StepStream: высота определяется контейнером > H1: в исходнике ленты нет высот в vh/dvh/svh/lvh 6ms
-   × StepStream: высота определяется контейнером > H2: inline-высота контейнера прокрутки — 100% (остаток задаёт flex в App.css), overflow: auto 133ms
-   × StepStream: высота определяется контейнером > H3: контейнер не использует фиксированные px/vh/max-height 22ms
-AssertionError: expected 'import React, { useRef } from \'react…' not to match /\d\s*[dsl]?vh\b/
-AssertionError: expected '70vh' to be '100%' // Object.is equality
-AssertionError: expected '70vh' not to match /px|vh/
+   × App: инспектор справа > N1: без выбора — заголовок «Инспектор» и подсказка 149ms
+   × App: инспектор справа > N2: после выбора шага в панели «Инспектор» появляется его карточка, подсказка исчезает 19ms
+   × App: инспектор справа > N3: карточка выбранного шага находится только в правой панели (не в центре и не слева) 38ms
+AssertionError: expected 'Инспектор' to be 'ИнспекторПодробности шага появятся зд…' // Object.is equality
  Test Files  1 failed (1)
       Tests  3 failed (3)
 --- tail ---
-     27|     render(<StepStream steps={makeSteps(30)} />);
-     28|     const el = screen.getByRole('list', { name: 'Лента шагов' });
-     29|     expect(el.style.height).toBe('100%');
-       |                             ^
-     30|     expect(el.style.overflow).toBe('auto');
-     31|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/components/stream/StepStream.layout.test.tsx > StepStream: высота определяется контейнером > H3: контейнер не использует фиксированные px/vh/max-height
-AssertionError: expected '70vh' not to match /px|vh/
-- Expected: 
-/px|vh/
-+ Received: 
-"70vh"
- ❯ src/components/stream/StepStream.layout.test.tsx:37:33
-     35|     expect(el.style.maxHeight).toBe('');
-     36|     expect(el.style.minHeight).not.toMatch(/vh|px(?!\b)/);
-     37|     expect(el.style.height).not.toMatch(/px|vh/);
-       |                                 ^
-     38|   });
-     39| });
+      </div>
+      <footer
+        aria-label="Строка состояния"
+        class="status-bar"
+      >
+        Сессия c · 5 шагов
+      </footer>
+    </main>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/App.inspector.test.tsx:54:19
+     52|     render(<App />);
+     53|     act(() => useSessionStore.getState().selectStep(1));
+     54|     expect(screen.getAllByRole('article')).toHaveLength(1);
+       |                   ^
+     55|     expect(insp().contains(screen.getByRole('article'))).toBe(true);
+     56|   });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
  Test Files  1 failed (1)
       Tests  3 failed (3)
-   Start at  20:47:43
-   Duration  1.70s (transform 63ms, setup 0ms, collect 218ms, tests 163ms, environment 928ms, prepare 108ms)
+   Start at  05:07:49
+   Duration  2.05s (transform 115ms, setup 0ms, collect 335ms, tests 207ms, environment 954ms, prepare 167ms)
 ```
 
-### RUN-1936 — MUT-001 restored
-- Время: 2026-10-30T19:47:45.467Z · длительность 2.7s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- StepStream.layout`
+### RUN-1966 — MUT-007 restored
+- Время: 2026-10-31T04:07:52.152Z · длительность 3.2s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- App.inspector.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1936.log` (sha256 7d7454b7f0ec3d79)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1966.log` (sha256 bc8756a506e726c4)
 
 ```text
  Test Files  1 passed (1)
       Tests  3 passed (3)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest StepStream.layout
+> node scripts/require_evidence.mjs && vitest App.inspector.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 161ms
+ ✓ src/App.inspector.test.tsx (3 tests) 240ms
  Test Files  1 passed (1)
       Tests  3 passed (3)
-   Start at  20:47:46
-   Duration  1.62s (transform 62ms, setup 0ms, collect 224ms, tests 161ms, environment 878ms, prepare 105ms)
+   Start at  05:07:53
+   Duration  2.05s (transform 115ms, setup 0ms, collect 310ms, tests 240ms, environment 985ms, prepare 162ms)
 ```
 
-### MUT-001 — итог: StepStream 100% height
-- HEAD: `07bb972`
-- blob: `490d2808960c383d1d20d8b9ce51d2b6e1735df2`
-- Файл: `src/components/stream/StepStream.tsx` (sha256: e80770df6cf5e8e79fafafc274ba73578a81e71fbeb9d4e8d1f2a75e974b20c9 · sha256 до/после: e80770df6cf5 / e80770df6cf5)
-- Мутация: `height: '100%'` → `height: '70vh'`
-- Команда: `npm test -- StepStream.layout`
-- Прогоны: baseline RUN-1934 (exit 0) · mutant RUN-1935 (exit 1) · restored RUN-1936 (exit 0)
+### MUT-007 — итог: remove StepInspector in App
+- HEAD: `ca4329b`
+- blob: `a22f95162896fc5ebd87511d7f46c34d71a3f7db`
+- Файл: `src/App.tsx` (sha256: e23b8b06c1fd52b6e621c86ef37aa8bc8ee06914ba0918608a6b5bb257a4b341 · sha256 до/после: e23b8b06c1fd / e23b8b06c1fd)
+- Мутация: `          <h2>Инспектор</h2>
+          <StepInspector />` → `          <h2>Инспектор</h2>`
+- Команда: `npm test -- App.inspector.test.tsx`
+- Прогоны: baseline RUN-1964 (exit 0) · mutant RUN-1965 (exit 1) · restored RUN-1966 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 3 из 3 failed)**
 
-### MUT-002 — list flex-grow (начат)
-### RUN-1937 — MUT-002 baseline
-- Время: 2026-10-30T19:47:57.024Z · длительность 1.5s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- app_css`
+### MUT-008 — cursor pointer to default in App.css (начат)
+### RUN-1967 — MUT-008 baseline
+- Время: 2026-10-31T04:08:03.893Z · длительность 1.7s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- app_css.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1937.log` (sha256 8fef88c9a30b8b32)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1967.log` (sha256 da032ed11d65812f)
 
 ```text
  Test Files  1 passed (1)
-      Tests  22 passed (22)
+      Tests  30 passed (30)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest app_css
+> node scripts/require_evidence.mjs && vitest app_css.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css.test.ts (22 tests) 7ms
+ ✓ tests/app_css.test.ts (30 tests) 11ms
  Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  20:47:57
-   Duration  393ms (transform 33ms, setup 0ms, collect 32ms, tests 7ms, environment 0ms, prepare 126ms)
+      Tests  30 passed (30)
+   Start at  05:08:04
+   Duration  544ms (transform 59ms, setup 0ms, collect 67ms, tests 11ms, environment 0ms, prepare 155ms)
 ```
 
-### RUN-1938 — MUT-002 mutant
-- Время: 2026-10-30T19:47:58.619Z · длительность 1.4s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- app_css`
+### RUN-1968 — MUT-008 mutant
+- Время: 2026-10-31T04:08:05.729Z · длительность 2.0s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- app_css.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1938.log` (sha256 88ec2facbfef90db)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1968.log` (sha256 f38dad7dd0e3e16c)
 
 ```text
-   × App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > есть правило для ленты `.layout > section > [role="list"]`: flex-grow 1 и min-height: 0 5ms
-AssertionError: expected '\n  flex: 0 0 auto;\n  min-height: 0;…' to match /flex\s*:\s*1\s+1\s+(?:0|0px|0%|auto)\b/
+   × App.css: компактные карточки шагов в ленте (2.4-B1) > .step-row: курсор-рука, рамка и фон из токенов, цвет текста из токена 6ms
+AssertionError: expected '\n  cursor: default;\n  padding: 6px …' to match /cursor\s*:\s*pointer/
  Test Files  1 failed (1)
-      Tests  1 failed | 21 passed (22)
+      Tests  1 failed | 29 passed (30)
 --- tail ---
-   ✓ App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > заголовок и сведения над лентой не сжимаются: у прочих детей секции flex-shrink: 0 0ms
-   ✓ App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > в App.css нет высот в vh/dvh, кроме .container (100vh/100dvh) 0ms
-   ✓ App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > внутри секции у заголовка нет большого внешнего отступа: h2 margin-top: 0 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/app_css.test.ts > App.css: центр — лента занимает остаток высоты, единственная прокрутка (диагностика после 2.5-B) > есть правило для ленты `.layout > section > [role="list"]`: flex-grow 1 и min-height: 0
-AssertionError: expected '\n  flex: 0 0 auto;\n  min-height: 0;…' to match /flex\s*:\s*1\s+1\s+(?:0|0px|0%|auto)\b/
+ FAIL  tests/app_css.test.ts > App.css: компактные карточки шагов в ленте (2.4-B1) > .step-row: курсор-рука, рамка и фон из токенов, цвет текста из токена
+AssertionError: expected '\n  cursor: default;\n  padding: 6px …' to match /cursor\s*:\s*pointer/
 - Expected: 
-/flex\s*:\s*1\s+1\s+(?:0|0px|0%|auto)\b/
+/cursor\s*:\s*pointer/
 + Received: 
 "
-  flex: 0 0 auto;
-  min-height: 0;
+  cursor: default;
+  padding: 6px 10px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 4px;
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
 "
- ❯ tests/app_css.test.ts:108:22
-    106|   });
-    107|   it('есть правило для ленты `.layout > section > [role="list"]`: flex…
-    108|     expect(stream()).toMatch(/flex\s*:\s*1\s+1\s+(?:0|0px|0%|auto)\b/);
-       |                      ^
-    109|     expect(stream()).toMatch(/min-height\s*:\s*0/);
-    110|   });
+ ❯ tests/app_css.test.ts:128:15
+    126|   it('.step-row: курсор-рука, рамка и фон из токенов, цвет текста из т…
+    127|     const r = rule('.step-row');
+    128|     expect(r).toMatch(/cursor\s*:\s*pointer/);
+       |               ^
+    129|     expect(r).toMatch(/border[^;]*var\(--aoi-border\)/);
+    130|     expect(r).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-eleva…
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 21 passed (22)
-   Start at  20:47:59
-   Duration  388ms (transform 36ms, setup 0ms, collect 33ms, tests 12ms, environment 0ms, prepare 116ms)
+      Tests  1 failed | 29 passed (30)
+   Start at  05:08:07
+   Duration  438ms (transform 43ms, setup 0ms, collect 47ms, tests 15ms, environment 0ms, prepare 126ms)
 ```
 
-### RUN-1939 — MUT-002 restored
-- Время: 2026-10-30T19:48:00.159Z · длительность 1.5s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- app_css`
+### RUN-1969 — MUT-008 restored
+- Время: 2026-10-31T04:08:07.813Z · длительность 1.5s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- app_css.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1939.log` (sha256 4f2e66b7526fb461)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1969.log` (sha256 f6dd9fe654523829)
 
 ```text
  Test Files  1 passed (1)
-      Tests  22 passed (22)
+      Tests  30 passed (30)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest app_css
+> node scripts/require_evidence.mjs && vitest app_css.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css.test.ts (22 tests) 7ms
+ ✓ tests/app_css.test.ts (30 tests) 10ms
  Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  20:48:01
-   Duration  410ms (transform 35ms, setup 0ms, collect 33ms, tests 7ms, environment 0ms, prepare 140ms)
+      Tests  30 passed (30)
+   Start at  05:08:08
+   Duration  422ms (transform 41ms, setup 0ms, collect 44ms, tests 10ms, environment 0ms, prepare 129ms)
 ```
 
-### MUT-002 — итог: list flex-grow
-- HEAD: `07bb972`
-- blob: `57a6aafc3e55770450fa7588b0e59a1bfdfe98fd`
-- Файл: `src/App.css` (sha256: a2e99b6c577d3bc7247f0d428b6df2468e35a60db1883786054a21ac59c7cc6d · sha256 до/после: a2e99b6c577d / a2e99b6c577d)
-- Мутация: `flex: 1 1 0%` → `flex: 0 0 auto`
-- Команда: `npm test -- app_css`
-- Прогоны: baseline RUN-1937 (exit 0) · mutant RUN-1938 (exit 1) · restored RUN-1939 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 22 failed)**
+### MUT-008 — итог: cursor pointer to default in App.css
+- HEAD: `ca4329b`
+- blob: `bb47f4fc3b2c43c0363b03d326c4f2b4f1b82088`
+- Файл: `src/App.css` (sha256: 304825b0241b097a04831af521830e43e288bfae7b2b1283df0526b9f26c8be7 · sha256 до/после: 304825b0241b / 304825b0241b)
+- Мутация: `.step-row {
+  cursor: pointer;` → `.step-row {
+  cursor: default;`
+- Команда: `npm test -- app_css.test.ts`
+- Прогоны: baseline RUN-1967 (exit 0) · mutant RUN-1968 (exit 1) · restored RUN-1969 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 30 failed)**
 
-### RUN-1940 — capture UNIT_RESULTS.md
-- Время: 2026-10-30T19:48:21.324Z · длительность 10.2s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-1970 — capture UNIT_RESULTS.md
+- Время: 2026-10-31T04:08:18.879Z · длительность 16.2s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1940.log` (sha256 e2b1b53386e47fed)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1970.log` (sha256 8ed1fd7673f0ebc0)
 
 ```text
- Test Files  34 passed (34)
-      Tests  542 passed (542)
+ Test Files  38 passed (38)
+      Tests  587 passed (587)
 --- tail ---
-   ✓ StepStream: высота определяется контейнером > H2: inline-высота контейнера прокрутки — 100% (остаток задаёт flex в App.css), overflow: auto  300ms
- ✓ tests/ansi.test.ts (42 tests) 39ms
- ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
- ✓ src/store/useSessionStore.test.ts (34 tests) 17ms
- ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
- ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/themes.test.ts (31 tests) 32ms
  ✓ tests/dialog_setup.test.ts (7 tests) 10ms
- ✓ tests/sessions_contract.test.ts (8 tests) 8ms
- ✓ tests/app_css.test.ts (22 tests) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ src/App.inspector.test.tsx (3 tests) 797ms
+   ✓ App: инспектор справа > N1: без выбора — заголовок «Инспектор» и подсказка  614ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 824ms
+   ✓ StepInspector > I3: выбранный шаг показан полной карточкой «Шаг N» (реальный шаг 12: пять вызовов инструментов)  663ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 468ms
+ ✓ tests/app_css.test.ts (30 tests) 18ms
+ ✓ tests/smoke.test.ts (8 tests) 10ms
  ✓ src/components/shell/format.test.ts (32 tests) 7ms
- ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
- ✓ src/components/stream/estimateStepHeight.test.ts (24 tests) 9ms
- ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 9ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
  ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
  ✓ tests/stream_dependency.test.ts (3 tests) 4ms
- ✓ tests/app_layout.test.ts (3 tests) 5ms
- ✓ tests/multiply.test.mjs (3 tests) 3ms
  ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
- ✓ tests/dev_config.test.ts (7 tests) 7ms
- ✓ tests/themes.test.ts (31 tests) 31ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
  ✓ tests/sum.test.mjs (2 tests) 3ms
- Test Files  34 passed (34)
-      Tests  542 passed (542)
-   Start at  20:48:22
-   Duration  9.14s (transform 1.89s, setup 0ms, collect 8.24s, tests 12.20s, environment 24.97s, prepare 5.62s)
+ Test Files  38 passed (38)
+      Tests  587 passed (587)
+   Start at  05:08:20
+   Duration  14.77s (transform 4.46s, setup 0ms, collect 12.80s, tests 18.09s, environment 41.64s, prepare 7.82s)
 ```
 
-### RUN-1941 — verify TASK 2.5-C
-- Время: 2026-10-30T19:48:37.928Z · длительность 0.5s
-- HEAD: `07bb972` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 2b8e054 --solo`
+### RUN-1971 — verify 2.4-B1
+- Время: 2026-10-31T04:08:42.012Z · длительность 0.9s
+- HEAD: `ca4329b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base d05d446 --solo`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1941.log` (sha256 703dfc7d2c170510)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1971.log` (sha256 e48b7c8983a03584)
 
 ```text
-Задача 2b8e054..07bb972 · последний коммит с кодом 07bb972 · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-1940 на 07bb972: 542 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-1940 на 07bb972: 542 passed, 0 failed
-✔ Мутации [src/App.css]: MUT-002 KILLED на 07bb972
-✔ Мутации [src/components/stream/StepStream.tsx]: MUT-001 KILLED на 07bb972
+Задача d05d446..ca4329b · последний коммит с кодом ca4329b · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1970 на ca4329b: 587 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1970 на ca4329b: 587 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-008 KILLED на ca4329b
+✔ Мутации [src/App.tsx]: MUT-007 KILLED на ca4329b
+✔ Мутации [src/components/inspector/StepInspector.tsx]: MUT-006 KILLED на ca4329b
+✔ Мутации [src/components/stream/StepRow.tsx]: MUT-001, MUT-003 KILLED на ca4329b
+✔ Мутации [src/components/stream/StepStream.tsx]: MUT-005 KILLED на ca4329b
+✔ Мутации [src/store/useSessionStore.ts]: MUT-004 KILLED на ca4329b
 ✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 24
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-~ режим --solo: роли не разделены, независимость не заявляется
-TASK DONE
-```
-
-### RUN-1942 — verify TASK 2.5-C final
-- Время: 2026-10-30T19:49:42.340Z · длительность 0.6s
-- HEAD: `feb98b2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 2b8e054 --solo`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-1942.log` (sha256 f0af19a6c03e3f8d)
-
-```text
-Задача 2b8e054..feb98b2 · последний коммит с кодом 07bb972 · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-1940 на 07bb972: 542 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-1940 на 07bb972: 542 passed, 0 failed
-✔ Мутации [src/App.css]: MUT-002 KILLED на 07bb972
-✔ Мутации [src/components/stream/StepStream.tsx]: MUT-001 KILLED на 07bb972
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 25
+✔ Целостность runs/*.log: проверено записей: 28
 ✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
 ~ режим --solo: роли не разделены, независимость не заявляется
 TASK DONE

@@ -328,8 +328,22 @@
   - Счётчики тестов на коммите `07bb972`: Vitest 542 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1940`); `npm run typecheck` exit 0 (`RUN-1931`); `npm run build` exit 0 (`RUN-1932`).
   - Мутационный аудит на коммите `07bb972`: `MUT-001` (KILLED, `StepStream.tsx`), `MUT-002` (KILLED, `App.css`).
   - Приёмка `verify_task`: `RUN-1941` (`TASK DONE`, роли не разделены).
+- **Шаг 2.4-B1**: Компактные карточки шагов фиксированной высоты (`StepRow`), выбор шага в сторе (`selectedStepIdx`), инспектор справа (`StepInspector`) (`src/store/useSessionStore.ts`, `src/components/stream/StepRow.tsx`, `src/components/stream/StepStream.tsx`, `src/components/inspector/StepInspector.tsx`, `src/App.tsx`, `src/App.css`):
+  - **Статус:** принят верификатором (код `ca4329b`, verify_task `RUN-1971` TASK DONE).
+  - В `src/store/useSessionStore.ts`: добавлено поле `selectedStepIdx: number | null` (дефолт `null`) и действие `selectStep(idx: number | null)` с проверкой наличия шага по `idx` в загруженных `details.steps`; сброс в `null` интегрирован в `selectSession`, `openDbFile`, `clearSelection`, `reset`.
+  - В `src/components/stream/StepRow.tsx`: реализована компактная карточка строки фиксированной высоты (`ROW_HEIGHT = 56`, `ROW_GAP = 8`, `ROW_STRIDE = 64`, `SUMMARY_MAX = 200`), функция `summaryOf` с приоритетами источников (`user_prompt` → `final_response` → `tool_calls` → `tool_result.tool_name`) и обрезкой до 200 символов, клавиатурная навигация (Enter/пробел с `preventDefault`) и селектор `.step-row--selected` с `aria-current="true"`.
+  - В `src/components/stream/StepStream.tsx`: карточки заменены на `StepRow`, `estimateSize: () => ROW_STRIDE`, удалено измерение элементов `virtualizer.measureElement`, высота элементов зафиксирована на `ROW_STRIDE` (64px) с `paddingBottom: 8`, прокинут выбор шага из стора.
+  - В `src/components/inspector/StepInspector.tsx`: отображение `<StepCard key={step.idx} step={step} />` для выбранного шага либо плейсхолдер `<p>Подробности шага появятся здесь</p>`.
+  - В `src/App.tsx`: подключён `<StepInspector />` в правую панель.
+  - В `src/App.css`: добавлены правила `.step-row`, `.step-row:hover`, `.step-row--selected`, `.step-row__head`, `.step-row__summary`, `.step-row:focus-visible` строго на токенах темы.
+  - Удалены устаревшие файлы `estimateStepHeight.ts` и `estimateStepHeight.test.ts`.
+  - Тесты верификатора: `StepRow.test.tsx` (22), `StepStream.rows.test.tsx` (12), `useSessionStore.selection.test.ts` (17), `StepInspector.test.tsx` (9), `App.inspector.test.tsx` (3), `tests/app_css.test.ts` (30), `StepStream.test.tsx` (15), `StepCard.style.test.tsx` (5) — все SHA-256 сверены.
+  - Измерения в настоящем Chromium подтвердили высоту карточек 56px, высоту элементов 64px, scrollHeight контейнера = 64000px, 0 карточек с переполнением, отсутствие прокрутки секции (scrollHeight == clientHeight для 1280×830, 900×600, 700×600), подсветку выбранной карточки и показ шага в инспекторе.
+  - Счётчики тестов на коммите `ca4329b`: Vitest 587 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1945`, `RUN-1970`); `npm run typecheck` exit 0 (`RUN-1943`); `npm run build` exit 0 (`RUN-1944`).
+  - Мутационный аудит на коммите `ca4329b`: 7 мутаций KILLED (`MUT-001`, `MUT-003`–`MUT-008`).
+  - Приёмка `verify_task`: `RUN-1971` (`TASK DONE`, роли не разделены).
 #### В процессе:
-- *Нет.*
+- *Шаг 2.4-B2: вкладки в инспекторе.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -371,3 +385,5 @@
 21. **Шаг 2.5-A**: Темы (токены, контраст) и хранилище раскладки (`src/theme/themes.ts`, `src/store/useLayoutStore.ts`, `tests/themes.test.ts`, `tests/useLayoutStore.test.ts`). Принят верификатором (код 6068fbd, evidence 5220844; verify_task RUN-1693 TASK DONE).
 22. **Шаг 2.5-B**: Раскладка из трёх панелей, схлопывание, ручки ширины, горячие клавиши, переключатель темы, статус-бар, CSS на токенах (`src/components/shell/format.ts`, `src/components/shell/ResizeHandle.tsx`, `src/theme/useThemeEffect.ts`, `src/App.tsx`, `src/App.css`). Доработка CSS: закрепление шапки и статус-бара (`flex: 0 0 auto`), `height: 100vh` и `overflow: hidden` в `.container`, тесты `tests/app_css.test.ts`. Принят верификатором (код 12bb2fe, evidence 2cfbe9b; verify_task RUN-1916 TASK DONE).
 23. **Шаг 2.5-C**: Устранение лишней прокрутки центральной панели (лента шагов заполняет остаток высоты, `src/App.css`, `src/components/stream/StepStream.tsx`). Код `07bb972`, Vitest 542 passed, 0 failed, мутации `MUT-001` и `MUT-002` KILLED, `verify_task` `RUN-1941` TASK DONE.
+24. **Шаг 2.4-B1**: Компактные карточки шагов фиксированной высоты, выбор шага, инспектор справа (`StepRow.tsx`, `StepStream.tsx`, `StepInspector.tsx`, `useSessionStore.ts`, `App.tsx`, `App.css`). Принят верификатором (код `ca4329b`, Vitest 587 passed, 0 failed, 7 мутаций KILLED, `verify_task` `RUN-1971` TASK DONE).
+25. **Шаг 2.4-B2**: Вкладки в инспекторе шага (детали, аргументы, результат, терминал).
