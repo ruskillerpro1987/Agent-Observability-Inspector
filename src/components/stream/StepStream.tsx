@@ -1,8 +1,8 @@
 import React, { useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { DecodedStep } from '../../types/domain';
-import { StepCard } from './StepCard';
-import { estimateStepHeight } from './estimateStepHeight';
+import { useSessionStore } from '../../store/useSessionStore';
+import { ROW_STRIDE, StepRow } from './StepRow';
 
 export const OVERSCAN = 5;
 
@@ -12,11 +12,13 @@ export interface StepStreamProps {
 
 export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
   const parentRef = useRef<HTMLDivElement | null>(null);
+  const selectedStepIdx = useSessionStore((s) => s.selectedStepIdx);
+  const selectStep = useSessionStore((s) => s.selectStep);
 
   const virtualizer = useVirtualizer({
     count: steps.length,
     getScrollElement: () => parentRef.current,
-    estimateSize: (index) => estimateStepHeight(steps[index]),
+    estimateSize: () => ROW_STRIDE,
     overscan: OVERSCAN,
     getItemKey: (index: number) => steps[index].idx,
   });
@@ -39,25 +41,32 @@ export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
           width: '100%',
         }}
       >
-        {virtualizer.getVirtualItems().map((virtualItem) => (
-          <div
-            key={virtualItem.key}
-            role="listitem"
-            data-index={virtualItem.index}
-            ref={virtualizer.measureElement}
-            style={{
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              width: '100%',
-              transform: `translateY(${virtualItem.start}px)`,
-              boxSizing: 'border-box',
-              paddingBottom: 8,
-            }}
-          >
-            <StepCard step={steps[virtualItem.index]} />
-          </div>
-        ))}
+        {virtualizer.getVirtualItems().map((virtualItem) => {
+          const step = steps[virtualItem.index];
+          return (
+            <div
+              key={virtualItem.key}
+              role="listitem"
+              data-index={virtualItem.index}
+              style={{
+                position: 'absolute',
+                top: 0,
+                left: 0,
+                width: '100%',
+                height: ROW_STRIDE,
+                transform: `translateY(${virtualItem.start}px)`,
+                boxSizing: 'border-box',
+                paddingBottom: 8,
+              }}
+            >
+              <StepRow
+                step={step}
+                selected={step.idx === selectedStepIdx}
+                onSelect={selectStep}
+              />
+            </div>
+          );
+        })}
       </div>
     </div>
   );

@@ -1,10 +1,10 @@
 // @vitest-environment jsdom
-// Оформление карточки и ленты (шаг 2.3-D): перенос строк, рамка, ограничение высоты, зазор.
+// Оформление карточки шага (StepCard, теперь в инспекторе) и зазор ленты (шаг 2.3-D; Y5/Y6 про оценку высоты по содержимому удалены в 2.4-B1): перенос строк, рамка, ограничение высоты, зазор.
 // Написаны верификатором; агент не имеет права их менять.
 import '../../../tests/_guard.mjs';
 import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { makeSteps, mockLayout, realStep, REAL_STEPS } from '../../../tests/_stream_helpers';
+import { makeSteps, mockLayout, realStep } from '../../../tests/_stream_helpers';
 import { StepCard } from './StepCard';
 import { StepStream } from './StepStream';
 
@@ -59,30 +59,5 @@ describe('StepStream: зазор и оценка высоты', () => {
       expect(li.style.boxSizing).toBe('border-box');
       expect(li.style.marginBottom).toBe('');
     });
-  });
-
-  it('Y5: высота общей области = измеренные (по 100) + оценки остальных шагов, а не фиксированные 160 на шаг', () => {
-    const steps = REAL_STEPS;
-    render(<StepStream steps={steps} />);
-    const n = screen.getAllByRole('listitem').length;
-    const list = screen.getByRole('list', { name: 'Лента шагов' });
-    const inner = list.firstElementChild as HTMLElement;
-    // ожидаемое считаем независимо: измерено n карточек по 100, остальные — оценки из estimateStepHeight
-    return import('./estimateStepHeight').then(({ estimateStepHeight }) => {
-      const rest = steps.slice(n).reduce((s, st) => s + estimateStepHeight(st), 0);
-      expect(parseFloat(inner.style.height)).toBe(n * 100 + rest);
-      expect(parseFloat(inner.style.height)).not.toBe(n * 100 + (steps.length - n) * 160);
-    });
-  });
-
-  it('Y6: оценка берётся по конкретному шагу: лента из длинных шагов выше ленты из коротких при тех же размерах окна', () => {
-    const short = makeSteps(40);
-    const long = makeSteps(40).map((s) => ({ ...s, final_response: 'x\n'.repeat(100) }));
-    const { unmount } = render(<StepStream steps={short} />);
-    const hs = parseFloat((screen.getByRole('list').firstElementChild as HTMLElement).style.height);
-    unmount();
-    render(<StepStream steps={long} />);
-    const hl = parseFloat((screen.getByRole('list').firstElementChild as HTMLElement).style.height);
-    expect(hl).toBeGreaterThan(hs);
   });
 });

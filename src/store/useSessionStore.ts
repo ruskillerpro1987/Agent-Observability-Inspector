@@ -30,10 +30,12 @@ export interface SessionState {
   detailsStatus: RequestStatus;
   detailsError: StoreError | null;
   requestEpoch: number;
+  selectedStepIdx: number | null;
 
   loadSessions: (roots?: string[]) => Promise<void>;
   selectSession: (id: string, roots?: string[]) => Promise<void>;
   openDbFile: (path: string) => Promise<void>;
+  selectStep: (idx: number | null) => void;
   clearSelection: () => void;
   reset: () => void;
 }
@@ -59,6 +61,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
   detailsStatus: 'idle',
   detailsError: null,
   requestEpoch: 0,
+  selectedStepIdx: null,
 
   loadSessions: async (roots?: string[]) => {
     const epoch = get().listEpoch + 1;
@@ -97,6 +100,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       details: null,
       detailsStatus: 'loading',
       detailsError: null,
+      selectedStepIdx: null,
     });
     try {
       const details = await loadSessionDetails(id, roots);
@@ -140,6 +144,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       details: null,
       detailsStatus: 'loading',
       detailsError: null,
+      selectedStepIdx: null,
     });
     try {
       const details = await openSessionDb(path);
@@ -165,6 +170,21 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
     }
   },
 
+  selectStep: (idx: number | null) => {
+    if (idx === null) {
+      set({ selectedStepIdx: null });
+      return;
+    }
+    const details = get().details;
+    if (!details) {
+      return;
+    }
+    const exists = details.steps.some((s) => s.idx === idx);
+    if (exists) {
+      set({ selectedStepIdx: idx });
+    }
+  },
+
   clearSelection: () => {
     set({
       requestEpoch: get().requestEpoch + 1,
@@ -173,6 +193,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       details: null,
       detailsStatus: 'idle',
       detailsError: null,
+      selectedStepIdx: null,
     });
   },
 
@@ -188,6 +209,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       detailsStatus: 'idle',
       detailsError: null,
       requestEpoch: get().requestEpoch + 1,
+      selectedStepIdx: null,
     });
   },
 }));

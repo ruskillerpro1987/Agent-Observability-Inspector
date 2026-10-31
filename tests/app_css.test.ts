@@ -1,5 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
+import { THEMES, contrastRatio } from '../src/theme/themes';
 
 const css = readFileSync(new URL('../src/App.css', import.meta.url), 'utf8');
 const rule = (selector: string): string => {
@@ -118,5 +119,52 @@ describe('App.css: центр — лента занимает остаток в�
   it('внутри секции у заголовка нет большого внешнего отступа: h2 margin-top: 0', () => {
     const m = /\.layout\s*>\s*section\s*>\s*h2\s*\{([^}]*)\}/.exec(css)?.[1] ?? '';
     expect(m).toMatch(/margin(?:-top)?\s*:\s*0(?:px)?(?:\s|;|$)/);
+  });
+});
+
+describe('App.css: компактные карточки шагов в ленте (2.4-B1)', () => {
+  it('.step-row: курсор-рука, рамка и фон из токенов, цвет текста из токена', () => {
+    const r = rule('.step-row');
+    expect(r).toMatch(/cursor\s*:\s*pointer/);
+    expect(r).toMatch(/border[^;]*var\(--aoi-border\)/);
+    expect(r).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-elevated\)/);
+    expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text\)/);
+  });
+  it('.step-row:hover подсвечивает рамку акцентом', () => {
+    expect(rule('.step-row:hover')).toMatch(/border-color\s*:\s*var\(--aoi-accent\)/);
+  });
+  it('.step-row--selected: рамка акцентом и другой фон (панели), чтобы выбор был виден', () => {
+    const r = rule('.step-row--selected');
+    expect(r).toMatch(/border-color\s*:\s*var\(--aoi-accent\)/);
+    expect(r).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-panel\)/);
+  });
+  const body = (sel: string): string =>
+    [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+      .filter((b) => b[1].split(',').map((x) => x.trim()).includes(sel))
+      .map((b) => b[2])
+      .join(';');
+  it('заголовок и краткая строка карточки — в одну строку с многоточием (nowrap, hidden, ellipsis)', () => {
+    for (const sel of ['.step-row__head', '.step-row__summary']) {
+      expect(body(sel), sel).toMatch(/white-space\s*:\s*nowrap/);
+      expect(body(sel), sel).toMatch(/overflow\s*:\s*hidden/);
+      expect(body(sel), sel).toMatch(/text-overflow\s*:\s*ellipsis/);
+    }
+  });
+  it('краткая строка приглушена токеном text-muted', () => {
+    expect(body('.step-row__summary')).toMatch(/color\s*:\s*var\(--aoi-text-muted\)/);
+  });
+  it('фокус с клавиатуры не обрезается прокруткой ленты: у .step-row:focus-visible отрицательный outline-offset', () => {
+    expect(rule('.step-row:focus-visible')).toMatch(/outline-offset\s*:\s*-\d+px/);
+  });
+  it('в CSS карточки нет фиксированной высоты (её задаёт компонент: 56px), только содержимое и оформление', () => {
+    expect(rule('.step-row')).not.toMatch(/(?:^|[;\s])(?:min-|max-)?height\s*:/);
+  });
+  it('контраст: приглушённый текст на фоне карточки и выбранной карточки ≥ 4.5 в обеих темах', () => {
+    for (const name of ['dark', 'light'] as const) {
+      const t = THEMES[name];
+      expect(contrastRatio(t.textMuted, t.bgElevated), `${name} elevated`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.textMuted, t.bgPanel), `${name} panel`).toBeGreaterThanOrEqual(4.5);
+      expect(contrastRatio(t.text, t.bgPanel), `${name} text/panel`).toBeGreaterThanOrEqual(7);
+    }
   });
 });

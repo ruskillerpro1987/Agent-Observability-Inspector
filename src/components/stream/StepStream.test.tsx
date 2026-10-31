@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
-// Тесты ленты шагов с виртуализацией (шаг 2.3). Написаны верификатором; агент не имеет права их менять.
-// В jsdom нет вёрстки: размеры окна (600) и карточек (100) подменяются в tests/_stream_helpers.ts.
+// Тесты ленты шагов с виртуализацией (шаг 2.3, переработаны в 2.4-B1). Написаны верификатором; агент не имеет права их менять.
+// В jsdom нет вёрстки: высота окна (600) подменяется в tests/_stream_helpers.ts. Карточки ленты теперь фиксированной высоты:
+// шаг ленты ROW_STRIDE = 64 (карточка 56 + зазор 8), лента не измеряет карточки, а считает по константе.
 import '../../../tests/_guard.mjs';
 import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -38,13 +39,11 @@ describe('StepStream: виртуализация', () => {
     expect(labels()).not.toContain('Шаг 2500');
   });
 
-  it('S3: запас (overscan = 5): при видимых 6 карточках в DOM их 11, а не 6 и не 7 (дефолт библиотеки)', () => {
+  it('S3: запас (overscan = 5): видимых 10 карточек (600 / 64 → 9,4 → 10) + 5 запаса = 15, а не 11 (overscan 1) и не 10', () => {
     render(<StepStream steps={makeSteps(5000)} />);
-    // видимая область 600 при высоте карточки 100 = 6 карточек; overscan 5 добавляет ещё 5 снизу.
-    // Без явного overscan библиотека берёт 1 (даёт 7), с overscan 0 будет 6.
     const n = screen.queryAllByRole('article').length;
-    expect(n).toBeGreaterThanOrEqual(10);
-    expect(n).toBeLessThanOrEqual(12);
+    expect(n).toBeGreaterThanOrEqual(14);
+    expect(n).toBeLessThanOrEqual(16);
   });
 
   it('S4: у ленты роль list и имя «Лента шагов», каждая карточка в listitem с data-index', () => {
@@ -107,12 +106,15 @@ describe('StepStream: виртуализация', () => {
 });
 
 describe('StepStream: содержимое', () => {
-  it('S11: показаны реальные шаги: «Шаг 0» — промпт пользователя, «Шаг 1» — ход модели с вызовами', () => {
+  it('S11: реальные шаги: «Шаг 0» — промпт пользователя, «Шаг 1» — ход модели; подробностей в ленте нет (только краткая строка)', () => {
     render(<StepStream steps={REAL_STEPS} />);
     const a0 = screen.getByRole('article', { name: 'Шаг 0' });
     expect(a0.textContent).toContain('Промпт пользователя');
     const a1 = screen.getByRole('article', { name: 'Шаг 1' });
-    expect(within(a1).getAllByRole('region', { name: 'Вызов инструмента' })).toHaveLength(2);
+    expect(a1.textContent).toContain('Ход модели');
+    expect(a1.textContent).toContain('view_file, view_file');
+    expect(within(a1).queryAllByRole('region')).toHaveLength(0);
+    expect(a1.querySelectorAll('pre')).toHaveLength(0);
   });
 
   it('S12: номер в заголовке — это idx шага, а не позиция в массиве', () => {

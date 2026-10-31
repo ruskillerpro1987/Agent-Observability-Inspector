@@ -154,3 +154,40 @@ aside {
   border-color: var(--aoi-border) !important;
   background: var(--aoi-bg-elevated);
 }
+
+.step-row {
+  cursor: pointer;
+  padding: 6px 10px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 4px;
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
+}
+
+.step-row:hover {
+  border-color: var(--aoi-accent);
+}
+
+.step-row--selected {
+  border-color: var(--aoi-accent);
+  background: var(--aoi-bg-panel);
+  box-shadow: inset 3px 0 0 var(--aoi-accent);
+}
+
+.step-row__head,
+.step-row__summary {
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  line-height: 20px;
+}
+
+.step-row__summary {
+  color: var(--aoi-text-muted);
+  font-size: 13px;
+}
+
+.step-row:focus-visible {
+  outline-offset: -2px;
+}
+

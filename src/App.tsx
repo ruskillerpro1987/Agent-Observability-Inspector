@@ -1,6 +1,7 @@
 import React, { useEffect } from 'react';
 import { SessionPane } from './components/session/SessionPane';
 import { SessionSidebar } from './components/sidebar/SessionSidebar';
+import { StepInspector } from './components/inspector/StepInspector';
 import { ResizeHandle } from './components/shell/ResizeHandle';
 import { statusBarText } from './components/shell/format';
 import {
@@ -151,7 +152,7 @@ export function App(): React.JSX.Element {
           style={{ width: `${rightWidth}px` }}
         >
           <h2>Инспектор</h2>
-          <p>Подробности шага появятся здесь</p>
+          <StepInspector />
         </aside>
       </div>
       <footer className="status-bar" aria-label="Строка состояния">
