@@ -922,3 +922,27 @@ AssertionError: expected '\n  cursor: default;\n  padding: 6px …' to match /cu
 TASK DONE
 ```
 
+### RUN-1972 — verify 2.4-B1
+- Время: 2026-10-31T04:17:51.535Z · длительность 0.7s
+- HEAD: `0fd431c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base d05d446 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-1972.log` (sha256 66a6b6577519dcc2)
+
+```text
+Задача d05d446..0fd431c · последний коммит с кодом ca4329b · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-1970 на ca4329b: 587 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-1970 на ca4329b: 587 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-008 KILLED на ca4329b
+✔ Мутации [src/App.tsx]: MUT-007 KILLED на ca4329b
+✔ Мутации [src/components/inspector/StepInspector.tsx]: MUT-006 KILLED на ca4329b
+✔ Мутации [src/components/stream/StepRow.tsx]: MUT-001, MUT-003 KILLED на ca4329b
+✔ Мутации [src/components/stream/StepStream.tsx]: MUT-005 KILLED на ca4329b
+✔ Мутации [src/store/useSessionStore.ts]: MUT-004 KILLED на ca4329b
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 29
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
