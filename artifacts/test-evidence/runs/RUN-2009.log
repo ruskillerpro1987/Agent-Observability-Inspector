@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 89ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  15:57:02
+   Duration  1.81s (transform 78ms, setup 0ms, collect 241ms, tests 89ms, environment 930ms, prepare 122ms)
+

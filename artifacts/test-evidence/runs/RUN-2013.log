@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/app_css.test.ts (41 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  15:57:35
+   Duration  522ms (transform 65ms, setup 0ms, collect 65ms, tests 16ms, environment 0ms, prepare 164ms)
+

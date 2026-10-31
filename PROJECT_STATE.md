@@ -353,8 +353,24 @@
   - Счётчики тестов на коммите `7fc4379`: Vitest 626 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1993`); `npx tsc --noEmit` exit 0 (`RUN-1976`); `npm run build` exit 0 (`RUN-1977`).
   - Мутационный аудит на коммите `7fc4379`: 5 мутаций `MUT-001`–`MUT-005` — все `KILLED` (`StepInspector.tsx`: `MUT-001`–`MUT-004`; `App.css`: `MUT-005`).
   - Приёмка `verify_task`: `RUN-1994` (`TASK DONE`, роли не разделены).
+- **Шаг 2.4-B2b**: Цвет в выводе терминала, вкладки в одну строку, тонкие полосы прокрутки (`src/theme/useResolvedTheme.ts`, `src/components/inspector/ansiColors.ts`, `src/components/inspector/AnsiText.tsx`, `src/components/inspector/StepInspector.tsx`, `src/App.css`):
+  - **Статус:** шаг 2.4-B2b принят (код `4802f4c`, verify_task `RUN-2017` TASK DONE).
+  - В `src/theme/useResolvedTheme.ts`: реализован хук `useResolvedTheme(): ThemeName`, читающий пользовательскую настройку темы из `useLayoutStore` и системную тему через `window.matchMedia('(prefers-color-scheme: dark)')` с начальным состоянием без вспышки и подпиской на событие `'change'`.
+  - В `src/components/inspector/ansiColors.ts`: экспортированы палитры `ANSI_PALETTE` для dark и light тем (контраст >= 4.5) и функция `ansiColorToCss(color, theme)` (поддержка 16 цветов палитры, 6x6x6 куба xterm p16..p231, градаций серого p232..p255 и 24-битных цветов #rrggbb).
+  - В `src/components/inspector/AnsiText.tsx`: экспортированы функции `truncateSpans(spans, limit)` и компонент `AnsiText({ text, limit })` с разбором ANSI-кодов через `parseAnsi`, поддержкой обрезки по длине видимого текста, динамической темой и стилями (color, backgroundColor, fontWeight, fontStyle, textDecoration).
+  - В `src/components/inspector/StepInspector.tsx`: вывод результата во вкладке «Результат» переведён на `<pre className="inspector-pre inspector-terminal" aria-label="Вывод"><AnsiText text={res.text} limit={RESULT_VIEW_LIMIT} /></pre>`.
+  - В `src/App.css`: в `.inspector-tabs` gap уменьшен до 2px, в `.inspector-tab` padding уменьшен до 4px 8px; добавлены стили терминала `.inspector-terminal` и тонких полос прокрутки `* { scrollbar-width: thin; scrollbar-color: var(--aoi-border) transparent; }`.
+  - Тесты верификатора: `useResolvedTheme.test.tsx` (8), `ansiColors.test.ts` (16), `AnsiText.test.tsx` (20), `StepInspector.ansi.test.tsx` (5), `tests/app_css.test.ts` (41) — все SHA-256 сверены.
+  - Измерения в настоящем Chromium (окно 1280×830):
+    - Вкладки инспектора: при ширине панели 360px — ровно 1 строка, `scrollWidth == clientWidth == 359px`, нет горизонтальной прокрутки; при 240px — 2 строки, `scrollWidth == clientWidth == 239px`, нет горизонтальной прокрутки.
+    - Вывод с ANSI-цветами: в тёмной теме цвета применились (`rgb(240, 98, 109)`, `rgb(94, 194, 127)`, `rgb(255, 135, 0)`, `rgb(110, 160, 245)`); в светлой теме цвета адаптировались (`rgb(179, 38, 30)`, `rgb(27, 122, 61)`, `rgb(255, 135, 0)`, `rgb(31, 79, 191)`); текст читаем и виден.
+    - Тонкие полосы прокрутки: левая панель `offsetWidth - clientWidth = 11px`, лента шагов `offsetWidth - clientWidth = 10px` (заметно тоньше стандартных ~15-17px).
+    - Центральная секция: `.layout > section` `scrollHeight == clientHeight == 705` (нет паразитной прокрутки).
+  - Счётчики тестов на коммите `4802f4c`: Vitest 680 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2016`); `npm run typecheck` exit 0 (`RUN-1998`); `npm run build` exit 0 (`RUN-1999`).
+  - Мутационный аудит на коммите `4802f4c`: 5 мутаций `MUT-001`–`MUT-005` — все `KILLED` (`ansiColors.ts`: `MUT-001`, `useResolvedTheme.ts`: `MUT-002`, `AnsiText.tsx`: `MUT-003`, `StepInspector.tsx`: `MUT-004`, `App.css`: `MUT-005`).
+  - Приёмка `verify_task`: `RUN-2017` (`TASK DONE`, роли не разделены).
 #### В процессе:
-- *Шаг 2.4-B2b: цвета ANSI в выводе и тонкие полосы прокрутки.*
+- *Шаг 2.6: итоговая полировка и сборка/релиз.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -398,4 +414,5 @@
 23. **Шаг 2.5-C**: Устранение лишней прокрутки центральной панели (лента шагов заполняет остаток высоты, `src/App.css`, `src/components/stream/StepStream.tsx`). Код `07bb972`, Vitest 542 passed, 0 failed, мутации `MUT-001` и `MUT-002` KILLED, `verify_task` `RUN-1941` TASK DONE.
 24. **Шаг 2.4-B1**: Компактные карточки шагов фиксированной высоты, выбор шага, инспектор справа (`StepRow.tsx`, `StepStream.tsx`, `StepInspector.tsx`, `useSessionStore.ts`, `App.tsx`, `App.css`). Принят верификатором (код `ca4329b`, Vitest 587 passed, 0 failed, 7 мутаций KILLED, `verify_task` `RUN-1971` TASK DONE).
 25. **Шаг 2.4-B2a**: Вкладки в инспекторе шага — Обзор, Размышления, Вызовы, Результат (`StepInspector.tsx`, `App.css`, `StepInspector.tabs.test.tsx`, `tests/app_css.test.ts`). Принят (код `7fc4379`, Vitest 626 passed, 0 failed (`RUN-1993`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-1994` TASK DONE).
-26. **Шаг 2.4-B2b**: Цвета ANSI в выводе и тонкие полосы прокрутки.
+26. **Шаг 2.4-B2b**: Цвета ANSI в выводе и тонкие полосы прокрутки. Принят (код `4802f4c`, Vitest 680 passed, 0 failed (`RUN-2016`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2017` TASK DONE).
+27. **Шаг 2.6**: Итоговая полировка и сборка/релиз.
