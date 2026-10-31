@@ -168,3 +168,43 @@ describe('App.css: компактные карточки шагов в лент�
     }
   });
 });
+
+describe('App.css: вкладки инспектора (2.4-B2a)', () => {
+  const body = (sel: string): string =>
+    [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+      .filter((b) => b[1].split(',').map((x) => x.trim()).includes(sel))
+      .map((b) => b[2])
+      .join(';');
+  it('.inspector-tabs: flex с переносом (узкая панель), нижняя граница из токена', () => {
+    const r = body('.inspector-tabs');
+    expect(r).toMatch(/display\s*:\s*flex/);
+    expect(r).toMatch(/flex-wrap\s*:\s*wrap/);
+    expect(r).toMatch(/border-bottom[^;]*var\(--aoi-border\)/);
+  });
+  it('.inspector-tab: курсор-рука, прозрачный фон, без своей рамки сбоку, приглушённый цвет (перекрывает общее правило кнопок)', () => {
+    const r = body('.inspector-tab');
+    expect(r).toMatch(/cursor\s*:\s*pointer/);
+    expect(r).toMatch(/background(?:-color)?\s*:\s*transparent/);
+    expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text-muted\)/);
+    expect(r).toMatch(/border\s*:\s*none/);
+  });
+  it('выбранная вкладка: основной цвет текста и акцентная линия снизу', () => {
+    const r = body('.inspector-tab[aria-selected="true"]');
+    expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text\)/);
+    expect(r).toMatch(/border-bottom-color\s*:\s*var\(--aoi-accent\)/);
+  });
+  it('невыбранная вкладка имеет прозрачную линию снизу (высота не прыгает при выборе)', () => {
+    expect(body('.inspector-tab')).toMatch(/border-bottom\s*:\s*2px\s+solid\s+transparent/);
+  });
+  it('.inspector-pre: перенос строк, перенос длинных слов, моноширинный шрифт', () => {
+    const r = body('.inspector-pre');
+    expect(r).toMatch(/white-space\s*:\s*pre-wrap/);
+    expect(r).toMatch(/overflow-wrap\s*:\s*anywhere/);
+    expect(r).toMatch(/font-family\s*:[^;]*(?:monospace|Consolas)/i);
+  });
+  it('контраст: приглушённый текст вкладок на фоне панели ≥ 4.5 в обеих темах', () => {
+    for (const name of ['dark', 'light'] as const) {
+      expect(contrastRatio(THEMES[name].textMuted, THEMES[name].bgPanel), name).toBeGreaterThanOrEqual(4.5);
+    }
+  });
+});

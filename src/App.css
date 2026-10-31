@@ -191,3 +191,38 @@ aside {
   outline-offset: -2px;
 }
 
+.inspector-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 8px;
+  border-bottom: 1px solid var(--aoi-border);
+}
+
+.inspector-tab {
+  padding: 4px 10px;
+  border: none;
+  border-bottom: 2px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  color: var(--aoi-text-muted);
+  cursor: pointer;
+}
+
+.inspector-tab[aria-selected="true"] {
+  color: var(--aoi-text);
+  border-bottom-color: var(--aoi-accent);
+}
+
+.inspector-tab:hover {
+  color: var(--aoi-text);
+}
+
+.inspector-pre {
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 12px;
+}
+
