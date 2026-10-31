@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-30.
+> **Дата обновления:** 2026-10-31.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -342,8 +342,19 @@
   - Счётчики тестов на коммите `ca4329b`: Vitest 587 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1945`, `RUN-1970`); `npm run typecheck` exit 0 (`RUN-1943`); `npm run build` exit 0 (`RUN-1944`).
   - Мутационный аудит на коммите `ca4329b`: 7 мутаций KILLED (`MUT-001`, `MUT-003`–`MUT-008`).
   - Приёмка `verify_task`: `RUN-1971` (`TASK DONE`, роли не разделены).
+- **Шаг 2.4-B2a**: Вкладки в инспекторе шага — Обзор, Размышления, Вызовы, Результат (`src/components/inspector/StepInspector.tsx`, `src/App.css`, `src/components/inspector/StepInspector.tabs.test.tsx`, `tests/app_css.test.ts`):
+  - **Статус:** шаг 2.4-B2a принят (код `7fc4379`, verify_task `RUN-1994` TASK DONE).
+  - В `src/components/inspector/StepInspector.tsx`: экспортированы `RESULT_VIEW_LIMIT = 100000`, тип `InspectorTab = 'overview' | 'thoughts' | 'calls' | 'result'`, массив `INSPECTOR_TABS` (`overview` «Обзор», `thoughts` «Размышления», `calls` «Вызовы», `result` «Результат») и компонент `StepInspector`.
+  - Сохранена активная вкладка в `useState<InspectorTab>('overview')` при смене шага и при снятии/повторном выборе шага; реализована ARIA-разметка вкладок (`role="tablist"` с `aria-label="Разделы шага"`, кнопки `role="tab"` с roving `tabIndex`, `aria-selected`, `aria-controls`, панель `role="tabpanel"` с `aria-labelledby`, в DOM монтируется только активная панель) и клавиатурная навигация (`ArrowRight`/`ArrowLeft` по кругу, `Home`/`End` с переводом фокуса и `preventDefault`).
+  - Содержимое вкладок: «Обзор» (`<StepCard key={step.idx} step={step} />`), «Размышления» (`<pre className="inspector-pre" aria-label="Размышления модели">` без `trim()` текста или `<p>Размышлений нет</p>` при `null`/пробельной строке), «Вызовы» (секции `aria-label="Вызов инструмента"` с `h4`, `call_id` и `<dl>` с `formatArgument` в `<pre className="inspector-pre">` либо «Без аргументов» / «Вызовов нет»), «Результат» (секция `aria-label="Результат вызова"` с `h4`, `call_id`, `statusLabel`, `exit_code` включая `0`, `file_range`, `stripAnsi(tool_result.text)`, усечением до `RESULT_VIEW_LIMIT = 100000` символов по тексту без ANSI-кодов и пометкой `Показано 100000 из N символов`, либо «Вывод пуст» / «Результата нет»).
+  - В `src/App.css`: добавлены правила `.inspector-tabs`, `.inspector-tab`, `.inspector-tab[aria-selected="true"]`, `.inspector-tab:hover`, `.inspector-pre` строго на CSS-токенах темы.
+  - Тесты верификатора: `src/components/inspector/StepInspector.tabs.test.tsx` (33), `tests/app_css.test.ts` (36) — SHA-256 сверены до и после реализации; `StepInspector.test.tsx` (9) и `App.inspector.test.tsx` (3) зелёные.
+  - Измерения в настоящем Chromium (окно 1280×830, реальная сессия `7363ff4a`, шаги 1, 12, 23) при ширинах правой панели 360px и 240px подтвердили отображение вкладок в 2 строки с неизменной высотой `.inspector-tabs` = 55px на всех 4 вкладках, отсутствие горизонтальной прокрутки правой панели (`scrollWidth == clientWidth`), перенос длинных строк в `pre.inspector-pre` (`scrollWidth == clientWidth`) и отсутствие прокрутки центральной секции (`.layout > section`: `scrollHeight == clientHeight == 705`).
+  - Счётчики тестов на коммите `7fc4379`: Vitest 626 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-1993`); `npx tsc --noEmit` exit 0 (`RUN-1976`); `npm run build` exit 0 (`RUN-1977`).
+  - Мутационный аудит на коммите `7fc4379`: 5 мутаций `MUT-001`–`MUT-005` — все `KILLED` (`StepInspector.tsx`: `MUT-001`–`MUT-004`; `App.css`: `MUT-005`).
+  - Приёмка `verify_task`: `RUN-1994` (`TASK DONE`, роли не разделены).
 #### В процессе:
-- *Шаг 2.4-B2: вкладки в инспекторе.*
+- *Шаг 2.4-B2b: цвета ANSI в выводе и тонкие полосы прокрутки.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -386,4 +397,5 @@
 22. **Шаг 2.5-B**: Раскладка из трёх панелей, схлопывание, ручки ширины, горячие клавиши, переключатель темы, статус-бар, CSS на токенах (`src/components/shell/format.ts`, `src/components/shell/ResizeHandle.tsx`, `src/theme/useThemeEffect.ts`, `src/App.tsx`, `src/App.css`). Доработка CSS: закрепление шапки и статус-бара (`flex: 0 0 auto`), `height: 100vh` и `overflow: hidden` в `.container`, тесты `tests/app_css.test.ts`. Принят верификатором (код 12bb2fe, evidence 2cfbe9b; verify_task RUN-1916 TASK DONE).
 23. **Шаг 2.5-C**: Устранение лишней прокрутки центральной панели (лента шагов заполняет остаток высоты, `src/App.css`, `src/components/stream/StepStream.tsx`). Код `07bb972`, Vitest 542 passed, 0 failed, мутации `MUT-001` и `MUT-002` KILLED, `verify_task` `RUN-1941` TASK DONE.
 24. **Шаг 2.4-B1**: Компактные карточки шагов фиксированной высоты, выбор шага, инспектор справа (`StepRow.tsx`, `StepStream.tsx`, `StepInspector.tsx`, `useSessionStore.ts`, `App.tsx`, `App.css`). Принят верификатором (код `ca4329b`, Vitest 587 passed, 0 failed, 7 мутаций KILLED, `verify_task` `RUN-1971` TASK DONE).
-25. **Шаг 2.4-B2**: Вкладки в инспекторе шага (детали, аргументы, результат, терминал).
+25. **Шаг 2.4-B2a**: Вкладки в инспекторе шага — Обзор, Размышления, Вызовы, Результат (`StepInspector.tsx`, `App.css`, `StepInspector.tabs.test.tsx`, `tests/app_css.test.ts`). Принят (код `7fc4379`, Vitest 626 passed, 0 failed (`RUN-1993`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-1994` TASK DONE).
+26. **Шаг 2.4-B2b**: Цвета ANSI в выводе и тонкие полосы прокрутки.

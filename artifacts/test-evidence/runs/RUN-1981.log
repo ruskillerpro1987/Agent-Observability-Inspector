@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 634ms
+
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  10:51:48
+   Duration  2.29s (transform 107ms, setup 0ms, collect 292ms, tests 634ms, environment 931ms, prepare 120ms)
+
