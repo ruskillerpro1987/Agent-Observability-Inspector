@@ -194,13 +194,13 @@ aside {
 .inspector-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 2px;
   margin-bottom: 8px;
   border-bottom: 1px solid var(--aoi-border);
 }
 
 .inspector-tab {
-  padding: 4px 10px;
+  padding: 4px 8px;
   border: none;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -224,5 +224,18 @@ aside {
   overflow-wrap: anywhere;
   font-family: ui-monospace, Consolas, monospace;
   font-size: 12px;
+}
+
+.inspector-terminal {
+  padding: 8px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 4px;
+  background: var(--aoi-bg);
+  color: var(--aoi-text);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--aoi-border) transparent;
 }
 

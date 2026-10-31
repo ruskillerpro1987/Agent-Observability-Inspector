@@ -4,6 +4,7 @@ import type { DecodedStep } from '../../types/domain';
 import { StepCard, statusLabel } from '../stream/StepCard';
 import { formatArgument } from '../stream/stepFormat';
 import { stripAnsi } from './ansi';
+import { AnsiText } from './AnsiText';
 
 export const RESULT_VIEW_LIMIT = 100000;
 
@@ -74,7 +75,6 @@ function renderPanelContent(step: DecodedStep, tab: InspectorTab): React.JSX.Ele
       const res = step.tool_result;
       const cleanText = stripAnsi(res.text);
       const truncated = cleanText.length > RESULT_VIEW_LIMIT;
-      const shownText = truncated ? cleanText.slice(0, RESULT_VIEW_LIMIT) : cleanText;
       return (
         <section aria-label="Результат вызова">
           <h4>{res.tool_name}</h4>
@@ -93,8 +93,8 @@ function renderPanelContent(step: DecodedStep, tab: InspectorTab): React.JSX.Ele
             <p>Вывод пуст</p>
           ) : (
             <>
-              <pre className="inspector-pre" aria-label="Вывод">
-                {shownText}
+              <pre className="inspector-pre inspector-terminal" aria-label="Вывод">
+                <AnsiText text={res.text} limit={RESULT_VIEW_LIMIT} />
               </pre>
               {truncated && (
                 <p>

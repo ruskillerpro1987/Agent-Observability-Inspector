@@ -208,3 +208,43 @@ describe('App.css: вкладки инспектора (2.4-B2a)', () => {
     }
   });
 });
+
+describe('App.css: цветной терминал, вкладки в одну строку, тонкие полосы прокрутки (2.4-B2b)', () => {
+  const body = (sel: string): string =>
+    [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
+      .filter((b) => b[1].split(',').map((x) => x.trim()).includes(sel))
+      .map((b) => b[2])
+      .join(';');
+  it('вкладки компактнее: горизонтальный отступ не больше 8px, зазор не больше 4px (4 вкладки помещаются в 327px панели 360px)', () => {
+    const pad = /padding\s*:\s*(\d+)px\s+(\d+)px/.exec(body('.inspector-tab'));
+    expect(pad).not.toBeNull();
+    expect(Number(pad![2])).toBeLessThanOrEqual(8);
+    const gap = /gap\s*:\s*(\d+)px/.exec(body('.inspector-tabs'));
+    expect(gap).not.toBeNull();
+    expect(Number(gap![1])).toBeLessThanOrEqual(4);
+  });
+  it('.inspector-terminal: фон страницы (токен bg), рамка и скругление, цвет текста из токенов, внутренний отступ', () => {
+    const r = body('.inspector-terminal');
+    expect(r).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg\)/);
+    expect(r).toMatch(/border[^;]*var\(--aoi-border\)/);
+    expect(r).toMatch(/border-radius\s*:\s*\d+px/);
+    expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text\)/);
+    expect(r).toMatch(/(?:^|[;\s])padding\s*:\s*\d+px/);
+  });
+  it('цвет текста терминала по умолчанию читаем на его фоне (≥ 7) в обеих темах', () => {
+    for (const name of ['dark', 'light'] as const) {
+      expect(contrastRatio(THEMES[name].text, THEMES[name].bg), name).toBeGreaterThanOrEqual(7);
+    }
+  });
+  it('тонкие полосы прокрутки: для всех элементов scrollbar-width: thin и scrollbar-color из токенов', () => {
+    const r = body('*');
+    expect(r).toMatch(/scrollbar-width\s*:\s*thin/);
+    expect(r).toMatch(/scrollbar-color\s*:\s*var\(--aoi-[a-z-]+\)\s+(?:transparent|var\(--aoi-[a-z-]+\))/);
+  });
+  it('ползунок (токен border) заметен на фоне панели и страницы: контраст не ниже 1.3 в обеих темах', () => {
+    for (const name of ['dark', 'light'] as const) {
+      expect(contrastRatio(THEMES[name].border, THEMES[name].bgPanel), `${name} panel`).toBeGreaterThanOrEqual(1.3);
+      expect(contrastRatio(THEMES[name].border, THEMES[name].bg), `${name} bg`).toBeGreaterThanOrEqual(1.3);
+    }
+  });
+});
