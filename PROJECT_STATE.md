@@ -369,6 +369,13 @@
   - Счётчики тестов на коммите `4802f4c`: Vitest 680 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2016`); `npm run typecheck` exit 0 (`RUN-1998`); `npm run build` exit 0 (`RUN-1999`).
   - Мутационный аудит на коммите `4802f4c`: 5 мутаций `MUT-001`–`MUT-005` — все `KILLED` (`ansiColors.ts`: `MUT-001`, `useResolvedTheme.ts`: `MUT-002`, `AnsiText.tsx`: `MUT-003`, `StepInspector.tsx`: `MUT-004`, `App.css`: `MUT-005`).
   - Приёмка `verify_task`: `RUN-2017` (`TASK DONE`, роли не разделены).
+- **Шаг 2.7**: Правила поиска проблем в сессии (`src/analysis/findings.ts`, `src/analysis/findings.test.ts`):
+  - **Статус:** Шаг 2.7 принят; следующий шаг 2.8: список проблем в интерфейсе, метки в ленте, JSON для агента (код `636a0c1`, verify_task `RUN-2052` TASK DONE).
+  - В `src/analysis/findings.ts`: экспортированы типы `Severity`, `FindingKind`, интерфейс `Finding`, константы `STATUS_ERROR = 7`, `STATUS_CANCELLED = 6`, `DETAIL_MAX = 200`, `LOOP_MIN_REPEATS = 3`, `LOOP_MAX_PERIOD = 3`, чистая функция `findIssues`, сводки `worstSeverityByStep` и `countBySeverity`.
+  - Детекция ошибок: статус 7 (`step_error`, 'error'), статус 6 (`step_cancelled`, 'warning'), exit_code != null && != 0 (`command_failed`, 'warning'), циклы вызовов с каноническим JSON аргументов (`repeated_calls`, 'warning'), вызовы без результатов по call_id (`call_without_result`, 'info'), отсутствие final_response у всех шагов (`no_final_response`, 'warning').
+  - Тесты: 55 тестов в `src/analysis/findings.test.ts`. Счётчики тестов на коммите `636a0c1`: Vitest 735 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2036`); `npm run typecheck` exit 0 (`RUN-2018`); `npm run build` exit 0 (`RUN-2020`).
+  - Мутационный аудит на коммите `636a0c1`: 5 мутаций `MUT-006`–`MUT-010` — все `KILLED` (`STATUS_ERROR = 6`, `LOOP_MIN_REPEATS = 2`, убрать stripAnsi, убрать сортировку по idx, `len >= bestLen`).
+  - Приёмка: `node scripts/evidence.mjs --label "TASK verify" -- "node scripts/verify_task.mjs --base 544e7b7 --solo"` (`RUN-2052`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Шаг 2.6: итоговая полировка и сборка/релиз.*
 #### Отложено (Технический долг):
@@ -415,4 +422,5 @@
 24. **Шаг 2.4-B1**: Компактные карточки шагов фиксированной высоты, выбор шага, инспектор справа (`StepRow.tsx`, `StepStream.tsx`, `StepInspector.tsx`, `useSessionStore.ts`, `App.tsx`, `App.css`). Принят верификатором (код `ca4329b`, Vitest 587 passed, 0 failed, 7 мутаций KILLED, `verify_task` `RUN-1971` TASK DONE).
 25. **Шаг 2.4-B2a**: Вкладки в инспекторе шага — Обзор, Размышления, Вызовы, Результат (`StepInspector.tsx`, `App.css`, `StepInspector.tabs.test.tsx`, `tests/app_css.test.ts`). Принят (код `7fc4379`, Vitest 626 passed, 0 failed (`RUN-1993`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-1994` TASK DONE).
 26. **Шаг 2.4-B2b**: Цвета ANSI в выводе и тонкие полосы прокрутки. Принят (код `4802f4c`, Vitest 680 passed, 0 failed (`RUN-2016`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2017` TASK DONE).
-27. **Шаг 2.6**: Итоговая полировка и сборка/релиз.
+27. **Шаг 2.7**: Правила поиска проблем в сессии (`src/analysis/findings.ts`, `src/analysis/findings.test.ts`). Шаг 2.7 принят; следующий шаг 2.8: список проблем в интерфейсе, метки в ленте, JSON для агента. Принят (код `636a0c1`, Vitest 735 passed, 0 failed (`RUN-2036`), 5 мутаций `MUT-006`–`MUT-010` KILLED, `verify_task` `RUN-2052` TASK DONE).
+28. **Шаг 2.8**: Список проблем в интерфейсе, метки в ленте, JSON для агента.

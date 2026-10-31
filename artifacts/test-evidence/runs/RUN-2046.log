@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/findings.test.ts (55 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  55 passed (55)
+   Start at  21:41:22
+   Duration  456ms (transform 70ms, setup 0ms, collect 93ms, tests 16ms, environment 0ms, prepare 118ms)
+
