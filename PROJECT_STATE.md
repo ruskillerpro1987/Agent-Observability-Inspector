@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-10-31.
+> **Дата обновления:** 2026-11-01.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -376,8 +376,15 @@
   - Тесты: 55 тестов в `src/analysis/findings.test.ts`. Счётчики тестов на коммите `636a0c1`: Vitest 735 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2036`); `npm run typecheck` exit 0 (`RUN-2018`); `npm run build` exit 0 (`RUN-2020`).
   - Мутационный аудит на коммите `636a0c1`: 5 мутаций `MUT-006`–`MUT-010` — все `KILLED` (`STATUS_ERROR = 6`, `LOOP_MIN_REPEATS = 2`, убрать stripAnsi, убрать сортировку по idx, `len >= bestLen`).
   - Приёмка: `node scripts/evidence.mjs --label "TASK verify" -- "node scripts/verify_task.mjs --base 544e7b7 --solo"` (`RUN-2052`, `TASK DONE`, роли не разделены).
+- **Шаг 2.8**: Пакет аудита сессии — пути, обращения к файлам, команды, нарушения, прогоны тестов, коммиты, сверка заявлений и обязательные действия (`src/analysis/paths.ts`, `src/analysis/audit.ts`, `src/analysis/paths.test.ts`, `src/analysis/audit.test.ts`):
+  - **Статус:** Шаг 2.8 принят; следующий шаг 2.9: страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего (код `77d48ec`, verify_task `RUN-2086` TASK DONE).
+  - В `src/analysis/paths.ts`: чистая строковая логика без `node:path` — `normalizePath`, `pathKey`, `isInside`, `relativeTo`, `matchesGlob`.
+  - В `src/analysis/audit.ts`: константа `DEFAULT_PROTECTED`, функции `extractFileAccesses`, `extractCommands`, `parseTestSummary`, `buildAuditPacket` (сводки `filesRead`/`filesWritten`, `outside`, нарушения `outside_access`/`protected_write`/правила команд с учётом `allowedOutside` и `allow`, извлечение `testRuns` и `commits`, сверка `claims` `test_count`/`commit_hash`/`no_outside`, проверка `requiredActions`, объединение с `findIssues`, подсчёт `counts` и `verdict`).
+  - Тесты верификатора: `src/analysis/paths.test.ts` (88 тестов), `src/analysis/audit.test.ts` (170 тестов) — SHA-256 проверены. Счётчики тестов на коммите `77d48ec`: Vitest 993 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2085`); `npx tsc --noEmit` exit 0 (`RUN-2062`); `npm run build` exit 0 (`RUN-2063`).
+  - Мутационный аудит на коммите `77d48ec`: 7 мутаций `MUT-003`–`MUT-009` — все `KILLED` (`audit.ts`: `MUT-003`–`MUT-008`; `paths.ts`: `MUT-009`).
+  - Приёмка: `node scripts/evidence.mjs --label "2.8 verify_task" -- "node scripts/verify_task.mjs --base 2662a71 --solo"` (`RUN-2086`, `TASK DONE`, роли не разделены).
 #### В процессе:
-- *Шаг 2.6: итоговая полировка и сборка/релиз.*
+- *Шаг 2.9: страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -423,4 +430,5 @@
 25. **Шаг 2.4-B2a**: Вкладки в инспекторе шага — Обзор, Размышления, Вызовы, Результат (`StepInspector.tsx`, `App.css`, `StepInspector.tabs.test.tsx`, `tests/app_css.test.ts`). Принят (код `7fc4379`, Vitest 626 passed, 0 failed (`RUN-1993`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-1994` TASK DONE).
 26. **Шаг 2.4-B2b**: Цвета ANSI в выводе и тонкие полосы прокрутки. Принят (код `4802f4c`, Vitest 680 passed, 0 failed (`RUN-2016`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2017` TASK DONE).
 27. **Шаг 2.7**: Правила поиска проблем в сессии (`src/analysis/findings.ts`, `src/analysis/findings.test.ts`). Шаг 2.7 принят; следующий шаг 2.8: список проблем в интерфейсе, метки в ленте, JSON для агента. Принят (код `636a0c1`, Vitest 735 passed, 0 failed (`RUN-2036`), 5 мутаций `MUT-006`–`MUT-010` KILLED, `verify_task` `RUN-2052` TASK DONE).
-28. **Шаг 2.8**: Список проблем в интерфейсе, метки в ленте, JSON для агента.
+28. **Шаг 2.8**: Пакет аудита сессии (`src/analysis/paths.ts`, `src/analysis/audit.ts`, `src/analysis/paths.test.ts`, `src/analysis/audit.test.ts`). Шаг 2.8 принят; следующий шаг 2.9: страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего. Принят (код `77d48ec`, Vitest 993 passed, 0 failed (`RUN-2085`), 7 мутаций `MUT-003`–`MUT-009` KILLED, `verify_task` `RUN-2086` TASK DONE).
+29. **Шаг 2.9**: Страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего.

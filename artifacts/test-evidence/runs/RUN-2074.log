@@ -1,0 +1,142 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+················································xx································································x··································x················x···
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V4: allowedOutside гасит нарушение по началу пути (запись и регистр не важны), соседнюю папку — нет
+AssertionError: expected [ [ 'a', 'outside_access' ], …(2) ] to deeply equal [ [ 'b', 'outside_access' ] ]
+
+- Expected
++ Received
+
+  [
+    [
++     "a",
++     "outside_access",
++   ],
++   [
+      "b",
++     "outside_access",
++   ],
++   [
++     "c",
+      "outside_access",
+    ],
+  ]
+
+ ❯ src/analysis/audit.test.ts:320:46
+    318|       c,
+    319|     );
+    320|     expect(r.map((x) => [x.callId, x.rule])).toEqual([['b', 'outside_a…
+       |                                              ^
+    321|   });
+    322| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V4b: разрешён целый диск
+AssertionError: expected [ 'a', 'b' ] to deeply equal [ 'b' ]
+
+- Expected
++ Received
+
+  [
++   "a",
+    "b",
+  ]
+
+ ❯ src/analysis/audit.test.ts:325:36
+    323|   it('V4b: разрешён целый диск', () => {
+    324|     const r = v([tool(1, 'a', 'read_file', { Path: 'C:\\x\\a.txt' }), …
+    325|     expect(r.map((x) => x.callId)).toEqual(['b']);
+       |                                    ^
+    326|   });
+    327| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/analysis/audit.test.ts > сводки по файлам > F3: allowedOutside убирает из outside, но не из filesRead
+AssertionError: expected [ { stepIdx: 1, callId: 'a', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "a",
++     "inside": false,
++     "kind": "read",
++     "path": "c:/ok/x.txt",
++     "rawPath": "C:\\ok\\x.txt",
++     "stepIdx": 1,
++     "tool": "read_file",
++   },
++ ]
+
+ ❯ src/analysis/audit.test.ts:501:23
+    499|   it('F3: allowedOutside убирает из outside, но не из filesRead', () =…
+    500|     const p = buildAuditPacket([tool(1, 'a', 'read_file', { Path: 'C:\…
+    501|     expect(p.outside).toEqual([]);
+       |                       ^
+    502|     expect(p.filesRead.map((f) => f.path)).toEqual(['c:/ok/x.txt']);
+    503|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/analysis/audit.test.ts > сверка заявленного с фактическим > CL11: разрешённые (allowedOutside) обращения заявлению не противоречат
+AssertionError: expected [ 'contradicted' ] to deeply equal [ 'confirmed' ]
+
+- Expected
++ Received
+
+  [
+-   "confirmed",
++   "contradicted",
+  ]
+
+ ❯ src/analysis/audit.test.ts:669:114
+    667|   it('CL11: разрешённые (allowedOutside) обращения заявлению не против…
+    668|     const steps = [tool(1, 'a', 'read_file', { Path: 'C:\\ok\\a.txt' }…
+    669|     expect(claimsOf(steps, 'Вне репозитория: ничего', cfg({ allowedOut…
+       |                                                                                                                  ^
+    670|   });
+    671| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/analysis/audit.test.ts > реальная сессия 7363ff4a (золотой набор) > G4: allowedOutside для brain убирает запись артефакта, чтение навыка остаётся
+AssertionError: expected [ [ 1, 'warning' ], [ 12, 'error' ] ] to deeply equal [ [ 1, 'warning' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      1,
+      "warning",
+    ],
++   [
++     12,
++     "error",
++   ],
+  ]
+
+ ❯ src/analysis/audit.test.ts:810:62
+    808|   it('G4: allowedOutside для brain убирает запись артефакта, чтение на…
+    809|     const q = buildAuditPacket(REAL, cfg({ allowedOutside: ['C:\\Users…
+    810|     expect(q.violations.map((v) => [v.stepIdx, v.severity])).toEqual([…
+       |                                                              ^
+    811|     expect(q.verdict).toBe('warnings');
+    812|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 165 passed (170)
+   Start at  05:10:31
+   Duration  583ms (transform 108ms, setup 0ms, collect 138ms, tests 43ms, environment 0ms, prepare 148ms)
+

@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/audit.test.ts (170 tests) 31ms
+
+ Test Files  1 passed (1)
+      Tests  170 passed (170)
+   Start at  05:07:22
+   Duration  535ms (transform 110ms, setup 0ms, collect 144ms, tests 31ms, environment 0ms, prepare 113ms)
+

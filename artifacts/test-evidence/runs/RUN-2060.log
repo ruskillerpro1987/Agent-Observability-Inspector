@@ -1,0 +1,63 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+································xx········································································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit.test.ts > extractFileAccesses > A10: адреса сайтов, git-ревизии и обычные команды не дают путей
+AssertionError: expected [ { stepIdx: 1, callId: 'a', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "a",
++     "inside": false,
++     "kind": "command_path",
++     "path": "s:/example.com/a/b",
++     "rawPath": "s://example.com/a/b",
++     "stepIdx": 1,
++     "tool": "run_command",
++   },
++ ]
+
+ ❯ src/analysis/audit.test.ts:209:15
+    207|       cfg(),
+    208|     );
+    209|     expect(r).toEqual([]);
+       |               ^
+    210|   });
+    211| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/audit.test.ts > extractFileAccesses > A10b: file:/// внутри команды распознаётся как диск
+AssertionError: expected [ 'e:/c:/Windows/x.txt' ] to deeply equal [ 'c:/Windows/x.txt' ]
+
+- Expected
++ Received
+
+  [
+-   "c:/Windows/x.txt",
++   "e:/c:/Windows/x.txt",
+  ]
+
+ ❯ src/analysis/audit.test.ts:214:34
+    212|   it('A10b: file:/// внутри команды распознаётся как диск', () => {
+    213|     const r = extractFileAccesses([cmd(1, 'a', 'start file:///c:/Windo…
+    214|     expect(r.map((a) => a.path)).toEqual(['c:/Windows/x.txt']);
+       |                                  ^
+    215|   });
+    216| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 168 passed (170)
+   Start at  05:08:08
+   Duration  551ms (transform 106ms, setup 0ms, collect 137ms, tests 40ms, environment 0ms, prepare 146ms)
+

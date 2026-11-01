@@ -1,0 +1,10 @@
+Задача 2662a71..77d48ec · последний коммит с кодом 77d48ec · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2085 на 77d48ec: 993 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2085 на 77d48ec: 993 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-003, MUT-004, MUT-005, MUT-006, MUT-007, MUT-008 KILLED на 77d48ec
+✔ Мутации [src/analysis/paths.ts]: MUT-009 KILLED на 77d48ec
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 33
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
