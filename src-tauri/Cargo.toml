@@ -3,6 +3,7 @@ name = "antigravity-inspector"
 version = "0.1.0"
 description = "Agent Observability Inspector (Pure Antigravity)"
 edition = "2021"
+default-run = "antigravity-inspector"
 
 [lib]
 name = "antigravity_inspector_lib"

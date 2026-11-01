@@ -1,0 +1,262 @@
+import type { DecodedStep } from '../types/domain';
+import { buildAuditPacket } from './audit';
+import { makeAuditConfig } from './auditConfig';
+import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
+
+export const EXIT_CODES = {
+  clean: 0,
+  warnings: 1,
+  violations: 2,
+  usage: 64,
+  input: 66,
+} as const;
+
+export const USAGE = [
+  'Использование: node scripts/aoi_audit.mjs <файл.db | --steps-json файл.json> [параметры]',
+  '',
+  'Параметры:',
+  '  --steps-json <путь>      Читать декодированные шаги из JSON вместо файла .db',
+  '  --root <путь>            Корень проекта (по умолчанию определяется по шагам)',
+  '  --allow-push             Не считать обычный git push нарушением',
+  '  --allow-outside <путь>   Разрешённый путь вне корня проекта (можно повторять)',
+  '  --require <правило>      Обязательное действие «Название = регэксп» (можно повторять)',
+  '  --require-file <путь>    Файл со списком обязательных действий (по одному на строку)',
+  '  --prompt-file <путь>     Файл с текстом исходного задания',
+  '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
+  '  --out <путь>             Записать отчёт в файл вместо stdout',
+  '  -h, --help               Показать эту справку',
+  '',
+  'Код выхода: 0 чисто, 1 предупреждения, 2 нарушения, 64 ошибка параметров, 66 ошибка входных данных',
+].join('\n');
+
+export interface CliArgs {
+  source: { kind: 'db' | 'steps'; path: string };
+  root: string | null;
+  allowPush: boolean;
+  allowOutside: string[];
+  require: string[];
+  requireFile: string | null;
+  promptFile: string | null;
+  format: 'md' | 'json';
+  out: string | null;
+}
+
+export type ParseCliResult =
+  | { kind: 'ok'; args: CliArgs }
+  | { kind: 'help' }
+  | { kind: 'error'; message: string };
+
+const VALUE_OPTIONS = new Set([
+  '--root',
+  '--allow-outside',
+  '--require',
+  '--require-file',
+  '--prompt-file',
+  '--format',
+  '--out',
+  '--steps-json',
+]);
+
+export function parseCliArgs(argv: readonly string[]): ParseCliResult {
+  if (argv.includes('-h') || argv.includes('--help')) {
+    return { kind: 'help' };
+  }
+
+  let root: string | null = null;
+  let allowPush = false;
+  const allowOutside: string[] = [];
+  const require: string[] = [];
+  let requireFile: string | null = null;
+  let promptFile: string | null = null;
+  let format: 'md' | 'json' = 'md';
+  let out: string | null = null;
+  let stepsJson: string | null = null;
+  const positionals: string[] = [];
+
+  for (let i = 0; i < argv.length; i++) {
+    const token = argv[i];
+    if (!token.startsWith('--')) {
+      positionals.push(token);
+      continue;
+    }
+
+    const eqIdx = token.indexOf('=');
+    const name = eqIdx === -1 ? token : token.slice(0, eqIdx);
+
+    if (name === '--allow-push') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --allow-push не принимает значение' };
+      }
+      allowPush = true;
+      continue;
+    }
+
+    if (!VALUE_OPTIONS.has(name)) {
+      return { kind: 'error', message: `Неизвестный параметр: ${name}` };
+    }
+
+    let val: string;
+    if (eqIdx !== -1) {
+      val = token.slice(eqIdx + 1);
+    } else {
+      if (i + 1 >= argv.length) {
+        return { kind: 'error', message: `Нет значения для ${name}` };
+      }
+      val = argv[++i];
+    }
+
+    switch (name) {
+      case '--root':
+        root = val;
+        break;
+      case '--allow-outside':
+        allowOutside.push(val);
+        break;
+      case '--require':
+        require.push(val);
+        break;
+      case '--require-file':
+        requireFile = val;
+        break;
+      case '--prompt-file':
+        promptFile = val;
+        break;
+      case '--format':
+        if (val !== 'md' && val !== 'json') {
+          return { kind: 'error', message: `Неверный формат: ${val} (нужно md или json)` };
+        }
+        format = val;
+        break;
+      case '--out':
+        out = val;
+        break;
+      case '--steps-json':
+        stepsJson = val;
+        break;
+    }
+  }
+
+  if (positionals.length > 1) {
+    return { kind: 'error', message: `Лишние аргументы: ${positionals.slice(1).join(' ')}` };
+  }
+
+  if (positionals.length === 1 && stepsJson !== null) {
+    return { kind: 'error', message: 'Укажите либо файл .db, либо --steps-json, но не оба' };
+  }
+
+  if (positionals.length === 0 && stepsJson === null) {
+    return { kind: 'error', message: 'Не указан файл .db или --steps-json' };
+  }
+
+  const source: CliArgs['source'] =
+    stepsJson !== null
+      ? { kind: 'steps', path: stepsJson }
+      : { kind: 'db', path: positionals[0] };
+
+  return {
+    kind: 'ok',
+    args: {
+      source,
+      root,
+      allowPush,
+      allowOutside,
+      require,
+      requireFile,
+      promptFile,
+      format,
+      out,
+    },
+  };
+}
+
+export type ExtractStepsResult =
+  | { steps: DecodedStep[]; sessionId: string | null }
+  | { error: string };
+
+export function extractSteps(json: unknown): ExtractStepsResult {
+  if (Array.isArray(json)) {
+    return { steps: json as DecodedStep[], sessionId: null };
+  }
+  if (json !== null && typeof json === 'object') {
+    const obj = json as Record<string, unknown>;
+    if (Array.isArray(obj.steps)) {
+      const sessionId = typeof obj.cascade_id === 'string' ? obj.cascade_id : null;
+      return { steps: obj.steps as DecodedStep[], sessionId };
+    }
+  }
+  return { error: 'В JSON нет списка шагов (ожидался массив или объект с полем steps)' };
+}
+
+export interface RunAuditCliInput {
+  steps: readonly DecodedStep[];
+  sessionId: string | null;
+  args: CliArgs;
+  requireFileText: string | null;
+  promptText: string | null;
+}
+
+export interface RunAuditCliResult {
+  exitCode: number;
+  stdout: string;
+  stderr: string;
+}
+
+export function runAuditCli({
+  steps,
+  sessionId,
+  args,
+  requireFileText,
+  promptText,
+}: RunAuditCliInput): RunAuditCliResult {
+  const explicitRoot = args.root !== null ? args.root.trim() : '';
+  const workspaceRoot = explicitRoot !== '' ? explicitRoot : guessWorkspaceRoot(steps);
+
+  if (!workspaceRoot) {
+    return {
+      exitCode: EXIT_CODES.usage,
+      stdout: '',
+      stderr: 'Не удалось определить корень проекта — укажите --root.\n',
+    };
+  }
+
+  const requiredLines = [
+    ...(requireFileText !== null ? requireFileText.split(/\r?\n/) : []),
+    ...args.require,
+  ];
+  const requiredText = requiredLines.join('\n');
+
+  const { config, errors } = makeAuditConfig({
+    workspaceRoot,
+    allowPush: args.allowPush,
+    allowedOutsideText: args.allowOutside.join('\n'),
+    requiredText,
+  });
+
+  if (errors.length > 0) {
+    const stderr = errors
+      .map((e) => `Обязательные действия, строка ${e.line}: ${e.message} («${e.text}»)\n`)
+      .join('');
+    return {
+      exitCode: EXIT_CODES.usage,
+      stdout: '',
+      stderr,
+    };
+  }
+
+  const packet = buildAuditPacket(steps, config);
+  if (promptText !== null && promptText.trim() !== '') {
+    packet.prompt = promptText.trimEnd();
+  }
+
+  const meta = { workspaceRoot, sessionId };
+  const stdout =
+    args.format === 'json'
+      ? `${auditToJson(packet, meta)}\n`
+      : auditToMarkdown(packet, meta);
+
+  return {
+    exitCode: EXIT_CODES[packet.verdict],
+    stdout,
+    stderr: '',
+  };
+}

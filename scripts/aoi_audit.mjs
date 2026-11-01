@@ -1,0 +1,181 @@
+#!/usr/bin/env node
+import { spawnSync } from 'node:child_process';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { registerHooks } from 'node:module';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath, pathToFileURL } from 'node:url';
+
+registerHooks({
+  resolve(specifier, context, nextResolve) {
+    if (
+      (specifier.startsWith('./') || specifier.startsWith('../')) &&
+      context.parentURL &&
+      !specifier.endsWith('.ts') &&
+      !specifier.endsWith('.js') &&
+      !specifier.endsWith('.mjs')
+    ) {
+      const parentPath = fileURLToPath(context.parentURL);
+      const candidate = resolve(dirname(parentPath), `${specifier}.ts`);
+      if (existsSync(candidate)) {
+        return nextResolve(pathToFileURL(candidate).href, context);
+      }
+    }
+    return nextResolve(specifier, context);
+  },
+});
+
+const __dirname = dirname(fileURLToPath(import.meta.url));
+const ROOT_DIR = resolve(__dirname, '..');
+
+const { EXIT_CODES, USAGE, extractSteps, parseCliArgs, runAuditCli } = await import(
+  pathToFileURL(resolve(ROOT_DIR, 'src/analysis/auditCli.ts')).href
+);
+
+function main() {
+  const parsed = parseCliArgs(process.argv.slice(2));
+  if (parsed.kind === 'help') {
+    process.stdout.write(`${USAGE}\n`);
+    process.exitCode = 0;
+    return;
+  }
+  if (parsed.kind === 'error') {
+    process.stderr.write(`${parsed.message}\n\n${USAGE}\n`);
+    process.exitCode = EXIT_CODES.usage;
+    return;
+  }
+
+  const { args } = parsed;
+  let rawJson;
+
+  if (args.source.kind === 'steps') {
+    let rawText;
+    try {
+      rawText = readFileSync(args.source.path, 'utf8');
+    } catch (e) {
+      process.stderr.write(`Не удалось прочитать файл шагов «${args.source.path}»: ${e.message}\n`);
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+    try {
+      rawJson = JSON.parse(rawText);
+    } catch (e) {
+      process.stderr.write(`Файл шагов «${args.source.path}» не является JSON: ${e.message}\n`);
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+  } else {
+    if (!existsSync(args.source.path)) {
+      process.stderr.write(`Файл «${args.source.path}» не найден\n`);
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+
+    const exeExt = process.platform === 'win32' ? '.exe' : '';
+    const candidates = [
+      process.env.AOI_DUMP_BIN,
+      resolve(ROOT_DIR, `src-tauri/target/release/aoi_dump${exeExt}`),
+      resolve(ROOT_DIR, `src-tauri/target/debug/aoi_dump${exeExt}`),
+    ].filter((p) => typeof p === 'string' && p.trim() !== '');
+
+    const binPath = candidates.find((p) => existsSync(p));
+    const dumpRes = binPath
+      ? spawnSync(binPath, [args.source.path], {
+          encoding: 'utf8',
+          maxBuffer: 1 << 28,
+        })
+      : spawnSync(
+          'cargo',
+          [
+            'run',
+            '--quiet',
+            '--manifest-path',
+            resolve(ROOT_DIR, 'src-tauri/Cargo.toml'),
+            '--bin',
+            'aoi_dump',
+            '--',
+            args.source.path,
+          ],
+          {
+            cwd: ROOT_DIR,
+            encoding: 'utf8',
+            maxBuffer: 1 << 28,
+          },
+        );
+
+    if (dumpRes.error || dumpRes.status !== 0) {
+      const detail = (dumpRes.stderr || dumpRes.error?.message || `код ${dumpRes.status}`).trim();
+      process.stderr.write(`Не удалось прочитать базу «${args.source.path}»: ${detail}\n`);
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+
+    try {
+      rawJson = JSON.parse(dumpRes.stdout);
+    } catch (e) {
+      process.stderr.write(`Вывод aoi_dump для «${args.source.path}» не является JSON: ${e.message}\n`);
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+  }
+
+  const extracted = extractSteps(rawJson);
+  if ('error' in extracted) {
+    process.stderr.write(`${extracted.error}\n`);
+    process.exitCode = EXIT_CODES.input;
+    return;
+  }
+
+  let requireFileText = null;
+  if (args.requireFile !== null) {
+    try {
+      requireFileText = readFileSync(args.requireFile, 'utf8');
+    } catch (e) {
+      process.stderr.write(
+        `Не удалось прочитать файл обязательных действий «${args.requireFile}»: ${e.message}\n`,
+      );
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+  }
+
+  let promptText = null;
+  if (args.promptFile !== null) {
+    try {
+      promptText = readFileSync(args.promptFile, 'utf8');
+    } catch (e) {
+      process.stderr.write(`Не удалось прочитать файл задания «${args.promptFile}»: ${e.message}\n`);
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+  }
+
+  const result = runAuditCli({
+    steps: extracted.steps,
+    sessionId: extracted.sessionId,
+    args,
+    requireFileText,
+    promptText,
+  });
+
+  if (result.stderr) {
+    process.stderr.write(result.stderr);
+  }
+
+  if (result.stdout) {
+    if (args.out !== null) {
+      try {
+        writeFileSync(args.out, result.stdout, 'utf8');
+      } catch (e) {
+        process.stderr.write(`Не удалось записать отчёт в файл «${args.out}»: ${e.message}\n`);
+        process.exitCode = EXIT_CODES.input;
+        return;
+      }
+    } else {
+      process.stdout.write(result.stdout);
+    }
+  }
+
+  process.exitCode = result.exitCode;
+}
+
+main();
