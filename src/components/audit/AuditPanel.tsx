@@ -270,7 +270,7 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
             {`Вердикт: ${VERDICT_LABELS[packet.verdict]}`}
           </p>
           <p>{`Ошибок: ${packet.counts.errors} · Предупреждений: ${packet.counts.warnings}`}</p>
-          <div>
+          <div className="audit-actions">
             <button type="button" onClick={handleCopyReport}>
               Скопировать отчёт
             </button>
