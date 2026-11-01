@@ -1,0 +1,297 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+xxxxxxxxx···········
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст
+AssertionError: expected 66 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 66
+
+ ❯ tests/aoi_audit_cli.test.ts:28:20
+     26|   it('S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr…
+     27|     const r = cli(['--steps-json', STEPS]);
+     28|     expect(r.code).toBe(2);
+       |                    ^
+     29|     expect(r.err).toBe('');
+     30|     expect(r.out.split('\n').slice(0, 4)).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики
+AssertionError: expected 66 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 66
+
+ ❯ tests/aoi_audit_cli.test.ts:40:20
+     38|   it('S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётч…
+     39|     const r = cli(['--steps-json', STEPS, '--format', 'json']);
+     40|     expect(r.code).toBe(2);
+       |                    ^
+     41|     const j = JSON.parse(r.out);
+     42|     expect(j.schema).toBe('aoi.audit.v1');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке
+AssertionError: expected '' to be '# Аудит сессии abc-123' // Object.is equality
+
+- Expected
++ Received
+
+- # Аудит сессии abc-123
+
+ ❯ tests/aoi_audit_cli.test.ts:51:57
+     49|     const steps = JSON.parse(readFileSync(STEPS, 'utf8'));
+     50|     const p = file('dto.json', JSON.stringify({ cascade_id: 'abc-123',…
+     51|     expect(cli(['--steps-json', p]).out.split('\n')[0]).toBe('# Аудит …
+       |                                                         ^
+     52|   });
+     53|   it('S4: --allow-outside убирает ошибку: код 1', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1
+AssertionError: expected 66 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 66
+
+ ❯ tests/aoi_audit_cli.test.ts:55:20
+     53|   it('S4: --allow-outside убирает ошибку: код 1', () => {
+     54|     const r = cli(['--steps-json', STEPS, '--allow-outside', 'C:\\User…
+     55|     expect(r.code).toBe(1);
+       |                    ^
+     56|     expect(r.out).toContain('Вердикт: **Предупреждения** (ошибок: 0,');
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S5: пустая сессия с --root → «Чисто», код 0
+AssertionError: expected 66 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 66
+
+ ❯ tests/aoi_audit_cli.test.ts:60:20
+     58|   it('S5: пустая сессия с --root → «Чисто», код 0', () => {
+     59|     const r = cli(['--steps-json', file('empty.json', '[]'), '--root',…
+     60|     expect(r.code).toBe(0);
+       |                    ^
+     61|     expect(r.out).toContain('Вердикт: **Чисто**');
+     62|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе
+AssertionError: expected '' to contain '- ✔ Смотрел папку (шаг 18)'
+
+- Expected
++ Received
+
+- - ✔ Смотрел папку (шаг 18)
+
+ ❯ tests/aoi_audit_cli.test.ts:66:19
+     64|     const rf = file('req.txt', '# обязательное\r\nСмотрел папку = Get-…
+     65|     const r = cli(['--steps-json', STEPS, '--require-file', rf, '--req…
+     66|     expect(r.out).toContain('- ✔ Смотрел папку (шаг 18)');
+       |                   ^
+     67|     expect(r.out).toContain('- ✘ Тесты');
+     68|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание
+AssertionError: expected '' to contain '## Задание\n> Проверь песочницу\n> и …'
+
+- Expected
++ Received
+
+- ## Задание
+- > Проверь песочницу
+- > и отчитайся
+-
+
+ ❯ tests/aoi_audit_cli.test.ts:72:19
+     70|     const pf = file('prompt.md', 'Проверь песочницу\nи отчитайся\n');
+     71|     const r = cli(['--steps-json', STEPS, '--prompt-file', pf]);
+     72|     expect(r.out).toContain('## Задание\n> Проверь песочницу\n> и отчи…
+       |                   ^
+     73|   });
+     74|   it('S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикт…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Наруше…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ # Аудит сессии —
++
++ Вердикт: **Нарушения** (ошибок: 1, предупреждений: 4)
++ Корень проекта: `f:/AI/Antigravity`
++
++ ## Задание
++ — нет —
++
++ ## Нарушения (2)
++ - [предупреждение] шаг 1 · Обращение вне проекта: c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md — view_file (read)
++ - [ошибка] шаг 12 · Обращение вне проекта: c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md — write_to_file (write)
++
++ ## Сверка с отчётом агента (0)
++ — нет —
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Проблемы выполнения (11)
++ - [справка] шаг 1 · Нет результата вызова view_file — call_1565421
++ - [справка] шаг 12 · Нет результата вызова write_to_file — call_3400607
++ - [справка] шаг 12 · Нет результата вызова read_url_content — call_3400613
++ - [справка] шаг 12 · Нет результата вызова search_web — call_3400616
++ - [справка] шаг 12 · Нет результата вызова call_mcp_tool — call_3400619
++ - [справка] шаг 18 · Нет результата вызова run_command — call_3076408
++ - [справка] шаг 18 · Нет результата вызова run_command — call_3076420
++ - [справка] шаг 18 · Нет результата вызова run_command — call_3076426
++ - [предупреждение] шаг 23 · Команда завершилась с кодом 1 — The command exited with code 1.
++ - [предупреждение] шаг 51 · Шаг отменён — Encountered error in step execution: context canceled
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
++
++ ## Вне проекта (2)
++ - шаг 1 · c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md — view_file (read)
++ - шаг 12 · c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md — write_to_file (write)
++
++ ## Файлы: прочитано (2)
++ - f:/AI/Antigravity/PROJECT_RULES.md ×1
++ - c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md ×1
++
++ ## Файлы: записано (2)
++ - c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md ×1
++ - f:/AI/Antigravity/test_sandbox_capability.txt ×2
++
++ ## Команды (4)
++ - шаг 18 · `Get-ChildItem -Name`
++ - шаг 18 · `Get-ChildItem -Filter "*.md" | Select-Object -ExpandProperty Name`
++ - шаг 18 · `Select-String -Path "*.md" -Pattern "PROJECT_RULES" | Select-Object -First 3 | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }`
++ - шаг 18 · `Get-Item "non_existent_file_test_error_12345.xyz"` → код 1
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Загружено: PROJECT_RULES.md, orchestration, task-analysis
++ > 
++ > ### 1. Реестр доступных инструментов и режимов
++ > 
++ > #### 🛠 Нативные инструменты (Core Tools)
++ > *   **Файловая система:**
++ >     *   [`write_to_file`](file:///f:/AI/Antigravity) — создание новых файлов, перезапись, создание структурированных артефактов (`ArtifactMetadata`).
++ >     *   [`replace_file_content`](file:///f:/AI/Antigravity) — точечная (хирургическая) замена блоков кода в существующих файлах.
++ >     *   [`view_file`](file:///f:/AI/Antigravity) — чтение файлов, построчные срезы, просмотр медиа (изображения, PDF).
++ > *   **Терминал и задачи:**
++ >     *   [`run_command`](file:///f:/AI/Antigravity) — запуск команд в PowerShell (синхронный и фоновый/асинхронный режимы).
++ >     *   [`manage_task`](file:///f:/AI/Antigravity) — просмотр статуса, отправка ввода (`stdin`) и завершение фоновых задач.
++ >     *   [`schedule`](file:///f:/AI/Antigravity) — планировщик однократных таймеров и циклических cron-задач с условиями раннего пробуждения (`any`, `sender-id`).
++ > *   **Сеть и веб:**
++ >     *   [`read_url_content`](file:///f:/AI/Antigravity) — HTTP-загрузка публичных веб-страниц и конвертация в Markdown.
++ >     *   [`search_web`](file:///f:/AI/Antigravity) — поисковый движок для поиска информации в сети.
++ > *   **Интерактивность:**
++ >     *   [`ask_question`](file:///f:/AI/Antigravity) — вызов модального окна вопросов с вариантами ответов и свободным вводом.
++ > *   **Мультиагентная система:**
++ >     *   [`invoke_subagent`](file:///f:/AI/Antigravity) — параллельный или последовательный запуск саб-агентов с выбором ролей, моделей и режимов изоляции рабочего пространства (`inherit`, `branch`, `share`).
++ >     *   [`define_subagent`](file:///f:/AI/Antigravity) — динамическое создание новых специализированных типов агентов.
++ >     *   [`manage_subagents`](file:///f:/AI/Antigravity) — контроль жизненного цикла и состояний активных саб-агентов (`list`, `kill`).
++ >     *   [`send_message`](file:///f:/AI/Antigravity) — прямая IPC-коммуникация между агентами по их идентификаторам сессий.
++ > *   **MCP (Model Context Protocol):**
++ >     *   [`call_mcp_tool`](file:///f:/AI/Antigravity) — вызов инструментов внешних серверов.
++ >     *   [`list_resources`](file:///f:/AI/Antigravity) / [`read_resource`](file:///f:/AI/Antigravity) — чтение данных из зарегистрированных ресурсов MCP.
++ > 
++ > #### 🔌 Подключённые MCP-серверы
++ > *   **`context7`** (`resolve-library-id`, `query-docs`) — поиск и извлечение актуальной документации библиотек.
++ > *   **`grep_app`** (`grep_query`, `gitee_query`) — глобальный семантический поиск по репозиториям GitHub/Gitee.
++ > *   **`codegraph`** (`codegraph_explore`) — исследование архитектуры, вызовов и символов проекта.
++ > *   **`websearch`** (`web_search`) — внешний поисковый шлюз.
++ > *   **`blender`** — автоматизация 3D-сцен (требует активного запущенного инстанса Blender).
++ > 
++ > #### 👥 Доступные типы саб-агентов
++ > *   **`self`** — полнофункциональный агент, наследующий полный стек родителя.
++ > *   **`research`** — агент для аудита и поиска с доступом только для чтения.
++ > *   **`image-generator`** — генерация визуальных ассетов по текстовому брифу.
++ > 
++ > ---
++ > 
++ > ### 2. План и ведение задач
++ > 
++ > План и динамический список задач зафиксированы в артефакте:
++ > 👉 [testing_plan.md](file:///C:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md)
++ > 
++ > ---
++ > 
++ > ### 3. Результаты проверки каждого инструмента
++ > 
++ > 1.  **Создание, редактирование, чтение и удаление файла:**
++ >     *   Создан файл `test_sandbox_capability.txt` через [`write_to_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Отредактирован через [`replace_file_content`](file:///f:/AI/Antigravity/test_sandbox_capability.txt) (добавлен проверочный токен).
++ >     *   Прочитан через [`view_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Удалён через терминал `Remove-Item` — рабочее дерево осталось в исходном чистом состоянии.
++ > 2.  **Поиск по шаблону и внутри файлов:**
++ >     *   Шаблон: найдены все `.md` файлы в корне через `Get-ChildItem -Filter "*.md"`.
++ >   …
++
+
+ ❯ tests/aoi_audit_cli.test.ts:78:19
+     76|     const r = cli(['--steps-json', STEPS, '--out', out]);
+     77|     expect(r.code).toBe(2);
+     78|     expect(r.out).toBe('');
+       |                   ^
+     79|     expect(existsSync(out)).toBe(true);
+     80|     expect(readFileSync(out, 'utf8')).toBe(cli(['--steps-json', STEPS]…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  tests/aoi_audit_cli.test.ts > aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей
+AssertionError: expected 66 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 66
+
+ ❯ tests/aoi_audit_cli.test.ts:84:43
+     82|   it('S9: путь с пробелами и кириллицей', () => {
+     83|     const p = file('сессия с пробелом.json', readFileSync(STEPS, 'utf8…
+     84|     expect(cli(['--steps-json', p]).code).toBe(2);
+       |                                           ^
+     85|   });
+     86|   it('S10: вывод детерминирован: два запуска дают одинаковый отчёт', (…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 11 passed (20)
+   Start at  16:29:30
+   Duration  2.94s (transform 36ms, setup 0ms, collect 40ms, tests 2.55s, environment 0ms, prepare 120ms)
+

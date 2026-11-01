@@ -399,6 +399,30 @@
   - Измерения в настоящем Chromium (Playwright, окно 1280×830, реальная сессия `7363ff4a` + шаг с длинным путём >350 символов) в тёмной и светлой темах: `.layout > section` `scrollHeight == clientHeight == 705`, `scrollWidth == clientWidth == 592`; прокручивается только `.audit-panel` (`scrollHeight = 2084`, `clientHeight = 509`, `scrollWidth == clientWidth == 560`); у всех 27 строк `.audit-row` `scrollWidth <= clientWidth` (`overflowingRows = 0`).
   - Мутационный аудит на коммите `eea57ea`: 4 мутации `MUT-001`–`MUT-004` — все `KILLED` (`auditConfig.ts`: `MUT-001`, `AuditPanel.tsx`: `MUT-002`, `SessionPane.tsx`: `MUT-003`, `App.css`: `MUT-004`).
   - Приёмка: `node scripts/evidence.mjs --label "2.10 verify_task" -- "node scripts/verify_task.mjs --base b8a1f73 --solo"` (`RUN-2129`, `TASK DONE`, роли не разделены).
+- **Шаг 2.11**: Аудит сессии из командной строки (`src/analysis/auditCli.ts`, `scripts/aoi_audit.mjs`, `src-tauri/src/bin/aoi_dump.rs`, `src-tauri/Cargo.toml`, `package.json`, `src/analysis/auditCli.test.ts`, `tests/aoi_audit_cli.test.ts`, `src-tauri/tests/aoi_dump_test.rs`):
+  - **Статус:** реализован и верифицирован (код `ef8efac`, verify_task `RUN-2153` TASK DONE).
+  - **Команда для агента-проверяющего:**
+    ```bash
+    node scripts/aoi_audit.mjs <файл.db | --steps-json файл.json> [параметры]
+    # или через npm:
+    npm run aoi:audit -- <файл.db | --steps-json файл.json> [параметры]
+    ```
+  - **Параметры CLI:** `--root <путь>`, `--allow-push`, `--allow-outside <путь>` (повторяемый), `--require "Название = регэксп"` (повторяемый), `--require-file <путь>`, `--prompt-file <путь>`, `--format <md|json>`, `--out <путь>`, `--steps-json <путь>`, `-h` / `--help`.
+  - **Коды выхода (`EXIT_CODES`):**
+    - `0` (`clean`) — нарушений и предупреждений нет («Чисто»);
+    - `1` (`warnings`) — только предупреждения, ошибок нет («Предупреждения»);
+    - `2` (`violations`) — обнаружены нарушения/ошибки («Нарушения»);
+    - `64` (`usage`) — ошибка параметров командной строки, не удалось определить `--root` или синтаксическая ошибка в правилах `--require` / `--require-file`;
+    - `66` (`input`) — ошибка чтения входных данных (отсутствует `.db`, `--steps-json`, `--require-file`, `--prompt-file`, битый JSON, нет поля `steps`, сбой `aoi_dump`).
+  - **Примеры запуска:**
+    ```bash
+    node scripts/aoi_audit.mjs tests/fixtures/real_session_sample.db --allow-outside "C:\Users\Admin\.gemini\antigravity\brain" --require "Тесты = evidence\.mjs"
+    node scripts/aoi_audit.mjs tests/fixtures/real_session_sample.db --format json --prompt-file docs/tasks/TASK-001.md --out audit.json
+    ```
+  - В `src-tauri/src/bin/aoi_dump.rs`: реализован CLI-бинарник выгрузки `.db` в JSON (`open_session_db_from_path` → `serde_json::to_string`), коды выхода `0` (успех), `1` (ошибка чтения), `2` (usage); в `src-tauri/Cargo.toml` задан `default-run = "antigravity-inspector"`.
+  - Тесты: `src/analysis/auditCli.test.ts` (42 теста верификатора), `tests/aoi_audit_cli.test.ts` (20 тестов верификатора), `src-tauri/tests/aoi_dump_test.rs` (3 интеграционных Rust-теста бинарника `CARGO_BIN_EXE_aoi_dump`). Счётчики на коммите `ef8efac`: Vitest 1169 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2143`); Rust 199 passed, 0 failed (`RUN-2142`); `npx tsc --noEmit` exit 0 (`RUN-2139`); `npm run build` exit 0 (`RUN-2140`); `cargo clippy --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings` exit 0 (`RUN-2141`).
+  - Мутационный аудит на коммите `ef8efac`: `MUT-001` (`src/analysis/auditCli.ts`, KILLED), `MUT-002` (`scripts/aoi_audit.mjs`, KILLED), `MUT-003` (`src-tauri/src/bin/aoi_dump.rs`, KILLED).
+  - Приёмка: `node scripts/evidence.mjs --label "2.11 verify_task" -- "node scripts/verify_task.mjs --base f2b36e8 --solo"` (`RUN-2153`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -449,3 +473,4 @@
 28. **Шаг 2.8**: Пакет аудита сессии (`src/analysis/paths.ts`, `src/analysis/audit.ts`, `src/analysis/paths.test.ts`, `src/analysis/audit.test.ts`). Шаг 2.8 принят; следующий шаг 2.9: страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего. Принят (код `77d48ec`, Vitest 993 passed, 0 failed (`RUN-2085`), 7 мутаций `MUT-003`–`MUT-009` KILLED, `verify_task` `RUN-2086` TASK DONE).
 29. **Шаг 2.9**: Экспорт пакета аудита и определение корня проекта (`src/analysis/auditExport.ts`, `src/analysis/auditExport.test.ts`). Шаг 2.9 принят; следующий шаг 2.10: страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»). Принят (код `bd665db`, Vitest 1031 passed, 0 failed (`RUN-2110`), 6 мутаций `MUT-001`–`MUT-006` KILLED, `verify_task` `RUN-2111` TASK DONE).
 30. **Шаг 2.10**: Страница „Аудит“ в интерфейсе (`src/analysis/auditConfig.ts`, `src/components/audit/AuditPanel.tsx`, `src/components/session/SessionPane.tsx`, `src/App.css`). Реализован на коммите `eea57ea`, Vitest 1107 passed, 0 failed (`RUN-2116`), 4 мутации `MUT-001`–`MUT-004` KILLED, `verify_task` `RUN-2129` TASK DONE.
+31. **Шаг 2.11**: Аудит сессии из командной строки (`src/analysis/auditCli.ts`, `scripts/aoi_audit.mjs`, `src-tauri/src/bin/aoi_dump.rs`). Реализован на коммите `ef8efac`, Vitest 1169 passed, 0 failed (`RUN-2143`), Rust 199 passed, 0 failed (`RUN-2142`), 3 мутации `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2153` TASK DONE.

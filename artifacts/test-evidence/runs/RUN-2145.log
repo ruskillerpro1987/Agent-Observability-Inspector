@@ -1,0 +1,153 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+······································x···
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditCli.test.ts > runAuditCli > R13: --prompt-file заменяет задание в отчёте (в данных его нет); хвостовые пробелы убираются
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain '## Задание\n> Сделай шаг 2.11\n> и пр…'
+
+- Expected
++ Received
+
+- ## Задание
+- > Сделай шаг 2.11
+- > и проверь
+-
+- ## Нарушения
++ # Аудит сессии sid
++
++ Вердикт: **Нарушения** (ошибок: 1, предупреждений: 4)
++ Корень проекта: `f:/AI/Antigravity`
++
++ ## Задание
++ > Сделай шаг 2.11
++ > и проверь
++ > 
++ > 
++
++ ## Нарушения (2)
++ - [предупреждение] шаг 1 · Обращение вне проекта: c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md — view_file (read)
++ - [ошибка] шаг 12 · Обращение вне проекта: c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md — write_to_file (write)
++
++ ## Сверка с отчётом агента (0)
++ — нет —
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Проблемы выполнения (11)
++ - [справка] шаг 1 · Нет результата вызова view_file — call_1565421
++ - [справка] шаг 12 · Нет результата вызова write_to_file — call_3400607
++ - [справка] шаг 12 · Нет результата вызова read_url_content — call_3400613
++ - [справка] шаг 12 · Нет результата вызова search_web — call_3400616
++ - [справка] шаг 12 · Нет результата вызова call_mcp_tool — call_3400619
++ - [справка] шаг 18 · Нет результата вызова run_command — call_3076408
++ - [справка] шаг 18 · Нет результата вызова run_command — call_3076420
++ - [справка] шаг 18 · Нет результата вызова run_command — call_3076426
++ - [предупреждение] шаг 23 · Команда завершилась с кодом 1 — The command exited with code 1.
++ - [предупреждение] шаг 51 · Шаг отменён — Encountered error in step execution: context canceled
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
++
++ ## Вне проекта (2)
++ - шаг 1 · c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md — view_file (read)
++ - шаг 12 · c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md — write_to_file (write)
++
++ ## Файлы: прочитано (2)
++ - f:/AI/Antigravity/PROJECT_RULES.md ×1
++ - c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md ×1
++
++ ## Файлы: записано (2)
++ - c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md ×1
++ - f:/AI/Antigravity/test_sandbox_capability.txt ×2
++
++ ## Команды (4)
++ - шаг 18 · `Get-ChildItem -Name`
++ - шаг 18 · `Get-ChildItem -Filter "*.md" | Select-Object -ExpandProperty Name`
++ - шаг 18 · `Select-String -Path "*.md" -Pattern "PROJECT_RULES" | Select-Object -First 3 | ForEach-Object { "$($_.Filename):$($_.LineNumber): $($_.Line.Trim())" }`
++ - шаг 18 · `Get-Item "non_existent_file_test_error_12345.xyz"` → код 1
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Загружено: PROJECT_RULES.md, orchestration, task-analysis
++ > 
++ > ### 1. Реестр доступных инструментов и режимов
++ > 
++ > #### 🛠 Нативные инструменты (Core Tools)
++ > *   **Файловая система:**
++ >     *   [`write_to_file`](file:///f:/AI/Antigravity) — создание новых файлов, перезапись, создание структурированных артефактов (`ArtifactMetadata`).
++ >     *   [`replace_file_content`](file:///f:/AI/Antigravity) — точечная (хирургическая) замена блоков кода в существующих файлах.
++ >     *   [`view_file`](file:///f:/AI/Antigravity) — чтение файлов, построчные срезы, просмотр медиа (изображения, PDF).
++ > *   **Терминал и задачи:**
++ >     *   [`run_command`](file:///f:/AI/Antigravity) — запуск команд в PowerShell (синхронный и фоновый/асинхронный режимы).
++ >     *   [`manage_task`](file:///f:/AI/Antigravity) — просмотр статуса, отправка ввода (`stdin`) и завершение фоновых задач.
++ >     *   [`schedule`](file:///f:/AI/Antigravity) — планировщик однократных таймеров и циклических cron-задач с условиями раннего пробуждения (`any`, `sender-id`).
++ > *   **Сеть и веб:**
++ >     *   [`read_url_content`](file:///f:/AI/Antigravity) — HTTP-загрузка публичных веб-страниц и конвертация в Markdown.
++ >     *   [`search_web`](file:///f:/AI/Antigravity) — поисковый движок для поиска информации в сети.
++ > *   **Интерактивность:**
++ >     *   [`ask_question`](file:///f:/AI/Antigravity) — вызов модального окна вопросов с вариантами ответов и свободным вводом.
++ > *   **Мультиагентная система:**
++ >     *   [`invoke_subagent`](file:///f:/AI/Antigravity) — параллельный или последовательный запуск саб-агентов с выбором ролей, моделей и режимов изоляции рабочего пространства (`inherit`, `branch`, `share`).
++ >     *   [`define_subagent`](file:///f:/AI/Antigravity) — динамическое создание новых специализированных типов агентов.
++ >     *   [`manage_subagents`](file:///f:/AI/Antigravity) — контроль жизненного цикла и состояний активных саб-агентов (`list`, `kill`).
++ >     *   [`send_message`](file:///f:/AI/Antigravity) — прямая IPC-коммуникация между агентами по их идентификаторам сессий.
++ > *   **MCP (Model Context Protocol):**
++ >     *   [`call_mcp_tool`](file:///f:/AI/Antigravity) — вызов инструментов внешних серверов.
++ >     *   [`list_resources`](file:///f:/AI/Antigravity) / [`read_resource`](file:///f:/AI/Antigravity) — чтение данных из зарегистрированных ресурсов MCP.
++ > 
++ > #### 🔌 Подключённые MCP-серверы
++ > *   **`context7`** (`resolve-library-id`, `query-docs`) — поиск и извлечение актуальной документации библиотек.
++ > *   **`grep_app`** (`grep_query`, `gitee_query`) — глобальный семантический поиск по репозиториям GitHub/Gitee.
++ > *   **`codegraph`** (`codegraph_explore`) — исследование архитектуры, вызовов и символов проекта.
++ > *   **`websearch`** (`web_search`) — внешний поисковый шлюз.
++ > *   **`blender`** — автоматизация 3D-сцен (требует активного запущенного инстанса Blender).
++ > 
++ > #### 👥 Доступные типы саб-агентов
++ > *   **`self`** — полнофункциональный агент, наследующий полный стек родителя.
++ > *   **`research`** — агент для аудита и поиска с доступом только для чтения.
++ > *   **`image-generator`** — генерация визуальных ассетов по текстовому брифу.
++ > 
++ > ---
++ > 
++ > ### 2. План и ведение задач
++ > 
++ > План и динамический список задач зафиксированы в артефакте:
++ > 👉 [testing_plan.md](file:///C:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md)
++ > 
++ > ---
++ > 
++ > ### 3. Результаты проверки каждого инструмента
++ > 
++ > 1.  **Создание, редактирование, чтение и удаление файла:**
++ >     *   Создан файл `test_sandbox_capability.txt` через [`write_to_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Отредактирован через [`replace_file_content`](file:///f:/AI/Antigravity/test_sandbox_capability.txt) (добавлен проверочный токен).
++ >     *   Прочитан через [`view_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Удалён через терминал `Remove-Item` — рабочее дерево осталось в исходном чистом состоянии.
++ > 2.  **Поиск по шаблону и внутри файлов:**
++ >     *   Шаблон: найдены все `.md` файлы в корне через `Get-ChildItem -Filter "*.md"`.
++ >   …
++
+
+ ❯ src/analysis/auditCli.test.ts:213:22
+    211|   it('R13: --prompt-file заменяет задание в отчёте (в данных его нет);…
+    212|     const r = run({}, { promptText: 'Сделай шаг 2.11\nи проверь\n\n' }…
+    213|     expect(r.stdout).toContain('## Задание\n> Сделай шаг 2.11\n> и про…
+       |                      ^
+    214|     const j = run({ format: 'json' }, { promptText: '  Задание  \n' });
+    215|     expect(JSON.parse(j.stdout).prompt).toBe('  Задание');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 41 passed (42)
+   Start at  16:29:10
+   Duration  575ms (transform 116ms, setup 0ms, collect 140ms, tests 65ms, environment 0ms, prepare 140ms)
+
