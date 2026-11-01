@@ -1,0 +1,19 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/analysis/auditConfig.test.ts src/components/audit/AuditPanel.test.tsx src/components/session/SessionPane.audit.test.tsx src/components/session/SessionPane.layout.test.tsx src/components/session/SessionPane.test.tsx tests/app_css.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 11ms
+ ✓ tests/app_css.test.ts (52 tests) 30ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 209ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 363ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 292ms
+ ✓ src/components/audit/AuditPanel.test.tsx (33 tests) 1141ms
+
+ Test Files  6 passed (6)
+      Tests  128 passed (128)
+   Start at  15:01:32
+   Duration  3.89s (transform 538ms, setup 0ms, collect 2.14s, tests 2.05s, environment 7.10s, prepare 1.13s)
+

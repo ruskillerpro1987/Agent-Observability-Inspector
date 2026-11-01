@@ -389,8 +389,18 @@
   - Тесты верификатора: `src/analysis/auditExport.test.ts` (38 тестов, SHA-256 `aa3fccce45fdcced5832d1fa5c9751da264b45bbc3c8590305f679044bed8a31` проверен). Счётчики тестов на коммите `bd665db`: Vitest 1031 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2110`); `npx tsc --noEmit` exit 0 (`RUN-2090`); `npm run build` exit 0 (`RUN-2091`).
   - Мутационный аудит на коммите `bd665db`: 6 мутаций `MUT-001`–`MUT-006` — все `KILLED`.
   - Приёмка: `node scripts/evidence.mjs --label "2.9 verify_task" -- "node scripts/verify_task.mjs --base 1b11d9e --solo"` (`RUN-2111`, `TASK DONE`, роли не разделены).
+- **Шаг 2.10**: Страница «Аудит» в интерфейсе (`src/analysis/auditConfig.ts`, `src/components/audit/AuditPanel.tsx`, `src/components/session/SessionPane.tsx`, `src/App.css`):
+  - **Статус:** реализован и верифицирован (код `eea57ea`, verify_task `RUN-2129` TASK DONE).
+  - В `src/analysis/auditConfig.ts`: реализованы чистые функции `parseLines`, `parseRequiredActions`, `makeAuditConfig`.
+  - В `src/components/audit/AuditPanel.tsx`: реализована панель аудита (`div.audit-panel`, `role="region"`, `aria-label="Аудит сессии"`), форма настроек (автоопределение корня `guessWorkspaceRoot`, флажок `git push`, разрешённые пути вне проекта, обязательные действия с выводом ошибок `role="alert"`), вердикт и счётчики, копирование отчёта (`auditToMarkdown`) и JSON (`auditToJson`) в буфер обмена со статусом `aria-live="polite"`, раскрываемые блоки «Задание» и «Финальный ответ агента», 10 разделов с навигацией к шагу по клику (`useSessionStore.selectStep`).
+  - В `src/components/session/SessionPane.tsx`: добавлен переключатель вида `div.view-switch` (`role="group"`, `aria-label="Вид сессии"`) с кнопками «Лента» и «Аудит» (`aria-pressed`), сброс на «Ленту» при смене `cascade_id`.
+  - В `src/App.css`: добавлены стили `.view-switch`, `.layout > section > .audit-panel`, `.audit-form`, `.audit-verdict`, `.audit-errors`, `.audit-row`, `button.audit-row`, `.audit-panel pre`, `.audit-panel ul` строго на токенах `--aoi-*`.
+  - Тесты верификатора: `src/analysis/auditConfig.test.ts` (21), `src/components/audit/AuditPanel.test.tsx` (33), `src/components/session/SessionPane.audit.test.tsx` (11), `tests/app_css.test.ts` (52, +11 новых) — все SHA-256 сверены. Счётчики тестов на коммите `eea57ea`: Vitest 1107 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2116`); `npx tsc --noEmit` exit 0 (`RUN-2112`); `npm run build` exit 0 (`RUN-2114`).
+  - Измерения в настоящем Chromium (Playwright, окно 1280×830, реальная сессия `7363ff4a` + шаг с длинным путём >350 символов) в тёмной и светлой темах: `.layout > section` `scrollHeight == clientHeight == 705`, `scrollWidth == clientWidth == 592`; прокручивается только `.audit-panel` (`scrollHeight = 2084`, `clientHeight = 509`, `scrollWidth == clientWidth == 560`); у всех 27 строк `.audit-row` `scrollWidth <= clientWidth` (`overflowingRows = 0`).
+  - Мутационный аудит на коммите `eea57ea`: 4 мутации `MUT-001`–`MUT-004` — все `KILLED` (`auditConfig.ts`: `MUT-001`, `AuditPanel.tsx`: `MUT-002`, `SessionPane.tsx`: `MUT-003`, `App.css`: `MUT-004`).
+  - Приёмка: `node scripts/evidence.mjs --label "2.10 verify_task" -- "node scripts/verify_task.mjs --base b8a1f73 --solo"` (`RUN-2129`, `TASK DONE`, роли не разделены).
 #### В процессе:
-- *Шаг 2.10: страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»).*
+- *Нет.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -438,4 +448,4 @@
 27. **Шаг 2.7**: Правила поиска проблем в сессии (`src/analysis/findings.ts`, `src/analysis/findings.test.ts`). Шаг 2.7 принят; следующий шаг 2.8: список проблем в интерфейсе, метки в ленте, JSON для агента. Принят (код `636a0c1`, Vitest 735 passed, 0 failed (`RUN-2036`), 5 мутаций `MUT-006`–`MUT-010` KILLED, `verify_task` `RUN-2052` TASK DONE).
 28. **Шаг 2.8**: Пакет аудита сессии (`src/analysis/paths.ts`, `src/analysis/audit.ts`, `src/analysis/paths.test.ts`, `src/analysis/audit.test.ts`). Шаг 2.8 принят; следующий шаг 2.9: страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего. Принят (код `77d48ec`, Vitest 993 passed, 0 failed (`RUN-2085`), 7 мутаций `MUT-003`–`MUT-009` KILLED, `verify_task` `RUN-2086` TASK DONE).
 29. **Шаг 2.9**: Экспорт пакета аудита и определение корня проекта (`src/analysis/auditExport.ts`, `src/analysis/auditExport.test.ts`). Шаг 2.9 принят; следующий шаг 2.10: страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»). Принят (код `bd665db`, Vitest 1031 passed, 0 failed (`RUN-2110`), 6 мутаций `MUT-001`–`MUT-006` KILLED, `verify_task` `RUN-2111` TASK DONE).
-30. **Шаг 2.10**: Страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»).
+30. **Шаг 2.10**: Страница „Аудит“ в интерфейсе (`src/analysis/auditConfig.ts`, `src/components/audit/AuditPanel.tsx`, `src/components/session/SessionPane.tsx`, `src/App.css`). Реализован на коммите `eea57ea`, Vitest 1107 passed, 0 failed (`RUN-2116`), 4 мутации `MUT-001`–`MUT-004` KILLED, `verify_task` `RUN-2129` TASK DONE.

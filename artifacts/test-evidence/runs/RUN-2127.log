@@ -1,0 +1,36 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+···········································x········
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css.test.ts > App.css: страница «Аудит» и переключатель вида (шаг 2.10) > .audit-panel — единственная прокручиваемая область: занимает остаток высоты секции, min-height 0, overflow auto
+AssertionError: expected '\n  flex: 0 0 auto;\n  min-height: 0;…' to match /flex\s*:\s*1 1 0%/
+
+- Expected: 
+/flex\s*:\s*1 1 0%/
+
++ Received: 
+"
+  flex: 0 0 auto;
+  min-height: 0;
+  overflow: auto;
+"
+
+ ❯ tests/app_css.test.ts:266:15
+    264|   it('.audit-panel — единственная прокручиваемая область: занимает ост…
+    265|     const r = rule('.layout > section > .audit-panel');
+    266|     expect(r).toMatch(/flex\s*:\s*1 1 0%/);
+       |               ^
+    267|     expect(r).toMatch(/min-height\s*:\s*0/);
+    268|     expect(r).toMatch(/overflow(?:-y)?\s*:\s*auto/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 51 passed (52)
+   Start at  15:06:29
+   Duration  493ms (transform 61ms, setup 0ms, collect 69ms, tests 23ms, environment 0ms, prepare 135ms)
+

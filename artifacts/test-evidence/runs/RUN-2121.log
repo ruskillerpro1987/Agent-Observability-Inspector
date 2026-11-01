@@ -1,0 +1,29 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·············x···················
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/audit/AuditPanel.test.tsx > AuditPanel: разделы > S7: длинная команда обрезается до 160 знаков с «…», пробелы схлопываются
+AssertionError: expected 'шаг 18 · xxxxxxxxxxxxxxxxxxxxxxxxxxxx…' to be 'шаг 18 · xxxxxxxxxxxxxxxxxxxxxxxxxxxx…' // Object.is equality
+
+Expected: "шаг 18 · xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy…"
+Received: "шаг 18 · xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+
+ ❯ src/components/audit/AuditPanel.test.tsx:166:32
+    164|     const json = JSON.stringify(REAL).replace('Get-ChildItem -Name', l…
+    165|     mount(JSON.parse(json));
+    166|     expect(rows('Команды')[0]).toBe(`шаг 18 · ${'x'.repeat(100)} ${'y'…
+       |                                ^
+    167|   });
+    168| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 32 passed (33)
+   Start at  15:06:08
+   Duration  2.63s (transform 134ms, setup 0ms, collect 321ms, tests 959ms, environment 936ms, prepare 146ms)
+

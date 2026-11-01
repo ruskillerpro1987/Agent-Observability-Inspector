@@ -1,0 +1,34 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+··················x··
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditConfig.test.ts > makeAuditConfig > C2: флажок push → allow = [push]
+AssertionError: expected [] to deeply equal [ 'push' ]
+
+- Expected
++ Received
+
+- [
+-   "push",
+- ]
++ []
+
+ ❯ src/analysis/auditConfig.test.ts:99:72
+     97|   });
+     98|   it('C2: флажок push → allow = [push]', () => {
+     99|     expect(makeAuditConfig({ ...form, allowPush: true }).config.allow)…
+       |                                                                        ^
+    100|   });
+    101|   it('C3: ошибки обязательных действий возвращаются отдельно, конфиг о…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+   Start at  15:05:37
+   Duration  428ms (transform 46ms, setup 0ms, collect 46ms, tests 14ms, environment 0ms, prepare 125ms)
+
