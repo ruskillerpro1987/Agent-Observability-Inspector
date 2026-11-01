@@ -1,0 +1,78 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 519ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  367ms
+ ✓ src/App.shell.test.tsx (34 tests) 1062ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1298ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1346ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  337ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1365ms
+ ✓ src/App.test.tsx (17 tests) 1598ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  315ms
+ ✓ src/components/audit/AuditPanel.test.tsx (33 tests) 2440ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  367ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 865ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 799ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 728ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 600ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  321ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 712ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  321ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 413ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 424ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  316ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 333ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 438ms
+ ✓ src/App.inspector.test.tsx (3 tests) 382ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 465ms
+   ✓ вкладка «Результат»: цвет > V1: красный текст команды окрашен цветом палитры текущей темы, остальной — без цвета  326ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 411ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 361ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 266ms
+ ✓ src/analysis/auditCli.test.ts (42 tests) 86ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 255ms
+ ✓ tests/themes.test.ts (31 tests) 32ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 90ms
+ ✓ src/analysis/audit.test.ts (170 tests) 60ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 155ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 47ms
+ ✓ tests/ansi.test.ts (42 tests) 40ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 40ms
+ ✓ src/analysis/findings.test.ts (55 tests) 28ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 13ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 22ms
+ ✓ tests/app_css.test.ts (52 tests) 24ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 18ms
+ ✓ src/analysis/paths.test.ts (88 tests) 22ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 16ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 11ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 11ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ tests/app_layout.test.ts (3 tests) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 5ms
+ ✓ tests/aoi_audit_cli.test.ts (20 tests) 4900ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  418ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  422ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  493ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  561ms
+
+ Test Files  53 passed (53)
+      Tests  1172 passed (1172)
+   Start at  19:49:11
+   Duration  15.57s (transform 2.73s, setup 0ms, collect 12.83s, tests 22.78s, environment 43.03s, prepare 8.59s)
+

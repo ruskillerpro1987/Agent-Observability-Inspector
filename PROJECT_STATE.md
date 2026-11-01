@@ -423,6 +423,12 @@
   - Тесты: `src/analysis/auditCli.test.ts` (42 теста верификатора), `tests/aoi_audit_cli.test.ts` (20 тестов верификатора), `src-tauri/tests/aoi_dump_test.rs` (3 интеграционных Rust-теста бинарника `CARGO_BIN_EXE_aoi_dump`). Счётчики на коммите `ef8efac`: Vitest 1169 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2143`); Rust 199 passed, 0 failed (`RUN-2142`); `npx tsc --noEmit` exit 0 (`RUN-2139`); `npm run build` exit 0 (`RUN-2140`); `cargo clippy --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings` exit 0 (`RUN-2141`).
   - Мутационный аудит на коммите `ef8efac`: `MUT-001` (`src/analysis/auditCli.ts`, KILLED), `MUT-002` (`scripts/aoi_audit.mjs`, KILLED), `MUT-003` (`src-tauri/src/bin/aoi_dump.rs`, KILLED).
   - Приёмка: `node scripts/evidence.mjs --label "2.11 verify_task" -- "node scripts/verify_task.mjs --base f2b36e8 --solo"` (`RUN-2153`, `TASK DONE`, роли не разделены).
+- **Фикс стилей AuditPanel**: Обертка кнопок копирования получила класс `.audit-actions` (`src/components/audit/AuditPanel.tsx`, `src/components/audit/AuditPanel.actions.test.tsx`):
+  - **Статус:** реализован и верифицирован (код `a0b061d`).
+  - Обертка кнопок «Скопировать отчёт», «Скопировать JSON» и строки состояния получила класс `audit-actions` для применения стилей отступов и зазоров из `App.css`.
+  - Тест верификатора `src/components/audit/AuditPanel.actions.test.tsx` (3 теста, SHA-256 `28cdecb2c0fe3c1c10557aaf0e306e5f690429b6a23329a9c6873c11c6f64539`). Счётчики на коммите `a0b061d`: Vitest 1172 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2161`).
+  - Мутационный аудит на коммите `a0b061d`: `MUT-001` (`src/components/audit/AuditPanel.tsx`, KILLED).
+  - Приёмка: `node scripts/evidence.mjs --label "AuditPanel actions verify" -- "node scripts/verify_task.mjs --base 038f260 --solo"` (`RUN-2162`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -474,3 +480,4 @@
 29. **Шаг 2.9**: Экспорт пакета аудита и определение корня проекта (`src/analysis/auditExport.ts`, `src/analysis/auditExport.test.ts`). Шаг 2.9 принят; следующий шаг 2.10: страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»). Принят (код `bd665db`, Vitest 1031 passed, 0 failed (`RUN-2110`), 6 мутаций `MUT-001`–`MUT-006` KILLED, `verify_task` `RUN-2111` TASK DONE).
 30. **Шаг 2.10**: Страница „Аудит“ в интерфейсе (`src/analysis/auditConfig.ts`, `src/components/audit/AuditPanel.tsx`, `src/components/session/SessionPane.tsx`, `src/App.css`). Реализован на коммите `eea57ea`, Vitest 1107 passed, 0 failed (`RUN-2116`), 4 мутации `MUT-001`–`MUT-004` KILLED, `verify_task` `RUN-2129` TASK DONE.
 31. **Шаг 2.11**: Аудит сессии из командной строки (`src/analysis/auditCli.ts`, `scripts/aoi_audit.mjs`, `src-tauri/src/bin/aoi_dump.rs`). Реализован на коммите `ef8efac`, Vitest 1169 passed, 0 failed (`RUN-2143`), Rust 199 passed, 0 failed (`RUN-2142`), 3 мутации `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2153` TASK DONE.
+32. **Фикс AuditPanel actions**: Добавлен класс `audit-actions` блоку кнопок копирования на странице «Аудит» (код `a0b061d`, 1172 Vitest тестов, `MUT-001` KILLED, `verify_task` `RUN-2162` `TASK DONE`).
