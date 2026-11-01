@@ -333,4 +333,12 @@ button.audit-row:hover {
   padding: 0;
 }
 
+.audit-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+}
+
 
