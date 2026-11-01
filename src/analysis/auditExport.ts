@@ -1,0 +1,259 @@
+import type { DecodedStep } from '../types/domain';
+import { extractFileAccesses, type AuditPacket } from './audit';
+import type { Severity } from './findings';
+import { pathKey } from './paths';
+
+export const AUDIT_SCHEMA = 'aoi.audit.v1';
+export const OUTPUT_EXPORT_LIMIT = 2000;
+export const TEXT_EXPORT_LIMIT = 4000;
+
+export interface ExportMeta {
+  workspaceRoot: string;
+  sessionId?: string | null;
+}
+
+const ROOT_MARKER_FILES = new Set([
+  'project_rules.md',
+  'project_state.md',
+  'package.json',
+  'tsconfig.json',
+  '.gitignore',
+  'readme.md',
+]);
+
+function cut(text: string, limit: number): { text: string; truncated: boolean } {
+  if (text.length > limit) {
+    return { text: `${text.slice(0, limit)}…`, truncated: true };
+  }
+  return { text, truncated: false };
+}
+
+export function guessWorkspaceRoot(steps: readonly DecodedStep[]): string | null {
+  const accesses = extractFileAccesses(steps, { workspaceRoot: '' });
+  const votes = new Map<string, { dir: string; count: number }>();
+
+  for (const a of accesses) {
+    const p = a.path;
+    if (!/^(?:[a-zA-Z]:\/|\/)/.test(p)) {
+      continue;
+    }
+    if (a.kind === 'command_path') {
+      continue;
+    }
+
+    let candidate: string | null = null;
+    if (a.kind === 'cwd') {
+      candidate = p;
+    } else {
+      const lower = p.toLowerCase();
+      const agentsIdx = lower.indexOf('/.agents/');
+      if (agentsIdx > 0) {
+        candidate = p.slice(0, agentsIdx);
+      } else {
+        const lastSlash = p.lastIndexOf('/');
+        if (lastSlash > 0) {
+          const fileName = lower.slice(lastSlash + 1);
+          if (ROOT_MARKER_FILES.has(fileName)) {
+            candidate = p.slice(0, lastSlash);
+          }
+        }
+      }
+    }
+
+    if (candidate === null) {
+      continue;
+    }
+
+    const key = pathKey(candidate);
+    if (!key || key === '/' || /^[a-z]:\/?$/.test(key)) {
+      continue;
+    }
+
+    const existing = votes.get(key);
+    if (existing) {
+      existing.count += 1;
+    } else {
+      votes.set(key, { dir: candidate, count: 1 });
+    }
+  }
+
+  let bestDir: string | null = null;
+  let bestCount = 0;
+  for (const entry of votes.values()) {
+    if (entry.count > bestCount) {
+      bestCount = entry.count;
+      bestDir = entry.dir;
+    }
+  }
+
+  return bestDir;
+}
+
+export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
+  const obj = {
+    schema: AUDIT_SCHEMA,
+    sessionId: meta.sessionId ?? null,
+    workspaceRoot: meta.workspaceRoot,
+    verdict: packet.verdict,
+    counts: packet.counts,
+    prompt: packet.prompt === null ? null : cut(packet.prompt, TEXT_EXPORT_LIMIT).text,
+    finalResponse:
+      packet.finalResponse === null ? null : cut(packet.finalResponse, TEXT_EXPORT_LIMIT).text,
+    violations: packet.violations,
+    claims: packet.claims,
+    required: packet.required,
+    findings: packet.findings,
+    filesRead: packet.filesRead,
+    filesWritten: packet.filesWritten,
+    outside: packet.outside,
+    commands: packet.commands.map((c) => {
+      const out = cut(c.output, OUTPUT_EXPORT_LIMIT);
+      return {
+        stepIdx: c.stepIdx,
+        callId: c.callId,
+        commandLine: c.commandLine,
+        cwd: c.cwd,
+        exitCode: c.exitCode,
+        status: c.status,
+        output: out.text,
+        outputTruncated: out.truncated,
+      };
+    }),
+    testRuns: packet.testRuns,
+    commits: packet.commits,
+  };
+
+  return JSON.stringify(obj, null, 2);
+}
+
+const VERDICT_LABELS: Record<AuditPacket['verdict'], string> = {
+  clean: 'Чисто',
+  warnings: 'Предупреждения',
+  violations: 'Нарушения',
+};
+
+const FINDING_SEVERITY_LABELS: Record<Severity, string> = {
+  error: 'ошибка',
+  warning: 'предупреждение',
+  info: 'справка',
+};
+
+const CLAIM_STATUS_MARKS: Record<AuditPacket['claims'][number]['status'], string> = {
+  confirmed: '✔',
+  contradicted: '✘',
+  unverified: '?',
+};
+
+export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
+  const lines: string[] = [
+    `# Аудит сессии ${meta.sessionId ?? '—'}`,
+    '',
+    `Вердикт: **${VERDICT_LABELS[packet.verdict]}** (ошибок: ${packet.counts.errors}, предупреждений: ${packet.counts.warnings})`,
+    `Корень проекта: \`${meta.workspaceRoot}\``,
+    '',
+  ];
+
+  const appendQuoteSection = (heading: string, text: string | null): void => {
+    lines.push(heading);
+    if (text === null) {
+      lines.push('— нет —');
+    } else {
+      const truncated = cut(text, TEXT_EXPORT_LIMIT).text;
+      for (const line of truncated.split(/\r?\n/)) {
+        lines.push(`> ${line}`);
+      }
+    }
+    lines.push('');
+  };
+
+  const appendListSection = (
+    title: string,
+    items: readonly string[],
+    emptyText = '— нет —',
+  ): void => {
+    lines.push(`${title} (${items.length})`);
+    if (items.length === 0) {
+      lines.push(emptyText);
+    } else {
+      for (const item of items) {
+        lines.push(item);
+      }
+    }
+    lines.push('');
+  };
+
+  appendQuoteSection('## Задание', packet.prompt);
+
+  appendListSection(
+    '## Нарушения',
+    packet.violations.map((v) => {
+      const sev = v.severity === 'error' ? 'ошибка' : 'предупреждение';
+      return `- [${sev}] шаг ${v.stepIdx} · ${v.title} — ${v.detail}`;
+    }),
+  );
+
+  appendListSection(
+    '## Сверка с отчётом агента',
+    packet.claims.map((c) => `- ${CLAIM_STATUS_MARKS[c.status]} «${c.text}» — ${c.detail}`),
+  );
+
+  appendListSection(
+    '## Обязательные действия',
+    packet.required.map((r) => {
+      const mark = r.done ? '✔' : '✘';
+      const stepSuffix = r.stepIdx === null ? '' : ` (шаг ${r.stepIdx})`;
+      return `- ${mark} ${r.label}${stepSuffix}`;
+    }),
+    '— не заданы —',
+  );
+
+  appendListSection(
+    '## Проблемы выполнения',
+    packet.findings.map((f) => {
+      const sev = FINDING_SEVERITY_LABELS[f.severity];
+      const detailSuffix = f.detail === '' ? '' : ` — ${f.detail}`;
+      return `- [${sev}] шаг ${f.stepIdx} · ${f.title}${detailSuffix}`;
+    }),
+  );
+
+  appendListSection(
+    '## Вне проекта',
+    packet.outside.map((o) => `- шаг ${o.stepIdx} · ${o.path} — ${o.tool} (${o.kind})`),
+  );
+
+  appendListSection(
+    '## Файлы: прочитано',
+    packet.filesRead.map((f) => `- ${f.path} ×${f.count}`),
+  );
+
+  appendListSection(
+    '## Файлы: записано',
+    packet.filesWritten.map((f) => `- ${f.path} ×${f.count}`),
+  );
+
+  appendListSection(
+    '## Команды',
+    packet.commands.map((c) => {
+      const collapsed = c.commandLine.replace(/\s+/g, ' ');
+      const shortCmd = cut(collapsed, 160).text;
+      const codeSuffix = c.exitCode === null ? '' : ` → код ${c.exitCode}`;
+      return `- шаг ${c.stepIdx} · \`${shortCmd}\`${codeSuffix}`;
+    }),
+  );
+
+  appendListSection(
+    '## Прогоны тестов',
+    packet.testRuns.map(
+      (t) => `- шаг ${t.stepIdx} · прошло ${t.passed}, упало ${t.failed}, пропущено ${t.skipped}`,
+    ),
+  );
+
+  appendListSection(
+    '## Коммиты',
+    packet.commits.map((c) => `- шаг ${c.stepIdx} · ${c.hash} (${c.branch}) ${c.message}`),
+  );
+
+  appendQuoteSection('## Финальный ответ агента', packet.finalResponse);
+
+  return lines.join('\n');
+}
