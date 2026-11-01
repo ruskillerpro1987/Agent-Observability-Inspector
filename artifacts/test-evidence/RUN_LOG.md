@@ -635,3 +635,22 @@ COUNT OK
 TASK DONE
 ```
 
+### RUN-2187 — final verify
+- Время: 2026-11-01T19:09:44.592Z · длительность 0.9s
+- HEAD: `4a78f73` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4c491be --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2187.log` (sha256 547323b99af3adb8)
+
+```text
+Задача 4c491be..4a78f73 · последний коммит с кодом a3ffa1a · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2171 на a3ffa1a: 1177 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2184 на a3ffa1a: 1177 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на a3ffa1a
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 23
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
