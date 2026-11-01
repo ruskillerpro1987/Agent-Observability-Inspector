@@ -383,8 +383,14 @@
   - Тесты верификатора: `src/analysis/paths.test.ts` (88 тестов), `src/analysis/audit.test.ts` (170 тестов) — SHA-256 проверены. Счётчики тестов на коммите `77d48ec`: Vitest 993 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2085`); `npx tsc --noEmit` exit 0 (`RUN-2062`); `npm run build` exit 0 (`RUN-2063`).
   - Мутационный аудит на коммите `77d48ec`: 7 мутаций `MUT-003`–`MUT-009` — все `KILLED` (`audit.ts`: `MUT-003`–`MUT-008`; `paths.ts`: `MUT-009`).
   - Приёмка: `node scripts/evidence.mjs --label "2.8 verify_task" -- "node scripts/verify_task.mjs --base 2662a71 --solo"` (`RUN-2086`, `TASK DONE`, роли не разделены).
+- **Шаг 2.9**: Экспорт пакета аудита и определение корня проекта (`src/analysis/auditExport.ts`, `src/analysis/auditExport.test.ts`):
+  - **Статус:** Шаг 2.9 принят; следующий шаг 2.10: страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт») (код `bd665db`, verify_task `RUN-2111` TASK DONE).
+  - В `src/analysis/auditExport.ts`: экспортированы константы `AUDIT_SCHEMA = 'aoi.audit.v1'`, `OUTPUT_EXPORT_LIMIT = 2000`, `TEXT_EXPORT_LIMIT = 4000`, тип `ExportMeta`, чистые функции `guessWorkspaceRoot`, `auditToJson`, `auditToMarkdown`.
+  - Тесты верификатора: `src/analysis/auditExport.test.ts` (38 тестов, SHA-256 `aa3fccce45fdcced5832d1fa5c9751da264b45bbc3c8590305f679044bed8a31` проверен). Счётчики тестов на коммите `bd665db`: Vitest 1031 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2110`); `npx tsc --noEmit` exit 0 (`RUN-2090`); `npm run build` exit 0 (`RUN-2091`).
+  - Мутационный аудит на коммите `bd665db`: 6 мутаций `MUT-001`–`MUT-006` — все `KILLED`.
+  - Приёмка: `node scripts/evidence.mjs --label "2.9 verify_task" -- "node scripts/verify_task.mjs --base 1b11d9e --solo"` (`RUN-2111`, `TASK DONE`, роли не разделены).
 #### В процессе:
-- *Шаг 2.9: страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего.*
+- *Шаг 2.10: страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»).*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -431,4 +437,5 @@
 26. **Шаг 2.4-B2b**: Цвета ANSI в выводе и тонкие полосы прокрутки. Принят (код `4802f4c`, Vitest 680 passed, 0 failed (`RUN-2016`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2017` TASK DONE).
 27. **Шаг 2.7**: Правила поиска проблем в сессии (`src/analysis/findings.ts`, `src/analysis/findings.test.ts`). Шаг 2.7 принят; следующий шаг 2.8: список проблем в интерфейсе, метки в ленте, JSON для агента. Принят (код `636a0c1`, Vitest 735 passed, 0 failed (`RUN-2036`), 5 мутаций `MUT-006`–`MUT-010` KILLED, `verify_task` `RUN-2052` TASK DONE).
 28. **Шаг 2.8**: Пакет аудита сессии (`src/analysis/paths.ts`, `src/analysis/audit.ts`, `src/analysis/paths.test.ts`, `src/analysis/audit.test.ts`). Шаг 2.8 принят; следующий шаг 2.9: страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего. Принят (код `77d48ec`, Vitest 993 passed, 0 failed (`RUN-2085`), 7 мутаций `MUT-003`–`MUT-009` KILLED, `verify_task` `RUN-2086` TASK DONE).
-29. **Шаг 2.9**: Страница „Аудит“ в интерфейсе и экспорт пакета в JSON для агента-проверяющего.
+29. **Шаг 2.9**: Экспорт пакета аудита и определение корня проекта (`src/analysis/auditExport.ts`, `src/analysis/auditExport.test.ts`). Шаг 2.9 принят; следующий шаг 2.10: страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»). Принят (код `bd665db`, Vitest 1031 passed, 0 failed (`RUN-2110`), 6 мутаций `MUT-001`–`MUT-006` KILLED, `verify_task` `RUN-2111` TASK DONE).
+30. **Шаг 2.10**: Страница „Аудит“ в интерфейсе (вердикт, нарушения, сверка, кнопки «Скопировать JSON» и «Скопировать отчёт»).

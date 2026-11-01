@@ -1,0 +1,76 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·································x····
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditExport.test.ts > auditToMarkdown > M5: команда — пробелы схлопываются, длинная режется на 160 с «…», код возврата только если известен
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Предуп…' to contain '- шаг 1 · `git status -sb`\n'
+
+- Expected
++ Received
+
+- - шаг 1 · `git status -sb`
++ # Аудит сессии —
++
++ Вердикт: **Предупреждения** (ошибок: 0, предупреждений: 2)
++ Корень проекта: `f:\AI\Antigravity`
++
++ ## Задание
++ — нет —
++
++ ## Нарушения (0)
++ — нет —
++
++ ## Сверка с отчётом агента (0)
++ — нет —
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Проблемы выполнения (3)
++ - [справка] шаг 1 · Нет результата вызова run_command — a
++ - [предупреждение] шаг 3 · Команда завершилась с кодом 2 — x
++ - [предупреждение] шаг 3 · Нет финального ответа — Последний шаг: 3
++
++ ## Вне проекта (0)
++ — нет —
++
++ ## Файлы: прочитано (0)
++ — нет —
++
++ ## Файлы: записано (0)
++ — нет —
++
++ ## Команды (2)
++ - шаг 1 · `git   status
++   -sb`
++ - шаг 2 · `echo xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx…` → код 2
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ — нет —
+
+
+ ❯ src/analysis/auditExport.test.ts:309:16
+    307|     );
+    308|     const md = auditToMarkdown(p, { workspaceRoot: ROOT });
+    309|     expect(md).toContain('- шаг 1 · `git status -sb`\n');
+       |                ^
+    310|     expect(md).toContain(`- шаг 2 · \`${long.slice(0, 160)}…\` → код 2…
+    311|     const exact = `e${'y'.repeat(159)}`;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 37 passed (38)
+   Start at  06:04:32
+   Duration  457ms (transform 81ms, setup 0ms, collect 102ms, tests 31ms, environment 0ms, prepare 104ms)
+
