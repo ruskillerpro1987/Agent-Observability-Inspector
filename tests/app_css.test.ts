@@ -248,3 +248,68 @@ describe('App.css: цветной терминал, вкладки в одну �
     }
   });
 });
+
+describe('App.css: страница «Аудит» и переключатель вида (шаг 2.10)', () => {
+  it('.view-switch: ряд кнопок с зазором и отступом снизу', () => {
+    const r = rule('.view-switch');
+    expect(r).toMatch(/display\s*:\s*flex/);
+    expect(r).toMatch(/gap\s*:\s*\d+px/);
+    expect(r).toMatch(/margin\s*:\s*0 0 \d+px/);
+  });
+  it('выбранная кнопка вида выделена рамкой акцентного цвета и жирным', () => {
+    const r = rule('.view-switch button[aria-pressed="true"]');
+    expect(r).toMatch(/border-color\s*:\s*var\(--aoi-accent\)/);
+    expect(r).toMatch(/font-weight\s*:\s*(?:[6-9]00|bold)/);
+  });
+  it('.audit-panel — единственная прокручиваемая область: занимает остаток высоты секции, min-height 0, overflow auto', () => {
+    const r = rule('.layout > section > .audit-panel');
+    expect(r).toMatch(/flex\s*:\s*1 1 0%/);
+    expect(r).toMatch(/min-height\s*:\s*0/);
+    expect(r).toMatch(/overflow(?:-y)?\s*:\s*auto/);
+  });
+  it('цвет итога: чисто — ok, предупреждения — cancelled, нарушения — error', () => {
+    expect(rule('.audit-verdict[data-verdict="clean"]')).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-ok\)/);
+    expect(rule('.audit-verdict[data-verdict="warnings"]')).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-cancelled\)/);
+    expect(rule('.audit-verdict[data-verdict="violations"]')).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-error\)/);
+  });
+  it('цвета итога читаемы на фоне панели (≥ 3) в обеих темах', () => {
+    for (const name of ['dark', 'light'] as const) {
+      for (const k of ['ok', 'cancelled', 'error'] as const) {
+        expect(contrastRatio(THEMES[name][k], THEMES[name].bgPanel), `${name} ${k}`).toBeGreaterThanOrEqual(3);
+      }
+    }
+  });
+  it('ошибки формы окрашены токеном error', () => {
+    expect(rule('.audit-errors')).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-error\)/);
+  });
+  it('поля формы: на всю ширину, фон и текст из токенов, рамка токена border', () => {
+    const r = css.match(/\.audit-form input\[type="text"\],\s*\.audit-form textarea\s*\{([^}]*)\}/)?.[1] ?? '';
+    expect(r).toMatch(/width\s*:\s*100%/);
+    expect(r).toMatch(/box-sizing\s*:\s*border-box/);
+    expect(r).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg\)/);
+    expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text\)/);
+    expect(r).toMatch(/border[^;]*var\(--aoi-border\)/);
+  });
+  it('строка результата: на всю ширину, цвет текста токеном, длинные пути переносятся', () => {
+    const r = rule('.audit-row');
+    expect(r).toMatch(/width\s*:\s*100%/);
+    expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text\)/);
+    expect(r).toMatch(/overflow-wrap\s*:\s*anywhere/);
+    expect(r).toMatch(/text-align\s*:\s*left/);
+  });
+  it('кнопка-строка: курсор-рука и подсветка при наведении токеном bg-elevated', () => {
+    expect(rule('button.audit-row')).toMatch(/cursor\s*:\s*pointer/);
+    expect(rule('button.audit-row:hover')).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-elevated\)/);
+  });
+  it('блоки <pre> страницы переносят длинные строки и не создают горизонтальную прокрутку', () => {
+    const r = rule('.audit-panel pre');
+    expect(r).toMatch(/white-space\s*:\s*pre-wrap/);
+    expect(r).toMatch(/overflow-wrap\s*:\s*anywhere/);
+  });
+  it('списки страницы без маркеров и отступов', () => {
+    const r = rule('.audit-panel ul');
+    expect(r).toMatch(/list-style\s*:\s*none/);
+    expect(r).toMatch(/padding\s*:\s*0/);
+  });
+});
+

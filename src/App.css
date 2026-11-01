@@ -239,3 +239,98 @@ aside {
   scrollbar-color: var(--aoi-border) transparent;
 }
 
+.view-switch {
+  display: flex;
+  gap: 8px;
+  margin: 0 0 8px;
+}
+
+.view-switch button {
+  padding: 4px 10px;
+  border: 1px solid var(--aoi-border);
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.view-switch button[aria-pressed="true"] {
+  border-color: var(--aoi-accent);
+  font-weight: 600;
+}
+
+.layout > section > .audit-panel {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: auto;
+}
+
+.audit-form {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.audit-form input[type="text"],
+.audit-form textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: var(--aoi-bg);
+  color: var(--aoi-text);
+  border: 1px solid var(--aoi-border);
+  border-radius: 4px;
+  padding: 4px 8px;
+}
+
+.audit-verdict {
+  font-weight: 600;
+}
+
+.audit-verdict[data-verdict="clean"] {
+  color: var(--aoi-ok);
+}
+
+.audit-verdict[data-verdict="warnings"] {
+  color: var(--aoi-cancelled);
+}
+
+.audit-verdict[data-verdict="violations"] {
+  color: var(--aoi-error);
+}
+
+.audit-errors {
+  color: var(--aoi-error);
+}
+
+.audit-row {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  text-align: left;
+  overflow-wrap: anywhere;
+  color: var(--aoi-text);
+  background: transparent;
+  border: none;
+  padding: 2px 4px;
+}
+
+button.audit-row {
+  cursor: pointer;
+}
+
+button.audit-row:hover {
+  background: var(--aoi-bg-elevated);
+}
+
+.audit-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.audit-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+

@@ -1,6 +1,7 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useSessionStore } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
+import { AuditPanel } from '../audit/AuditPanel';
 import { StepStream } from '../stream/StepStream';
 
 function parentLabel(details: SessionDetails): string {
@@ -11,6 +12,47 @@ function parentLabel(details: SessionDetails): string {
     return `${details.parent_cascade_id} (не найдена)`;
   }
   return details.parent_cascade_id;
+}
+
+function SessionContent({ details }: { details: SessionDetails }): React.JSX.Element {
+  const [view, setView] = useState<'stream' | 'audit'>('stream');
+
+  return (
+    <>
+      <h2>Сессия {details.cascade_id.slice(0, 8)}</h2>
+      <dl>
+        <dt>Идентификатор сессии</dt>
+        <dd>{details.cascade_id}</dd>
+        <dt>Траектория</dt>
+        <dd>{details.trajectory.trajectory_id}</dd>
+        <dt>Шагов</dt>
+        <dd>{details.step_count}</dd>
+        <dt>Родительская сессия</dt>
+        <dd>{parentLabel(details)}</dd>
+      </dl>
+      <div className="view-switch" role="group" aria-label="Вид сессии">
+        <button
+          type="button"
+          aria-pressed={view === 'stream'}
+          onClick={() => setView('stream')}
+        >
+          Лента
+        </button>
+        <button
+          type="button"
+          aria-pressed={view === 'audit'}
+          onClick={() => setView('audit')}
+        >
+          Аудит
+        </button>
+      </div>
+      {view === 'stream' ? (
+        <StepStream steps={details.steps} />
+      ) : (
+        <AuditPanel steps={details.steps} sessionId={details.cascade_id} />
+      )}
+    </>
+  );
 }
 
 export function SessionPane(): React.JSX.Element {
@@ -25,20 +67,7 @@ export function SessionPane(): React.JSX.Element {
       {detailsStatus === 'loading' && <p role="status">Загрузка сессии…</p>}
       {detailsStatus === 'error' && <p>Сессия не загружена.</p>}
       {detailsStatus === 'success' && details !== null && (
-        <>
-          <h2>Сессия {details.cascade_id.slice(0, 8)}</h2>
-          <dl>
-            <dt>Идентификатор сессии</dt>
-            <dd>{details.cascade_id}</dd>
-            <dt>Траектория</dt>
-            <dd>{details.trajectory.trajectory_id}</dd>
-            <dt>Шагов</dt>
-            <dd>{details.step_count}</dd>
-            <dt>Родительская сессия</dt>
-            <dd>{parentLabel(details)}</dd>
-          </dl>
-          <StepStream key={details.cascade_id} steps={details.steps} />
-        </>
+        <SessionContent key={details.cascade_id} details={details} />
       )}
     </section>
   );
