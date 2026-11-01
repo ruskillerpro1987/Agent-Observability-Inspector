@@ -1,0 +1,44 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css_audit_actions.test.ts (5 tests | 1 failed) 11ms
+   ✓ App.css: .audit-actions > D1: правило существует 3ms
+   × App.css: .audit-actions > D2: ряд в одну линию: flex, выравнивание по центру, перенос при нехватке места 6ms
+     → expected '\n  display: block;\n  align-items: c…' to match /display\s*:\s*flex/
+   ✓ App.css: .audit-actions > D3: зазор между кнопками от 4 до 12 px 0ms
+   ✓ App.css: .audit-actions > D4: вертикальный отступ от соседних блоков (margin вида «N 0») от 4 до 16 px 0ms
+   ✓ App.css: .audit-actions > D5: без цветовых литералов в самом правиле 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css_audit_actions.test.ts > App.css: .audit-actions > D2: ряд в одну линию: flex, выравнивание по центру, перенос при нехватке места
+AssertionError: expected '\n  display: block;\n  align-items: c…' to match /display\s*:\s*flex/
+
+- Expected: 
+/display\s*:\s*flex/
+
++ Received: 
+"
+  display: block;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 8px 0;
+"
+
+ ❯ tests/app_css_audit_actions.test.ts:19:15
+     17|   });
+     18|   it('D2: ряд в одну линию: flex, выравнивание по центру, перенос при …
+     19|     expect(r).toMatch(/display\s*:\s*flex/);
+       |               ^
+     20|     expect(r).toMatch(/align-items\s*:\s*center/);
+     21|     expect(r).toMatch(/flex-wrap\s*:\s*wrap/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  20:07:23
+   Duration  554ms (transform 40ms, setup 0ms, collect 41ms, tests 11ms, environment 0ms, prepare 174ms)
+

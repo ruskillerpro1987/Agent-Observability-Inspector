@@ -429,6 +429,13 @@
   - Тест верификатора `src/components/audit/AuditPanel.actions.test.tsx` (3 теста, SHA-256 `28cdecb2c0fe3c1c10557aaf0e306e5f690429b6a23329a9c6873c11c6f64539`). Счётчики на коммите `a0b061d`: Vitest 1172 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2161`).
   - Мутационный аудит на коммите `a0b061d`: `MUT-001` (`src/components/audit/AuditPanel.tsx`, KILLED).
   - Приёмка: `node scripts/evidence.mjs --label "AuditPanel actions verify" -- "node scripts/verify_task.mjs --base 038f260 --solo"` (`RUN-2162`, `TASK DONE`, роли не разделены).
+- **Стилизация .audit-actions в App.css**: В `src/App.css` добавлено правило `.audit-actions` (`display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 8px 0;`):
+  - **Статус:** реализован и верифицирован (код `a3ffa1a`).
+  - Тест верификатора: `tests/app_css_audit_actions.test.ts` (5 тестов, SHA-256 `9fcda918d9b95097efffec1401c09613ed1c552dd88ef054a3665f3fde2f7685`).
+  - Счётчики на коммите `a3ffa1a`: Vitest 1177 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2184`, `RUN-2185`).
+  - Мутационный аудит на коммите `a3ffa1a`: `MUT-001` (margin out of range, KILLED), `MUT-002` (display block, KILLED), `MUT-003` (align-items flex-start, KILLED), `MUT-004` (gap 24px, KILLED).
+  - Замеры интерфейса в Chromium (Playwright) в тёмной и светлой темах (1280x830): `.audit-actions`: `scrollHeight == clientHeight == 21`, `scrollWidth == clientWidth == 1248`.
+  - Приёмка: `node scripts/evidence.mjs --label "audit actions verify" -- "node scripts/verify_task.mjs --base 4c491be --solo"` (`RUN-2186`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -481,3 +488,4 @@
 30. **Шаг 2.10**: Страница „Аудит“ в интерфейсе (`src/analysis/auditConfig.ts`, `src/components/audit/AuditPanel.tsx`, `src/components/session/SessionPane.tsx`, `src/App.css`). Реализован на коммите `eea57ea`, Vitest 1107 passed, 0 failed (`RUN-2116`), 4 мутации `MUT-001`–`MUT-004` KILLED, `verify_task` `RUN-2129` TASK DONE.
 31. **Шаг 2.11**: Аудит сессии из командной строки (`src/analysis/auditCli.ts`, `scripts/aoi_audit.mjs`, `src-tauri/src/bin/aoi_dump.rs`). Реализован на коммите `ef8efac`, Vitest 1169 passed, 0 failed (`RUN-2143`), Rust 199 passed, 0 failed (`RUN-2142`), 3 мутации `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2153` TASK DONE.
 32. **Фикс AuditPanel actions**: Добавлен класс `audit-actions` блоку кнопок копирования на странице «Аудит» (код `a0b061d`, 1172 Vitest тестов, `MUT-001` KILLED, `verify_task` `RUN-2162` `TASK DONE`).
+33. **Стилизация .audit-actions**: Правило `.audit-actions` в `src/App.css` для кнопок копирования на странице «Аудит» (код `a3ffa1a`, Vitest 1177 passed, 4 мутации KILLED, `verify_task` `RUN-2186` `TASK DONE`).

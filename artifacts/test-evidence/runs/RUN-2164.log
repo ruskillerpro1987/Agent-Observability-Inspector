@@ -1,0 +1,77 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css_audit_actions.test.ts (5 tests | 4 failed) 8ms
+   × App.css: .audit-actions > D1: правило существует 5ms
+     → expected '' not to be '' // Object.is equality
+   × App.css: .audit-actions > D2: ряд в одну линию: flex, выравнивание по центру, перенос при нехватке места 1ms
+     → expected '' to match /display\s*:\s*flex/
+   × App.css: .audit-actions > D3: зазор между кнопками от 4 до 12 px 0ms
+     → expected null not to be null
+   × App.css: .audit-actions > D4: вертикальный отступ от соседних блоков (margin вида «N 0») от 4 до 16 px 0ms
+     → expected null not to be null
+   ✓ App.css: .audit-actions > D5: без цветовых литералов в самом правиле 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css_audit_actions.test.ts > App.css: .audit-actions > D1: правило существует
+AssertionError: expected '' not to be '' // Object.is equality
+ ❯ tests/app_css_audit_actions.test.ts:16:19
+     14|   const r = rule('.audit-actions');
+     15|   it('D1: правило существует', () => {
+     16|     expect(r).not.toBe('');
+       |                   ^
+     17|   });
+     18|   it('D2: ряд в одну линию: flex, выравнивание по центру, перенос при …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/app_css_audit_actions.test.ts > App.css: .audit-actions > D2: ряд в одну линию: flex, выравнивание по центру, перенос при нехватке места
+AssertionError: expected '' to match /display\s*:\s*flex/
+
+- Expected: 
+/display\s*:\s*flex/
+
++ Received: 
+""
+
+ ❯ tests/app_css_audit_actions.test.ts:19:15
+     17|   });
+     18|   it('D2: ряд в одну линию: flex, выравнивание по центру, перенос при …
+     19|     expect(r).toMatch(/display\s*:\s*flex/);
+       |               ^
+     20|     expect(r).toMatch(/align-items\s*:\s*center/);
+     21|     expect(r).toMatch(/flex-wrap\s*:\s*wrap/);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/app_css_audit_actions.test.ts > App.css: .audit-actions > D3: зазор между кнопками от 4 до 12 px
+AssertionError: expected null not to be null
+ ❯ tests/app_css_audit_actions.test.ts:25:19
+     23|   it('D3: зазор между кнопками от 4 до 12 px', () => {
+     24|     const g = /gap\s*:\s*(\d+)px/.exec(r);
+     25|     expect(g).not.toBeNull();
+       |                   ^
+     26|     expect(Number(g![1])).toBeGreaterThanOrEqual(4);
+     27|     expect(Number(g![1])).toBeLessThanOrEqual(12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/app_css_audit_actions.test.ts > App.css: .audit-actions > D4: вертикальный отступ от соседних блоков (margin вида «N 0») от 4 до 16 px
+AssertionError: expected null not to be null
+ ❯ tests/app_css_audit_actions.test.ts:31:19
+     29|   it('D4: вертикальный отступ от соседних блоков (margin вида «N 0») о…
+     30|     const m = /margin\s*:\s*(\d+)px(?:\s+0)?\s*(?:;|$)/.exec(r.trim());
+     31|     expect(m).not.toBeNull();
+       |                   ^
+     32|     expect(Number(m![1])).toBeGreaterThanOrEqual(4);
+     33|     expect(Number(m![1])).toBeLessThanOrEqual(16);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  20:01:46
+   Duration  416ms (transform 31ms, setup 0ms, collect 32ms, tests 8ms, environment 0ms, prepare 133ms)
+
