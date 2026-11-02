@@ -30,7 +30,7 @@ describe('EXIT_CODES и USAGE', () => {
     expect(EXIT_CODES).toEqual({ clean: 0, warnings: 1, violations: 2, usage: 64, input: 66 });
   });
   it('E2: справка называет все параметры и коды выхода', () => {
-    for (const k of ['--root', '--allow-push', '--allow-outside', '--require', '--require-file', '--prompt-file', '--process', '--format', '--out', '--steps-json'.replace('--steps-json', '--help'), '64', '66']) {
+    for (const k of ['--root', '--allow-push', '--allow-outside', '--require', '--require-file', '--prompt-file', '--process', '--no-process', '--format', '--out', '--steps-json'.replace('--steps-json', '--help'), '64', '66']) {
       expect(USAGE, k).toContain(k);
     }
     expect(USAGE).toContain('--steps-json');
@@ -41,7 +41,7 @@ describe('parseCliArgs', () => {
   it('A1: один путь — файл .db; значения по умолчанию', () => {
     expect(ok(['C:\\a b\\s.db'])).toEqual({
       source: { kind: 'db', path: 'C:\\a b\\s.db' },
-      root: null, allowPush: false, process: false, allowOutside: [], require: [], requireFile: null, promptFile: null, format: 'md', out: null,
+      root: null, allowPush: false, process: true, allowOutside: [], require: [], requireFile: null, promptFile: null, format: 'md', out: null,
     });
   });
   it('A2: --steps-json вместо .db', () => {
@@ -50,7 +50,7 @@ describe('parseCliArgs', () => {
   it('A3: все параметры с отдельным значением', () => {
     const a = ok(['s.db', '--root', 'f:\\p', '--allow-push', '--allow-outside', 'c:\\a', '--allow-outside', 'd:\\b', '--require', 'T = test', '--require', 'B = build', '--require-file', 'r.txt', '--prompt-file', 'p.md', '--format', 'json', '--out', 'o.json']);
     expect(a).toEqual({
-      source: { kind: 'db', path: 's.db' }, root: 'f:\\p', allowPush: true, process: false, allowOutside: ['c:\\a', 'd:\\b'], require: ['T = test', 'B = build'],
+      source: { kind: 'db', path: 's.db' }, root: 'f:\\p', allowPush: true, process: true, allowOutside: ['c:\\a', 'd:\\b'], require: ['T = test', 'B = build'],
       requireFile: 'r.txt', promptFile: 'p.md', format: 'json', out: 'o.json',
     });
   });
@@ -102,13 +102,19 @@ describe('parseCliArgs', () => {
   it('A14: --allow-push не принимает значение', () => {
     expect(err(['s.db', '--allow-push=1'])).toBe('Параметр --allow-push не принимает значение');
   });
-  it('A17: --process — флаг без значения; по умолчанию выключен', () => {
-    expect(ok(['s.db']).process).toBe(false);
+  it('A17: --process и --no-process — флаги без значения; по умолчанию проверка процесса включена', () => {
+    expect(ok(['s.db']).process).toBe(true);
     expect(ok(['s.db', '--process']).process).toBe(true);
-    expect(ok(['--process', 's.db']).process).toBe(true);
+    expect(ok(['s.db', '--no-process']).process).toBe(false);
+    expect(ok(['--no-process', 's.db']).process).toBe(false);
   });
-  it('A18: --process не принимает значение', () => {
+  it('A17b: при обоих флагах побеждает последний', () => {
+    expect(ok(['s.db', '--no-process', '--process']).process).toBe(true);
+    expect(ok(['s.db', '--process', '--no-process']).process).toBe(false);
+  });
+  it('A18: флаги процесса не принимают значение', () => {
     expect(err(['s.db', '--process=1'])).toBe('Параметр --process не принимает значение');
+    expect(err(['s.db', '--no-process=1'])).toBe('Параметр --no-process не принимает значение');
   });
   it('A15: последнее значение одиночного параметра побеждает', () => {
     const a = ok(['s.db', '--root', 'a', '--root', 'b', '--format', 'json', '--format', 'md']);
@@ -145,14 +151,14 @@ describe('extractSteps', () => {
 describe('runAuditCli', () => {
   it('R1: по умолчанию Markdown, корень определён, код 2 («Нарушения»), stderr пуст', () => {
     const r = run();
-    const packet = buildAuditPacket(REAL, { workspaceRoot: ROOT });
+    const packet = buildAuditPacket(REAL, { workspaceRoot: ROOT, processChecks: true, taskText: null });
     expect(r.stdout).toBe(auditToMarkdown(packet, { workspaceRoot: ROOT, sessionId: 'sid' }));
     expect(r.exitCode).toBe(2);
     expect(r.stderr).toBe('');
   });
   it('R2: JSON: ровно auditToJson и один перевод строки в конце; разбирается', () => {
     const r = run({ format: 'json' });
-    const packet = buildAuditPacket(REAL, { workspaceRoot: ROOT });
+    const packet = buildAuditPacket(REAL, { workspaceRoot: ROOT, processChecks: true, taskText: null });
     expect(r.stdout).toBe(`${auditToJson(packet, { workspaceRoot: ROOT, sessionId: 'sid' })}\n`);
     expect(JSON.parse(r.stdout).verdict).toBe('violations');
     expect(r.exitCode).toBe(2);
@@ -190,7 +196,7 @@ describe('runAuditCli', () => {
     const steps = JSON.parse(JSON.stringify(REAL).replace('Get-ChildItem -Name', 'git push origin main')) as DecodedStep[];
     expect(run({}, { steps }).stdout).toMatch(/push/i);
     const allowed = run({ allowPush: true }, { steps });
-    const without = buildAuditPacket(steps, { workspaceRoot: ROOT, allow: ['push'] });
+    const without = buildAuditPacket(steps, { workspaceRoot: ROOT, allow: ['push'], processChecks: true, taskText: null });
     expect(allowed.stdout).toBe(auditToMarkdown(without, { workspaceRoot: ROOT, sessionId: 'sid' }));
     expect(run({}, { steps }).stdout).not.toBe(allowed.stdout);
   });
@@ -229,9 +235,11 @@ describe('runAuditCli', () => {
     expect(run({}, { steps, promptText: 'внешнее' }).stdout).toContain('> внешнее');
     expect(run({}, { steps, promptText: 'внешнее' }).stdout).not.toContain('из данных');
   });
-  it('R17: без --process в отчёте нет процесса', () => {
-    expect(run().stdout).not.toContain('## Процесс');
-    expect(JSON.parse(run({ format: 'json' }).stdout)).not.toHaveProperty('process');
+  it('R17: по умолчанию в отчёте есть процесс; с --no-process его нет', () => {
+    expect(run().stdout).toContain('## Процесс (');
+    expect(JSON.parse(run({ format: 'json' }).stdout)).toHaveProperty('process');
+    expect(run({ process: false }).stdout).not.toContain('## Процесс');
+    expect(JSON.parse(run({ process: false, format: 'json' }).stdout)).not.toHaveProperty('process');
   });
   it('R18: --process включает раздел и берёт задание из --prompt-file для сверки хешей', () => {
     const h = 'ab'.repeat(32);

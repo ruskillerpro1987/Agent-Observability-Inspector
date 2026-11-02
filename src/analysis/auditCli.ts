@@ -22,7 +22,8 @@ export const USAGE = [
   '  --require <правило>      Обязательное действие «Название = регэксп» (можно повторять)',
   '  --require-file <путь>    Файл со списком обязательных действий (по одному на строку)',
   '  --prompt-file <путь>     Файл с текстом исходного задания',
-  '  --process                Проверить соблюдение процесса по правилам проекта',
+  '  --process                проверять процесс по правилам проекта (включено по умолчанию)',
+  '  --no-process             не проверять процесс по правилам проекта',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -66,7 +67,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
 
   let root: string | null = null;
   let allowPush = false;
-  let processFlag = false;
+  let processFlag = true;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -99,6 +100,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
         return { kind: 'error', message: 'Параметр --process не принимает значение' };
       }
       processFlag = true;
+      continue;
+    }
+
+    if (name === '--no-process') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --no-process не принимает значение' };
+      }
+      processFlag = false;
       continue;
     }
 

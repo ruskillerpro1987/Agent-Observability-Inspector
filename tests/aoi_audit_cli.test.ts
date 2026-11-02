@@ -30,7 +30,7 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
     expect(r.out.split('\n').slice(0, 4)).toEqual([
       '# Аудит сессии —',
       '',
-      'Вердикт: **Нарушения** (ошибок: 1, предупреждений: 4)',
+      'Вердикт: **Нарушения** (ошибок: 1, предупреждений: 5)',
       'Корень проекта: `f:/AI/Antigravity`',
     ]);
     expect(r.out).toContain('## Нарушения (2)');
@@ -41,7 +41,7 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
     const j = JSON.parse(r.out);
     expect(j.schema).toBe('aoi.audit.v1');
     expect(j.verdict).toBe('violations');
-    expect(j.counts).toEqual({ errors: 1, warnings: 4 });
+    expect(j.counts).toEqual({ errors: 1, warnings: 5 });
     expect(j.workspaceRoot).toBe('f:/AI/Antigravity');
     expect(r.out.endsWith('}\n')).toBe(true);
   });
@@ -71,8 +71,9 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
     const r = cli(['--steps-json', STEPS, '--prompt-file', pf]);
     expect(r.out).toContain('## Задание\n> Проверь песочницу\n> и отчитайся\n');
   });
-  it('S11: без --process раздела «Процесс» нет', () => {
-    expect(cli(['--steps-json', STEPS]).out).not.toContain('## Процесс');
+  it('S11: по умолчанию раздел «Процесс» есть; с --no-process его нет', () => {
+    expect(cli(['--steps-json', STEPS]).out).toContain('## Процесс (');
+    expect(cli(['--steps-json', STEPS, '--no-process']).out).not.toContain('## Процесс');
   });
   it('S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта', () => {
     const r = cli(['--steps-json', STEPS, '--process', '--format', 'json']);
@@ -81,7 +82,7 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
     const missing = j.process.filter((x: { status: string }) => x.status === 'missing').map((x: { id: string }) => x.id);
     expect(missing).toEqual(['report_sections']);
     expect(j.process.find((x: { id: string }) => x.id === 'hash_check')).toMatchObject({ status: 'na', detail: 'Текст задания не передан' });
-    const base = JSON.parse(cli(['--steps-json', STEPS, '--format', 'json']).out);
+    const base = JSON.parse(cli(['--steps-json', STEPS, '--no-process', '--format', 'json']).out);
     expect(j.counts).toEqual({ errors: base.counts.errors, warnings: base.counts.warnings + 1 });
   });
   it('S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2', () => {
