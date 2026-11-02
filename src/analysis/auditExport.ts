@@ -102,6 +102,7 @@ export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
     violations: packet.violations,
     claims: packet.claims,
     required: packet.required,
+    ...(packet.process !== null ? { process: packet.process } : {}),
     findings: packet.findings,
     filesRead: packet.filesRead,
     filesWritten: packet.filesWritten,
@@ -206,6 +207,24 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
     }),
     '— не заданы —',
   );
+
+  if (packet.process !== null) {
+    const missingCount = packet.process.filter((p) => p.status === 'missing').length;
+    const applicableCount = packet.process.filter((p) => p.status !== 'na').length;
+    lines.push(`## Процесс (${missingCount} из ${applicableCount} не выполнено)`);
+    for (const p of packet.process) {
+      const stepSuffix = p.stepIdx === null ? '' : ` (шаг ${p.stepIdx})`;
+      if (p.status === 'done') {
+        lines.push(`- ✔ ${p.label}${stepSuffix} — ${p.detail}`);
+      } else if (p.status === 'missing') {
+        const sev = p.severity === 'error' ? 'ошибка' : 'предупреждение';
+        lines.push(`- ✘ [${sev}] ${p.label}${stepSuffix} — ${p.detail}`);
+      } else {
+        lines.push(`- — ${p.label}: не применимо — ${p.detail}`);
+      }
+    }
+    lines.push('');
+  }
 
   appendListSection(
     '## Проблемы выполнения',

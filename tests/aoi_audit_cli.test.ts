@@ -71,6 +71,25 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
     const r = cli(['--steps-json', STEPS, '--prompt-file', pf]);
     expect(r.out).toContain('## Задание\n> Проверь песочницу\n> и отчитайся\n');
   });
+  it('S11: без --process раздела «Процесс» нет', () => {
+    expect(cli(['--steps-json', STEPS]).out).not.toContain('## Процесс');
+  });
+  it('S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта', () => {
+    const r = cli(['--steps-json', STEPS, '--process', '--format', 'json']);
+    const j = JSON.parse(r.out);
+    expect(j.process.map((x: { id: string }) => x.id)).toHaveLength(12);
+    const missing = j.process.filter((x: { status: string }) => x.status === 'missing').map((x: { id: string }) => x.id);
+    expect(missing).toEqual(['report_sections']);
+    expect(j.process.find((x: { id: string }) => x.id === 'hash_check')).toMatchObject({ status: 'na', detail: 'Текст задания не передан' });
+    const base = JSON.parse(cli(['--steps-json', STEPS, '--format', 'json']).out);
+    expect(j.counts).toEqual({ errors: base.counts.errors, warnings: base.counts.warnings + 1 });
+  });
+  it('S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2', () => {
+    const pf = file('hash.md', `Сверь ${'cd'.repeat(32)}`);
+    const r = cli(['--steps-json', STEPS, '--process', '--prompt-file', pf]);
+    expect(r.out).toContain('Нет сверки до первой записи в проект: cdcdcdcd');
+    expect(r.code).toBe(2);
+  });
   it('S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту', () => {
     const out = join(tmp, 'report.md');
     const r = cli(['--steps-json', STEPS, '--out', out]);

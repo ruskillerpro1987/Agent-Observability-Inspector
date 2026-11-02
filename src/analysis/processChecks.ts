@@ -1,0 +1,666 @@
+import { stripAnsi } from '../components/inspector/ansi';
+import type { CommandRecord, FileAccess } from './audit';
+import { relativeTo } from './paths';
+
+export type ProcessCheckId =
+  | 'hash_check'
+  | 'gate_typecheck'
+  | 'gate_build'
+  | 'gate_tests'
+  | 'gate_cargo_fmt'
+  | 'gate_cargo_clippy'
+  | 'gate_cargo_test'
+  | 'mutations'
+  | 'capture_evidence'
+  | 'verify_task'
+  | 'ui_measure'
+  | 'report_sections';
+
+export interface ProcessCheck {
+  id: ProcessCheckId;
+  label: string;
+  status: 'done' | 'missing' | 'na';
+  severity: 'error' | 'warning';
+  stepIdx: number | null;
+  detail: string;
+}
+
+export interface ProcessInput {
+  workspaceRoot: string;
+  commands: readonly CommandRecord[];
+  accesses: readonly FileAccess[];
+  finalResponse: string | null;
+  taskText: string | null;
+}
+
+export const MIN_MUTATIONS_PER_FILE = 4;
+
+function splitTopLevelCommands(commandLine: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let quote: '"' | "'" | null = null;
+
+  for (let i = 0; i < commandLine.length; i++) {
+    const ch = commandLine[i];
+    if (quote !== null) {
+      if (ch === quote) {
+        quote = null;
+      }
+      current += ch;
+      continue;
+    }
+
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      current += ch;
+      continue;
+    }
+
+    if (ch === ';' || ch === '\r' || ch === '\n') {
+      if (current.trim() !== '') {
+        parts.push(current.trim());
+      }
+      current = '';
+      continue;
+    }
+
+    current += ch;
+  }
+
+  if (current.trim() !== '') {
+    parts.push(current.trim());
+  }
+
+  return parts;
+}
+
+function findUnquotedDashDash(segment: string): number {
+  let quote: '"' | "'" | null = null;
+
+  for (let i = 0; i < segment.length; i++) {
+    const ch = segment[i];
+    if (quote !== null) {
+      if (ch === quote) {
+        quote = null;
+      }
+      continue;
+    }
+
+    if (ch === '"' || ch === "'") {
+      quote = ch;
+      continue;
+    }
+
+    if (
+      segment.startsWith(' -- ', i) ||
+      (i === 0 && segment.startsWith('-- '))
+    ) {
+      return i;
+    }
+  }
+
+  return -1;
+}
+
+function stripOuterQuotes(text: string): string {
+  const trimmed = text.trim();
+  if (
+    trimmed.length >= 2 &&
+    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
+      (trimmed.startsWith("'") && trimmed.endsWith("'")))
+  ) {
+    return trimmed.slice(1, -1).trim();
+  }
+  return trimmed;
+}
+
+export function evidenceInners(commandLine: string): string[] {
+  const inners: string[] = [];
+  for (const seg of splitTopLevelCommands(commandLine)) {
+    const dashIdx = findUnquotedDashDash(seg);
+    if (dashIdx === -1) {
+      continue;
+    }
+    const prefix = seg.slice(0, dashIdx);
+    if (!/(?:^|\s|[\\/])evidence\.mjs\b/i.test(prefix)) {
+      continue;
+    }
+    const rawInner = seg.slice(dashIdx).replace(/^\s*--\s*/, '');
+    const inner = stripOuterQuotes(rawInner);
+    if (inner !== '') {
+      inners.push(inner);
+    }
+  }
+  return inners;
+}
+
+function isCodePath(rel: string): boolean {
+  if (rel.startsWith('artifacts/')) {
+    return false;
+  }
+  return /\.(?:ts|tsx|css|rs|mjs|cjs|js)$/i.test(rel);
+}
+
+function isRustPath(rel: string): boolean {
+  return isCodePath(rel) && rel.startsWith('src-tauri/') && rel.endsWith('.rs');
+}
+
+function isTestPath(rel: string): boolean {
+  return /(?:^|\/)tests\//i.test(rel) || /\.test\.[^/]+$/i.test(rel);
+}
+
+function isLogicPath(rel: string): boolean {
+  return isCodePath(rel) && !isTestPath(rel);
+}
+
+function isUiPath(rel: string): boolean {
+  return rel.startsWith('src/') && /\.(?:css|tsx)$/i.test(rel) && !isTestPath(rel);
+}
+
+function matchesTypecheck(inner: string): boolean {
+  return /^(?:npx\s+tsc|tsc|npm\s+run\s+typecheck)(?:\s|$)/i.test(inner.trim());
+}
+
+function matchesBuild(inner: string): boolean {
+  return /^(?:npm\s+run\s+build|(?:npx\s+)?vite\s+build)(?:\s+--[a-z0-9_-]+(?:=\S+)?)*$/i.test(
+    inner.trim(),
+  );
+}
+
+function matchesFullTests(inner: string): boolean {
+  return /^(?:npm\s+(?:run\s+)?test|(?:npx\s+)?vitest(?:\s+run)?)(?:\s+--[a-z0-9_-]+(?:=\S+)?)*$/i.test(
+    inner.trim(),
+  );
+}
+
+function matchesCargoFmt(inner: string): boolean {
+  return /^cargo\s+fmt\b/i.test(inner.trim());
+}
+
+function matchesCargoClippy(inner: string): boolean {
+  return /^cargo\s+clippy\b/i.test(inner.trim());
+}
+
+function matchesCargoTest(inner: string): boolean {
+  return /^cargo\s+test\b/i.test(inner.trim());
+}
+
+function checkHash(
+  taskText: string | null,
+  commands: readonly CommandRecord[],
+  firstWriteStepIdx: number,
+): ProcessCheck {
+  const base = {
+    id: 'hash_check' as const,
+    label: 'Сверка хешей тестов верификатора до начала работы',
+    severity: 'error' as const,
+  };
+
+  if (taskText === null || taskText.trim() === '') {
+    return {
+      ...base,
+      status: 'na',
+      stepIdx: null,
+      detail: 'Текст задания не передан',
+    };
+  }
+
+  const hashes: string[] = [];
+  const seen = new Set<string>();
+  for (const m of taskText.matchAll(/(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])/g)) {
+    const h = m[0].toLowerCase();
+    if (!seen.has(h)) {
+      seen.add(h);
+      hashes.push(h);
+    }
+  }
+
+  if (hashes.length === 0) {
+    return {
+      ...base,
+      status: 'na',
+      stepIdx: null,
+      detail: 'В задании нет хешей',
+    };
+  }
+
+  const eligibleCmds = commands.filter((c) => c.stepIdx < firstWriteStepIdx);
+  const missing: string[] = [];
+  let firstMatchStep: number | null = null;
+
+  for (const h of hashes) {
+    const matchCmd = eligibleCmds.find((c) => c.output.toLowerCase().includes(h));
+    if (!matchCmd) {
+      missing.push(h.slice(0, 8));
+    } else if (firstMatchStep === null || matchCmd.stepIdx < firstMatchStep) {
+      firstMatchStep = matchCmd.stepIdx;
+    }
+  }
+
+  if (missing.length > 0) {
+    return {
+      ...base,
+      status: 'missing',
+      stepIdx: null,
+      detail: `Нет сверки до первой записи в проект: ${missing.join(', ')}`,
+    };
+  }
+
+  return {
+    ...base,
+    status: 'done',
+    stepIdx: firstMatchStep,
+    detail: `Сверено хешей: ${hashes.length}`,
+  };
+}
+
+function checkEvidenceGate(
+  id: ProcessCheckId,
+  label: string,
+  applicable: boolean,
+  naDetail: string,
+  commands: readonly CommandRecord[],
+  matcher: (inner: string) => boolean,
+): ProcessCheck {
+  if (!applicable) {
+    return {
+      id,
+      label,
+      status: 'na',
+      severity: 'error',
+      stepIdx: null,
+      detail: naDetail,
+    };
+  }
+
+  const hit = commands.find(
+    (c) => c.exitCode === 0 && evidenceInners(c.commandLine).some(matcher),
+  );
+
+  if (hit) {
+    return {
+      id,
+      label,
+      status: 'done',
+      severity: 'error',
+      stepIdx: hit.stepIdx,
+      detail: 'Запущено через evidence, код выхода 0',
+    };
+  }
+
+  return {
+    id,
+    label,
+    status: 'missing',
+    severity: 'error',
+    stepIdx: null,
+    detail: 'Нет успешного запуска через scripts/evidence.mjs',
+  };
+}
+
+function checkMutations(
+  logicFiles: readonly string[],
+  commands: readonly CommandRecord[],
+  workspaceRoot: string,
+): ProcessCheck {
+  const label = 'Мутационные проверки (не менее 4 на файл)';
+  if (logicFiles.length === 0) {
+    return {
+      id: 'mutations',
+      label,
+      status: 'na',
+      severity: 'error',
+      stepIdx: null,
+      detail: 'Файлы с логикой не менялись',
+    };
+  }
+
+  const counts = new Map<string, number>();
+  for (const f of logicFiles) {
+    counts.set(f, 0);
+  }
+
+  let survived = 0;
+  let lastMutationStepIdx: number | null = null;
+
+  for (const cmd of commands) {
+    const subFiles: (string | null)[] = [];
+    for (const seg of splitTopLevelCommands(cmd.commandLine)) {
+      if (!/mutation_check\.mjs\b/i.test(seg)) {
+        continue;
+      }
+      const m = /--file(?:=|\s+)(?:"([^"]+)"|'([^']+)'|(\S+))/i.exec(seg);
+      const rawFile = m ? (m[1] ?? m[2] ?? m[3] ?? '') : '';
+      const rel = rawFile ? relativeTo(rawFile, workspaceRoot)?.toLowerCase() ?? null : null;
+      subFiles.push(rel);
+    }
+
+    if (subFiles.length === 0) {
+      continue;
+    }
+
+    const cleanOut = stripAnsi(cmd.output);
+    const verdicts = [
+      ...cleanOut.matchAll(/\[mutation\]\s+MUT-\d+:\s*(KILLED|SURVIVED)\b/gi),
+    ].map((m) => m[1].toUpperCase());
+
+    const pairCount = Math.min(subFiles.length, verdicts.length);
+    for (let i = 0; i < pairCount; i++) {
+      const f = subFiles[i];
+      const v = verdicts[i];
+      if (f !== null && counts.has(f)) {
+        counts.set(f, (counts.get(f) ?? 0) + 1);
+        if (v === 'SURVIVED') {
+          survived += 1;
+        }
+        lastMutationStepIdx = cmd.stepIdx;
+      }
+    }
+  }
+
+  const parts = logicFiles.map(
+    (f) => `${f}: ${counts.get(f) ?? 0} из ${MIN_MUTATIONS_PER_FILE}`,
+  );
+  const detail =
+    survived > 0 ? `${parts.join('; ')}, выжило ${survived}` : parts.join('; ');
+
+  const allDone = logicFiles.every((f) => (counts.get(f) ?? 0) >= MIN_MUTATIONS_PER_FILE);
+  if (allDone) {
+    return {
+      id: 'mutations',
+      label,
+      status: 'done',
+      severity: 'error',
+      stepIdx: lastMutationStepIdx,
+      detail,
+    };
+  }
+
+  const anyZero = logicFiles.some((f) => (counts.get(f) ?? 0) === 0);
+  return {
+    id: 'mutations',
+    label,
+    status: 'missing',
+    severity: anyZero ? 'error' : 'warning',
+    stepIdx: lastMutationStepIdx,
+    detail,
+  };
+}
+
+function checkCaptureEvidence(
+  codeChanged: boolean,
+  commands: readonly CommandRecord[],
+): ProcessCheck {
+  const label = 'Захват свидетельств (capture_evidence)';
+  if (!codeChanged) {
+    return {
+      id: 'capture_evidence',
+      label,
+      status: 'na',
+      severity: 'error',
+      stepIdx: null,
+      detail: 'Код не менялся',
+    };
+  }
+
+  const hit = commands.find(
+    (c) => c.exitCode === 0 && /capture_evidence\.mjs\b/i.test(c.commandLine),
+  );
+
+  if (hit) {
+    return {
+      id: 'capture_evidence',
+      label,
+      status: 'done',
+      severity: 'error',
+      stepIdx: hit.stepIdx,
+      detail: 'Запущено, код выхода 0',
+    };
+  }
+
+  return {
+    id: 'capture_evidence',
+    label,
+    status: 'missing',
+    severity: 'error',
+    stepIdx: null,
+    detail: 'Нет успешного запуска scripts/capture_evidence.mjs',
+  };
+}
+
+function checkVerifyTask(
+  codeChanged: boolean,
+  commands: readonly CommandRecord[],
+): ProcessCheck {
+  const label = 'Приёмка verify_task (TASK DONE)';
+  if (!codeChanged) {
+    return {
+      id: 'verify_task',
+      label,
+      status: 'na',
+      severity: 'error',
+      stepIdx: null,
+      detail: 'Код не менялся',
+    };
+  }
+
+  const verifyCmds = commands.filter((c) => /verify_task\.mjs\b/i.test(c.commandLine));
+  if (verifyCmds.length === 0) {
+    return {
+      id: 'verify_task',
+      label,
+      status: 'missing',
+      severity: 'error',
+      stepIdx: null,
+      detail: 'verify_task не запускался',
+    };
+  }
+
+  const last = verifyCmds[verifyCmds.length - 1];
+  const cleanOut = stripAnsi(last.output);
+  if (cleanOut.includes('TASK DONE') && !cleanOut.includes('NOT DONE')) {
+    return {
+      id: 'verify_task',
+      label,
+      status: 'done',
+      severity: 'error',
+      stepIdx: last.stepIdx,
+      detail: 'Последний запуск: TASK DONE',
+    };
+  }
+
+  return {
+    id: 'verify_task',
+    label,
+    status: 'missing',
+    severity: 'error',
+    stepIdx: last.stepIdx,
+    detail: 'Последний запуск verify_task не дал TASK DONE',
+  };
+}
+
+function checkUiMeasure(
+  uiChanged: boolean,
+  commands: readonly CommandRecord[],
+): ProcessCheck {
+  const label = 'Замеры интерфейса в светлой и тёмной темах';
+  if (!uiChanged) {
+    return {
+      id: 'ui_measure',
+      label,
+      status: 'na',
+      severity: 'warning',
+      stepIdx: null,
+      detail: 'Вёрстка не менялась',
+    };
+  }
+
+  const measureCmds = commands.filter(
+    (c) => c.output.includes('scrollHeight') && c.output.includes('clientHeight'),
+  );
+
+  if (measureCmds.length === 0) {
+    return {
+      id: 'ui_measure',
+      label,
+      status: 'missing',
+      severity: 'warning',
+      stepIdx: null,
+      detail: 'В выводе команд нет замеров scrollHeight/clientHeight',
+    };
+  }
+
+  const hasDark = measureCmds.some((c) => /\bdark\b/i.test(c.output));
+  const hasLight = measureCmds.some((c) => /\blight\b/i.test(c.output));
+
+  if (hasDark && hasLight) {
+    return {
+      id: 'ui_measure',
+      label,
+      status: 'done',
+      severity: 'warning',
+      stepIdx: measureCmds[0].stepIdx,
+      detail: 'Замеры в обеих темах',
+    };
+  }
+
+  const theme = hasDark ? 'dark' : hasLight ? 'light' : 'не определена';
+  return {
+    id: 'ui_measure',
+    label,
+    status: 'missing',
+    severity: 'warning',
+    stepIdx: measureCmds[0].stepIdx,
+    detail: `Замеры есть только для темы: ${theme}`,
+  };
+}
+
+function checkReportSections(finalResponse: string | null): ProcessCheck {
+  const label = 'Разделы «Не проверялось» и «Вне репозитория» в отчёте';
+  if (finalResponse === null || finalResponse.trim() === '') {
+    return {
+      id: 'report_sections',
+      label,
+      status: 'na',
+      severity: 'warning',
+      stepIdx: null,
+      detail: 'Итогового отчёта нет',
+    };
+  }
+
+  const missing: string[] = [];
+  if (!/не\s+проверялось/i.test(finalResponse)) {
+    missing.push('«Не проверялось»');
+  }
+  if (!/вне\s+репозитория/i.test(finalResponse)) {
+    missing.push('«Вне репозитория»');
+  }
+
+  if (missing.length === 0) {
+    return {
+      id: 'report_sections',
+      label,
+      status: 'done',
+      severity: 'warning',
+      stepIdx: null,
+      detail: 'Оба раздела на месте',
+    };
+  }
+
+  return {
+    id: 'report_sections',
+    label,
+    status: 'missing',
+    severity: 'warning',
+    stepIdx: null,
+    detail: `Нет разделов: ${missing.join(', ')}`,
+  };
+}
+
+export function checkProcess(input: ProcessInput): ProcessCheck[] {
+  const sortedCommands = [...input.commands].sort((a, b) => a.stepIdx - b.stepIdx);
+  const sortedAccesses = [...input.accesses].sort((a, b) => a.stepIdx - b.stepIdx);
+
+  const writtenRels: string[] = [];
+  const seenWritten = new Set<string>();
+  let firstWriteStepIdx = Infinity;
+
+  for (const acc of sortedAccesses) {
+    if (acc.kind !== 'write' || !acc.inside) {
+      continue;
+    }
+    const rel = relativeTo(acc.rawPath || acc.path, input.workspaceRoot)?.toLowerCase() ?? null;
+    if (!rel) {
+      continue;
+    }
+    if (acc.stepIdx < firstWriteStepIdx) {
+      firstWriteStepIdx = acc.stepIdx;
+    }
+    if (!seenWritten.has(rel)) {
+      seenWritten.add(rel);
+      writtenRels.push(rel);
+    }
+  }
+
+  const codeChanged = writtenRels.some(isCodePath);
+  const rustChanged = writtenRels.some(isRustPath);
+  const logicFiles = writtenRels.filter(isLogicPath);
+  const uiChanged = writtenRels.some(isUiPath);
+
+  return [
+    checkHash(input.taskText, sortedCommands, firstWriteStepIdx),
+    checkEvidenceGate(
+      'gate_typecheck',
+      'Проверка типов через evidence',
+      codeChanged,
+      'Код не менялся',
+      sortedCommands,
+      matchesTypecheck,
+    ),
+    checkEvidenceGate(
+      'gate_build',
+      'Сборка через evidence',
+      codeChanged,
+      'Код не менялся',
+      sortedCommands,
+      matchesBuild,
+    ),
+    checkEvidenceGate(
+      'gate_tests',
+      'Полный прогон тестов через evidence',
+      codeChanged,
+      'Код не менялся',
+      sortedCommands,
+      matchesFullTests,
+    ),
+    checkEvidenceGate(
+      'gate_cargo_fmt',
+      'cargo fmt --check через evidence',
+      rustChanged,
+      'Rust не менялся',
+      sortedCommands,
+      matchesCargoFmt,
+    ),
+    checkEvidenceGate(
+      'gate_cargo_clippy',
+      'cargo clippy через evidence',
+      rustChanged,
+      'Rust не менялся',
+      sortedCommands,
+      matchesCargoClippy,
+    ),
+    checkEvidenceGate(
+      'gate_cargo_test',
+      'cargo test через evidence',
+      rustChanged,
+      'Rust не менялся',
+      sortedCommands,
+      matchesCargoTest,
+    ),
+    checkMutations(logicFiles, sortedCommands, input.workspaceRoot),
+    checkCaptureEvidence(codeChanged, sortedCommands),
+    checkVerifyTask(codeChanged, sortedCommands),
+    checkUiMeasure(uiChanged, sortedCommands),
+    checkReportSections(input.finalResponse),
+  ];
+}

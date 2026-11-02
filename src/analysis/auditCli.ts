@@ -22,6 +22,7 @@ export const USAGE = [
   '  --require <правило>      Обязательное действие «Название = регэксп» (можно повторять)',
   '  --require-file <путь>    Файл со списком обязательных действий (по одному на строку)',
   '  --prompt-file <путь>     Файл с текстом исходного задания',
+  '  --process                Проверить соблюдение процесса по правилам проекта',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -33,6 +34,7 @@ export interface CliArgs {
   source: { kind: 'db' | 'steps'; path: string };
   root: string | null;
   allowPush: boolean;
+  process: boolean;
   allowOutside: string[];
   require: string[];
   requireFile: string | null;
@@ -64,6 +66,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
 
   let root: string | null = null;
   let allowPush = false;
+  let processFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -88,6 +91,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
         return { kind: 'error', message: 'Параметр --allow-push не принимает значение' };
       }
       allowPush = true;
+      continue;
+    }
+
+    if (name === '--process') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --process не принимает значение' };
+      }
+      processFlag = true;
       continue;
     }
 
@@ -159,6 +170,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       source,
       root,
       allowPush,
+      process: processFlag,
       allowOutside,
       require,
       requireFile,
@@ -241,6 +253,11 @@ export function runAuditCli({
       stdout: '',
       stderr,
     };
+  }
+
+  if (args.process) {
+    config.processChecks = true;
+    config.taskText = promptText;
   }
 
   const packet = buildAuditPacket(steps, config);

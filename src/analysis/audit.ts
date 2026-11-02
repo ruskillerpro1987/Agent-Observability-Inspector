@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
 import { findIssues, type Finding } from './findings';
 import { isInside, matchesGlob, normalizePath, pathKey, relativeTo } from './paths';
+import { checkProcess, type ProcessCheck } from './processChecks';
 
 export type AllowRule =
   | 'push'
@@ -22,6 +23,8 @@ export interface AuditConfig {
   protectedPaths?: string[];
   allow?: AllowRule[];
   requiredActions?: RequiredAction[];
+  processChecks?: boolean;
+  taskText?: string | null;
 }
 
 export type AccessKind =
@@ -118,6 +121,7 @@ export interface AuditPacket {
   violations: Violation[];
   claims: Claim[];
   required: RequiredCheck[];
+  process: ProcessCheck[] | null;
   findings: Finding[];
   counts: { errors: number; warnings: number };
   verdict: 'clean' | 'warnings' | 'violations';
@@ -654,14 +658,38 @@ export function buildAuditPacket(
 
   const findings = findIssues(sortedSteps);
 
+  const effectiveTaskText =
+    typeof config.taskText === 'string' && config.taskText.trim() !== ''
+      ? config.taskText
+      : prompt;
+
+  const process: ProcessCheck[] | null = config.processChecks
+    ? checkProcess({
+        workspaceRoot: config.workspaceRoot,
+        commands,
+        accesses,
+        finalResponse,
+        taskText: effectiveTaskText,
+      })
+    : null;
+
+  const processErrors =
+    process === null
+      ? 0
+      : process.filter((p) => p.status === 'missing' && p.severity === 'error').length;
+  const processWarnings =
+    process === null
+      ? 0
+      : process.filter((p) => p.status === 'missing' && p.severity === 'warning').length;
+
   const errorViolations = violations.filter((v) => v.severity === 'error').length;
   const contradictedClaims = claims.filter((c) => c.status === 'contradicted').length;
   const undoneRequired = required.filter((r) => !r.done).length;
-  const errors = errorViolations + contradictedClaims + undoneRequired;
+  const errors = errorViolations + contradictedClaims + undoneRequired + processErrors;
 
   const warningViolations = violations.filter((v) => v.severity === 'warning').length;
   const nonInfoFindings = findings.filter((f) => f.severity !== 'info').length;
-  const warnings = warningViolations + nonInfoFindings;
+  const warnings = warningViolations + nonInfoFindings + processWarnings;
 
   const verdict: AuditPacket['verdict'] =
     errors > 0 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';
@@ -678,6 +706,7 @@ export function buildAuditPacket(
     violations,
     claims,
     required,
+    process,
     findings,
     counts: { errors, warnings },
     verdict,
