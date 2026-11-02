@@ -445,6 +445,16 @@
   - Тесты верификатора: `src/analysis/processChecks.test.ts` (95 тестов), `src/analysis/auditCli.test.ts` (46 тестов), `tests/aoi_audit_cli.test.ts` (23 теста). Счётчики на коммите `3e939b4`: Vitest 1279 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2193`, `RUN-2242`).
   - Мутационный аудит на коммите `3e939b4`: 16 мутаций `MUT-001`–`MUT-016` (по 4 на `processChecks.ts`, `audit.ts`, `auditExport.ts`, `auditCli.ts`) — все `KILLED`, 0 `SURVIVED`.
   - Приёмка: `node scripts/evidence.mjs --label "2.12b verify_task" -- "node scripts/verify_task.mjs --base ac0926b --solo"` (`RUN-2243`, `TASK DONE`, роли не разделены).
+- **Шаг 2.12c**: Исправление ошибок аудита, найденных на реальной сессии (`src/analysis/audit.ts`, `src/analysis/auditRealData.test.ts`):
+  - **Статус:** реализован и верифицирован (код `df3d67b`, verify_task `RUN-2268` TASK DONE).
+  - В `src/analysis/audit.ts`:
+    1. Извлечение кода выхода из текста (`parseExitCodeFromText`): если `exit_code` из данных равен `null`, берётся из начала текста результата по шаблону `/^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+(-?\d+)\./` (с поддержкой ведущих пробелов, переводов строк, ANSI-кодов и отрицательных чисел). Явный `exit_code` из данных приоритетнее текста; фраза в середине вывода игнорируется.
+    2. Фильтрация ложных заявлений о числе тестов (`testCountRe`): число не должно непосредственно следовать за буквой, цифрой или дефисом (`(?<![\p{L}\p{N}-])`), исключая совпадения вида `SHA-256 тестов`, `abc1279 passed`, `x-1279 passed`. Конструкции `N test files` / `N test file` исключены из заявлений о числе тестов (`(?!\s+files?\b)`).
+    3. Ограничение источников прогонов и коммитов: `testRuns`, `commits` и шестнадцатеричные токены для сверки заявлений извлекаются строго из вызовов `run_command` и `command_status`. Результаты `read_file`, `view_file`, `grep_search`, `list_dir` игнорируются при сборе прогонов и коммитов.
+  - Тест верификатора: `src/analysis/auditRealData.test.ts` (22 теста, SHA-256 `0949295738fe9574c6f25ff21bbaaa89b3c1720cc2edaa8a7b76682edc65cbb4` проверен).
+  - Счётчики тестов на коммите `df3d67b`: Vitest 1301 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2267`); `npm run typecheck` exit 0 (`RUN-2249`); `npm run build` exit 0 (`RUN-2250`).
+  - Мутационный аудит на коммите `df3d67b`: 5 мутаций `MUT-001`–`MUT-005` в `audit.ts` (K4, K6, C1/C5, C2/C4, P1/P2) — все `KILLED`, 0 `SURVIVED`.
+  - Приёмка: `node scripts/evidence.mjs --label "2.12c verify_task" -- "node scripts/verify_task.mjs --base 955a3f7 --solo"` (`RUN-2268`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -499,3 +509,4 @@
 32. **Фикс AuditPanel actions**: Добавлен класс `audit-actions` блоку кнопок копирования на странице «Аудит» (код `a0b061d`, 1172 Vitest тестов, `MUT-001` KILLED, `verify_task` `RUN-2162` `TASK DONE`).
 33. **Стилизация .audit-actions**: Правило `.audit-actions` в `src/App.css` для кнопок копирования на странице «Аудит» (код `a3ffa1a`, Vitest 1177 passed, 4 мутации KILLED, `verify_task` `RUN-2186` `TASK DONE`).
 34. **Шаг 2.12b**: Проверка процесса работы агента по журналу команд в ядре аудита и CLI (`src/analysis/processChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditExport.ts`, `src/analysis/auditCli.ts`; код `3e939b4`, Vitest 1279 passed (`RUN-2193`, `RUN-2242`), 16 мутаций `MUT-001`–`MUT-016` KILLED, `verify_task` `RUN-2243` `TASK DONE`).
+35. **Шаг 2.12c**: Исправление ошибок аудита, найденных на реальной сессии (`src/analysis/audit.ts`, `src/analysis/auditRealData.test.ts`; код `df3d67b`, Vitest 1301 passed (`RUN-2267`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2268` `TASK DONE`).

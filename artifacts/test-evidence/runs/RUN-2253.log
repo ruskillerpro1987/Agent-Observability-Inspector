@@ -1,0 +1,32 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+···x··················
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditRealData.test.ts > код выхода из текста результата > K4: явный код из данных важнее текста
+AssertionError: expected +0 to be 5 // Object.is equality
+
+- Expected
++ Received
+
+- 5
++ 0
+
+ ❯ src/analysis/auditRealData.test.ts:36:56
+     34|   });
+     35|   it('K4: явный код из данных важнее текста', () => {
+     36|     expect(exitOf('Command exited with code 0.\n', 5)).toBe(5);
+       |                                                        ^
+     37|     expect(exitOf('Command exited with code 3.\n', 0)).toBe(0);
+     38|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  07:11:05
+   Duration  456ms (transform 82ms, setup 0ms, collect 101ms, tests 23ms, environment 0ms, prepare 120ms)
+

@@ -1,0 +1,32 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·····x················
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditRealData.test.ts > код выхода из текста результата > K6: фраза не в начале вывода (напечатана самой программой) кодом не считается
+AssertionError: expected 9 to be null
+
+- Expected: 
+null
+
++ Received: 
+9
+
+ ❯ src/analysis/auditRealData.test.ts:44:57
+     42|   });
+     43|   it('K6: фраза не в начале вывода (напечатана самой программой) кодом…
+     44|     expect(exitOf('echo\nCommand exited with code 9.')).toBeNull();
+       |                                                         ^
+     45|     expect(exitOf('Output: Command exited with code 9.')).toBeNull();
+     46|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  07:11:16
+   Duration  469ms (transform 97ms, setup 0ms, collect 119ms, tests 23ms, environment 0ms, prepare 112ms)
+

@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 16ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  07:07:29
+   Duration  455ms (transform 86ms, setup 0ms, collect 104ms, tests 16ms, environment 0ms, prepare 127ms)
+

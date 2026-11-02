@@ -1,0 +1,64 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+··········x·x·········
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditRealData.test.ts > числа тестов в отчёте агента > C2: «55 test files» — число файлов, не тестов; «1279 passed» остаётся заявлением
+AssertionError: expected [ [ '55 test', 'contradicted' ], …(1) ] to deeply equal [ [ '1279 passed', 'confirmed' ] ]
+
+- Expected
++ Received
+
+  [
+    [
++     "55 test",
++     "contradicted",
++   ],
++   [
+      "1279 passed",
+      "confirmed",
+    ],
+  ]
+
+ ❯ src/analysis/auditRealData.test.ts:84:50
+     82|   });
+     83|   it('C2: «55 test files» — число файлов, не тестов; «1279 passed» ост…
+     84|     expect(claims('55 test files, 1279 passed')).toEqual([['1279 passe…
+       |                                                  ^
+     85|   });
+     86|   it('C3: «55 tests», «1279 тестов» по-прежнему заявления', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/auditRealData.test.ts > числа тестов в отчёте агента > C4: «12 test file» (ед. число) — тоже файлы
+AssertionError: expected [ [ '12 test', 'contradicted' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "12 test",
++     "contradicted",
++   ],
++ ]
+
+ ❯ src/analysis/auditRealData.test.ts:91:36
+     89|   });
+     90|   it('C4: «12 test file» (ед. число) — тоже файлы', () => {
+     91|     expect(claims('12 test file')).toEqual([]);
+       |                                    ^
+     92|   });
+     93|   it('C5: число с дефисом/буквой перед ним не берётся (v-1279 passed, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  07:11:48
+   Duration  478ms (transform 84ms, setup 0ms, collect 101ms, tests 24ms, environment 0ms, prepare 105ms)
+

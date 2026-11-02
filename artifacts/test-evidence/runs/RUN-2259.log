@@ -1,0 +1,61 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·········x···x········
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditRealData.test.ts > числа тестов в отчёте агента > C1: «SHA-256 тестов» — это не число тестов
+AssertionError: expected [ [ '256 тестов', 'contradicted' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "256 тестов",
++     "contradicted",
++   ],
++ ]
+
+ ❯ src/analysis/auditRealData.test.ts:81:58
+     79|   };
+     80|   it('C1: «SHA-256 тестов» — это не число тестов', () => {
+     81|     expect(claims('Сверка SHA-256 тестов верификатора')).toEqual([]);
+       |                                                          ^
+     82|   });
+     83|   it('C2: «55 test files» — число файлов, не тестов; «1279 passed» ост…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/auditRealData.test.ts > числа тестов в отчёте агента > C5: число с дефисом/буквой перед ним не берётся (v-1279 passed, abc1279 passed)
+AssertionError: expected [ [ '1279 passed', 'confirmed' ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "1279 passed",
++     "confirmed",
++   ],
++ ]
+
+ ❯ src/analysis/auditRealData.test.ts:94:37
+     92|   });
+     93|   it('C5: число с дефисом/буквой перед ним не берётся (v-1279 passed, …
+     94|     expect(claims('x-1279 passed')).toEqual([]);
+       |                                     ^
+     95|     expect(claims('abc1279 passed')).toEqual([]);
+     96|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  07:11:33
+   Duration  450ms (transform 84ms, setup 0ms, collect 102ms, tests 23ms, environment 0ms, prepare 115ms)
+
