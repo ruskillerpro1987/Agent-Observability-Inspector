@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·······························································································
+
+ Test Files  1 passed (1)
+      Tests  95 passed (95)
+   Start at  05:23:00
+   Duration  642ms (transform 132ms, setup 0ms, collect 166ms, tests 75ms, environment 0ms, prepare 141ms)
+

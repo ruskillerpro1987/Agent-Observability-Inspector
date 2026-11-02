@@ -1,0 +1,29 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·······························x·······························································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > дополнительные границы > Z5: verify_task: вывод с DONE и NOT DONE одновременно — не засчитывается
+AssertionError: expected 'done' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "done"
+
+ ❯ src/analysis/processChecks.test.ts:247:96
+    245|   });
+    246|   it('Z5: verify_task: вывод с DONE и NOT DONE одновременно — не засчи…
+    247|     expect(proc(audit(session({ verify: 'TASK DONE\nTASK NOT DONE' }))…
+       |                                                                                                ^
+    248|   });
+    249|   it('Z6: CSS/TSX вне src/ вёрсткой не считаются', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 94 passed (95)
+   Start at  05:22:58
+   Duration  723ms (transform 164ms, setup 0ms, collect 202ms, tests 80ms, environment 0ms, prepare 164ms)
+

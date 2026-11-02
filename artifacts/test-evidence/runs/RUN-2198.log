@@ -1,0 +1,29 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+···························x···································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > дополнительные границы > Z1: команда и запись в одном шаге — сверка «до записи» не засчитывается
+AssertionError: expected 'done' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "done"
+
+ ❯ src/analysis/processChecks.test.ts:228:53
+    226|     w.tool_calls.push(call('hh', 'run_command', { CommandLine: 'Get-Fi…
+    227|     steps.push(res(w.idx + 0.5, 'hh', `Hash ${H1}`));
+    228|     expect(proc(audit(steps), 'hash_check').status).toBe('missing');
+       |                                                     ^
+    229|   });
+    230|   it('Z2: два успешных запуска гейта — шаг первого', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 94 passed (95)
+   Start at  05:22:45
+   Duration  607ms (transform 114ms, setup 0ms, collect 148ms, tests 75ms, environment 0ms, prepare 120ms)
+

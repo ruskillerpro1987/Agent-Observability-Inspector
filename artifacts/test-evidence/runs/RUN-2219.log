@@ -1,0 +1,36 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+······x······················································································x·
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > включение проверки > O2: выключенная проверка не попадает в отчёты: нет раздела «Процесс» и ключа process
+AssertionError: expected [ 'schema', 'sessionId', …(16) ] to not include 'process'
+ ❯ src/analysis/processChecks.test.ts:108:98
+    106|     const p = buildAuditPacket(session(), { workspaceRoot: ROOT });
+    107|     expect(auditToMarkdown(p, { workspaceRoot: ROOT, sessionId: 's' })…
+    108|     expect(Object.keys(JSON.parse(auditToJson(p, { workspaceRoot: ROOT…
+       |                                                                                                  ^
+    109|   });
+    110|   it('O3: включённая проверка возвращает все 12 пунктов в фиксированно…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X6: JSON: ключ process сразу после required, значения как в пакете
+AssertionError: expected 'findings' to be 'process' // Object.is equality
+
+Expected: "process"
+Received: "findings"
+
+ ❯ src/analysis/processChecks.test.ts:609:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 93 passed (95)
+   Start at  05:24:05
+   Duration  689ms (transform 128ms, setup 0ms, collect 162ms, tests 96ms, environment 0ms, prepare 121ms)
+

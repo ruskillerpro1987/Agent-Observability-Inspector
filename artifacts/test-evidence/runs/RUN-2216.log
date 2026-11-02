@@ -1,0 +1,101 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+···················································x····················x·········x····x·······
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M1: три мутации — «не выполнено», предупреждение, с числом
+AssertionError: expected { errors: +0, warnings: +0 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+    "errors": 0,
+-   "warnings": 1,
++   "warnings": 0,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:399:22
+    397|     const p = audit(session({ muts: m(3) }));
+    398|     expect(proc(p, 'mutations')).toMatchObject({ status: 'missing', se…
+    399|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    400|     expect(p.verdict).toBe('warnings');
+    401|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > замеры интерфейса > U1: CSS менялся, замеров нет — «не выполнено», предупреждение
+AssertionError: expected { errors: +0, warnings: +0 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+    "errors": 0,
+-   "warnings": 1,
++   "warnings": 0,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:512:22
+    510|     const p = audit(session({ ui: null }));
+    511|     expect(proc(p, 'ui_measure')).toMatchObject({ status: 'missing', s…
+    512|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    513|   });
+    514|   it('U2: замеры только в тёмной теме — «не выполнено», названа найден…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > разделы отчёта > T1: оба раздела отсутствуют — «не выполнено», предупреждение, оба названы
+AssertionError: expected { errors: +0, warnings: +0 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+    "errors": 0,
+-   "warnings": 1,
++   "warnings": 0,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:554:22
+    552|     const p = audit(session({ final: 'Готово, всё хорошо.' }));
+    553|     expect(proc(p, 'report_sections')).toMatchObject({ status: 'missin…
+    554|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    555|   });
+    556|   it('T2: нет только «Не проверялось»', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X1: счётчики складываются из нескольких нарушений процесса: ошибки и предупреждения вместе
+AssertionError: expected { errors: 1, warnings: +0 } to deeply equal { errors: 1, warnings: 3 }
+
+- Expected
++ Received
+
+  {
+    "errors": 1,
+-   "warnings": 3,
++   "warnings": 0,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:573:22
+    571|   it('X1: счётчики складываются из нескольких нарушений процесса: ошиб…
+    572|     const p = audit(session({ hash: false, muts: ['src/App.css'], ui: …
+    573|     expect(p.counts).toEqual({ errors: 1, warnings: 3 });
+       |                      ^
+    574|     expect(p.verdict).toBe('violations');
+    575|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 91 passed (95)
+   Start at  05:23:44
+   Duration  574ms (transform 112ms, setup 0ms, collect 144ms, tests 93ms, environment 0ms, prepare 99ms)
+

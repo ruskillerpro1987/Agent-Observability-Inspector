@@ -1,0 +1,425 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+··········x·x·xxxxxx·x·x·xxx···························································x··xx·x·
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > образец без замечаний > G1: все применимые пункты выполнены, Rust-пункты «не применимо»
+AssertionError: expected { hash_check: 'na', …(11) } to deeply equal { hash_check: 'done', …(11) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+    "gate_cargo_clippy": "na",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_test": "na",
+    "gate_tests": "done",
+    "gate_typecheck": "done",
+-   "hash_check": "done",
++   "hash_check": "na",
+    "mutations": "done",
+    "report_sections": "done",
+    "ui_measure": "done",
+    "verify_task": "done",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:128:25
+    126|   const p = audit(session());
+    127|   it('G1: все применимые пункты выполнены, Rust-пункты «не применимо»'…
+    128|     expect(statuses(p)).toEqual({
+       |                         ^
+    129|       hash_check: 'done', gate_typecheck: 'done', gate_build: 'done', …
+    130|       mutations: 'done', capture_evidence: 'done', verify_task: 'done'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > образец без замечаний > G3: подписи и подробности выполненных пунктов
+AssertionError: expected { id: 'hash_check', …(5) } to match object { …(3) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Сверено хешей: 1",
++   "detail": "Текст задания не передан",
+    "label": "Сверка хешей тестов верификатора до начала работы",
+-   "stepIdx": 1,
++   "stepIdx": null,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:138:35
+    136|   });
+    137|   it('G3: подписи и подробности выполненных пунктов', () => {
+    138|     expect(proc(p, 'hash_check')).toMatchObject({ label: 'Сверка хешей…
+       |                                   ^
+    139|     expect(proc(p, 'gate_typecheck')).toMatchObject({ label: 'Проверка…
+    140|     expect(proc(p, 'mutations')).toMatchObject({ label: 'Мутационные п…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H1: хеш не выводился — «не выполнено», ошибка, названо начало хеша
+AssertionError: expected { id: 'hash_check', …(5) } to match object { status: 'missing', …(3) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет сверки до первой записи в проект: 9fcda918",
++   "detail": "Текст задания не передан",
+    "severity": "error",
+-   "status": "missing",
++   "status": "na",
+    "stepIdx": null,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:162:35
+    160|   it('H1: хеш не выводился — «не выполнено», ошибка, названо начало хе…
+    161|     const p = audit(session({ hash: false }));
+    162|     expect(proc(p, 'hash_check')).toMatchObject({ status: 'missing', s…
+       |                                   ^
+    163|     expect(p.counts.errors).toBe(1);
+    164|     expect(p.verdict).toBe('violations');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H2: хеш выведен ПОСЛЕ первой записи в проект — не считается
+AssertionError: expected 'na' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "na"
+
+ ❯ src/analysis/processChecks.test.ts:169:53
+    167|     const steps = session({ hash: false, extra: [] });
+    168|     steps.push(cmd(90, 'h', 'Get-FileHash tests/a.ts'), res(91, 'h', `…
+    169|     expect(proc(audit(steps), 'hash_check').status).toBe('missing');
+       |                                                     ^
+    170|   });
+    171|   it('H3: регистр не важен (Get-FileHash печатает заглавными)', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H3: регистр не важен (Get-FileHash печатает заглавными)
+AssertionError: expected 'na' to be 'done' // Object.is equality
+
+Expected: "done"
+Received: "na"
+
+ ❯ src/analysis/processChecks.test.ts:172:57
+    170|   });
+    171|   it('H3: регистр не важен (Get-FileHash печатает заглавными)', () => {
+    172|     expect(proc(audit(session()), 'hash_check').status).toBe('done');
+       |                                                         ^
+    173|   });
+    174|   it('H4: два хеша в задании, найден один — «не выполнено» с началом в…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H4: два хеша в задании, найден один — «не выполнено» с началом второго
+AssertionError: expected { id: 'hash_check', …(5) } to match object { status: 'missing', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет сверки до первой записи в проект: 28cdecb2",
+-   "status": "missing",
++   "detail": "Текст задания не передан",
++   "status": "na",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:176:35
+    174|   it('H4: два хеша в задании, найден один — «не выполнено» с началом в…
+    175|     const p = audit(session(), { taskText: `${TASK}\n${H2}` });
+    176|     expect(proc(p, 'hash_check')).toMatchObject({ status: 'missing', d…
+       |                                   ^
+    177|   });
+    178|   it('H5: два хеша, оба найдены', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H5: два хеша, оба найдены
+AssertionError: expected { id: 'hash_check', …(5) } to match object { status: 'done', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Сверено хешей: 2",
+-   "status": "done",
++   "detail": "Текст задания не передан",
++   "status": "na",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:182:35
+    180|     steps.splice(2, 0, cmd(1.5, 'x', 'Get-FileHash b'), res(1.6, 'x', …
+    181|     const p = audit(steps, { taskText: `${TASK}\n${H2}` });
+    182|     expect(proc(p, 'hash_check')).toMatchObject({ status: 'done', deta…
+       |                                   ^
+    183|   });
+    184|   it('H6: одинаковый хеш, повторённый в задании, считается один раз', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H6: одинаковый хеш, повторённый в задании, считается один раз
+AssertionError: expected 'Текст задания не передан' to be 'Сверено хешей: 1' // Object.is equality
+
+Expected: "Сверено хешей: 1"
+Received: "Текст задания не передан"
+
+ ❯ src/analysis/processChecks.test.ts:185:103
+    183|   });
+    184|   it('H6: одинаковый хеш, повторённый в задании, считается один раз', …
+    185|     expect(proc(audit(session(), { taskText: `${TASK}\n${H1.toUpperCas…
+       |                                                                                                       ^
+    186|   });
+    187|   it('H7: текст задания не передан и в данных его нет — «не применимо»…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H8: в задании нет хешей — «не применимо»
+AssertionError: expected { id: 'hash_check', …(5) } to match object { status: 'na', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "В задании нет хешей",
++   "detail": "Текст задания не передан",
+    "status": "na",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:192:81
+    190|   });
+    191|   it('H8: в задании нет хешей — «не применимо»', () => {
+    192|     expect(proc(audit(session(), { taskText: 'Просто задача' }), 'hash…
+       |                                                                                 ^
+    193|   });
+    194|   it('H9: задание берётся из данных сессии (user_prompt), если taskTex…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H10: taskText важнее user_prompt из данных
+AssertionError: expected 'Нет сверки до первой записи в проект:…' to be 'Сверено хешей: 1' // Object.is equality
+
+Expected: "Сверено хешей: 1"
+Received: "Нет сверки до первой записи в проект: 28cdecb2"
+
+ ❯ src/analysis/processChecks.test.ts:203:53
+    201|     const steps = session();
+    202|     steps[0] = { ...steps[0], user_prompt: `хеш ${H2}` };
+    203|     expect(proc(audit(steps), 'hash_check').detail).toBe('Сверено хеше…
+       |                                                     ^
+    204|   });
+    205|   it('H11: 63 и 65 шестнадцатеричных знаков хешами не считаются', () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H12: записей в проект нет — порядок не важен, достаточно любой команды с хешем
+AssertionError: expected 'na' to be 'done' // Object.is equality
+
+Expected: "done"
+Received: "na"
+
+ ❯ src/analysis/processChecks.test.ts:211:53
+    209|   it('H12: записей в проект нет — порядок не важен, достаточно любой к…
+    210|     const steps = session({ writePath: null, ts: false, build: false, …
+    211|     expect(proc(audit(steps), 'hash_check').status).toBe('done');
+       |                                                     ^
+    212|   });
+    213|   it('H13: запись вне проекта (рабочая папка сессии) порядок сверки не…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H13: запись вне проекта (рабочая папка сессии) порядок сверки не ломает
+AssertionError: expected 'na' to be 'done' // Object.is equality
+
+Expected: "done"
+Received: "na"
+
+ ❯ src/analysis/processChecks.test.ts:217:53
+    215|     steps.unshift(write(0, 'w0', 'C:/Users/Admin/.gemini/antigravity/b…
+    216|     steps.splice(1, 0, cmd(0.5 as number, 'h', 'Get-FileHash t'), res(…
+    217|     expect(proc(audit(steps), 'hash_check').status).toBe('done');
+       |                                                     ^
+    218|   });
+    219| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > дополнительные границы > Z1: команда и запись в одном шаге — сверка «до записи» не засчитывается
+AssertionError: expected 'na' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "na"
+
+ ❯ src/analysis/processChecks.test.ts:228:53
+    226|     w.tool_calls.push(call('hh', 'run_command', { CommandLine: 'Get-Fi…
+    227|     steps.push(res(w.idx + 0.5, 'hh', `Hash ${H1}`));
+    228|     expect(proc(audit(steps), 'hash_check').status).toBe('missing');
+       |                                                     ^
+    229|   });
+    230|   it('Z2: два успешных запуска гейта — шаг первого', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X1: счётчики складываются из нескольких нарушений процесса: ошибки и предупреждения вместе
+AssertionError: expected { errors: +0, warnings: 3 } to deeply equal { errors: 1, warnings: 3 }
+
+- Expected
++ Received
+
+  {
+-   "errors": 1,
++   "errors": 0,
+    "warnings": 3,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:573:22
+    571|   it('X1: счётчики складываются из нескольких нарушений процесса: ошиб…
+    572|     const p = audit(session({ hash: false, muts: ['src/App.css'], ui: …
+    573|     expect(p.counts).toEqual({ errors: 1, warnings: 3 });
+       |                      ^
+    574|     expect(p.verdict).toBe('violations');
+    575|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X4: Markdown: заголовок со счётчиком и три вида строк
+AssertionError: expected '## Процесс (0 из 8 не выполнено)' to be '## Процесс (1 из 9 не выполнено)' // Object.is equality
+
+Expected: "## Процесс (1 из 9 не выполнено)"
+Received: "## Процесс (0 из 8 не выполнено)"
+
+ ❯ src/analysis/processChecks.test.ts:588:20
+    586|     const md = auditToMarkdown(audit(session({ hash: false })), { work…
+    587|     const sec = md.slice(md.indexOf('## Процесс'), md.indexOf('## Проб…
+    588|     expect(sec[0]).toBe('## Процесс (1 из 9 не выполнено)');
+       |                    ^
+    589|     expect(sec[1]).toBe('- ✘ [ошибка] Сверка хешей тестов верификатора…
+    590|     expect(sec[2]).toBe('- ✔ Проверка типов через evidence (шаг 3) — З…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X5: Markdown: предупреждение подписано «предупреждение», шаг в скобках у выполненных
+AssertionError: expected '# Аудит сессии s\n\nВердикт: **Предуп…' to contain '- ✔ Сверка хешей тестов верификатора …'
+
+- Expected
++ Received
+
+- - ✔ Сверка хешей тестов верификатора до начала работы (шаг 1) — Сверено хешей: 1
++ # Аудит сессии s
++
++ Вердикт: **Предупреждения** (ошибок: 0, предупреждений: 1)
++ Корень проекта: `f:/AI/Antigravity`
++
++ ## Задание
++ — нет —
++
++ ## Нарушения (0)
++ — нет —
++
++ ## Сверка с отчётом агента (2)
++ - ✔ «1177 passed» — Есть прогон с 1177 пройденными тестами
++ - ✔ «Вне репозитория
++ - Ничего» — Обращений вне проекта нет
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Процесс (1 из 8 не выполнено)
++ - — Сверка хешей тестов верификатора до начала работы: не применимо — Текст задания не передан
++ - ✔ Проверка типов через evidence (шаг 5) — Запущено через evidence, код выхода 0
++ - ✔ Сборка через evidence (шаг 7) — Запущено через evidence, код выхода 0
++ - ✔ Полный прогон тестов через evidence (шаг 9) — Запущено через evidence, код выхода 0
++ - — cargo fmt --check через evidence: не применимо — Rust не менялся
++ - — cargo clippy через evidence: не применимо — Rust не менялся
++ - — cargo test через evidence: не применимо — Rust не менялся
++ - ✔ Мутационные проверки (не менее 4 на файл) (шаг 17) — src/app.css: 4 из 4
++ - ✔ Захват свидетельств (capture_evidence) (шаг 19) — Запущено, код выхода 0
++ - ✔ Приёмка verify_task (TASK DONE) (шаг 21) — Последний запуск: TASK DONE
++ - ✘ [предупреждение] Замеры интерфейса в светлой и тёмной темах — В выводе команд нет замеров scrollHeight/clientHeight
++ - ✔ Разделы «Не проверялось» и «Вне репозитория» в отчёте — Оба раздела на месте
++
++ ## Проблемы выполнения (0)
++ — нет —
++
++ ## Вне проекта (0)
++ — нет —
++
++ ## Файлы: прочитано (0)
++ — нет —
++
++ ## Файлы: записано (1)
++ - f:/AI/Antigravity/src/App.css ×1
++
++ ## Команды (10)
++ - шаг 1 · `Get-FileHash tests/app_css_audit_actions.test.ts` → код 0
++ - шаг 5 · `node scripts/evidence.mjs --label "typecheck" -- "npm run typecheck"` → код 0
++ - шаг 7 · `node scripts/evidence.mjs --label "build" -- "npm run build"` → код 0
++ - шаг 9 · `node scripts/evidence.mjs --label "full test suite" -- "npm test"` → код 0
++ - шаг 11 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m1" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 13 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m2" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 15 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m3" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 17 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m4" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 19 · `node scripts/capture_evidence.mjs` → код 0
++ - шаг 21 · `node scripts/evidence.mjs --label "verify" -- "node scripts/verify_task.mjs --base 038f260 --solo"` → код 0
++
++ ## Прогоны тестов (1)
++ - шаг 10 · прошло 1177, упало 0, пропущено 0
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Итог: 1177 passed.
++ > ### Не проверялось
++ > - cargo tauri dev
++ > ### Вне репозитория
++ > - Ничего.
++
+
+ ❯ src/analysis/processChecks.test.ts:597:16
+    595|     const md = auditToMarkdown(audit(session({ ui: null })), { workspa…
+    596|     expect(md).toContain('- ✘ [предупреждение] Замеры интерфейса в све…
+    597|     expect(md).toContain('- ✔ Сверка хешей тестов верификатора до нача…
+       |                ^
+    598|   });
+    599|   it('X5b: Markdown: у невыполненного пункта с известным шагом номер ш…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/17]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X6: JSON: ключ process сразу после required, значения как в пакете
+AssertionError: expected { id: 'hash_check', …(5) } to deeply equal { id: 'hash_check', …(5) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет сверки до первой записи в проект: 9fcda918",
++   "detail": "Текст задания не передан",
+    "id": "hash_check",
+    "label": "Сверка хешей тестов верификатора до начала работы",
+    "severity": "error",
+-   "status": "missing",
++   "status": "na",
+    "stepIdx": null,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:611:26
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/17]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  17 failed | 78 passed (95)
+   Start at  05:23:26
+   Duration  590ms (transform 110ms, setup 0ms, collect 141ms, tests 94ms, environment 0ms, prepare 119ms)
+

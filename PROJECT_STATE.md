@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-11-01.
+> **Дата обновления:** 2026-11-02.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -436,6 +436,15 @@
   - Мутационный аудит на коммите `a3ffa1a`: `MUT-001` (margin out of range, KILLED), `MUT-002` (display block, KILLED), `MUT-003` (align-items flex-start, KILLED), `MUT-004` (gap 24px, KILLED).
   - Замеры интерфейса в Chromium (Playwright) в тёмной и светлой темах (1280x830): `.audit-actions`: `scrollHeight == clientHeight == 21`, `scrollWidth == clientWidth == 1248`.
   - Приёмка: `node scripts/evidence.mjs --label "audit actions verify" -- "node scripts/verify_task.mjs --base 4c491be --solo"` (`RUN-2186`, `TASK DONE`, роли не разделены).
+- **Шаг 2.12b**: Проверка процесса работы агента по журналу команд (`src/analysis/processChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditExport.ts`, `src/analysis/auditCli.ts`, `src/analysis/processChecks.test.ts`, `src/analysis/auditCli.test.ts`, `tests/aoi_audit_cli.test.ts`):
+  - **Статус:** реализован и верифицирован (код `3e939b4`).
+  - Реализован модуль `src/analysis/processChecks.ts` (`MIN_MUTATIONS_PER_FILE = 4`, `evidenceInners`, `checkProcess`), возвращающий 12 проверок в фиксированном порядке: `hash_check`, `gate_typecheck`, `gate_build`, `gate_tests`, `gate_cargo_fmt`, `gate_cargo_clippy`, `gate_cargo_test`, `mutations`, `capture_evidence`, `verify_task`, `ui_measure`, `report_sections`.
+  - В `src/analysis/audit.ts`: расширены `AuditConfig` (`processChecks`, `taskText`) и `AuditPacket` (`process`), учёт `missing` в `counts.errors` / `counts.warnings`.
+  - В `src/analysis/auditExport.ts`: экспорт ключа `process` после `required` в JSON (только при `process !== null`) и раздела `## Процесс (K из M не выполнено)` в Markdown.
+  - В `src/analysis/auditCli.ts`: добавлен флаг `--process` без значения, передающий `processChecks: true` и `taskText: promptText`.
+  - Тесты верификатора: `src/analysis/processChecks.test.ts` (95 тестов), `src/analysis/auditCli.test.ts` (46 тестов), `tests/aoi_audit_cli.test.ts` (23 теста). Счётчики на коммите `3e939b4`: Vitest 1279 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2193`, `RUN-2242`).
+  - Мутационный аудит на коммите `3e939b4`: 16 мутаций `MUT-001`–`MUT-016` (по 4 на `processChecks.ts`, `audit.ts`, `auditExport.ts`, `auditCli.ts`) — все `KILLED`, 0 `SURVIVED`.
+  - Приёмка: `node scripts/evidence.mjs --label "2.12b verify_task" -- "node scripts/verify_task.mjs --base ac0926b --solo"` (`RUN-2243`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -489,3 +498,4 @@
 31. **Шаг 2.11**: Аудит сессии из командной строки (`src/analysis/auditCli.ts`, `scripts/aoi_audit.mjs`, `src-tauri/src/bin/aoi_dump.rs`). Реализован на коммите `ef8efac`, Vitest 1169 passed, 0 failed (`RUN-2143`), Rust 199 passed, 0 failed (`RUN-2142`), 3 мутации `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2153` TASK DONE.
 32. **Фикс AuditPanel actions**: Добавлен класс `audit-actions` блоку кнопок копирования на странице «Аудит» (код `a0b061d`, 1172 Vitest тестов, `MUT-001` KILLED, `verify_task` `RUN-2162` `TASK DONE`).
 33. **Стилизация .audit-actions**: Правило `.audit-actions` в `src/App.css` для кнопок копирования на странице «Аудит» (код `a3ffa1a`, Vitest 1177 passed, 4 мутации KILLED, `verify_task` `RUN-2186` `TASK DONE`).
+34. **Шаг 2.12b**: Проверка процесса работы агента по журналу команд в ядре аудита и CLI (`src/analysis/processChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditExport.ts`, `src/analysis/auditCli.ts`; код `3e939b4`, Vitest 1279 passed (`RUN-2193`, `RUN-2242`), 16 мутаций `MUT-001`–`MUT-016` KILLED, `verify_task` `RUN-2243` `TASK DONE`).

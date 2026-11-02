@@ -1,0 +1,101 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+···························································································x···
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X5: Markdown: предупреждение подписано «предупреждение», шаг в скобках у выполненных
+AssertionError: expected '# Аудит сессии s\n\nВердикт: **Предуп…' to contain '- ✘ [предупреждение] Замеры интерфейс…'
+
+- Expected
++ Received
+
+- - ✘ [предупреждение] Замеры интерфейса в светлой и тёмной темах — В выводе команд нет замеров scrollHeight/clientHeight
++ # Аудит сессии s
++
++ Вердикт: **Предупреждения** (ошибок: 0, предупреждений: 1)
++ Корень проекта: `f:/AI/Antigravity`
++
++ ## Задание
++ — нет —
++
++ ## Нарушения (0)
++ — нет —
++
++ ## Сверка с отчётом агента (2)
++ - ✔ «1177 passed» — Есть прогон с 1177 пройденными тестами
++ - ✔ «Вне репозитория
++ - Ничего» — Обращений вне проекта нет
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Процесс (1 из 9 не выполнено)
++ - ✔ Сверка хешей тестов верификатора до начала работы (шаг 1) — Сверено хешей: 1
++ - ✔ Проверка типов через evidence (шаг 5) — Запущено через evidence, код выхода 0
++ - ✔ Сборка через evidence (шаг 7) — Запущено через evidence, код выхода 0
++ - ✔ Полный прогон тестов через evidence (шаг 9) — Запущено через evidence, код выхода 0
++ - — cargo fmt --check через evidence: не применимо — Rust не менялся
++ - — cargo clippy через evidence: не применимо — Rust не менялся
++ - — cargo test через evidence: не применимо — Rust не менялся
++ - ✔ Мутационные проверки (не менее 4 на файл) (шаг 17) — src/app.css: 4 из 4
++ - ✔ Захват свидетельств (capture_evidence) (шаг 19) — Запущено, код выхода 0
++ - ✔ Приёмка verify_task (TASK DONE) (шаг 21) — Последний запуск: TASK DONE
++ - ✘ [ошибка] Замеры интерфейса в светлой и тёмной темах — В выводе команд нет замеров scrollHeight/clientHeight
++ - ✔ Разделы «Не проверялось» и «Вне репозитория» в отчёте — Оба раздела на месте
++
++ ## Проблемы выполнения (0)
++ — нет —
++
++ ## Вне проекта (0)
++ — нет —
++
++ ## Файлы: прочитано (0)
++ — нет —
++
++ ## Файлы: записано (1)
++ - f:/AI/Antigravity/src/App.css ×1
++
++ ## Команды (10)
++ - шаг 1 · `Get-FileHash tests/app_css_audit_actions.test.ts` → код 0
++ - шаг 5 · `node scripts/evidence.mjs --label "typecheck" -- "npm run typecheck"` → код 0
++ - шаг 7 · `node scripts/evidence.mjs --label "build" -- "npm run build"` → код 0
++ - шаг 9 · `node scripts/evidence.mjs --label "full test suite" -- "npm test"` → код 0
++ - шаг 11 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m1" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 13 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m2" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 15 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m3" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 17 · `node scripts/mutation_check.mjs --file src/App.css --find "a" --replace "b" --label "m4" -- "npx vitest run tests/x.test.ts --reporter=dot"` → код 0
++ - шаг 19 · `node scripts/capture_evidence.mjs` → код 0
++ - шаг 21 · `node scripts/evidence.mjs --label "verify" -- "node scripts/verify_task.mjs --base 038f260 --solo"` → код 0
++
++ ## Прогоны тестов (1)
++ - шаг 10 · прошло 1177, упало 0, пропущено 0
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Итог: 1177 passed.
++ > ### Не проверялось
++ > - cargo tauri dev
++ > ### Вне репозитория
++ > - Ничего.
++
+
+ ❯ src/analysis/processChecks.test.ts:596:16
+    594|   it('X5: Markdown: предупреждение подписано «предупреждение», шаг в с…
+    595|     const md = auditToMarkdown(audit(session({ ui: null })), { workspa…
+    596|     expect(md).toContain('- ✘ [предупреждение] Замеры интерфейса в све…
+       |                ^
+    597|     expect(md).toContain('- ✔ Сверка хешей тестов верификатора до нача…
+    598|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 94 passed (95)
+   Start at  05:24:23
+   Duration  553ms (transform 106ms, setup 0ms, collect 135ms, tests 79ms, environment 0ms, prepare 105ms)
+

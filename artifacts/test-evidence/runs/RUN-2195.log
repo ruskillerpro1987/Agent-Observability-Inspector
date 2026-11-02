@@ -1,0 +1,388 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·········xxxx·····················x···········x····xxx·xx·x·xxx·········x·········x·······x····
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 18 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > включение проверки > O5: константа: не менее 4 мутаций на файл
+AssertionError: expected 5 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 5
+
+ ❯ src/analysis/processChecks.test.ts:121:36
+    119|   });
+    120|   it('O5: константа: не менее 4 мутаций на файл', () => {
+    121|     expect(MIN_MUTATIONS_PER_FILE).toBe(4);
+       |                                    ^
+    122|   });
+    123| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > образец без замечаний > G1: все применимые пункты выполнены, Rust-пункты «не применимо»
+AssertionError: expected { hash_check: 'done', …(11) } to deeply equal { hash_check: 'done', …(11) }
+
+- Expected
++ Received
+
+@@ -5,10 +5,10 @@
+    "gate_cargo_fmt": "na",
+    "gate_cargo_test": "na",
+    "gate_tests": "done",
+    "gate_typecheck": "done",
+    "hash_check": "done",
+-   "mutations": "done",
++   "mutations": "missing",
+    "report_sections": "done",
+    "ui_measure": "done",
+    "verify_task": "done",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:128:25
+    126|   const p = audit(session());
+    127|   it('G1: все применимые пункты выполнены, Rust-пункты «не применимо»'…
+    128|     expect(statuses(p)).toEqual({
+       |                         ^
+    129|       hash_check: 'done', gate_typecheck: 'done', gate_build: 'done', …
+    130|       mutations: 'done', capture_evidence: 'done', verify_task: 'done'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > образец без замечаний > G2: счётчики по процессу нулевые, вердикт «чисто»
+AssertionError: expected { errors: +0, warnings: 1 } to deeply equal { errors: +0, warnings: +0 }
+
+- Expected
++ Received
+
+  {
+    "errors": 0,
+-   "warnings": 0,
++   "warnings": 1,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:134:22
+    132|   });
+    133|   it('G2: счётчики по процессу нулевые, вердикт «чисто»', () => {
+    134|     expect(p.counts).toEqual({ errors: 0, warnings: 0 });
+       |                      ^
+    135|     expect(p.verdict).toBe('clean');
+    136|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > образец без замечаний > G3: подписи и подробности выполненных пунктов
+AssertionError: expected { id: 'mutations', …(5) } to match object { …(2) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/app.css: 4 из 4",
++   "detail": "src/app.css: 4 из 5",
+    "label": "Мутационные проверки (не менее 4 на файл)",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:140:34
+    138|     expect(proc(p, 'hash_check')).toMatchObject({ label: 'Сверка хешей…
+    139|     expect(proc(p, 'gate_typecheck')).toMatchObject({ label: 'Проверка…
+    140|     expect(proc(p, 'mutations')).toMatchObject({ label: 'Мутационные п…
+       |                                  ^
+    141|     expect(proc(p, 'verify_task').detail).toBe('Последний запуск: TASK…
+    142|     expect(proc(p, 'ui_measure').detail).toBe('Замеры в обеих темах');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > гейты через evidence > Q1: каждый гейт по отдельности пропущен → именно он «не выполнен», ошибка
+AssertionError: gate_typecheck: expected [ 'gate_typecheck', 'mutations' ] to deeply equal [ 'gate_typecheck' ]
+
+- Expected
++ Received
+
+  [
+    "gate_typecheck",
++   "mutations",
+  ]
+
+ ❯ src/analysis/processChecks.test.ts:273:98
+    271|       const p = audit(session(o));
+    272|       expect(proc(p, id), id).toMatchObject({ status: 'missing', sever…
+    273|       expect(Object.entries(statuses(p)).filter(([, v]) => v === 'miss…
+       |                                                                                                  ^
+    274|       expect(p.counts.errors, id).toBe(1);
+    275|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > Rust > R2: каждый cargo-гейт по отдельности пропущен — именно он «не выполнен»
+AssertionError: gate_cargo_fmt: expected [ 'gate_cargo_fmt', 'mutations' ] to deeply equal [ 'gate_cargo_fmt' ]
+
+- Expected
++ Received
+
+  [
+    "gate_cargo_fmt",
++   "mutations",
+  ]
+
+ ❯ src/analysis/processChecks.test.ts:370:98
+    368|       const p = audit(session({ ...base, extra: cargo(...flags) }));
+    369|       expect(proc(p, id).status, id).toBe('missing');
+    370|       expect(Object.entries(statuses(p)).filter(([, v]) => v === 'miss…
+       |                                                                                                  ^
+    371|     }
+    372|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M1: три мутации — «не выполнено», предупреждение, с числом
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/app.css: 3 из 4",
++   "detail": "src/app.css: 3 из 5",
+    "severity": "warning",
+    "status": "missing",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:398:34
+    396|   it('M1: три мутации — «не выполнено», предупреждение, с числом', () …
+    397|     const p = audit(session({ muts: m(3) }));
+    398|     expect(proc(p, 'mutations')).toMatchObject({ status: 'missing', se…
+       |                                  ^
+    399|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+    400|     expect(p.verdict).toBe('warnings');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M2: ноль мутаций при изменённом коде — ошибка
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(3) }
+(2 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/app.css: 0 из 4",
++   "detail": "src/app.css: 0 из 5",
+    "severity": "error",
+    "status": "missing",
+    "stepIdx": null,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:404:34
+    402|   it('M2: ноль мутаций при изменённом коде — ошибка', () => {
+    403|     const p = audit(session({ muts: [] }));
+    404|     expect(proc(p, 'mutations')).toMatchObject({ status: 'missing', se…
+       |                                  ^
+    405|     expect(p.counts.errors).toBe(1);
+    406|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M3: ровно четыре — достаточно; пять тоже
+AssertionError: expected 'missing' to be 'done' // Object.is equality
+
+Expected: "done"
+Received: "missing"
+
+ ❯ src/analysis/processChecks.test.ts:408:70
+    406|   });
+    407|   it('M3: ровно четыре — достаточно; пять тоже', () => {
+    408|     expect(proc(audit(session({ muts: m(4) })), 'mutations').status).t…
+       |                                                                      ^
+    409|     expect(proc(audit(session({ muts: m(5) })), 'mutations').detail).t…
+    410|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M5: путь к файлу в любой записи: обратные слэши, абсолютный, другой регистр
+AssertionError: src\App.css: expected 'missing' to be 'done' // Object.is equality
+
+Expected: "done"
+Received: "missing"
+
+ ❯ src/analysis/processChecks.test.ts:416:78
+    414|   it('M5: путь к файлу в любой записи: обратные слэши, абсолютный, дру…
+    415|     for (const f of ['src\\App.css', 'f:\\AI\\Antigravity\\src\\App.cs…
+    416|       expect(proc(audit(session({ muts: m(4, f) })), 'mutations').stat…
+       |                                                                              ^
+    417|     }
+    418|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M6: два изменённых файла: у одного 4, у другого 1 — «не выполнено», оба в подробностях
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/app.css: 4 из 4; src/b.ts: 1 из 4",
++   "detail": "src/app.css: 4 из 5; src/b.ts: 1 из 5",
+    "severity": "warning",
+    "status": "missing",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:422:34
+    420|     const steps = session({ muts: [...m(4), 'src/b.ts'], extra: [write…
+    421|     const p = audit(steps);
+    422|     expect(proc(p, 'mutations')).toMatchObject({ status: 'missing', se…
+       |                                  ^
+    423|   });
+    424|   it('M7: два изменённых файла, у одного 0 — ошибка (даже если у друго…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M8: файл записан несколько раз — считается один раз
+AssertionError: expected 'src/app.css: 4 из 5' to be 'src/app.css: 4 из 4' // Object.is equality
+
+Expected: "src/app.css: 4 из 4"
+Received: "src/app.css: 4 из 5"
+
+ ❯ src/analysis/processChecks.test.ts:430:52
+    428|   it('M8: файл записан несколько раз — считается один раз', () => {
+    429|     const steps = session({ extra: [write(70, 'wa', 'f:/AI/Antigravity…
+    430|     expect(proc(audit(steps), 'mutations').detail).toBe('src/app.css: …
+       |                                                    ^
+    431|   });
+    432|   it('M9: свои тесты агента (*.test.ts, tests/**) мутаций не требуют',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M10: выжившие мутации отмечены в подробностях, статус по количеству
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'done', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/app.css: 4 из 4, выжило 1",
+-   "status": "done",
++   "detail": "src/app.css: 4 из 5, выжило 1",
++   "status": "missing",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:446:45
+    444|       i += 2;
+    445|     }
+    446|     expect(proc(audit(steps), 'mutations')).toMatchObject({ status: 'd…
+       |                                             ^
+    447|   });
+    448|   it('M11: команда мутации, которая не выполнилась (нет строк [mutatio…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M11: команда мутации, которая не выполнилась (нет строк [mutation] MUT-N), не считается
+AssertionError: expected 'src/app.css: 0 из 5' to be 'src/app.css: 0 из 4' // Object.is equality
+
+Expected: "src/app.css: 0 из 4"
+Received: "src/app.css: 0 из 5"
+
+ ❯ src/analysis/processChecks.test.ts:451:52
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M12: несколько мутаций в одной строке через «;» считаются по числу результатов
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'done', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/app.css: 4 из 4",
+-   "status": "done",
++   "detail": "src/app.css: 4 из 5",
++   "status": "missing",
+  }
+
+ ❯ src/analysis/processChecks.test.ts:457:45
+    455|     const line = [1, 2, 3, 4].map((n) => mut(n, 'src/App.css')).join('…
+    456|     steps.splice(steps.length - 1, 0, cmd(40, 'mm', line), res(41, 'mm…
+    457|     expect(proc(audit(steps), 'mutations')).toMatchObject({ status: 'd…
+       |                                             ^
+    458|   });
+    459|   it('M13: шаг пункта — последний запуск мутации', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > замеры интерфейса > U1: CSS менялся, замеров нет — «не выполнено», предупреждение
+AssertionError: expected { errors: +0, warnings: 2 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+    "errors": 0,
+-   "warnings": 1,
++   "warnings": 2,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:512:22
+    510|     const p = audit(session({ ui: null }));
+    511|     expect(proc(p, 'ui_measure')).toMatchObject({ status: 'missing', s…
+    512|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    513|   });
+    514|   it('U2: замеры только в тёмной теме — «не выполнено», названа найден…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > разделы отчёта > T1: оба раздела отсутствуют — «не выполнено», предупреждение, оба названы
+AssertionError: expected { errors: +0, warnings: 2 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+    "errors": 0,
+-   "warnings": 1,
++   "warnings": 2,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:554:22
+    552|     const p = audit(session({ final: 'Готово, всё хорошо.' }));
+    553|     expect(proc(p, 'report_sections')).toMatchObject({ status: 'missin…
+    554|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    555|   });
+    556|   it('T2: нет только «Не проверялось»', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X4: Markdown: заголовок со счётчиком и три вида строк
+AssertionError: expected '## Процесс (2 из 9 не выполнено)' to be '## Процесс (1 из 9 не выполнено)' // Object.is equality
+
+Expected: "## Процесс (1 из 9 не выполнено)"
+Received: "## Процесс (2 из 9 не выполнено)"
+
+ ❯ src/analysis/processChecks.test.ts:588:20
+    586|     const md = auditToMarkdown(audit(session({ hash: false })), { work…
+    587|     const sec = md.slice(md.indexOf('## Процесс'), md.indexOf('## Проб…
+    588|     expect(sec[0]).toBe('## Процесс (1 из 9 не выполнено)');
+       |                    ^
+    589|     expect(sec[1]).toBe('- ✘ [ошибка] Сверка хешей тестов верификатора…
+    590|     expect(sec[2]).toBe('- ✔ Проверка типов через evidence (шаг 3) — З…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  18 failed | 77 passed (95)
+   Start at  05:22:37
+   Duration  809ms (transform 148ms, setup 0ms, collect 178ms, tests 118ms, environment 0ms, prepare 184ms)
+
