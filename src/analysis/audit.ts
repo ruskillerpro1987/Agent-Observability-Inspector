@@ -227,6 +227,15 @@ export function extractFileAccesses(
   return accesses;
 }
 
+export function parseExitCodeFromText(text: string): number | null {
+  const clean = stripAnsi(text);
+  const m = /^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+(-?\d+)\./.exec(clean);
+  if (m) {
+    return Number(m[1]);
+  }
+  return null;
+}
+
 export function extractCommands(steps: readonly DecodedStep[]): CommandRecord[] {
   const sortedSteps = [...steps].sort((a, b) => a.idx - b.idx);
   const resultsByCallId = new Map<
@@ -236,10 +245,14 @@ export function extractCommands(steps: readonly DecodedStep[]): CommandRecord[] 
 
   for (const s of sortedSteps) {
     if (s.tool_result && s.tool_result.call_id && !resultsByCallId.has(s.tool_result.call_id)) {
+      const rawText = s.tool_result.text ?? '';
+      const explicitExit = s.tool_result.exit_code ?? null;
+      const exit_code =
+        explicitExit !== null ? explicitExit : parseExitCodeFromText(rawText);
       resultsByCallId.set(s.tool_result.call_id, {
-        exit_code: s.tool_result.exit_code ?? null,
+        exit_code,
         status: s.tool_result.status,
-        text: s.tool_result.text ?? '',
+        text: rawText,
       });
     }
   }
@@ -504,8 +517,25 @@ export function buildAuditPacket(
   const seenCommitHashes = new Set<string>();
   const outputHexTokens: string[] = [];
 
+  const toolNameByCallId = new Map<string, string>();
+  for (const s of sortedSteps) {
+    for (const call of s.tool_calls ?? []) {
+      if (call.call_id && call.tool_name) {
+        toolNameByCallId.set(call.call_id, call.tool_name);
+      }
+    }
+  }
+
   for (const s of sortedSteps) {
     if (s.tool_result && typeof s.tool_result.text === 'string') {
+      const toolName =
+        s.tool_result.tool_name ||
+        toolNameByCallId.get(s.tool_result.call_id) ||
+        '';
+      if (toolName !== 'run_command' && toolName !== 'command_status') {
+        continue;
+      }
+
       const rawText = s.tool_result.text;
       const summary = parseTestSummary(rawText);
       if (summary) {
@@ -560,7 +590,8 @@ export function buildAuditPacket(
   const claims: Claim[] = [];
   if (finalResponse !== null) {
     const seenTestCounts = new Set<number>();
-    const testCountRe = /(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b)/gi;
+    const testCountRe =
+      /(?<![\p{L}\p{N}-])(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b(?!\s+files?\b))/giu;
     const uniqueRunPassed: number[] = [];
     for (const tr of testRuns) {
       if (!uniqueRunPassed.includes(tr.passed)) {
