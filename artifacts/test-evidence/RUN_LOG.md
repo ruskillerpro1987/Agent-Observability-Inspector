@@ -1,44 +1,114 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-02T06:07:25.245Z, HEAD `955a3f7`
+> Сессия начата 2026-11-02T09:54:37.796Z, HEAD `ff237bc`
 
-### RUN-2248 — auditRealData test
-- Время: 2026-11-02T06:07:28.638Z · длительность 1.9s
-- HEAD: `955a3f7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2248.log` (sha256 6a9b20f7e97ff9e3)
+### RUN-2269 — baseline auditCli
+- Время: 2026-11-02T09:54:44.592Z · длительность 5.2s
+- HEAD: `ff237bc` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2269.log` (sha256 cbea4bf9ac3b82b6)
 
 ```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
+   × docs/VERIFIER_GUIDE.md > V1: перечислены все параметры справки (проверка, что справка не пустая) 8ms
+   × EXIT_CODES и USAGE > E2: справка называет все параметры и коды выхода 11ms
+   × parseCliArgs > A1: один путь — файл .db; значения по умолчанию 4ms
+   × parseCliArgs > A3: все параметры с отдельным значением 3ms
+   × parseCliArgs > A17: --process и --no-process — флаги без значения; по умолчанию проверка процесса включена 1ms
+   × parseCliArgs > A17b: при обоих флагах побеждает последний 0ms
+   × parseCliArgs > A18: флаги процесса не принимают значение 1ms
+   × runAuditCli > R1: по умолчанию Markdown, корень определён, код 2 («Нарушения»), stderr пуст 29ms
+   × runAuditCli > R2: JSON: ровно auditToJson и один перевод строки в конце; разбирается 33ms
+   × runAuditCli > R8: --allow-push передаётся в конфиг (пуш в сессии перестаёт быть нарушением) 6ms
+   × runAuditCli > R17: по умолчанию в отчёте есть процесс; с --no-process его нет 3ms
+   × aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст 191ms
+   × aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики 142ms
+   × aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет 136ms
+   × aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта 223ms
+AssertionError: expected [ '# Аудит сессии —', '', …(2) ] to deeply equal [ '# Аудит сессии —', '', …(2) ]
+AssertionError: expected { errors: 1, warnings: 4 } to deeply equal { errors: 1, warnings: 5 }
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Наруше…' to contain '## Процесс ('
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+AssertionError: expected [ '--steps-json', '--root', …(8) ] to include '--no-process'
+AssertionError: --no-process: expected 'Использование: node scripts/aoi_audit…' to contain '--no-process'
+AssertionError: expected { source: { kind: 'db', …(1) }, …(9) } to deeply equal { source: { kind: 'db', …(1) }, …(9) }
+AssertionError: expected { source: { kind: 'db', …(1) }, …(9) } to deeply equal { source: { kind: 'db', …(1) }, …(9) }
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected 'Неизвестный параметр: --no-process' to be 'Параметр --no-process не принимает зн…' // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to be '# Аудит сессии sid\n\nВердикт: **Нару…' // Object.is equality
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to be '{\n  "schema": "aoi.audit.v1",\n  "se…' // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to be '# Аудит сессии sid\n\nВердикт: **Нару…' // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain '## Процесс ('
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+ Test Files  3 failed (3)
+      Tests  15 failed | 61 passed (76)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/auditRealData.test.ts (22 tests) 16ms
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:07:29
-   Duration  455ms (transform 86ms, setup 0ms, collect 104ms, tests 16ms, environment 0ms, prepare 127ms)
++ > ---
++ > 
++ > ### 3. Результаты проверки каждого инструмента
++ > 
++ > 1.  **Создание, редактирование, чтение и удаление файла:**
++ >     *   Создан файл `test_sandbox_capability.txt` через [`write_to_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Отредактирован через [`replace_file_content`](file:///f:/AI/Antigravity/test_sandbox_capability.txt) (добавлен проверочный токен).
++ >     *   Прочитан через [`view_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Удалён через терминал `Remove-Item` — рабочее дерево осталось в исходном чистом состоянии.
++ > 2.  **Поиск по шаблону и внутри файлов:**
++ >     *   Шаблон: найдены все `.md` файлы в корне через `Get-ChildItem -Filter "*.md"`.
++ >   …
++
+ ❯ src/analysis/auditCli.test.ts:239:26
+    237|   });
+    238|   it('R17: по умолчанию в отчёте есть процесс; с --no-process его нет'…
+    239|     expect(run().stdout).toContain('## Процесс (');
+       |                          ^
+    240|     expect(JSON.parse(run({ format: 'json' }).stdout)).toHaveProperty(…
+    241|     expect(run({ process: false }).stdout).not.toContain('## Процесс');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+ Test Files  3 failed (3)
+      Tests  15 failed | 61 passed (76)
+   Start at  10:54:45
+   Duration  3.84s (transform 220ms, setup 0ms, collect 374ms, tests 3.52s, environment 1ms, prepare 384ms)
 ```
 
-### RUN-2249 — typecheck
-- Время: 2026-11-02T06:07:35.835Z · длительность 3.1s
-- HEAD: `955a3f7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+### RUN-2270 — test verifier files
+- Время: 2026-11-02T09:55:23.699Z · длительность 5.7s
+- HEAD: `ff237bc` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2270.log` (sha256 21fc88dcfa0678b6)
+
+```text
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/verifier_guide.test.ts (6 tests) 6ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 68ms
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 3826ms
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:55:24
+   Duration  4.31s (transform 239ms, setup 0ms, collect 386ms, tests 3.90s, environment 1ms, prepare 458ms)
+```
+
+### RUN-2271 — typecheck
+- Время: 2026-11-02T09:55:39.849Z · длительность 3.0s
+- HEAD: `ff237bc` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2249.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2271.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-2250 — build
-- Время: 2026-11-02T06:07:43.145Z · длительность 5.0s
-- HEAD: `955a3f7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+### RUN-2272 — build
+- Время: 2026-11-02T09:55:46.267Z · длительность 4.4s
+- HEAD: `ff237bc` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2250.log` (sha256 8645c184bc5caab8)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2272.log` (sha256 0faa55d10ceaa5c0)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -51,532 +121,559 @@ computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.28 kB
 dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
 dist/assets/index-BqecOMxu.js   324.02 kB │ gzip: 101.34 kB
-✓ built in 1.02s
+✓ built in 1.04s
 ```
 
-### RUN-2251 — full npm test
-- Время: 2026-11-02T06:07:51.906Z · длительность 18.6s
-- HEAD: `955a3f7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+### RUN-2273 — full npm test
+- Время: 2026-11-02T09:55:54.028Z · длительность 17.3s
+- HEAD: `ff237bc` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2251.log` (sha256 df5ace8996c34796)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2273.log` (sha256 fdecc36227b97efd)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  393ms
- Test Files  56 passed (56)
-      Tests  1301 passed (1301)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  395ms
+ Test Files  57 passed (57)
+      Tests  1308 passed (1308)
 --- tail ---
-   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  592ms
- ✓ src/components/stream/StepCard.test.tsx (38 tests) 690ms
- ✓ src/App.shell.test.tsx (34 tests) 942ms
- ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 683ms
- ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 647ms
- ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 521ms
- ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 438ms
- ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 326ms
- ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 418ms
- ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 357ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 488ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 307ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 319ms
- ✓ src/App.inspector.test.tsx (3 tests) 293ms
- ✓ src/components/stream/StepRow.test.tsx (22 tests) 392ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 83ms
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 248ms
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 263ms
- ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 136ms
- ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 29ms
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  56 passed (56)
-      Tests  1301 passed (1301)
-   Start at  07:07:52
-   Duration  17.43s (transform 4.85s, setup 0ms, collect 15.84s, tests 28.15s, environment 46.26s, prepare 8.94s)
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  317ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 706ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  371ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 476ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  381ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 344ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 555ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  352ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 466ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 466ms
+   ✓ вкладка «Результат»: цвет > V1: красный текст команды окрашен цветом палитры текущей темы, остальной — без цвета  322ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 380ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 346ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 303ms
+ ✓ src/App.inspector.test.tsx (3 tests) 318ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 75ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 289ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 277ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 137ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 51ms
+ ✓ tests/themes.test.ts (31 tests) 30ms
+ Test Files  57 passed (57)
+      Tests  1308 passed (1308)
+   Start at  10:55:54
+   Duration  16.23s (transform 2.89s, setup 0ms, collect 13.54s, tests 26.67s, environment 42.76s, prepare 8.86s)
 ```
 
-### MUT-001 — K4: explicit exit code over text (начат)
-### RUN-2252 — MUT-001 baseline
-- Время: 2026-11-02T06:11:02.498Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
+### MUT-001 — mut1: default processFlag false (начат)
+### RUN-2274 — MUT-001 baseline
+- Время: 2026-11-02T09:57:56.333Z · длительность 5.0s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2252.log` (sha256 5d2559e914627aef)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2274.log` (sha256 8881eccd9f8066d5)
 
 ```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
 --- tail ---
  RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:03
-   Duration  458ms (transform 84ms, setup 0ms, collect 101ms, tests 17ms, environment 0ms, prepare 114ms)
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:57:57
+   Duration  3.77s (transform 216ms, setup 0ms, collect 373ms, tests 3.42s, environment 1ms, prepare 381ms)
 ```
 
-### RUN-2253 — MUT-001 mutant
-- Время: 2026-11-02T06:11:04.355Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
+### RUN-2275 — MUT-001 mutant
+- Время: 2026-11-02T09:58:01.475Z · длительность 5.0s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2253.log` (sha256 cea4b9a43840b38d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2275.log` (sha256 a56306ba8cf792b0)
 
 ```text
-AssertionError: expected +0 to be 5 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 21 passed (22)
+AssertionError: expected [ '# Аудит сессии —', '', …(2) ] to deeply equal [ '# Аудит сессии —', '', …(2) ]
+AssertionError: expected { errors: 1, warnings: 4 } to deeply equal { errors: 1, warnings: 5 }
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Наруше…' to contain '## Процесс ('
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+AssertionError: expected { source: { kind: 'db', …(1) }, …(9) } to deeply equal { source: { kind: 'db', …(1) }, …(9) }
+AssertionError: expected { source: { kind: 'db', …(1) }, …(9) } to deeply equal { source: { kind: 'db', …(1) }, …(9) }
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to be '# Аудит сессии sid\n\nВердикт: **Нару…' // Object.is equality
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to be '{\n  "schema": "aoi.audit.v1",\n  "se…' // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to be '# Аудит сессии sid\n\nВердикт: **Нару…' // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain '## Процесс ('
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+ Test Files  2 failed | 1 passed (3)
+      Tests  10 failed | 66 passed (76)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-···x··················
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/auditRealData.test.ts > код выхода из текста результата > K4: явный код из данных важнее текста
-AssertionError: expected +0 to be 5 // Object.is equality
-- Expected
-+ Received
-- 5
-+ 0
- ❯ src/analysis/auditRealData.test.ts:36:56
-     34|   });
-     35|   it('K4: явный код из данных важнее текста', () => {
-     36|     expect(exitOf('Command exited with code 0.\n', 5)).toBe(5);
-       |                                                        ^
-     37|     expect(exitOf('Command exited with code 3.\n', 0)).toBe(0);
-     38|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 21 passed (22)
-   Start at  07:11:05
-   Duration  456ms (transform 82ms, setup 0ms, collect 101ms, tests 23ms, environment 0ms, prepare 120ms)
++ > ---
++ > 
++ > ### 3. Результаты проверки каждого инструмента
++ > 
++ > 1.  **Создание, редактирование, чтение и удаление файла:**
++ >     *   Создан файл `test_sandbox_capability.txt` через [`write_to_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Отредактирован через [`replace_file_content`](file:///f:/AI/Antigravity/test_sandbox_capability.txt) (добавлен проверочный токен).
++ >     *   Прочитан через [`view_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Удалён через терминал `Remove-Item` — рабочее дерево осталось в исходном чистом состоянии.
++ > 2.  **Поиск по шаблону и внутри файлов:**
++ >     *   Шаблон: найдены все `.md` файлы в корне через `Get-ChildItem -Filter "*.md"`.
++ >   …
++
+ ❯ src/analysis/auditCli.test.ts:239:26
+    237|   });
+    238|   it('R17: по умолчанию в отчёте есть процесс; с --no-process его нет'…
+    239|     expect(run().stdout).toContain('## Процесс (');
+       |                          ^
+    240|     expect(JSON.parse(run({ format: 'json' }).stdout)).toHaveProperty(…
+    241|     expect(run({ process: false }).stdout).not.toContain('## Процесс');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+ Test Files  2 failed | 1 passed (3)
+      Tests  10 failed | 66 passed (76)
+   Start at  10:58:02
+   Duration  3.70s (transform 196ms, setup 0ms, collect 345ms, tests 3.40s, environment 1ms, prepare 366ms)
 ```
 
-### RUN-2254 — MUT-001 restored
-- Время: 2026-11-02T06:11:06.203Z · длительность 1.7s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
+### RUN-2276 — MUT-001 restored
+- Время: 2026-11-02T09:58:06.600Z · длительность 5.1s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2254.log` (sha256 e1721555f5266c80)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2276.log` (sha256 c1e6d3f7aa346ca3)
 
 ```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
 --- tail ---
  RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:07
-   Duration  468ms (transform 82ms, setup 0ms, collect 101ms, tests 19ms, environment 0ms, prepare 107ms)
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:58:07
+   Duration  3.75s (transform 161ms, setup 0ms, collect 283ms, tests 3.41s, environment 1ms, prepare 355ms)
 ```
 
-### MUT-001 — итог: K4: explicit exit code over text
-- HEAD: `df3d67b`
-- blob: `0f9d43d362ef119f3c395aebe920559aa0e2b598`
-- Файл: `src/analysis/audit.ts` (sha256: 0b151baf7ba750aca3b70890d224db8469bf15c7077e58755af80215c6778082 · sha256 до/после: 0b151baf7ba7 / 0b151baf7ba7)
-- Мутация: `explicitExit !== null ? explicitExit : parseExitCodeFromText(rawText)` → `parseExitCodeFromText(rawText)`
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2252 (exit 0) · mutant RUN-2253 (exit 1) · restored RUN-2254 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 22 failed)**
+### MUT-001 — итог: mut1: default processFlag false
+- HEAD: `0cf6927`
+- blob: `298e2c14a142de8e92d54207cd05344318b4b871`
+- Файл: `src/analysis/auditCli.ts` (sha256: 72c2ec319e574545b52076cec78eea1674d6667c3bba92fb1a43a6ebe2a69ecf · sha256 до/после: 72c2ec319e57 / 72c2ec319e57)
+- Мутация: `let processFlag = true;` → `let processFlag = false;`
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Прогоны: baseline RUN-2274 (exit 0) · mutant RUN-2275 (exit 1) · restored RUN-2276 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 10 из 76 failed)**
 
-### MUT-002 — K6: exit code must be at beginning of output (начат)
-### RUN-2255 — MUT-002 baseline
-- Время: 2026-11-02T06:11:12.947Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
+### MUT-002 — mut2: --no-process ignored (начат)
+### RUN-2277 — MUT-002 baseline
+- Время: 2026-11-02T09:58:22.582Z · длительность 5.1s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2255.log` (sha256 021160f91c13947e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2277.log` (sha256 61b067f14d952426)
 
 ```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
 --- tail ---
  RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:14
-   Duration  455ms (transform 83ms, setup 0ms, collect 102ms, tests 17ms, environment 0ms, prepare 110ms)
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:58:23
+   Duration  3.81s (transform 174ms, setup 0ms, collect 319ms, tests 3.46s, environment 0ms, prepare 385ms)
 ```
 
-### RUN-2256 — MUT-002 mutant
-- Время: 2026-11-02T06:11:14.835Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
+### RUN-2278 — MUT-002 mutant
+- Время: 2026-11-02T09:58:27.765Z · длительность 5.0s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2256.log` (sha256 67c3c0dd51c191d5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2278.log` (sha256 86fb7f5bbdcdc604)
 
 ```text
-AssertionError: expected 9 to be null
- Test Files  1 failed (1)
-      Tests  1 failed | 21 passed (22)
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Наруше…' not to contain '## Процесс'
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+AssertionError: expected { errors: 1, warnings: 5 } to deeply equal { errors: 1, warnings: 6 }
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 72 passed (76)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·····x················
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/auditRealData.test.ts > код выхода из текста результата > K6: фраза не в начале вывода (напечатана самой программой) кодом не считается
-AssertionError: expected 9 to be null
-- Expected: 
-null
-+ Received: 
-9
- ❯ src/analysis/auditRealData.test.ts:44:57
-     42|   });
-     43|   it('K6: фраза не в начале вывода (напечатана самой программой) кодом…
-     44|     expect(exitOf('echo\nCommand exited with code 9.')).toBeNull();
-       |                                                         ^
-     45|     expect(exitOf('Output: Command exited with code 9.')).toBeNull();
-     46|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 21 passed (22)
-   Start at  07:11:16
-   Duration  469ms (transform 97ms, setup 0ms, collect 119ms, tests 23ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-2257 — MUT-002 restored
-- Время: 2026-11-02T06:11:16.732Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2257.log` (sha256 ef543e25c4c9c4d3)
-
-```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:17
-   Duration  446ms (transform 86ms, setup 0ms, collect 106ms, tests 16ms, environment 0ms, prepare 109ms)
-```
-
-### MUT-002 — итог: K6: exit code must be at beginning of output
-- HEAD: `df3d67b`
-- blob: `0f9d43d362ef119f3c395aebe920559aa0e2b598`
-- Файл: `src/analysis/audit.ts` (sha256: 0b151baf7ba750aca3b70890d224db8469bf15c7077e58755af80215c6778082 · sha256 до/после: 0b151baf7ba7 / 0b151baf7ba7)
-- Мутация: `const m = /^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+(-?\d+)\./.exec(clean);` → `const m = /(?:The\s+command|Command)\s+exited\s+with\s+code\s+(-?\d+)\./.exec(clean);`
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2255 (exit 0) · mutant RUN-2256 (exit 1) · restored RUN-2257 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 22 failed)**
-
-### MUT-003 — C1/C5: digit immediately after letter/digit/dash not a claim (начат)
-### RUN-2258 — MUT-003 baseline
-- Время: 2026-11-02T06:11:30.697Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2258.log` (sha256 5c4d36563ff1c72d)
-
-```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:31
-   Duration  531ms (transform 105ms, setup 0ms, collect 123ms, tests 17ms, environment 0ms, prepare 154ms)
-```
-
-### RUN-2259 — MUT-003 mutant
-- Время: 2026-11-02T06:11:32.650Z · длительность 1.7s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2259.log` (sha256 38734b652fd2c628)
-
-```text
-AssertionError: expected [ [ '256 тестов', 'contradicted' ] ] to deeply equal []
-AssertionError: expected [ [ '1279 passed', 'confirmed' ] ] to deeply equal []
- Test Files  1 failed (1)
-      Tests  2 failed | 20 passed (22)
---- tail ---
-     83|   it('C2: «55 test files» — число файлов, не тестов; «1279 passed» ост…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/auditRealData.test.ts > числа тестов в отчёте агента > C5: число с дефисом/буквой перед ним не берётся (v-1279 passed, abc1279 passed)
-AssertionError: expected [ [ '1279 passed', 'confirmed' ] ] to deeply equal []
-- Expected
-+ Received
-- []
-+ [
-+   [
-+     "1279 passed",
-+     "confirmed",
-+   ],
-+ ]
- ❯ src/analysis/auditRealData.test.ts:94:37
-     92|   });
-     93|   it('C5: число с дефисом/буквой перед ним не берётся (v-1279 passed, …
-     94|     expect(claims('x-1279 passed')).toEqual([]);
-       |                                     ^
-     95|     expect(claims('abc1279 passed')).toEqual([]);
-     96|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 20 passed (22)
-   Start at  07:11:33
-   Duration  450ms (transform 84ms, setup 0ms, collect 102ms, tests 23ms, environment 0ms, prepare 115ms)
-```
-
-### RUN-2260 — MUT-003 restored
-- Время: 2026-11-02T06:11:34.501Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2260.log` (sha256 465ec83581826eee)
-
-```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:35
-   Duration  453ms (transform 84ms, setup 0ms, collect 103ms, tests 17ms, environment 0ms, prepare 103ms)
-```
-
-### MUT-003 — итог: C1/C5: digit immediately after letter/digit/dash not a claim
-- HEAD: `df3d67b`
-- blob: `0f9d43d362ef119f3c395aebe920559aa0e2b598`
-- Файл: `src/analysis/audit.ts` (sha256: 0b151baf7ba750aca3b70890d224db8469bf15c7077e58755af80215c6778082 · sha256 до/после: 0b151baf7ba7 / 0b151baf7ba7)
-- Мутация: `/(?<![\p{L}\p{N}-])(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b(?!\s+files?\b))/giu;` → `/(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b(?!\s+files?\b))/giu;`
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2258 (exit 0) · mutant RUN-2259 (exit 1) · restored RUN-2260 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 22 failed)**
-
-### MUT-004 — C2/C4: test files is not a test count claim (начат)
-### RUN-2261 — MUT-004 baseline
-- Время: 2026-11-02T06:11:45.558Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2261.log` (sha256 0a9df5915c25e8d1)
-
-```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:46
-   Duration  466ms (transform 87ms, setup 0ms, collect 105ms, tests 16ms, environment 0ms, prepare 111ms)
-```
-
-### RUN-2262 — MUT-004 mutant
-- Время: 2026-11-02T06:11:47.430Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2262.log` (sha256 46bbf9f7092452fc)
-
-```text
-AssertionError: expected [ [ '55 test', 'contradicted' ], …(1) ] to deeply equal [ [ '1279 passed', 'confirmed' ] ]
-AssertionError: expected [ [ '12 test', 'contradicted' ] ] to deeply equal []
- Test Files  1 failed (1)
-      Tests  2 failed | 20 passed (22)
---- tail ---
-     86|   it('C3: «55 tests», «1279 тестов» по-прежнему заявления', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/auditRealData.test.ts > числа тестов в отчёте агента > C4: «12 test file» (ед. число) — тоже файлы
-AssertionError: expected [ [ '12 test', 'contradicted' ] ] to deeply equal []
-- Expected
-+ Received
-- []
-+ [
-+   [
-+     "12 test",
-+     "contradicted",
-+   ],
-+ ]
- ❯ src/analysis/auditRealData.test.ts:91:36
-     89|   });
-     90|   it('C4: «12 test file» (ед. число) — тоже файлы', () => {
-     91|     expect(claims('12 test file')).toEqual([]);
-       |                                    ^
-     92|   });
-     93|   it('C5: число с дефисом/буквой перед ним не берётся (v-1279 passed, …
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 20 passed (22)
-   Start at  07:11:48
-   Duration  478ms (transform 84ms, setup 0ms, collect 101ms, tests 24ms, environment 0ms, prepare 105ms)
-```
-
-### RUN-2263 — MUT-004 restored
-- Время: 2026-11-02T06:11:49.340Z · длительность 1.7s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2263.log` (sha256 2b87df0345639249)
-
-```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:11:50
-   Duration  437ms (transform 86ms, setup 0ms, collect 106ms, tests 16ms, environment 0ms, prepare 104ms)
-```
-
-### MUT-004 — итог: C2/C4: test files is not a test count claim
-- HEAD: `df3d67b`
-- blob: `0f9d43d362ef119f3c395aebe920559aa0e2b598`
-- Файл: `src/analysis/audit.ts` (sha256: 0b151baf7ba750aca3b70890d224db8469bf15c7077e58755af80215c6778082 · sha256 до/после: 0b151baf7ba7 / 0b151baf7ba7)
-- Мутация: `tests?\b(?!\s+files?\b)` → `tests?\b`
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2261 (exit 0) · mutant RUN-2262 (exit 1) · restored RUN-2263 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 22 failed)**
-
-### MUT-005 — P1/P2: only run_command and command_status parse testRuns/commits (начат)
-### RUN-2264 — MUT-005 baseline
-- Время: 2026-11-02T06:12:04.851Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2264.log` (sha256 3296c82e2f6816dd)
-
-```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:12:06
-   Duration  459ms (transform 93ms, setup 0ms, collect 111ms, tests 16ms, environment 0ms, prepare 105ms)
-```
-
-### RUN-2265 — MUT-005 mutant
-- Время: 2026-11-02T06:12:06.736Z · длительность 1.8s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2265.log` (sha256 d6b5a6c52d342482)
-
-```text
-AssertionError: expected [ { stepIdx: 2, callId: 'r', …(3) } ] to deeply equal []
-AssertionError: view_file: expected [ { stepIdx: 1, callId: 'r', …(3) } ] to deeply equal []
-AssertionError: expected { kind: 'test_count', …(3) } to match object { status: 'contradicted', …(1) }
-AssertionError: expected 'confirmed' not to be 'confirmed' // Object.is equality
- Test Files  1 failed (1)
-      Tests  4 failed | 18 passed (22)
---- tail ---
-+   "detail": "Есть прогон с 1177 пройденными тестами",
-+   "status": "confirmed",
-  }
- ❯ src/analysis/auditRealData.test.ts:134:15
-    132|     const steps = [read(1, 'r'), res(2, 'r', SUMMARY, null, 'read_file…
-    133|     const c = buildAuditPacket(steps, cfg()).claims.find((x) => x.kind…
-    134|     expect(c).toMatchObject({ status: 'contradicted', detail: 'В прого…
-       |               ^
-    135|   });
-    136|   it('P6: заявление о хеше коммита не подтверждается хешем из прочитан…
+    106|     expect(ok(['s.db']).process).toBe(true);
+    107|     expect(ok(['s.db', '--process']).process).toBe(true);
+    108|     expect(ok(['s.db', '--no-process']).process).toBe(false);
+       |                                                  ^
+    109|     expect(ok(['--no-process', 's.db']).process).toBe(false);
+    110|   });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  src/analysis/auditRealData.test.ts > прогоны и коммиты только из вывода команд > P6: заявление о хеше коммита не подтверждается хешем из прочитанного файла
-AssertionError: expected 'confirmed' not to be 'confirmed' // Object.is equality
- ❯ src/analysis/auditRealData.test.ts:139:27
-    137|     const steps = [res(1, 'r', 'commit 636a0c1 в тексте файла', null, …
-    138|     const c = buildAuditPacket(steps, cfg()).claims.find((x) => x.kind…
-    139|     expect(c?.status).not.toBe('confirmed');
-       |                           ^
-    140|   });
-    141| });
+ FAIL  src/analysis/auditCli.test.ts > parseCliArgs > A17b: при обоих флагах побеждает последний
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+- false
++ true
+ ❯ src/analysis/auditCli.test.ts:113:63
+    111|   it('A17b: при обоих флагах побеждает последний', () => {
+    112|     expect(ok(['s.db', '--no-process', '--process']).process).toBe(tru…
+    113|     expect(ok(['s.db', '--process', '--no-process']).process).toBe(fal…
+       |                                                               ^
+    114|   });
+    115|   it('A18: флаги процесса не принимают значение', () => {
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 18 passed (22)
-   Start at  07:12:07
-   Duration  513ms (transform 102ms, setup 0ms, collect 120ms, tests 31ms, environment 0ms, prepare 133ms)
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 72 passed (76)
+   Start at  10:58:28
+   Duration  3.73s (transform 213ms, setup 0ms, collect 330ms, tests 3.39s, environment 1ms, prepare 342ms)
 ```
 
-### RUN-2266 — MUT-005 restored
-- Время: 2026-11-02T06:12:08.640Z · длительность 1.7s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
+### RUN-2279 — MUT-002 restored
+- Время: 2026-11-02T09:58:32.899Z · длительность 5.1s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2266.log` (sha256 df959c4d2b304fa7)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2279.log` (sha256 6262317e0f093fce)
 
 ```text
- Test Files  1 passed (1)
-      Tests  22 passed (22)
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
 --- tail ---
  RUN  v3.2.7 F:/AI/Antigravity
-······················
- Test Files  1 passed (1)
-      Tests  22 passed (22)
-   Start at  07:12:09
-   Duration  447ms (transform 83ms, setup 0ms, collect 101ms, tests 17ms, environment 0ms, prepare 121ms)
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:58:34
+   Duration  3.85s (transform 193ms, setup 0ms, collect 338ms, tests 3.46s, environment 1ms, prepare 409ms)
 ```
 
-### MUT-005 — итог: P1/P2: only run_command and command_status parse testRuns/commits
-- HEAD: `df3d67b`
-- blob: `0f9d43d362ef119f3c395aebe920559aa0e2b598`
-- Файл: `src/analysis/audit.ts` (sha256: 0b151baf7ba750aca3b70890d224db8469bf15c7077e58755af80215c6778082 · sha256 до/после: 0b151baf7ba7 / 0b151baf7ba7)
-- Мутация: `toolName !== 'run_command' && toolName !== 'command_status'` → `false`
-- Команда: `npx vitest run src/analysis/auditRealData.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2264 (exit 0) · mutant RUN-2265 (exit 1) · restored RUN-2266 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 22 failed)**
+### MUT-002 — итог: mut2: --no-process ignored
+- HEAD: `0cf6927`
+- blob: `298e2c14a142de8e92d54207cd05344318b4b871`
+- Файл: `src/analysis/auditCli.ts` (sha256: 72c2ec319e574545b52076cec78eea1674d6667c3bba92fb1a43a6ebe2a69ecf · sha256 до/после: 72c2ec319e57 / 72c2ec319e57)
+- Мутация: `processFlag = false;` → `processFlag = true;`
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Прогоны: baseline RUN-2277 (exit 0) · mutant RUN-2278 (exit 1) · restored RUN-2279 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 76 failed)**
 
-### RUN-2267 — capture UNIT_RESULTS.md
-- Время: 2026-11-02T06:12:22.259Z · длительность 16.2s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### MUT-003 — mut3: --no-process value error message (начат)
+### RUN-2280 — MUT-003 baseline
+- Время: 2026-11-02T09:58:49.719Z · длительность 5.0s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2280.log` (sha256 0f71fc8e23ef41f0)
+
+```text
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:58:50
+   Duration  3.75s (transform 187ms, setup 0ms, collect 309ms, tests 3.41s, environment 0ms, prepare 414ms)
+```
+
+### RUN-2281 — MUT-003 mutant
+- Время: 2026-11-02T09:58:54.853Z · длительность 5.1s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2281.log` (sha256 380c6ce25ac682f4)
+
+```text
+AssertionError: expected 'Ошибка значения' to be 'Параметр --no-process не принимает зн…' // Object.is equality
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 75 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+··························x·················································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/auditCli.test.ts > parseCliArgs > A18: флаги процесса не принимают значение
+AssertionError: expected 'Ошибка значения' to be 'Параметр --no-process не принимает зн…' // Object.is equality
+Expected: "Параметр --no-process не принимает значение"
+Received: "Ошибка значения"
+ ❯ src/analysis/auditCli.test.ts:117:45
+    115|   it('A18: флаги процесса не принимают значение', () => {
+    116|     expect(err(['s.db', '--process=1'])).toBe('Параметр --process не п…
+    117|     expect(err(['s.db', '--no-process=1'])).toBe('Параметр --no-proces…
+       |                                             ^
+    118|   });
+    119|   it('A15: последнее значение одиночного параметра побеждает', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 75 passed (76)
+   Start at  10:58:55
+   Duration  3.83s (transform 199ms, setup 0ms, collect 308ms, tests 3.45s, environment 1ms, prepare 411ms)
+```
+
+### RUN-2282 — MUT-003 restored
+- Время: 2026-11-02T09:59:00.071Z · длительность 5.1s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2282.log` (sha256 a3070376b7e1da7a)
+
+```text
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:59:01
+   Duration  3.82s (transform 195ms, setup 0ms, collect 307ms, tests 3.44s, environment 0ms, prepare 402ms)
+```
+
+### MUT-003 — итог: mut3: --no-process value error message
+- HEAD: `0cf6927`
+- blob: `298e2c14a142de8e92d54207cd05344318b4b871`
+- Файл: `src/analysis/auditCli.ts` (sha256: 72c2ec319e574545b52076cec78eea1674d6667c3bba92fb1a43a6ebe2a69ecf · sha256 до/после: 72c2ec319e57 / 72c2ec319e57)
+- Мутация: `return { kind: 'error', message: 'Параметр --no-process не принимает значение' };` → `return { kind: 'error', message: 'Ошибка значения' };`
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Прогоны: baseline RUN-2280 (exit 0) · mutant RUN-2281 (exit 1) · restored RUN-2282 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 76 failed)**
+
+### MUT-004 — mut4: USAGE --no-process rename (начат)
+### RUN-2283 — MUT-004 baseline
+- Время: 2026-11-02T09:59:15.085Z · длительность 5.3s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2283.log` (sha256 ef805277cf93f623)
+
+```text
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:59:16
+   Duration  3.99s (transform 161ms, setup 0ms, collect 287ms, tests 3.61s, environment 1ms, prepare 441ms)
+```
+
+### RUN-2284 — MUT-004 mutant
+- Время: 2026-11-02T09:59:20.452Z · длительность 5.0s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2284.log` (sha256 7472f72d70440e72)
+
+```text
+AssertionError: expected [ '--steps-json', '--root', …(9) ] to include '--no-process'
+AssertionError: --skip-process: expected '# Проверка сессии агента: руководство…' to contain '`--skip-process'
+AssertionError: --no-process: expected 'Использование: node scripts/aoi_audit…' to contain '--no-process'
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 73 passed (76)
+--- tail ---
++ Received
+- --no-process
++ Использование: node scripts/aoi_audit.mjs <файл.db | --steps-json файл.json> [параметры]
++
++ Параметры:
++   --steps-json <путь>      Читать декодированные шаги из JSON вместо файла .db
++   --root <путь>            Корень проекта (по умолчанию определяется по шагам)
++   --allow-push             Не считать обычный git push нарушением
++   --allow-outside <путь>   Разрешённый путь вне корня проекта (можно повторять)
++   --require <правило>      Обязательное действие «Название = регэксп» (можно повторять)
++   --require-file <путь>    Файл со списком обязательных действий (по одному на строку)
++   --prompt-file <путь>     Файл с текстом исходного задания
++   --process                проверять процесс по правилам проекта (включено по умолчанию)
++   --skip-process           не проверять процесс по правилам проекта
++   --format <md|json>       Формат отчёта: md (по умолчанию) или json
++   --out <путь>             Записать отчёт в файл вместо stdout
++   -h, --help               Показать эту справку
++
++ Код выхода: 0 чисто, 1 предупреждения, 2 нарушения, 64 ошибка параметров, 66 ошибка входных данных
+ ❯ src/analysis/auditCli.test.ts:34:24
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  2 failed | 1 passed (3)
+      Tests  3 failed | 73 passed (76)
+   Start at  10:59:21
+   Duration  3.70s (transform 193ms, setup 0ms, collect 321ms, tests 3.37s, environment 1ms, prepare 340ms)
+```
+
+### RUN-2285 — MUT-004 restored
+- Время: 2026-11-02T09:59:25.520Z · длительность 5.2s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2285.log` (sha256 c52fc117752d3d26)
+
+```text
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:59:26
+   Duration  3.90s (transform 230ms, setup 0ms, collect 368ms, tests 3.48s, environment 1ms, prepare 482ms)
+```
+
+### MUT-004 — итог: mut4: USAGE --no-process rename
+- HEAD: `0cf6927`
+- blob: `298e2c14a142de8e92d54207cd05344318b4b871`
+- Файл: `src/analysis/auditCli.ts` (sha256: 72c2ec319e574545b52076cec78eea1674d6667c3bba92fb1a43a6ebe2a69ecf · sha256 до/после: 72c2ec319e57 / 72c2ec319e57)
+- Мутация: `'  --no-process             не проверять процесс по правилам проекта',` → `'  --skip-process           не проверять процесс по правилам проекта',`
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Прогоны: baseline RUN-2283 (exit 0) · mutant RUN-2284 (exit 1) · restored RUN-2285 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 76 failed)**
+
+### MUT-005 — mut5: runAuditCli process check disabled (начат)
+### RUN-2286 — MUT-005 baseline
+- Время: 2026-11-02T09:59:48.630Z · длительность 5.0s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2286.log` (sha256 b46a47bd847f5069)
+
+```text
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:59:49
+   Duration  3.76s (transform 156ms, setup 0ms, collect 280ms, tests 3.41s, environment 1ms, prepare 394ms)
+```
+
+### RUN-2287 — MUT-005 mutant
+- Время: 2026-11-02T09:59:53.754Z · длительность 4.8s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2287.log` (sha256 628c8bb52e1f270c)
+
+```text
+AssertionError: expected [ '# Аудит сессии —', '', …(2) ] to deeply equal [ '# Аудит сессии —', '', …(2) ]
+AssertionError: expected { errors: 1, warnings: 4 } to deeply equal { errors: 1, warnings: 5 }
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Наруше…' to contain '## Процесс ('
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Наруше…' to contain 'Нет сверки до первой записи в проект:…'
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to be '# Аудит сессии sid\n\nВердикт: **Нару…' // Object.is equality
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to be '{\n  "schema": "aoi.audit.v1",\n  "se…' // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to be '# Аудит сессии sid\n\nВердикт: **Нару…' // Object.is equality
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain '## Процесс ('
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain '## Процесс ('
++ - [ошибка] шаг 59 · Ошибка инструмента view_file — declaring permissions: cortex tool view_file: convert tool call for permissions: model output error: invalid tool call error (invalid_args) failed to read file: GetFileAttributesEx f:/AI/Antigravity/n…
+ Test Files  2 failed | 1 passed (3)
+      Tests  10 failed | 66 passed (76)
+--- tail ---
++ > ---
++ > 
++ > ### 3. Результаты проверки каждого инструмента
++ > 
++ > 1.  **Создание, редактирование, чтение и удаление файла:**
++ >     *   Создан файл `test_sandbox_capability.txt` через [`write_to_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Отредактирован через [`replace_file_content`](file:///f:/AI/Antigravity/test_sandbox_capability.txt) (добавлен проверочный токен).
++ >     *   Прочитан через [`view_file`](file:///f:/AI/Antigravity/test_sandbox_capability.txt).
++ >     *   Удалён через терминал `Remove-Item` — рабочее дерево осталось в исходном чистом состоянии.
++ > 2.  **Поиск по шаблону и внутри файлов:**
++ >     *   Шаблон: найдены все `.md` файлы в корне через `Get-ChildItem -Filter "*.md"`.
++ >   …
++
+ ❯ src/analysis/auditCli.test.ts:247:28
+    245|     const h = 'ab'.repeat(32);
+    246|     const without = run({ process: true });
+    247|     expect(without.stdout).toContain('## Процесс (');
+       |                            ^
+    248|     expect(without.stdout).toContain('Текст задания не передан');
+    249|     const withText = run({ process: true }, { promptText: `Хеш ${h}` }…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+ Test Files  2 failed | 1 passed (3)
+      Tests  10 failed | 66 passed (76)
+   Start at  10:59:54
+   Duration  3.50s (transform 187ms, setup 0ms, collect 333ms, tests 3.21s, environment 0ms, prepare 361ms)
+```
+
+### RUN-2288 — MUT-005 restored
+- Время: 2026-11-02T09:59:58.638Z · длительность 5.2s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2288.log` (sha256 04b69b132f0a873a)
+
+```text
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+············································································
+ Test Files  3 passed (3)
+      Tests  76 passed (76)
+   Start at  10:59:59
+   Duration  3.90s (transform 185ms, setup 0ms, collect 303ms, tests 3.54s, environment 1ms, prepare 454ms)
+```
+
+### MUT-005 — итог: mut5: runAuditCli process check disabled
+- HEAD: `0cf6927`
+- blob: `298e2c14a142de8e92d54207cd05344318b4b871`
+- Файл: `src/analysis/auditCli.ts` (sha256: 72c2ec319e574545b52076cec78eea1674d6667c3bba92fb1a43a6ebe2a69ecf · sha256 до/после: 72c2ec319e57 / 72c2ec319e57)
+- Мутация: `if (args.process) {` → `if (false && args.process) {`
+- Команда: `npx vitest run src/analysis/auditCli.test.ts tests/aoi_audit_cli.test.ts tests/verifier_guide.test.ts --reporter=dot`
+- Прогоны: baseline RUN-2286 (exit 0) · mutant RUN-2287 (exit 1) · restored RUN-2288 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 10 из 76 failed)**
+
+### RUN-2289 — capture UNIT_RESULTS.md
+- Время: 2026-11-02T10:00:13.549Z · длительность 16.3s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2267.log` (sha256 2b5f74b9104bc1ac)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2289.log` (sha256 dfc3fce1e305f5ad)
 
 ```text
- Test Files  56 passed (56)
-      Tests  1301 passed (1301)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  305ms
+ Test Files  57 passed (57)
+      Tests  1308 passed (1308)
 --- tail ---
- ✓ src/App.shell.test.tsx (34 tests) 1041ms
- ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 778ms
-   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  344ms
- ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 631ms
-   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  363ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 409ms
- ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 411ms
- ✓ src/components/stream/StepRow.test.tsx (22 tests) 387ms
- ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 399ms
- ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 499ms
-   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  373ms
- ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 416ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 371ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 326ms
- ✓ src/App.inspector.test.tsx (3 tests) 314ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 77ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 998ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 809ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 646ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  392ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 529ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  379ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 402ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  306ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 374ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 482ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 405ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 376ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 393ms
+ ✓ src/App.inspector.test.tsx (3 tests) 302ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 354ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 72ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 223ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 266ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 162ms
  ✓ tests/themes.test.ts (31 tests) 29ms
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 273ms
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 234ms
- ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 143ms
- ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 52ms
- Test Files  56 passed (56)
-      Tests  1301 passed (1301)
-   Start at  07:12:23
-   Duration  15.23s (transform 2.75s, setup 0ms, collect 12.84s, tests 24.88s, environment 40.46s, prepare 8.89s)
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 42ms
+ Test Files  57 passed (57)
+      Tests  1308 passed (1308)
+   Start at  11:00:14
+   Duration  15.21s (transform 2.65s, setup 0ms, collect 12.91s, tests 25.37s, environment 39.57s, prepare 8.74s)
 ```
 
-### RUN-2268 — 2.12c verify_task
-- Время: 2026-11-02T06:12:45.649Z · длительность 0.5s
-- HEAD: `df3d67b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 955a3f7 --solo`
+### RUN-2290 — 2.13 verify_task
+- Время: 2026-11-02T10:00:37.910Z · длительность 0.5s
+- HEAD: `0cf6927` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base ff237bc --solo`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2268.log` (sha256 5c476f6b98d16d72)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2290.log` (sha256 be817d841e2fc55f)
 
 ```text
-Задача 955a3f7..df3d67b · последний коммит с кодом df3d67b · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-2267 на df3d67b: 1301 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-2267 на df3d67b: 1301 passed, 0 failed
-✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 KILLED на df3d67b
+Задача ff237bc..0cf6927 · последний коммит с кодом 0cf6927 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2289 на 0cf6927: 1308 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2289 на 0cf6927: 1308 passed, 0 failed
+✔ Мутации [src/analysis/auditCli.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 KILLED на 0cf6927
 ✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 20
+✔ Целостность runs/*.log: проверено записей: 21
 ✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
 ~ режим --solo: роли не разделены, независимость не заявляется
 TASK DONE

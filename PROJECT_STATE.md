@@ -455,6 +455,19 @@
   - Счётчики тестов на коммите `df3d67b`: Vitest 1301 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2267`); `npm run typecheck` exit 0 (`RUN-2249`); `npm run build` exit 0 (`RUN-2250`).
   - Мутационный аудит на коммите `df3d67b`: 5 мутаций `MUT-001`–`MUT-005` в `audit.ts` (K4, K6, C1/C5, C2/C4, P1/P2) — все `KILLED`, 0 `SURVIVED`.
   - Приёмка: `node scripts/evidence.mjs --label "2.12c verify_task" -- "node scripts/verify_task.mjs --base 955a3f7 --solo"` (`RUN-2268`, `TASK DONE`, роли не разделены).
+- **Шаг 2.13**: Проверка процесса в CLI аудита включена по умолчанию (`src/analysis/auditCli.ts`, `src/analysis/auditCli.test.ts`, `tests/aoi_audit_cli.test.ts`, `tests/verifier_guide.test.ts`, `docs/VERIFIER_GUIDE.md`):
+  - **Статус:** реализован и верифицирован (код `0cf6927`, verify_task `RUN-2290` TASK DONE).
+  - В `src/analysis/auditCli.ts`:
+    1. `CliArgs.process` по умолчанию `true` (`processFlag = true`).
+    2. Флаг `--no-process` без значения (с значением возвращает ошибку «Параметр --no-process не принимает значение»). Флаг `--process` сохранён (значение запрещено). При указании обоих флагов побеждает последний.
+    3. В `USAGE` обновлены строки для `--process` и `--no-process`:
+       `  --process                проверять процесс по правилам проекта (включено по умолчанию)`
+       `  --no-process             не проверять процесс по правилам проекта`
+    4. `runAuditCli` включает проверку процесса и передаёт `taskText = promptText` только при `args.process = true`.
+  - Тесты верификатора: `src/analysis/auditCli.test.ts` (47 тестов), `tests/aoi_audit_cli.test.ts` (23 теста), `tests/verifier_guide.test.ts` (6 тестов), `docs/VERIFIER_GUIDE.md` (все SHA-256 сверены).
+  - Счётчики тестов на коммите `0cf6927`: Vitest 1308 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2289`); `npm run typecheck` exit 0 (`RUN-2271`); `npm run build` exit 0 (`RUN-2272`).
+  - Мутационный аудит на коммите `0cf6927`: 5 мутаций `MUT-001`–`MUT-005` в `src/analysis/auditCli.ts` (process default false, --no-process ignored, --no-process value error message, USAGE --no-process rename, runAuditCli process check disabled) — все 5 `KILLED`, 0 `SURVIVED`.
+  - Приёмка: `node scripts/evidence.mjs --label "2.13 verify_task" -- "node scripts/verify_task.mjs --base ff237bc --solo"` (`RUN-2290`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -510,3 +523,4 @@
 33. **Стилизация .audit-actions**: Правило `.audit-actions` в `src/App.css` для кнопок копирования на странице «Аудит» (код `a3ffa1a`, Vitest 1177 passed, 4 мутации KILLED, `verify_task` `RUN-2186` `TASK DONE`).
 34. **Шаг 2.12b**: Проверка процесса работы агента по журналу команд в ядре аудита и CLI (`src/analysis/processChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditExport.ts`, `src/analysis/auditCli.ts`; код `3e939b4`, Vitest 1279 passed (`RUN-2193`, `RUN-2242`), 16 мутаций `MUT-001`–`MUT-016` KILLED, `verify_task` `RUN-2243` `TASK DONE`).
 35. **Шаг 2.12c**: Исправление ошибок аудита, найденных на реальной сессии (`src/analysis/audit.ts`, `src/analysis/auditRealData.test.ts`; код `df3d67b`, Vitest 1301 passed (`RUN-2267`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2268` `TASK DONE`).
+36. **Шаг 2.13**: Проверка процесса в CLI аудита включена по умолчанию (`src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`; код `0cf6927`, Vitest 1308 passed (`RUN-2289`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2290` `TASK DONE`).
