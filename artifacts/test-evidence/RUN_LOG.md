@@ -977,3 +977,22 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 TASK DONE
 ```
 
+### RUN-2354 — 2.15 verify_task final
+- Время: 2026-11-03T10:28:26.197Z · длительность 0.5s
+- HEAD: `c2f7e17` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2341c14 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2354.log` (sha256 9bd9611e9619f2d8)
+
+```text
+Задача 2341c14..c2f7e17 · последний коммит с кодом 717000e · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2352 на 717000e: 1382 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2352 на 717000e: 1382 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 29
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
