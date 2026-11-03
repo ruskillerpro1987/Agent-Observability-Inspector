@@ -591,17 +591,43 @@ fn decode_steps_tool_result_text_sources() {
         text_of(vec![enc_len(140, &enc_len(1, b"x")), err_31(b"boom2")]),
         Ok("boom2".to_string())
     );
-    // .140.2 есть, но без .1 — ошибка (не откатываемся на .31.2)
+    // .140.2 есть, но без .1 — текст берётся из .31.2 (так выглядит чтение несуществующего файла в реальных данных)
     assert_eq!(
         text_of(vec![
             enc_len(140, &enc_len(2, &enc_len(2, b"y"))),
             err_31(b"z")
         ]),
-        Err(StepDecoderError::MissingField {
-            step_idx: 2,
-            context: ".140.2",
-            field_number: 1
-        })
+        Ok("z".to_string())
+    );
+    // порядок полей в кадре значения не имеет: .31 может стоять и после .140
+    assert_eq!(
+        text_of(vec![
+            err_31(b"z2"),
+            enc_len(140, &enc_len(2, &enc_len(2, b"y")))
+        ]),
+        Ok("z2".to_string())
+    );
+    // .140.2 без .1 и без .31.2 — прежняя ошибка про отсутствующее .1 (текста нет нигде)
+    let no_1 = Err(StepDecoderError::MissingField {
+        step_idx: 2,
+        context: ".140.2",
+        field_number: 1,
+    });
+    assert_eq!(
+        text_of(vec![enc_len(140, &enc_len(2, &enc_len(2, b"y")))]),
+        no_1
+    );
+    assert_eq!(
+        text_of(vec![
+            enc_len(140, &enc_len(2, &enc_len(2, b"y"))),
+            enc_len(31, &enc_len(3, b"only 3"))
+        ]),
+        no_1
+    );
+    // .1 главнее .31.2 и в этом случае: пустое .1 — валидный текст, откат не нужен
+    assert_eq!(
+        text_of(vec![out_140(b""), err_31(b"fallback")]),
+        Ok(String::new())
     );
     // ни .140.2, ни .31.2
     let missing = Err(StepDecoderError::MissingToolResultText {
@@ -629,6 +655,78 @@ fn decode_steps_tool_result_text_sources() {
             .status,
         7
     );
+}
+
+// Реальный кадр из сессии 21730188 (шаг 29): чтение несуществующего файла. Статус 7, .31.2 = «file does not exist»,
+// в .140.2 нет .1 (содержимого файла), есть только .140.2.3 с описанием. Раньше весь сеанс не открывался из-за этого шага.
+fn real_missing_file_tail() -> Vec<Vec<u8>> {
+    let note = cat(&[
+        enc_len(5, b"Analyzing"),
+        enc_len(6, b"description"),
+        enc_len(7, b"files"),
+        enc_len(
+            9,
+            &enc_len(2, b"\n/file:///f:/AI/Antigravity/src/cli/audit.test.ts"),
+        ),
+    ]);
+    let args = cat(&[
+        enc_len(1, b"Path"),
+        enc_len(2, b"f:\\AI\\Antigravity\\src\\cli\\audit.test.ts"),
+    ]);
+    vec![
+        enc_len(
+            31,
+            &cat(&[
+                enc_len(2, b"file does not exist"),
+                enc_len(3, b"file does not exist"),
+            ]),
+        ),
+        enc_len(
+            140,
+            &cat(&[enc_len(1, &args), enc_len(2, &enc_len(3, &note))]),
+        ),
+    ]
+}
+
+#[test]
+fn decode_steps_real_read_of_missing_file_gives_error_text() {
+    let steps = pair(
+        "read_file",
+        "{\"Path\":\"f:\\\\x.ts\"}",
+        7,
+        &real_missing_file_tail(),
+    );
+    let decoded =
+        decode_steps(&steps).expect("сеанс с чтением несуществующего файла должен читаться");
+    assert_eq!(decoded.len(), 2);
+    let r = decoded[1].tool_result.as_ref().expect("result");
+    assert_eq!(r.text, "file does not exist");
+    assert_eq!(r.status, 7);
+    assert_eq!(r.tool_name, "read_file");
+    assert_eq!(r.call_id, "c1");
+}
+
+#[test]
+fn decode_steps_failed_read_does_not_break_neighbouring_steps() {
+    let call1 = call_msg("c1", "read_file", "{}");
+    let call2 = call_msg("c2", "run_command", "{\"CommandLine\":\"git status\"}");
+    let steps = vec![
+        model_step_with(1, &[], std::slice::from_ref(&call1)),
+        result_step_with(2, 7, &call1, &real_missing_file_tail()),
+        model_step_with(3, &[], std::slice::from_ref(&call2)),
+        result_step_with(4, 3, &call2, &[out_140(b"On branch main")]),
+    ];
+    let decoded = decode_steps(&steps).expect("decode");
+    assert_eq!(decoded.len(), 4);
+    assert_eq!(
+        decoded[1].tool_result.as_ref().unwrap().text,
+        "file does not exist"
+    );
+    assert_eq!(
+        decoded[3].tool_result.as_ref().unwrap().text,
+        "On branch main"
+    );
+    assert_eq!(decoded[2].tool_calls[0].tool_name, "run_command");
 }
 
 // 11

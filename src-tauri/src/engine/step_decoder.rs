@@ -584,6 +584,19 @@ pub fn parse_view_file_range(
     Ok(Some(range))
 }
 
+fn extract_field_31_2(
+    top: &WireMessage<'_>,
+    step_idx: i64,
+) -> Result<Option<String>, StepDecoderError> {
+    if let Some(field_31) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 31)? {
+        let msg_31 = parse_nested(field_31, step_idx, CTX_31)?;
+        if let Some(text) = optional_unique_str(&msg_31, step_idx, CTX_31, 2)? {
+            return Ok(Some(text.to_string()));
+        }
+    }
+    Ok(None)
+}
+
 fn decode_tool_result_text(
     top: &WireMessage<'_>,
     step_idx: i64,
@@ -593,21 +606,21 @@ fn decode_tool_result_text(
         let msg_140 = parse_nested(field_140, step_idx, CTX_140)?;
         if let Some(field_140_2) = optional_unique_field(&msg_140, step_idx, CTX_140, 2)? {
             let msg_140_2 = parse_nested(field_140_2, step_idx, CTX_140_2)?;
-            let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 1)? else {
-                return Err(StepDecoderError::MissingField {
-                    step_idx,
-                    context: CTX_140_2,
-                    field_number: 1,
-                });
-            };
-            return Ok(text.to_string());
+            if let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 1)? {
+                return Ok(text.to_string());
+            }
+            if let Some(text) = extract_field_31_2(top, step_idx)? {
+                return Ok(text);
+            }
+            return Err(StepDecoderError::MissingField {
+                step_idx,
+                context: CTX_140_2,
+                field_number: 1,
+            });
         }
     }
-    if let Some(field_31) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 31)? {
-        let msg_31 = parse_nested(field_31, step_idx, CTX_31)?;
-        if let Some(text) = optional_unique_str(&msg_31, step_idx, CTX_31, 2)? {
-            return Ok(text.to_string());
-        }
+    if let Some(text) = extract_field_31_2(top, step_idx)? {
+        return Ok(text);
     }
     Err(StepDecoderError::MissingToolResultText {
         step_idx,
