@@ -35,18 +35,67 @@ export interface ProcessInput {
 
 export const MIN_MUTATIONS_PER_FILE = 4;
 
-function splitTopLevelCommands(commandLine: string): string[] {
+export function splitTopLevelCommands(commandLine: string): string[] {
   const parts: string[] = [];
   let current = '';
-  let quote: '"' | "'" | null = null;
+  let quote: '"' | "'" | "@'" | '@"' | null = null;
 
   for (let i = 0; i < commandLine.length; i++) {
     const ch = commandLine[i];
-    if (quote !== null) {
-      if (ch === quote) {
+    if (quote === "@'") {
+      if (commandLine.startsWith("'@", i)) {
+        current += "'@";
+        i += 1;
+        quote = null;
+      } else {
+        current += ch;
+      }
+      continue;
+    }
+
+    if (quote === '@"') {
+      if (commandLine.startsWith('"@', i)) {
+        current += '"@';
+        i += 1;
+        quote = null;
+      } else {
+        current += ch;
+      }
+      continue;
+    }
+
+    if (quote === '"') {
+      if (ch === '\\' && i + 1 < commandLine.length && commandLine[i + 1] === '"') {
+        current += '\\"';
+        i += 1;
+        continue;
+      }
+      if (ch === '"') {
         quote = null;
       }
       current += ch;
+      continue;
+    }
+
+    if (quote === "'") {
+      if (ch === "'") {
+        quote = null;
+      }
+      current += ch;
+      continue;
+    }
+
+    if (commandLine.startsWith("@'", i)) {
+      quote = "@'";
+      current += "@'";
+      i += 1;
+      continue;
+    }
+
+    if (commandLine.startsWith('@"', i)) {
+      quote = '@"';
+      current += '@"';
+      i += 1;
       continue;
     }
 
@@ -56,7 +105,16 @@ function splitTopLevelCommands(commandLine: string): string[] {
       continue;
     }
 
-    if (ch === ';' || ch === '\r' || ch === '\n') {
+    if (commandLine.startsWith('&&', i)) {
+      if (current.trim() !== '') {
+        parts.push(current.trim());
+      }
+      current = '';
+      i += 1;
+      continue;
+    }
+
+    if (ch === ';' || ch === '|' || ch === '\r' || ch === '\n') {
       if (current.trim() !== '') {
         parts.push(current.trim());
       }
@@ -80,6 +138,10 @@ function findUnquotedDashDash(segment: string): number {
   for (let i = 0; i < segment.length; i++) {
     const ch = segment[i];
     if (quote !== null) {
+      if (quote === '"' && ch === '\\' && i + 1 < segment.length && segment[i + 1] === '"') {
+        i += 1;
+        continue;
+      }
       if (ch === quote) {
         quote = null;
       }
@@ -114,6 +176,21 @@ function stripOuterQuotes(text: string): string {
   return trimmed;
 }
 
+export function isNodeScriptPart(
+  part: string,
+  scriptName: 'verify_task' | 'capture_evidence' | 'evidence',
+): boolean {
+  const m =
+    /^(?:&\s*)?node(?:\.exe)?\s+(?:--[a-z0-9_-]+(?:=\S+)?\s+)*(?:"([^"]+)"|'([^']+)'|([^\s"']+))(?:\s|$)/i.exec(
+      part.trim(),
+    );
+  if (!m) {
+    return false;
+  }
+  const rawPath = (m[1] ?? m[2] ?? m[3] ?? '').replace(/\\/g, '/');
+  return new RegExp(`(?:^|/)scripts/${scriptName}\\.mjs$`, 'i').test(rawPath);
+}
+
 export function evidenceInners(commandLine: string): string[] {
   const inners: string[] = [];
   for (const seg of splitTopLevelCommands(commandLine)) {
@@ -122,7 +199,7 @@ export function evidenceInners(commandLine: string): string[] {
       continue;
     }
     const prefix = seg.slice(0, dashIdx);
-    if (!/(?:^|\s|[\\/])evidence\.mjs\b/i.test(prefix)) {
+    if (!isNodeScriptPart(prefix, 'evidence')) {
       continue;
     }
     const rawInner = seg.slice(dashIdx).replace(/^\s*--\s*/, '');
@@ -132,6 +209,25 @@ export function evidenceInners(commandLine: string): string[] {
     }
   }
   return inners;
+}
+
+export function runsNodeScript(
+  commandLine: string,
+  scriptName: 'verify_task' | 'capture_evidence',
+): boolean {
+  for (const part of splitTopLevelCommands(commandLine)) {
+    if (isNodeScriptPart(part, scriptName)) {
+      return true;
+    }
+  }
+  for (const inner of evidenceInners(commandLine)) {
+    for (const part of splitTopLevelCommands(inner)) {
+      if (isNodeScriptPart(part, scriptName)) {
+        return true;
+      }
+    }
+  }
+  return false;
 }
 
 function isCodePath(rel: string): boolean {
@@ -157,11 +253,11 @@ function isUiPath(rel: string): boolean {
   return rel.startsWith('src/') && /\.(?:css|tsx)$/i.test(rel) && !isTestPath(rel);
 }
 
-function matchesTypecheck(inner: string): boolean {
+export function matchesTypecheck(inner: string): boolean {
   return /^(?:npx\s+tsc|tsc|npm\s+run\s+typecheck)(?:\s|$)/i.test(inner.trim());
 }
 
-function matchesBuild(inner: string): boolean {
+export function matchesBuild(inner: string): boolean {
   return /^(?:npm\s+run\s+build|(?:npx\s+)?vite\s+build)(?:\s+--[a-z0-9_-]+(?:=\S+)?)*$/i.test(
     inner.trim(),
   );
@@ -404,7 +500,7 @@ function checkCaptureEvidence(
   }
 
   const hit = commands.find(
-    (c) => c.exitCode === 0 && /capture_evidence\.mjs\b/i.test(c.commandLine),
+    (c) => c.exitCode === 0 && runsNodeScript(c.commandLine, 'capture_evidence'),
   );
 
   if (hit) {
@@ -444,7 +540,7 @@ function checkVerifyTask(
     };
   }
 
-  const verifyCmds = commands.filter((c) => /verify_task\.mjs\b/i.test(c.commandLine));
+  const verifyCmds = commands.filter((c) => runsNodeScript(c.commandLine, 'verify_task'));
   if (verifyCmds.length === 0) {
     return {
       id: 'verify_task',

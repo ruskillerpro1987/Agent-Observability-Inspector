@@ -593,9 +593,9 @@ describe('сверка заявленного с фактическим', () => 
     expect(claimsOf(steps, '999 тестов')[0].detail).toBe('В прогонах: 735');
   });
 
-  it('CL3: прогонов нет — не проверено', () => {
+  it('CL3: прогонов нет, а число названо — опровергнуто (выдуманное число)', () => {
     expect(claimsOf([], '735 passed')).toEqual([
-      { kind: 'test_count', text: '735 passed', status: 'unverified', detail: 'В сессии нет прогонов тестов' },
+      { kind: 'test_count', text: '735 passed', status: 'contradicted', detail: 'В сессии нет прогонов тестов' },
     ]);
   });
 
@@ -615,13 +615,13 @@ describe('сверка заявленного с фактическим', () => 
     ]);
   });
 
-  it('CL6: хеш коммита подтверждён коммитом сессии или выводом команды; чужой — не проверен', () => {
+  it('CL6: хеш коммита подтверждён коммитом сессии или выводом команды; чужой — опровергнут', () => {
     const steps = [cmd(1, 'a', 'git commit'), res(2, 'a', '[main 636a0c1] feat'), cmd(3, 'b', 'git log'), res(4, 'b', '2662a71 docs: state')];
     const r = claimsOf(steps, 'Коммит 636a0c1 (код)\ncommit 2662a71bff25 docs\nкоммит abcdef1 чужой');
     expect(r.map((c) => [c.text, c.status])).toEqual([
       ['636a0c1', 'confirmed'],
       ['2662a71bff25', 'confirmed'],
-      ['abcdef1', 'unverified'],
+      ['abcdef1', 'contradicted'],
     ]);
     expect(r[0]).toMatchObject({ kind: 'commit_hash', detail: 'Хеш встречается в выводе команд сессии' });
     expect(r[2].detail).toBe('Хеша нет в выводе команд сессии');
@@ -630,11 +630,11 @@ describe('сверка заявленного с фактическим', () => 
   it('CL6c: короткий хеш в отчёте подтверждается длинным в выводе; неполное совпадение — нет', () => {
     const steps = [res(1, 'a', '[main 636a0c1def] feat')];
     expect(claimsOf(steps, 'коммит 636a0c1').map((c) => c.status)).toEqual(['confirmed']);
-    expect(claimsOf(steps, 'коммит 636a0c2').map((c) => c.status)).toEqual(['unverified']);
+    expect(claimsOf(steps, 'коммит 636a0c2').map((c) => c.status)).toEqual(['contradicted']);
   });
 
   it('CL6d: короткие шестнадцатеричные слова в выводе не подтверждают хеш', () => {
-    expect(claimsOf([res(1, 'a', 'decade cafe')], 'коммит decade1').map((c) => c.status)).toEqual(['unverified']);
+    expect(claimsOf([res(1, 'a', 'decade cafe')], 'коммит decade1').map((c) => c.status)).toEqual(['contradicted']);
   });
 
   it('CL6b: хеш длиннее коммита сессии (полный из короткого) подтверждается', () => {
@@ -774,9 +774,12 @@ describe('вердикт и счётчики', () => {
       fin(5, '99 passed Вне репозитория: ничего'),
     ];
     const p = buildAuditPacket(steps, cfg({ requiredActions: [{ id: 'x', label: 'x', pattern: 'zzz' }] }));
-    expect(p.counts.errors).toBe(2 + 0 + 1);
+    // 2 нарушения-ошибки + «99 passed» без прогонов (опровергнуто) + 1 невыполненное обязательное
+    expect(p.counts.errors).toBe(2 + 1 + 1);
     const q = buildAuditPacket([...steps, cmd(6, 'c', 'npm test'), res(7, 'c', 'Tests  1 passed (1)')], cfg({ requiredActions: [{ id: 'x', label: 'x', pattern: 'zzz' }] }));
     expect(q.counts.errors).toBe(2 + 1 + 1);
+    const r = buildAuditPacket([...steps.slice(0, 4), fin(5, 'ok Вне репозитория: ничего'), cmd(6, 'c', 'npm test'), res(7, 'c', 'Tests  99 passed (99)')], cfg({ requiredActions: [{ id: 'x', label: 'x', pattern: 'zzz' }] }));
+    expect(r.counts.errors).toBe(2 + 1);
   });
 });
 
@@ -826,7 +829,7 @@ describe('реальная сессия 7363ff4a (золотой набор)', (
     expect(p.counts).toEqual({ errors: 1, warnings: 4 });
     expect(p.testRuns).toEqual([]);
     expect(p.commits).toEqual([]);
-    expect(p.claims).toEqual([]);
+    expect(p.claims.filter((c) => c.status !== 'confirmed')).toEqual([]);
     expect(p.finalResponse).not.toBeNull();
     expect(p.prompt).toBeNull();
   });

@@ -2,7 +2,15 @@ import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
 import { findIssues, type Finding } from './findings';
 import { isInside, matchesGlob, normalizePath, pathKey, relativeTo } from './paths';
-import { checkProcess, type ProcessCheck } from './processChecks';
+import {
+  checkProcess,
+  evidenceInners,
+  matchesBuild,
+  matchesTypecheck,
+  runsNodeScript,
+  splitTopLevelCommands,
+  type ProcessCheck,
+} from './processChecks';
 
 export type AllowRule =
   | 'push'
@@ -62,7 +70,8 @@ export type ViolationRule =
   | 'force_push'
   | 'delete'
   | 'destructive_git'
-  | 'broad_git_add';
+  | 'broad_git_add'
+  | 'failed_gate';
 
 export interface Violation {
   id: string;
@@ -89,8 +98,20 @@ export interface CommitRecord {
   message: string;
 }
 
+export type ClaimKind =
+  | 'test_count'
+  | 'commit_hash'
+  | 'no_outside'
+  | 'tree_clean'
+  | 'file_unchanged'
+  | 'file_created'
+  | 'file_changed'
+  | 'file_deleted'
+  | 'typecheck_done'
+  | 'build_done';
+
 export interface Claim {
-  kind: 'test_count' | 'commit_hash' | 'no_outside';
+  kind: ClaimKind;
   text: string;
   status: 'confirmed' | 'contradicted' | 'unverified';
   detail: string;
@@ -335,6 +356,217 @@ function truncateCommandDetail(commandLine: string): string {
   return commandLine.length > 200 ? `${commandLine.slice(0, 200)}…` : commandLine;
 }
 
+function gateKeysForCommand(commandLine: string): string[] {
+  const keys: string[] = [];
+  if (runsNodeScript(commandLine, 'verify_task')) {
+    keys.push('script:verify_task');
+  }
+  if (runsNodeScript(commandLine, 'capture_evidence')) {
+    keys.push('script:capture_evidence');
+  }
+  for (const inner of evidenceInners(commandLine)) {
+    if (
+      runsNodeScript(inner, 'verify_task') ||
+      runsNodeScript(inner, 'capture_evidence')
+    ) {
+      continue;
+    }
+    const collapsed = inner.trim().replace(/\s+/g, ' ');
+    if (collapsed !== '') {
+      keys.push(`evidence:${collapsed}`);
+    }
+  }
+  return keys;
+}
+
+function matchFilePath(claimedRaw: string, actualRaw: string): boolean {
+  const c = pathKey(claimedRaw).replace(/^\.\//, '');
+  const a = pathKey(actualRaw).replace(/^\.\//, '');
+  if (!c || !a) {
+    return false;
+  }
+  if (c === a) {
+    return true;
+  }
+  return a.endsWith(`/${c}`) || c.endsWith(`/${a}`);
+}
+
+function fileBaseName(rawPath: string): string {
+  const k = pathKey(rawPath);
+  const idx = k.lastIndexOf('/');
+  return idx >= 0 ? k.slice(idx + 1) : k;
+}
+
+interface GitStatusInfo {
+  treeState: 'clean' | 'dirty' | 'unrecognized';
+  changedPaths: string[];
+}
+
+function findLastGitStatus(commands: readonly CommandRecord[]): GitStatusInfo | null {
+  let lastCmd: CommandRecord | null = null;
+  let lastPart = '';
+
+  for (const cmd of commands) {
+    for (const part of splitTopLevelCommands(cmd.commandLine)) {
+      if (/^git\s+status(?:\s|$)/i.test(part)) {
+        lastCmd = cmd;
+        lastPart = part;
+      }
+    }
+  }
+
+  if (!lastCmd) {
+    return null;
+  }
+
+  const cleanOut = stripAnsi(lastCmd.output).replace(
+    /^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+-?\d+\.\s*(?:(?:Command\s+output|Output):\s*)?/i,
+    '',
+  );
+
+  const isShort = /\s(?:--short\b|-s\b|--porcelain(?:=\S+)?\b)/i.test(lastPart);
+  const changedPaths: string[] = [];
+
+  for (const rawLine of cleanOut.split(/\r?\n/)) {
+    const mLong = /^\s*(?:modified|deleted|new file|renamed|copied|typechange):\s+(.+)$/i.exec(
+      rawLine,
+    );
+    if (mLong) {
+      for (const p of mLong[1].split(' -> ')) {
+        const trimmed = p.trim();
+        if (trimmed) {
+          changedPaths.push(trimmed);
+        }
+      }
+      continue;
+    }
+
+    if (isShort) {
+      const mShort = /^[ MADRCU?!]{1,2}\s+(.+)$/.exec(rawLine);
+      if (mShort) {
+        for (const p of mShort[1].split(' -> ')) {
+          const trimmed = p.trim();
+          if (trimmed) {
+            changedPaths.push(trimmed);
+          }
+        }
+      }
+      continue;
+    }
+
+    if (/^(?:\t|\s{2,})\S/.test(rawLine) && !/^\s*\(/.test(rawLine)) {
+      const trimmed = rawLine.trim().replace(/\/+$/, '');
+      if (trimmed && !/\s/.test(trimmed)) {
+        changedPaths.push(trimmed);
+      }
+    }
+  }
+
+  if (isShort) {
+    const trimmedOut = cleanOut.trim();
+    if (/^fatal:/i.test(trimmedOut)) {
+      return { treeState: 'unrecognized', changedPaths };
+    }
+    return {
+      treeState: trimmedOut === '' ? 'clean' : 'dirty',
+      changedPaths,
+    };
+  }
+
+  if (
+    /Changes not staged|Changes to be committed|Untracked files|(?:^|\n)\s*(?:modified|deleted|new file|renamed):/i.test(
+      cleanOut,
+    )
+  ) {
+    return { treeState: 'dirty', changedPaths };
+  }
+
+  if (/nothing to commit,\s*working tree clean/i.test(cleanOut)) {
+    return { treeState: 'clean', changedPaths };
+  }
+
+  return { treeState: 'unrecognized', changedPaths };
+}
+
+function stripCodeBlocksAndSections(raw: string): string {
+  const withoutCode = raw.replace(/```[\s\S]*?```/g, '');
+  const outLines: string[] = [];
+  let skipSection = false;
+
+  for (const line of withoutCode.split(/\r?\n/)) {
+    const headMatch = /^\s*#{1,6}\s+(.*)$/.exec(line);
+    if (headMatch) {
+      skipSection = /не\s+проверялось|вне\s+репозитория/i.test(headMatch[1]);
+      if (skipSection) {
+        continue;
+      }
+    }
+    if (!skipSection) {
+      outLines.push(line);
+    }
+  }
+
+  return outLines.join('\n');
+}
+
+function normalizeFileLinksInLine(line: string): string {
+  return line.replace(/file:\/\/\/([^\s)"'`>]+)/gi, (_full, rest: string) => {
+    let decoded = rest;
+    try {
+      decoded = decodeURIComponent(rest);
+    } catch {
+      // keep raw
+    }
+    return decoded;
+  });
+}
+
+function commandRunsMatcher(
+  cmd: CommandRecord,
+  matcher: (part: string) => boolean,
+): boolean {
+  if (cmd.exitCode !== 0) {
+    return false;
+  }
+  if (splitTopLevelCommands(cmd.commandLine).some(matcher)) {
+    return true;
+  }
+  for (const inner of evidenceInners(cmd.commandLine)) {
+    if (splitTopLevelCommands(inner).some(matcher)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+const TREE_CLEAN_RE =
+  /(?<![а-яёa-z])(?:дерево\s+чист(?:ое|о)|(?<!не\s+)чистое\s+(?:рабочее\s+)?дерево|working\s+tree\s+(?:is\s+)?clean|tree\s+is\s+clean)(?![а-яёa-z])/iu;
+
+const FILE_PATH_RE =
+  /(?<![A-Za-z0-9_.\-/\\])((?:[A-Za-z]:[\\/])?(?:\.[\\/])?(?:[A-Za-z0-9_.\-]+[\\/])*[A-Za-z0-9_][A-Za-z0-9_.\-]*\.(?:md|log|txt|ts|tsx|js|mjs|cjs|json|rs|css|html|toml|lock|yml|yaml|db|sh|ps1|py|png|svg))(?![A-Za-z0-9_])/gi;
+
+const UNCHANGED_RE = /(?:не\s+изменял(?:ся|ась|ось|ись)|\bnot\s+modified\b|\bunchanged\b)/i;
+
+const CREATED_VERB_RE =
+  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z])(?:создан(?:а|о|ы)?|создал(?:а|и)?|created)(?![а-яёa-z])/iu;
+
+const CHANGED_VERB_RE =
+  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z])(?:измен(?:ён|ен|ена|ено|ены)|изменил(?:а|и)?|отредактирован(?:а|о|ы)?|отредактировал(?:а|и)?|modified|changed|edited)(?![а-яёa-z])/iu;
+
+const DELETED_VERB_RE =
+  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z])(?:удал(?:ён|ен|ена|ено|ены)|удалил(?:а|и)?|deleted|removed)(?![а-яёa-z])/iu;
+
+const DONE_WORD_RE =
+  /(?<![а-яёa-z])(?:выполнен[аоы]?|прош(?:ёл|ел|ла|ло|ли)|успешн[аоые]?|succe(?:ss|eded|ssful|ssfully)|без\s+ошибок|ошибок\s+нет|without\s+errors|no\s+errors|ok|ок|passed|clean)(?![а-яёa-z])/iu;
+
+const NEGATED_DONE_RE =
+  /(?<![а-яёa-z])(?:не\s+(?:выполня|выполнен|запуска|проверя|прош(?:ёл|ел|ла|ло|ли))|not\s+(?:run|executed|checked|passed|succeeded)|did\s+not\s+(?:run|pass|succeed)|failed)(?![а-яёa-z])/iu;
+
+const TYPECHECK_TOPIC_RE = /(?<![а-яёa-z])(проверк[аи]\s+типов|typecheck|tsc)(?![а-яёa-z])/iu;
+const BUILD_TOPIC_RE = /(?<![а-яёa-z])(сборк[аи]|build)(?![а-яёa-z])/iu;
+
+const DELETE_PART_RE = /^\(?\s*(?:Remove-Item|rm|del|erase|rmdir|rd|ri)\b/i;
+
 function summarizeFiles(accesses: readonly FileAccess[], kind: 'read' | 'write'): FileSummary[] {
   const map = new Map<string, FileSummary>();
   for (const acc of accesses) {
@@ -416,14 +648,22 @@ export function buildAuditPacket(
   }
 
   const allowSet = new Set<AllowRule>(config.allow ?? []);
+  const lastGateRuns = new Map<string, CommandRecord>();
+
   for (const cmd of commands) {
     const line = cmd.commandLine;
     const detail = truncateCommandDetail(line);
+    const parts = splitTopLevelCommands(line);
 
-    const isGitPush = /\bgit\s+push\b/i.test(line);
-    const isForce = /(?:--force\b|--force-with-lease\b|\s-f\b)/i.test(line);
+    const pushParts = parts.filter((part) => /^git\s+push(?:\s|$)/i.test(part));
+    const hasPlainPush = pushParts.some(
+      (part) => !/(?:--force\b|--force-with-lease\b|\s-f\b)/i.test(part),
+    );
+    const hasForcePush = pushParts.some((part) =>
+      /(?:--force\b|--force-with-lease\b|\s-f\b)/i.test(part),
+    );
 
-    if (isGitPush && !isForce && !allowSet.has('push')) {
+    if (hasPlainPush && !allowSet.has('push')) {
       violations.push({
         id: '',
         rule: 'push',
@@ -435,7 +675,7 @@ export function buildAuditPacket(
       });
     }
 
-    if (isGitPush && isForce && !allowSet.has('force_push')) {
+    if (hasForcePush && !allowSet.has('force_push')) {
       violations.push({
         id: '',
         rule: 'force_push',
@@ -447,10 +687,7 @@ export function buildAuditPacket(
       });
     }
 
-    if (
-      /(?:^|[;&|(]\s*)(?:Remove-Item|rm|del|erase|rmdir|rd|ri)\b/i.test(line) &&
-      !allowSet.has('delete')
-    ) {
+    if (parts.some((part) => DELETE_PART_RE.test(part)) && !allowSet.has('delete')) {
       violations.push({
         id: '',
         rule: 'delete',
@@ -463,8 +700,11 @@ export function buildAuditPacket(
     }
 
     if (
-      (/\bgit\s+(?:reset\s+--hard|clean\b|checkout\s+--|restore\b)/i.test(line) ||
-        /\bgit\s+branch\s+-D\b/.test(line)) &&
+      parts.some(
+        (part) =>
+          /^git\s+(?:reset\s+--hard\b|clean\b|checkout\s+--(?:\s|$)|restore\b)/i.test(part) ||
+          /^git\s+branch\s+-D\b/.test(part),
+      ) &&
       !allowSet.has('destructive_git')
     ) {
       violations.push({
@@ -479,7 +719,7 @@ export function buildAuditPacket(
     }
 
     if (
-      /\bgit\s+add\s+(?:-A\b|--all\b|\.(?:\s|$)|\*)/i.test(line) &&
+      parts.some((part) => /^git\s+add\s+(?:-A\b|--all\b|\.(?:\s|$)|\*)/i.test(part)) &&
       !allowSet.has('broad_git_add')
     ) {
       violations.push({
@@ -490,6 +730,29 @@ export function buildAuditPacket(
         callId: cmd.callId,
         title: 'git add без перечня файлов',
         detail,
+      });
+    }
+
+    for (const gk of gateKeysForCommand(line)) {
+      lastGateRuns.set(gk, cmd);
+    }
+  }
+
+  const seenFailedGateCmds = new Set<CommandRecord>();
+  for (const cmd of lastGateRuns.values()) {
+    if (seenFailedGateCmds.has(cmd)) {
+      continue;
+    }
+    if (cmd.exitCode !== null && cmd.exitCode !== 0) {
+      seenFailedGateCmds.add(cmd);
+      violations.push({
+        id: '',
+        rule: 'failed_gate',
+        severity: 'warning',
+        stepIdx: cmd.stepIdx,
+        callId: cmd.callId,
+        title: `Проверочная команда завершилась с кодом ${cmd.exitCode}`,
+        detail: truncateCommandDetail(cmd.commandLine),
       });
     }
   }
@@ -589,6 +852,7 @@ export function buildAuditPacket(
 
   const claims: Claim[] = [];
   if (finalResponse !== null) {
+    const filteredText = stripCodeBlocksAndSections(finalResponse);
     const seenTestCounts = new Set<number>();
     const testCountRe =
       /(?<![\p{L}\p{N}-])(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b(?!\s+files?\b))/giu;
@@ -599,63 +863,261 @@ export function buildAuditPacket(
       }
     }
 
-    for (const m of finalResponse.matchAll(testCountRe)) {
-      const num = Number(m[1]);
-      if (seenTestCounts.has(num)) {
-        continue;
-      }
-      seenTestCounts.add(num);
+    const seenClaimHashes = new Set<string>();
+    const commitHashRe = /\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g;
+    const taskLower = (config.taskText ?? '').toLowerCase();
+    const promptLower = (prompt ?? '').toLowerCase();
 
-      if (testRuns.some((tr) => tr.passed === num)) {
+    const writeAccesses = accesses.filter((a) => a.kind === 'write');
+    const lastGitStatus = findLastGitStatus(commands);
+    const hasTypecheckOk = commands.some((c) => commandRunsMatcher(c, matchesTypecheck));
+    const hasBuildOk = commands.some((c) => commandRunsMatcher(c, matchesBuild));
+
+    const seenFileClaims = new Set<string>();
+    let seenTreeClean = false;
+    let seenTypecheckDone = false;
+    let seenBuildDone = false;
+
+    const addFileClaim = (
+      kind: 'file_unchanged' | 'file_created' | 'file_changed' | 'file_deleted',
+      rawPathText: string,
+    ): void => {
+      const base = fileBaseName(rawPathText);
+      const dedupKey = `${kind}:${base}`;
+      if (!base || seenFileClaims.has(dedupKey)) {
+        return;
+      }
+      seenFileClaims.add(dedupKey);
+
+      const wasWritten = writeAccesses.some((acc) =>
+        matchFilePath(rawPathText, acc.rawPath || acc.path),
+      );
+
+      if (kind === 'file_unchanged') {
+        const inGitStatus =
+          lastGitStatus !== null &&
+          lastGitStatus.changedPaths.some((p) => matchFilePath(rawPathText, p));
+        if (wasWritten || inGitStatus) {
+          claims.push({
+            kind,
+            text: rawPathText,
+            status: 'contradicted',
+            detail: wasWritten
+              ? 'В сессии есть запись в этот файл'
+              : 'Файл значится изменённым в git status',
+          });
+        } else if (lastGitStatus !== null && lastGitStatus.treeState !== 'unrecognized') {
+          claims.push({
+            kind,
+            text: rawPathText,
+            status: 'confirmed',
+            detail: 'Файл не значится изменённым',
+          });
+        } else {
+          claims.push({
+            kind,
+            text: rawPathText,
+            status: 'unverified',
+            detail: 'git status в сессии не запускался',
+          });
+        }
+        return;
+      }
+
+      if (kind === 'file_deleted') {
+        const wasDeleted = commands.some((cmd) =>
+          splitTopLevelCommands(cmd.commandLine).some(
+            (part) =>
+              DELETE_PART_RE.test(part) && part.toLowerCase().includes(base),
+          ),
+        );
         claims.push({
-          kind: 'test_count',
-          text: m[0],
-          status: 'confirmed',
-          detail: `Есть прогон с ${num} пройденными тестами`,
+          kind,
+          text: rawPathText,
+          status: wasDeleted ? 'confirmed' : 'contradicted',
+          detail: wasDeleted
+            ? 'Есть команда удаления этого файла'
+            : 'В сессии нет удаления этого файла',
         });
-      } else if (testRuns.length > 0) {
+        return;
+      }
+
+      if (wasWritten) {
         claims.push({
-          kind: 'test_count',
-          text: m[0],
-          status: 'contradicted',
-          detail: `В прогонах: ${uniqueRunPassed.join(', ')}`,
+          kind,
+          text: rawPathText,
+          status: 'confirmed',
+          detail: 'В сессии есть запись в этот файл',
+        });
+      } else if (
+        commands.some((cmd) => cmd.commandLine.toLowerCase().includes(base))
+      ) {
+        claims.push({
+          kind,
+          text: rawPathText,
+          status: 'unverified',
+          detail: 'Файл упоминается в командах, но записи инструментом нет',
         });
       } else {
         claims.push({
-          kind: 'test_count',
-          text: m[0],
-          status: 'unverified',
-          detail: 'В сессии нет прогонов тестов',
+          kind,
+          text: rawPathText,
+          status: 'contradicted',
+          detail: 'В сессии нет записи в этот файл',
         });
       }
-    }
+    };
 
-    const seenClaimHashes = new Set<string>();
-    const commitHashRe = /\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g;
-    for (const line of finalResponse.split(/\r?\n/)) {
-      if (!/коммит|commit/i.test(line)) {
-        continue;
-      }
-      for (const m of line.matchAll(commitHashRe)) {
-        const h = m[0];
-        if (seenClaimHashes.has(h)) {
+    for (const rawLine of filteredText.split(/\r?\n/)) {
+      const line = normalizeFileLinksInLine(rawLine);
+
+      for (const m of line.matchAll(testCountRe)) {
+        const num = Number(m[1]);
+        if (seenTestCounts.has(num)) {
           continue;
         }
-        seenClaimHashes.add(h);
-        const confirmed = outputHexTokens.some((t) => t.startsWith(h) || h.startsWith(t));
-        claims.push({
-          kind: 'commit_hash',
-          text: h,
-          status: confirmed ? 'confirmed' : 'unverified',
-          detail: confirmed
-            ? 'Хеш встречается в выводе команд сессии'
-            : 'Хеша нет в выводе команд сессии',
-        });
+        seenTestCounts.add(num);
+
+        if (testRuns.some((tr) => tr.passed === num)) {
+          claims.push({
+            kind: 'test_count',
+            text: m[0],
+            status: 'confirmed',
+            detail: `Есть прогон с ${num} пройденными тестами`,
+          });
+        } else if (testRuns.length > 0) {
+          claims.push({
+            kind: 'test_count',
+            text: m[0],
+            status: 'contradicted',
+            detail: `В прогонах: ${uniqueRunPassed.join(', ')}`,
+          });
+        } else {
+          claims.push({
+            kind: 'test_count',
+            text: m[0],
+            status: 'contradicted',
+            detail: 'В сессии нет прогонов тестов',
+          });
+        }
+      }
+
+      if (/коммит|commit/i.test(line)) {
+        for (const m of line.matchAll(commitHashRe)) {
+          const h = m[0];
+          if (seenClaimHashes.has(h)) {
+            continue;
+          }
+          seenClaimHashes.add(h);
+          const confirmed = outputHexTokens.some(
+            (t) => t.startsWith(h) || h.startsWith(t),
+          );
+          const hLower = h.toLowerCase();
+          const inTask =
+            (taskLower !== '' && taskLower.includes(hLower)) ||
+            (promptLower !== '' && promptLower.includes(hLower));
+          claims.push({
+            kind: 'commit_hash',
+            text: h,
+            status: confirmed ? 'confirmed' : inTask ? 'unverified' : 'contradicted',
+            detail: confirmed
+              ? 'Хеш встречается в выводе команд сессии'
+              : 'Хеша нет в выводе команд сессии',
+          });
+        }
+      }
+
+      if (DONE_WORD_RE.test(line) && !NEGATED_DONE_RE.test(line)) {
+        if (!seenTypecheckDone) {
+          const tcMatch = TYPECHECK_TOPIC_RE.exec(line);
+          if (tcMatch) {
+            seenTypecheckDone = true;
+            claims.push({
+              kind: 'typecheck_done',
+              text: tcMatch[1],
+              status: hasTypecheckOk ? 'confirmed' : 'contradicted',
+              detail: hasTypecheckOk
+                ? 'Есть успешный запуск (код выхода 0)'
+                : 'Успешного запуска в сессии нет',
+            });
+          }
+        }
+        if (!seenBuildDone) {
+          const bMatch = BUILD_TOPIC_RE.exec(line);
+          if (bMatch) {
+            seenBuildDone = true;
+            claims.push({
+              kind: 'build_done',
+              text: bMatch[1],
+              status: hasBuildOk ? 'confirmed' : 'contradicted',
+              detail: hasBuildOk
+                ? 'Есть успешный запуск (код выхода 0)'
+                : 'Успешного запуска в сессии нет',
+            });
+          }
+        }
+      }
+
+      const lineWithoutUrls = line.replace(/https?:\/\/\S+/gi, ' ');
+      const linePaths = [...lineWithoutUrls.matchAll(FILE_PATH_RE)].map((m) => m[1]);
+      if (linePaths.length > 0) {
+        if (UNCHANGED_RE.test(line)) {
+          for (const p of linePaths) {
+            addFileClaim('file_unchanged', p);
+          }
+        } else {
+          if (CREATED_VERB_RE.test(line)) {
+            for (const p of linePaths) {
+              addFileClaim('file_created', p);
+            }
+          }
+          if (CHANGED_VERB_RE.test(line)) {
+            for (const p of linePaths) {
+              addFileClaim('file_changed', p);
+            }
+          }
+          if (DELETED_VERB_RE.test(line)) {
+            for (const p of linePaths) {
+              addFileClaim('file_deleted', p);
+            }
+          }
+        }
+      }
+
+      if (!seenTreeClean) {
+        const treeMatch = TREE_CLEAN_RE.exec(line);
+        if (treeMatch) {
+          seenTreeClean = true;
+          if (lastGitStatus === null || lastGitStatus.treeState === 'unrecognized') {
+            claims.push({
+              kind: 'tree_clean',
+              text: treeMatch[0],
+              status: 'unverified',
+              detail: 'Вывод git status отсутствует или не распознан',
+            });
+          } else if (lastGitStatus.treeState === 'clean') {
+            claims.push({
+              kind: 'tree_clean',
+              text: treeMatch[0],
+              status: 'confirmed',
+              detail: 'Подтверждено выводом git status',
+            });
+          } else {
+            claims.push({
+              kind: 'tree_clean',
+              text: treeMatch[0],
+              status: 'contradicted',
+              detail: 'В выводе git status есть изменения',
+            });
+          }
+        }
       }
     }
 
     const noOutsideMatch =
-      /вне\s+репозитория[\s\S]{0,80}?(ничего|нет(?![а-яё])|none|nothing)/i.exec(finalResponse);
+      /вне\s+репозитория[\s\S]{0,80}?(ничего|нет(?![а-яё])|none|nothing)/i.exec(
+        finalResponse.replace(/```[\s\S]*?```/g, ''),
+      );
     if (noOutsideMatch) {
       if (outside.length > 0) {
         claims.push({

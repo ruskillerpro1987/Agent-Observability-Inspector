@@ -92,7 +92,7 @@ describe('AuditPanel: разделы', () => {
     mount();
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
       'Нарушения (2)',
-      'Сверка с отчётом агента (0)',
+      'Сверка с отчётом агента (2)',
       'Обязательные действия (0)',
       'Проблемы выполнения (11)',
       'Вне проекта (2)',
@@ -145,11 +145,17 @@ describe('AuditPanel: разделы', () => {
   });
   it('S5: пустые разделы: «— нет —», у обязательных действий «— не заданы —»', () => {
     mount();
-    for (const t of ['Сверка с отчётом агента', 'Прогоны тестов', 'Коммиты']) {
+    for (const t of ['Прогоны тестов', 'Коммиты']) {
       expect(within(sec(t)).getByText('— нет —'), t).toBeTruthy();
       expect(within(sec(t)).queryByRole('list')).toBeNull();
     }
     expect(within(sec('Обязательные действия')).getByText('— не заданы —')).toBeTruthy();
+  });
+  it('S5b: заявления о файле из отчёта реальной сессии подтверждены записью', () => {
+    mount();
+    const rows = within(sec('Сверка с отчётом агента')).getAllByRole('listitem').map((li) => li.textContent);
+    expect(rows).toHaveLength(2);
+    expect(rows.every((t) => t!.startsWith('✔ «') && t!.includes('test_sandbox_capability.txt'))).toBe(true);
   });
   it('S6: «Задание» и «Финальный ответ агента» — раскрываемые блоки; задания в реальной сессии нет', () => {
     mount();

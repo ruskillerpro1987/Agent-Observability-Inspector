@@ -271,7 +271,8 @@ describe('гейты через evidence', () => {
       const p = audit(session(o));
       expect(proc(p, id), id).toMatchObject({ status: 'missing', severity: 'error', stepIdx: null, detail: 'Нет успешного запуска через scripts/evidence.mjs' });
       expect(Object.entries(statuses(p)).filter(([, v]) => v === 'missing').map(([k]) => k), id).toEqual([id]);
-      expect(p.counts.errors, id).toBe(1);
+      // в образцовом отчёте названо «1177 passed»: без полного прогона это число опровергнуто и считается второй ошибкой
+      expect(p.counts.errors, id).toBe(id === 'gate_tests' ? 2 : 1);
     }
   });
   it('Q2: запуск без evidence (прямой npm run build) не засчитывается', () => {

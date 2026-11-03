@@ -98,8 +98,8 @@ describe('числа тестов в отчёте агента', () => {
     expect(claims('итог:1279 passed')).toEqual([['1279 passed', 'confirmed']]);
     expect(claims('1279 passed, 0 failed')).toEqual([['1279 passed', 'confirmed']]);
   });
-  it('C7: без прогонов заявление «не проверено» как раньше', () => {
-    expect(claims('1279 passed', false)).toEqual([['1279 passed', 'unverified']]);
+  it('C7: без прогонов названное число опровергнуто', () => {
+    expect(claims('1279 passed', false)).toEqual([['1279 passed', 'contradicted']]);
   });
 });
 
