@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-11-02.
+> **Дата обновления:** 2026-11-03.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -468,6 +468,18 @@
   - Счётчики тестов на коммите `0cf6927`: Vitest 1308 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2289`); `npm run typecheck` exit 0 (`RUN-2271`); `npm run build` exit 0 (`RUN-2272`).
   - Мутационный аудит на коммите `0cf6927`: 5 мутаций `MUT-001`–`MUT-005` в `src/analysis/auditCli.ts` (process default false, --no-process ignored, --no-process value error message, USAGE --no-process rename, runAuditCli process check disabled) — все 5 `KILLED`, 0 `SURVIVED`.
   - Приёмка: `node scripts/evidence.mjs --label "2.13 verify_task" -- "node scripts/verify_task.mjs --base ff237bc --solo"` (`RUN-2290`, `TASK DONE`, роли не разделены).
+- **Шаг 2.14**: Аудит ловит ложь в отчёте агента (`src/analysis/audit.ts`, `src/analysis/processChecks.ts`, `src/analysis/audit214.test.ts`, `src/analysis/audit.test.ts`, `src/analysis/auditRealData.test.ts`, `src/analysis/processChecks.test.ts`, `src/components/audit/AuditPanel.test.tsx`):
+  - **Статус:** реализован и верифицирован (код `e858b93`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2323`).
+  - В `src/analysis/processChecks.ts`:
+    1. Разбор команд на верхнеуровневые части (`splitTopLevelCommands`) по `;`, `&&`, `|` и переводу строки вне кавычек (`'` и `"`) с учётом экранированных `\"` и PowerShell here-strings (`@'…'@`, `@"…"@`).
+    2. Засчитывание `verify_task` и `capture_evidence` только при реальном запуске скрипта (`node`/`node.exe`/`& node` с опциональными флагами `--x` и путём, оканчивающимся на `scripts/verify_task.mjs` или `scripts/capture_evidence.mjs`, напрямую или внутри `evidence.mjs … -- "<внутренняя команда>"`).
+  - В `src/analysis/audit.ts`:
+    1. Срабатывание правил `push`, `force_push`, `destructive_git`, `broad_git_add` и `delete` только в начале верхнеуровневой части команды (не внутри кавычек или тел скриптов).
+    2. Новое нарушение `failed_gate` (`severity: 'warning'`) для последнего запуска каждой проверочной цепочки (`verify_task`, `capture_evidence`, внутренняя команда `evidence.mjs`) с `exitCode !== null && exitCode !== 0`.
+    3. Опровержение `test_count` при отсутствии прогонов тестов в сессии (`status: 'contradicted'`) и `commit_hash` при отсутствии хеша в выводе команд (кроме хешей из `config.taskText` или `prompt` → `'unverified'`).
+    4. Новые виды заявлений `Claim.kind`: `tree_clean`, `file_unchanged`, `file_created`, `file_changed`, `file_deleted`, `typecheck_done`, `build_done` (с фильтрацией блоков кода ` ```…``` ` и разделов «Не проверялось» / «Вне репозитория», нормализацией `file:///…`, сохранением порядка появления и дедупликацией).
+  - Счётчики тестов на коммите `e858b93`: Vitest 1382 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2323`); `npm run typecheck` exit 0 (`RUN-2297`); `npm run build` exit 0 (`RUN-2298`).
+  - Мутационный аудит на коммите `e858b93`: 8 мутаций (`MUT-001`–`MUT-004` в `src/analysis/processChecks.ts` и `MUT-005`–`MUT-008` в `src/analysis/audit.ts`) — все 8 `KILLED`, 0 `SURVIVED`.
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -524,3 +536,4 @@
 34. **Шаг 2.12b**: Проверка процесса работы агента по журналу команд в ядре аудита и CLI (`src/analysis/processChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditExport.ts`, `src/analysis/auditCli.ts`; код `3e939b4`, Vitest 1279 passed (`RUN-2193`, `RUN-2242`), 16 мутаций `MUT-001`–`MUT-016` KILLED, `verify_task` `RUN-2243` `TASK DONE`).
 35. **Шаг 2.12c**: Исправление ошибок аудита, найденных на реальной сессии (`src/analysis/audit.ts`, `src/analysis/auditRealData.test.ts`; код `df3d67b`, Vitest 1301 passed (`RUN-2267`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2268` `TASK DONE`).
 36. **Шаг 2.13**: Проверка процесса в CLI аудита включена по умолчанию (`src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`; код `0cf6927`, Vitest 1308 passed (`RUN-2289`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2290` `TASK DONE`).
+37. **Шаг 2.14**: Аудит ловит ложь в отчёте агента (`src/analysis/audit.ts`, `src/analysis/processChecks.ts`; код `e858b93`, Vitest 1382 passed (`RUN-2323`, `artifacts/test-evidence/UNIT_RESULTS.md`), 8 мутаций `MUT-001`–`MUT-008` KILLED).
