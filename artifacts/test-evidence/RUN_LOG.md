@@ -961,3 +961,23 @@ AssertionError: expected 9 to be 10 // Object.is equality
    Duration  17.13s (transform 3.15s, setup 0ms, collect 14.41s, tests 29.03s, environment 45.61s, prepare 9.60s)
 ```
 
+### RUN-2324 — 2.14 verify_task
+- Время: 2026-11-03T05:23:23.523Z · длительность 0.7s
+- HEAD: `9b728d6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 53a074e --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2324.log` (sha256 52c361d65e367b49)
+
+```text
+Задача 53a074e..9b728d6 · последний коммит с кодом e858b93 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2323 на e858b93: 1382 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2323 на e858b93: 1382 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на e858b93
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на e858b93
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 32
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
