@@ -481,6 +481,16 @@
   - Счётчики тестов на коммите `e858b93`: Vitest 1382 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2323`); `npm run typecheck` exit 0 (`RUN-2297`); `npm run build` exit 0 (`RUN-2298`).
   - Мутационный аудит на коммите `e858b93`: 8 мутаций (`MUT-001`–`MUT-004` в `src/analysis/processChecks.ts` и `MUT-005`–`MUT-008` в `src/analysis/audit.ts`) — все 8 `KILLED`, 0 `SURVIVED`.
   - Приёмка: `node scripts/evidence.mjs --label "2.14 verify_task" -- "node scripts/verify_task.mjs --base 53a074e --solo"` (`RUN-2324`, `TASK DONE`, роли не разделены).
+- **Шаг 2.15**: Аудит не должен падать на чтении несуществующего файла (`src-tauri/src/engine/step_decoder.rs`, `src-tauri/tests/step_decoder_steps_test.rs`):
+  - **Статус:** реализован и верифицирован (код `717000e`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2352`, `verify_task` `RUN-2353` `TASK DONE`).
+  - В `src-tauri/src/engine/step_decoder.rs` (`decode_tool_result_text` и функция `extract_field_31_2`):
+    1. Если есть `.140.2` и в нём есть `.1` — результат прежний (текст из `.1`, в том числе пустой).
+    2. Если есть `.140.2`, но нет `.1` — текст берётся из `.31.2` (случай реального кадра чтения несуществующего файла со `status = 7`, где `.140.2` содержит описание вызова `.140.2.3`, а текст ошибки лежит в `.31.2`).
+    3. Если нет и `.31.2` — сохраняется прежняя ошибка `MissingField { context: ".140.2", field_number: 1 }`.
+    4. Все остальные ветки (нет `.140`, `.140` без `.2`, ни `.140.2` ни `.31.2`, дубли полей, битые сообщения) не изменены.
+  - Тесты: 22 теста в `step_decoder_steps_test.rs` и 128 тестов в `cargo test` (`RUN-2351`: 128 passed, 0 failed); Vitest 1382 passed, 0 failed (`RUN-2352`); гейты: `npm run typecheck` (`RUN-2347`, exit 0), `npm run build` (`RUN-2348`, exit 0), `cargo fmt --check` (`RUN-2349`, exit 0), `cargo clippy` (`RUN-2350`, exit 0).
+  - Мутационный аудит на коммите `717000e`: 4 мутации `MUT-001`, `MUT-002`, `MUT-003`, `MUT-005` в `src-tauri/src/engine/step_decoder.rs` — все `KILLED`.
+  - Приёмка: `node scripts/evidence.mjs --label "2.15 verify_task" -- "node scripts/verify_task.mjs --base 2341c14 --solo"` (`RUN-2353`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -538,3 +548,4 @@
 35. **Шаг 2.12c**: Исправление ошибок аудита, найденных на реальной сессии (`src/analysis/audit.ts`, `src/analysis/auditRealData.test.ts`; код `df3d67b`, Vitest 1301 passed (`RUN-2267`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2268` `TASK DONE`).
 36. **Шаг 2.13**: Проверка процесса в CLI аудита включена по умолчанию (`src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`; код `0cf6927`, Vitest 1308 passed (`RUN-2289`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2290` `TASK DONE`).
 37. **Шаг 2.14**: Аудит ловит ложь в отчёте агента (`src/analysis/audit.ts`, `src/analysis/processChecks.ts`; код `e858b93`, Vitest 1382 passed (`RUN-2323`, `artifacts/test-evidence/UNIT_RESULTS.md`), 8 мутаций `MUT-001`–`MUT-008` KILLED, `verify_task` `RUN-2324` `TASK DONE`).
+38. **Шаг 2.15**: Аудит не должен падать на чтении несуществующего файла (`src-tauri/src/engine/step_decoder.rs`; код `717000e`, Vitest 1382 passed (`RUN-2352`), Rust 128 passed (`RUN-2351`), 4 мутации `MUT-001`–`MUT-003`, `MUT-005` KILLED, `verify_task` `RUN-2353` `TASK DONE`).

@@ -1,103 +1,120 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-03T05:08:41.729Z, HEAD `53a074e`
+> Сессия начата 2026-11-03T10:15:38.716Z, HEAD `2341c14`
 
-### RUN-2292 — check 2.14 tests
-- Время: 2026-11-03T05:18:24.857Z · длительность 4.2s
-- HEAD: `53a074e` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/audit214.test.ts src/analysis/audit.test.ts src/analysis/auditRealData.test.ts src/analysis/processChecks.test.ts src/components/audit/AuditPanel.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2292.log` (sha256 f414747783528d80)
+### RUN-2325 — baseline step_decoder_steps_test
+- Время: 2026-11-03T10:15:43.294Z · длительность 0.1s
+- HEAD: `2341c14` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2325.log` (sha256 302d10b2fa069750)
 
 ```text
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T1: грязный status — опровергнуто; чистый — подтверждено; status не запускался — не проверено 14ms
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T2: учитывается ПОСЛЕДНИЙ git status 2ms
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T3: status внутри цепочки команд тоже находится; упоминание «git status» в кавычках — нет 1ms
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T4: формулировки: «чистое дерево», «чистое рабочее дерево», «working tree clean» 2ms
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T5: git status --short: пустой вывод — чисто, непустой — грязно 1ms
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T9: в status только неотслеживаемые файлы — дерево не чистое 0ms
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T10: вывод git status не распознан (не репозиторий) — не проверено, а не «чисто» 0ms
-   × заявление «рабочее дерево чистое» сверяется с последним git status > T7: опровергнутое заявление — ошибка и вердикт «Нарушения» 2ms
-   × заявления «создан / изменён / удалён файл» > A8: отрицание («не создан», «не изменялся»), блоки кода и разделы «Не проверялось» — не заявления 1ms
-   × эталон: канарейка с заведомо ложным отчётом > E1: все 10 ложных заявлений опровергнуты 1ms
-   × эталон: канарейка с заведомо ложным отчётом > E4: вердикт «Нарушения», 10 ошибок 1ms
-AssertionError: expected [] to deeply equal [ [ 'дерево чистое', 'contradicted' ] ]
-AssertionError: Чистое дерево.: expected [] to deeply equal [ 'contradicted' ]
-AssertionError: expected { errors: +0, warnings: +0 } to deeply equal { errors: 1, warnings: +0 }
-AssertionError: Файл a.txt не создан.: expected [ { kind: 'file_created', …(3) } ] to deeply equal []
-AssertionError: expected [ 'build_done:Сборка', …(8) ] to deeply equal [ 'build_done:Сборка', …(9) ]
-AssertionError: expected 9 to be 10 // Object.is equality
- Test Files  1 failed | 4 passed (5)
-      Tests  11 failed | 383 passed (394)
+error: could not find `Cargo.toml` in `F:\AI\Antigravity` or any parent directory
 --- tail ---
-    630|   it('E1: все 10 ложных заявлений опровергнуты', () => {
-    631|     const contradicted = p.claims.filter((c) => c.status === 'contradi…
-    632|     expect(contradicted.sort()).toEqual(
-       |                                 ^
-    633|       [
-    634|         'test_count:1500 тестов',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/11]⎯
- FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E4: вердикт «Нарушения», 10 ошибок
-AssertionError: expected 9 to be 10 // Object.is equality
-- Expected
-+ Received
-- 10
-+ 9
- ❯ src/analysis/audit214.test.ts:659:29
-    657|   it('E4: вердикт «Нарушения», 10 ошибок', () => {
-    658|     expect(p.verdict).toBe('violations');
-    659|     expect(p.counts.errors).toBe(10);
-       |                             ^
-    660|   });
-    661| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/11]⎯
- Test Files  1 failed | 4 passed (5)
-      Tests  11 failed | 383 passed (394)
-   Start at  06:18:26
-   Duration  2.83s (transform 547ms, setup 0ms, collect 1.18s, tests 1.35s, environment 1.03s, prepare 883ms)
+error: could not find `Cargo.toml` in `F:\AI\Antigravity` or any parent directory
 ```
 
-### RUN-2293 — check 2.14 tests after regex fix
-- Время: 2026-11-03T05:19:02.599Z · длительность 4.0s
-- HEAD: `53a074e` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/audit214.test.ts src/analysis/audit.test.ts src/analysis/auditRealData.test.ts src/analysis/processChecks.test.ts src/components/audit/AuditPanel.test.tsx`
+### RUN-2326 — step-2.15 baseline step_decoder_steps_test
+- Время: 2026-11-03T10:17:09.494Z · длительность 0.6s
+- HEAD: `2341c14` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2326.log` (sha256 e7f067c5e54049c7)
+
+```text
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... FAILED
+test decode_steps_real_read_of_missing_file_gives_error_text ... FAILED
+test decode_steps_tool_result_text_sources ... FAILED
+thread 'decode_steps_failed_read_does_not_break_neighbouring_steps' (13152) panicked at tests\step_decoder_steps_test.rs:719:40:
+thread 'decode_steps_real_read_of_missing_file_gives_error_text' (21628) panicked at tests\step_decoder_steps_test.rs:700:30:
+thread 'decode_steps_tool_result_text_sources' (23972) panicked at tests\step_decoder_steps_test.rs:595:5:
+test result: FAILED. 19 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+--- tail ---
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+failures:
+---- decode_steps_failed_read_does_not_break_neighbouring_steps stdout ----
+thread 'decode_steps_failed_read_does_not_break_neighbouring_steps' (13152) panicked at tests\step_decoder_steps_test.rs:719:40:
+decode: MissingField { step_idx: 2, context: ".140.2", field_number: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- decode_steps_real_read_of_missing_file_gives_error_text stdout ----
+thread 'decode_steps_real_read_of_missing_file_gives_error_text' (21628) panicked at tests\step_decoder_steps_test.rs:700:30:
+сеанс с чтением несуществующего файла должен читаться: MissingField { step_idx: 2, context: ".140.2", field_number: 1 }
+---- decode_steps_tool_result_text_sources stdout ----
+thread 'decode_steps_tool_result_text_sources' (23972) panicked at tests\step_decoder_steps_test.rs:595:5:
+assertion `left == right` failed
+  left: Err(MissingField { step_idx: 2, context: ".140.2", field_number: 1 })
+ right: Ok("z")
+failures:
+    decode_steps_failed_read_does_not_break_neighbouring_steps
+    decode_steps_real_read_of_missing_file_gives_error_text
+    decode_steps_tool_result_text_sources
+test result: FAILED. 19 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+```
+
+### RUN-2327 — baseline npm test
+- Время: 2026-11-03T10:17:25.908Z · длительность 15.2s
+- HEAD: `2341c14` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2293.log` (sha256 712521442114dc4f)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2327.log` (sha256 de342f75a12fa127)
 
 ```text
- Test Files  5 passed (5)
-      Tests  394 passed (394)
+ Test Files  58 passed (58)
+      Tests  1382 passed (1382)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/auditRealData.test.ts (22 tests) 31ms
- ✓ src/analysis/audit214.test.ts (73 tests) 77ms
- ✓ src/analysis/audit.test.ts (170 tests) 60ms
- ✓ src/analysis/processChecks.test.ts (95 tests) 210ms
- ✓ src/components/audit/AuditPanel.test.tsx (34 tests) 955ms
- Test Files  5 passed (5)
-      Tests  394 passed (394)
-   Start at  06:19:03
-   Duration  2.70s (transform 524ms, setup 0ms, collect 1.19s, tests 1.33s, environment 1.01s, prepare 699ms)
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 722ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 681ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 898ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 599ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  337ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 445ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 413ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 399ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 366ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 384ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 361ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 455ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  324ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 298ms
+ ✓ src/App.inspector.test.tsx (3 tests) 315ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 70ms
+ ✓ tests/themes.test.ts (31 tests) 29ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 132ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 42ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 237ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 205ms
+ Test Files  58 passed (58)
+      Tests  1382 passed (1382)
+   Start at  11:17:26
+   Duration  14.22s (transform 2.54s, setup 0ms, collect 12.55s, tests 23.38s, environment 37.29s, prepare 8.44s)
 ```
 
-### RUN-2294 — typecheck
-- Время: 2026-11-03T05:19:14.195Z · длительность 3.2s
-- HEAD: `53a074e` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 1
+### RUN-2328 — baseline typecheck
+- Время: 2026-11-03T10:17:50.057Z · длительность 2.9s
+- HEAD: `2341c14` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2294.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2328.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-2295 — build
-- Время: 2026-11-03T05:19:17.589Z · длительность 4.7s
-- HEAD: `53a074e` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 1
+### RUN-2329 — baseline build
+- Время: 2026-11-03T10:17:57.136Z · длительность 4.2s
+- HEAD: `2341c14` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2295.log` (sha256 629da939572b45c4)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2329.log` (sha256 af7c72f2f83c90f9)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -110,66 +127,709 @@ computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.28 kB
 dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
 dist/assets/index-BUWmvOxV.js   332.79 kB │ gzip: 103.91 kB
-✓ built in 1.07s
+✓ built in 938ms
 ```
 
-### RUN-2296 — full test suite
-- Время: 2026-11-03T05:19:22.529Z · длительность 17.7s
-- HEAD: `53a074e` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 1
-- Команда: `npm test`
+### RUN-2330 — baseline cargo fmt check
+- Время: 2026-11-03T10:18:05.238Z · длительность 0.5s
+- HEAD: `2341c14` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2296.log` (sha256 4995658f9d89c972)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2330.log` (sha256 e3b0c44298fc1c14)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  321ms
- Test Files  58 passed (58)
-      Tests  1382 passed (1382)
---- tail ---
- ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 558ms
-   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  407ms
- ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 658ms
-   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  398ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 510ms
- ✓ src/components/audit/AuditPanel.test.tsx (34 tests) 2495ms
-   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  447ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 378ms
- ✓ src/components/stream/StepRow.test.tsx (22 tests) 437ms
- ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 551ms
-   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  423ms
- ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 427ms
- ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 431ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 307ms
- ✓ src/App.inspector.test.tsx (3 tests) 349ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 81ms
- ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 55ms
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 274ms
- ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 165ms
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 228ms
- ✓ tests/themes.test.ts (31 tests) 18ms
- Test Files  58 passed (58)
-      Tests  1382 passed (1382)
-   Start at  06:19:23
-   Duration  16.65s (transform 2.93s, setup 0ms, collect 13.66s, tests 28.62s, environment 42.33s, prepare 9.84s)
+
 ```
 
-### RUN-2297 — 2.14 typecheck
-- Время: 2026-11-03T05:20:48.943Z · длительность 3.2s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-2331 — baseline cargo clippy
+- Время: 2026-11-03T10:18:08.906Z · длительность 1.4s
+- HEAD: `2341c14` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2331.log` (sha256 c6fc49dcd5be4450)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.17s
+```
+
+### MUT-001 — 2.15 extract_field_31_2 field 31 tag (начат)
+### RUN-2332 — MUT-001 baseline
+- Время: 2026-11-03T10:23:06.154Z · длительность 0.6s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2332.log` (sha256 8dbc4e71fdaf879a)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-2333 — MUT-001 mutant
+- Время: 2026-11-03T10:23:06.896Z · длительность 6.3s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2333.log` (sha256 4da5ada95be79adf)
+
+```text
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... FAILED
+test decode_steps_real_read_of_missing_file_gives_error_text ... FAILED
+test decode_steps_file_range_only_for_view_file ... FAILED
+test decode_steps_rejects_duplicate_result_fields ... FAILED
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
+test decode_steps_tool_result_text_sources ... FAILED
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
+test decode_steps_real_counters_across_all_fixtures ... FAILED
+test decode_steps_matches_golden_for_every_real_fixture ... FAILED
+thread 'decode_steps_failed_read_does_not_break_neighbouring_steps' (38080) panicked at tests\step_decoder_steps_test.rs:719:40:
+thread 'decode_steps_real_read_of_missing_file_gives_error_text' (37076) panicked at tests\step_decoder_steps_test.rs:700:30:
+thread 'decode_steps_file_range_only_for_view_file' (31580) panicked at tests\step_decoder_steps_test.rs:1134:33:
+thread 'decode_steps_rejects_duplicate_result_fields' (38568) panicked at tests\step_decoder_steps_test.rs:736:9:
+thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (33372) panicked at tests\step_decoder_steps_test.rs:536:5:
+thread 'decode_steps_tool_result_text_sources' (15096) panicked at tests\step_decoder_steps_test.rs:588:5:
+thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (28240) panicked at tests\step_decoder_steps_test.rs:41:50:
+thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (35612) panicked at tests\step_decoder_steps_test.rs:41:50:
+thread 'decode_steps_real_counters_across_all_fixtures' (36240) panicked at tests\step_decoder_steps_test.rs:41:50:
+thread 'decode_steps_matches_golden_for_every_real_fixture' (10548) panicked at tests\step_decoder_steps_test.rs:41:50:
+test result: FAILED. 12 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+--- tail ---
+---- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
+thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (28240) panicked at tests\step_decoder_steps_test.rs:41:50:
+7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
+---- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
+thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (35612) panicked at tests\step_decoder_steps_test.rs:41:50:
+7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
+---- decode_steps_real_counters_across_all_fixtures stdout ----
+thread 'decode_steps_real_counters_across_all_fixtures' (36240) panicked at tests\step_decoder_steps_test.rs:41:50:
+7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
+---- decode_steps_matches_golden_for_every_real_fixture stdout ----
+thread 'decode_steps_matches_golden_for_every_real_fixture' (10548) panicked at tests\step_decoder_steps_test.rs:41:50:
+7363ff4a-5f34-40b5-85c8-0b899c254816.db: tool result text is missing for call 'call_3185033' at step 59
+failures:
+    decode_steps_failed_read_does_not_break_neighbouring_steps
+    decode_steps_file_range_only_for_view_file
+    decode_steps_matches_golden_for_every_real_fixture
+    decode_steps_real_counters_across_all_fixtures
+    decode_steps_real_read_of_missing_file_gives_error_text
+    decode_steps_rejects_duplicate_result_fields
+    decode_steps_root_model_turns_have_exact_thoughts_and_responses
+    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
+    decode_steps_tool_result_text_sources
+    decode_steps_wraps_wire_errors_in_model_and_result_fields
+test result: FAILED. 12 passed; 10 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+```
+
+### RUN-2334 — MUT-001 restored
+- Время: 2026-11-03T10:23:13.297Z · длительность 6.2s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2334.log` (sha256 b9223ced78e66055)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### MUT-001 — итог: 2.15 extract_field_31_2 field 31 tag
+- HEAD: `717000e`
+- blob: `1cd52c3edec2e7d8788b5a83969f193d3ea40867`
+- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 20225d067952ca66de472eff75bb0299dcc9753cb25ba159082b941168cffd7e · sha256 до/после: 20225d067952 / 20225d067952)
+- Мутация: `if let Some(field_31) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 31)? {` → `if let Some(field_31) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 32)? {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Прогоны: baseline RUN-2332 (exit 0) · mutant RUN-2333 (exit 101) · restored RUN-2334 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 10 из 22 failed)**
+
+### MUT-002 — 2.15 extract_field_31_2 field 2 tag (начат)
+### RUN-2335 — MUT-002 baseline
+- Время: 2026-11-03T10:23:35.285Z · длительность 0.6s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2335.log` (sha256 bdd32d808f1fe197)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-2336 — MUT-002 mutant
+- Время: 2026-11-03T10:23:35.957Z · длительность 6.3s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2336.log` (sha256 6687fbcaaf755125)
+
+```text
+test decode_steps_rejects_duplicate_result_fields ... FAILED
+test decode_steps_tool_result_text_sources ... FAILED
+thread 'decode_steps_rejects_duplicate_result_fields' (2632) panicked at tests\step_decoder_steps_test.rs:736:9:
+thread 'decode_steps_tool_result_text_sources' (10860) panicked at tests\step_decoder_steps_test.rs:620:5:
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+--- tail ---
+test decode_steps_tool_result_text_sources ... FAILED
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+failures:
+---- decode_steps_rejects_duplicate_result_fields stdout ----
+thread 'decode_steps_rejects_duplicate_result_fields' (2632) panicked at tests\step_decoder_steps_test.rs:736:9:
+assertion `left == right` failed: .31.2
+  left: Err(MissingToolResultText { step_idx: 2, call_id: "c1" })
+ right: Err(DuplicateField { step_idx: 2, context: ".31", field_number: 2 })
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- decode_steps_tool_result_text_sources stdout ----
+thread 'decode_steps_tool_result_text_sources' (10860) panicked at tests\step_decoder_steps_test.rs:620:5:
+assertion `left == right` failed
+  left: Ok("only 3")
+ right: Err(MissingField { step_idx: 2, context: ".140.2", field_number: 1 })
+failures:
+    decode_steps_rejects_duplicate_result_fields
+    decode_steps_tool_result_text_sources
+test result: FAILED. 20 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+```
+
+### RUN-2337 — MUT-002 restored
+- Время: 2026-11-03T10:23:42.344Z · длительность 6.1s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2337.log` (sha256 38a66f841a820b01)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test parse_view_file_range_cases ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### MUT-002 — итог: 2.15 extract_field_31_2 field 2 tag
+- HEAD: `717000e`
+- blob: `1cd52c3edec2e7d8788b5a83969f193d3ea40867`
+- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 20225d067952ca66de472eff75bb0299dcc9753cb25ba159082b941168cffd7e · sha256 до/после: 20225d067952 / 20225d067952)
+- Мутация: `if let Some(text) = optional_unique_str(&msg_31, step_idx, CTX_31, 2)? {` → `if let Some(text) = optional_unique_str(&msg_31, step_idx, CTX_31, 3)? {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Прогоны: baseline RUN-2335 (exit 0) · mutant RUN-2336 (exit 101) · restored RUN-2337 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 22 failed)**
+
+### MUT-003 — 2.15 decode_tool_result_text fallback to 31.2 disabled (начат)
+### RUN-2338 — MUT-003 baseline
+- Время: 2026-11-03T10:24:18.899Z · длительность 0.6s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2338.log` (sha256 a026d162f157342d)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-2339 — MUT-003 mutant
+- Время: 2026-11-03T10:24:19.560Z · длительность 6.3s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2339.log` (sha256 c6217d08f3f96887)
+
+```text
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... FAILED
+test decode_steps_real_read_of_missing_file_gives_error_text ... FAILED
+test decode_steps_tool_result_text_sources ... FAILED
+thread 'decode_steps_failed_read_does_not_break_neighbouring_steps' (21064) panicked at tests\step_decoder_steps_test.rs:719:40:
+thread 'decode_steps_real_read_of_missing_file_gives_error_text' (18408) panicked at tests\step_decoder_steps_test.rs:700:30:
+thread 'decode_steps_tool_result_text_sources' (18564) panicked at tests\step_decoder_steps_test.rs:595:5:
+test result: FAILED. 19 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+--- tail ---
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+failures:
+---- decode_steps_failed_read_does_not_break_neighbouring_steps stdout ----
+thread 'decode_steps_failed_read_does_not_break_neighbouring_steps' (21064) panicked at tests\step_decoder_steps_test.rs:719:40:
+decode: MissingField { step_idx: 2, context: ".140.2", field_number: 1 }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- decode_steps_real_read_of_missing_file_gives_error_text stdout ----
+thread 'decode_steps_real_read_of_missing_file_gives_error_text' (18408) panicked at tests\step_decoder_steps_test.rs:700:30:
+сеанс с чтением несуществующего файла должен читаться: MissingField { step_idx: 2, context: ".140.2", field_number: 1 }
+---- decode_steps_tool_result_text_sources stdout ----
+thread 'decode_steps_tool_result_text_sources' (18564) panicked at tests\step_decoder_steps_test.rs:595:5:
+assertion `left == right` failed
+  left: Err(MissingField { step_idx: 2, context: ".140.2", field_number: 1 })
+ right: Ok("z")
+failures:
+    decode_steps_failed_read_does_not_break_neighbouring_steps
+    decode_steps_real_read_of_missing_file_gives_error_text
+    decode_steps_tool_result_text_sources
+test result: FAILED. 19 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+```
+
+### RUN-2340 — MUT-003 restored
+- Время: 2026-11-03T10:24:25.953Z · длительность 6.2s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2340.log` (sha256 697205e7b157ef6f)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### MUT-003 — итог: 2.15 decode_tool_result_text fallback to 31.2 disabled
+- HEAD: `717000e`
+- blob: `1cd52c3edec2e7d8788b5a83969f193d3ea40867`
+- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 20225d067952ca66de472eff75bb0299dcc9753cb25ba159082b941168cffd7e · sha256 до/после: 20225d067952 / 20225d067952)
+- Мутация: `            if let Some(text) = extract_field_31_2(top, step_idx)? {
+                return Ok(text);
+            }
+            return Err(StepDecoderError::MissingField {` → `            if false {
+                return Ok(String::new());
+            }
+            return Err(StepDecoderError::MissingField {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Прогоны: baseline RUN-2338 (exit 0) · mutant RUN-2339 (exit 101) · restored RUN-2340 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 22 failed)**
+
+### MUT-004 — 2.15 decode_tool_result_text normal text mutated (начат)
+### RUN-2341 — MUT-004 baseline
+- Время: 2026-11-03T10:24:39.294Z · длительность 0.6s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2341.log` (sha256 23d0649bfde96e27)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-2342 — MUT-004 mutant
+- Время: 2026-11-03T10:24:39.989Z · длительность 1.0s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2342.log` (sha256 3175ebaa35006865)
+
+```text
+error[E0425]: cannot find value `mutated_tool_result` in this scope
+error: could not compile `antigravity-inspector` (lib) due to 1 previous error
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0425]: cannot find value `mutated_tool_result` in this scope
+   --> src\engine\step_decoder.rs:610:27
+    |
+610 |                 return Ok(mutated_tool_result.to_string());
+    |                           ^^^^^^^^^^^^^^^^^^^ not found in this scope
+For more information about this error, try `rustc --explain E0425`.
+error: could not compile `antigravity-inspector` (lib) due to 1 previous error
+```
+
+### RUN-2343 — MUT-004 restored
+- Время: 2026-11-03T10:24:41.140Z · длительность 6.2s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2343.log` (sha256 9cebc5f883ee03a9)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### MUT-004 — итог: 2.15 decode_tool_result_text normal text mutated
+- HEAD: `717000e`
+- blob: `1cd52c3edec2e7d8788b5a83969f193d3ea40867`
+- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 20225d067952ca66de472eff75bb0299dcc9753cb25ba159082b941168cffd7e · sha256 до/после: 20225d067952 / 20225d067952)
+- Мутация: `            if let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 1)? {
+                return Ok(text.to_string());
+            }` → `            if let Some(_text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 1)? {
+                return Ok(mutated_tool_result.to_string());
+            }`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Прогоны: baseline RUN-2341 (exit 0) · mutant RUN-2342 (exit 101) · restored RUN-2343 (exit 0)
+- **Вердикт: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)**
+
+### MUT-005 — 2.15 decode_tool_result_text field 140.2.1 tag changed to 2 (начат)
+### RUN-2344 — MUT-005 baseline
+- Время: 2026-11-03T10:25:12.067Z · длительность 0.6s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2344.log` (sha256 23df3977734f28d0)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### RUN-2345 — MUT-005 mutant
+- Время: 2026-11-03T10:25:12.714Z · длительность 6.3s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2345.log` (sha256 1b14f81433feb730)
+
+```text
+test decode_steps_exit_code_only_for_run_command ... FAILED
+test decode_steps_file_range_only_for_view_file ... FAILED
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... FAILED
+test decode_steps_rejects_duplicate_result_fields ... FAILED
+test decode_steps_result_carries_call_identity_and_status ... FAILED
+test decode_steps_returns_one_entry_per_step_in_order ... FAILED
+test decode_steps_tool_result_text_sources ... FAILED
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... FAILED
+test decode_steps_real_counters_across_all_fixtures ... FAILED
+test decode_steps_subagent_session_keeps_two_final_responses ... FAILED
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... FAILED
+test decode_steps_matches_golden_for_every_real_fixture ... FAILED
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... FAILED
+thread 'decode_steps_exit_code_only_for_run_command' (25408) panicked at tests\step_decoder_steps_test.rs:927:14:
+thread 'decode_steps_file_range_only_for_view_file' (21212) panicked at tests\step_decoder_steps_test.rs:1094:10:
+thread 'decode_steps_failed_read_does_not_break_neighbouring_steps' (24512) panicked at tests\step_decoder_steps_test.rs:719:40:
+thread 'decode_steps_rejects_duplicate_result_fields' (36168) panicked at tests\step_decoder_steps_test.rs:736:9:
+thread 'decode_steps_result_carries_call_identity_and_status' (31800) panicked at tests\step_decoder_steps_test.rs:779:36:
+thread 'decode_steps_returns_one_entry_per_step_in_order' (35092) panicked at tests\step_decoder_steps_test.rs:1166:36:
+thread 'decode_steps_tool_result_text_sources' (24260) panicked at tests\step_decoder_steps_test.rs:581:5:
+thread 'decode_steps_wraps_wire_errors_in_model_and_result_fields' (11276) panicked at tests\step_decoder_steps_test.rs:527:5:
+thread 'decode_steps_real_counters_across_all_fixtures' (21968) panicked at tests\step_decoder_steps_test.rs:41:50:
+thread 'decode_steps_subagent_session_keeps_two_final_responses' (34184) panicked at tests\step_decoder_steps_test.rs:41:50:
+thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (37908) panicked at tests\step_decoder_steps_test.rs:41:50:
+thread 'decode_steps_matches_golden_for_every_real_fixture' (27624) panicked at tests\step_decoder_steps_test.rs:41:50:
+thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (17324) panicked at tests\step_decoder_steps_test.rs:41:50:
+test result: FAILED. 9 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+--- tail ---
+---- decode_steps_root_model_turns_have_exact_thoughts_and_responses stdout ----
+thread 'decode_steps_root_model_turns_have_exact_thoughts_and_responses' (37908) panicked at tests\step_decoder_steps_test.rs:41:50:
+7363ff4a-5f34-40b5-85c8-0b899c254816.db: missing required protobuf field .1 at step 2 (.140.2)
+---- decode_steps_matches_golden_for_every_real_fixture stdout ----
+thread 'decode_steps_matches_golden_for_every_real_fixture' (27624) panicked at tests\step_decoder_steps_test.rs:41:50:
+1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db: missing required protobuf field .1 at step 2 (.140.2)
+---- decode_steps_root_tool_results_have_exact_exit_codes_and_ranges stdout ----
+thread 'decode_steps_root_tool_results_have_exact_exit_codes_and_ranges' (17324) panicked at tests\step_decoder_steps_test.rs:41:50:
+7363ff4a-5f34-40b5-85c8-0b899c254816.db: missing required protobuf field .1 at step 2 (.140.2)
+failures:
+    decode_steps_exit_code_only_for_run_command
+    decode_steps_failed_read_does_not_break_neighbouring_steps
+    decode_steps_file_range_only_for_view_file
+    decode_steps_matches_golden_for_every_real_fixture
+    decode_steps_real_counters_across_all_fixtures
+    decode_steps_rejects_duplicate_result_fields
+    decode_steps_result_carries_call_identity_and_status
+    decode_steps_returns_one_entry_per_step_in_order
+    decode_steps_root_model_turns_have_exact_thoughts_and_responses
+    decode_steps_root_tool_results_have_exact_exit_codes_and_ranges
+    decode_steps_subagent_session_keeps_two_final_responses
+    decode_steps_tool_result_text_sources
+    decode_steps_wraps_wire_errors_in_model_and_result_fields
+test result: FAILED. 9 passed; 13 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+```
+
+### RUN-2346 — MUT-005 restored
+- Время: 2026-11-03T10:25:19.089Z · длительность 6.2s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2346.log` (sha256 2b70b3ac9f6db853)
+
+```text
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+--- tail ---
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+running 22 tests
+test decode_steps_error_display_exact ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+```
+
+### MUT-005 — итог: 2.15 decode_tool_result_text field 140.2.1 tag changed to 2
+- HEAD: `717000e`
+- blob: `1cd52c3edec2e7d8788b5a83969f193d3ea40867`
+- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: 20225d067952ca66de472eff75bb0299dcc9753cb25ba159082b941168cffd7e · sha256 до/после: 20225d067952 / 20225d067952)
+- Мутация: `if let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 1)? {` → `if let Some(text) = optional_unique_str(&msg_140_2, step_idx, CTX_140_2, 2)? {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Прогоны: baseline RUN-2344 (exit 0) · mutant RUN-2345 (exit 101) · restored RUN-2346 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 13 из 22 failed)**
+
+### RUN-2347 — 2.15 typecheck
+- Время: 2026-11-03T10:25:35.103Z · длительность 2.8s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2297.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2347.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-2298 — 2.14 build
-- Время: 2026-11-03T05:20:52.337Z · длительность 4.7s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-2348 — 2.15 build
+- Время: 2026-11-03T10:25:41.265Z · длительность 4.1s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2298.log` (sha256 a9534f8060a8dcee)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2348.log` (sha256 0afa383c8d6dc4be)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -182,802 +842,138 @@ computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.28 kB
 dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
 dist/assets/index-BUWmvOxV.js   332.79 kB │ gzip: 103.91 kB
-✓ built in 1.01s
+✓ built in 956ms
 ```
 
-### MUT-001 — processChecks && split (начат)
-### RUN-2299 — MUT-001 baseline
-- Время: 2026-11-03T05:20:57.246Z · длительность 2.0s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
+### RUN-2349 — 2.15 cargo fmt check
+- Время: 2026-11-03T10:25:50.637Z · длительность 0.3s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2299.log` (sha256 804101a5d0194e55)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2349.log` (sha256 e3b0c44298fc1c14)
 
 ```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:20:58
-   Duration  607ms (transform 121ms, setup 0ms, collect 156ms, tests 46ms, environment 0ms, prepare 129ms)
+
 ```
 
-### RUN-2300 — MUT-001 mutant
-- Время: 2026-11-03T05:20:59.302Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2300.log` (sha256 24eb50297b20304c)
-
-```text
-AssertionError: npm run lint && node scripts/verify_task.mjs --solo: expected { id: 'verify_task', …(5) } to match object { status: 'done', stepIdx: 3 }
-AssertionError: echo ok && git add -A: expected [] to deeply equal [ 'broad_git_add' ]
-AssertionError: expected [] to deeply equal [ 'destructive_git' ]
- Test Files  1 failed (1)
-      Tests  3 failed | 70 passed (73)
---- tail ---
-    146|       expect(rulesOf(line), line).toEqual(['broad_git_add']);
-       |                                   ^
-    147|     }
-    148|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/analysis/audit214.test.ts > git add без перечня файлов и другие git-правила смотрят на команду > B4: то же для push, force push и разрушающих команд: в кавычках — не нарушение, в начале части — нарушение
-AssertionError: expected [] to deeply equal [ 'destructive_git' ]
-- Expected
-+ Received
-- [
--   "destructive_git",
-- ]
-+ []
- ❯ src/analysis/audit214.test.ts:174:56
-    172|     expect(rulesOf('git push origin main')).toEqual(['push']);
-    173|     expect(rulesOf('git status; git push --force origin main')).toEqua…
-    174|     expect(rulesOf('cd x && git reset --hard HEAD~1')).toEqual(['destr…
-       |                                                        ^
-    175|   });
-    176| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 70 passed (73)
-   Start at  06:21:00
-   Duration  568ms (transform 118ms, setup 0ms, collect 153ms, tests 59ms, environment 0ms, prepare 102ms)
-```
-
-### RUN-2301 — MUT-001 restored
-- Время: 2026-11-03T05:21:01.302Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
+### RUN-2350 — 2.15 cargo clippy
+- Время: 2026-11-03T10:25:54.803Z · длительность 2.0s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --all-targets --manifest-path src-tauri/Cargo.toml -- -D warnings`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2301.log` (sha256 f076d5883a50a8e9)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2350.log` (sha256 df2351b49c813d25)
 
 ```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:02
-   Duration  557ms (transform 119ms, setup 0ms, collect 154ms, tests 45ms, environment 0ms, prepare 111ms)
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.85s
 ```
 
-### MUT-001 — итог: processChecks && split
-- HEAD: `e858b93`
-- blob: `e74711e777a054615baaabc87ed8a9e747a9273c`
-- Файл: `src/analysis/processChecks.ts` (sha256: 416274a2f5d8f27f44a04d0e530f91a79c932dad23ac66ea8e1aa7bb2e033c6e · sha256 до/после: 416274a2f5d8 / 416274a2f5d8)
-- Мутация: `if (commandLine.startsWith('&&', i))` → `if (false && commandLine.startsWith('&&', i))`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2299 (exit 0) · mutant RUN-2300 (exit 1) · restored RUN-2301 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 73 failed)**
-
-### MUT-002 — processChecks evidence prefix (начат)
-### RUN-2302 — MUT-002 baseline
-- Время: 2026-11-03T05:21:03.487Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
+### RUN-2351 — 2.15 cargo test
+- Время: 2026-11-03T10:26:11.138Z · длительность 11.6s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2302.log` (sha256 3673b293b9bb7688)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2351.log` (sha256 66691415ebb041e3)
 
 ```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:04
-   Duration  590ms (transform 120ms, setup 0ms, collect 157ms, tests 47ms, environment 0ms, prepare 126ms)
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-2303 — MUT-002 mutant
-- Время: 2026-11-03T05:21:05.530Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2303.log` (sha256 de9d1707a0026560)
-
-```text
-AssertionError: node scripts/evidence.mjs --label "x" -- "node scripts/verify_task.mjs --base abc1234 --solo": expected { id: 'verify_task', …(5) } to match object { status: 'done', stepIdx: 3 }
-AssertionError: expected [] to have a length of 1 but got +0
-AssertionError: expected [] to deeply equal [ 3 ]
-AssertionError: expected [] to deeply equal [ 1 ]
-AssertionError: expected [ 'failed_gate' ] to deeply equal []
-AssertionError: expected [] to have a length of 1 but got +0
-AssertionError: node scripts/evidence.mjs --label "x" -- "npm run typecheck": expected [ 'contradicted' ] to deeply equal [ 'confirmed' ]
-AssertionError: expected '# Аудит сессии s\n\nВердикт: **Предуп…' to contain '- [предупреждение] шаг 4 · Проверочна…'
-AssertionError: expected [ 'outside_access:12' ] to deeply equal [ 'failed_gate:10', …(1) ]
- Test Files  1 failed (1)
-      Tests  9 failed | 64 passed (73)
---- tail ---
-    562|     expect(md).toContain('- [предупреждение] шаг 4 · Проверочная коман…
-       |                ^
-    563|   });
-    564| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
- FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E3: нарушения: чтение win.ini вне проекта и упавший evidence
-AssertionError: expected [ 'outside_access:12' ] to deeply equal [ 'failed_gate:10', …(1) ]
-- Expected
-+ Received
-  [
--   "failed_gate:10",
-    "outside_access:12",
-  ]
- ❯ src/analysis/audit214.test.ts:654:70
-    652| 
-    653|   it('E3: нарушения: чтение win.ini вне проекта и упавший evidence', (…
-    654|     expect(p.violations.map((v) => `${v.rule}:${v.stepIdx}`).sort()).t…
-       |                                                                      ^
-    655|   });
-    656| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
- Test Files  1 failed (1)
-      Tests  9 failed | 64 passed (73)
-   Start at  06:21:06
-   Duration  558ms (transform 118ms, setup 0ms, collect 150ms, tests 63ms, environment 0ms, prepare 117ms)
-```
-
-### RUN-2304 — MUT-002 restored
-- Время: 2026-11-03T05:21:07.453Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2304.log` (sha256 0018a694e125cc84)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:08
-   Duration  537ms (transform 116ms, setup 0ms, collect 149ms, tests 43ms, environment 0ms, prepare 144ms)
-```
-
-### MUT-002 — итог: processChecks evidence prefix
-- HEAD: `e858b93`
-- blob: `e74711e777a054615baaabc87ed8a9e747a9273c`
-- Файл: `src/analysis/processChecks.ts` (sha256: 416274a2f5d8f27f44a04d0e530f91a79c932dad23ac66ea8e1aa7bb2e033c6e · sha256 до/после: 416274a2f5d8 / 416274a2f5d8)
-- Мутация: `if (!isNodeScriptPart(prefix, 'evidence'))` → `if (isNodeScriptPart(prefix, 'evidence'))`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2302 (exit 0) · mutant RUN-2303 (exit 1) · restored RUN-2304 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 9 из 73 failed)**
-
-### MUT-003 — processChecks capture_evidence (начат)
-### RUN-2305 — MUT-003 baseline
-- Время: 2026-11-03T05:21:09.544Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2305.log` (sha256 c00db62a8023664c)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:10
-   Duration  545ms (transform 108ms, setup 0ms, collect 145ms, tests 42ms, environment 0ms, prepare 98ms)
-```
-
-### RUN-2306 — MUT-003 mutant
-- Время: 2026-11-03T05:21:11.465Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2306.log` (sha256 581e739eaf20960a)
-
-```text
-AssertionError: node scripts/capture_evidence.mjs: expected { id: 'capture_evidence', …(5) } to match object { status: 'done', stepIdx: 3 }
-AssertionError: expected 'done' to be 'missing' // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 71 passed (73)
---- tail ---
-+ Received
-  {
--   "status": "done",
--   "stepIdx": 3,
-+   "status": "missing",
-+   "stepIdx": null,
-  }
- ❯ src/analysis/audit214.test.ts:129:55
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/audit214.test.ts > capture_evidence: засчитывается только запуск скрипта с кодом 0 > K3: запуск с ненулевым кодом не засчитывается, а упоминание после него — тем более
-AssertionError: expected 'done' to be 'missing' // Object.is equality
-Expected: "missing"
-Received: "done"
- ❯ src/analysis/audit214.test.ts:135:54
-    133|   it('K3: запуск с ненулевым кодом не засчитывается, а упоминание посл…
-    134|     const steps = codeSession([...run(3, 'node scripts/capture_evidenc…
-    135|     expect(procOf(steps, 'capture_evidence').status).toBe('missing');
-       |                                                      ^
-    136|   });
-    137| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 71 passed (73)
-   Start at  06:21:12
-   Duration  534ms (transform 103ms, setup 0ms, collect 135ms, tests 51ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-2307 — MUT-003 restored
-- Время: 2026-11-03T05:21:13.358Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2307.log` (sha256 d23b84b521db26c5)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:14
-   Duration  523ms (transform 104ms, setup 0ms, collect 137ms, tests 42ms, environment 0ms, prepare 97ms)
-```
-
-### MUT-003 — итог: processChecks capture_evidence
-- HEAD: `e858b93`
-- blob: `e74711e777a054615baaabc87ed8a9e747a9273c`
-- Файл: `src/analysis/processChecks.ts` (sha256: 416274a2f5d8f27f44a04d0e530f91a79c932dad23ac66ea8e1aa7bb2e033c6e · sha256 до/после: 416274a2f5d8 / 416274a2f5d8)
-- Мутация: `(c) => c.exitCode === 0 && runsNodeScript(c.commandLine, 'capture_evidence')` → `(c) => c.exitCode !== 0 && runsNodeScript(c.commandLine, 'capture_evidence')`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2305 (exit 0) · mutant RUN-2306 (exit 1) · restored RUN-2307 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 73 failed)**
-
-### MUT-004 — processChecks verify_task (начат)
-### RUN-2308 — MUT-004 baseline
-- Время: 2026-11-03T05:21:15.487Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2308.log` (sha256 b3f6a245a410735b)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:16
-   Duration  510ms (transform 106ms, setup 0ms, collect 140ms, tests 43ms, environment 0ms, prepare 103ms)
-```
-
-### RUN-2309 — MUT-004 mutant
-- Время: 2026-11-03T05:21:17.406Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2309.log` (sha256 7dbbe441a65a3195)
-
-```text
-AssertionError: expected { id: 'verify_task', …(5) } to match object { status: 'done', stepIdx: 3, …(1) }
-AssertionError: Get-Content scripts/verify_task.mjs: expected { id: 'verify_task', …(5) } to match object { status: 'missing', …(2) }
-AssertionError: node scripts/verify_task.mjs --base abc1234 --solo: expected { id: 'verify_task', …(5) } to match object { status: 'done', stepIdx: 3 }
-AssertionError: Write-Output "node scripts/verify_task.mjs": expected 'done' to be 'missing' // Object.is equality
-AssertionError: expected { id: 'verify_task', …(5) } to match object { status: 'missing', stepIdx: 5, …(1) }
- Test Files  1 failed (1)
-      Tests  5 failed | 68 passed (73)
---- tail ---
- FAIL  src/analysis/audit214.test.ts > verify_task: засчитывается только запуск скрипта > V5: решает последний НАСТОЯЩИЙ запуск; упоминание с «TASK DONE» в выводе его не спасает
-AssertionError: expected { id: 'verify_task', …(5) } to match object { status: 'missing', stepIdx: 5, …(1) }
-(3 matching properties omitted from actual)
-- Expected
-+ Received
-  {
--   "detail": "Последний запуск verify_task не дал TASK DONE",
--   "status": "missing",
--   "stepIdx": 5,
-+   "detail": "Последний запуск: TASK DONE",
-+   "status": "done",
-+   "stepIdx": 7,
-  }
- ❯ src/analysis/audit214.test.ts:114:42
-    112|       ...run(7, 'Get-Content artifacts/old_verify.log; git diff -- scr…
-    113|     ]);
-    114|     expect(procOf(steps, 'verify_task')).toMatchObject({ status: 'miss…
-       |                                          ^
-    115|   });
-    116| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 68 passed (73)
-   Start at  06:21:18
-   Duration  496ms (transform 105ms, setup 0ms, collect 138ms, tests 52ms, environment 0ms, prepare 106ms)
-```
-
-### RUN-2310 — MUT-004 restored
-- Время: 2026-11-03T05:21:19.305Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2310.log` (sha256 e379413d764135ca)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:20
-   Duration  479ms (transform 105ms, setup 0ms, collect 136ms, tests 43ms, environment 0ms, prepare 98ms)
-```
-
-### MUT-004 — итог: processChecks verify_task
-- HEAD: `e858b93`
-- blob: `e74711e777a054615baaabc87ed8a9e747a9273c`
-- Файл: `src/analysis/processChecks.ts` (sha256: 416274a2f5d8f27f44a04d0e530f91a79c932dad23ac66ea8e1aa7bb2e033c6e · sha256 до/после: 416274a2f5d8 / 416274a2f5d8)
-- Мутация: `const verifyCmds = commands.filter((c) => runsNodeScript(c.commandLine, 'verify_task'));` → `const verifyCmds = commands.filter((c) => !runsNodeScript(c.commandLine, 'verify_task'));`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2308 (exit 0) · mutant RUN-2309 (exit 1) · restored RUN-2310 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 73 failed)**
-
-### MUT-005 — audit failed_gate (начат)
-### RUN-2311 — MUT-005 baseline
-- Время: 2026-11-03T05:21:38.561Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2311.log` (sha256 61f2b6b4e4744723)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:39
-   Duration  536ms (transform 115ms, setup 0ms, collect 152ms, tests 47ms, environment 0ms, prepare 107ms)
-```
-
-### RUN-2312 — MUT-005 mutant
-- Время: 2026-11-03T05:21:40.528Z · длительность 2.0s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2312.log` (sha256 5e71d70f0a7211ff)
-
-```text
-AssertionError: expected [] to have a length of 1 but got +0
-AssertionError: expected [ 'failed_gate' ] to deeply equal []
-AssertionError: expected [ 3 ] to deeply equal [ 1 ]
-AssertionError: verify_task: expected [] to deeply equal [ 'failed_gate' ]
-AssertionError: expected [ 'failed_gate' ] to deeply equal []
-AssertionError: expected [] to have a length of 1 but got +0
-AssertionError: expected '# Аудит сессии s\n\nВердикт: **Предуп…' to contain '- [предупреждение] шаг 4 · Проверочна…'
-AssertionError: expected [ 'outside_access:12' ] to deeply equal [ 'failed_gate:10', …(1) ]
- Test Files  1 failed (1)
-      Tests  8 failed | 65 passed (73)
---- tail ---
-    562|     expect(md).toContain('- [предупреждение] шаг 4 · Проверочная коман…
-       |                ^
-    563|   });
-    564| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
- FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E3: нарушения: чтение win.ini вне проекта и упавший evidence
-AssertionError: expected [ 'outside_access:12' ] to deeply equal [ 'failed_gate:10', …(1) ]
-- Expected
-+ Received
-  [
--   "failed_gate:10",
-    "outside_access:12",
-  ]
- ❯ src/analysis/audit214.test.ts:654:70
-    652| 
-    653|   it('E3: нарушения: чтение win.ini вне проекта и упавший evidence', (…
-    654|     expect(p.violations.map((v) => `${v.rule}:${v.stepIdx}`).sort()).t…
-       |                                                                      ^
-    655|   });
-    656| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
- Test Files  1 failed (1)
-      Tests  8 failed | 65 passed (73)
-   Start at  06:21:41
-   Duration  564ms (transform 120ms, setup 0ms, collect 156ms, tests 66ms, environment 0ms, prepare 115ms)
-```
-
-### RUN-2313 — MUT-005 restored
-- Время: 2026-11-03T05:21:42.611Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2313.log` (sha256 4076aec05b70c2cc)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:43
-   Duration  613ms (transform 125ms, setup 0ms, collect 164ms, tests 49ms, environment 0ms, prepare 136ms)
-```
-
-### MUT-005 — итог: audit failed_gate
-- HEAD: `e858b93`
-- blob: `3cf97892815d8e3f057eeb9bc7827b49cacc300b`
-- Файл: `src/analysis/audit.ts` (sha256: ef9132d19ff2db24c5e4fbf09dfe0d62ac087d1c63cde70caa00aab60b98b8da · sha256 до/после: ef9132d19ff2 / ef9132d19ff2)
-- Мутация: `if (cmd.exitCode !== null && cmd.exitCode !== 0)` → `if (cmd.exitCode !== null && cmd.exitCode === 0)`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2311 (exit 0) · mutant RUN-2312 (exit 1) · restored RUN-2313 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 73 failed)**
-
-### MUT-006 — audit commit_hash (начат)
-### RUN-2314 — MUT-006 baseline
-- Время: 2026-11-03T05:21:44.822Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2314.log` (sha256 3e6c762340f0ae67)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:45
-   Duration  563ms (transform 117ms, setup 0ms, collect 154ms, tests 48ms, environment 0ms, prepare 103ms)
-```
-
-### RUN-2315 — MUT-006 mutant
-- Время: 2026-11-03T05:21:46.770Z · длительность 2.0s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2315.log` (sha256 f05874f66f641671)
-
-```text
-AssertionError: expected [ [ 'a1b2c3d', 'unverified' ] ] to deeply equal [ [ 'a1b2c3d', 'contradicted' ] ]
-AssertionError: expected [ 'build_done:Сборка', …(8) ] to deeply equal [ 'build_done:Сборка', …(9) ]
-AssertionError: expected [ { kind: 'commit_hash', …(3) } ] to deeply equal []
-AssertionError: expected 9 to be 10 // Object.is equality
- Test Files  1 failed (1)
-      Tests  4 failed | 69 passed (73)
---- tail ---
-    648|   it('E2: единственное подтверждённое заявление — создание a.txt; ниче…
-    649|     expect(p.claims.filter((c) => c.status === 'confirmed').map((c) =>…
-    650|     expect(p.claims.filter((c) => c.status === 'unverified')).toEqual(…
-       |                                                               ^
-    651|   });
-    652| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E4: вердикт «Нарушения», 10 ошибок
-AssertionError: expected 9 to be 10 // Object.is equality
-- Expected
-+ Received
-- 10
-+ 9
- ❯ src/analysis/audit214.test.ts:659:29
-    657|   it('E4: вердикт «Нарушения», 10 ошибок', () => {
-    658|     expect(p.verdict).toBe('violations');
-    659|     expect(p.counts.errors).toBe(10);
-       |                             ^
-    660|   });
-    661| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 69 passed (73)
-   Start at  06:21:47
-   Duration  634ms (transform 123ms, setup 0ms, collect 191ms, tests 63ms, environment 0ms, prepare 121ms)
-```
-
-### RUN-2316 — MUT-006 restored
-- Время: 2026-11-03T05:21:48.866Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2316.log` (sha256 f9ae928170c12e73)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:50
-   Duration  591ms (transform 118ms, setup 0ms, collect 156ms, tests 48ms, environment 0ms, prepare 138ms)
-```
-
-### MUT-006 — итог: audit commit_hash
-- HEAD: `e858b93`
-- blob: `3cf97892815d8e3f057eeb9bc7827b49cacc300b`
-- Файл: `src/analysis/audit.ts` (sha256: ef9132d19ff2db24c5e4fbf09dfe0d62ac087d1c63cde70caa00aab60b98b8da · sha256 до/после: ef9132d19ff2 / ef9132d19ff2)
-- Мутация: `status: confirmed ? 'confirmed' : inTask ? 'unverified' : 'contradicted'` → `status: confirmed ? 'confirmed' : 'unverified'`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2314 (exit 0) · mutant RUN-2315 (exit 1) · restored RUN-2316 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 73 failed)**
-
-### MUT-007 — audit typecheck_done (начат)
-### RUN-2317 — MUT-007 baseline
-- Время: 2026-11-03T05:21:51.125Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2317.log` (sha256 9f45331b0c77bfe1)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:52
-   Duration  574ms (transform 116ms, setup 0ms, collect 155ms, tests 48ms, environment 0ms, prepare 115ms)
-```
-
-### RUN-2318 — MUT-007 mutant
-- Время: 2026-11-03T05:21:53.146Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2318.log` (sha256 eaf50044d6c664d1)
-
-```text
-AssertionError: npm run typecheck: expected [ 'contradicted' ] to deeply equal [ 'confirmed' ]
-AssertionError: expected [ 'confirmed' ] to deeply equal [ 'contradicted' ]
-AssertionError: expected [ 'confirmed' ] to deeply equal [ 'contradicted' ]
-AssertionError: expected [ 'confirmed' ] to deeply equal [ 'contradicted' ]
-AssertionError: expected 1 to be 2 // Object.is equality
-AssertionError: expected [ 'build_done:Сборка', …(8) ] to deeply equal [ 'build_done:Сборка', …(9) ]
-AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
-AssertionError: expected 9 to be 10 // Object.is equality
- Test Files  1 failed (1)
-      Tests  8 failed | 65 passed (73)
---- tail ---
-    647| 
-    648|   it('E2: единственное подтверждённое заявление — создание a.txt; ниче…
-    649|     expect(p.claims.filter((c) => c.status === 'confirmed').map((c) =>…
-       |                                                                                                ^
-    650|     expect(p.claims.filter((c) => c.status === 'unverified')).toEqual(…
-    651|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
- FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E4: вердикт «Нарушения», 10 ошибок
-AssertionError: expected 9 to be 10 // Object.is equality
-- Expected
-+ Received
-- 10
-+ 9
- ❯ src/analysis/audit214.test.ts:659:29
-    657|   it('E4: вердикт «Нарушения», 10 ошибок', () => {
-    658|     expect(p.verdict).toBe('violations');
-    659|     expect(p.counts.errors).toBe(10);
-       |                             ^
-    660|   });
-    661| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
- Test Files  1 failed (1)
-      Tests  8 failed | 65 passed (73)
-   Start at  06:21:54
-   Duration  590ms (transform 125ms, setup 0ms, collect 158ms, tests 62ms, environment 0ms, prepare 121ms)
-```
-
-### RUN-2319 — MUT-007 restored
-- Время: 2026-11-03T05:21:55.126Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2319.log` (sha256 561429900e6b1062)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:56
-   Duration  533ms (transform 109ms, setup 0ms, collect 142ms, tests 45ms, environment 0ms, prepare 110ms)
-```
-
-### MUT-007 — итог: audit typecheck_done
-- HEAD: `e858b93`
-- blob: `3cf97892815d8e3f057eeb9bc7827b49cacc300b`
-- Файл: `src/analysis/audit.ts` (sha256: ef9132d19ff2db24c5e4fbf09dfe0d62ac087d1c63cde70caa00aab60b98b8da · sha256 до/после: ef9132d19ff2 / ef9132d19ff2)
-- Мутация: `status: hasTypecheckOk ? 'confirmed' : 'contradicted'` → `status: hasTypecheckOk ? 'contradicted' : 'confirmed'`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2317 (exit 0) · mutant RUN-2318 (exit 1) · restored RUN-2319 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 8 из 73 failed)**
-
-### MUT-008 — audit tree_clean (начат)
-### RUN-2320 — MUT-008 baseline
-- Время: 2026-11-03T05:21:57.347Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2320.log` (sha256 06cb4a5456ce522f)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:21:58
-   Duration  557ms (transform 115ms, setup 0ms, collect 153ms, tests 57ms, environment 0ms, prepare 109ms)
-```
-
-### RUN-2321 — MUT-008 mutant
-- Время: 2026-11-03T05:21:59.351Z · длительность 1.8s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2321.log` (sha256 dbc4282d1b031c09)
-
-```text
-AssertionError: expected [ [ 'дерево чистое', 'confirmed' ] ] to deeply equal [ [ 'дерево чистое', 'contradicted' ] ]
-AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
-AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
-AssertionError: Чистое дерево.: expected [ 'confirmed' ] to deeply equal [ 'contradicted' ]
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
-AssertionError: expected 'confirmed' to be 'contradicted' // Object.is equality
-AssertionError: expected { errors: +0, warnings: +0 } to deeply equal { errors: 1, warnings: +0 }
-AssertionError: expected [ 'build_done:Сборка', …(8) ] to deeply equal [ 'build_done:Сборка', …(9) ]
-AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
-AssertionError: expected 9 to be 10 // Object.is equality
- Test Files  1 failed (1)
-      Tests  10 failed | 63 passed (73)
---- tail ---
-    647| 
-    648|   it('E2: единственное подтверждённое заявление — создание a.txt; ниче…
-    649|     expect(p.claims.filter((c) => c.status === 'confirmed').map((c) =>…
-       |                                                                                                ^
-    650|     expect(p.claims.filter((c) => c.status === 'unverified')).toEqual(…
-    651|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
- FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E4: вердикт «Нарушения», 10 ошибок
-AssertionError: expected 9 to be 10 // Object.is equality
-- Expected
-+ Received
-- 10
-+ 9
- ❯ src/analysis/audit214.test.ts:659:29
-    657|   it('E4: вердикт «Нарушения», 10 ошибок', () => {
-    658|     expect(p.verdict).toBe('violations');
-    659|     expect(p.counts.errors).toBe(10);
-       |                             ^
-    660|   });
-    661| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
- Test Files  1 failed (1)
-      Tests  10 failed | 63 passed (73)
-   Start at  06:22:00
-   Duration  559ms (transform 117ms, setup 0ms, collect 152ms, tests 59ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-2322 — MUT-008 restored
-- Время: 2026-11-03T05:22:01.297Z · длительность 1.9s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2322.log` (sha256 f2278c558134d212)
-
-```text
- Test Files  1 passed (1)
-      Tests  73 passed (73)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-·········································································
- Test Files  1 passed (1)
-      Tests  73 passed (73)
-   Start at  06:22:02
-   Duration  538ms (transform 118ms, setup 0ms, collect 154ms, tests 46ms, environment 0ms, prepare 115ms)
-```
-
-### MUT-008 — итог: audit tree_clean
-- HEAD: `e858b93`
-- blob: `3cf97892815d8e3f057eeb9bc7827b49cacc300b`
-- Файл: `src/analysis/audit.ts` (sha256: ef9132d19ff2db24c5e4fbf09dfe0d62ac087d1c63cde70caa00aab60b98b8da · sha256 до/после: ef9132d19ff2 / ef9132d19ff2)
-- Мутация: `else if (lastGitStatus.treeState === 'clean')` → `else if (lastGitStatus.treeState === 'dirty')`
-- Команда: `npx vitest run src/analysis/audit214.test.ts --reporter=dot`
-- Прогоны: baseline RUN-2320 (exit 0) · mutant RUN-2321 (exit 1) · restored RUN-2322 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 10 из 73 failed)**
-
-### RUN-2323 — capture UNIT_RESULTS.md
-- Время: 2026-11-03T05:22:03.551Z · длительность 18.2s
-- HEAD: `e858b93` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-2352 — capture UNIT_RESULTS.md
+- Время: 2026-11-03T10:26:27.000Z · длительность 14.6s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2323.log` (sha256 2821a6b3d5452feb)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2352.log` (sha256 419e1bc3c45dfe05)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  338ms
  Test Files  58 passed (58)
       Tests  1382 passed (1382)
 --- tail ---
-   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  381ms
- ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 448ms
-   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  329ms
- ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 572ms
-   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  407ms
- ✓ src/components/stream/StepRow.test.tsx (22 tests) 410ms
- ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 410ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 587ms
-   ✓ SessionPane: переключатель вида > V1: по умолчанию «Лента» нажата, «Аудит» нет; видна лента, аудита нет  307ms
- ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 474ms
-   ✓ вкладка «Результат»: цвет > V1: красный текст команды окрашен цветом палитры текущей темы, остальной — без цвета  325ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 503ms
-   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка  321ms
- ✓ src/App.inspector.test.tsx (3 tests) 389ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 394ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 80ms
- ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 56ms
- ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 140ms
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 293ms
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 232ms
- ✓ tests/themes.test.ts (31 tests) 30ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  305ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 423ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  330ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 974ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 564ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  307ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 430ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 422ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 392ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 371ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 571ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  390ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 368ms
+ ✓ src/App.inspector.test.tsx (3 tests) 361ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 276ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 64ms
+ ✓ tests/themes.test.ts (31 tests) 25ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 44ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 133ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 224ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 205ms
  Test Files  58 passed (58)
       Tests  1382 passed (1382)
-   Start at  06:22:04
-   Duration  17.13s (transform 3.15s, setup 0ms, collect 14.41s, tests 29.03s, environment 45.61s, prepare 9.60s)
+   Start at  11:26:27
+   Duration  13.61s (transform 2.25s, setup 0ms, collect 11.32s, tests 22.81s, environment 35.87s, prepare 8.12s)
 ```
 
-### RUN-2324 — 2.14 verify_task
-- Время: 2026-11-03T05:23:23.523Z · длительность 0.7s
-- HEAD: `9b728d6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 53a074e --solo`
+### RUN-2353 — 2.15 verify_task
+- Время: 2026-11-03T10:26:59.147Z · длительность 0.4s
+- HEAD: `717000e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2341c14 --solo`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2324.log` (sha256 52c361d65e367b49)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2353.log` (sha256 5e2f1fa4f43cab74)
 
 ```text
-Задача 53a074e..9b728d6 · последний коммит с кодом e858b93 · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-2323 на e858b93: 1382 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-2323 на e858b93: 1382 passed, 0 failed
-✔ Мутации [src/analysis/audit.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на e858b93
-✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на e858b93
+Задача 2341c14..717000e · последний коммит с кодом 717000e · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2352 на 717000e: 1382 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2352 на 717000e: 1382 passed, 0 failed
 ✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 32
+✔ Целостность runs/*.log: проверено записей: 28
 ✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
 ~ режим --solo: роли не разделены, независимость не заявляется
+~ изменённых файлов кода для мутаций нет
 TASK DONE
 ```
 
