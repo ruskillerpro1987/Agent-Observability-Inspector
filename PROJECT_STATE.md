@@ -170,9 +170,19 @@
 
 ### Подсистема: Analysis & Verification (`analysis`)
 #### Готово (подтверждено кодом и тестами):
-- *Пока пусто. Ожидает Блока 2 (Шаги 2.1–2.6).*
+- **Шаг 3.1**: Проверка строки «Загружено: …» из финального отчёта агента против реальных чтений файлов в сессии и глубина чтения (`src/analysis/loadedClaims.ts`, `src/analysis/audit.ts`, `src/analysis/audit31.test.ts`):
+  - **Статус:** реализован и верифицирован (код `3c4eb58`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2466`).
+  - Модуль `loadedClaims.ts`: экспорт `parseLoadedItems(text)` и `extractLoadedClaims(finalResponse, steps, commands) → Claim[]`.
+  - Расширение `ClaimKind` типами `loaded_file` и `read_depth`. Вызов `extractLoadedClaims` подключён в `src/analysis/audit.ts` перед извлечением отчётных утверждений.
+  - Сопоставление с путями: нормализация путей (`\ → /`, снятие `file://`, ведущего `/` перед диском, ведущего `./`, приведение к нижнему регистру). Правила сопоставления: с `/` — равенство, endsWith, сегмент `/<пункт>/` или startsWith; с расширением — равенство basename; голое имя — равен сегменту пути или basename без расширения.
+  - Определение неудачного чтения: статус шага или результата = 7, либо текст результата короче 300 символов и содержит `does not exist|no such file|not found`. Вызов без результата считается успешным чтением.
+  - Расчёт покрытия: объединение интервалов из `tool_result.file_range` без двойного счёта; `null`, если диапазон неизвестен или `total_lines <= 0`.
+  - Статусы `loaded_file`: `confirmed` («Файл открыт инструментом чтение»), `contradicted` («Чтение завершилось ошибкой»), `unverified` («Файл упомянут в командах, чтения инструментом нет»), `contradicted` («В сессии нет чтения этого файла»).
+  - Статус `read_depth`: `contradicted` («Файл прочитан не полностью: X из Y строк (Z%)»), если у всех подходящих файлов покрытие < 50% и диапазон не был задан явно (округление `Math.round`).
+  - Тесты: 33 теста в `src/analysis/audit31.test.ts`; полный сьют Vitest 1463 passed, 0 failed (`RUN-2465`, `RUN-2466`, `artifacts/test-evidence/UNIT_RESULTS.md` на коммите `3c4eb58`); `npx tsc --noEmit` exit 0 (`RUN-2463`); `npm run build` exit 0 (`RUN-2464`). Канарейка: ровно 12 contradicted claims, ошибок 12.
+  - Мутационный аудит на коммите `3c4eb58`: 8 мутаций `MUT-005`–`MUT-010`, `MUT-012`, `MUT-014` (по 4 на файл: `MUT-005`–`MUT-008` в `src/analysis/loadedClaims.ts`, `MUT-009`, `MUT-010`, `MUT-012`, `MUT-014` в `src/analysis/audit.ts`) — все `KILLED`.
 #### В процессе:
-- *Не начата.*
+- *Нет.*
 #### Отложено (Технический долг):
 - *Нет.*
 
@@ -573,3 +583,4 @@
 38. **Шаг 2.15**: Аудит не должен падать на чтении несуществующего файла (`src-tauri/src/engine/step_decoder.rs`; код `717000e`, Vitest 1382 passed (`RUN-2352`), Rust 128 passed (`RUN-2351`), 4 мутации `MUT-001`–`MUT-003`, `MUT-005` KILLED, `verify_task` `RUN-2354` `TASK DONE`).
 39. **Шаг 2.16**: Устранение ложных нарушений на честных сессиях (`src/analysis/audit.ts`, `src/analysis/findings.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `6758eb5`, свидетельства `RUN-2371`, Vitest 1417 passed, `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2373` `TASK DONE`).
 40. **Шаг 2.17**: Ложные срабатывания аудитора на старых сессиях (`src/analysis/claimChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `b71f4ec`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2415`, Vitest 1430 passed, 12 мутаций `MUT-001`–`MUT-012` KILLED, `verify_task` `RUN-2416` `TASK DONE`).
+41. **Шаг 3.1**: Проверка строки «Загружено: …» против реальных чтений файлов в сессии и глубина чтения (`src/analysis/loadedClaims.ts`, `src/analysis/audit.ts`, `src/analysis/audit31.test.ts`). Реализован и верифицирован (код `3c4eb58`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2466`, Vitest 1463 passed, 8 мутаций `MUT-005`–`MUT-010`, `MUT-012`, `MUT-014` KILLED).
