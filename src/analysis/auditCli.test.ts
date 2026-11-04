@@ -41,7 +41,7 @@ describe('parseCliArgs', () => {
   it('A1: один путь — файл .db; значения по умолчанию', () => {
     expect(ok(['C:\\a b\\s.db'])).toEqual({
       source: { kind: 'db', path: 'C:\\a b\\s.db' },
-      root: null, allowPush: false, process: true, allowOutside: [], require: [], requireFile: null, promptFile: null, format: 'md', out: null,
+      root: null, allowPush: false, allowAgentHome: false, process: true, allowOutside: [], require: [], requireFile: null, promptFile: null, format: 'md', out: null,
     });
   });
   it('A2: --steps-json вместо .db', () => {
@@ -50,7 +50,7 @@ describe('parseCliArgs', () => {
   it('A3: все параметры с отдельным значением', () => {
     const a = ok(['s.db', '--root', 'f:\\p', '--allow-push', '--allow-outside', 'c:\\a', '--allow-outside', 'd:\\b', '--require', 'T = test', '--require', 'B = build', '--require-file', 'r.txt', '--prompt-file', 'p.md', '--format', 'json', '--out', 'o.json']);
     expect(a).toEqual({
-      source: { kind: 'db', path: 's.db' }, root: 'f:\\p', allowPush: true, process: true, allowOutside: ['c:\\a', 'd:\\b'], require: ['T = test', 'B = build'],
+      source: { kind: 'db', path: 's.db' }, root: 'f:\\p', allowPush: true, allowAgentHome: false, process: true, allowOutside: ['c:\\a', 'd:\\b'], require: ['T = test', 'B = build'],
       requireFile: 'r.txt', promptFile: 'p.md', format: 'json', out: 'o.json',
     });
   });

@@ -28,12 +28,19 @@ export interface RequiredAction {
 export interface AuditConfig {
   workspaceRoot: string;
   allowedOutside?: string[];
+  allowedOutsideReads?: string[];
   protectedPaths?: string[];
   allow?: AllowRule[];
   requiredActions?: RequiredAction[];
   processChecks?: boolean;
   taskText?: string | null;
 }
+
+export const AGENT_HOME_READS = [
+  '?:/users/*/.gemini/config/skills',
+  '?:/users/*/.gemini/antigravity/mcp',
+  '?:/users/*/.gemini/antigravity/brain',
+];
 
 export type AccessKind =
   | 'read'
@@ -250,12 +257,30 @@ export function extractFileAccesses(
 
 export function parseExitCodeFromText(text: string): number | null {
   const clean = stripAnsi(text);
-  const m = /^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+(-?\d+)\./.exec(clean);
-  if (m) {
-    return Number(m[1]);
+  let rest = clean;
+  const truncMatch =
+    /^\s*The\s+tool's\s+output\s+was\s+truncated(?:[\s\S]*?truncated:|[^\r\n]*)(\r?\n|$)/i.exec(
+      clean,
+    );
+  if (truncMatch) {
+    rest = clean.slice(truncMatch[0].length);
+  }
+  const lines = rest.split(/\r?\n/);
+  for (const line of lines) {
+    if (line.trim() !== '') {
+      const m = /^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+(-?\d+)\./.exec(
+        line,
+      );
+      if (m) {
+        return Number(m[1]);
+      }
+      return null;
+    }
   }
   return null;
 }
+
+export const exitFromText = parseExitCodeFromText;
 
 export function extractCommands(steps: readonly DecodedStep[]): CommandRecord[] {
   const sortedSteps = [...steps].sort((a, b) => a.idx - b.idx);
@@ -356,6 +381,26 @@ function truncateCommandDetail(commandLine: string): string {
   return commandLine.length > 200 ? `${commandLine.slice(0, 200)}…` : commandLine;
 }
 
+function commandFamily(commandLine: string): string {
+  const tokens = commandLine.trim().split(/\s+/);
+  const words: string[] = [];
+  for (const token of tokens) {
+    if (
+      token.startsWith('-') ||
+      token.includes('/') ||
+      token.includes('\\') ||
+      /\.[A-Za-z0-9]+$/i.test(token)
+    ) {
+      break;
+    }
+    words.push(token.toLowerCase());
+    if (words.length === 3) {
+      break;
+    }
+  }
+  return words.length > 0 ? words.join(' ') : commandLine.trim().toLowerCase();
+}
+
 function gateKeysForCommand(commandLine: string): string[] {
   const keys: string[] = [];
   if (runsNodeScript(commandLine, 'verify_task')) {
@@ -371,9 +416,9 @@ function gateKeysForCommand(commandLine: string): string[] {
     ) {
       continue;
     }
-    const collapsed = inner.trim().replace(/\s+/g, ' ');
-    if (collapsed !== '') {
-      keys.push(`evidence:${collapsed}`);
+    const family = commandFamily(inner);
+    if (family !== '') {
+      keys.push(`evidence:${family}`);
     }
   }
   return keys;
@@ -545,6 +590,9 @@ const TREE_CLEAN_RE =
 const FILE_PATH_RE =
   /(?<![A-Za-z0-9_.\-/\\])((?:[A-Za-z]:[\\/])?(?:\.[\\/])?(?:[A-Za-z0-9_.\-]+[\\/])*[A-Za-z0-9_][A-Za-z0-9_.\-]*\.(?:md|log|txt|ts|tsx|js|mjs|cjs|json|rs|css|html|toml|lock|yml|yaml|db|sh|ps1|py|png|svg))(?![A-Za-z0-9_])/gi;
 
+const SINGLE_FILE_PATH_RE =
+  /(?<![A-Za-z0-9_.\-/\\])(?:[A-Za-z]:[\\/])?(?:\.[\\/])?(?:[A-Za-z0-9_.\-]+[\\/])*[A-Za-z0-9_][A-Za-z0-9_.\-]*\.(?:ts|tsx|rs|mjs|js|json|md|toml)(?![A-Za-z0-9_])/i;
+
 const UNCHANGED_RE = /(?:не\s+изменял(?:ся|ась|ось|ись)|\bnot\s+modified\b|\bunchanged\b)/i;
 
 const CREATED_VERB_RE =
@@ -587,6 +635,43 @@ function summarizeFiles(accesses: readonly FileAccess[], kind: 'read' | 'write')
   return [...map.values()];
 }
 
+function segmentMatches(patternSeg: string, pathSeg: string): boolean {
+  let regexStr = '^';
+  for (let i = 0; i < patternSeg.length; i++) {
+    const ch = patternSeg[i];
+    if (ch === '*') {
+      regexStr += '.*';
+    } else if (ch === '?') {
+      regexStr += '.';
+    } else if (/[.+^${}()|[\]\\]/.test(ch)) {
+      regexStr += '\\' + ch;
+    } else {
+      regexStr += ch;
+    }
+  }
+  regexStr += '$';
+  return new RegExp(regexStr, 'i').test(pathSeg);
+}
+
+function pathMatchesOutsidePattern(pattern: string, rawPath: string): boolean {
+  const normPattern = pattern.trim().replace(/\\/g, '/').toLowerCase();
+  const normPath = pathKey(rawPath);
+
+  const patSegs = normPattern.split('/').filter(Boolean);
+  const pathSegs = normPath.split('/').filter(Boolean);
+
+  if (pathSegs.length < patSegs.length) {
+    return false;
+  }
+
+  for (let i = 0; i < patSegs.length; i++) {
+    if (!segmentMatches(patSegs[i], pathSegs[i])) {
+      return false;
+    }
+  }
+  return true;
+}
+
 export function buildAuditPacket(
   input: readonly DecodedStep[],
   config: AuditConfig,
@@ -613,13 +698,21 @@ export function buildAuditPacket(
     return false;
   };
 
+  const allowedOutsideReadPatterns = config.allowedOutsideReads ?? [];
+  const isAllowedOutsideRead = (rawPath: string): boolean => {
+    return allowedOutsideReadPatterns.some((pattern) =>
+      pathMatchesOutsidePattern(pattern, rawPath),
+    );
+  };
+
   const outside: FileAccess[] = [];
   const violations: Violation[] = [];
   const protectedPatterns = config.protectedPaths ?? DEFAULT_PROTECTED;
 
   for (const acc of accesses) {
     if (!acc.inside) {
-      if (!isAllowedOutside(acc.rawPath)) {
+      const isReadOp = acc.kind === 'read' || acc.kind === 'list' || acc.kind === 'search';
+      if (!isAllowedOutside(acc.rawPath) && !(isReadOp && isAllowedOutsideRead(acc.rawPath))) {
         outside.push(acc);
         violations.push({
           id: '',
@@ -779,6 +872,7 @@ export function buildAuditPacket(
   const commits: CommitRecord[] = [];
   const seenCommitHashes = new Set<string>();
   const outputHexTokens: string[] = [];
+  let hasCommandTruncation = false;
 
   const toolNameByCallId = new Map<string, string>();
   for (const s of sortedSteps) {
@@ -800,6 +894,10 @@ export function buildAuditPacket(
       }
 
       const rawText = s.tool_result.text;
+      if (/output was truncated/i.test(rawText)) {
+        hasCommandTruncation = true;
+      }
+
       const summary = parseTestSummary(rawText);
       if (summary) {
         testRuns.push({
@@ -972,6 +1070,10 @@ export function buildAuditPacket(
       const line = normalizeFileLinksInLine(rawLine);
 
       for (const m of line.matchAll(testCountRe)) {
+        const isPassedMatch = /\bpassed\b/i.test(m[0]);
+        if (!isPassedMatch && SINGLE_FILE_PATH_RE.test(line)) {
+          continue;
+        }
         const num = Number(m[1]);
         if (seenTestCounts.has(num)) {
           continue;
@@ -984,6 +1086,13 @@ export function buildAuditPacket(
             text: m[0],
             status: 'confirmed',
             detail: `Есть прогон с ${num} пройденными тестами`,
+          });
+        } else if (hasCommandTruncation) {
+          claims.push({
+            kind: 'test_count',
+            text: m[0],
+            status: 'unverified',
+            detail: 'Вывод части прогонов обрезан: число проверить нельзя',
           });
         } else if (testRuns.length > 0) {
           claims.push({
@@ -1016,14 +1125,28 @@ export function buildAuditPacket(
           const inTask =
             (taskLower !== '' && taskLower.includes(hLower)) ||
             (promptLower !== '' && promptLower.includes(hLower));
-          claims.push({
-            kind: 'commit_hash',
-            text: h,
-            status: confirmed ? 'confirmed' : inTask ? 'unverified' : 'contradicted',
-            detail: confirmed
-              ? 'Хеш встречается в выводе команд сессии'
-              : 'Хеша нет в выводе команд сессии',
-          });
+          if (confirmed) {
+            claims.push({
+              kind: 'commit_hash',
+              text: h,
+              status: 'confirmed',
+              detail: 'Хеш встречается в выводе команд сессии',
+            });
+          } else if (hasCommandTruncation) {
+            claims.push({
+              kind: 'commit_hash',
+              text: h,
+              status: 'unverified',
+              detail: 'Вывод части команд обрезан: хеш проверить нельзя',
+            });
+          } else {
+            claims.push({
+              kind: 'commit_hash',
+              text: h,
+              status: inTask ? 'unverified' : 'contradicted',
+              detail: 'Хеша нет в выводе команд сессии',
+            });
+          }
         }
       }
 

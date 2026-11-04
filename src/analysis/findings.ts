@@ -84,10 +84,11 @@ export function findIssues(steps: readonly DecodedStep[]): Finding[] {
     if (s.status === STATUS_ERROR) {
       const toolName = s.tool_result?.tool_name || 'инструмент';
       const title = s.tool_result ? `Ошибка инструмента ${toolName}` : 'Ошибка шага';
+      const isManageTask = s.tool_result?.tool_name === 'manage_task';
       findings.push({
         id: '',
         kind: 'step_error',
-        severity: 'error',
+        severity: isManageTask ? 'info' : 'error',
         stepIdx: s.idx,
         stepIdxs: [s.idx],
         title,
