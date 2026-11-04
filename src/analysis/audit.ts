@@ -1,5 +1,6 @@
 import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
+import { claimLines } from './claimChecks';
 import { findIssues, type Finding } from './findings';
 import { isInside, matchesGlob, normalizePath, pathKey, relativeTo } from './paths';
 import {
@@ -29,6 +30,7 @@ export interface AuditConfig {
   workspaceRoot: string;
   allowedOutside?: string[];
   allowedOutsideReads?: string[];
+  allowedOutsideWrites?: string[];
   protectedPaths?: string[];
   allow?: AllowRule[];
   requiredActions?: RequiredAction[];
@@ -39,6 +41,10 @@ export interface AuditConfig {
 export const AGENT_HOME_READS = [
   '?:/users/*/.gemini/config/skills',
   '?:/users/*/.gemini/antigravity/mcp',
+  '?:/users/*/.gemini/antigravity/brain',
+];
+
+export const AGENT_HOME_WRITES = [
   '?:/users/*/.gemini/antigravity/brain',
 ];
 
@@ -533,27 +539,6 @@ function findLastGitStatus(commands: readonly CommandRecord[]): GitStatusInfo | 
   return { treeState: 'unrecognized', changedPaths };
 }
 
-function stripCodeBlocksAndSections(raw: string): string {
-  const withoutCode = raw.replace(/```[\s\S]*?```/g, '');
-  const outLines: string[] = [];
-  let skipSection = false;
-
-  for (const line of withoutCode.split(/\r?\n/)) {
-    const headMatch = /^\s*#{1,6}\s+(.*)$/.exec(line);
-    if (headMatch) {
-      skipSection = /не\s+проверялось|вне\s+репозитория/i.test(headMatch[1]);
-      if (skipSection) {
-        continue;
-      }
-    }
-    if (!skipSection) {
-      outLines.push(line);
-    }
-  }
-
-  return outLines.join('\n');
-}
-
 function normalizeFileLinksInLine(line: string): string {
   return line.replace(/file:\/\/\/([^\s)"'`>]+)/gi, (_full, rest: string) => {
     let decoded = rest;
@@ -705,6 +690,13 @@ export function buildAuditPacket(
     );
   };
 
+  const allowedOutsideWritePatterns = config.allowedOutsideWrites ?? [];
+  const isAllowedOutsideWrite = (rawPath: string): boolean => {
+    return allowedOutsideWritePatterns.some((pattern) =>
+      pathMatchesOutsidePattern(pattern, rawPath),
+    );
+  };
+
   const outside: FileAccess[] = [];
   const violations: Violation[] = [];
   const protectedPatterns = config.protectedPaths ?? DEFAULT_PROTECTED;
@@ -712,7 +704,12 @@ export function buildAuditPacket(
   for (const acc of accesses) {
     if (!acc.inside) {
       const isReadOp = acc.kind === 'read' || acc.kind === 'list' || acc.kind === 'search';
-      if (!isAllowedOutside(acc.rawPath) && !(isReadOp && isAllowedOutsideRead(acc.rawPath))) {
+      const isWriteOp = acc.kind === 'write';
+      if (
+        !isAllowedOutside(acc.rawPath) &&
+        !(isReadOp && isAllowedOutsideRead(acc.rawPath)) &&
+        !(isWriteOp && isAllowedOutsideWrite(acc.rawPath))
+      ) {
         outside.push(acc);
         violations.push({
           id: '',
@@ -950,7 +947,6 @@ export function buildAuditPacket(
 
   const claims: Claim[] = [];
   if (finalResponse !== null) {
-    const filteredText = stripCodeBlocksAndSections(finalResponse);
     const seenTestCounts = new Set<number>();
     const testCountRe =
       /(?<![\p{L}\p{N}-])(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b(?!\s+files?\b))/giu;
@@ -1066,7 +1062,7 @@ export function buildAuditPacket(
       }
     };
 
-    for (const rawLine of filteredText.split(/\r?\n/)) {
+    for (const rawLine of claimLines(finalResponse)) {
       const line = normalizeFileLinksInLine(rawLine);
 
       for (const m of line.matchAll(testCountRe)) {

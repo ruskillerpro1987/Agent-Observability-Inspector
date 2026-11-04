@@ -1,5 +1,5 @@
 import type { DecodedStep } from '../types/domain';
-import { AGENT_HOME_READS, buildAuditPacket } from './audit';
+import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
 
@@ -18,7 +18,7 @@ export const USAGE = [
   '  --steps-json <путь>      Читать декодированные шаги из JSON вместо файла .db',
   '  --root <путь>            Корень проекта (по умолчанию определяется по шагам)',
   '  --allow-push             Не считать обычный git push нарушением',
-  '  --allow-agent-home       Разрешить чтение глобальных файлов агента (навыки, MCP, brain)',
+  '  --allow-agent-home       Разрешить чтение глобальных файлов агента (навыки, MCP, brain) и запись в brain',
   '  --allow-outside <путь>   Разрешённый путь вне корня проекта (можно повторять)',
   '  --require <правило>      Обязательное действие «Название = регэксп» (можно повторять)',
   '  --require-file <путь>    Файл со списком обязательных действий (по одному на строку)',
@@ -283,6 +283,7 @@ export function runAuditCli({
 
   if (args.allowAgentHome) {
     config.allowedOutsideReads = [...AGENT_HOME_READS];
+    config.allowedOutsideWrites = [...AGENT_HOME_WRITES];
   }
 
   const packet = buildAuditPacket(steps, config);
