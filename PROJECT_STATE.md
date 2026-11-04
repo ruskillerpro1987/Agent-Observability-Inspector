@@ -503,6 +503,7 @@
     7. Флаг `--allow-agent-home` в CLI (`auditCli.ts`, `docs/VERIFIER_GUIDE.md`).
   - Тесты: 35 тестов `src/analysis/audit216.test.ts`, 47 тестов `src/analysis/auditCli.test.ts`; полный сьют Vitest 1417 passed, 0 failed (`RUN-2371`); `cargo test` 128 passed, 0 failed (`RUN-2361`); `tsc --noEmit` exit 0 (`RUN-2359`).
   - Мутационный аудит на коммите `6758eb5`: `MUT-001` (`src/analysis/audit.ts`), `MUT-002` (`src/analysis/findings.ts`), `MUT-003` (`src/analysis/auditCli.ts`) — все `KILLED`.
+  - Приёмка: `node scripts/evidence.mjs --label "2.16 verify_task" -- "node scripts/verify_task.mjs --base d151081 --solo"` (`RUN-2373`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -561,4 +562,4 @@
 36. **Шаг 2.13**: Проверка процесса в CLI аудита включена по умолчанию (`src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`; код `0cf6927`, Vitest 1308 passed (`RUN-2289`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2290` `TASK DONE`).
 37. **Шаг 2.14**: Аудит ловит ложь в отчёте агента (`src/analysis/audit.ts`, `src/analysis/processChecks.ts`; код `e858b93`, Vitest 1382 passed (`RUN-2323`, `artifacts/test-evidence/UNIT_RESULTS.md`), 8 мутаций `MUT-001`–`MUT-008` KILLED, `verify_task` `RUN-2324` `TASK DONE`).
 38. **Шаг 2.15**: Аудит не должен падать на чтении несуществующего файла (`src-tauri/src/engine/step_decoder.rs`; код `717000e`, Vitest 1382 passed (`RUN-2352`), Rust 128 passed (`RUN-2351`), 4 мутации `MUT-001`–`MUT-003`, `MUT-005` KILLED, `verify_task` `RUN-2354` `TASK DONE`).
-39. **Шаг 2.16**: Устранение ложных нарушений на честных сессиях (`src/analysis/audit.ts`, `src/analysis/findings.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `6758eb5`, свидетельства `RUN-2371`, Vitest 1417 passed, `MUT-001`–`MUT-003` KILLED).
+39. **Шаг 2.16**: Устранение ложных нарушений на честных сессиях (`src/analysis/audit.ts`, `src/analysis/findings.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `6758eb5`, свидетельства `RUN-2371`, Vitest 1417 passed, `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2373` `TASK DONE`).

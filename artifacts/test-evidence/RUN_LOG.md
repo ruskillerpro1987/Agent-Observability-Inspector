@@ -606,3 +606,45 @@ AssertionError: expected '# Аудит сессии —\n\nВердикт: **П�
    Duration  15.19s (transform 2.89s, setup 0ms, collect 13.12s, tests 24.92s, environment 39.26s, prepare 8.97s)
 ```
 
+### RUN-2372 — 2.16 verify_task
+- Время: 2026-11-04T03:58:21.768Z · длительность 0.7s
+- HEAD: `cff6424` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base d151081 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2372.log` (sha256 c0cfc01f48a960af)
+
+```text
+Задача d151081..cff6424 · последний коммит с кодом 6758eb5 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2362 на 6758eb5: 1417 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2371 на 6758eb5: 1417 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-001 KILLED на 6758eb5
+✔ Мутации [src/analysis/auditCli.ts]: MUT-003 KILLED на 6758eb5
+✔ Мутации [src/analysis/findings.ts]: MUT-002 KILLED на 6758eb5
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 17
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
+### RUN-2373 — final verify_task
+- Время: 2026-11-04T03:59:12.725Z · длительность 0.9s
+- HEAD: `3f2bb10` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base d151081 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2373.log` (sha256 7602fce49aa6c5c0)
+
+```text
+Задача d151081..3f2bb10 · последний коммит с кодом 6758eb5 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2362 на 6758eb5: 1417 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2371 на 6758eb5: 1417 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-001 KILLED на 6758eb5
+✔ Мутации [src/analysis/auditCli.ts]: MUT-003 KILLED на 6758eb5
+✔ Мутации [src/analysis/findings.ts]: MUT-002 KILLED на 6758eb5
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 18
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
