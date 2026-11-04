@@ -1600,3 +1600,23 @@ dist/assets/index-Cyk19eFV.js   339.78 kB │ gzip: 106.09 kB
    Duration  16.59s (transform 3.51s, setup 0ms, collect 14.58s, tests 26.96s, environment 42.42s, prepare 9.52s)
 ```
 
+### RUN-2467 — 3.1 verify_task
+- Время: 2026-11-04T09:39:14.781Z · длительность 0.6s
+- HEAD: `4d06651` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 07b7afc --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2467.log` (sha256 878a6d50e37c9979)
+
+```text
+Задача 07b7afc..4d06651 · последний коммит с кодом 3c4eb58 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2465 на 3c4eb58: 1463 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2466 на 3c4eb58: 1463 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-009, MUT-010, MUT-012, MUT-013, MUT-014 KILLED на 3c4eb58
+✔ Мутации [src/analysis/loadedClaims.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на 3c4eb58
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 50
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+
