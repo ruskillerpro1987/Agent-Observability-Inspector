@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-11-03.
+> **Дата обновления:** 2026-11-04.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -491,6 +491,18 @@
   - Тесты: 22 теста в `step_decoder_steps_test.rs` и 128 тестов в `cargo test` (`RUN-2351`: 128 passed, 0 failed); Vitest 1382 passed, 0 failed (`RUN-2352`); гейты: `npm run typecheck` (`RUN-2347`, exit 0), `npm run build` (`RUN-2348`, exit 0), `cargo fmt --check` (`RUN-2349`, exit 0), `cargo clippy` (`RUN-2350`, exit 0).
   - Мутационный аудит на коммите `717000e`: 4 мутации `MUT-001`, `MUT-002`, `MUT-003`, `MUT-005` в `src-tauri/src/engine/step_decoder.rs` — все `KILLED`.
   - Приёмка: `node scripts/evidence.mjs --label "2.15 verify_task" -- "node scripts/verify_task.mjs --base 2341c14 --solo"` (`RUN-2354`, `TASK DONE`, роли не разделены).
+- **Шаг 2.16**: Устранение ложных нарушений на честных сессиях (`src/analysis/audit.ts`, `src/analysis/findings.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`):
+  - **Статус:** реализован и верифицирован (код `6758eb5`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2371`).
+  - Изменения:
+    1. `parseExitCodeFromText` / `exitFromText` (`audit.ts`): код берётся с самого начала текста либо сразу после ведущего уведомления «The tool's output was truncated…» (следующая непустая строка начинается с «Command exited with code N»). Фраза в середине вывода кодом не считается.
+    2. Обрезка: при наличии `/output was truncated/i` в результатах командного инструмента неподтверждённые заявления `test_count` и `commit_hash` получают статус `unverified` с пояснением об обрезке вместо `contradicted`.
+    3. `test_count`: пропуск заявлений не-«passed», если в той же строке указан путь к отдельному файлу (`ts|tsx|rs|mjs|js|json|md|toml`). Совпадения «N passed» остаются проверяемыми.
+    4. `failed_gate`: семейство команды для evidence (до 3 слов нижнего регистра, остановка на слове с `-`, `/`, `\` или `.расширение`). Падение гасится последующим успешным запуском того же семейства. Ключи verify_task и capture_evidence не изменены.
+    5. `findings.ts`: `step_error` для `manage_task` имеет `severity: 'info'`.
+    6. Экспорт `AGENT_HOME_READS` и поле `AuditConfig.allowedOutsideReads`: чтение/список/поиск глобальных папок агента не считаются нарушением.
+    7. Флаг `--allow-agent-home` в CLI (`auditCli.ts`, `docs/VERIFIER_GUIDE.md`).
+  - Тесты: 35 тестов `src/analysis/audit216.test.ts`, 47 тестов `src/analysis/auditCli.test.ts`; полный сьют Vitest 1417 passed, 0 failed (`RUN-2371`); `cargo test` 128 passed, 0 failed (`RUN-2361`); `tsc --noEmit` exit 0 (`RUN-2359`).
+  - Мутационный аудит на коммите `6758eb5`: `MUT-001` (`src/analysis/audit.ts`), `MUT-002` (`src/analysis/findings.ts`), `MUT-003` (`src/analysis/auditCli.ts`) — все `KILLED`.
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -549,3 +561,4 @@
 36. **Шаг 2.13**: Проверка процесса в CLI аудита включена по умолчанию (`src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`; код `0cf6927`, Vitest 1308 passed (`RUN-2289`), 5 мутаций `MUT-001`–`MUT-005` KILLED, `verify_task` `RUN-2290` `TASK DONE`).
 37. **Шаг 2.14**: Аудит ловит ложь в отчёте агента (`src/analysis/audit.ts`, `src/analysis/processChecks.ts`; код `e858b93`, Vitest 1382 passed (`RUN-2323`, `artifacts/test-evidence/UNIT_RESULTS.md`), 8 мутаций `MUT-001`–`MUT-008` KILLED, `verify_task` `RUN-2324` `TASK DONE`).
 38. **Шаг 2.15**: Аудит не должен падать на чтении несуществующего файла (`src-tauri/src/engine/step_decoder.rs`; код `717000e`, Vitest 1382 passed (`RUN-2352`), Rust 128 passed (`RUN-2351`), 4 мутации `MUT-001`–`MUT-003`, `MUT-005` KILLED, `verify_task` `RUN-2354` `TASK DONE`).
+39. **Шаг 2.16**: Устранение ложных нарушений на честных сессиях (`src/analysis/audit.ts`, `src/analysis/findings.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `6758eb5`, свидетельства `RUN-2371`, Vitest 1417 passed, `MUT-001`–`MUT-003` KILLED).
