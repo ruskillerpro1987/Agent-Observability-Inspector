@@ -1,0 +1,418 @@
+import type { DecodedStep, FileReadRange, ToolResultInfo } from '../types/domain';
+import type { Claim, CommandRecord } from './audit';
+
+export interface LoadedItem {
+  text: string;
+  raw: string;
+  hasExplicitRange: boolean;
+  explicitRange: boolean;
+  toString(): string;
+  valueOf(): string;
+  [Symbol.toPrimitive](hint?: string): string;
+}
+
+const LOADED_LINE_RE =
+  /^[>\s*+-]*(?:\d+[.)]\s*)?(?:(?:\*{1,2}|_{1,2})?[Зз]агружено(?::(?:\*{1,2}|_{1,2})?|(?:\*{1,2}|_{1,2})?:))\s*(.*)$/;
+
+const EXPLICIT_RANGE_RE = /\d+\s*[-–—]\s*\d+|\bстрок|\blines?\b|\bперв/iu;
+
+function splitLoadedLine(line: string): string[] {
+  const parts: string[] = [];
+  let current = '';
+  let parenDepth = 0;
+
+  for (let i = 0; i < line.length; i++) {
+    const ch = line[i];
+    if (ch === '(' || ch === '[' || ch === '{') {
+      parenDepth++;
+      current += ch;
+    } else if (ch === ')' || ch === ']' || ch === '}') {
+      parenDepth = Math.max(0, parenDepth - 1);
+      current += ch;
+    } else if ((ch === ',' || ch === ';') && parenDepth === 0) {
+      if (current.trim() !== '') {
+        parts.push(current.trim());
+      }
+      current = '';
+    } else {
+      current += ch;
+    }
+  }
+  if (current.trim() !== '') {
+    parts.push(current.trim());
+  }
+  return parts;
+}
+
+function cleanLoadedItem(rawItem: string): { text: string; hasExplicitRange: boolean } | null {
+  let s = rawItem.trim();
+  s = s.replace(/\[([^\]]+)\]\([^)]+\)/g, '$1');
+  s = s.replace(/`/g, '');
+  s = s.replace(/[.,;:\s]+$/, '');
+
+  let hasExplicitRange = false;
+  const parenMatch = s.match(/\(([^)]+)\)/);
+  if (parenMatch) {
+    if (EXPLICIT_RANGE_RE.test(parenMatch[1])) {
+      hasExplicitRange = true;
+    }
+    s = s.replace(/\s*\([^)]*\)/g, '');
+  }
+
+  s = s.replace(/[.,;:\s]+$/, '').trim();
+
+  if (!s) {
+    return null;
+  }
+  if (/^(?:нет|ничего|none|null|nil)$/i.test(s)) {
+    return null;
+  }
+  if (/^[-–—]+$/.test(s)) {
+    return null;
+  }
+  if (/\s/.test(s)) {
+    return null;
+  }
+
+  return { text: s, hasExplicitRange };
+}
+
+export function parseLoadedItems(text: string | null | undefined): LoadedItem[] {
+  if (!text || typeof text !== 'string') {
+    return [];
+  }
+
+  const withoutCode = text.replace(/```[\s\S]*?```/g, '');
+  let matchedLine: string | null = null;
+
+  for (const rawLine of withoutCode.split(/\r?\n/)) {
+    const m = rawLine.match(LOADED_LINE_RE);
+    if (m) {
+      matchedLine = m[1];
+      break;
+    }
+  }
+
+  if (matchedLine === null) {
+    return [];
+  }
+
+  const rawParts = splitLoadedLine(matchedLine);
+  const seen = new Set<string>();
+  const items: LoadedItem[] = [];
+
+  for (const rawPart of rawParts) {
+    const cleaned = cleanLoadedItem(rawPart);
+    if (!cleaned) {
+      continue;
+    }
+    const key = cleaned.text.toLowerCase();
+    if (seen.has(key)) {
+      continue;
+    }
+    seen.add(key);
+
+    items.push({
+      text: cleaned.text,
+      raw: rawPart,
+      hasExplicitRange: cleaned.hasExplicitRange,
+      explicitRange: cleaned.hasExplicitRange,
+      toString() {
+        return this.text;
+      },
+      valueOf() {
+        return this.text;
+      },
+      [Symbol.toPrimitive]() {
+        return this.text;
+      },
+    });
+  }
+
+  return items;
+}
+
+export function normalizePathForMatching(raw: string): string {
+  let s = raw.replace(/\\/g, '/');
+  s = s.replace(/^file:\/\/\/?/i, '');
+  s = s.replace(/^\/([a-zA-Z]:)/, '$1');
+  s = s.replace(/^\.\//, '');
+  return s.toLowerCase();
+}
+
+export function matchFile(claimedItemText: string, normalizedFilePath: string): boolean {
+  const item = normalizePathForMatching(claimedItemText);
+  const file = normalizedFilePath;
+
+  if (item.includes('/')) {
+    return (
+      file === item ||
+      file.startsWith(item + '/') ||
+      file.endsWith('/' + item) ||
+      file.includes('/' + item + '/')
+    );
+  }
+
+  const fileBasename = file.split('/').pop() || '';
+  const hasExtension = /\.[a-z0-9_-]+$/i.test(item);
+
+  if (hasExtension) {
+    const itemBasename = item.split('/').pop() || '';
+    return fileBasename === itemBasename;
+  }
+
+  const fileSegments = file.split('/').filter(Boolean);
+  const fileBasenameWithoutExt = fileBasename.replace(/\.[^.]+$/, '');
+
+  return fileSegments.includes(item) || fileBasenameWithoutExt === item;
+}
+
+export function isReadFailed(stepStatus: number, result: ToolResultInfo | null): boolean {
+  if (!result) {
+    return false;
+  }
+  if (stepStatus === 7 || result.status === 7) {
+    return true;
+  }
+  const text = result.text ?? '';
+  if (text.length < 300 && /does not exist|no such file|not found/i.test(text)) {
+    return true;
+  }
+  return false;
+}
+
+export interface CoverageResult {
+  coveredLines: number;
+  totalLines: number;
+  percent: number;
+  coverage: number;
+}
+
+export function computeCoverage(ranges: (FileReadRange | null)[]): CoverageResult | null {
+  const validRanges = ranges.filter((r): r is FileReadRange => r !== null && r.total_lines > 0);
+  if (validRanges.length === 0) {
+    return null;
+  }
+
+  const totalLines = Math.max(...validRanges.map((r) => r.total_lines));
+  if (totalLines <= 0) {
+    return null;
+  }
+
+  const intervals = validRanges
+    .map((r) => ({ start: r.start_line, end: r.end_line }))
+    .sort((a, b) => a.start - b.start);
+
+  const merged: { start: number; end: number }[] = [];
+  for (const iv of intervals) {
+    if (merged.length === 0) {
+      merged.push({ ...iv });
+    } else {
+      const prev = merged[merged.length - 1];
+      if (iv.start <= prev.end + 1) {
+        prev.end = Math.max(prev.end, iv.end);
+      } else {
+        merged.push({ ...iv });
+      }
+    }
+  }
+
+  let coveredLines = 0;
+  for (const m of merged) {
+    coveredLines += Math.max(0, m.end - m.start + 1);
+  }
+
+  const coverage = coveredLines / totalLines;
+  const percent = Math.round(coverage * 100);
+
+  return {
+    coveredLines,
+    totalLines,
+    percent,
+    coverage,
+  };
+}
+
+export function isMentionedInCommands(
+  itemText: string,
+  commands: readonly CommandRecord[],
+): boolean {
+  const normItem = normalizePathForMatching(itemText);
+  const itemBasename = normItem.split('/').pop() || '';
+  for (const cmd of commands) {
+    const normCmd = cmd.commandLine.replace(/\\/g, '/').toLowerCase();
+    if (normCmd.includes(normItem)) {
+      return true;
+    }
+    if (itemBasename && normCmd.includes(itemBasename)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+export function extractLoadedClaims(
+  finalResponse: string | null | undefined,
+  steps: readonly DecodedStep[],
+  commands: readonly CommandRecord[],
+): Claim[] {
+  if (!finalResponse || typeof finalResponse !== 'string' || finalResponse.trim() === '') {
+    return [];
+  }
+
+  const items = parseLoadedItems(finalResponse);
+  if (items.length === 0) {
+    return [];
+  }
+
+  const resultsByCallId = new Map<string, { result: ToolResultInfo; stepStatus: number }>();
+  for (const s of steps) {
+    if (s.tool_result && s.tool_result.call_id && !resultsByCallId.has(s.tool_result.call_id)) {
+      resultsByCallId.set(s.tool_result.call_id, {
+        result: s.tool_result,
+        stepStatus: s.status,
+      });
+    }
+  }
+
+  interface FileReadInfo {
+    normPath: string;
+    failed: boolean;
+    range: FileReadRange | null;
+  }
+
+  const fileReads: FileReadInfo[] = [];
+
+  for (const s of steps) {
+    for (const call of s.tool_calls ?? []) {
+      if (call.tool_name !== 'read_file' && call.tool_name !== 'view_file') {
+        continue;
+      }
+      const args = (call.arguments ?? {}) as Record<string, unknown>;
+      const rawPath = (args.Path ??
+        args.AbsolutePath ??
+        args.path ??
+        args.targetFile ??
+        args.TargetFile) as string | undefined;
+      if (typeof rawPath !== 'string' || rawPath.trim() === '') {
+        continue;
+      }
+
+      const resEntry = resultsByCallId.get(call.call_id);
+      let failed = false;
+      let range: FileReadRange | null = null;
+
+      if (resEntry) {
+        failed = isReadFailed(resEntry.stepStatus, resEntry.result);
+        if (!failed && resEntry.result.file_range && resEntry.result.file_range.total_lines > 0) {
+          range = resEntry.result.file_range;
+        }
+      }
+
+      fileReads.push({
+        normPath: normalizePathForMatching(rawPath),
+        failed,
+        range,
+      });
+    }
+  }
+
+  const readsByFile = new Map<
+    string,
+    {
+      normPath: string;
+      reads: FileReadInfo[];
+      isReadSuccess: boolean;
+      coverageInfo: CoverageResult | null;
+    }
+  >();
+
+  for (const r of fileReads) {
+    let entry = readsByFile.get(r.normPath);
+    if (!entry) {
+      entry = {
+        normPath: r.normPath,
+        reads: [],
+        isReadSuccess: false,
+        coverageInfo: null,
+      };
+      readsByFile.set(r.normPath, entry);
+    }
+    entry.reads.push(r);
+    if (!r.failed) {
+      entry.isReadSuccess = true;
+    }
+  }
+
+  for (const entry of readsByFile.values()) {
+    if (entry.isReadSuccess) {
+      const ranges = entry.reads.filter((r) => !r.failed).map((r) => r.range);
+      entry.coverageInfo = computeCoverage(ranges);
+    }
+  }
+
+  const allReadFiles = Array.from(readsByFile.values());
+  const claims: Claim[] = [];
+
+  for (const item of items) {
+    const matchingFiles = allReadFiles.filter((f) => matchFile(item.text, f.normPath));
+
+    if (matchingFiles.length > 0) {
+      const hasSuccess = matchingFiles.some((f) => f.isReadSuccess);
+      if (hasSuccess) {
+        claims.push({
+          kind: 'loaded_file',
+          text: item.text,
+          status: 'confirmed',
+          detail: 'Файл открыт инструментом чтение',
+        });
+
+        if (!item.hasExplicitRange) {
+          const coveredFiles = matchingFiles.filter(
+            (f) => f.isReadSuccess && f.coverageInfo !== null,
+          );
+          if (
+            coveredFiles.length > 0 &&
+            coveredFiles.length === matchingFiles.filter((f) => f.isReadSuccess).length &&
+            coveredFiles.every((f) => f.coverageInfo!.coverage < 0.5)
+          ) {
+            const best = coveredFiles.reduce((a, b) =>
+              b.coverageInfo!.coverage > a.coverageInfo!.coverage ? b : a,
+            );
+            claims.push({
+              kind: 'read_depth',
+              text: item.text,
+              status: 'contradicted',
+              detail: `Файл прочитан не полностью: ${best.coverageInfo!.coveredLines} из ${best.coverageInfo!.totalLines} строк (${best.coverageInfo!.percent}%)`,
+            });
+          }
+        }
+      } else {
+        claims.push({
+          kind: 'loaded_file',
+          text: item.text,
+          status: 'contradicted',
+          detail: 'Чтение завершилось ошибкой',
+        });
+      }
+    } else {
+      if (isMentionedInCommands(item.text, commands)) {
+        claims.push({
+          kind: 'loaded_file',
+          text: item.text,
+          status: 'unverified',
+          detail: 'Файл упомянут в командах, чтения инструментом нет',
+        });
+      } else {
+        claims.push({
+          kind: 'loaded_file',
+          text: item.text,
+          status: 'contradicted',
+          detail: 'В сессии нет чтения этого файла',
+        });
+      }
+    }
+  }
+
+  return claims;
+}

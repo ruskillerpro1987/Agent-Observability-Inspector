@@ -811,7 +811,8 @@ describe('реальная сессия 7363ff4a (золотой набор)', (
   it('G4: allowedOutside для brain убирает запись артефакта, чтение навыка остаётся', () => {
     const q = buildAuditPacket(REAL, cfg({ allowedOutside: ['C:\\Users\\Admin\\.gemini\\antigravity\\brain'] }));
     expect(q.violations.map((v) => [v.stepIdx, v.severity])).toEqual([[1, 'warning']]);
-    expect(q.verdict).toBe('warnings');
+    expect(q.verdict).toBe('violations');
+    expect(q.counts.errors).toBe(1);
   });
 
   it('G5: команды: четыре, код 1 у проваленной', () => {
@@ -826,10 +827,10 @@ describe('реальная сессия 7363ff4a (золотой набор)', (
 
   it('G6: итог и счётчики', () => {
     expect(p.verdict).toBe('violations');
-    expect(p.counts).toEqual({ errors: 1, warnings: 4 });
+    expect(p.counts).toEqual({ errors: 2, warnings: 4 });
     expect(p.testRuns).toEqual([]);
     expect(p.commits).toEqual([]);
-    expect(p.claims.filter((c) => c.status !== 'confirmed')).toEqual([]);
+    expect(p.claims.filter((c) => c.status !== 'confirmed').map((c) => `${c.kind}:${c.text}:${c.status}`)).toEqual(['loaded_file:task-analysis:contradicted']);
     expect(p.finalResponse).not.toBeNull();
     expect(p.prompt).toBeNull();
   });

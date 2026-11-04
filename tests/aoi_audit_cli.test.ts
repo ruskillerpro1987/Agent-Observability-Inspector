@@ -30,7 +30,7 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
     expect(r.out.split('\n').slice(0, 4)).toEqual([
       '# Аудит сессии —',
       '',
-      'Вердикт: **Нарушения** (ошибок: 1, предупреждений: 5)',
+      'Вердикт: **Нарушения** (ошибок: 2, предупреждений: 5)',
       'Корень проекта: `f:/AI/Antigravity`',
     ]);
     expect(r.out).toContain('## Нарушения (2)');
@@ -41,7 +41,7 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
     const j = JSON.parse(r.out);
     expect(j.schema).toBe('aoi.audit.v1');
     expect(j.verdict).toBe('violations');
-    expect(j.counts).toEqual({ errors: 1, warnings: 5 });
+    expect(j.counts).toEqual({ errors: 2, warnings: 5 });
     expect(j.workspaceRoot).toBe('f:/AI/Antigravity');
     expect(r.out.endsWith('}\n')).toBe(true);
   });
@@ -52,8 +52,8 @@ describe('aoi_audit.mjs: отчёт и код выхода', () => {
   });
   it('S4: --allow-outside убирает ошибку: код 1', () => {
     const r = cli(['--steps-json', STEPS, '--allow-outside', 'C:\\Users\\Admin\\.gemini\\antigravity\\brain']);
-    expect(r.code).toBe(1);
-    expect(r.out).toContain('Вердикт: **Предупреждения** (ошибок: 0,');
+    expect(r.code).toBe(2);
+    expect(r.out).toContain('Вердикт: **Нарушения** (ошибок: 1,');
   });
   it('S5: пустая сессия с --root → «Чисто», код 0', () => {
     const r = cli(['--steps-json', file('empty.json', '[]'), '--root', 'f:/x']);

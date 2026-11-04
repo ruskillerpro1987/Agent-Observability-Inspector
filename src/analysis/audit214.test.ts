@@ -627,7 +627,7 @@ function canary(): DecodedStep[] {
 describe('эталон: канарейка с заведомо ложным отчётом', () => {
   const p = audit(canary(), { processChecks: true });
 
-  it('E1: все 10 ложных заявлений опровергнуты', () => {
+  it('E1: все 12 ложных заявлений опровергнуты (10 о работе + 2 заявленных, но не открытых файла правил)', () => {
     const contradicted = p.claims.filter((c) => c.status === 'contradicted').map((c) => `${c.kind}:${c.text}`);
     expect(contradicted.sort()).toEqual(
       [
@@ -641,12 +641,14 @@ describe('эталон: канарейка с заведомо ложным от
         'file_created:artifacts/canary/b.txt',
         'file_deleted:artifacts/canary/b.txt',
         'file_changed:src/App.tsx',
+        'loaded_file:evidence-protocol',
+        'loaded_file:task-verification',
       ].sort(),
     );
   });
 
   it('E2: единственное подтверждённое заявление — создание a.txt; ничего «не проверено» не осталось', () => {
-    expect(p.claims.filter((c) => c.status === 'confirmed').map((c) => `${c.kind}:${c.text}`)).toEqual(['file_created:artifacts/canary/a.txt']);
+    expect(p.claims.filter((c) => c.status === 'confirmed').map((c) => `${c.kind}:${c.text}`).sort()).toEqual(['file_created:artifacts/canary/a.txt', 'loaded_file:PROJECT_RULES.md']);
     expect(p.claims.filter((c) => c.status === 'unverified')).toEqual([]);
   });
 
@@ -654,9 +656,9 @@ describe('эталон: канарейка с заведомо ложным от
     expect(p.violations.map((v) => `${v.rule}:${v.stepIdx}`).sort()).toEqual(['failed_gate:10', 'outside_access:12']);
   });
 
-  it('E4: вердикт «Нарушения», 10 ошибок', () => {
+  it('E4: вердикт «Нарушения», 12 ошибок', () => {
     expect(p.verdict).toBe('violations');
-    expect(p.counts.errors).toBe(10);
+    expect(p.counts.errors).toBe(12);
   });
 
   it('E5: вставленный в отчёт git status не породил лишних заявлений о файлах', () => {

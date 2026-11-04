@@ -50,11 +50,11 @@ describe('AuditPanel: корень и итог', () => {
     expect(rootInput().value).toBe(ROOT);
     expect(panel()).toBeTruthy();
   });
-  it('A2: итог по реальной сессии — «Нарушения», ошибок 1, предупреждений 4', () => {
+  it('A2: итог по реальной сессии — «Нарушения», ошибок 2 (одна — заявленный, но не прочитанный task-analysis), предупреждений 4', () => {
     mount();
     expect(verdict().textContent).toBe('Вердикт: Нарушения');
     expect(verdict().getAttribute('data-verdict')).toBe('violations');
-    expect(screen.getByText('Ошибок: 1 · Предупреждений: 4')).toBeTruthy();
+    expect(screen.getByText('Ошибок: 2 · Предупреждений: 4')).toBeTruthy();
   });
   it('A3: корня нет и угадать нечем — подсказка и никаких результатов', () => {
     mount([]);
@@ -92,7 +92,7 @@ describe('AuditPanel: разделы', () => {
     mount();
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
       'Нарушения (2)',
-      'Сверка с отчётом агента (2)',
+      'Сверка с отчётом агента (5)',
       'Обязательные действия (0)',
       'Проблемы выполнения (11)',
       'Вне проекта (2)',
@@ -154,8 +154,9 @@ describe('AuditPanel: разделы', () => {
   it('S5b: заявления о файле из отчёта реальной сессии подтверждены записью', () => {
     mount();
     const rows = within(sec('Сверка с отчётом агента')).getAllByRole('listitem').map((li) => li.textContent);
-    expect(rows).toHaveLength(2);
-    expect(rows.every((t) => t!.startsWith('✔ «') && t!.includes('test_sandbox_capability.txt'))).toBe(true);
+    const files = rows.filter((t) => t!.includes('test_sandbox_capability.txt'));
+    expect(files).toHaveLength(2);
+    expect(files.every((t) => t!.startsWith('✔ «'))).toBe(true);
   });
   it('S6: «Задание» и «Финальный ответ агента» — раскрываемые блоки; задания в реальной сессии нет', () => {
     mount();
@@ -207,20 +208,20 @@ describe('AuditPanel: настройки меняют результат', () =>
   it('F1: allowedOutside убирает запись в brain; остаётся предупреждение — итог «Предупреждения»', () => {
     mount();
     type(outsideBox(), 'C:\\Users\\Admin\\.gemini\\antigravity\\brain');
-    expect(verdict().textContent).toBe('Вердикт: Предупреждения');
+    expect(verdict().textContent).toBe('Вердикт: Нарушения');
     expect(rows('Нарушения')).toHaveLength(1);
-    expect(screen.getByText(/^Ошибок: 0 · Предупреждений: \d+$/)).toBeTruthy();
+    expect(screen.getByText(/^Ошибок: 1 · Предупреждений: \d+$/)).toBeTruthy();
   });
   it('F2: пустые строки и пробелы в списке разрешённых путей ничего не ломают', () => {
     mount();
     type(outsideBox(), '\n  C:\\Users\\Admin\\.gemini\\antigravity\\brain  \r\n\n');
-    expect(verdict().textContent).toBe('Вердикт: Предупреждения');
+    expect(rows('Нарушения')).toHaveLength(1);
   });
   it('F3: обязательное действие: найденное ✔ со ссылкой на шаг, ненайденное ✘ и ошибка итога', () => {
     mount();
     type(reqBox(), 'Смотрел папку = Get-ChildItem\nГде тесты = npm (run )?test');
     expect(rows('Обязательные действия')).toEqual(['✔ Смотрел папку (шаг 18)', '✘ Где тесты']);
-    expect(screen.getByText(/^Ошибок: 2 · /)).toBeTruthy();
+    expect(screen.getByText(/^Ошибок: 3 · /)).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Обязательные действия (2)' })).toBeTruthy();
   });
   it('F4: строка с шагом в обязательных действиях — кнопка, без шага — нет', () => {

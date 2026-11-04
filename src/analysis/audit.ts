@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
 import { claimLines } from './claimChecks';
 import { findIssues, type Finding } from './findings';
+import { extractLoadedClaims } from './loadedClaims';
 import { isInside, matchesGlob, normalizePath, pathKey, relativeTo } from './paths';
 import {
   checkProcess,
@@ -121,7 +122,9 @@ export type ClaimKind =
   | 'file_changed'
   | 'file_deleted'
   | 'typecheck_done'
-  | 'build_done';
+  | 'build_done'
+  | 'loaded_file'
+  | 'read_depth';
 
 export interface Claim {
   kind: ClaimKind;
@@ -947,6 +950,7 @@ export function buildAuditPacket(
 
   const claims: Claim[] = [];
   if (finalResponse !== null) {
+    claims.push(...extractLoadedClaims(finalResponse, sortedSteps, commands));
     const seenTestCounts = new Set<number>();
     const testCountRe =
       /(?<![\p{L}\p{N}-])(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b(?!\s+files?\b))/giu;

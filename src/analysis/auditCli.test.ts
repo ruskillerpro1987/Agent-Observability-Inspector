@@ -181,8 +181,8 @@ describe('runAuditCli', () => {
   });
   it('R7: --allow-outside убирает запись в brain: остаются предупреждения, код 1', () => {
     const r = run({ allowOutside: ['C:\\Users\\Admin\\.gemini\\antigravity\\brain'] });
-    expect(r.exitCode).toBe(1);
-    expect(r.stdout).toContain('Вердикт: **Предупреждения** (ошибок: 0,');
+    expect(r.exitCode).toBe(2);
+    expect(r.stdout).toContain('Вердикт: **Нарушения** (ошибок: 1,');
   });
   it('R7b: несколько --allow-outside действуют все', () => {
     const steps = JSON.parse(JSON.stringify(REAL).replace('Get-ChildItem -Name', 'Get-Content c:\\\\other\\\\x.txt')) as DecodedStep[];
@@ -204,7 +204,7 @@ describe('runAuditCli', () => {
     const r = run({ require: ['Смотрел папку = Get-ChildItem', 'Тесты = npm (run )?test'] });
     expect(r.stdout).toContain('- ✔ Смотрел папку (шаг 18)');
     expect(r.stdout).toContain('- ✘ Тесты');
-    expect(r.stdout).toContain('ошибок: 2,');
+    expect(r.stdout).toContain('ошибок: 3,');
   });
   it('R10: --require-file: строки файла идут первыми, затем --require; CRLF и комментарии допустимы', () => {
     const r = run({ require: ['В = Get-Item'] }, { requireFileText: '# список\r\nА = Get-ChildItem\r\n\r\n' });
@@ -262,6 +262,6 @@ describe('runAuditCli', () => {
       [REAL, 2],
     ];
     for (const [steps, code] of cases) expect(run({ root: ROOT }, { steps }).exitCode).toBe(code);
-    expect(run({ allowOutside: ['C:\\Users\\Admin\\.gemini\\antigravity\\brain'] }).exitCode).toBe(1);
+    expect(run({ allowOutside: ['C:\\Users\\Admin\\.gemini\\antigravity\\brain'] }).exitCode).toBe(2);
   });
 });
