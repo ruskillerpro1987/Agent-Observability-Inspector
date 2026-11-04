@@ -1204,3 +1204,24 @@ AssertionError: expected '# Аудит сессии —\n\nВердикт: **Н�
    Duration  18.74s (transform 3.54s, setup 0ms, collect 15.55s, tests 29.48s, environment 49.73s, prepare 10.43s)
 ```
 
+### RUN-2416 — 2.17 verify_task
+- Время: 2026-11-04T05:06:36.105Z · длительность 0.9s
+- HEAD: `84e25cd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base ff0e610 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2416.log` (sha256 bd6de538a5a65bd6)
+
+```text
+Задача ff0e610..84e25cd · последний коммит с кодом b71f4ec · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2415 на b71f4ec: 1430 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2415 на b71f4ec: 1430 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на b71f4ec
+✔ Мутации [src/analysis/auditCli.ts]: MUT-009, MUT-010, MUT-011, MUT-012 KILLED на b71f4ec
+✔ Мутации [src/analysis/claimChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на b71f4ec
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 42
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK DONE
+```
+

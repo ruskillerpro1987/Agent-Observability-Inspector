@@ -512,6 +512,7 @@
     3. `src/analysis/auditCli.ts` и `docs/VERIFIER_GUIDE.md`: флаг `--allow-agent-home` дополнительно задаёт `config.allowedOutsideWrites = [...AGENT_HOME_WRITES]`; обновлены справка `USAGE` и руководство проверяющего.
   - Тесты: 13 тестов верификатора в `src/analysis/audit217.test.ts` (SHA-256 `3dd7f4f506ab9ea1e58cdba95e7cb0ddde0ec0872f87e8b5fdd8c36cf8cf2426` сверен); полный сьют Vitest 1430 passed, 0 failed (`artifacts/test-evidence/UNIT_RESULTS.md`, `RUN-2378`, `RUN-2415`); `npx tsc --noEmit` exit 0 (`RUN-2376`); `npm run build` exit 0 (`RUN-2377`).
   - Мутационный аудит на коммите `b71f4ec`: 12 мутаций `MUT-001`–`MUT-012` (по 4 на файл: `MUT-001`–`MUT-004` в `src/analysis/claimChecks.ts`, `MUT-005`–`MUT-008` в `src/analysis/audit.ts`, `MUT-009`–`MUT-012` в `src/analysis/auditCli.ts`) — все 12 `KILLED`, 0 `SURVIVED`.
+  - Приёмка: `node scripts/evidence.mjs --label "2.17 verify_task" -- "node scripts/verify_task.mjs --base ff0e610 --solo"` (`RUN-2416`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -571,4 +572,4 @@
 37. **Шаг 2.14**: Аудит ловит ложь в отчёте агента (`src/analysis/audit.ts`, `src/analysis/processChecks.ts`; код `e858b93`, Vitest 1382 passed (`RUN-2323`, `artifacts/test-evidence/UNIT_RESULTS.md`), 8 мутаций `MUT-001`–`MUT-008` KILLED, `verify_task` `RUN-2324` `TASK DONE`).
 38. **Шаг 2.15**: Аудит не должен падать на чтении несуществующего файла (`src-tauri/src/engine/step_decoder.rs`; код `717000e`, Vitest 1382 passed (`RUN-2352`), Rust 128 passed (`RUN-2351`), 4 мутации `MUT-001`–`MUT-003`, `MUT-005` KILLED, `verify_task` `RUN-2354` `TASK DONE`).
 39. **Шаг 2.16**: Устранение ложных нарушений на честных сессиях (`src/analysis/audit.ts`, `src/analysis/findings.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `6758eb5`, свидетельства `RUN-2371`, Vitest 1417 passed, `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2373` `TASK DONE`).
-40. **Шаг 2.17**: Ложные срабатывания аудитора на старых сессиях (`src/analysis/claimChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Реализован на коммите `b71f4ec` (`artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2415`, Vitest 1430 passed, 12 мутаций `MUT-001`–`MUT-012` KILLED).
+40. **Шаг 2.17**: Ложные срабатывания аудитора на старых сессиях (`src/analysis/claimChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `b71f4ec`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2415`, Vitest 1430 passed, 12 мутаций `MUT-001`–`MUT-012` KILLED, `verify_task` `RUN-2416` `TASK DONE`).
