@@ -1,15 +1,70 @@
 {
-  "watch_paths": ["src", "tests"],
+  "watch_paths": [
+    "src",
+    "tests",
+    "src-tauri/src",
+    "src-tauri/tests"
+  ],
   "timeout_sec": 900,
   "suites": [
     {
       "id": "UNIT",
       "file": "UNIT_RESULTS.md",
       "command": "npm test",
-      "min_tests": 1
+      "min_tests": 1,
+      "applies_to": [
+        "src/**",
+        "tests/**",
+        "package.json",
+        "package-lock.json",
+        "tsconfig.json",
+        "vite.config.ts",
+        "vitest.config.ts"
+      ]
+    },
+    {
+      "id": "RUST",
+      "file": "RUST_RESULTS.md",
+      "command": "cargo test --manifest-path src-tauri/Cargo.toml",
+      "min_tests": 1,
+      "timeout_sec": 1800,
+      "applies_to": [
+        "src-tauri/**"
+      ]
     }
   ],
   "verify": {
-    "non_code": ["artifacts/**", "docs/**", "*.md", "PROJECT_STATE.md", ".gitignore", ".gitattributes"]
+    "non_code": [
+      "artifacts/**",
+      "docs/**",
+      "*.md",
+      "PROJECT_STATE.md",
+      ".gitignore",
+      ".gitattributes"
+    ],
+    "mutation_paths": [
+      "src/**",
+      "src-tauri/src/**/*.rs"
+    ],
+    "mutation_exclude": [
+      "*.test.*",
+      "*.spec.*",
+      "*.d.ts",
+      "src-tauri/tests/**"
+    ],
+    "required_commands": [
+      {
+        "command": "cargo fmt --manifest-path src-tauri/Cargo.toml --check",
+        "applies_to": [
+          "src-tauri/**/*.rs"
+        ]
+      },
+      {
+        "command": "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings",
+        "applies_to": [
+          "src-tauri/**/*.rs"
+        ]
+      }
+    ]
   }
 }

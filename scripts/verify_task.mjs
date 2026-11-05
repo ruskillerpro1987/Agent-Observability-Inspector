@@ -23,6 +23,7 @@ import { spawnSync } from 'node:child_process';
 import {
   ROOT, RUN_LOG, EVIDENCE_DIR, loadConfig, readText, parseTestOutput, sha256, globMatch, DEFAULT_VERIFY,
 } from './_evidence_lib.mjs';
+import { runCheckRoles } from './check_roles.mjs';
 
 const argv = process.argv.slice(2);
 const opt = (n) => { const i = argv.indexOf(n); return i === -1 ? undefined : argv[i + 1]; };
@@ -31,14 +32,20 @@ const usage = (m) => {
   console.error('usage: node scripts/verify_task.mjs --base <SHA> [--head <SHA>] [--solo] [--json]');
   process.exit(2);
 };
-const gitR = (args) => spawnSync('git', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
+const GIT_BIN = process.platform === 'win32' && fs.existsSync('C:\\Program Files\\Git\\cmd\\git.exe')
+  ? 'C:\\Program Files\\Git\\cmd\\git.exe'
+  : 'git';
+const gitR = (args) => spawnSync(GIT_BIN, args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 });
 const git = (args) => { const r = gitR(args); if (r.status !== 0) usage(`git ${args.join(' ')}: ${(r.stderr || '').trim()}`); return r.stdout.trim(); };
 
 const base = opt('--base');
 const headRef = opt('--head') || 'HEAD';
 const solo = argv.includes('--solo');
 if (!base) usage('не задан --base');
-for (const ref of [base, headRef]) if (gitR(['rev-parse', '--verify', `${ref}^{commit}`]).status !== 0) usage(`неизвестный коммит: ${ref}`);
+const checkRefs = gitR(['rev-parse', `${base}^{commit}`, `${headRef}^{commit}`]);
+if (checkRefs.status !== 0) {
+  for (const ref of [base, headRef]) if (gitR(['rev-parse', '--verify', `${ref}^{commit}`]).status !== 0) usage(`неизвестный коммит: ${ref}`);
+}
 if (gitR(['merge-base', '--is-ancestor', base, headRef]).status !== 0) usage('--base не является предком --head');
 
 const config = loadConfig();
@@ -49,10 +56,14 @@ const add = (ok, title, detail = '') => checks.push({ ok, title, detail });
 const warnings = [];
 
 // ---------- коммиты задачи ----------
-const commits = git(['rev-list', '--reverse', '--topo-order', `${base}..${headRef}`]).split('\n').filter(Boolean).map((sha) => {
-  const role = git(['log', '-1', `--format=%(trailers:key=${roleTrailer},valueonly,separator=%x2C)`, sha]).split(',')[0]?.trim().toLowerCase() || null;
-  const files = git(['diff-tree', '--no-commit-id', '-r', '--name-only', '--root', sha]).split('\n').filter(Boolean);
-  return { sha, short: sha.slice(0, 7), role, files, subject: git(['log', '-1', '--format=%s', sha]) };
+const logOut = git(['log', '--reverse', '--topo-order', '--name-only', `--format=%x1e%H%x1f%s%x1f%(trailers:key=${roleTrailer},valueonly,separator=%x2C)%x1f%(trailers:key=Mutation-Exempt,valueonly,separator=%x1E)%x1f%B%x1f`, `${base}..${headRef}`]);
+const commits = logOut.split('\x1e').filter((block) => block.trim()).map((block) => {
+  const [sha, subject, rawRole, exemptTrailers, rawMsg, rawFiles] = block.split('\x1f');
+  const cleanSha = sha.trim();
+  const role = rawRole?.split(',')[0]?.trim().toLowerCase() || null;
+  const files = (rawFiles || '').split('\n').map((s) => s.trim()).filter(Boolean);
+  const exemptLines = exemptTrailers ? exemptTrailers.split('\x1e').map((s) => s.trim()).filter(Boolean) : [];
+  return { sha: cleanSha, short: cleanSha.slice(0, 7), role, files, subject: subject?.trim() || '', rawMsg: rawMsg?.trim() || '', exemptLines };
 });
 if (commits.length === 0) usage('в диапазоне BASE..HEAD нет коммитов');
 const isCode = (f) => !globMatch(f, vcfg.non_code);
@@ -122,16 +133,29 @@ const runsOn = (target, cmd) => {
   return [...runs.values()].filter((r) => match(r.head) && norm(r.command) === norm(cmd) && clean(r));
 };
 const runsOnF = (cmd) => runsOn(codeOfF, cmd);
-const suites = config.suites;
+const changedFiles = [...new Set(commits.flatMap((c) => c.files))];
+const isSuiteApplicable = (s) => !s.applies_to || changedFiles.some((f) => globMatch(f, s.applies_to));
+const applicableSuites = config.suites.filter(isSuiteApplicable);
+const suites = applicableSuites.length > 0 ? applicableSuites : config.suites;
+for (const s of config.suites) {
+  if (!suites.includes(s)) {
+    const id = s.id || s.file;
+    warnings.push(`набор ${id} не применим: файлы ${s.applies_to.join(', ')} в задаче не менялись`);
+  }
+}
 
 // ---------- 1. роли ----------
 if (solo) {
   warnings.push('режим --solo: роли не разделены, независимость не заявляется');
 } else {
-  const cr = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check_roles.mjs'), '--base', base, '--head', headRef, '--json'], { cwd: ROOT, encoding: 'utf8' });
   let parsed = null;
-  try { parsed = JSON.parse(cr.stdout); } catch { /* ниже */ }
-  if (!parsed) add(false, 'Роли (check_roles)', `check_roles не выполнился: ${(cr.stderr || cr.stdout).trim().split('\n')[0]}`);
+  try {
+    parsed = runCheckRoles(base, headRef, ROOT, true);
+  } catch (e) {
+    const cr = spawnSync(process.execPath, [path.join(ROOT, 'scripts', 'check_roles.mjs'), '--base', base, '--head', headRef, '--json'], { cwd: ROOT, encoding: 'utf8' });
+    try { parsed = JSON.parse(cr.stdout); } catch { /* ниже */ }
+  }
+  if (!parsed) add(false, 'Роли (check_roles)', 'check_roles не выполнился');
   else {
     add(parsed.ok, 'Роли (check_roles)', parsed.ok ? `ROLES OK, ${parsed.commits.length} коммитов` : parsed.violations.join('; '));
     for (const w of parsed.warnings) warnings.push(w);
@@ -198,7 +222,20 @@ for (const s of suites) {
       : cand.length ? `на ${F.short} прогоны ${cand.map((r) => `${r.id} (exit ${r.code})`).join(', ')} — ни одного зелёного с распознанным итогом`
         : `нет прогона «${s.command}» через evidence.mjs на последнем коммите с кодом ${F.short} с чистым деревом`);
 }
-const required = [...(vcfg.required_commands || []), ...(config.build_command ? [config.build_command] : [])];
+const rawRequired = [...(vcfg.required_commands || []), ...(config.build_command ? (Array.isArray(config.build_command) ? config.build_command : [config.build_command]) : [])];
+const required = [];
+for (const item of rawRequired) {
+  if (typeof item === 'string') {
+    required.push(item);
+  } else if (item && typeof item === 'object') {
+    const { command, applies_to } = item;
+    if (!applies_to || changedFiles.some((f) => globMatch(f, applies_to))) {
+      required.push(command);
+    } else {
+      warnings.push(`обязательная команда «${command}» не применима: файлы ${applies_to.join(', ')} в задаче не менялись`);
+    }
+  }
+}
 for (const cmd of [...new Set(required)]) {
   const good = runsOnF(cmd).find((r) => r.code === 0 && rawOf(r).ok);
   add(!!good, `Обязательная команда «${cmd}»`, good ? `${good.id} на ${F.short}: exit 0` : `нет успешного прогона на ${F.short}`);
@@ -230,13 +267,13 @@ const exemptMuts = new Map();
 const invalidExemptMuts = new Map();
 const invalidExemptFiles = new Map();
 for (const c of commits) {
-  const rawMsg = git(['log', '-1', '--format=%B', c.sha]).trim();
+  const rawMsg = c.rawMsg;
   const paragraphs = rawMsg ? rawMsg.split(/\n\s*\n/) : [];
   const lastParagraph = paragraphs.length > 0 ? paragraphs[paragraphs.length - 1] : '';
   const lastParaLines = lastParagraph.split(/\r?\n/).map((s) => s.trim());
   const hasAuditorInLastPara = lastParaLines.some((l) => /^Role:\s*auditor\b/i.test(l));
 
-  const lines = git(['log', '-1', '--format=%(trailers:key=Mutation-Exempt,valueonly,separator=%x1E)', c.sha]).split('\x1e').map((s) => s.trim()).filter(Boolean);
+  const lines = c.exemptLines;
   for (const l of lines) {
     const match = l.match(/^(MUT-\d+)(?:[:\s—\-]\s*(.*))?$/);
     if (match) {
@@ -261,7 +298,7 @@ for (const c of commits) {
 }
 const changedSrc = [...new Set(commits.filter((c) => solo || c.role === 'builder').flatMap((c) => c.files))]
   .filter((f) => globMatch(f, vcfg.mutation_paths) && !globMatch(f, vcfg.mutation_exclude))
-  .filter((f) => gitR(['cat-file', '-e', `${F.sha}:${f}`]).status === 0);
+  .filter((f) => fs.existsSync(path.join(ROOT, f)) || gitR(['cat-file', '-e', `${F.sha}:${f}`]).status === 0);
 for (const f of changedSrc) {
   const onF = muts.filter((m) => m.file === f && m.baseline && onCodeOfF(runs.get(m.baseline)?.head) && clean(runs.get(m.baseline)));
   const killed = onF.filter((m) => m.verdict === 'KILLED');
@@ -281,7 +318,7 @@ const headBlobCache = new Map();
 const getHeadBlob = (filePath) => {
   const normPath = filePath.replace(/\\/g, '/');
   if (headBlobCache.has(normPath)) return headBlobCache.get(normPath);
-  const r = spawnSync('git', ['rev-parse', `${headRef}:${normPath}`], { cwd: ROOT, encoding: 'utf8' });
+  const r = spawnSync(GIT_BIN, ['rev-parse', `${headRef}:${normPath}`], { cwd: ROOT, encoding: 'utf8' });
   const hash = r.status === 0 ? r.stdout.trim() : null;
   headBlobCache.set(normPath, hash);
   return hash;
@@ -300,13 +337,13 @@ for (const m of survivedInRange) {
     uncovered.push({ id: m.id, file: mFile, reason: `освобождение файла не от Auditor (${invalidExemptFiles.get(mFile)})` });
     continue;
   }
-  const headBlob = getHeadBlob(m.file);
   const candidates = muts.filter((k) =>
     k.file === m.file &&
     k.find === m.find &&
     k.replace === m.replace &&
     k.verdict === 'KILLED'
   );
+  const headBlob = candidates.length > 0 ? getHeadBlob(m.file) : null;
   const covered = candidates.some((k) => k.blob && headBlob && (k.blob === headBlob || headBlob.startsWith(k.blob)));
   if (!covered) {
     let reason = 'нет KILLED перезапуска';
@@ -357,7 +394,8 @@ const broken = [...runs.values()].filter((r) => r.rawFile && fs.existsSync(path.
 add(broken.length === 0, 'Целостность runs/*.log', broken.length ? `вывод изменён после прогона: ${broken.join(', ')}` : `проверено записей: ${runs.size}`);
 
 // ---------- 7. неизменность исторических логов ----------
-const histDiff = git(['diff', '--name-status', '--diff-filter=MDR', base, headRef, '--', 'artifacts/test-evidence/runs/']);
+const hasRunsDiff = commits.some((c) => c.files.some((f) => f.startsWith('artifacts/test-evidence/runs/')));
+const histDiff = hasRunsDiff ? git(['diff', '--name-status', '--diff-filter=MDR', base, headRef, '--', 'artifacts/test-evidence/runs/']) : '';
 const histLines = histDiff.split('\n').map((l) => l.trim()).filter(Boolean);
 const affectedRuns = [];
 for (const line of histLines) {
@@ -376,7 +414,7 @@ add(histOk, 'Неизменность исторических логов', hist
 // ---------- итог ----------
 const viaEvidence = Boolean(process.env.EVIDENCE_RUN);
 const failed = checks.filter((c) => !c.ok);
-const res = { done: failed.length === 0, viaEvidence, base, head: git(['rev-parse', '--short', headRef]), codeCommit: F.short, solo, checks, warnings };
+const res = { done: failed.length === 0, viaEvidence, base, head: commits[commits.length - 1].short, codeCommit: F.short, solo, checks, warnings };
 if (argv.includes('--json')) console.log(JSON.stringify(res, null, 2));
 else {
   console.log(`Задача ${base.slice(0, 7)}..${res.head} · последний коммит с кодом ${F.short}${solo ? ' · РОЛИ НЕ РАЗДЕЛЕНЫ' : ''}`);
