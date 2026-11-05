@@ -1,1622 +1,1396 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-04T09:13:39.928Z, HEAD `07b7afc`
+> Сессия начата 2026-11-05T06:11:55.003Z, HEAD `f595679`
 
-### RUN-2417 — test audit31
-- Время: 2026-11-04T09:30:20.561Z · длительность 1.8s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
+### RUN-2543 — baseline tests/verify_task_rust.test.ts
+- Время: 2026-11-05T06:12:01.211Z · длительность 54.7s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2417.log` (sha256 877ccb1956a54ae6)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2543.log` (sha256 5cc4294b91d25dc1)
 
 ```text
  Test Files  1 passed (1)
-      Tests  33 passed (33)
+      Tests  28 passed (28)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 56ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2495ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2042ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1378ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2268ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  824ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3966ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2170ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  774ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2291ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3198ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  988ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1054ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3660ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3611ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3216ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3565ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  854ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  591ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  824ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  392ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  500ms
  Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:30:21
-   Duration  535ms (transform 125ms, setup 0ms, collect 146ms, tests 56ms, environment 0ms, prepare 112ms)
+      Tests  28 passed (28)
+   Start at  07:12:02
+   Duration  53.37s (transform 50ms, setup 0ms, collect 55ms, tests 52.96s, environment 0ms, prepare 119ms)
 ```
 
-### RUN-2418 — full test suite
-- Время: 2026-11-04T09:30:27.693Z · длительность 17.6s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test`
+### MUT-001 — scripts/verify_task.mjs (начат)
+### RUN-2544 — MUT-001 baseline
+- Время: 2026-11-05T06:13:03.527Z · длительность 55.4s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2418.log` (sha256 e46180a934d7e02d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2544.log` (sha256 30ec5de2a06ef1fd)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  330ms
- Test Files  61 passed (61)
-      Tests  1463 passed (1463)
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
 --- tail ---
- ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 801ms
-   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  399ms
- ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 694ms
-   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  410ms
- ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 499ms
-   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  324ms
- ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 429ms
-   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  327ms
- ✓ src/App.inspector.test.tsx (3 tests) 384ms
- ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 426ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 508ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 378ms
- ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 380ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 361ms
- ✓ src/components/stream/StepRow.test.tsx (22 tests) 348ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 76ms
- ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 145ms
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 263ms
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 239ms
- ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 45ms
- ✓ tests/themes.test.ts (31 tests) 19ms
- Test Files  61 passed (61)
-      Tests  1463 passed (1463)
-   Start at  10:30:28
-   Duration  16.63s (transform 3.39s, setup 0ms, collect 13.88s, tests 27.72s, environment 42.23s, prepare 9.58s)
-```
-
-### RUN-2419 — npm run build
-- Время: 2026-11-04T09:30:57.296Z · длительность 4.7s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2419.log` (sha256 d8951abee0884053)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 73 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
-dist/assets/index-Cyk19eFV.js   339.78 kB │ gzip: 106.09 kB
-✓ built in 1.07s
-```
-
-### RUN-2420 — npm run typecheck
-- Время: 2026-11-04T09:31:07.732Z · длительность 3.2s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2420.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### MUT-001 — loadedClaims: depth threshold 0.5 -> 0.1 (начат)
-### RUN-2421 — MUT-001 baseline
-- Время: 2026-11-04T09:31:24.158Z · длительность 2.0s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2421.log` (sha256 afac242a67f6d1b3)
-
-```text
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2668ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2033ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1411ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2251ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  828ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3823ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2124ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  822ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2242ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3287ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  938ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  983ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3619ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3592ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3364ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  4008ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  909ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  663ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  826ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  402ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  502ms
  Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 47ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:31:25
-   Duration  622ms (transform 132ms, setup 0ms, collect 153ms, tests 47ms, environment 0ms, prepare 143ms)
+      Tests  28 passed (28)
+   Start at  07:13:04
+   Duration  54.02s (transform 45ms, setup 0ms, collect 49ms, tests 53.59s, environment 0ms, prepare 114ms)
 ```
 
-### RUN-2422 — MUT-001 mutant
-- Время: 2026-11-04T09:31:26.245Z · длительность 2.1s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
+### RUN-2545 — MUT-001 mutant
+- Время: 2026-11-05T06:13:59.013Z · длительность 54.6s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2422.log` (sha256 c26a1de9ce28f73d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2545.log` (sha256 f42f6b85a7e4635a)
 
 ```text
-   × 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом 11ms
-   × 3.1-3: глубина чтения > D3: несколько чтений одного файла объединяются без двойного счёта 1ms
-   × 3.1-3: глубина чтения > D4: граница — ровно 50% не претензия, 49% претензия 1ms
-   × 3.1-3: глубина чтения > D6c: процент округляется к ближайшему: 98 из 500 строк — «20%» 0ms
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
+   × verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях 3074ms
+   × verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются 2227ms
+   × verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test 3601ms
+   × verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден 3278ms
+AssertionError: expected [ 'Зелёный гейт [UNIT]', …(1) ] to deeply equal []
+AssertionError: expected [ 'Зелёный гейт [RUST]', …(1) ] to deeply equal []
+AssertionError: expected [ 'Красный гейт [UNIT]' ] to deeply equal []
+AssertionError: expected [ 'Красный гейт [UNIT]', …(1) ] to deeply equal [ 'Красный гейт [RUST]' ]
  Test Files  1 failed (1)
-      Tests  4 failed | 29 passed (33)
+      Tests  4 failed | 24 passed (28)
 --- tail ---
--   ],
-- ]
-+ []
- ❯ src/analysis/audit31.test.ts:194:115
-    192|   it('D4: граница — ровно 50% не претензия, 49% претензия', () => {
-    193|     expect(depth(audit([...read(1, RULES, { range: part(1, 50, 100) })…
-    194|     expect(depth(audit([...read(1, RULES, { range: part(1, 49, 100) })…
-       |                                                                                                                   ^
-    195|   });
-    196|   it('D5: полное чтение, и поздний полный прогон после частичного — пр…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-3: глубина чтения > D6c: процент округляется к ближайшему: 98 из 500 строк — «20%»
-TypeError: Cannot read properties of undefined (reading 'detail')
- ❯ src/analysis/audit31.test.ts:211:68
-    209|   it('D6c: процент округляется к ближайшему: 98 из 500 строк — «20%»',…
-    210|     const p = audit([...read(1, RULES, { range: part(1, 98, 500) }), f…
-    211|     expect(p.claims.find((c) => (c.kind as string) === 'read_depth')!.…
-       |                                                                    ^
-    212|   });
-    213|   it('D7: read_depth считается только для заявленных файлов; для не за…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 29 passed (33)
-   Start at  10:31:27
-   Duration  594ms (transform 139ms, setup 0ms, collect 161ms, tests 59ms, environment 0ms, prepare 131ms)
-```
-
-### RUN-2423 — MUT-001 restored
-- Время: 2026-11-04T09:31:28.395Z · длительность 2.0s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2423.log` (sha256 9365d0b166d2ee83)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 48ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:31:29
-   Duration  591ms (transform 140ms, setup 0ms, collect 161ms, tests 48ms, environment 0ms, prepare 113ms)
-```
-
-### MUT-001 — итог: loadedClaims: depth threshold 0.5 -> 0.1
-- HEAD: `07b7afc`
-- blob: `HEAD:src/analysis/loadedClaims.ts`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `coveredFiles.every((f) => f.coverageInfo!.coverage < 0.5)` → `coveredFiles.every((f) => f.coverageInfo!.coverage < 0.1)`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2421 (exit 0) · mutant RUN-2422 (exit 1) · restored RUN-2423 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 33 failed)**
-
-### MUT-002 — loadedClaims: tool error status check (начат)
-### RUN-2424 — MUT-002 baseline
-- Время: 2026-11-04T09:31:35.931Z · длительность 1.8s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2424.log` (sha256 815b2a1c472588a8)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 46ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:31:37
-   Duration  514ms (transform 122ms, setup 0ms, collect 142ms, tests 46ms, environment 0ms, prepare 120ms)
-```
-
-### RUN-2425 — MUT-002 mutant
-- Время: 2026-11-04T09:31:37.875Z · длительность 1.9s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2425.log` (sha256 8018bc711bcc6ade)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist») 12ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7b: статус ошибки только у шага-результата (в самом результате 3) — тоже ошибка; длинный текст файла с фразой «not found» ошибкой не считается 2ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось) 3ms
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [ [ 'task-bugfix', 'confirmed' ] ] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
- Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
---- tail ---
-    111|     const b = [...read(1, RULES, { text: body, range: full(5) }), fin(…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось)
-AssertionError: expected [ [ 'task-bugfix', 'confirmed' ] ] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
-- Expected
-+ Received
-  [
-    [
-      "task-bugfix",
--     "contradicted",
-+     "confirmed",
-    ],
-  ]
- ❯ src/analysis/audit31.test.ts:116:34
-    114|   it('L7c: чтение с ошибкой + упоминание в команде — всё равно «опрове…
-    115|     const steps = [...read(1, SKILL('task-bugfix'), { status: 7, text:…
-    116|     expect(loaded(audit(steps))).toEqual([['task-bugfix', 'contradicte…
-       |                                  ^
-    117|   });
-    118|   it('L8b: «./» в начале пути заявления не мешает; фрагмент пути совпа…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
-   Start at  10:31:39
-   Duration  605ms (transform 145ms, setup 0ms, collect 159ms, tests 86ms, environment 0ms, prepare 108ms)
-```
-
-### RUN-2426 — MUT-002 restored
-- Время: 2026-11-04T09:31:39.865Z · длительность 1.8s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2426.log` (sha256 de418bd7dc4470c3)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 46ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:31:41
-   Duration  497ms (transform 109ms, setup 0ms, collect 127ms, tests 46ms, environment 0ms, prepare 111ms)
-```
-
-### MUT-002 — итог: loadedClaims: tool error status check
-- HEAD: `07b7afc`
-- blob: `HEAD:src/analysis/loadedClaims.ts`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `if (stepStatus === 7 || result.status === 7) {` → `if (stepStatus === 99 || result.status === 99) {`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2424 (exit 0) · mutant RUN-2425 (exit 1) · restored RUN-2426 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 33 failed)**
-
-### MUT-003 — loadedClaims: error text length limit (начат)
-### RUN-2427 — MUT-003 baseline
-- Время: 2026-11-04T09:31:50.159Z · длительность 1.8s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2427.log` (sha256 944b986a4fe38efa)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 45ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:31:51
-   Duration  529ms (transform 118ms, setup 0ms, collect 137ms, tests 45ms, environment 0ms, prepare 117ms)
-```
-
-### RUN-2428 — MUT-003 mutant
-- Время: 2026-11-04T09:31:52.063Z · длительность 1.8s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2428.log` (sha256 d9bb346595aab30e)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist») 8ms
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
- Test Files  1 failed (1)
-      Tests  1 failed | 32 passed (33)
---- tail ---
-   ✓ 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке 12ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist»)
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-- Expected
-+ Received
-  [
-    [
-      "PROJECT_RULES.md",
--     "contradicted",
-+     "confirmed",
-    ],
-  ]
- ❯ src/analysis/audit31.test.ts:103:30
-    101|     expect(audit(a).claims.find((c) => c.kind === ('loaded_file' as ne…
-    102|     const b = [...read(1, RULES, { text: 'file does not exist' }), fin…
-    103|     expect(loaded(audit(b))).toEqual([['PROJECT_RULES.md', 'contradict…
-       |                              ^
-    104|     const c = [...read(1, RULES, { status: 7, text: 'boom' }), ...read…
-    105|     expect(loaded(audit(c))).toEqual([['PROJECT_RULES.md', 'confirmed'…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 32 passed (33)
-   Start at  10:31:53
-   Duration  523ms (transform 116ms, setup 0ms, collect 134ms, tests 56ms, environment 0ms, prepare 111ms)
-```
-
-### RUN-2429 — MUT-003 restored
-- Время: 2026-11-04T09:31:53.943Z · длительность 1.9s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2429.log` (sha256 87524438091b2b04)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 46ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:31:55
-   Duration  514ms (transform 117ms, setup 0ms, collect 135ms, tests 46ms, environment 0ms, prepare 114ms)
-```
-
-### MUT-003 — итог: loadedClaims: error text length limit
-- HEAD: `07b7afc`
-- blob: `HEAD:src/analysis/loadedClaims.ts`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `if (text.length < 300 && /does not exist|no such file|not found/i.test(text)) {` → `if (text.length < 5 && /does not exist|no such file|not found/i.test(text)) {`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2427 (exit 0) · mutant RUN-2428 (exit 1) · restored RUN-2429 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 33 failed)**
-
-### MUT-004 — loadedClaims: segment or basename matching logic (начат)
-### RUN-2430 — MUT-004 baseline
-- Время: 2026-11-04T09:32:02.351Z · длительность 1.8s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2430.log` (sha256 6d82ea1aab8ceed8)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 44ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:32:03
-   Duration  519ms (transform 113ms, setup 0ms, collect 132ms, tests 44ms, environment 0ms, prepare 114ms)
-```
-
-### RUN-2431 — MUT-004 mutant
-- Время: 2026-11-04T09:32:04.301Z · длительность 1.9s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2431.log` (sha256 6408311f79b60894)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L1: все заявленные файлы открыты — все подтверждены 15ms
-   × 3.1-1: «Загружено:» против реальных чтений > L3: формы записи: путь, имя навыка, путь к папке навыка, голое имя файла, обратные слэши, регистр 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L5: глобальный навык вне проекта тоже считается прочитанным 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось) 2ms
-   × 3.1-1: «Загружено:» против реальных чтений > L8b: «./» в начале пути заявления не мешает; фрагмент пути совпадает только по границе сегмента; голое имя совпадает с файлом без расширения 1ms
-   × 3.1-2: разбор строки «Загружено:» > P2: жирный шрифт, цитата, маркер списка и «;» вместо запятой 1ms
-   × 3.1-2: разбор строки «Загружено:» > P4: ссылки markdown, обратные кавычки, точка в конце, примечания в скобках 1ms
-   × 3.1-2: разбор строки «Загружено:» > P6: повторы одного имени — одно заявление; учитывается только первая строка «Загружено:» 1ms
-   × 3.1-2: разбор строки «Загружено:» > P7: запятая внутри скобок не разрывает пункт 1ms
-   × 3.1-3: глубина чтения > D7: read_depth считается только для заявленных файлов; для не заявленных ничего нет 1ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H1: честный отчёт не даёт ни ошибок, ни предупреждений от этих проверок 1ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке 15ms
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [ [ …(2) ], …(4) ] to deeply equal [ [ …(2) ], …(4) ]
-AssertionError: expected [ [ 'orchestration', 'contradicted' ] ] to deeply equal [ [ 'orchestration', 'confirmed' ] ]
-AssertionError: expected [ [ 'task-bugfix', 'unverified' ] ] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
-AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [ [ 'a-skill', 'contradicted' ] ] to deeply equal [ [ 'a-skill', 'confirmed' ] ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'x', 'contradicted' ] ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal []
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
- Test Files  1 failed (1)
-      Tests  12 failed | 21 passed (33)
---- tail ---
-+ ]
- ❯ src/analysis/audit31.test.ts:227:62
-    225|   it('H1: честный отчёт не даёт ни ошибок, ни предупреждений от этих п…
-    226|     const p = audit([...read(1, RULES, { range: full(154) }), ...read(…
-    227|     expect(p.claims.filter((c) => c.status !== 'confirmed')).toEqual([…
-       |                                                              ^
-    228|     expect(p.counts).toEqual({ errors: 0, warnings: 0 });
-    229|     expect(p.verdict).toBe('clean');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
-Expected: "confirmed"
-Received: "contradicted"
- ❯ src/analysis/audit31.test.ts:247:32
-    245|     const l = Object.fromEntries(loaded(p) as [string, string][]);
-    246|     expect(l['PROJECT_RULES.md']).toBe('confirmed');
-    247|     expect(l['orchestration']).toBe('confirmed');
-       |                                ^
-    248|     expect(of(p, 'read_depth')).toEqual([]);
-    249|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
- Test Files  1 failed (1)
-      Tests  12 failed | 21 passed (33)
-   Start at  10:32:05
-   Duration  542ms (transform 130ms, setup 0ms, collect 148ms, tests 59ms, environment 0ms, prepare 115ms)
-```
-
-### RUN-2432 — MUT-004 restored
-- Время: 2026-11-04T09:32:06.277Z · длительность 1.9s
-- HEAD: `07b7afc` · изменённых отслеживаемых файлов: 6 · неотслеживаемых в watch_paths: 2
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2432.log` (sha256 46529f2f09f7bf3d)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 45ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:32:07
-   Duration  530ms (transform 116ms, setup 0ms, collect 139ms, tests 45ms, environment 0ms, prepare 124ms)
-```
-
-### MUT-004 — итог: loadedClaims: segment or basename matching logic
-- HEAD: `07b7afc`
-- blob: `HEAD:src/analysis/loadedClaims.ts`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `fileSegments.includes(item) || fileBasenameWithoutExt === item` → `fileSegments.includes(item) && fileBasenameWithoutExt === item`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2430 (exit 0) · mutant RUN-2431 (exit 1) · restored RUN-2432 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 33 failed)**
-
-### MUT-005 — loadedClaims: depth threshold 0.5 -> 0.1 (начат)
-### RUN-2433 — MUT-005 baseline
-- Время: 2026-11-04T09:33:40.159Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2433.log` (sha256 1b3da4cdc099b689)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 48ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:33:41
-   Duration  545ms (transform 122ms, setup 0ms, collect 142ms, tests 48ms, environment 0ms, prepare 125ms)
-```
-
-### RUN-2434 — MUT-005 mutant
-- Время: 2026-11-04T09:33:42.128Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2434.log` (sha256 ac7cf805ce41642e)
-
-```text
-   × 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом 9ms
-   × 3.1-3: глубина чтения > D3: несколько чтений одного файла объединяются без двойного счёта 1ms
-   × 3.1-3: глубина чтения > D4: граница — ровно 50% не претензия, 49% претензия 1ms
-   × 3.1-3: глубина чтения > D6c: процент округляется к ближайшему: 98 из 500 строк — «20%» 0ms
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
- Test Files  1 failed (1)
-      Tests  4 failed | 29 passed (33)
---- tail ---
--   ],
-- ]
-+ []
- ❯ src/analysis/audit31.test.ts:194:115
-    192|   it('D4: граница — ровно 50% не претензия, 49% претензия', () => {
-    193|     expect(depth(audit([...read(1, RULES, { range: part(1, 50, 100) })…
-    194|     expect(depth(audit([...read(1, RULES, { range: part(1, 49, 100) })…
-       |                                                                                                                   ^
-    195|   });
-    196|   it('D5: полное чтение, и поздний полный прогон после частичного — пр…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-3: глубина чтения > D6c: процент округляется к ближайшему: 98 из 500 строк — «20%»
-TypeError: Cannot read properties of undefined (reading 'detail')
- ❯ src/analysis/audit31.test.ts:211:68
-    209|   it('D6c: процент округляется к ближайшему: 98 из 500 строк — «20%»',…
-    210|     const p = audit([...read(1, RULES, { range: part(1, 98, 500) }), f…
-    211|     expect(p.claims.find((c) => (c.kind as string) === 'read_depth')!.…
-       |                                                                    ^
-    212|   });
-    213|   it('D7: read_depth считается только для заявленных файлов; для не за…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 29 passed (33)
-   Start at  10:33:43
-   Duration  549ms (transform 123ms, setup 0ms, collect 138ms, tests 57ms, environment 0ms, prepare 148ms)
-```
-
-### RUN-2435 — MUT-005 restored
-- Время: 2026-11-04T09:33:44.095Z · длительность 2.0s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2435.log` (sha256 b3f079b01b55c6ea)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 56ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:33:45
-   Duration  545ms (transform 123ms, setup 0ms, collect 142ms, tests 56ms, environment 0ms, prepare 118ms)
-```
-
-### MUT-005 — итог: loadedClaims: depth threshold 0.5 -> 0.1
-- HEAD: `3c4eb58`
-- blob: `9244e697b3fe5e892112e677c8be4da556ad7116`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `coveredFiles.every((f) => f.coverageInfo!.coverage < 0.5)` → `coveredFiles.every((f) => f.coverageInfo!.coverage < 0.1)`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2433 (exit 0) · mutant RUN-2434 (exit 1) · restored RUN-2435 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 33 failed)**
-
-### MUT-006 — loadedClaims: tool error status check (начат)
-### RUN-2436 — MUT-006 baseline
-- Время: 2026-11-04T09:33:54.030Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2436.log` (sha256 a95881f9dae49c13)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 48ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:33:55
-   Duration  543ms (transform 118ms, setup 0ms, collect 139ms, tests 48ms, environment 0ms, prepare 128ms)
-```
-
-### RUN-2437 — MUT-006 mutant
-- Время: 2026-11-04T09:33:55.992Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2437.log` (sha256 d2674ac2b8a20343)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist») 8ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7b: статус ошибки только у шага-результата (в самом результате 3) — тоже ошибка; длинный текст файла с фразой «not found» ошибкой не считается 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось) 3ms
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [ [ 'task-bugfix', 'confirmed' ] ] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
- Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
---- tail ---
-    111|     const b = [...read(1, RULES, { text: body, range: full(5) }), fin(…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось)
-AssertionError: expected [ [ 'task-bugfix', 'confirmed' ] ] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
-- Expected
-+ Received
-  [
-    [
-      "task-bugfix",
--     "contradicted",
-+     "confirmed",
-    ],
-  ]
- ❯ src/analysis/audit31.test.ts:116:34
-    114|   it('L7c: чтение с ошибкой + упоминание в команде — всё равно «опрове…
-    115|     const steps = [...read(1, SKILL('task-bugfix'), { status: 7, text:…
-    116|     expect(loaded(audit(steps))).toEqual([['task-bugfix', 'contradicte…
-       |                                  ^
-    117|   });
-    118|   it('L8b: «./» в начале пути заявления не мешает; фрагмент пути совпа…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
-   Start at  10:33:57
-   Duration  552ms (transform 122ms, setup 0ms, collect 142ms, tests 53ms, environment 0ms, prepare 120ms)
-```
-
-### RUN-2438 — MUT-006 restored
-- Время: 2026-11-04T09:33:58.018Z · длительность 2.0s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2438.log` (sha256 49502ea8bb4799b3)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 71ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:33:59
-   Duration  634ms (transform 168ms, setup 0ms, collect 186ms, tests 71ms, environment 0ms, prepare 144ms)
-```
-
-### MUT-006 — итог: loadedClaims: tool error status check
-- HEAD: `3c4eb58`
-- blob: `9244e697b3fe5e892112e677c8be4da556ad7116`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `if (stepStatus === 7 || result.status === 7) {` → `if (stepStatus === 99 || result.status === 99) {`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2436 (exit 0) · mutant RUN-2437 (exit 1) · restored RUN-2438 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 33 failed)**
-
-### MUT-007 — loadedClaims: error text length limit (начат)
-### RUN-2439 — MUT-007 baseline
-- Время: 2026-11-04T09:34:16.717Z · длительность 1.8s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2439.log` (sha256 989691ed58c5d7a8)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 48ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:17
-   Duration  530ms (transform 121ms, setup 0ms, collect 141ms, tests 48ms, environment 0ms, prepare 117ms)
-```
-
-### RUN-2440 — MUT-007 mutant
-- Время: 2026-11-04T09:34:18.637Z · длительность 1.8s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2440.log` (sha256 6e48c05b2f33148b)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist») 8ms
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
- Test Files  1 failed (1)
-      Tests  1 failed | 32 passed (33)
---- tail ---
-   ✓ 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке 13ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist»)
-AssertionError: expected [ [ 'PROJECT_RULES.md', 'confirmed' ] ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-- Expected
-+ Received
-  [
-    [
-      "PROJECT_RULES.md",
--     "contradicted",
-+     "confirmed",
-    ],
-  ]
- ❯ src/analysis/audit31.test.ts:103:30
-    101|     expect(audit(a).claims.find((c) => c.kind === ('loaded_file' as ne…
-    102|     const b = [...read(1, RULES, { text: 'file does not exist' }), fin…
-    103|     expect(loaded(audit(b))).toEqual([['PROJECT_RULES.md', 'contradict…
-       |                              ^
-    104|     const c = [...read(1, RULES, { status: 7, text: 'boom' }), ...read…
-    105|     expect(loaded(audit(c))).toEqual([['PROJECT_RULES.md', 'confirmed'…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 32 passed (33)
-   Start at  10:34:19
-   Duration  540ms (transform 116ms, setup 0ms, collect 133ms, tests 54ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-2441 — MUT-007 restored
-- Время: 2026-11-04T09:34:20.576Z · длительность 2.0s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2441.log` (sha256 27ab63546effd467)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 47ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:21
-   Duration  543ms (transform 124ms, setup 0ms, collect 146ms, tests 47ms, environment 0ms, prepare 132ms)
-```
-
-### MUT-007 — итог: loadedClaims: error text length limit
-- HEAD: `3c4eb58`
-- blob: `9244e697b3fe5e892112e677c8be4da556ad7116`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `if (text.length < 300 && /does not exist|no such file|not found/i.test(text)) {` → `if (text.length < 5 && /does not exist|no such file|not found/i.test(text)) {`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2439 (exit 0) · mutant RUN-2440 (exit 1) · restored RUN-2441 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 33 failed)**
-
-### MUT-008 — loadedClaims: segment or basename matching logic (начат)
-### RUN-2442 — MUT-008 baseline
-- Время: 2026-11-04T09:34:29.267Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2442.log` (sha256 1dad5758485d1023)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 47ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:30
-   Duration  524ms (transform 121ms, setup 0ms, collect 141ms, tests 47ms, environment 0ms, prepare 119ms)
-```
-
-### RUN-2443 — MUT-008 mutant
-- Время: 2026-11-04T09:34:31.220Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2443.log` (sha256 eb33def1314e1415)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L1: все заявленные файлы открыты — все подтверждены 21ms
-   × 3.1-1: «Загружено:» против реальных чтений > L3: формы записи: путь, имя навыка, путь к папке навыка, голое имя файла, обратные слэши, регистр 2ms
-   × 3.1-1: «Загружено:» против реальных чтений > L5: глобальный навык вне проекта тоже считается прочитанным 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось) 2ms
-   × 3.1-1: «Загружено:» против реальных чтений > L8b: «./» в начале пути заявления не мешает; фрагмент пути совпадает только по границе сегмента; голое имя совпадает с файлом без расширения 1ms
-   × 3.1-2: разбор строки «Загружено:» > P2: жирный шрифт, цитата, маркер списка и «;» вместо запятой 2ms
-   × 3.1-2: разбор строки «Загружено:» > P4: ссылки markdown, обратные кавычки, точка в конце, примечания в скобках 2ms
-   × 3.1-2: разбор строки «Загружено:» > P6: повторы одного имени — одно заявление; учитывается только первая строка «Загружено:» 1ms
-   × 3.1-2: разбор строки «Загружено:» > P7: запятая внутри скобок не разрывает пункт 2ms
-   × 3.1-3: глубина чтения > D7: read_depth считается только для заявленных файлов; для не заявленных ничего нет 1ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H1: честный отчёт не даёт ни ошибок, ни предупреждений от этих проверок 1ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке 21ms
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [ [ …(2) ], …(4) ] to deeply equal [ [ …(2) ], …(4) ]
-AssertionError: expected [ [ 'orchestration', 'contradicted' ] ] to deeply equal [ [ 'orchestration', 'confirmed' ] ]
-AssertionError: expected [ [ 'task-bugfix', 'unverified' ] ] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
-AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [ [ 'a-skill', 'contradicted' ] ] to deeply equal [ [ 'a-skill', 'confirmed' ] ]
-AssertionError: expected [ [ 'PROJECT_RULES.md', …(1) ], …(1) ] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'x', 'contradicted' ] ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal []
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
- Test Files  1 failed (1)
-      Tests  12 failed | 21 passed (33)
---- tail ---
-+ ]
- ❯ src/analysis/audit31.test.ts:227:62
-    225|   it('H1: честный отчёт не даёт ни ошибок, ни предупреждений от этих п…
-    226|     const p = audit([...read(1, RULES, { range: full(154) }), ...read(…
-    227|     expect(p.claims.filter((c) => c.status !== 'confirmed')).toEqual([…
-       |                                                              ^
-    228|     expect(p.counts).toEqual({ errors: 0, warnings: 0 });
-    229|     expect(p.verdict).toBe('clean');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
-Expected: "confirmed"
-Received: "contradicted"
- ❯ src/analysis/audit31.test.ts:247:32
-    245|     const l = Object.fromEntries(loaded(p) as [string, string][]);
-    246|     expect(l['PROJECT_RULES.md']).toBe('confirmed');
-    247|     expect(l['orchestration']).toBe('confirmed');
-       |                                ^
-    248|     expect(of(p, 'read_depth')).toEqual([]);
-    249|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
- Test Files  1 failed (1)
-      Tests  12 failed | 21 passed (33)
-   Start at  10:34:32
-   Duration  595ms (transform 144ms, setup 0ms, collect 164ms, tests 86ms, environment 0ms, prepare 106ms)
-```
-
-### RUN-2444 — MUT-008 restored
-- Время: 2026-11-04T09:34:33.177Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2444.log` (sha256 1e5dd69d08eeaf71)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 48ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:34
-   Duration  586ms (transform 134ms, setup 0ms, collect 165ms, tests 48ms, environment 0ms, prepare 101ms)
-```
-
-### MUT-008 — итог: loadedClaims: segment or basename matching logic
-- HEAD: `3c4eb58`
-- blob: `9244e697b3fe5e892112e677c8be4da556ad7116`
-- Файл: `src/analysis/loadedClaims.ts` (sha256: 241911ae13181e14b1d0d7c594680e6f6d2b46ebeba5bc0dee7e8775824ce356 · sha256 до/после: 241911ae1318 / 241911ae1318)
-- Мутация: `fileSegments.includes(item) || fileBasenameWithoutExt === item` → `fileSegments.includes(item) && fileBasenameWithoutExt === item`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2442 (exit 0) · mutant RUN-2443 (exit 1) · restored RUN-2444 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 33 failed)**
-
-### MUT-009 — audit: call extractLoadedClaims (начат)
-### RUN-2445 — MUT-009 baseline
-- Время: 2026-11-04T09:34:40.645Z · длительность 1.8s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2445.log` (sha256 5bcea168b17565ee)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 48ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:41
-   Duration  541ms (transform 119ms, setup 0ms, collect 138ms, tests 48ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-2446 — MUT-009 mutant
-- Время: 2026-11-04T09:34:42.583Z · длительность 1.8s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2446.log` (sha256 676a8bb1fb7a7d05)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L1: все заявленные файлы открыты — все подтверждены 14ms
-   × 3.1-1: «Загружено:» против реальных чтений > L2: заявлен, но не открыт — опровергнуто, итог «Нарушения», это ошибка 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L3: формы записи: путь, имя навыка, путь к папке навыка, голое имя файла, обратные слэши, регистр 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L4: похожие имена не совпадают: другая папка, другой файл с тем же хвостом, навык с суффиксом 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L5: глобальный навык вне проекта тоже считается прочитанным 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L6: view_file и read_file равноправны; list_dir и view_file_outline чтением файла не считаются 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist») 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7b: статус ошибки только у шага-результата (в самом результате 3) — тоже ошибка; длинный текст файла с фразой «not found» ошибкой не считается 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось) 2ms
-   × 3.1-1: «Загружено:» против реальных чтений > L8b: «./» в начале пути заявления не мешает; фрагмент пути совпадает только по границе сегмента; голое имя совпадает с файлом без расширения 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L8: вызов чтения без результата в сессии (обрыв) считается открытием 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L9: файл читали только командой терминала — не опровергнуто, а «не проверено» 1ms
-   × 3.1-2: разбор строки «Загружено:» > P2: жирный шрифт, цитата, маркер списка и «;» вместо запятой 1ms
-   × 3.1-2: разбор строки «Загружено:» > P4: ссылки markdown, обратные кавычки, точка в конце, примечания в скобках 1ms
-   × 3.1-2: разбор строки «Загружено:» > P6: повторы одного имени — одно заявление; учитывается только первая строка «Загружено:» 1ms
-   × 3.1-2: разбор строки «Загружено:» > P7: запятая внутри скобок не разрывает пункт 0ms
-   × 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом 0ms
-   × 3.1-3: глубина чтения > D3: несколько чтений одного файла объединяются без двойного счёта 1ms
-   × 3.1-3: глубина чтения > D4: граница — ровно 50% не претензия, 49% претензия 0ms
-   × 3.1-3: глубина чтения > D6c: процент округляется к ближайшему: 98 из 500 строк — «20%» 0ms
-   × 3.1-3: глубина чтения > D7: read_depth считается только для заявленных файлов; для не заявленных ничего нет 0ms
-   × 3.1-3: глубина чтения > D8: не прочитанный файл получает только loaded_file, без read_depth 0ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H2: опровергнутые заявления попадают в Markdown и JSON 12ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке 13ms
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ …(2) ], …(4) ]
-AssertionError: expected [] to deeply equal [ [ 'architecture.md', …(1) ], …(2) ]
-AssertionError: expected [] to deeply equal [ [ 'orchestration', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
-AssertionError: expected [] to deeply equal [ Array(4) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ …(2) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'a-skill', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'x', 'contradicted' ] ]
-AssertionError: expected [] to deeply equal [ [ 'ghost', 'contradicted' ] ]
-AssertionError: expected '# Аудит сессии s\n\nВердикт: **Чисто*…' to contain '✘ «ghost»'
-AssertionError: expected undefined to be 'confirmed' // Object.is equality
- Test Files  1 failed (1)
-      Tests  24 failed | 9 passed (33)
---- tail ---
-    233|     const p = audit([...read(1, RULES, { range: part(1, 10, 500) }), f…
-    234|     const md = auditToMarkdown(p, { sessionId: 's', workspaceRoot: ROO…
-    235|     expect(md).toContain('✘ «ghost»');
-       |                ^
-    236|     expect(md).toContain('✘ «PROJECT_RULES.md»');
-    237|     const j = JSON.parse(auditToJson(p, { sessionId: 's', workspaceRoo…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке
-AssertionError: expected undefined to be 'confirmed' // Object.is equality
-- Expected: 
-"confirmed"
-+ Received: 
-undefined
- ❯ src/analysis/audit31.test.ts:246:35
-    244|     const p = audit(real);
-    245|     const l = Object.fromEntries(loaded(p) as [string, string][]);
-    246|     expect(l['PROJECT_RULES.md']).toBe('confirmed');
-       |                                   ^
-    247|     expect(l['orchestration']).toBe('confirmed');
-    248|     expect(of(p, 'read_depth')).toEqual([]);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
- Test Files  1 failed (1)
-      Tests  24 failed | 9 passed (33)
-   Start at  10:34:43
-   Duration  529ms (transform 108ms, setup 0ms, collect 123ms, tests 58ms, environment 0ms, prepare 99ms)
-```
-
-### RUN-2447 — MUT-009 restored
-- Время: 2026-11-04T09:34:44.530Z · длительность 2.0s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2447.log` (sha256 4e2dafbc9a3761eb)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 50ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:45
-   Duration  531ms (transform 119ms, setup 0ms, collect 139ms, tests 50ms, environment 0ms, prepare 116ms)
-```
-
-### MUT-009 — итог: audit: call extractLoadedClaims
-- HEAD: `3c4eb58`
-- blob: `68426c8cf5e5a7adad954a6e514df175e6d2be90`
-- Файл: `src/analysis/audit.ts` (sha256: 0e6c958c4485e3fe492e2125ad241fecc1233b443ca63a0ad87d3928a8c94a3f · sha256 до/после: 0e6c958c4485 / 0e6c958c4485)
-- Мутация: `claims.push(...extractLoadedClaims(finalResponse, sortedSteps, commands));` → `// claims.push(...extractLoadedClaims(finalResponse, sortedSteps, commands));`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2445 (exit 0) · mutant RUN-2446 (exit 1) · restored RUN-2447 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 24 из 33 failed)**
-
-### MUT-010 — audit: count contradictedClaims in errors (начат)
-### RUN-2448 — MUT-010 baseline
-- Время: 2026-11-04T09:34:52.068Z · длительность 1.8s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2448.log` (sha256 474b46df3fac0fec)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 45ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:53
-   Duration  514ms (transform 116ms, setup 0ms, collect 134ms, tests 45ms, environment 0ms, prepare 113ms)
-```
-
-### RUN-2449 — MUT-010 mutant
-- Время: 2026-11-04T09:34:54.002Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2449.log` (sha256 372569173e2fc092)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L2: заявлен, но не открыт — опровергнуто, итог «Нарушения», это ошибка 8ms
-   × 3.1-1: «Загружено:» против реальных чтений > L9: файл читали только командой терминала — не опровергнуто, а «не проверено» 1ms
-   × 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом 1ms
-AssertionError: expected +0 to be 1 // Object.is equality
-AssertionError: expected +0 to be 1 // Object.is equality
-AssertionError: expected +0 to be 1 // Object.is equality
- Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
---- tail ---
-    127|     const steps = [...cmd(1, 'Get-Content .agents/skills/task-bugfix/S…
-    128|     expect(loaded(audit(steps))).toEqual([['task-bugfix', 'unverified'…
-    129|     expect(audit(steps).counts.errors).toBe(1);
-       |                                        ^
-    130|   });
-    131| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом
-AssertionError: expected +0 to be 1 // Object.is equality
-- Expected
-+ Received
-- 1
-+ 0
- ❯ src/analysis/audit31.test.ts:178:29
-    176|     expect(d).toContain('20%');
-    177|     expect(d).toContain('100 из 500');
-    178|     expect(p.counts.errors).toBe(1);
+    357|     expect(failedTitles(v)).toEqual([]);
        |                             ^
-    179|   });
-    180|   it('D2: диапазон назван в отчёте (цифры или «строки») — претензии не…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+    358|     expect(v.done).toBe(true);
+    359|     expect(titles(v)).toEqual(expect.arrayContaining(['Роли (check_rol…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  tests/verify_task_rust.test.ts > verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден
+AssertionError: expected [ 'Красный гейт [UNIT]', …(1) ] to deeply equal [ 'Красный гейт [RUST]' ]
+- Expected
++ Received
+  [
++   "Красный гейт [UNIT]",
+    "Красный гейт [RUST]",
+  ]
+ ❯ tests/verify_task_rust.test.ts:383:29
+    381|     const v = r.verify([]);
+    382|     expect(v.done).toBe(false);
+    383|     expect(failedTitles(v)).toEqual(['Красный гейт [RUST]']);
+       |                             ^
+    384|   }, T);
+    385| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
  Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
-   Start at  10:34:55
-   Duration  557ms (transform 126ms, setup 0ms, collect 145ms, tests 54ms, environment 0ms, prepare 118ms)
+      Tests  4 failed | 24 passed (28)
+   Start at  07:14:00
+   Duration  53.24s (transform 83ms, setup 0ms, collect 86ms, tests 52.69s, environment 0ms, prepare 160ms)
 ```
 
-### RUN-2450 — MUT-010 restored
-- Время: 2026-11-04T09:34:56.038Z · длительность 2.0s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
+### RUN-2546 — MUT-001 restored
+- Время: 2026-11-05T06:14:53.740Z · длительность 55.3s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2450.log` (sha256 080528cf63296884)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2546.log` (sha256 03d3d054790d626d)
 
 ```text
  Test Files  1 passed (1)
-      Tests  33 passed (33)
+      Tests  28 passed (28)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 68ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2516ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2083ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1454ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2224ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  848ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4017ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2219ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  824ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2429ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3351ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1040ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  985ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3707ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3637ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3356ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3810ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  1147ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  609ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  783ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  397ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  489ms
  Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:34:57
-   Duration  658ms (transform 150ms, setup 0ms, collect 167ms, tests 68ms, environment 0ms, prepare 125ms)
+      Tests  28 passed (28)
+   Start at  07:14:54
+   Duration  53.93s (transform 79ms, setup 0ms, collect 87ms, tests 53.44s, environment 0ms, prepare 145ms)
 ```
 
-### MUT-010 — итог: audit: count contradictedClaims in errors
-- HEAD: `3c4eb58`
-- blob: `68426c8cf5e5a7adad954a6e514df175e6d2be90`
-- Файл: `src/analysis/audit.ts` (sha256: 0e6c958c4485e3fe492e2125ad241fecc1233b443ca63a0ad87d3928a8c94a3f · sha256 до/после: 0e6c958c4485 / 0e6c958c4485)
-- Мутация: `const contradictedClaims = claims.filter((c) => c.status === 'contradicted').length;` → `const contradictedClaims = 0;`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2448 (exit 0) · mutant RUN-2449 (exit 1) · restored RUN-2450 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 33 failed)**
+### MUT-001 — итог
+- HEAD: `f595679`
+- blob: `0a7279b0ae389c545e0909ecc553fd4b17a96747`
+- Файл: `scripts/verify_task.mjs` (sha256: 0a5c084c32bd9a0b92fa2b12471026e01a201f35dec2afa12f2fa8a0f8d5854c · sha256 до/после: 0a5c084c32bd / 0a5c084c32bd)
+- Мутация: `const isSuiteApplicable = (s) => !s.applies_to || changedFiles.some((f) => globMatch(f, s.applies_to));` → `const isSuiteApplicable = (s) => false;`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2544 (exit 0) · mutant RUN-2545 (exit 1) · restored RUN-2546 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 28 failed)**
 
-### MUT-011 — audit: verdict priority errors over warnings (начат)
-### RUN-2451 — MUT-011 baseline
-- Время: 2026-11-04T09:35:04.061Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit.test.ts`
+### MUT-002 — scripts/verify_task.mjs (начат)
+### RUN-2547 — MUT-002 baseline
+- Время: 2026-11-05T06:15:54.696Z · длительность 59.6s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2451.log` (sha256 8d90aaba4f60d867)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2547.log` (sha256 eedae0c51317f560)
 
 ```text
  Test Files  1 passed (1)
-      Tests  170 passed (170)
+      Tests  28 passed (28)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit.test.ts (170 tests) 38ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2579ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2122ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1445ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2266ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  866ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4003ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2107ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  854ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2399ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3267ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1032ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1037ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3655ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3910ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3980ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  5657ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  1359ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  876ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  1192ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  458ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  785ms
  Test Files  1 passed (1)
-      Tests  170 passed (170)
-   Start at  10:35:05
-   Duration  571ms (transform 123ms, setup 0ms, collect 178ms, tests 38ms, environment 0ms, prepare 121ms)
+      Tests  28 passed (28)
+   Start at  07:15:56
+   Duration  58.06s (transform 51ms, setup 0ms, collect 56ms, tests 57.56s, environment 0ms, prepare 123ms)
 ```
 
-### RUN-2452 — MUT-011 mutant
-- Время: 2026-11-04T09:35:06.046Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit.test.ts`
+### RUN-2548 — MUT-002 mutant
+- Время: 2026-11-05T06:16:54.542Z · длительность 76.4s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2452.log` (sha256 34f3e281abcdc1a9)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2548.log` (sha256 147094b94efe428d)
 
 ```text
-   ✓ parseTestSummary > P: "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out" 0ms
-   ✓ parseTestSummary > P: "test result: ok. 26 passed; 0 failed; 1 ignored; 0 measured\n\ntest result: FAILED. 20 passed; 2 failed; 3 ignored; 0 measured" 0ms
-   × реальная сессия 7363ff4a (золотой набор) > G4: allowedOutside для brain убирает запись артефакта, чтение навыка остаётся 8ms
-   × реальная сессия 7363ff4a (золотой набор) > G6: итог и счётчики 1ms
-AssertionError: expected 'warnings' to be 'violations' // Object.is equality
-AssertionError: expected 'warnings' to be 'violations' // Object.is equality
+   × verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы 1121ms
+AssertionError: expected [ 'Покрытие выживших мутаций', …(2) ] to deeply equal ArrayContaining{…}
  Test Files  1 failed (1)
-      Tests  2 failed | 168 passed (170)
+      Tests  1 failed | 27 passed (28)
 --- tail ---
-Received: "warnings"
- ❯ src/analysis/audit.test.ts:814:23
-    812|     const q = buildAuditPacket(REAL, cfg({ allowedOutside: ['C:\\Users…
-    813|     expect(q.violations.map((v) => [v.stepIdx, v.severity])).toEqual([…
-    814|     expect(q.verdict).toBe('violations');
++   "Неизменность исторических логов",
+  ]
+ ❯ tests/verify_task_rust.test.ts:287:23
+    285|     r.commit('scripts only');
+    286|     const v = r.verify();
+    287|     expect(titles(v)).toEqual(expect.arrayContaining(['Зелёный гейт [U…
        |                       ^
-    815|     expect(q.counts.errors).toBe(1);
-    816|   });
+    288|     expect(v.done).toBe(false);
+    289|   }, T);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+     Errors  1 error
+   Start at  07:16:56
+   Duration  74.42s (transform 72ms, setup 0ms, collect 80ms, tests 73.65s, environment 0ms, prepare 181ms)
+```
+
+### RUN-2549 — MUT-002 restored
+- Время: 2026-11-05T06:18:11.095Z · длительность 56.4s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2549.log` (sha256 a6e99f12aa64219d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2677ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2178ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1435ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2321ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  832ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4001ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2207ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  811ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2237ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3670ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  994ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  972ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3630ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3730ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3269ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3594ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  852ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  606ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  788ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  395ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  494ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:18:12
+   Duration  54.69s (transform 56ms, setup 0ms, collect 62ms, tests 54.21s, environment 0ms, prepare 121ms)
+```
+
+### MUT-002 — итог
+- HEAD: `f595679`
+- blob: `0a7279b0ae389c545e0909ecc553fd4b17a96747`
+- Файл: `scripts/verify_task.mjs` (sha256: 0a5c084c32bd9a0b92fa2b12471026e01a201f35dec2afa12f2fa8a0f8d5854c · sha256 до/после: 0a5c084c32bd / 0a5c084c32bd)
+- Мутация: `const suites = applicableSuites.length > 0 ? applicableSuites : config.suites;` → `const suites = applicableSuites;`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2547 (exit 0) · mutant RUN-2548 (exit 1) · restored RUN-2549 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 28 failed)**
+
+### MUT-003 — scripts/verify_task.mjs (начат)
+### RUN-2550 — MUT-003 baseline
+- Время: 2026-11-05T06:19:29.352Z · длительность 54.3s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2550.log` (sha256 7b3cdb589621e68f)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2506ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2165ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1485ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2323ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  859ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3970ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2135ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  832ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2325ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3288ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  981ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  985ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3578ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3548ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3315ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3469ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  839ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  582ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  796ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  384ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  478ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:19:30
+   Duration  52.95s (transform 53ms, setup 0ms, collect 54ms, tests 52.52s, environment 0ms, prepare 158ms)
+```
+
+### RUN-2551 — MUT-003 mutant
+- Время: 2026-11-05T06:20:23.740Z · длительность 52.8s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2551.log` (sha256 8414a0270e8e7c03)
+
+```text
+   × verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан 2540ms
+   × verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда 2458ms
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected [] to deeply equal [ Array(1) ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 26 passed (28)
+--- tail ---
+    193|     expect(v.done).toBe(false);
+       |                    ^
+    194|     expect(failedTitles(v)).toEqual([`Обязательная команда «${r.requir…
+    195|     expect(v.checks.find((c) => c.title === `Обязательная команда «${r…
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/audit.test.ts > реальная сессия 7363ff4a (золотой набор) > G6: итог и счётчики
-AssertionError: expected 'warnings' to be 'violations' // Object.is equality
-Expected: "violations"
-Received: "warnings"
- ❯ src/analysis/audit.test.ts:829:23
-    827| 
-    828|   it('G6: итог и счётчики', () => {
-    829|     expect(p.verdict).toBe('violations');
-       |                       ^
-    830|     expect(p.counts).toEqual({ errors: 2, warnings: 4 });
-    831|     expect(p.testRuns).toEqual([]);
+ FAIL  tests/verify_task_rust.test.ts > verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда
+AssertionError: expected [] to deeply equal [ Array(1) ]
+- Expected
++ Received
+- [
+-   "Обязательная команда «node fake/ok.mjs 0»",
+- ]
++ []
+ ❯ tests/verify_task_rust.test.ts:202:29
+    200|     evidence(r, { ...FULL_RUST, fmt: false });
+    201|     const v = r.verify();
+    202|     expect(failedTitles(v)).toEqual([`Обязательная команда «${r.requir…
+       |                             ^
+    203|   }, T);
+    204| 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
  Test Files  1 failed (1)
-      Tests  2 failed | 168 passed (170)
-   Start at  10:35:07
-   Duration  605ms (transform 136ms, setup 0ms, collect 182ms, tests 47ms, environment 0ms, prepare 138ms)
+      Tests  2 failed | 26 passed (28)
+   Start at  07:20:24
+   Duration  51.45s (transform 47ms, setup 0ms, collect 50ms, tests 51.06s, environment 0ms, prepare 111ms)
 ```
 
-### RUN-2453 — MUT-011 restored
-- Время: 2026-11-04T09:35:08.067Z · длительность 2.0s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit.test.ts`
+### RUN-2552 — MUT-003 restored
+- Время: 2026-11-05T06:21:16.622Z · длительность 53.9s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2453.log` (sha256 3cc9afc0f9c0e98e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2552.log` (sha256 468b00ca523c248d)
 
 ```text
  Test Files  1 passed (1)
-      Tests  170 passed (170)
+      Tests  28 passed (28)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit.test.ts (170 tests) 43ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2526ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2063ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1417ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2264ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  822ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3897ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2126ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  807ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2245ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3215ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  971ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  966ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3536ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3598ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3262ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3573ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  859ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  637ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  791ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  431ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  536ms
  Test Files  1 passed (1)
-      Tests  170 passed (170)
-   Start at  10:35:09
-   Duration  689ms (transform 193ms, setup 0ms, collect 263ms, tests 43ms, environment 0ms, prepare 138ms)
+      Tests  28 passed (28)
+   Start at  07:21:17
+   Duration  52.42s (transform 74ms, setup 0ms, collect 76ms, tests 51.93s, environment 0ms, prepare 159ms)
 ```
 
-### MUT-011 — итог: audit: verdict priority errors over warnings
-- HEAD: `3c4eb58`
-- blob: `68426c8cf5e5a7adad954a6e514df175e6d2be90`
-- Файл: `src/analysis/audit.ts` (sha256: 0e6c958c4485e3fe492e2125ad241fecc1233b443ca63a0ad87d3928a8c94a3f · sha256 до/после: 0e6c958c4485 / 0e6c958c4485)
-- Мутация: `errors > 0 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';` → `warnings > 0 ? 'warnings' : errors > 0 ? 'violations' : 'clean';`
-- Команда: `npx vitest run src/analysis/audit.test.ts`
-- Прогоны: baseline RUN-2451 (exit 0) · mutant RUN-2452 (exit 1) · restored RUN-2453 (exit 0)
-- **Вердикт: INVALID (на мутанте выполнено 78 тестов вместо 170 — вероятно, модуль не загрузился; задай --build)**
+### MUT-003 — итог
+- HEAD: `f595679`
+- blob: `0a7279b0ae389c545e0909ecc553fd4b17a96747`
+- Файл: `scripts/verify_task.mjs` (sha256: 0a5c084c32bd9a0b92fa2b12471026e01a201f35dec2afa12f2fa8a0f8d5854c · sha256 до/после: 0a5c084c32bd / 0a5c084c32bd)
+- Мутация: `if (!applies_to || changedFiles.some((f) => globMatch(f, applies_to))) {` → `if (false) {`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2550 (exit 0) · mutant RUN-2551 (exit 1) · restored RUN-2552 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 28 failed)**
 
-### MUT-012 — audit: finalResponse detection in steps (начат)
-### RUN-2454 — MUT-012 baseline
-- Время: 2026-11-04T09:35:18.809Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
+### MUT-004 — scripts/verify_task.mjs (начат)
+### RUN-2553 — MUT-004 baseline
+- Время: 2026-11-05T06:22:17.393Z · длительность 55.5s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2454.log` (sha256 cf20c90110a3c3a1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2553.log` (sha256 4bee7ec33914f3fb)
 
 ```text
  Test Files  1 passed (1)
-      Tests  33 passed (33)
+      Tests  28 passed (28)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 49ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2685ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2141ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1666ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2356ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  829ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3890ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2135ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  808ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2269ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3228ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  983ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  991ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3615ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3700ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3457ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3657ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  887ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  656ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  807ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  384ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  476ms
  Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:35:19
-   Duration  555ms (transform 126ms, setup 0ms, collect 146ms, tests 49ms, environment 0ms, prepare 125ms)
+      Tests  28 passed (28)
+   Start at  07:22:18
+   Duration  54.16s (transform 54ms, setup 0ms, collect 55ms, tests 53.74s, environment 0ms, prepare 127ms)
 ```
 
-### RUN-2455 — MUT-012 mutant
-- Время: 2026-11-04T09:35:20.794Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
+### RUN-2554 — MUT-004 mutant
+- Время: 2026-11-05T06:23:13.024Z · длительность 53.4s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2455.log` (sha256 fbac3e9cf88eb27a)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2554.log` (sha256 2335424e90966ace)
 
 ```text
-   × 3.1-1: «Загружено:» против реальных чтений > L1: все заявленные файлы открыты — все подтверждены 15ms
-   × 3.1-1: «Загружено:» против реальных чтений > L2: заявлен, но не открыт — опровергнуто, итог «Нарушения», это ошибка 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L3: формы записи: путь, имя навыка, путь к папке навыка, голое имя файла, обратные слэши, регистр 2ms
-   × 3.1-1: «Загружено:» против реальных чтений > L4: похожие имена не совпадают: другая папка, другой файл с тем же хвостом, навык с суффиксом 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L5: глобальный навык вне проекта тоже считается прочитанным 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L6: view_file и read_file равноправны; list_dir и view_file_outline чтением файла не считаются 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7: чтение завершилось ошибкой — не считается (статус 7 или «file does not exist») 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7b: статус ошибки только у шага-результата (в самом результате 3) — тоже ошибка; длинный текст файла с фразой «not found» ошибкой не считается 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L7c: чтение с ошибкой + упоминание в команде — всё равно «опровергнуто» (чтение было, но не удалось) 3ms
-   × 3.1-1: «Загружено:» против реальных чтений > L8b: «./» в начале пути заявления не мешает; фрагмент пути совпадает только по границе сегмента; голое имя совпадает с файлом без расширения 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L8: вызов чтения без результата в сессии (обрыв) считается открытием 1ms
-   × 3.1-1: «Загружено:» против реальных чтений > L9: файл читали только командой терминала — не опровергнуто, а «не проверено» 1ms
-   × 3.1-2: разбор строки «Загружено:» > P2: жирный шрифт, цитата, маркер списка и «;» вместо запятой 0ms
-   × 3.1-2: разбор строки «Загружено:» > P4: ссылки markdown, обратные кавычки, точка в конце, примечания в скобках 1ms
-   × 3.1-2: разбор строки «Загружено:» > P6: повторы одного имени — одно заявление; учитывается только первая строка «Загружено:» 0ms
-   × 3.1-2: разбор строки «Загружено:» > P7: запятая внутри скобок не разрывает пункт 1ms
-   × 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом 1ms
-   × 3.1-3: глубина чтения > D3: несколько чтений одного файла объединяются без двойного счёта 1ms
-   × 3.1-3: глубина чтения > D4: граница — ровно 50% не претензия, 49% претензия 1ms
-   × 3.1-3: глубина чтения > D6c: процент округляется к ближайшему: 98 из 500 строк — «20%» 0ms
-   × 3.1-3: глубина чтения > D7: read_depth считается только для заявленных файлов; для не заявленных ничего нет 0ms
-   × 3.1-3: глубина чтения > D8: не прочитанный файл получает только loaded_file, без read_depth 0ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H2: опровергнутые заявления попадают в Markdown и JSON 12ms
-   × 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке 13ms
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ …(2) ], …(4) ]
-AssertionError: expected [] to deeply equal [ [ 'architecture.md', …(1) ], …(2) ]
-AssertionError: expected [] to deeply equal [ [ 'orchestration', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'task-bugfix', 'contradicted' ] ]
-AssertionError: expected [] to deeply equal [ Array(4) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ …(2) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'a-skill', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ], …(1) ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', 'confirmed' ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'PROJECT_RULES.md', …(1) ] ]
-AssertionError: expected [] to deeply equal [ [ 'x', 'contradicted' ] ]
-AssertionError: expected [] to deeply equal [ [ 'ghost', 'contradicted' ] ]
-AssertionError: expected '# Аудит сессии s\n\nВердикт: **Чисто*…' to contain '✘ «ghost»'
-AssertionError: expected undefined to be 'confirmed' // Object.is equality
+   × verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются 1458ms
+AssertionError: expected 'набор UNIT не применим: файлы src/**,…' to match /обязательная команда «.+» не применима/
  Test Files  1 failed (1)
-      Tests  24 failed | 9 passed (33)
+      Tests  1 failed | 27 passed (28)
 --- tail ---
-    233|     const p = audit([...read(1, RULES, { range: part(1, 10, 500) }), f…
-    234|     const md = auditToMarkdown(p, { sessionId: 's', workspaceRoot: ROO…
-    235|     expect(md).toContain('✘ «ghost»');
-       |                ^
-    236|     expect(md).toContain('✘ «PROJECT_RULES.md»');
-    237|     const j = JSON.parse(auditToJson(p, { sessionId: 's', workspaceRoo…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/24]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке
-AssertionError: expected undefined to be 'confirmed' // Object.is equality
-- Expected: 
-"confirmed"
-+ Received: 
-undefined
- ❯ src/analysis/audit31.test.ts:246:35
-    244|     const p = audit(real);
-    245|     const l = Object.fromEntries(loaded(p) as [string, string][]);
-    246|     expect(l['PROJECT_RULES.md']).toBe('confirmed');
-       |                                   ^
-    247|     expect(l['orchestration']).toBe('confirmed');
-    248|     expect(of(p, 'read_depth')).toEqual([]);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/24]⎯
- Test Files  1 failed (1)
-      Tests  24 failed | 9 passed (33)
-   Start at  10:35:22
-   Duration  567ms (transform 122ms, setup 0ms, collect 145ms, tests 62ms, environment 0ms, prepare 144ms)
-```
-
-### RUN-2456 — MUT-012 restored
-- Время: 2026-11-04T09:35:22.824Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2456.log` (sha256 826d86ee92186f83)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 46ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:35:23
-   Duration  553ms (transform 120ms, setup 0ms, collect 136ms, tests 46ms, environment 0ms, prepare 130ms)
-```
-
-### MUT-012 — итог: audit: finalResponse detection in steps
-- HEAD: `3c4eb58`
-- blob: `68426c8cf5e5a7adad954a6e514df175e6d2be90`
-- Файл: `src/analysis/audit.ts` (sha256: 0e6c958c4485e3fe492e2125ad241fecc1233b443ca63a0ad87d3928a8c94a3f · sha256 до/после: 0e6c958c4485 / 0e6c958c4485)
-- Мутация: `const fr = sortedSteps[i].final_response;` → `const fr = null;`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2454 (exit 0) · mutant RUN-2455 (exit 1) · restored RUN-2456 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 24 из 33 failed)**
-
-### MUT-013 — audit: add contradictedClaims to errors (начат)
-### RUN-2457 — MUT-013 baseline
-- Время: 2026-11-04T09:35:31.670Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2457.log` (sha256 38e342d5300da3ac)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 47ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:35:32
-   Duration  551ms (transform 127ms, setup 0ms, collect 149ms, tests 47ms, environment 0ms, prepare 126ms)
-```
-
-### RUN-2458 — MUT-013 mutant
-- Время: 2026-11-04T09:35:33.611Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2458.log` (sha256 0df2480c8e3d8ee7)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L2: заявлен, но не открыт — опровергнуто, итог «Нарушения», это ошибка 7ms
-   × 3.1-1: «Загружено:» против реальных чтений > L9: файл читали только командой терминала — не опровергнуто, а «не проверено» 1ms
-   × 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом 1ms
-AssertionError: expected +0 to be 1 // Object.is equality
-AssertionError: expected +0 to be 1 // Object.is equality
-AssertionError: expected +0 to be 1 // Object.is equality
- Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
---- tail ---
-    127|     const steps = [...cmd(1, 'Get-Content .agents/skills/task-bugfix/S…
-    128|     expect(loaded(audit(steps))).toEqual([['task-bugfix', 'unverified'…
-    129|     expect(audit(steps).counts.errors).toBe(1);
-       |                                        ^
-    130|   });
-    131| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-3: глубина чтения > D1: прочитано 100 строк из 500, диапазон в отчёте не указан — read_depth опровергнут, детали с процентом
-AssertionError: expected +0 to be 1 // Object.is equality
-- Expected
-+ Received
-- 1
-+ 0
- ❯ src/analysis/audit31.test.ts:178:29
-    176|     expect(d).toContain('20%');
-    177|     expect(d).toContain('100 из 500');
-    178|     expect(p.counts.errors).toBe(1);
-       |                             ^
-    179|   });
-    180|   it('D2: диапазон назван в отчёте (цифры или «строки») — претензии не…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 30 passed (33)
-   Start at  10:35:34
-   Duration  548ms (transform 125ms, setup 0ms, collect 144ms, tests 55ms, environment 0ms, prepare 114ms)
-```
-
-### RUN-2459 — MUT-013 restored
-- Время: 2026-11-04T09:35:35.617Z · длительность 2.0s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2459.log` (sha256 3d0d6c3d63cb64e1)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 51ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:35:36
-   Duration  700ms (transform 160ms, setup 0ms, collect 190ms, tests 51ms, environment 0ms, prepare 128ms)
-```
-
-### MUT-013 — итог: audit: add contradictedClaims to errors
-- HEAD: `3c4eb58`
-- blob: `68426c8cf5e5a7adad954a6e514df175e6d2be90`
-- Файл: `src/analysis/audit.ts` (sha256: 0e6c958c4485e3fe492e2125ad241fecc1233b443ca63a0ad87d3928a8c94a3f · sha256 до/после: 0e6c958c4485 / 0e6c958c4485)
-- Мутация: `const errors = errorViolations + contradictedClaims + undoneRequired + processErrors;` → `const errors = errorViolations + undoneRequired + processErrors;`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2457 (exit 0) · mutant RUN-2458 (exit 1) · restored RUN-2459 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 33 failed)**
-
-### MUT-014 — audit: verdict threshold errors > 0 (начат)
-### RUN-2460 — MUT-014 baseline
-- Время: 2026-11-04T09:35:49.301Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2460.log` (sha256 2ae8195c336cc60d)
-
-```text
- Test Files  1 passed (1)
-      Tests  33 passed (33)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 47ms
- Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:35:50
-   Duration  530ms (transform 120ms, setup 0ms, collect 138ms, tests 47ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-2461 — MUT-014 mutant
-- Время: 2026-11-04T09:35:51.256Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2461.log` (sha256 5b4767ab2074f9f6)
-
-```text
-   × 3.1-1: «Загружено:» против реальных чтений > L2: заявлен, но не открыт — опровергнуто, итог «Нарушения», это ошибка 7ms
-AssertionError: expected 'clean' to be 'violations' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 32 passed (33)
---- tail ---
-   ✓ 3.1-3: глубина чтения > D6: нет сведений о диапазоне или общем числе строк — не обвиняем 0ms
-   ✓ 3.1-3: глубина чтения > D6b: один заявленный пункт соответствует двум файлам: достаточно, что один из них прочитан полностью 0ms
-   ✓ 3.1-3: глубина чтения > D6c: процент округляется к ближайшему: 98 из 500 строк — «20%» 0ms
-   ✓ 3.1-3: глубина чтения > D7: read_depth считается только для заявленных файлов; для не заявленных ничего нет 0ms
-   ✓ 3.1-3: глубина чтения > D8: не прочитанный файл получает только loaded_file, без read_depth 0ms
-   ✓ 3.1-4: честный отчёт, экспорт и реальные данные > H1: честный отчёт не даёт ни ошибок, ни предупреждений от этих проверок 0ms
-   ✓ 3.1-4: честный отчёт, экспорт и реальные данные > H2: опровергнутые заявления попадают в Markdown и JSON 9ms
-   ✓ 3.1-4: честный отчёт, экспорт и реальные данные > H3: реальная сессия 7363ff4a: PROJECT_RULES.md (154 из 154 строк) и orchestration (глобальный навык) подтверждены, глубина в порядке 12ms
+   ✓ evidence.config.json проекта: настроен для Rust > C3: наблюдаемые пути включают src-tauri/src и src-tauri/tests (иначе новые Rust-файлы не считаются «грязным» деревом) 0ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  800ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  394ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  506ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/audit31.test.ts > 3.1-1: «Загружено:» против реальных чтений > L2: заявлен, но не открыт — опровергнуто, итог «Нарушения», это ошибка
-AssertionError: expected 'clean' to be 'violations' // Object.is equality
-Expected: "violations"
-Received: "clean"
- ❯ src/analysis/audit31.test.ts:57:23
-     55|     expect(p.claims.find((c) => c.text === 'evidence-protocol')!.detai…
-     56|     expect(p.counts.errors).toBe(1);
-     57|     expect(p.verdict).toBe('violations');
-       |                       ^
-     58|   });
-     59|   it('L3: формы записи: путь, имя навыка, путь к папке навыка, голое и…
+ FAIL  tests/verify_task_rust.test.ts > verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются
+AssertionError: expected 'набор UNIT не применим: файлы src/**,…' to match /обязательная команда «.+» не применима/
+- Expected: 
+/обязательная команда «.+» не применима/
++ Received: 
+"набор UNIT не применим: файлы src/**, tests/**, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts в задаче не менялись
+режим --solo: роли не разделены, независимость не заявляется
+изменённых файлов кода для мутаций нет"
+ ❯ tests/verify_task_rust.test.ts:225:35
+    223|     expect(failedTitles(v)).toEqual([]);
+    224|     expect(titles(v).some((t) => t.startsWith('Обязательная команда'))…
+    225|     expect(v.warnings.join('\n')).toMatch(/обязательная команда «.+» н…
+       |                                   ^
+    226|   }, T);
+    227| });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 32 passed (33)
-   Start at  10:35:52
-   Duration  566ms (transform 130ms, setup 0ms, collect 152ms, tests 51ms, environment 0ms, prepare 130ms)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:23:14
+   Duration  52.00s (transform 50ms, setup 0ms, collect 55ms, tests 51.56s, environment 0ms, prepare 110ms)
 ```
 
-### RUN-2462 — MUT-014 restored
-- Время: 2026-11-04T09:35:53.289Z · длительность 1.9s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
+### RUN-2555 — MUT-004 restored
+- Время: 2026-11-05T06:24:06.501Z · длительность 54.3s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2462.log` (sha256 51e48ed30ddf68e7)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2555.log` (sha256 8c0dcd19659e698a)
 
 ```text
  Test Files  1 passed (1)
-      Tests  33 passed (33)
+      Tests  28 passed (28)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/audit31.test.ts (33 tests) 57ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2698ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2066ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1382ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2231ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  847ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3819ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2167ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  793ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2274ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3193ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  991ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  968ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3595ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3584ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3248ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3586ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  865ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  623ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  810ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  411ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  529ms
  Test Files  1 passed (1)
-      Tests  33 passed (33)
-   Start at  10:35:54
-   Duration  538ms (transform 121ms, setup 0ms, collect 142ms, tests 57ms, environment 0ms, prepare 109ms)
+      Tests  28 passed (28)
+   Start at  07:24:07
+   Duration  53.00s (transform 50ms, setup 0ms, collect 53ms, tests 52.60s, environment 0ms, prepare 115ms)
 ```
 
-### MUT-014 — итог: audit: verdict threshold errors > 0
-- HEAD: `3c4eb58`
-- blob: `68426c8cf5e5a7adad954a6e514df175e6d2be90`
-- Файл: `src/analysis/audit.ts` (sha256: 0e6c958c4485e3fe492e2125ad241fecc1233b443ca63a0ad87d3928a8c94a3f · sha256 до/после: 0e6c958c4485 / 0e6c958c4485)
-- Мутация: `errors > 0 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';` → `errors > 5 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';`
-- Команда: `npx vitest run src/analysis/audit31.test.ts`
-- Прогоны: baseline RUN-2460 (exit 0) · mutant RUN-2461 (exit 1) · restored RUN-2462 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 33 failed)**
+### MUT-004 — итог
+- HEAD: `f595679`
+- blob: `0a7279b0ae389c545e0909ecc553fd4b17a96747`
+- Файл: `scripts/verify_task.mjs` (sha256: 0a5c084c32bd9a0b92fa2b12471026e01a201f35dec2afa12f2fa8a0f8d5854c · sha256 до/после: 0a5c084c32bd / 0a5c084c32bd)
+- Мутация: `      warnings.push('обязательная команда «${command}» не применима: файлы ${applies_to.join(', ')} в задаче не менялись');` → `      /* no warning */`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2553 (exit 0) · mutant RUN-2554 (exit 1) · restored RUN-2555 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 28 failed)**
 
-### RUN-2463 — typecheck on H
-- Время: 2026-11-04T09:36:04.088Z · длительность 3.2s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
+### MUT-005 — scripts/check_roles.mjs (начат)
+### RUN-2556 — MUT-005 baseline
+- Время: 2026-11-05T06:25:08.261Z · длительность 55.5s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2463.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2556.log` (sha256 26d6ce382e7ad52a)
 
 ```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2635ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2107ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1428ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2267ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  849ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4912ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2128ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  807ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2264ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3273ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  971ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1002ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3648ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3622ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3270ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3623ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  908ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  613ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  809ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  398ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  482ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:25:09
+   Duration  54.02s (transform 52ms, setup 0ms, collect 55ms, tests 53.60s, environment 0ms, prepare 121ms)
 ```
 
-### RUN-2464 — build on H
-- Время: 2026-11-04T09:36:19.884Z · длительность 4.6s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2464.log` (sha256 7cb602f68f07c63d)
+### RUN-2557 — MUT-005 mutant
+- Время: 2026-11-05T06:26:03.846Z · длительность 54.3s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2557.log` (sha256 8aae05bc7437242c)
 
 ```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 73 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
-dist/assets/index-Cyk19eFV.js   339.78 kB │ gzip: 106.09 kB
-✓ built in 1.04s
+   × verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей 886ms
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+--- tail ---
+   ✓ evidence.config.json проекта: настроен для Rust > C1: есть набор RUST с командой cargo test по src-tauri/Cargo.toml, отдельным файлом результатов и applies_to src-tauri/** 0ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  604ms
+   ✓ evidence.config.json проекта: настроен для Rust > C3: наблюдаемые пути включают src-tauri/src и src-tauri/tests (иначе новые Rust-файлы не считаются «грязным» деревом) 0ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  786ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  396ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  538ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/verify_task_rust.test.ts > verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+- false
++ true
+ ❯ tests/verify_task_rust.test.ts:403:18
+    401|     const roles = run(r.dir, 'node', ['scripts/check_roles.mjs', '--ba…
+    402|     const j = JSON.parse(roles.stdout);
+    403|     expect(j.ok).toBe(false);
+       |                  ^
+    404|     expect(j.violations.join('\n')).toMatch(/осталась заготовка CONTRA…
+    405|   }, T);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:26:05
+   Duration  52.94s (transform 49ms, setup 0ms, collect 56ms, tests 52.51s, environment 0ms, prepare 109ms)
 ```
 
-### RUN-2465 — full test suite on H
-- Время: 2026-11-04T09:36:38.797Z · длительность 17.6s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-2558 — MUT-005 restored
+- Время: 2026-11-05T06:26:58.296Z · длительность 56.6s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2558.log` (sha256 db4df5d21bf553ed)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2632ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2099ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1452ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2303ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  831ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3994ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2211ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  857ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2364ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3405ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  990ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1032ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3773ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3788ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3454ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3815ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  907ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  642ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  796ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  436ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  513ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:26:59
+   Duration  54.66s (transform 49ms, setup 0ms, collect 53ms, tests 54.13s, environment 0ms, prepare 101ms)
+```
+
+### MUT-005 — итог
+- HEAD: `f595679`
+- blob: `898cc3321106b5f4fa38423d26cffcc31b93c60e`
+- Файл: `scripts/check_roles.mjs` (sha256: 1b96654f1e11537f2cb84c7529fd67bc708924005c970e1ee3da44fcb1eba246 · sha256 до/после: 1b96654f1e11 / 1b96654f1e11)
+- Мутация: `  const stubHits = gitRaw(['grep', '-n', '-F', marker, head, '--', 'src', 'src-tauri/src']).out.split('\n').filter(Boolean);` → `  const stubHits = gitRaw(['grep', '-n', '-F', marker, head, '--', 'src']).out.split('\n').filter(Boolean);`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2556 (exit 0) · mutant RUN-2557 (exit 1) · restored RUN-2558 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 28 failed)**
+
+### MUT-006 — scripts/check_roles.mjs (начат)
+### RUN-2559 — MUT-006 baseline
+- Время: 2026-11-05T06:28:03.009Z · длительность 61.0s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2559.log` (sha256 fcea0cb668e313b0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2630ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2246ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1504ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2387ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  854ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4082ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2319ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  878ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2598ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  4325ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1104ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1124ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  5088ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  4290ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3973ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3970ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  1031ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  702ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  949ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  491ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  653ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:28:04
+   Duration  59.58s (transform 54ms, setup 0ms, collect 59ms, tests 59.09s, environment 0ms, prepare 157ms)
+```
+
+### RUN-2560 — MUT-006 mutant
+- Время: 2026-11-05T06:29:04.144Z · длительность 60.7s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2560.log` (sha256 12e6b8328ff5267f)
+
+```text
+   × verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей 3473ms
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+--- tail ---
+   ✓ evidence.config.json проекта: настроен для Rust > C1: есть набор RUST с командой cargo test по src-tauri/Cargo.toml, отдельным файлом результатов и applies_to src-tauri/** 0ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  597ms
+   ✓ evidence.config.json проекта: настроен для Rust > C3: наблюдаемые пути включают src-tauri/src и src-tauri/tests (иначе новые Rust-файлы не считаются «грязным» деревом) 0ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  771ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  388ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  473ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/verify_task_rust.test.ts > verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+- false
++ true
+ ❯ tests/verify_task_rust.test.ts:366:20
+    364|     const r = roleFlow({ builderTouchesTests: true });
+    365|     const v = r.verify([]);
+    366|     expect(v.done).toBe(false);
+       |                    ^
+    367|     const roles = v.checks.find((c) => c.title === 'Роли (check_roles)…
+    368|     expect(roles.ok).toBe(false);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:29:05
+   Duration  58.88s (transform 80ms, setup 0ms, collect 87ms, tests 58.11s, environment 0ms, prepare 213ms)
+```
+
+### RUN-2561 — MUT-006 restored
+- Время: 2026-11-05T06:30:04.973Z · длительность 54.3s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2561.log` (sha256 9f4473f3e5cd7a94)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2544ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2058ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1411ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2288ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  829ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3822ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2086ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  795ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2235ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3198ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  979ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  946ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3577ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3608ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3391ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  4058ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  918ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  605ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  798ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  390ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  495ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:30:06
+   Duration  52.77s (transform 47ms, setup 0ms, collect 55ms, tests 52.37s, environment 0ms, prepare 96ms)
+```
+
+### MUT-006 — итог
+- HEAD: `f595679`
+- blob: `898cc3321106b5f4fa38423d26cffcc31b93c60e`
+- Файл: `scripts/check_roles.mjs` (sha256: 1b96654f1e11537f2cb84c7529fd67bc708924005c970e1ee3da44fcb1eba246 · sha256 до/после: 1b96654f1e11 / 1b96654f1e11)
+- Мутация: `        if (matchAny(f, rc.deny)) v('роль ${role} не может менять ${f} (запрещено)');
+        else if (!matchAny(f, rc.allow)) v('роль ${role} не может менять ${f} (вне разрешённых путей)');` → `        /* no deny/allow check */`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2559 (exit 0) · mutant RUN-2560 (exit 1) · restored RUN-2561 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 28 failed)**
+
+### MUT-007 — scripts/check_roles.mjs (начат)
+### RUN-2562 — MUT-007 baseline
+- Время: 2026-11-05T06:31:05.455Z · длительность 60.3s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2562.log` (sha256 c9955e4780497794)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2768ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2321ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1545ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2434ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  849ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4475ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2625ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  895ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2811ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  4014ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1210ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1085ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  4078ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  4107ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3819ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  4102ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  1001ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  662ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  831ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  432ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  521ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:31:06
+   Duration  58.92s (transform 53ms, setup 0ms, collect 55ms, tests 58.50s, environment 0ms, prepare 124ms)
+```
+
+### RUN-2563 — MUT-007 mutant
+- Время: 2026-11-05T06:32:05.866Z · длительность 54.9s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2563.log` (sha256 c0b028b5034ed3dd)
+
+```text
+   × verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей 855ms
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+--- tail ---
+   ✓ evidence.config.json проекта: настроен для Rust > C1: есть набор RUST с командой cargo test по src-tauri/Cargo.toml, отдельным файлом результатов и applies_to src-tauri/** 0ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  626ms
+   ✓ evidence.config.json проекта: настроен для Rust > C3: наблюдаемые пути включают src-tauri/src и src-tauri/tests (иначе новые Rust-файлы не считаются «грязным» деревом) 0ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  850ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  422ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  542ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/verify_task_rust.test.ts > verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+- false
++ true
+ ❯ tests/verify_task_rust.test.ts:403:18
+    401|     const roles = run(r.dir, 'node', ['scripts/check_roles.mjs', '--ba…
+    402|     const j = JSON.parse(roles.stdout);
+    403|     expect(j.ok).toBe(false);
+       |                  ^
+    404|     expect(j.violations.join('\n')).toMatch(/осталась заготовка CONTRA…
+    405|   }, T);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 27 passed (28)
+   Start at  07:32:07
+   Duration  53.48s (transform 58ms, setup 0ms, collect 60ms, tests 53.00s, environment 0ms, prepare 142ms)
+```
+
+### RUN-2564 — MUT-007 restored
+- Время: 2026-11-05T06:33:00.901Z · длительность 55.9s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2564.log` (sha256 861ab36855cb52a6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2568ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2330ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1435ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2336ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  833ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3984ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2228ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  889ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2354ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3297ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  973ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1043ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3678ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3880ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3602ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3760ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  899ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  638ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  797ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  406ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  510ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:33:02
+   Duration  54.50s (transform 44ms, setup 0ms, collect 48ms, tests 54.08s, environment 0ms, prepare 111ms)
+```
+
+### MUT-007 — итог
+- HEAD: `f595679`
+- blob: `898cc3321106b5f4fa38423d26cffcc31b93c60e`
+- Файл: `scripts/check_roles.mjs` (sha256: 1b96654f1e11537f2cb84c7529fd67bc708924005c970e1ee3da44fcb1eba246 · sha256 до/после: 1b96654f1e11 / 1b96654f1e11)
+- Мутация: `  for (const h of stubHits) violations.push('HEAD: осталась заготовка ${marker}: ${h.replace('${head}:', '')}');` → `  /* no stub push */`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2562 (exit 0) · mutant RUN-2563 (exit 1) · restored RUN-2564 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 28 failed)**
+
+### MUT-008 — scripts/check_roles.mjs (начат)
+### RUN-2565 — MUT-008 baseline
+- Время: 2026-11-05T06:34:09.274Z · длительность 57.8s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2565.log` (sha256 38ec40b75f7f1639)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2771ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2194ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1527ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2408ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  872ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4043ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2253ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  847ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2405ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3340ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1014ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1027ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  4183ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3975ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3732ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3780ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  957ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  639ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  867ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  409ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  515ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:34:10
+   Duration  56.40s (transform 50ms, setup 0ms, collect 53ms, tests 55.97s, environment 0ms, prepare 109ms)
+```
+
+### RUN-2566 — MUT-008 mutant
+- Время: 2026-11-05T06:35:07.156Z · длительность 54.6s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2566.log` (sha256 0336f0d190cbe041)
+
+```text
+   × verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test 3621ms
+   × verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден 3370ms
+AssertionError: expected [ 'Роли (check_roles)' ] to deeply equal []
+AssertionError: expected [ 'Роли (check_roles)', …(1) ] to deeply equal [ 'Красный гейт [RUST]' ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 26 passed (28)
+--- tail ---
+    357|     expect(failedTitles(v)).toEqual([]);
+       |                             ^
+    358|     expect(v.done).toBe(true);
+    359|     expect(titles(v)).toEqual(expect.arrayContaining(['Роли (check_rol…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  tests/verify_task_rust.test.ts > verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден
+AssertionError: expected [ 'Роли (check_roles)', …(1) ] to deeply equal [ 'Красный гейт [RUST]' ]
+- Expected
++ Received
+  [
++   "Роли (check_roles)",
+    "Красный гейт [RUST]",
+  ]
+ ❯ tests/verify_task_rust.test.ts:383:29
+    381|     const v = r.verify([]);
+    382|     expect(v.done).toBe(false);
+    383|     expect(failedTitles(v)).toEqual(['Красный гейт [RUST]']);
+       |                             ^
+    384|   }, T);
+    385| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 26 passed (28)
+   Start at  07:35:08
+   Duration  53.17s (transform 50ms, setup 0ms, collect 54ms, tests 52.74s, environment 0ms, prepare 124ms)
+```
+
+### RUN-2567 — MUT-008 restored
+- Время: 2026-11-05T06:36:01.867Z · длительность 56.0s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2567.log` (sha256 311307eb10461795)
+
+```text
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2559ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2103ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1460ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2330ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  863ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4095ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2234ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  842ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2280ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3450ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1000ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1031ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3650ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  4088ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3308ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3670ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  894ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  871ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  806ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  403ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  502ms
+ Test Files  1 passed (1)
+      Tests  28 passed (28)
+   Start at  07:36:03
+   Duration  54.54s (transform 51ms, setup 0ms, collect 54ms, tests 54.03s, environment 0ms, prepare 147ms)
+```
+
+### MUT-008 — итог
+- HEAD: `f595679`
+- blob: `898cc3321106b5f4fa38423d26cffcc31b93c60e`
+- Файл: `scripts/check_roles.mjs` (sha256: 1b96654f1e11537f2cb84c7529fd67bc708924005c970e1ee3da44fcb1eba246 · sha256 до/после: 1b96654f1e11 / 1b96654f1e11)
+- Мутация: `        if (!content.includes(marker)) v('роль ${role}: ${file} без маркера ${marker} — оркестратор пишет только заготовки интерфейса');` → `        if (content.includes(marker)) v('роль ${role}: ${file} без маркера ${marker} — оркестратор пишет только заготовки интерфейса');`
+- Команда: `npx vitest run tests/verify_task_rust.test.ts`
+- Прогоны: baseline RUN-2565 (exit 0) · mutant RUN-2566 (exit 1) · restored RUN-2567 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 28 failed)**
+
+### RUN-2568 — capture UNIT_RESULTS.md
+- Время: 2026-11-05T06:38:57.587Z · длительность 68.7s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2568.log` (sha256 4281b50016aacfb7)
+
+```text
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+--- tail ---
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1003ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3723ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3666ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3387ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3710ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  889ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  654ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  823ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  396ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  502ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+     Errors  1 error
+   Start at  07:38:58
+   Duration  67.41s (transform 3.69s, setup 0ms, collect 14.64s, tests 96.21s, environment 44.07s, prepare 10.11s)
+```
+
+### RUN-2569 — capture RUST_RESULTS.md
+- Время: 2026-11-05T06:40:06.444Z · длительность 2.6s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2569.log` (sha256 26bb7d07f87b7a12)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.72s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-2570 — test npm test
+- Время: 2026-11-05T06:46:03.314Z · длительность 65.4s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2570.log` (sha256 5849c9fd410f79aa)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  328ms
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+--- tail ---
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  938ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3439ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3483ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3236ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3491ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  834ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  619ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  772ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  399ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  481ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+     Errors  1 error
+   Start at  07:46:04
+   Duration  64.18s (transform 3.90s, setup 0ms, collect 15.05s, tests 92.25s, environment 42.21s, prepare 10.11s)
+```
+
+### RUN-2571 — test with fast path
+- Время: 2026-11-05T06:52:33.399Z · длительность 90.0s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2571.log` (sha256 fd028cb416b0cabb)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  383ms
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+--- tail ---
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1026ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  4961ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  5616ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  4097ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3620ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  843ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  619ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  788ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  379ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  482ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+     Errors  1 error
+   Start at  07:52:34
+   Duration  88.40s (transform 7.13s, setup 0ms, collect 22.05s, tests 133.74s, environment 68.72s, prepare 15.02s)
+```
+
+### RUN-2572 — test max threads 1
+- Время: 2026-11-05T06:54:37.382Z · длительность 76.8s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2572.log` (sha256 bff7060d718113d9)
+
+```text
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+--- tail ---
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1353ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  4493ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3684ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3291ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3585ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  877ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  718ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  798ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  387ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  480ms
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-worker]: Timeout calling "onTaskUpdate"
+ ❯ Object.onTimeoutError node_modules/vitest/dist/chunks/rpc.-pEldfrD.js:53:10
+ ❯ Timeout._onTimeout node_modules/vitest/dist/chunks/index.B521nVV-.js:59:62
+ ❯ listOnTimeout node:internal/timers:685:17
+ ❯ processTimers node:internal/timers:618:7
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+     Errors  1 error
+   Start at  07:54:38
+   Duration  75.56s (transform 5.09s, setup 0ms, collect 16.76s, tests 106.10s, environment 48.03s, prepare 11.13s)
+```
+
+### RUN-2573 — test npm test after fix
+- Время: 2026-11-05T07:03:17.959Z · длительность 63.3s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2465.log` (sha256 c8da05a44d8fd944)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2573.log` (sha256 c085e09121d7ba89)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  313ms
- Test Files  61 passed (61)
-      Tests  1463 passed (1463)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  315ms
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
 --- tail ---
-   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  360ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 405ms
- ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 457ms
-   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  321ms
- ✓ src/App.inspector.test.tsx (3 tests) 406ms
-   ✓ App: инспектор справа > N1: без выбора — заголовок «Инспектор» и подсказка  308ms
- ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 467ms
-   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  328ms
- ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 436ms
-   ✓ вкладка «Результат»: цвет > V1: красный текст команды окрашен цветом палитры текущей темы, остальной — без цвета  310ms
- ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 469ms
-   ✓ StepInspector > I3: выбранный шаг показан полной карточкой «Шаг N» (реальный шаг 12: пять вызовов инструментов)  349ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 374ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 329ms
- ✓ src/components/stream/StepRow.test.tsx (22 tests) 326ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 76ms
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 270ms
- ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 139ms
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 233ms
- ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 40ms
- ✓ tests/themes.test.ts (31 tests) 32ms
- Test Files  61 passed (61)
-      Tests  1463 passed (1463)
-   Start at  10:36:39
-   Duration  16.63s (transform 3.23s, setup 0ms, collect 14.00s, tests 27.69s, environment 43.39s, prepare 9.51s)
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2400ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  1958ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1304ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2073ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  819ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3670ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2026ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  702ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2167ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  2960ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  941ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1124ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3374ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3314ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3275ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3472ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  810ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  585ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  747ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  379ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  492ms
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+   Start at  08:03:18
+   Duration  62.31s (transform 3.50s, setup 0ms, collect 14.52s, tests 90.04s, environment 42.61s, prepare 10.14s)
 ```
 
-### RUN-2466 — capture UNIT_RESULTS.md
-- Время: 2026-11-04T09:37:01.771Z · длительность 17.6s
-- HEAD: `3c4eb58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-2574 — capture UNIT_RESULTS.md
+- Время: 2026-11-05T07:05:01.618Z · длительность 64.8s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2466.log` (sha256 cb6615e32188894d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2574.log` (sha256 5acd864dda65332c)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  323ms
- Test Files  61 passed (61)
-      Tests  1463 passed (1463)
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
 --- tail ---
- ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 688ms
- ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 699ms
- ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1057ms
- ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 564ms
-   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  304ms
- ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 353ms
- ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 395ms
- ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 477ms
-   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  315ms
- ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 341ms
- ✓ src/App.inspector.test.tsx (3 tests) 311ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 459ms
- ✓ src/components/session/SessionPane.test.tsx (7 tests) 357ms
- ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 300ms
- ✓ src/components/stream/StepRow.test.tsx (22 tests) 329ms
- ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 262ms
- ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 308ms
- ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 144ms
- ✓ tests/useLayoutStore.test.ts (24 tests) 116ms
- ✓ tests/themes.test.ts (31 tests) 26ms
- ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 32ms
- Test Files  61 passed (61)
-      Tests  1463 passed (1463)
-   Start at  10:37:02
-   Duration  16.59s (transform 3.51s, setup 0ms, collect 14.58s, tests 26.96s, environment 42.42s, prepare 9.52s)
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2421ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  1974ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1383ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2170ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  777ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3642ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2041ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  753ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2161ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3032ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  913ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  924ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3387ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3447ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3130ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3421ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  827ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  642ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  746ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  389ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  504ms
+ Test Files  62 passed (62)
+      Tests  1491 passed (1491)
+   Start at  08:05:02
+   Duration  63.77s (transform 4.36s, setup 0ms, collect 15.40s, tests 92.16s, environment 43.94s, prepare 11.04s)
 ```
 
-### RUN-2467 — 3.1 verify_task
-- Время: 2026-11-04T09:39:14.781Z · длительность 0.6s
-- HEAD: `4d06651` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 07b7afc --solo`
+### RUN-2575 — capture RUST_RESULTS.md
+- Время: 2026-11-05T07:06:06.545Z · длительность 2.5s
+- HEAD: `f595679` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-2467.log` (sha256 878a6d50e37c9979)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2575.log` (sha256 e26be26c5e4593b1)
 
 ```text
-Задача 07b7afc..4d06651 · последний коммит с кодом 3c4eb58 · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-2465 на 3c4eb58: 1463 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-2466 на 3c4eb58: 1463 passed, 0 failed
-✔ Мутации [src/analysis/audit.ts]: MUT-009, MUT-010, MUT-012, MUT-013, MUT-014 KILLED на 3c4eb58
-✔ Мутации [src/analysis/loadedClaims.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на 3c4eb58
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 50
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-~ режим --solo: роли не разделены, независимость не заявляется
-TASK DONE
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 22 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 

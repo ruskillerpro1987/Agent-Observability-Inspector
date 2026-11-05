@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-11-04.
+> **Дата обновления:** 2026-11-05.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -53,6 +53,15 @@
 - Каркас React 19 + TypeScript + Vitest (`package.json`, `tsconfig.json`, `vite.config.ts`, `index.html`, `src/App.tsx`, `src/main.tsx`).
 - **Статус:** Шаг 2.1-C принят (код `d53951a`). Исправлено расхождение портов dev-запуска (порт 5173≠1420) и EBUSY вотчера Vite на `src-tauri/target`. В `src-tauri/tauri.conf.json` поле `build.devUrl` установлено в `"http://localhost:1420"`, в `vite.config.ts` настроен `server.watch.ignored: ['**/src-tauri/**']`. Контракт зафиксирован тестом `tests/dev_config.test.ts` (коммит C1 `d53951a`, Vitest 110 passed, 0 failed, 5 мутаций MUT-001–MUT-005 KILLED, процесс `antigravity-inspector` проверен при `cargo tauri dev`). Tauri-команды `list_antigravity_sessions` и `load_session_details` проверены вручную в окне через DevTools (506 сессий, 423 корневых, 3 problems; load_session_details: 380 шагов; ошибка session_not_found).
 - Typecheck (`npx tsc --noEmit`, RUN-051), build (`npm run build`, RUN-052) и проверка Rust-типов (`cargo check --tests --manifest-path src-tauri/Cargo.toml`, RUN-053) проходят чисто на коммите `5c2032d` (код выхода 0).
+- **Шаг TD-02**: Приёмка (verify_task) учитывает Rust (`scripts/verify_task.mjs`, `scripts/check_roles.mjs`, `scripts/evidence.config.json`, `scripts/roles.config.json`, `tests/verify_task_rust.test.ts`):
+  - **Статус:** реализован и верифицирован (код `f595679`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` RUN-2574, `artifacts/test-evidence/RUST_RESULTS.md` RUN-2575).
+  - Изменения:
+    1. `scripts/verify_task.mjs`: вычисление `changedFiles` (`BASE..HEAD`); фильтрация сьютов по `applies_to` (`globMatch`); fallback на все сьюты при отсутствии совпадений; предупреждения для неприменимых сьютов (`набор ${id} не применим: файлы ${applies_to.join(', ')} в задаче не менялись`); обработка `required_commands` и `build_command` как строк и объектов `{command, applies_to}` с предупреждениями для неприменимых команд.
+    2. `scripts/check_roles.mjs`: проверка маркеров `CONTRACT-STUB` на HEAD расширена на `'src'` и `'src-tauri/src'`.
+    3. `scripts/roles.config.json`: добавлены правила ролей для Rust (`orchestrator.allow` `src-tauri/src/**`, `orchestrator.deny` `src-tauri/tests/**`, `orchestrator.require_marker_in` `src-tauri/src/**`, `tester.allow` `src-tauri/tests/**`, `builder.allow` `src-tauri/src/**`, `builder.deny` `src-tauri/tests/**`).
+    4. `scripts/evidence.config.json`: добавлены `watch_paths` для Rust (`src-tauri/src`, `src-tauri/tests`), таймаут 900 с, сьют `UNIT` (`npm test`) с `applies_to: ["src/**","tests/**","package.json","package-lock.json","tsconfig.json","vite.config.ts","vitest.config.ts"]`, сьют `RUST` (`cargo test --manifest-path src-tauri/Cargo.toml`, `min_tests: 1`, `timeout_sec: 1800`, `applies_to: ["src-tauri/**"]`), `mutation_paths` (`src-tauri/src/**/*.rs`), `mutation_exclude` (`src-tauri/tests/**`), обязательные команды `cargo fmt` и `cargo clippy` с `applies_to: ["src-tauri/**/*.rs"]`.
+  - Тесты: 28 тестов в `tests/verify_task_rust.test.ts` (SHA-256 `b1aa06b43d32854847d92fa2001535665a5ed8d1b1af9d939a79f9a2da555939`), полный сьют Vitest 1491 passed, 0 failed (`RUN-2574`), Rust `cargo test` 201 passed, 0 failed (`RUN-2575`); typecheck `npm run typecheck` (`RUN-2493`, exit 0), build `npm run build` (`RUN-2494`, exit 0), `cargo fmt --check` (`RUN-2495`, exit 0), `cargo clippy` (`RUN-2496`, exit 0).
+  - Мутационный аудит на коммите `f595679`: 8 мутаций (4 для `scripts/verify_task.mjs`: `MUT-001`, `MUT-002`, `MUT-003`, `MUT-004`; 4 для `scripts/check_roles.mjs`: `MUT-005`, `MUT-006`, `MUT-007`, `MUT-008`) — все 8 `KILLED`.
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -70,7 +79,7 @@
 - Тесты: 14 Rust-тестов в `src-tauri/tests/domain_test.rs`; 3 TS-теста в `tests/domain_contract.test.ts` (контракт с golden-JSON, без as-приведений); проверка `npx tsc --noEmit`.
 - Мутационный аудит: тесты заменены внешним верификатором (коммит `b545d35`); мутации `MUT-012`–`MUT-019` относятся к старым тестам, `MUT-020`–`MUT-021` к старому TS-контракту; для новых тестов подтверждены `MUT-022`–`MUT-027` (все KILLED, коммит `b545d35`).
 - Общий сьют: 16 Vitest (RUN-125 на `b545d35`) и 22 Rust-теста (14 domain + 8 fixture).
-- Тесты Шага 0.2 заменены внешним верификатором (14 Rust-тестов, TS-контракт без as-приведений); известный пробел TD-02: verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**).
+- Тесты Шага 0.2 заменены внешним верификатором (14 Rust-тестов, TS-контракт без as-приведений); техдолг TD-02 (поддержка Rust в verify_task) погашен на коммите `f595679`.
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -533,7 +542,7 @@
 |---|---|---|---|---|
 | TD-00 | infra | Использование временного npm test-скрипта до инициализации Tauri v2 | Ожидал каркаса Шага 0.1 | Погашен в Шаге 0.1 (Tauri v2 + Vitest настроены) |
 | TD-01 | infra | count_tests.mjs --check сравнивает свидетельства с HEAD, а не с последним кодовым коммитом: после любого коммита свидетельств возвращает NOT OK, провоцируя служебные коммиты | не блокирует verify_task; скрипты приёмки меняются только по явной команде пользователя | count_tests сравнивает с последним коммитом, меняющим код, а не с HEAD |
-| TD-02 | infra/test | verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**) | Исторический дизайн verify_task | Добавить поддержку cargo test и src-tauri в verify_task.mjs |
+| TD-02 | infra/test | verify_task не учитывает Rust-тесты и Rust-мутации (только vitest и src/**) | Погашен в TD-02 (f595679) | Погашен в TD-02 (f595679: verify_task с applies_to, cargo test сьют, роли и мутации src-tauri) |
 | TD-03 | frontend/deps | npm audit: 3 уязвимости (1 moderate: @vitest/mocker GHSA-82fw-gwwq-j7x9; 2 critical: tinypool GHSA-5gmw-xhrv-c9v3, GHSA-85c8-ppgw-ccpr), только dev-зависимость vitest ≤ 4.1.10 (в проекте 3.2.7); исправление требует апгрейда до vitest 5.x (breaking) | отложено, апгрейд делать отдельной задачей с прогоном всех тестов | Погасить при плановом апгрейде Vitest до 5.x с полной регрессией |
 | TD-04 | engine/discovery | имена файлов conversations/*.db и subagents/*.json не в UTF-8 молча пропускаются (`None => continue`); на Windows не воспроизводится, тестом не покрыто (unwrap в детекторе циклов закрыт в C1 2c9c164) | отложено | при кроссплатформенной проверке (Linux/macOS) заменить на явную ошибку Io/InvalidDescriptor и покрыть тестом |
 | TD-05 | engine/discovery | тихое None при mtime до UNIX-эпохи в `discovery.rs` | Погашен в C1 (2c9c164): возвращается Some(-(delta_ms)) | Погашен в C1 (2c9c164, тест file_facts_modified_time_before_unix_epoch_is_negative_not_lost) |
@@ -584,3 +593,4 @@
 39. **Шаг 2.16**: Устранение ложных нарушений на честных сессиях (`src/analysis/audit.ts`, `src/analysis/findings.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `6758eb5`, свидетельства `RUN-2371`, Vitest 1417 passed, `MUT-001`–`MUT-003` KILLED, `verify_task` `RUN-2373` `TASK DONE`).
 40. **Шаг 2.17**: Ложные срабатывания аудитора на старых сессиях (`src/analysis/claimChecks.ts`, `src/analysis/audit.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Принят (код `b71f4ec`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2415`, Vitest 1430 passed, 12 мутаций `MUT-001`–`MUT-012` KILLED, `verify_task` `RUN-2416` `TASK DONE`).
 41. **Шаг 3.1**: Проверка строки «Загружено: …» против реальных чтений файлов в сессии и глубина чтения (`src/analysis/loadedClaims.ts`, `src/analysis/audit.ts`, `src/analysis/audit31.test.ts`). Реализован и верифицирован (код `3c4eb58`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2466`, Vitest 1463 passed, 8 мутаций `MUT-005`–`MUT-010`, `MUT-012`, `MUT-014` KILLED).
+42. **Шаг TD-02**: Приёмка (verify_task) учитывает Rust (`scripts/verify_task.mjs`, `scripts/check_roles.mjs`, `scripts/evidence.config.json`, `scripts/roles.config.json`, `tests/verify_task_rust.test.ts`). Реализован и верифицирован на коммите `f595679` (свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` RUN-2574, `artifacts/test-evidence/RUST_RESULTS.md` RUN-2575; Vitest 1491 passed, Rust 201 passed; 8 мутаций MUT-001–MUT-008 KILLED).
