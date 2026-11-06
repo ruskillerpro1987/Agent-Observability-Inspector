@@ -1,5 +1,6 @@
 import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
+import { pairCalls } from './callPairing';
 import { claimLines } from './claimChecks';
 import { findIssues, type Finding } from './findings';
 import { extractLoadedClaims } from './loadedClaims';
@@ -292,50 +293,43 @@ export function parseExitCodeFromText(text: string): number | null {
 export const exitFromText = parseExitCodeFromText;
 
 export function extractCommands(steps: readonly DecodedStep[]): CommandRecord[] {
-  const sortedSteps = [...steps].sort((a, b) => a.idx - b.idx);
-  const resultsByCallId = new Map<
-    string,
-    { exit_code: number | null; status: number; text: string }
-  >();
-
-  for (const s of sortedSteps) {
-    if (s.tool_result && s.tool_result.call_id && !resultsByCallId.has(s.tool_result.call_id)) {
-      const rawText = s.tool_result.text ?? '';
-      const explicitExit = s.tool_result.exit_code ?? null;
-      const exit_code =
-        explicitExit !== null ? explicitExit : parseExitCodeFromText(rawText);
-      resultsByCallId.set(s.tool_result.call_id, {
-        exit_code,
-        status: s.tool_result.status,
-        text: rawText,
-      });
-    }
-  }
-
+  const paired = pairCalls(steps);
   const commands: CommandRecord[] = [];
-  for (const s of sortedSteps) {
-    for (const call of s.tool_calls ?? []) {
-      if (call.tool_name !== 'run_command') {
-        continue;
-      }
-      const args = getArgsObject(call.arguments);
-      const commandLine =
-        typeof args.CommandLine === 'string' && args.CommandLine.trim() !== ''
-          ? args.CommandLine
-          : '';
-      const cwd =
-        typeof args.Cwd === 'string' && args.Cwd.trim() !== '' ? args.Cwd : null;
-      const res = resultsByCallId.get(call.call_id);
-      commands.push({
-        stepIdx: s.idx,
-        callId: call.call_id,
-        commandLine,
-        cwd,
-        exitCode: res ? res.exit_code : null,
-        status: res ? res.status : null,
-        output: res ? res.text : '',
-      });
+
+  for (const p of paired) {
+    if (p.call.tool_name !== 'run_command') {
+      continue;
     }
+    const args = getArgsObject(p.call.arguments);
+    const commandLine =
+      typeof args.CommandLine === 'string' && args.CommandLine.trim() !== ''
+        ? args.CommandLine
+        : '';
+    const cwd =
+      typeof args.Cwd === 'string' && args.Cwd.trim() !== '' ? args.Cwd : null;
+
+    let exitCode: number | null = null;
+    let status: number | null = null;
+    let output = '';
+
+    if (p.result) {
+      const rawText = p.result.text ?? '';
+      const explicitExit = p.result.exit_code ?? null;
+      exitCode =
+        explicitExit !== null ? explicitExit : parseExitCodeFromText(rawText);
+      status = p.result.status;
+      output = rawText;
+    }
+
+    commands.push({
+      stepIdx: p.callStep.idx,
+      callId: p.call.call_id,
+      commandLine,
+      cwd,
+      exitCode,
+      status,
+      output,
+    });
   }
 
   return commands;

@@ -355,7 +355,7 @@ fn parse_call_message(
 
 pub fn decode_tool_calls(steps: &[RawStepRow]) -> Result<Vec<DecodedToolCall>, StepDecoderError> {
     let mut decoded_calls: Vec<DecodedToolCall> = Vec::new();
-    let mut call_pos_by_id: HashMap<String, usize> = HashMap::new();
+    let mut call_indices_by_id: HashMap<String, Vec<usize>> = HashMap::new();
 
     for step in steps {
         if step.step_type == 15 {
@@ -372,16 +372,25 @@ pub fn decode_tool_calls(steps: &[RawStepRow]) -> Result<Vec<DecodedToolCall>, S
 
             for (call_idx, call_field) in msg_20.fields_with_number(7).enumerate() {
                 let parsed = parse_call_message(call_field, step.idx, ".20.7")?;
-                if let Some(&pos) = call_pos_by_id.get(&parsed.call_id) {
-                    let first_step_idx = decoded_calls[pos].call_step_idx;
-                    return Err(StepDecoderError::DuplicateCallId {
-                        call_id: parsed.call_id,
-                        first_step_idx,
-                        second_step_idx: step.idx,
-                    });
+                if let Some(indices) = call_indices_by_id.get(&parsed.call_id) {
+                    for &pos in indices {
+                        let prev = &decoded_calls[pos];
+                        if prev.call.tool_name == parsed.tool_name
+                            && prev.call.arguments == parsed.arguments
+                        {
+                            return Err(StepDecoderError::DuplicateCallId {
+                                call_id: parsed.call_id,
+                                first_step_idx: prev.call_step_idx,
+                                second_step_idx: step.idx,
+                            });
+                        }
+                    }
                 }
                 let pos = decoded_calls.len();
-                call_pos_by_id.insert(parsed.call_id.clone(), pos);
+                call_indices_by_id
+                    .entry(parsed.call_id.clone())
+                    .or_default()
+                    .push(pos);
                 decoded_calls.push(DecodedToolCall {
                     call_step_idx: step.idx,
                     call_index_in_step: call_idx,
@@ -414,40 +423,48 @@ pub fn decode_tool_calls(steps: &[RawStepRow]) -> Result<Vec<DecodedToolCall>, S
             };
             let parsed = parse_call_message(field_4, step.idx, ".5.4")?;
 
-            let Some(&pos) = call_pos_by_id.get(&parsed.call_id) else {
+            let Some(indices) = call_indices_by_id.get(&parsed.call_id) else {
                 return Err(StepDecoderError::OrphanResult {
                     result_step_idx: step.idx,
                     call_id: parsed.call_id,
                 });
             };
 
-            let entry = &mut decoded_calls[pos];
-            if let Some(first_result_step_idx) = entry.result_step_idx {
-                return Err(StepDecoderError::DuplicateResultCallId {
-                    call_id: parsed.call_id,
-                    first_result_step_idx,
-                    second_result_step_idx: step.idx,
-                });
-            }
-            if entry.call.tool_name != parsed.tool_name {
-                return Err(StepDecoderError::ResultCallMismatch {
-                    call_id: parsed.call_id,
-                    call_step_idx: entry.call_step_idx,
-                    result_step_idx: step.idx,
-                    field: "tool_name",
-                });
-            }
-            if entry.call.arguments != parsed.arguments {
-                return Err(StepDecoderError::ResultCallMismatch {
-                    call_id: parsed.call_id,
-                    call_step_idx: entry.call_step_idx,
-                    result_step_idx: step.idx,
-                    field: "arguments",
-                });
-            }
+            let first_call_pos = indices[0];
+            let first_call_step_idx = decoded_calls[first_call_pos].call_step_idx;
 
-            entry.result_step_idx = Some(step.idx);
-            entry.result_status = Some(step.status);
+            let matching_pos = indices.iter().copied().find(|&pos| {
+                let call = &decoded_calls[pos].call;
+                call.tool_name == parsed.tool_name && call.arguments == parsed.arguments
+            });
+
+            if let Some(pos) = matching_pos {
+                let entry = &mut decoded_calls[pos];
+                if let Some(first_result_step_idx) = entry.result_step_idx {
+                    return Err(StepDecoderError::DuplicateResultCallId {
+                        call_id: parsed.call_id,
+                        first_result_step_idx,
+                        second_result_step_idx: step.idx,
+                    });
+                }
+                entry.result_step_idx = Some(step.idx);
+                entry.result_status = Some(step.status);
+            } else {
+                let any_name_match = indices
+                    .iter()
+                    .any(|&pos| decoded_calls[pos].call.tool_name == parsed.tool_name);
+                let field = if any_name_match {
+                    "arguments"
+                } else {
+                    "tool_name"
+                };
+                return Err(StepDecoderError::ResultCallMismatch {
+                    call_id: parsed.call_id,
+                    call_step_idx: first_call_step_idx,
+                    result_step_idx: step.idx,
+                    field,
+                });
+            }
         }
     }
 
@@ -600,6 +617,7 @@ fn extract_field_31_2(
 fn decode_tool_result_text(
     top: &WireMessage<'_>,
     step_idx: i64,
+    step_status: i64,
     call_id: &str,
 ) -> Result<String, StepDecoderError> {
     if let Some(field_140) = optional_unique_field(top, step_idx, CTX_STEP_PAYLOAD, 140)? {
@@ -612,6 +630,9 @@ fn decode_tool_result_text(
             if let Some(text) = extract_field_31_2(top, step_idx)? {
                 return Ok(text);
             }
+            if step_status == 6 {
+                return Ok(String::new());
+            }
             return Err(StepDecoderError::MissingField {
                 step_idx,
                 context: CTX_140_2,
@@ -621,6 +642,9 @@ fn decode_tool_result_text(
     }
     if let Some(text) = extract_field_31_2(top, step_idx)? {
         return Ok(text);
+    }
+    if step_status == 6 {
+        return Ok(String::new());
     }
     Err(StepDecoderError::MissingToolResultText {
         step_idx,
@@ -709,7 +733,7 @@ pub fn decode_steps(steps: &[RawStepRow]) -> Result<Vec<DecodedStep>, StepDecode
                 let (call_id, tool_name) = call_by_result_step
                     .remove(&step.idx)
                     .expect("validated by decode_tool_calls");
-                let text = decode_tool_result_text(&top, step.idx, &call_id)?;
+                let text = decode_tool_result_text(&top, step.idx, step.status, &call_id)?;
                 let exit_code = if tool_name == TOOL_RUN_COMMAND {
                     parse_run_command_exit(&text, step.idx, &call_id)?.code()
                 } else {

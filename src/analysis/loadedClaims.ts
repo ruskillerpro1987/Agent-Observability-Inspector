@@ -1,5 +1,6 @@
 import type { DecodedStep, FileReadRange, ToolResultInfo } from '../types/domain';
 import type { Claim, CommandRecord } from './audit';
+import { pairCalls } from './callPairing';
 
 export interface LoadedItem {
   text: string;
@@ -251,6 +252,50 @@ export function isMentionedInCommands(
   return false;
 }
 
+export interface FileReadInfo {
+  normPath: string;
+  failed: boolean;
+  range: FileReadRange | null;
+}
+
+export function collectReads(steps: readonly DecodedStep[]): FileReadInfo[] {
+  const paired = pairCalls(steps);
+  const fileReads: FileReadInfo[] = [];
+
+  for (const p of paired) {
+    if (p.call.tool_name !== 'read_file' && p.call.tool_name !== 'view_file') {
+      continue;
+    }
+    const args = (p.call.arguments ?? {}) as Record<string, unknown>;
+    const rawPath = (args.Path ??
+      args.AbsolutePath ??
+      args.path ??
+      args.targetFile ??
+      args.TargetFile) as string | undefined;
+    if (typeof rawPath !== 'string' || rawPath.trim() === '') {
+      continue;
+    }
+
+    let failed = false;
+    let range: FileReadRange | null = null;
+
+    if (p.result && p.resultStep) {
+      failed = isReadFailed(p.resultStep.status, p.result);
+      if (!failed && p.result.file_range && p.result.file_range.total_lines > 0) {
+        range = p.result.file_range;
+      }
+    }
+
+    fileReads.push({
+      normPath: normalizePathForMatching(rawPath),
+      failed,
+      range,
+    });
+  }
+
+  return fileReads;
+}
+
 export function extractLoadedClaims(
   finalResponse: string | null | undefined,
   steps: readonly DecodedStep[],
@@ -265,57 +310,7 @@ export function extractLoadedClaims(
     return [];
   }
 
-  const resultsByCallId = new Map<string, { result: ToolResultInfo; stepStatus: number }>();
-  for (const s of steps) {
-    if (s.tool_result && s.tool_result.call_id && !resultsByCallId.has(s.tool_result.call_id)) {
-      resultsByCallId.set(s.tool_result.call_id, {
-        result: s.tool_result,
-        stepStatus: s.status,
-      });
-    }
-  }
-
-  interface FileReadInfo {
-    normPath: string;
-    failed: boolean;
-    range: FileReadRange | null;
-  }
-
-  const fileReads: FileReadInfo[] = [];
-
-  for (const s of steps) {
-    for (const call of s.tool_calls ?? []) {
-      if (call.tool_name !== 'read_file' && call.tool_name !== 'view_file') {
-        continue;
-      }
-      const args = (call.arguments ?? {}) as Record<string, unknown>;
-      const rawPath = (args.Path ??
-        args.AbsolutePath ??
-        args.path ??
-        args.targetFile ??
-        args.TargetFile) as string | undefined;
-      if (typeof rawPath !== 'string' || rawPath.trim() === '') {
-        continue;
-      }
-
-      const resEntry = resultsByCallId.get(call.call_id);
-      let failed = false;
-      let range: FileReadRange | null = null;
-
-      if (resEntry) {
-        failed = isReadFailed(resEntry.stepStatus, resEntry.result);
-        if (!failed && resEntry.result.file_range && resEntry.result.file_range.total_lines > 0) {
-          range = resEntry.result.file_range;
-        }
-      }
-
-      fileReads.push({
-        normPath: normalizePathForMatching(rawPath),
-        failed,
-        range,
-      });
-    }
-  }
+  const fileReads = collectReads(steps);
 
   const readsByFile = new Map<
     string,

@@ -575,13 +575,14 @@ fn step_decoder_orphan_result_is_an_error() {
 }
 
 // 8
+// Одинаковый call_id у РАЗНЫХ вызовов допустим (короткие случайные id иногда совпадают, см. step_decoder_collision_test.rs).
+// Ошибкой остаются только вызовы, неотличимые друг от друга (одинаковые id, имя и аргументы), и дубли результатов.
 #[test]
 fn step_decoder_duplicate_ids_are_errors() {
     let a = call_msg("call_1", "run_command", "{}", None);
-    let b = call_msg("call_1", "view_file", "{}", None);
-    // в одном шаге
+    // в одном шаге: полностью одинаковые вызовы
     assert_eq!(
-        decode_tool_calls(&[model_step(3, &[a.clone(), b.clone()])]),
+        decode_tool_calls(&[model_step(3, &[a.clone(), a.clone()])]),
         Err(StepDecoderError::DuplicateCallId {
             call_id: "call_1".to_string(),
             first_step_idx: 3,
@@ -590,7 +591,10 @@ fn step_decoder_duplicate_ids_are_errors() {
     );
     // в разных шагах
     assert_eq!(
-        decode_tool_calls(&[model_step(3, std::slice::from_ref(&a)), model_step(7, &[b])]),
+        decode_tool_calls(&[
+            model_step(3, std::slice::from_ref(&a)),
+            model_step(7, std::slice::from_ref(&a))
+        ]),
         Err(StepDecoderError::DuplicateCallId {
             call_id: "call_1".to_string(),
             first_step_idx: 3,

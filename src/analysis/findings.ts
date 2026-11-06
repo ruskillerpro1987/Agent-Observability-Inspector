@@ -1,5 +1,6 @@
 import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
+import { pairCalls } from './callPairing';
 
 export type Severity = 'error' | 'warning' | 'info';
 
@@ -200,29 +201,19 @@ export function findIssues(steps: readonly DecodedStep[]): Finding[] {
   }
 
   // e: Call without result
-  const resultCallIds = new Set<string>();
-  for (const s of sortedSteps) {
-    if (s.tool_result?.call_id) {
-      resultCallIds.add(s.tool_result.call_id);
-    }
-  }
-
-  for (const s of sortedSteps) {
-    if (s.tool_calls && s.tool_calls.length > 0) {
-      for (const call of s.tool_calls) {
-        if (!resultCallIds.has(call.call_id)) {
-          const toolName = call.tool_name || 'инструмент';
-          findings.push({
-            id: '',
-            kind: 'call_without_result',
-            severity: 'info',
-            stepIdx: s.idx,
-            stepIdxs: [s.idx],
-            title: `Нет результата вызова ${toolName}`,
-            detail: call.call_id,
-          });
-        }
-      }
+  const paired = pairCalls(sortedSteps);
+  for (const p of paired) {
+    if (!p.result) {
+      const toolName = p.call.tool_name || 'инструмент';
+      findings.push({
+        id: '',
+        kind: 'call_without_result',
+        severity: 'info',
+        stepIdx: p.callStep.idx,
+        stepIdxs: [p.callStep.idx],
+        title: `Нет результата вызова ${toolName}`,
+        detail: p.call.call_id,
+      });
     }
   }
 
