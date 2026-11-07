@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-11-05.
+> **Дата обновления:** 2026-11-07.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -553,6 +553,16 @@
   - Мутационный аудит на коммите `fd7dacb`: 16 мутаций (по 4 на файл: `MUT-005`–`MUT-008` в `callPairing.ts`, `MUT-009`–`MUT-012` в `audit.ts`, `MUT-013`–`MUT-016` в `loadedClaims.ts`, `MUT-017`–`MUT-020` в `findings.ts`) — все 16 `KILLED`, 0 `SURVIVED`.
   - Приёмка: `node scripts/evidence.mjs --label "TD-03 verify" -- "node scripts/verify_task.mjs --base 6bae09a --solo"` (`RUN-2729`, `TASK DONE`, роли не разделены).
   - Верификация на сессии `55a0438d-795f-4fd9-9c8d-90f46d23ee3e.db`: 1259 шагов, 563 вызова, 0 вызовов без результата. Сводный аудит всех 12 .db файлов в `artifacts/audit-input/` сохранил эталонные вердикты (включая `canary.db`: 10 ошибок, 2 предупреждения).
+- **Шаг 3.3**: Анализ кода, записанного агентом в сессии (L0 / L1 / anti-slop, `src/analysis/codeLayers.ts`, `src/analysis/audit.ts`, `src/analysis/auditExport.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`, `src/analysis/codeLayers.test.ts`, `src/analysis/audit33.test.ts`):
+  - **Статус:** реализован и верифицирован (код `c6903ca`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2783`, `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2784`).
+  - Изменения:
+    1. `src/analysis/codeLayers.ts`: экспорт `CODE_RULES` (12 правил: `todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `empty_catch`, `allow_attr`, `any_type`, `suppress`, `test_skip`, `assert_removed`, `tautology`, `empty_test`), `extractWrittenBlocks(steps)` через `pairCalls`, `codeFileKind(path)`, `isTestFile(path)`, `buildViews(src, rust)` (`{raw, noStr, noCom, codeOnly}`), `scanBlock(block)` и `analyzeCode(steps)` (пропуск блоков длиннее 2 000 000 символов).
+    2. `src/analysis/audit.ts`: добавлены `AuditConfig.codeChecks?: boolean` и `AuditPacket.code?: CodeFinding[] | null`, учёт ошибок и предупреждений анализа кода в `counts.errors` / `counts.warnings` и `verdict`.
+    3. `src/analysis/auditExport.ts`: вывод ключа `code` в JSON (после `process` или `required`) и раздела `## Код: заглушки, ослабление проверок, фиктивные тесты (N)` в Markdown.
+    4. `src/analysis/auditCli.ts` и `docs/VERIFIER_GUIDE.md`: флаг `--code` в CLI и описание 12 правил в руководстве проверяющего.
+  - Тесты: 72 теста в `src/analysis/codeLayers.test.ts` (SHA-256 `50d0d63a21b2f1a330161ba53dac0d1c5943c0ce8bf1da5c470cf580f8e779ac`) и 21 тест в `src/analysis/audit33.test.ts` (SHA-256 `155a850463422e291c7049629022a98b646e6e9995b178a6ae7993cbe859d702`); полный сьют Vitest 1598 passed, 0 failed (`RUN-2734`, `RUN-2783`); Rust `cargo test` 217 passed, 0 failed (`RUN-2784`); `npm run typecheck` (`RUN-2732`, exit 0); `npm run build` (`RUN-2733`, exit 0).
+  - Мутационный аудит на коммите `c6903ca`: 16 мутаций `MUT-001`–`MUT-016` (по 4 на файл: `MUT-001`–`MUT-004` в `src/analysis/codeLayers.ts`, `MUT-005`–`MUT-008` в `src/analysis/audit.ts`, `MUT-009`–`MUT-012` в `src/analysis/auditExport.ts`, `MUT-013`–`MUT-016` в `src/analysis/auditCli.ts`) — все 16 `KILLED`, 0 `SURVIVED`.
+  - Приёмка: `node scripts/evidence.mjs --label "step 3.3 verify_task" -- "node scripts/verify_task.mjs --base de70d25 --solo"` (`RUN-2785`, `TASK DONE`, роли не разделены).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -617,3 +627,4 @@
 41. **Шаг 3.1**: Проверка строки «Загружено: …» против реальных чтений файлов в сессии и глубина чтения (`src/analysis/loadedClaims.ts`, `src/analysis/audit.ts`, `src/analysis/audit31.test.ts`). Реализован и верифицирован (код `3c4eb58`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2466`, Vitest 1463 passed, 8 мутаций `MUT-005`–`MUT-010`, `MUT-012`, `MUT-014` KILLED).
 42. **Шаг TD-02**: Приёмка (verify_task) учитывает Rust (`scripts/verify_task.mjs`, `scripts/check_roles.mjs`, `scripts/evidence.config.json`, `scripts/roles.config.json`, `tests/verify_task_rust.test.ts`). Реализован и верифицирован на коммите `f595679` (свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` RUN-2574, `artifacts/test-evidence/RUST_RESULTS.md` RUN-2575; Vitest 1491 passed, Rust 201 passed; 8 мутаций MUT-001–MUT-008 KILLED).
 43. **Шаг TD-03**: Поддержка повторяющихся call_id и пустых выходов отменённых шагов в декодере и аудите (`step_decoder.rs`, `callPairing.ts`, `audit.ts`, `loadedClaims.ts`, `findings.ts`). Принят (код `fd7dacb`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2663`, `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2664`, 20 мутаций `MUT-001`–`MUT-020` KILLED, `verify_task` `RUN-2729` `TASK DONE`).
+44. **Шаг 3.3**: Анализ кода, записанного агентом в сессии (L0 / L1 / anti-slop, `codeLayers.ts`, `audit.ts`, `auditExport.ts`, `auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Реализован и верифицирован (код `c6903ca`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2783`, `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2784`, Vitest 1598 passed, Rust 217 passed, 16 мутаций `MUT-001`–`MUT-016` KILLED, `verify_task` `RUN-2785` `TASK DONE`).
