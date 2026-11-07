@@ -104,6 +104,9 @@ export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
     required: packet.required,
     ...(packet.process !== null ? { process: packet.process } : {}),
     ...(packet.code !== null && packet.code !== undefined ? { code: packet.code } : {}),
+    ...(packet.behavior !== null && packet.behavior !== undefined
+      ? { behavior: packet.behavior }
+      : {}),
     findings: packet.findings,
     filesRead: packet.filesRead,
     filesWritten: packet.filesWritten,
@@ -234,6 +237,20 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
         const sev = c.severity === 'error' ? 'ошибка' : 'предупреждение';
         const loc = c.line === null ? c.path : `${c.path}:${c.line}`;
         return `- [${sev}] шаг ${c.stepIdx} · ${loc} · ${c.title} — ${c.snippet}`;
+      }),
+    );
+  }
+
+  if (packet.behavior !== null && packet.behavior !== undefined) {
+    appendListSection(
+      '## Поведение: зацикливание, застревание, пустые ходы',
+      packet.behavior.map((b) => {
+        const sev = b.severity === 'error' ? 'ошибка' : 'предупреждение';
+        const stepsLabel =
+          b.stepIdx === b.lastStepIdx
+            ? `шаг ${b.stepIdx}`
+            : `шаги ${b.stepIdx}–${b.lastStepIdx}`;
+        return `- [${sev}] ${stepsLabel} · ${b.title} — ${b.detail}`;
       }),
     );
   }

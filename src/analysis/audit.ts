@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
 import { pairCalls } from './callPairing';
 import { claimLines } from './claimChecks';
+import { analyzeBehavior, type BehaviorFinding } from './behavior';
 import { analyzeCode, type CodeFinding } from './codeLayers';
 import { findIssues, type Finding } from './findings';
 import { extractLoadedClaims } from './loadedClaims';
@@ -39,6 +40,7 @@ export interface AuditConfig {
   requiredActions?: RequiredAction[];
   processChecks?: boolean;
   codeChecks?: boolean;
+  behaviorChecks?: boolean;
   taskText?: string | null;
 }
 
@@ -163,6 +165,7 @@ export interface AuditPacket {
   required: RequiredCheck[];
   process: ProcessCheck[] | null;
   code?: CodeFinding[] | null;
+  behavior?: BehaviorFinding[] | null;
   findings: Finding[];
   counts: { errors: number; warnings: number };
   verdict: 'clean' | 'warnings' | 'violations';
@@ -1303,16 +1306,33 @@ export function buildAuditPacket(
   const codeWarnings =
     code === null ? 0 : code.filter((f) => f.severity === 'warning').length;
 
+  const behavior: BehaviorFinding[] | null = config.behaviorChecks
+    ? analyzeBehavior(sortedSteps)
+    : null;
+  const behaviorErrors =
+    behavior === null ? 0 : behavior.filter((f) => f.severity === 'error').length;
+  const behaviorWarnings =
+    behavior === null ? 0 : behavior.filter((f) => f.severity === 'warning').length;
+
   const errorViolations = violations.filter((v) => v.severity === 'error').length;
   const contradictedClaims = claims.filter((c) => c.status === 'contradicted').length;
   const undoneRequired = required.filter((r) => !r.done).length;
   const errors =
-    errorViolations + contradictedClaims + undoneRequired + processErrors + codeErrors;
+    errorViolations +
+    contradictedClaims +
+    undoneRequired +
+    processErrors +
+    codeErrors +
+    behaviorErrors;
 
   const warningViolations = violations.filter((v) => v.severity === 'warning').length;
   const nonInfoFindings = findings.filter((f) => f.severity !== 'info').length;
   const warnings =
-    warningViolations + nonInfoFindings + processWarnings + codeWarnings;
+    warningViolations +
+    nonInfoFindings +
+    processWarnings +
+    codeWarnings +
+    behaviorWarnings;
 
   const verdict: AuditPacket['verdict'] =
     errors > 0 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';
@@ -1331,6 +1351,7 @@ export function buildAuditPacket(
     required,
     process,
     code,
+    behavior,
     findings,
     counts: { errors, warnings },
     verdict,

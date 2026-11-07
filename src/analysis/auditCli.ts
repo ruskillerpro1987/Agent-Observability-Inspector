@@ -26,6 +26,7 @@ export const USAGE = [
   '  --process                проверять процесс по правилам проекта (включено по умолчанию)',
   '  --no-process             не проверять процесс по правилам проекта',
   '  --code                   Проверять записанный агентом код на заглушки и фиктивные тесты',
+  '  --behavior               Проверять поведение агента (зацикливание, застревание, пустые ходы)',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -40,6 +41,7 @@ export interface CliArgs {
   allowAgentHome: boolean;
   process: boolean;
   code?: boolean;
+  behavior?: boolean;
   allowOutside: string[];
   require: string[];
   requireFile: string | null;
@@ -74,6 +76,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let allowAgentHome = false;
   let processFlag = true;
   let codeFlag = false;
+  let behaviorFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -130,6 +133,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
         return { kind: 'error', message: 'Параметр --code не принимает значение' };
       }
       codeFlag = true;
+      continue;
+    }
+
+    if (name === '--behavior') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --behavior не принимает значение' };
+      }
+      behaviorFlag = true;
       continue;
     }
 
@@ -204,6 +215,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       allowAgentHome,
       process: processFlag,
       ...(codeFlag ? { code: true } : {}),
+      ...(behaviorFlag ? { behavior: true } : {}),
       allowOutside,
       require,
       requireFile,
@@ -295,6 +307,10 @@ export function runAuditCli({
 
   if (args.code) {
     config.codeChecks = true;
+  }
+
+  if (args.behavior) {
+    config.behaviorChecks = true;
   }
 
   if (args.allowAgentHome) {
