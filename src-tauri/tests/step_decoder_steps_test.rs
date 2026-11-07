@@ -607,22 +607,17 @@ fn decode_steps_tool_result_text_sources() {
         ]),
         Ok("z2".to_string())
     );
-    // .140.2 без .1 и без .31.2 — прежняя ошибка про отсутствующее .1 (текста нет нигде)
-    let no_1 = Err(StepDecoderError::MissingField {
-        step_idx: 2,
-        context: ".140.2",
-        field_number: 1,
-    });
+    // .140.2 без .1 и без .31.2 и без описания — это не ошибка, а пустой текст (инструмент не вернул вывода)
     assert_eq!(
         text_of(vec![enc_len(140, &enc_len(2, &enc_len(2, b"y")))]),
-        no_1
+        Ok(String::new())
     );
     assert_eq!(
         text_of(vec![
             enc_len(140, &enc_len(2, &enc_len(2, b"y"))),
             enc_len(31, &enc_len(3, b"only 3"))
         ]),
-        no_1
+        Ok(String::new())
     );
     // .1 главнее .31.2 и в этом случае: пустое .1 — валидный текст, откат не нужен
     assert_eq!(
@@ -654,6 +649,183 @@ fn decode_steps_tool_result_text_sources() {
             .unwrap()
             .status,
         7
+    );
+}
+
+// .140.2.3.10 = описание результата (так отвечают schedule, manage_task и другие инструменты без обычного вывода)
+fn summary_140(text: &[u8]) -> Vec<u8> {
+    enc_len(140, &enc_len(2, &enc_len(3, &enc_len(10, text))))
+}
+
+// Реальный кадр результата инструмента schedule из сессии 4ee638ce (шаг 69): .140.1 — аргументы, .140.2.3 — описание,
+// .140.2.6 — тип. Поля .140.2.1 нет. Раньше весь сеанс не открывался (ни в приложении, ни в аудите, код 66).
+fn real_schedule_tail() -> Vec<Vec<u8>> {
+    let arg = |k: &[u8], v: &[u8]| enc_len(1, &cat(&[enc_len(1, k), enc_len(2, v)]));
+    let note = cat(&[
+        enc_len(5, b"Timed"),
+        enc_len(6, b"timer"),
+        enc_len(7, b"timers"),
+        enc_len(9, &enc_len(1, b"5s")),
+        enc_len(10, b"\n)> Check task-35 status\n\n**Status**: Fired"),
+    ]);
+    let kind = cat(&[
+        enc_len(1, b"type.googleapis.com/exa.cortex.core.tools.Schedule"),
+        enc_len(2, &cat(&[enc_len(1, b"timer"), enc_len(2, b"fired")])),
+    ]);
+    vec![enc_len(
+        140,
+        &cat(&[
+            arg(b"Prompt", b"Check task-35 status"),
+            arg(b"DurationSeconds", b"5"),
+            enc_len(2, &cat(&[enc_len(3, &note), enc_len(6, &kind)])),
+        ]),
+    )]
+}
+
+#[test]
+fn decode_steps_tool_without_output_text_uses_summary() {
+    let text_of = |status: i64, tail: Vec<Vec<u8>>| -> Result<String, StepDecoderError> {
+        decode_steps(&pair("schedule", "{}", status, &tail))
+            .map(|mut v| v.remove(1).tool_result.expect("result").text)
+    };
+    // реальная форма: ни .140.2.1, ни .31.2, есть только описание .140.2.3.10
+    assert_eq!(
+        text_of(3, real_schedule_tail()),
+        Ok("\n)> Check task-35 status\n\n**Status**: Fired".to_string())
+    );
+    // простая форма и пустое описание
+    assert_eq!(
+        text_of(3, vec![summary_140(b"Fired")]),
+        Ok("Fired".to_string())
+    );
+    assert_eq!(text_of(3, vec![summary_140(b"")]), Ok(String::new()));
+    // статус 7 тоже читается, а описание берётся, если нет .31.2
+    assert_eq!(
+        text_of(7, vec![summary_140(b"oops")]),
+        Ok("oops".to_string())
+    );
+    // приоритет: .140.2.1 > .31.2 > .140.2.3.10
+    let full = enc_len(
+        140,
+        &enc_len(
+            2,
+            &cat(&[enc_len(1, b"main"), enc_len(3, &enc_len(10, b"sum"))]),
+        ),
+    );
+    assert_eq!(text_of(3, vec![full]), Ok("main".to_string()));
+    assert_eq!(
+        text_of(3, vec![summary_140(b"sum"), err_31(b"err")]),
+        Ok("err".to_string())
+    );
+    // у отменённого шага описание не берём: вывода не было, как и раньше
+    assert_eq!(text_of(6, vec![summary_140(b"sum")]), Ok(String::new()));
+    assert_eq!(text_of(6, vec![]), Ok(String::new()));
+    // отменённый с .31.2 или .140.2.1 — по-прежнему берёт их
+    assert_eq!(
+        text_of(6, vec![summary_140(b"sum"), err_31(b"cut")]),
+        Ok("cut".to_string())
+    );
+    // .140.2 есть, но совсем пустой — пустой текст при любом статусе
+    for status in [3, 6, 7] {
+        assert_eq!(
+            text_of(status, vec![enc_len(140, &enc_len(2, &[]))]),
+            Ok(String::new()),
+            "status {status}"
+        );
+    }
+    // .140.2.3 без .10 — пустой текст
+    assert_eq!(
+        text_of(
+            3,
+            vec![enc_len(
+                140,
+                &enc_len(2, &enc_len(3, &enc_len(5, b"Timed")))
+            )]
+        ),
+        Ok(String::new())
+    );
+    // без .140.2 описание не ищется: нет текста — прежняя ошибка
+    assert_eq!(
+        text_of(3, vec![]),
+        Err(StepDecoderError::MissingToolResultText {
+            step_idx: 2,
+            call_id: "c1".into()
+        })
+    );
+}
+
+#[test]
+fn decode_steps_summary_fallback_keeps_strict_structure_errors() {
+    let run = |tail: Vec<Vec<u8>>| decode_steps(&pair("schedule", "{}", 3, &tail));
+    // повтор .140.2.3 и повтор .140.2.3.10 — по-прежнему ошибки
+    assert_eq!(
+        run(vec![enc_len(
+            140,
+            &enc_len(
+                2,
+                &cat(&[
+                    enc_len(3, &enc_len(10, b"a")),
+                    enc_len(3, &enc_len(10, b"b"))
+                ])
+            )
+        )]),
+        Err(StepDecoderError::DuplicateField {
+            step_idx: 2,
+            context: ".140.2",
+            field_number: 3
+        })
+    );
+    assert_eq!(
+        run(vec![enc_len(
+            140,
+            &enc_len(
+                2,
+                &enc_len(3, &cat(&[enc_len(10, b"a"), enc_len(10, b"b")]))
+            )
+        )]),
+        Err(StepDecoderError::DuplicateField {
+            step_idx: 2,
+            context: ".140.2.3",
+            field_number: 10
+        })
+    );
+    // невалидный UTF-8 в описании
+    assert_eq!(
+        run(vec![summary_140(&[b'o', 0xFF])]),
+        Err(StepDecoderError::Wire {
+            step_idx: 2,
+            context: ".140.2.3",
+            source: WireError::InvalidUtf8 { valid_up_to: 1 }
+        })
+    );
+    // битое вложенное .140.2.3
+    assert_eq!(
+        run(vec![enc_len(140, &enc_len(2, &enc_len(3, &[0x38])))]),
+        Err(StepDecoderError::Wire {
+            step_idx: 2,
+            context: ".140.2.3",
+            source: WireError::UnexpectedEof { offset: 1 }
+        })
+    );
+    // соседние шаги читаются, шаг с описанием не ломает сеанс
+    let call1 = call_msg("c1", "schedule", "{}");
+    let call2 = call_msg("c2", "run_command", "{\"CommandLine\":\"git status\"}");
+    let steps = vec![
+        model_step_with(1, &[], std::slice::from_ref(&call1)),
+        result_step_with(2, 3, &call1, &real_schedule_tail()),
+        model_step_with(3, &[], std::slice::from_ref(&call2)),
+        result_step_with(4, 3, &call2, &[out_140(b"On branch main")]),
+    ];
+    let decoded = decode_steps(&steps).expect("decode");
+    assert_eq!(decoded.len(), 4);
+    let r = decoded[1].tool_result.as_ref().unwrap();
+    assert_eq!(r.tool_name, "schedule");
+    assert_eq!(r.call_id, "c1");
+    assert_eq!(r.status, 3);
+    assert!(r.text.contains("**Status**: Fired"));
+    assert_eq!(
+        decoded[3].tool_result.as_ref().unwrap().text,
+        "On branch main"
     );
 }
 

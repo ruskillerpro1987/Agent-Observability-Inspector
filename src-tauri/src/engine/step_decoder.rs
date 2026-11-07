@@ -525,6 +525,7 @@ const CTX_STEP_PAYLOAD: &str = "step_payload";
 const CTX_20: &str = ".20";
 const CTX_140: &str = ".140";
 const CTX_140_2: &str = ".140.2";
+const CTX_140_2_3: &str = ".140.2.3";
 const CTX_31: &str = ".31";
 const TOOL_RUN_COMMAND: &str = "run_command";
 const TOOL_VIEW_FILE: &str = "view_file";
@@ -630,14 +631,19 @@ fn decode_tool_result_text(
             if let Some(text) = extract_field_31_2(top, step_idx)? {
                 return Ok(text);
             }
-            if step_status == 6 {
-                return Ok(String::new());
+            if step_status != 6 {
+                if let Some(field_140_2_3) =
+                    optional_unique_field(&msg_140_2, step_idx, CTX_140_2, 3)?
+                {
+                    let msg_140_2_3 = parse_nested(field_140_2_3, step_idx, CTX_140_2_3)?;
+                    if let Some(text) =
+                        optional_unique_str(&msg_140_2_3, step_idx, CTX_140_2_3, 10)?
+                    {
+                        return Ok(text.to_string());
+                    }
+                }
             }
-            return Err(StepDecoderError::MissingField {
-                step_idx,
-                context: CTX_140_2,
-                field_number: 1,
-            });
+            return Ok(String::new());
         }
     }
     if let Some(text) = extract_field_31_2(top, step_idx)? {

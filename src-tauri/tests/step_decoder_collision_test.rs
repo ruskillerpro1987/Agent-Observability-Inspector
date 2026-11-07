@@ -601,18 +601,14 @@ fn cancelled_result_keeps_real_text_when_present() {
     );
 }
 
-// 15: для других статусов отсутствие текста остаётся ошибкой (в том числе рядом с 6: 3, 7 и 5)
+// 15: для других статусов (контракт TD-04): .140.2 без текста нигде — пустой текст, а полное отсутствие .140 и .31 — по-прежнему ошибка
 #[test]
-fn missing_result_text_is_still_an_error_for_non_cancelled_statuses() {
+fn missing_result_text_for_non_cancelled_statuses_follows_td04_contract() {
     for status in [0, 1, 2, 3, 5, 7, 8] {
         assert_eq!(
             decode_one("run_command", status, &real_cancelled_tail()).map(|r| r.text),
-            Err(StepDecoderError::MissingField {
-                step_idx: 2,
-                context: ".140.2",
-                field_number: 1
-            }),
-            "status {status}: есть .140.2 без .1"
+            Ok(String::new()),
+            "status {status}: есть .140.2 без .1, .31.2 и .140.2.3.10"
         );
         assert_eq!(
             decode_one("run_command", status, &[]).map(|r| r.text),
