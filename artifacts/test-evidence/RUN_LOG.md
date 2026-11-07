@@ -1674,3 +1674,28 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-2871 — step 3.4 verify_task
+- Время: 2026-11-07T18:26:43.762Z · длительность 0.3s
+- HEAD: `1ae8e1c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4608694 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2871.log` (sha256 cdd8eb83833c6f7c)
+
+```text
+Задача 4608694..1ae8e1c · последний коммит с кодом 1477116 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2869 на 1477116: 1671 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2869 на 1477116: 1671 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на 1477116
+✔ Мутации [src/analysis/auditCli.ts]: MUT-013, MUT-014, MUT-015, MUT-016 KILLED на 1477116
+✔ Мутации [src/analysis/auditExport.ts]: MUT-009, MUT-010, MUT-011, MUT-012 KILLED на 1477116
+✔ Мутации [src/analysis/behavior.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на 1477116
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 55
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
