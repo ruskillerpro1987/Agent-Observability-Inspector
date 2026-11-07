@@ -103,6 +103,7 @@ export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
     claims: packet.claims,
     required: packet.required,
     ...(packet.process !== null ? { process: packet.process } : {}),
+    ...(packet.code !== null && packet.code !== undefined ? { code: packet.code } : {}),
     findings: packet.findings,
     filesRead: packet.filesRead,
     filesWritten: packet.filesWritten,
@@ -224,6 +225,17 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
       }
     }
     lines.push('');
+  }
+
+  if (packet.code !== null && packet.code !== undefined) {
+    appendListSection(
+      '## Код: заглушки, ослабление проверок, фиктивные тесты',
+      packet.code.map((c) => {
+        const sev = c.severity === 'error' ? 'ошибка' : 'предупреждение';
+        const loc = c.line === null ? c.path : `${c.path}:${c.line}`;
+        return `- [${sev}] шаг ${c.stepIdx} · ${loc} · ${c.title} — ${c.snippet}`;
+      }),
+    );
   }
 
   appendListSection(

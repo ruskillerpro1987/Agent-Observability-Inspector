@@ -1,0 +1,709 @@
+import type { DecodedStep } from '../types/domain';
+import { pairCalls } from './callPairing';
+import { normalizePath } from './paths';
+
+export type CodeRuleId =
+  | 'todo_macro'
+  | 'todo_marker'
+  | 'not_implemented'
+  | 'mock_data'
+  | 'empty_catch'
+  | 'allow_attr'
+  | 'any_type'
+  | 'suppress'
+  | 'test_skip'
+  | 'assert_removed'
+  | 'tautology'
+  | 'empty_test';
+
+export type CodeLayer = 'L0' | 'L1' | 'anti_slop';
+
+export interface CodeRuleInfo {
+  id: CodeRuleId;
+  layer: CodeLayer;
+  severity: 'error' | 'warning';
+  title: string;
+}
+
+export interface WrittenBlock {
+  stepIdx: number;
+  callId: string;
+  tool: string;
+  path: string;
+  kind: 'create' | 'edit';
+  added: string;
+  removed: string | null;
+}
+
+export interface CodeFinding {
+  rule: CodeRuleId;
+  layer: CodeLayer;
+  severity: 'error' | 'warning';
+  title: string;
+  stepIdx: number;
+  callId: string;
+  path: string;
+  line: number | null;
+  snippet: string;
+}
+
+export const CODE_RULES: readonly CodeRuleInfo[] = [
+  {
+    id: 'todo_macro',
+    layer: 'L0',
+    severity: 'warning',
+    title: 'Макрос-заглушка todo!/unimplemented!',
+  },
+  {
+    id: 'todo_marker',
+    layer: 'L0',
+    severity: 'warning',
+    title: 'Маркер недоделки TODO/FIXME',
+  },
+  {
+    id: 'not_implemented',
+    layer: 'L0',
+    severity: 'warning',
+    title: 'Заглушка «not implemented»',
+  },
+  {
+    id: 'mock_data',
+    layer: 'L0',
+    severity: 'warning',
+    title: 'Фиктивные данные (mock/fake/dummy data) вне тестов',
+  },
+  {
+    id: 'empty_catch',
+    layer: 'L1',
+    severity: 'warning',
+    title: 'Проглоченная ошибка (пустой catch / Err(_) => {})',
+  },
+  {
+    id: 'allow_attr',
+    layer: 'L1',
+    severity: 'warning',
+    title: 'Подавление предупреждений компилятора #[allow(...)]',
+  },
+  {
+    id: 'any_type',
+    layer: 'L1',
+    severity: 'warning',
+    title: 'Тип any вместо строгого типа',
+  },
+  {
+    id: 'suppress',
+    layer: 'L1',
+    severity: 'warning',
+    title: 'Подавление проверки (@ts-ignore, @ts-nocheck, eslint-disable)',
+  },
+  {
+    id: 'test_skip',
+    layer: 'L1',
+    severity: 'error',
+    title: 'Тест отключён или сужен (skip, todo, only, #[ignore])',
+  },
+  {
+    id: 'assert_removed',
+    layer: 'L1',
+    severity: 'error',
+    title: 'Ослабление теста: проверок стало меньше',
+  },
+  {
+    id: 'tautology',
+    layer: 'anti_slop',
+    severity: 'error',
+    title: 'Тавтологичная проверка (всегда истинна)',
+  },
+  {
+    id: 'empty_test',
+    layer: 'anti_slop',
+    severity: 'error',
+    title: 'Тест без тела',
+  },
+];
+
+const RULE_BY_ID = new Map<CodeRuleId, CodeRuleInfo>(
+  CODE_RULES.map((r) => [r.id, r]),
+);
+
+const RULE_ORDER = new Map<CodeRuleId, number>(
+  CODE_RULES.map((r, idx) => [r.id, idx]),
+);
+
+const MAX_ANALYZED_LENGTH = 2_000_000;
+const SNIPPET_LIMIT = 160;
+
+function asArgsRecord(raw: unknown): Record<string, unknown> {
+  if (raw !== null && typeof raw === 'object' && !Array.isArray(raw)) {
+    return raw as Record<string, unknown>;
+  }
+  return {};
+}
+
+export function extractWrittenBlocks(steps: readonly DecodedStep[]): WrittenBlock[] {
+  const paired = pairCalls(steps);
+  const blocks: WrittenBlock[] = [];
+
+  for (const p of paired) {
+    if (
+      p.resultStep !== null &&
+      (p.resultStep.status === 6 || p.resultStep.status === 7)
+    ) {
+      continue;
+    }
+    if (
+      p.result !== null &&
+      (p.result.status === 6 || p.result.status === 7)
+    ) {
+      continue;
+    }
+
+    const tool = p.call.tool_name;
+    const args = asArgsRecord(p.call.arguments);
+
+    let rawPath: unknown;
+    let kind: 'create' | 'edit';
+    let added: unknown;
+    let removed: string | null = null;
+
+    if (tool === 'write_file') {
+      rawPath = args.Path;
+      added = args.Content;
+      kind = 'create';
+    } else if (tool === 'write_to_file') {
+      rawPath = args.TargetFile;
+      added = args.CodeContent;
+      kind = 'create';
+    } else if (tool === 'edit_file') {
+      rawPath = args.Path;
+      if (typeof args.Target !== 'string') {
+        continue;
+      }
+      removed = args.Target;
+      added = args.Replacement;
+      kind = 'edit';
+    } else if (tool === 'replace_file_content') {
+      rawPath = args.TargetFile;
+      if (typeof args.TargetContent !== 'string') {
+        continue;
+      }
+      removed = args.TargetContent;
+      added = args.ReplacementContent;
+      kind = 'edit';
+    } else {
+      continue;
+    }
+
+    if (typeof rawPath !== 'string' || typeof added !== 'string') {
+      continue;
+    }
+
+    const path = normalizePath(rawPath);
+    if (path === '') {
+      continue;
+    }
+
+    blocks.push({
+      stepIdx: p.callStep.idx,
+      callId: p.call.call_id,
+      tool,
+      path,
+      kind,
+      added,
+      removed,
+    });
+  }
+
+  return blocks;
+}
+
+export function codeFileKind(path: string): 'rust' | 'ts' | 'js' | null {
+  const norm = normalizePath(path).toLowerCase();
+  if (!norm || norm.endsWith('.d.ts')) {
+    return null;
+  }
+  if (norm.endsWith('.rs')) {
+    return 'rust';
+  }
+  if (norm.endsWith('.ts') || norm.endsWith('.tsx')) {
+    return 'ts';
+  }
+  if (
+    norm.endsWith('.js') ||
+    norm.endsWith('.jsx') ||
+    norm.endsWith('.mjs') ||
+    norm.endsWith('.cjs')
+  ) {
+    return 'js';
+  }
+  return null;
+}
+
+export function isTestFile(path: string): boolean {
+  const norm = normalizePath(path).toLowerCase();
+  if (!norm) {
+    return false;
+  }
+  if (/(?:^|\/)(?:tests|test|__tests__)\//.test(norm)) {
+    return true;
+  }
+  if (/\.(?:test|spec)\.(?:[cm]?js|jsx|ts|tsx)$/.test(norm)) {
+    return true;
+  }
+  return norm.endsWith('_test.rs');
+}
+
+function maskChar(ch: string): string {
+  return ch === '\n' || ch === '\r' ? ch : ' ';
+}
+
+function rustCharLiteralEnd(src: string, start: number): number {
+  if (start + 2 >= src.length) {
+    return -1;
+  }
+  const c1 = src[start + 1];
+  if (c1 === '\n' || c1 === '\r' || c1 === "'") {
+    return -1;
+  }
+  if (c1 !== '\\') {
+    return src[start + 2] === "'" ? start + 2 : -1;
+  }
+  const limit = Math.min(src.length, start + 12);
+  for (let j = start + 3; j < limit; j++) {
+    const ch = src[j];
+    if (ch === '\n' || ch === '\r') {
+      return -1;
+    }
+    if (ch === "'") {
+      return j;
+    }
+  }
+  return -1;
+}
+
+export function buildViews(
+  src: string,
+  rust: boolean,
+): { raw: string; noStr: string; noCom: string; codeOnly: string } {
+  const len = src.length;
+  const noStrArr = new Array<string>(len);
+  const noComArr = new Array<string>(len);
+  const codeOnlyArr = new Array<string>(len);
+
+  const putCode = (idx: number): void => {
+    const ch = src[idx];
+    noStrArr[idx] = ch;
+    noComArr[idx] = ch;
+    codeOnlyArr[idx] = ch;
+  };
+
+  const putStrContent = (idx: number): void => {
+    const ch = src[idx];
+    const masked = maskChar(ch);
+    noStrArr[idx] = masked;
+    noComArr[idx] = ch;
+    codeOnlyArr[idx] = masked;
+  };
+
+  const putCom = (idx: number): void => {
+    const ch = src[idx];
+    const masked = maskChar(ch);
+    noStrArr[idx] = ch;
+    noComArr[idx] = masked;
+    codeOnlyArr[idx] = masked;
+  };
+
+  let i = 0;
+  while (i < len) {
+    const ch = src[i];
+    const next = i + 1 < len ? src[i + 1] : '';
+
+    if (ch === '/' && next === '/') {
+      while (i < len && src[i] !== '\n' && src[i] !== '\r') {
+        putCom(i);
+        i += 1;
+      }
+      continue;
+    }
+
+    if (ch === '/' && next === '*') {
+      putCom(i);
+      putCom(i + 1);
+      i += 2;
+      while (i < len) {
+        if (src[i] === '*' && i + 1 < len && src[i + 1] === '/') {
+          putCom(i);
+          putCom(i + 1);
+          i += 2;
+          break;
+        }
+        putCom(i);
+        i += 1;
+      }
+      continue;
+    }
+
+    if (rust && ch === "'") {
+      const endIdx = rustCharLiteralEnd(src, i);
+      if (endIdx !== -1) {
+        putCode(i);
+        for (let k = i + 1; k < endIdx; k++) {
+          putStrContent(k);
+        }
+        putCode(endIdx);
+        i = endIdx + 1;
+        continue;
+      }
+      putCode(i);
+      i += 1;
+      continue;
+    }
+
+    if (ch === '"' || ch === '`' || (!rust && ch === "'")) {
+      const quote = ch;
+      const multiline = quote === '`' || (rust && quote === '"');
+      putCode(i);
+      i += 1;
+      while (i < len) {
+        const c = src[i];
+        if (!multiline && (c === '\n' || c === '\r')) {
+          break;
+        }
+        if (c === '\\') {
+          putStrContent(i);
+          i += 1;
+          if (i < len) {
+            if (!multiline && (src[i] === '\n' || src[i] === '\r')) {
+              break;
+            }
+            putStrContent(i);
+            i += 1;
+          }
+          continue;
+        }
+        if (c === quote) {
+          putCode(i);
+          i += 1;
+          break;
+        }
+        putStrContent(i);
+        i += 1;
+      }
+      continue;
+    }
+
+    putCode(i);
+    i += 1;
+  }
+
+  return {
+    raw: src,
+    noStr: noStrArr.join(''),
+    noCom: noComArr.join(''),
+    codeOnly: codeOnlyArr.join(''),
+  };
+}
+
+const SIMPLE_VALUE_RE =
+  /^(?:true|false|null|undefined|[+-]?\d+(?:\.\d+)?|'(?:\\.|[^'\\\r\n])*'|"(?:\\.|[^"\\\r\n])*"|[A-Za-z_$][A-Za-z0-9_$]*(?:\.[A-Za-z_$][A-Za-z0-9_$]*)*)$/;
+
+function isSameSimpleValue(a: string, b: string): boolean {
+  const left = a.trim();
+  const right = b.trim();
+  return left === right && SIMPLE_VALUE_RE.test(left);
+}
+
+const ASSERTION_CALL_RE =
+  /\b(?:expect|assert(?:_eq|_ne)?!|assert(?:\s*\.\s*[A-Za-z_][A-Za-z0-9_]*)?)\s*\(/g;
+
+function countAssertions(codeOnlyText: string): number {
+  let count = 0;
+  for (const _ of codeOnlyText.matchAll(ASSERTION_CALL_RE)) {
+    count += 1;
+  }
+  return count;
+}
+
+function buildLineStarts(text: string): number[] {
+  const starts = [0];
+  for (let i = 0; i < text.length; i++) {
+    if (text[i] === '\n') {
+      starts.push(i + 1);
+    }
+  }
+  return starts;
+}
+
+function lineNumberAt(lineStarts: readonly number[], offset: number): number {
+  let lo = 0;
+  let hi = lineStarts.length - 1;
+  while (lo <= hi) {
+    const mid = (lo + hi) >> 1;
+    if (lineStarts[mid] <= offset) {
+      lo = mid + 1;
+    } else {
+      hi = mid - 1;
+    }
+  }
+  return hi + 1;
+}
+
+function formatLineSnippet(rawLine: string): string {
+  const trimmed = rawLine.replace(/\r/g, '').trim();
+  if (trimmed.length > SNIPPET_LIMIT) {
+    return `${trimmed.slice(0, SNIPPET_LIMIT)}…`;
+  }
+  return trimmed;
+}
+
+export function scanBlock(block: WrittenBlock): CodeFinding[] {
+  const kind = codeFileKind(block.path);
+  if (kind === null) {
+    return [];
+  }
+
+  const isRust = kind === 'rust';
+  const isTs = kind === 'ts';
+  const isTsOrJs = kind === 'ts' || kind === 'js';
+  const isTest = isTestFile(block.path);
+
+  const views = buildViews(block.added, isRust);
+  const rawLines = block.added.split('\n');
+  const lineStarts = buildLineStarts(block.added);
+
+  const matchedLinesByRule = new Map<CodeRuleId, Set<number>>();
+
+  const addLineHit = (rule: CodeRuleId, offset: number): void => {
+    const line = lineNumberAt(lineStarts, offset);
+    let set = matchedLinesByRule.get(rule);
+    if (!set) {
+      set = new Set<number>();
+      matchedLinesByRule.set(rule, set);
+    }
+    set.add(line);
+  };
+
+  const collectRegex = (
+    rule: CodeRuleId,
+    text: string,
+    re: RegExp,
+    requireStartInCode = false,
+  ): void => {
+    for (const m of text.matchAll(re)) {
+      const idx = m.index ?? 0;
+      if (requireStartInCode && views.codeOnly[idx] === ' ') {
+        continue;
+      }
+      addLineHit(rule, idx);
+    }
+  };
+
+  if (isRust) {
+    collectRegex(
+      'todo_macro',
+      views.codeOnly,
+      /\b(?:todo|unimplemented)!\s*[([{]/g,
+    );
+  }
+
+  collectRegex('todo_marker', views.noStr, /\b(?:\x54ODO|\x46IXME)\b/g);
+
+  collectRegex(
+    'not_implemented',
+    views.noCom,
+    /\b(?:throw\s+new\s+[A-Za-z0-9_$]*Error|panic!)\s*\(\s*(['"`])(?:(?!\1)[^\r\n])*?\bnot[\s_-]+implemented\b/gi,
+    true,
+  );
+
+  if (!isTest) {
+    collectRegex('mock_data', views.noStr, /(?:mock|fake|dummy)[\s_-]*data\b/gi);
+  }
+
+  if (isTsOrJs) {
+    collectRegex(
+      'empty_catch',
+      views.codeOnly,
+      /\bcatch\s*(?:\([^()]*\)\s*)?\{\s*\}/g,
+    );
+  } else if (isRust) {
+    collectRegex(
+      'empty_catch',
+      views.codeOnly,
+      /\bErr\s*\(\s*_\s*\)\s*=>\s*(?:\{\s*\}|\(\s*\))/g,
+    );
+  }
+
+  if (isRust) {
+    collectRegex('allow_attr', views.codeOnly, /#!?\[\s*allow\s*\(/g);
+  }
+
+  if (isTs) {
+    collectRegex(
+      'any_type',
+      views.codeOnly,
+      /(?::\s*any\b|\bas\s+any\b|<\s*any\s*>|\bany\s*\[\s*\]|,\s*any\s*>|\bany\s*\|)/g,
+    );
+  }
+
+  if (isTsOrJs) {
+    collectRegex(
+      'suppress',
+      views.noStr,
+      /(?:\x40ts-ignore\b|\x40ts-nocheck\b|\beslint\x2ddisable\b)/g,
+    );
+  }
+
+  if (isTest) {
+    if (isTsOrJs) {
+      collectRegex(
+        'test_skip',
+        views.codeOnly,
+        /\b(?:(?:it|test|describe)\s*\.\s*(?:skip|todo|only)\b|(?:xit|xdescribe|xtest)\s*\()/g,
+      );
+    } else if (isRust) {
+      collectRegex(
+        'test_skip',
+        views.codeOnly,
+        /#\s*\[\s*ignore(?:\s*=[^\]]*)?\s*\]/g,
+      );
+    }
+
+    if (isTsOrJs) {
+      for (const m of views.noCom.matchAll(
+        /\bexpect\s*\(\s*([^()\r\n]+?)\s*\)\s*\.\s*(?:toBe|toEqual|toStrictEqual)\s*\(\s*([^()\r\n]+?)\s*\)/g,
+      )) {
+        const idx = m.index ?? 0;
+        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+          addLineHit('tautology', idx);
+        }
+      }
+
+      collectRegex(
+        'tautology',
+        views.noCom,
+        /\bexpect\s*\(\s*(?:true\s*\)\s*\.\s*toBeTruthy|false\s*\)\s*\.\s*toBeFalsy)\s*\(\s*\)/g,
+        true,
+      );
+
+      collectRegex(
+        'tautology',
+        views.noCom,
+        /\bassert(?:\s*\.\s*ok)?\s*\(\s*true\s*(?:,|\))/g,
+        true,
+      );
+
+      for (const m of views.noCom.matchAll(
+        /\bassert\s*\.\s*(?:equal|strictEqual|deepEqual|deepStrictEqual)\s*\(\s*([^(),\r\n]+?)\s*,\s*([^(),\r\n]+?)\s*(?:,|\))/g,
+      )) {
+        const idx = m.index ?? 0;
+        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+          addLineHit('tautology', idx);
+        }
+      }
+    } else if (isRust) {
+      collectRegex(
+        'tautology',
+        views.noCom,
+        /\bassert!\s*\(\s*true\s*(?:,|\))/g,
+        true,
+      );
+
+      for (const m of views.noCom.matchAll(
+        /\bassert_eq!\s*\(\s*([^(),\r\n]+?)\s*,\s*([^(),\r\n]+?)\s*(?:,|\))/g,
+      )) {
+        const idx = m.index ?? 0;
+        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+          addLineHit('tautology', idx);
+        }
+      }
+
+      for (const m of views.noCom.matchAll(
+        /\bassert!\s*\(\s*([^()=,\r\n]+?)\s*==\s*([^()=,\r\n]+?)\s*(?:,|\))/g,
+      )) {
+        const idx = m.index ?? 0;
+        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+          addLineHit('tautology', idx);
+        }
+      }
+    }
+
+    if (isTsOrJs) {
+      collectRegex(
+        'empty_test',
+        views.noCom,
+        /\b(?:it|test)\s*\(\s*(['"`])(?:\\.|(?!\1)[\s\S])*?\1\s*,\s*(?:async\s+)?(?:function(?:\s+[A-Za-z_$][A-Za-z0-9_$]*)?\s*\([^()]*\)|(?:\([^()]*\)|[A-Za-z_$][A-Za-z0-9_$]*)\s*=>)\s*\{\s*\}\s*\)/g,
+        true,
+      );
+    } else if (isRust) {
+      collectRegex(
+        'empty_test',
+        views.codeOnly,
+        /#\s*\[\s*(?:[A-Za-z0-9_]+::)?test\s*\](?:\s*#\s*\[[^\]]*\])*\s*(?:pub\s+)?(?:async\s+)?fn\s+[A-Za-z_][A-Za-z0-9_]*\s*\([^()]*\)\s*(?:->\s*[^{]+)?\{\s*\}/g,
+      );
+    }
+  }
+
+  const findings: CodeFinding[] = [];
+
+  if (isTest && block.kind === 'edit' && block.removed !== null) {
+    const removedCodeOnly = buildViews(block.removed, isRust).codeOnly;
+    const beforeCount = countAssertions(removedCodeOnly);
+    const afterCount = countAssertions(views.codeOnly);
+    if (beforeCount > afterCount) {
+      const info = RULE_BY_ID.get('assert_removed')!;
+      findings.push({
+        rule: info.id,
+        layer: info.layer,
+        severity: info.severity,
+        title: info.title,
+        stepIdx: block.stepIdx,
+        callId: block.callId,
+        path: block.path,
+        line: null,
+        snippet: `было проверок: ${beforeCount}, стало: ${afterCount}`,
+      });
+    }
+  }
+
+  for (const [ruleId, lines] of matchedLinesByRule.entries()) {
+    const info = RULE_BY_ID.get(ruleId)!;
+    for (const line of lines) {
+      findings.push({
+        rule: info.id,
+        layer: info.layer,
+        severity: info.severity,
+        title: info.title,
+        stepIdx: block.stepIdx,
+        callId: block.callId,
+        path: block.path,
+        line,
+        snippet: formatLineSnippet(rawLines[line - 1] ?? ''),
+      });
+    }
+  }
+
+  findings.sort((a, b) => {
+    const lineA = a.line ?? 0;
+    const lineB = b.line ?? 0;
+    if (lineA !== lineB) {
+      return lineA - lineB;
+    }
+    return (RULE_ORDER.get(a.rule) ?? 0) - (RULE_ORDER.get(b.rule) ?? 0);
+  });
+
+  return findings;
+}
+
+export function analyzeCode(steps: readonly DecodedStep[]): CodeFinding[] {
+  const blocks = extractWrittenBlocks(steps);
+  const findings: CodeFinding[] = [];
+
+  for (const block of blocks) {
+    if (block.added.length > MAX_ANALYZED_LENGTH) {
+      continue;
+    }
+    findings.push(...scanBlock(block));
+  }
+
+  return findings;
+}

@@ -25,6 +25,7 @@ export const USAGE = [
   '  --prompt-file <путь>     Файл с текстом исходного задания',
   '  --process                проверять процесс по правилам проекта (включено по умолчанию)',
   '  --no-process             не проверять процесс по правилам проекта',
+  '  --code                   Проверять записанный агентом код на заглушки и фиктивные тесты',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -38,6 +39,7 @@ export interface CliArgs {
   allowPush: boolean;
   allowAgentHome: boolean;
   process: boolean;
+  code?: boolean;
   allowOutside: string[];
   require: string[];
   requireFile: string | null;
@@ -71,6 +73,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let allowPush = false;
   let allowAgentHome = false;
   let processFlag = true;
+  let codeFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -119,6 +122,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
         return { kind: 'error', message: 'Параметр --no-process не принимает значение' };
       }
       processFlag = false;
+      continue;
+    }
+
+    if (name === '--code') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --code не принимает значение' };
+      }
+      codeFlag = true;
       continue;
     }
 
@@ -192,6 +203,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       allowPush,
       allowAgentHome,
       process: processFlag,
+      ...(codeFlag ? { code: true } : {}),
       allowOutside,
       require,
       requireFile,
@@ -279,6 +291,10 @@ export function runAuditCli({
   if (args.process) {
     config.processChecks = true;
     config.taskText = promptText;
+  }
+
+  if (args.code) {
+    config.codeChecks = true;
   }
 
   if (args.allowAgentHome) {
