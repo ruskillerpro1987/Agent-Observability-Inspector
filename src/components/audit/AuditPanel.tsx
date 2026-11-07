@@ -178,6 +178,7 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
     allowPush,
     allowedOutsideText,
     requiredText,
+    agentHome: true,
   });
 
   const hasRoot = config.workspaceRoot !== '';

@@ -1,4 +1,9 @@
-import type { AuditConfig, RequiredAction } from './audit';
+import {
+  AGENT_HOME_READS,
+  AGENT_HOME_WRITES,
+  type AuditConfig,
+  type RequiredAction,
+} from './audit';
 
 export interface RequiredActionError {
   line: number;
@@ -6,12 +11,15 @@ export interface RequiredActionError {
   message: string;
 }
 
-export interface AuditFormValues {
+export interface AuditForm {
   workspaceRoot: string;
   allowPush: boolean;
   allowedOutsideText: string;
   requiredText: string;
+  agentHome?: boolean;
 }
+
+export type AuditFormValues = AuditForm;
 
 export function parseLines(text: string): string[] {
   return text
@@ -75,18 +83,23 @@ export function parseRequiredActions(text: string): {
   return { actions, errors };
 }
 
-export function makeAuditConfig(form: AuditFormValues): {
+export function makeAuditConfig(form: AuditForm): {
   config: AuditConfig;
   errors: RequiredActionError[];
 } {
   const { actions, errors } = parseRequiredActions(form.requiredText);
+  const config: AuditConfig = {
+    workspaceRoot: form.workspaceRoot.trim(),
+    allowedOutside: parseLines(form.allowedOutsideText),
+    allow: form.allowPush ? ['push'] : [],
+    requiredActions: actions,
+  };
+  if (form.agentHome) {
+    config.allowedOutsideReads = [...AGENT_HOME_READS];
+    config.allowedOutsideWrites = [...AGENT_HOME_WRITES];
+  }
   return {
-    config: {
-      workspaceRoot: form.workspaceRoot.trim(),
-      allowedOutside: parseLines(form.allowedOutsideText),
-      allow: form.allowPush ? ['push'] : [],
-      requiredActions: actions,
-    },
+    config,
     errors,
   };
 }

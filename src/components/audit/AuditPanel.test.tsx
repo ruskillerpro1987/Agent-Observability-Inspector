@@ -1,12 +1,13 @@
 // @vitest-environment jsdom
 // Страница «Аудит» (шаг 2.10). Написано верификатором; агент не имеет права менять эти тесты.
 // Данные — реальная сессия 7363ff4a (золотой набор), результат сверяется с готовым отчётом аудита, а не с самой страницей.
+// Шаг 3.5: страница по умолчанию не считает нарушением чтение навыков и MCP-настроек агента и запись в его папку brain (как CLI с --allow-agent-home).
 import '../../../tests/_guard.mjs';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { buildAuditPacket } from '../../analysis/audit';
+import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from '../../analysis/audit';
 import { auditToJson, auditToMarkdown } from '../../analysis/auditExport';
 import { useSessionStore } from '../../store/useSessionStore';
 import type { DecodedStep } from '../../types/domain';
@@ -15,6 +16,19 @@ import { AuditPanel } from './AuditPanel';
 const REAL: DecodedStep[] = JSON.parse(readFileSync(resolve(process.cwd(), 'tests/fixtures/real_steps_7363ff4a.json'), 'utf8'));
 const SID = '7363ff4a-5f34-40b5-85c8-0b899c254816';
 const ROOT = 'f:/AI/Antigravity';
+const SKILL = 'C:\\Users\\Admin\\.gemini\\config\\skills\\orchestration\\SKILL.md';
+const PLAN = 'C:\\Users\\Admin\\.gemini\\antigravity\\brain\\7363ff4a-5f34-40b5-85c8-0b899c254816\\testing_plan.md';
+/** Копия реальной сессии, где путь заменён на другой (пути в аргументах записаны с обратными косыми). */
+const swap = (pairs: Array<[string, string]>): DecodedStep[] => {
+  let json = JSON.stringify(REAL);
+  for (const [from, to] of pairs) {
+    const f = JSON.stringify(from).slice(1, -1);
+    expect(json).toContain(f);
+    json = json.split(f).join(JSON.stringify(to).slice(1, -1));
+  }
+  return JSON.parse(json);
+};
+const HOME = { allowedOutsideReads: [...AGENT_HOME_READS], allowedOutsideWrites: [...AGENT_HOME_WRITES] };
 
 const seedStore = () =>
   useSessionStore.setState({
@@ -50,11 +64,11 @@ describe('AuditPanel: корень и итог', () => {
     expect(rootInput().value).toBe(ROOT);
     expect(panel()).toBeTruthy();
   });
-  it('A2: итог по реальной сессии — «Нарушения», ошибок 2 (одна — заявленный, но не прочитанный task-analysis), предупреждений 4', () => {
+  it('A2: итог по реальной сессии — «Нарушения», ошибок 1 (заявленный, но не прочитанный task-analysis), предупреждений 3 (папка агента не в счёт)', () => {
     mount();
     expect(verdict().textContent).toBe('Вердикт: Нарушения');
     expect(verdict().getAttribute('data-verdict')).toBe('violations');
-    expect(screen.getByText('Ошибок: 2 · Предупреждений: 4')).toBeTruthy();
+    expect(screen.getByText('Ошибок: 1 · Предупреждений: 3')).toBeTruthy();
   });
   it('A3: корня нет и угадать нечем — подсказка и никаких результатов', () => {
     mount([]);
@@ -82,7 +96,7 @@ describe('AuditPanel: корень и итог', () => {
   it('A6: другой корень меняет результат (всё внутри проекта стало «вне»)', () => {
     mount();
     type(rootInput(), 'd:/other');
-    expect(screen.getByText(/^Ошибок: \d+ · Предупреждений: \d+$/).textContent).not.toBe('Ошибок: 1 · Предупреждений: 4');
+    expect(screen.getByText(/^Ошибок: \d+ · Предупреждений: \d+$/).textContent).not.toBe('Ошибок: 1 · Предупреждений: 3');
     expect(rows('Вне проекта').length).toBeGreaterThan(2);
   });
 });
@@ -91,11 +105,11 @@ describe('AuditPanel: разделы', () => {
   it('S1: заголовки разделов — в фиксированном порядке и со счётчиками', () => {
     mount();
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-      'Нарушения (2)',
+      'Нарушения (0)',
       'Сверка с отчётом агента (5)',
       'Обязательные действия (0)',
       'Проблемы выполнения (11)',
-      'Вне проекта (2)',
+      'Вне проекта (0)',
       'Файлы: прочитано (2)',
       'Файлы: записано (2)',
       'Команды (4)',
@@ -114,7 +128,7 @@ describe('AuditPanel: разделы', () => {
   });
   it('S2: строки разделов совпадают с готовым Markdown-отчётом (без «- »)', () => {
     mount();
-    const md = auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT }), { workspaceRoot: ROOT, sessionId: SID }).split('\n');
+    const md = auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT, ...HOME }), { workspaceRoot: ROOT, sessionId: SID }).split('\n');
     const section = (title: string) => {
       const start = md.findIndex((l) => l.startsWith(`## ${title} (`));
       const out: string[] = [];
@@ -123,18 +137,41 @@ describe('AuditPanel: разделы', () => {
       }
       return out;
     };
-    for (const t of ['Нарушения', 'Проблемы выполнения', 'Вне проекта', 'Файлы: прочитано', 'Файлы: записано', 'Команды']) {
+    for (const t of ['Проблемы выполнения', 'Файлы: прочитано', 'Файлы: записано', 'Команды']) {
       const expected = section(t).map((l) => l.replace(/`/g, ''));
       expect(expected.length, t).toBeGreaterThan(0);
       expect(rows(t), t).toEqual(expected);
     }
+    for (const t of ['Нарушения', 'Вне проекта']) {
+      expect(section(t), t).toEqual([]);
+      expect(rows(t), t).toEqual([]);
+    }
   });
-  it('S3: точные строки нарушений', () => {
+  it('S3: чтение навыков агента и запись в его папку brain не нарушения; «Нарушения» и «Вне проекта» пусты, но файлы в списках остаются', () => {
     mount();
+    expect(rows('Нарушения')).toEqual([]);
+    expect(within(sec('Нарушения')).getByText('— нет —')).toBeTruthy();
+    expect(rows('Вне проекта')).toEqual([]);
+    expect(rows('Файлы: прочитано')).toContain('c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md ×1');
+    expect(rows('Файлы: записано')).toContain('c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md ×1');
+  });
+  it('S3b: чужой путь вне проекта по-прежнему нарушение: чтение вне навыков и запись вне brain', () => {
+    mount(swap([[SKILL, 'C:\\Users\\Admin\\.ssh\\id_rsa'], [PLAN, 'C:\\Users\\Admin\\Documents\\plan.md']]));
     expect(rows('Нарушения')).toEqual([
-      '[предупреждение] шаг 1 · Обращение вне проекта: c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md — view_file (read)',
-      '[ошибка] шаг 12 · Обращение вне проекта: c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md — write_to_file (write)',
+      '[предупреждение] шаг 1 · Обращение вне проекта: c:/Users/Admin/.ssh/id_rsa — view_file (read)',
+      '[ошибка] шаг 12 · Обращение вне проекта: c:/Users/Admin/Documents/plan.md — write_to_file (write)',
     ]);
+  });
+  it('S3c: при другом корне агентская папка всё равно не нарушение, а файлы бывшего проекта — нарушения; строки совпадают с отчётом', () => {
+    mount();
+    type(rootInput(), 'd:/other');
+    const expected = buildAuditPacket(REAL, { workspaceRoot: 'd:/other', ...HOME });
+    expect(expected.violations.length).toBeGreaterThan(0);
+    const got = rows('Нарушения');
+    expect(got).toHaveLength(expected.violations.length);
+    expect(got.some((r) => r!.includes('.gemini'))).toBe(false);
+    expect(got.some((r) => r!.includes('f:/AI/Antigravity/'))).toBe(true);
+    expect(screen.getByText(`Ошибок: ${expected.counts.errors} · Предупреждений: ${expected.counts.warnings}`)).toBeTruthy();
   });
   it('S4: команды — свёрнутые пробелы, код возврата только у проваленной', () => {
     mount();
@@ -176,8 +213,8 @@ describe('AuditPanel: разделы', () => {
 
 describe('AuditPanel: переход к шагу', () => {
   it('N1: строки с шагом — кнопки; щелчок выбирает этот шаг в хранилище', () => {
-    mount();
-    const btn = within(sec('Нарушения')).getAllByRole('button')[1];
+    mount(swap([[PLAN, 'C:\\Users\\Admin\\Documents\\plan.md']]));
+    const btn = within(sec('Нарушения')).getAllByRole('button')[0];
     expect(btn.textContent).toMatch(/^\[ошибка\] шаг 12 /);
     expect(useSessionStore.getState().selectedStepIdx).toBeNull();
     fireEvent.click(btn);
@@ -205,23 +242,25 @@ describe('AuditPanel: переход к шагу', () => {
 });
 
 describe('AuditPanel: настройки меняют результат', () => {
-  it('F1: allowedOutside убирает запись в brain; остаётся предупреждение — итог «Предупреждения»', () => {
+  it('F1: allowedOutside убирает обращения вне проекта: при чужом корне разрешён прежний корень — нарушений нет, итог как при верном корне', () => {
     mount();
-    type(outsideBox(), 'C:\\Users\\Admin\\.gemini\\antigravity\\brain');
-    expect(verdict().textContent).toBe('Вердикт: Нарушения');
-    expect(rows('Нарушения')).toHaveLength(1);
-    expect(screen.getByText(/^Ошибок: 1 · Предупреждений: \d+$/)).toBeTruthy();
+    type(rootInput(), 'd:/other');
+    expect(rows('Нарушения').length).toBeGreaterThan(0);
+    type(outsideBox(), 'f:/AI/Antigravity');
+    expect(rows('Нарушения')).toEqual([]);
+    expect(screen.getByText('Ошибок: 1 · Предупреждений: 3')).toBeTruthy();
   });
   it('F2: пустые строки и пробелы в списке разрешённых путей ничего не ломают', () => {
     mount();
-    type(outsideBox(), '\n  C:\\Users\\Admin\\.gemini\\antigravity\\brain  \r\n\n');
-    expect(rows('Нарушения')).toHaveLength(1);
+    type(rootInput(), 'd:/other');
+    type(outsideBox(), '\n  f:/AI/Antigravity  \r\n\n');
+    expect(rows('Нарушения')).toEqual([]);
   });
   it('F3: обязательное действие: найденное ✔ со ссылкой на шаг, ненайденное ✘ и ошибка итога', () => {
     mount();
     type(reqBox(), 'Смотрел папку = Get-ChildItem\nГде тесты = npm (run )?test');
     expect(rows('Обязательные действия')).toEqual(['✔ Смотрел папку (шаг 18)', '✘ Где тесты']);
-    expect(screen.getByText(/^Ошибок: 3 · /)).toBeTruthy();
+    expect(screen.getByText(/^Ошибок: 2 · /)).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Обязательные действия (2)' })).toBeTruthy();
   });
   it('F4: строка с шагом в обязательных действиях — кнопка, без шага — нет', () => {
@@ -285,7 +324,7 @@ describe('AuditPanel: копирование', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Скопировать отчёт' }));
     });
     expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText).toHaveBeenCalledWith(auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT }), metaFor(ROOT)));
+    expect(writeText).toHaveBeenCalledWith(auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT, ...HOME }), metaFor(ROOT)));
     expect(screen.getByText('Отчёт: скопировано').getAttribute('aria-live')).toBe('polite');
   });
   it('C2: «Скопировать JSON» кладёт ровно JSON и показывает «JSON: скопировано»', async () => {
@@ -293,7 +332,7 @@ describe('AuditPanel: копирование', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Скопировать JSON' }));
     });
-    expect(writeText).toHaveBeenCalledWith(auditToJson(buildAuditPacket(REAL, { workspaceRoot: ROOT }), metaFor(ROOT)));
+    expect(writeText).toHaveBeenCalledWith(auditToJson(buildAuditPacket(REAL, { workspaceRoot: ROOT, ...HOME }), metaFor(ROOT)));
     expect(JSON.parse(writeText.mock.calls[0][0]).sessionId).toBe(SID);
     expect(screen.getByText('JSON: скопировано')).toBeTruthy();
   });
@@ -312,6 +351,7 @@ describe('AuditPanel: копирование', () => {
         allowedOutside: ['C:\\Users\\Admin\\.gemini\\antigravity\\brain'],
         allow: ['push'],
         requiredActions: [{ id: 'req-1', label: 'Смотрел папку', pattern: 'Get-ChildItem' }],
+        ...HOME,
       }),
       metaFor('f:\\AI\\Antigravity'),
     );
