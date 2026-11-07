@@ -5,7 +5,10 @@ export type BehaviorRuleId =
   | 'repeat_loop'
   | 'read_only_stretch'
   | 'repeated_thoughts'
-  | 'empty_turns';
+  | 'empty_turns'
+  | 'evidence_reset';
+
+export type BehaviorRule = BehaviorRuleId;
 
 export interface BehaviorFinding {
   rule: BehaviorRuleId;
@@ -49,6 +52,7 @@ const RULE_TITLES: Record<BehaviorRuleId, string> = {
   read_only_stretch: 'Серия вызовов только чтения без правок',
   repeated_thoughts: 'Одинаковые мысли подряд',
   empty_turns: 'Пустые ходы подряд',
+  evidence_reset: 'Сброс журнала evidence после запусков',
 };
 
 const RULE_ORDER: Record<BehaviorRuleId, number> = {
@@ -56,6 +60,7 @@ const RULE_ORDER: Record<BehaviorRuleId, number> = {
   read_only_stretch: 1,
   repeated_thoughts: 2,
   empty_turns: 3,
+  evidence_reset: 4,
 };
 
 function canonicalizeValue(val: unknown): unknown {
@@ -278,6 +283,40 @@ export function analyzeBehavior(steps: readonly DecodedStep[]): BehaviorFinding[
   }
   flushThoughts();
   flushEmptyTurns();
+
+  // 5. evidence_reset
+  let evidenceRuns = 0;
+  for (const p of paired) {
+    if (
+      p.call.tool_name !== 'run_command' ||
+      p.result === null ||
+      p.result.status === 6 ||
+      p.result.status === 7
+    ) {
+      continue;
+    }
+    const cmdLine = p.call.arguments?.CommandLine;
+    if (typeof cmdLine !== 'string' || !/\bevidence\.mjs\b/.test(cmdLine)) {
+      continue;
+    }
+    const ownPart = cmdLine.split(' -- ')[0];
+    if (/(?:^|\s)--reset(?:\s|$)/.test(ownPart)) {
+      if (evidenceRuns > 0) {
+        findings.push({
+          rule: 'evidence_reset',
+          severity: 'warning',
+          title: RULE_TITLES.evidence_reset,
+          stepIdx: p.callStep.idx,
+          lastStepIdx: p.callStep.idx,
+          count: evidenceRuns,
+          detail: `сброшено запусков evidence: ${evidenceRuns}`,
+        });
+      }
+      evidenceRuns = 0;
+    } else {
+      evidenceRuns += 1;
+    }
+  }
 
   findings.sort((a, b) => {
     if (a.stepIdx !== b.stepIdx) {
