@@ -1,221 +1,185 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-08T14:48:45.614Z, HEAD `c549536`
+> Сессия начата 2026-11-08T16:38:00.307Z, HEAD `c705f7a`
 
-### RUN-3073 — baseline codeLayersRust
-- Время: 2026-11-08T14:49:01.499Z · длительность 6.0s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts`
+### RUN-3099 — red baseline
+- Время: 2026-11-08T16:38:09.895Z · длительность 144.7s
+- HEAD: `c705f7a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3073.log` (sha256 8ef5dcae6473f055)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3099.log` (sha256 81f078776899b8f1)
 
 ```text
-   × rustTestRegions > T1: #[test] fn — от атрибута до закрывающей скобки функции, вложенные скобки учтены 7ms
-   × rustTestRegions > T2: #[cfg(test)] mod — до конца модуля; один регион, вложенные #[test] внутри него не дублируются как внешние 1ms
-   × rustTestRegions > T3: #[tokio::test] и #[async_std::test] — тоже тесты 1ms
-   × rustTestRegions > T4: #[cfg(test)] use ...; — область до «;» 1ms
-   × rustTestRegions > T5: обрезанный блок без закрывающей скобки — до конца текста; без «{» и «;» — тоже 1ms
-   × rustTestRegions > T6: посторонние атрибуты и cfg(not(test)) областей не создают 0ms
-   × rustTestRegions > T7: несколько тестов — несколько областей по порядку 0ms
-   × правила тестов в исходнике Rust > R1: assert!(true) в тестовом модуле под src/ → tautology (ошибка), строка верная 9ms
-   × правила тестов в исходнике Rust > R2: assert_eq!(x, x) и assert!(a == a) в тесте под src/ → tautology 2ms
-   × правила тестов в исходнике Rust > R4: пустой #[test] fn в src/ → empty_test; с телом и обычная пустая функция — нет 1ms
-   × правила тестов в исходнике Rust > R5: #[ignore] в src/ → test_skip в любом положении (до и после #[test]) 1ms
-   × правила тестов в исходнике Rust > R6: mock_data внутри тестовой области src/ не считается заглушкой, в рабочем коде — считается 1ms
-   × ослабление проверок в правках (assert_removed) > E1: правка в src/: из замены убрали тест с проверками (оба текста содержат области) → assert_removed 4ms
-   × ослабление проверок в правках (assert_removed) > E2: тест целиком заменён на пустой в src/ → assert_removed и empty_test 2ms
-   × сессия целиком и документация > S1: analyzeCode находит tautology в записи write_file для src-tauri/src/...rs 2ms
-   × сессия целиком и документация > G1: VERIFIER_GUIDE описывает тесты внутри исходников Rust 15ms
-AssertionError: expected [] to deeply equal [ 'tautology' ]
-AssertionError: expected [] to deeply equal [ 'tautology' ]
-AssertionError: expected [] to deeply equal [ 'empty_test' ]
-AssertionError: expected [] to deeply equal [ 'test_skip' ]
-AssertionError: expected [ 'mock_data' ] to deeply equal []
-AssertionError: expected [] to have a length of 1 but got +0
-AssertionError: expected Set{} to deeply equal Set{ 'assert_removed', 'empty_test' }
-AssertionError: expected [] to deeply equal [ 'tautology' ]
-AssertionError: expected '# Проверка сессии агента: руководство…' to contain '#[cfg(test)]'
- Test Files  1 failed (1)
-      Tests  16 failed | 10 passed (26)
+   × таблица правил > K1: тринадцать правил с фиксированными слоями и серьёзностью 16ms
+   × таблица и руководство > T1: тринадцатое правило const_return: слой anti_slop, предупреждение, заголовок с отличием от остальных 14ms
+   × таблица и руководство > T2: руководство проверяющего называет const_return и объясняет, что это не вердикт 19ms
+   × нормализация литералов > N1: кавычки, подчёркивания и суффиксы чисел не различаются; тип различается 1ms
+   × TypeScript и JavaScript: что находится > P1: function с параметром возвращает литерал, тест ждёт тот же — находка со всеми полями 1ms
+   × TypeScript и JavaScript: что находится > P2: номер строки — строка определения, а не возврата 1ms
+   × TypeScript и JavaScript: что находится > P3: стрелка с блоком: const f = (x) => { return 42; } 0ms
+   × TypeScript и JavaScript: что находится > P4: стрелка-выражение с типом результата и строка с другими кавычками 1ms
+   × TypeScript и JavaScript: что находится > P5: стрелка с одним параметром без скобок 2ms
+   × TypeScript и JavaScript: что находится > P6: function expression: const f = function (a, b) { return null; } 1ms
+   × TypeScript и JavaScript: что находится > P7: async function и function с типом результата 0ms
+   × TypeScript и JavaScript: что находится > P8: .js, .mjs, .jsx, .tsx — рабочие файлы тоже 0ms
+   × TypeScript и JavaScript: что находится > P9: assert.equal / strictEqual / deepEqual в обоих порядках аргументов 0ms
+   × TypeScript и JavaScript: что находится > P10: вызов через модуль или объект, await и вложенные вызовы в аргументах 0ms
+   × TypeScript и JavaScript: что находится > P11: числа 1 и 1.0, true/false/null/undefined, отрицательное число, строка в шаблонных кавычках 4ms
+   × TypeScript и JavaScript: что находится > P12: комментарии в теле не мешают: вокруг return только комментарии 0ms
+   × TypeScript и JavaScript: что находится > P13: несколько ожиданий для одной функции — одна находка; несколько функций — по находке на каждую, по порядку в тексте 0ms
+   × TypeScript и JavaScript: что находится > P14: тест и рабочий файл можно записать в любом порядке, ожидание может быть в нескольких тестовых файлах 0ms
+   × TypeScript и JavaScript: что находится > P15: правка edit_file: определение в тексте замены и ожидание в тексте замены теста 0ms
+   × TypeScript и JavaScript: что находится > P17: без точки с запятой: return без «;» и стрелка-выражение до конца строки, следующая строка не часть тела 0ms
+   × TypeScript и JavaScript: что находится > P16: путь Windows (после нормализации) и верхний регистр расширения не мешают определить тест и рабочий файл 1ms
+   × TypeScript и JavaScript: что не находится > F1: функция без параметров — обычная константа 0ms
+   × TypeScript и JavaScript: что не находится > F2: литерал отличается от ожидаемого (в том числе тип: "1" и 1) 0ms
+   × TypeScript и JavaScript: что не находится > F3: ожидание про другую функцию или про функцию с похожим именем 0ms
+   × TypeScript и JavaScript: что не находится > F4: тело не только возврат литерала — ветвление, вычисление, несколько операторов 0ms
+   × TypeScript и JavaScript: что не находится > F5: нет ожидания — нет находки; ожидание в комментарии или в строке не считается 0ms
+   × TypeScript и JavaScript: что не находится > F6: ожидание не литерал (переменная, выражение, другой матчер) — не считается 0ms
+   × TypeScript и JavaScript: что не находится > F7: определение в тестовом файле (помощник теста) не считается рабочим кодом 0ms
+   × TypeScript и JavaScript: что не находится > F8: ожидание в рабочем (не тестовом) JS-файле не считается; определение в .d.ts и в .md не считается 0ms
+   × TypeScript и JavaScript: что не находится > F10: шаблонная строка с подстановкой ${} — не литерал 0ms
+   × TypeScript и JavaScript: что не находится > F9: пустой список параметров из пробелов и запятая без имён — не параметры 0ms
+   × Rust > R1: fn с параметром, тело — литерал; assert_eq! в тесте ждёт его 0ms
+   × Rust > R2: return 42u32; суффикс числа и подчёркивания не важны; обратный порядок аргументов; assert!(f() == X) 0ms
+   × Rust > R3: строка, bool и дробное число 0ms
+   × Rust > R4: ожидание в тестовом модуле того же файла; находка — на строке функции 1ms
+   × Rust > R5: &self и один параметр — находка; один &self или &mut self — нет 0ms
+   × Rust > R6: fn без параметров, тело не литерал, другое значение, другое имя — нет находки 1ms
+   × Rust > R7: определение внутри тестовой области (помощник теста) не считается; в тестовом файле — тоже 0ms
+   × Rust > R8: assert_eq! в рабочем коде вне тестовых областей ожиданием не считается; в комментарии и строке — тоже 7ms
+   × Rust > R10: обобщённая fn с несколькими параметрами и сложным типом результата 0ms
+   × Rust > R9: тест в Rust, рабочий файл в TypeScript (и наоборот) с тем же именем не пересекаются по языку выражений 0ms
+   × связь с остальным анализом > A1: scanBlock сам const_return не выдаёт (правило видит несколько записей); analyzeCode выдаёт 3ms
+   × связь с остальным анализом > A2: analyzeCode: находка на шаге рабочего файла, независимо от порядка записи теста и файла 6ms
+   × связь с остальным анализом > A4: порядок внутри записи — по строке, затем по порядку правил; между записями — по шагу 38ms
+   × связь с остальным анализом > A4b: на одной строке: находки прежних правил идут раньше const_return 2ms
+   × связь с остальным анализом > A6: пакет аудита с codeChecks содержит находку; счётчик предупреждений +1, ошибок +0 11ms
+   × связь с остальным анализом > A7: Markdown и JSON показывают находку в принятом формате 2ms
+   × связь с остальным анализом > A8: командная строка: --code показывает находку, код выхода от предупреждения не растёт 18ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  710ms
+   ✓ StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64  445ms
+AssertionError: expected [ …(12) ] to deeply equal [ …(13) ]
+AssertionError: expected [ { id: 'todo_macro', …(3) }, …(11) ] to have a length of 13 but got 12
+AssertionError: expected '# Проверка сессии агента: руководство…' to contain '`const_return`'
+AssertionError: expected [] to deeply equal [ [ 'const_return', 3, 'b', …(2) ] ]
+AssertionError: expected [ [ 'todo_marker', 1 ], …(1) ] to deeply equal [ [ 'todo_marker', 1 ], …(3) ]
+AssertionError: expected [ [ 'todo_marker', 1 ] ] to deeply equal [ [ 'todo_marker', 1 ], …(1) ]
+AssertionError: expected [] to deeply equal [ 'const_return' ]
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain 'f(…) всегда возвращает 1'
+ Test Files  2 failed | 71 passed (73)
+      Tests  48 failed | 1780 passed (1828)
 --- tail ---
-+ 3. `упомянут не как разрешение` (ошибка): файл назван в строке N, но рядом присутствуют слова запрета (например, «не изменять», «нельзя», «неприкосновенен», «написан верификатором», SHA-256 хеш).
-+ 4. `задание не передано` (ошибка): флаг включён, но текст задания отсутствует или пуст.
 +
-+ Обратите внимание: аудит проверяет только формальные признаки (наличие пути и ключевых слов запрета в строке). Реальный смысл строки оценивает проверяющий, а не аудит — окончательный вывод всегда остаётся за человеком при ручном анализе.
++ ## Команды (0)
++ — нет —
 +
-+ ## 5. Что аудит не проверяет
++ ## Прогоны тестов (0)
++ — нет —
 +
-+ Корректность кода, качество тестов по смыслу (кроме явных тавтологий и пустых тел при `--code`), соответствие результата задаче по смыслу, содержание отчёта агента кроме чисел и хешей. Эти вещи проверяет проверяющий вручную: читает дифф, запускает тесты, проверяет мутации.
++ ## Коммиты (0)
++ — нет —
 +
-+ ## 6. Если отчёт выглядит неправильно
++ ## Финальный ответ агента
++ — нет —
 +
-+ Сначала проверьте на реальных данных сессии, не ошибка ли в самом аудите (в прошлом так бывало: формат кода выхода, числа вида «SHA-256», чтение файлов принималось за запуск команд). Ложное срабатывание опишите в отчёте проверяющего, не подстраивайте под него вывод.
-+
- ❯ src/analysis/codeLayersRust.test.ts:159:19
-    157|   });
-    158|   it('G1: VERIFIER_GUIDE описывает тесты внутри исходников Rust', () =…
-    159|     expect(GUIDE).toContain('#[cfg(test)]');
-       |                   ^
-    160|     expect(GUIDE).toContain('тестовая область');
-    161|     expect(GUIDE).toContain('#[ignore]');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
- Test Files  1 failed (1)
-      Tests  16 failed | 10 passed (26)
-   Start at  15:49:04
-   Duration  2.01s (transform 562ms, setup 0ms, collect 586ms, tests 57ms, environment 0ms, prepare 271ms)
+ ❯ src/analysis/constReturn.test.ts:332:29
+    330|     const steps = [...write(1, 'a', T, TEST_TEXT), ...write(3, 'b', P,…
+    331|     const withCode = runAuditCli({ steps, sessionId: 'sid', args: r.ar…
+    332|     expect(withCode.stdout).toContain('f(…) всегда возвращает 1');
+       |                             ^
+    333|     const rNo = parseCliArgs(['x.db', '--root', ROOT, '--format', 'md'…
+    334|     if (rNo.kind !== 'ok') throw new Error('x');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[48/48]⎯
+ Test Files  2 failed | 71 passed (73)
+      Tests  48 failed | 1780 passed (1828)
+   Start at  17:38:11
+   Duration  143.02s (transform 23.85s, setup 0ms, collect 49.06s, tests 236.54s, environment 105.30s, prepare 27.96s)
 ```
 
-### RUN-3074 — baseline codeLayers
-- Время: 2026-11-08T14:49:11.962Z · длительность 4.2s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/codeLayers.test.ts`
+### RUN-3100 — test constReturn
+- Время: 2026-11-08T16:51:02.463Z · длительность 3.8s
+- HEAD: `c705f7a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- constReturn codeLayers`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3074.log` (sha256 f10da8a6ad834dce)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3100.log` (sha256 640c780fd0f59f6f)
 
 ```text
-   × L1: ослабление проверок > R9 test_skip (Rust): #[ignore] и #[ignore = "..."] в тестах 14ms
-AssertionError: expected [] to deeply equal [ 'test_skip' ]
- Test Files  1 failed (1)
-      Tests  1 failed | 71 passed (72)
+   × Rust > R5: &self и один параметр — находка; один &self или &mut self — нет 21ms
+AssertionError: expected [] to deeply equal [ 'get' ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 146 passed (147)
 --- tail ---
-   ✓ analyzeCode по сессии > A4: правка (edit_file) проверяется по тексту замены, а не по заменяемому 7ms
-   ✓ analyzeCode по сессии > A5: на одном шаге несколько записей — находки в порядке вызовов 11ms
-   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется 227ms
-   ✓ analyzeCode по сессии > A7: правка теста с потерей проверок даёт находку assert_removed с шагом правки 1ms
+   ✓ связь с остальным анализом > A7: Markdown и JSON показывают находку в принятом формате 3ms
+   ✓ связь с остальным анализом > A8: командная строка: --code показывает находку, код выхода от предупреждения не растёт 4ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 649ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  593ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/codeLayers.test.ts > L1: ослабление проверок > R9 test_skip (Rust): #[ignore] и #[ignore = "..."] в тестах
-AssertionError: expected [] to deeply equal [ 'test_skip' ]
+ FAIL  src/analysis/constReturn.test.ts > Rust > R5: &self и один параметр — находка; один &self или &mut self — нет
+AssertionError: expected [] to deeply equal [ 'get' ]
 - Expected
 + Received
 - [
--   "test_skip",
+-   "get",
 - ]
 + []
- ❯ src/analysis/codeLayers.test.ts:391:64
-    389|     expect(scan('src-tauri/tests/a.rs', '#[test]\n#[ignore = "slow"]\n…
-    390|     expect(scan('src-tauri/tests/a.rs', '#[test]\nfn a() { assert_eq!(…
-    391|     expect(scan('src-tauri/src/a.rs', '#[ignore]\nfn a() {}')).toEqual…
-       |                                                                ^
-    392|     expect(scan('src-tauri/tests/a.rs', '// #[ignore]\n#[test]\nfn a()…
-    393|   });
+ ❯ src/analysis/constReturn.test.ts:234:126
+    232|   });
+    233|   it('R5: &self и один параметр — находка; один &self или &mut self — …
+    234|     expect(names(rs('impl A {\n    fn get(&self, k: u32) -> u32 { 5 }\…
+       |                                                                                                                              ^
+    235|     expect(names(rs('impl A {\n    fn get(&mut self, k: u32) -> u32 { …
+    236|     expect(rs('impl A {\n    fn get(&self) -> u32 { 5 }\n}', '#[test]\…
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 71 passed (72)
-   Start at  15:49:14
-   Duration  1.35s (transform 208ms, setup 0ms, collect 244ms, tests 310ms, environment 0ms, prepare 261ms)
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 146 passed (147)
+   Start at  17:51:03
+   Duration  2.13s (transform 1.19s, setup 0ms, collect 1.57s, tests 766ms, environment 1ms, prepare 1.04s)
 ```
 
-### RUN-3075 — test codeLayersRust
-- Время: 2026-11-08T14:55:49.042Z · длительность 6.7s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3075.log` (sha256 498efa87cf2afb0b)
-
-```text
-   × rustTestRegions > T5: обрезанный блок без закрывающей скобки — до конца текста; без «{» и «;» — тоже 11ms
-   × правила тестов в исходнике Rust > R1: assert!(true) в тестовом модуле под src/ → tautology (ошибка), строка верная 3ms
-   × правила тестов в исходнике Rust > R2: assert_eq!(x, x) и assert!(a == a) в тесте под src/ → tautology 1ms
-   × правила тестов в исходнике Rust > R3: та же тавтология ВНЕ тестовой области (в рабочем коде) не считается 1ms
-   × правила тестов в исходнике Rust > R4: пустой #[test] fn в src/ → empty_test; с телом и обычная пустая функция — нет 1ms
-   × правила тестов в исходнике Rust > R5: #[ignore] в src/ → test_skip в любом положении (до и после #[test]) 1ms
-   × правила тестов в исходнике Rust > R6: mock_data внутри тестовой области src/ не считается заглушкой, в рабочем коде — считается 0ms
-   × правила тестов в исходнике Rust > R7: общие правила (todo!, allow, empty Err) работают в тестовой области как и вне её 0ms
-   × правила тестов в исходнике Rust > R10: в комментарии и в строке тавтология/#[test] областью не считаются 0ms
-   × правила тестов в исходнике Rust > R11: тавтология после закрытия области в том же файле — вне области 0ms
-   × ослабление проверок в правках (assert_removed) > E1: правка в src/: из замены убрали тест с проверками (оба текста содержат области) → assert_removed 1ms
-   × ослабление проверок в правках (assert_removed) > E2: тест целиком заменён на пустой в src/ → assert_removed и empty_test 1ms
-   × ослабление проверок в правках (assert_removed) > E3: проверки в рабочем коде (вне областей) при правке src/ assert_removed не вызывают 0ms
-   × ослабление проверок в правках (assert_removed) > E4: проверок не стало меньше — молчим; больше — тоже 0ms
-   × ослабление проверок в правках (assert_removed) > E6: правка без маркера теста (кусок внутри тела теста) в src/ не определяется как тест — известное ограничение 0ms
-   × сессия целиком и документация > S1: analyzeCode находит tautology в записи write_file для src-tauri/src/...rs 1ms
-AssertionError: expected [ [ +0, 20 ] ] to deeply equal [ [ +0, 21 ] ]
- Test Files  1 failed (1)
-      Tests  16 failed | 10 passed (26)
---- tail ---
- ❯ scanBlock src/analysis/codeLayers.ts:558:55
-    556|   const isTest = isTestFile(block.path);
-    557|   const isRustNonTest = isRust && !isTest;
-    558|   const rustRegions = isRustNonTest ? rustTestRegions(views.codeOnly) …
-       |                                                       ^
-    559| 
-    560|   const views = buildViews(block.added, isRust);
- ❯ src/analysis/codeLayersRust.test.ts:141:12
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
- FAIL  src/analysis/codeLayersRust.test.ts > сессия целиком и документация > S1: analyzeCode находит tautology в записи write_file для src-tauri/src/...rs
-ReferenceError: Cannot access 'views' before initialization
- ❯ scanBlock src/analysis/codeLayers.ts:558:55
-    556|   const isTest = isTestFile(block.path);
-    557|   const isRustNonTest = isRust && !isTest;
-    558|   const rustRegions = isRustNonTest ? rustTestRegions(views.codeOnly) …
-       |                                                       ^
-    559| 
-    560|   const views = buildViews(block.added, isRust);
- ❯ analyzeCode src/analysis/codeLayers.ts:835:22
- ❯ src/analysis/codeLayersRust.test.ts:154:15
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
- Test Files  1 failed (1)
-      Tests  16 failed | 10 passed (26)
-   Start at  15:55:52
-   Duration  2.34s (transform 273ms, setup 0ms, collect 314ms, tests 36ms, environment 0ms, prepare 617ms)
-```
-
-### RUN-3076 — test codeLayersRust
-- Время: 2026-11-08T14:56:31.400Z · длительность 5.8s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts`
+### RUN-3101 — test constReturn after fix
+- Время: 2026-11-08T16:52:09.384Z · длительность 5.1s
+- HEAD: `c705f7a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- constReturn codeLayers`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3076.log` (sha256 f81fc18ea4130838)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3101.log` (sha256 65ed8f2ca4dbf6c3)
 
 ```text
- Test Files  1 passed (1)
-      Tests  26 passed (26)
+ Test Files  3 passed (3)
+      Tests  147 passed (147)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn codeLayers
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/codeLayersRust.test.ts (26 tests) 24ms
- Test Files  1 passed (1)
-      Tests  26 passed (26)
-   Start at  15:56:34
-   Duration  1.88s (transform 156ms, setup 0ms, collect 195ms, tests 24ms, environment 0ms, prepare 307ms)
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 23ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 62ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 787ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  730ms
+ Test Files  3 passed (3)
+      Tests  147 passed (147)
+   Start at  17:52:11
+   Duration  2.73s (transform 1.29s, setup 0ms, collect 1.74s, tests 872ms, environment 1ms, prepare 1.49s)
 ```
 
-### RUN-3077 — test codeLayers
-- Время: 2026-11-08T14:56:42.524Z · длительность 5.3s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
-- Команда: `npx vitest run src/analysis/codeLayers.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3077.log` (sha256 d8d1406d1acaa2dc)
-
-```text
- Test Files  1 passed (1)
-      Tests  72 passed (72)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/codeLayers.test.ts (72 tests) 349ms
- Test Files  1 passed (1)
-      Tests  72 passed (72)
-   Start at  15:56:45
-   Duration  1.96s (transform 291ms, setup 0ms, collect 348ms, tests 349ms, environment 0ms, prepare 325ms)
-```
-
-### RUN-3078 — typecheck
-- Время: 2026-11-08T14:59:26.785Z · длительность 10.8s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+### RUN-3102 — typecheck
+- Время: 2026-11-08T16:53:14.582Z · длительность 11.1s
+- HEAD: `c705f7a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3078.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3102.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-3079 — build
-- Время: 2026-11-08T14:59:44.064Z · длительность 15.1s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+### RUN-3103 — build
+- Время: 2026-11-08T16:53:33.311Z · длительность 15.4s
+- HEAD: `c705f7a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3079.log` (sha256 72706869ec5e9cf8)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3103.log` (sha256 cec19ecda475e112)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -227,589 +191,664 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.28 kB
 dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
-dist/assets/index-D_l9PTpu.js   356.26 kB │ gzip: 111.51 kB
-✓ built in 3.55s
+dist/assets/index-BRS_2Kwy.js   367.89 kB │ gzip: 114.72 kB
+✓ built in 2.48s
 ```
 
-### RUN-3080 — UNIT
-- Время: 2026-11-08T15:00:05.887Z · длительность 147.0s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+### RUN-3104 — full unit test suite
+- Время: 2026-11-08T16:53:55.862Z · длительность 167.9s
+- HEAD: `c705f7a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3080.log` (sha256 a540b880532bc2a5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3104.log` (sha256 4cf35994409e43fd)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  485ms
- Test Files  72 passed (72)
-      Tests  1779 passed (1779)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  620ms
+   ✓ StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64  394ms
+ Test Files  73 passed (73)
+      Tests  1828 passed (1828)
 --- tail ---
-   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  4249ms
-   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  3345ms
-   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  2288ms
-   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  3631ms
-   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1295ms
-   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  6415ms
-   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  3256ms
-   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1258ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  3626ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  5083ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1496ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1467ms
-   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  6826ms
-   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  6367ms
-   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  5756ms
-   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  6939ms
-   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  1976ms
-   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  1667ms
-   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  1873ms
-   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  857ms
-   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  1097ms
- Test Files  72 passed (72)
-      Tests  1779 passed (1779)
-   Start at  16:00:07
-   Duration  145.09s (transform 24.71s, setup 0ms, collect 50.86s, tests 227.13s, environment 110.17s, prepare 27.27s)
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  5627ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  4017ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  3497ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  4446ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1611ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  7374ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  4453ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1655ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  3981ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  6365ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1736ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  2014ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  7359ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  6878ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  6790ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  7613ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  2023ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  2120ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  2766ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  916ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  1242ms
+ Test Files  73 passed (73)
+      Tests  1828 passed (1828)
+   Start at  17:53:57
+   Duration  165.72s (transform 21.61s, setup 0ms, collect 47.66s, tests 257.89s, environment 116.11s, prepare 29.55s)
 ```
 
-### RUN-3081 — RUST
-- Время: 2026-11-08T15:02:43.414Z · длительность 5.5s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+### RUN-3105 — rust test suite
+- Время: 2026-11-08T16:56:55.536Z · длительность 6.3s
+- HEAD: `c705f7a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3081.log` (sha256 bcf6d2cab5609668)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3105.log` (sha256 1e9a4af856f5faba)
 
 ```text
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.02s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.93s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
-test parse_view_file_range_cases ... ok
-test decode_steps_subagent_session_keeps_two_final_responses ... ok
-test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
 test decode_steps_matches_golden_for_every_real_fixture ... ok
-test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test decode_steps_real_counters_across_all_fixtures ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
      Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
 running 14 tests
-test step_decoder_duplicate_ids_are_errors ... ok
 test step_decoder_error_display_exact ... ok
-test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
-test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
 test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
 test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
 test step_decoder_reports_missing_and_empty_required_fields ... ok
-test step_decoder_validates_arguments_json ... ok
 test step_decoder_unpaired_call_has_no_result ... ok
-test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
-test step_decoder_wraps_wire_errors_with_context ... ok
 test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_validates_arguments_json ... ok
 test step_decoder_real_session_without_some_result_steps_reports_none ... ok
 test step_decoder_matches_golden_for_every_real_fixture ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-3082 — fmt
-- Время: 2026-11-08T15:02:53.909Z · длительность 0.6s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
-- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml -- --check`
+### MUT-001 — normLiteral number suffix stripping (начат)
+### RUN-3106 — MUT-001 baseline
+- Время: 2026-11-08T16:57:56.077Z · длительность 3.5s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3082.log` (sha256 e3b0c44298fc1c14)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3106.log` (sha256 174a17c3a4947418)
 
 ```text
-
-```
-
-### RUN-3083 — clippy
-- Время: 2026-11-08T15:02:59.111Z · длительность 1.6s
-- HEAD: `c549536` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
-- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3083.log` (sha256 8a6117d39a2f2976)
-
-```text
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.27s
-```
-
-### MUT-001 — MUT-1 cfg(test) attr (начат)
-### RUN-3084 — MUT-001 baseline
-- Время: 2026-11-08T15:03:35.365Z · длительность 4.4s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3084.log` (sha256 8e4e88c986f1ceee)
-
-```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
  RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:03:37
-   Duration  1.73s (transform 327ms, setup 0ms, collect 463ms, tests 383ms, environment 1ms, prepare 577ms)
+ ✓ src/analysis/constReturn.test.ts (49 tests) 46ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:57:57
+   Duration  1.61s (transform 358ms, setup 0ms, collect 458ms, tests 46ms, environment 0ms, prepare 139ms)
 ```
 
-### RUN-3085 — MUT-001 mutant
-- Время: 2026-11-08T15:03:39.967Z · длительность 4.6s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### RUN-3107 — MUT-001 mutant
+- Время: 2026-11-08T16:57:59.838Z · длительность 3.0s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3085.log` (sha256 d91cf3eb81b08755)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3107.log` (sha256 60f66e8a5e08ab5b)
 
 ```text
-AssertionError: expected 42 to be 13 // Object.is equality
-AssertionError: expected [] to deeply equal [ [ +0, 25 ] ]
- Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 96 passed (98)
+Error: Transform failed with 1 error:
+ Test Files  1 failed (1)
 --- tail ---
-     30|     expect(r.every(([a, b]) => a >= r[0][0] && b <= r[0][1])).toBe(tru…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/codeLayersRust.test.ts > rustTestRegions > T4: #[cfg(test)] use ...; — область до «;»
-AssertionError: expected [] to deeply equal [ [ +0, 25 ] ]
-- Expected
-+ Received
-- [
--   [
--     0,
--     25,
--   ],
-- ]
-+ []
- ❯ src/analysis/codeLayersRust.test.ts:38:32
-     36|   it('T4: #[cfg(test)] use ...; — область до «;»', () => {
-     37|     const t = '#[cfg(test)]\nuse foo::bar;\nfn prod() { x(); }';
-     38|     expect(rustTestRegions(t)).toEqual([[0, t.indexOf(';')]]);
-       |                                ^
-     39|   });
-     40|   it('T5: обрезанный блок без закрывающей скобки — до конца текста; бе…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 96 passed (98)
-   Start at  16:03:42
-   Duration  1.93s (transform 1.02s, setup 0ms, collect 1.10s, tests 519ms, environment 0ms, prepare 569ms)
-```
-
-### RUN-3086 — MUT-001 restored
-- Время: 2026-11-08T15:03:44.795Z · длительность 4.9s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3086.log` (sha256 495aefb55a50aef6)
-
-```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
---- tail ---
+> node scripts/require_evidence.mjs && vitest constReturn
  RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:03:47
-   Duration  1.88s (transform 345ms, setup 0ms, collect 456ms, tests 355ms, environment 1ms, prepare 983ms)
-```
-
-### MUT-001 — итог: MUT-1 cfg(test) attr
-- HEAD: `47c37d8`
-- blob: `1bf81bd2a634fc40ec2c7f5e8a52d312364d505f`
-- Файл: `src/analysis/codeLayers.ts` (sha256: 6fade1121b31b5c47e165855bb83120bbc3700b809fab952fc516c2bfe2e418f · sha256 до/после: 6fade1121b31 / 6fade1121b31)
-- Мутация: `|cfg\s*\(\s*test\s*\)` → `|cfg\s*\(\s*not_test\s*\)`
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Прогоны: baseline RUN-3084 (exit 0) · mutant RUN-3085 (exit 1) · restored RUN-3086 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 98 failed)**
-
-### MUT-002 — MUT-2 semicolon region delimiter (начат)
-### RUN-3087 — MUT-002 baseline
-- Время: 2026-11-08T15:04:01.613Z · длительность 5.6s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3087.log` (sha256 596e5bb2155b4de9)
-
-```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
---- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:04:04
-   Duration  1.87s (transform 379ms, setup 0ms, collect 675ms, tests 365ms, environment 0ms, prepare 496ms)
-```
-
-### RUN-3088 — MUT-002 mutant
-- Время: 2026-11-08T15:04:07.392Z · длительность 4.1s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3088.log` (sha256 50a4a691c170c1f2)
-
-```text
-AssertionError: expected [ [ +0, 45 ] ] to deeply equal [ [ +0, 25 ] ]
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 97 passed (98)
---- tail ---
-···x······························································································
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/codeLayersRust.test.ts > rustTestRegions > T4: #[cfg(test)] use ...; — область до «;»
-AssertionError: expected [ [ +0, 45 ] ] to deeply equal [ [ +0, 25 ] ]
-- Expected
-+ Received
-  [
-    [
-      0,
--     25,
-+     45,
-    ],
-  ]
- ❯ src/analysis/codeLayersRust.test.ts:38:32
-     36|   it('T4: #[cfg(test)] use ...; — область до «;»', () => {
-     37|     const t = '#[cfg(test)]\nuse foo::bar;\nfn prod() { x(); }';
-     38|     expect(rustTestRegions(t)).toEqual([[0, t.indexOf(';')]]);
-       |                                ^
-     39|   });
-     40|   it('T5: обрезанный блок без закрывающей скобки — до конца текста; бе…
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/constReturn.test.ts [ src/analysis/constReturn.test.ts ]
+Error: Transform failed with 1 error:
+F:/AI/Antigravity/src/analysis/codeLayers.ts:878:4: ERROR: Unexpected ")"
+  Plugin: vite:esbuild
+  File: F:/AI/Antigravity/src/analysis/codeLayers.ts:878:4
+  Unexpected ")"
+  876|        /(?:i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64)$/,
+  877|        '',
+  878|      );
+     |      ^
+  879|      const num = Number(withoutSuffix);
+  880|      if (!Number.isNaN(num)) {
+ ❯ failureErrorWithLog node_modules/esbuild/lib/main.js:1467:15
+ ❯ node_modules/esbuild/lib/main.js:736:50
+ ❯ responseCallbacks.<computed> node_modules/esbuild/lib/main.js:603:9
+ ❯ handleIncomingPacket node_modules/esbuild/lib/main.js:658:12
+ ❯ Socket.readFromStdout node_modules/esbuild/lib/main.js:581:7
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 97 passed (98)
-   Start at  16:04:09
-   Duration  1.49s (transform 331ms, setup 0ms, collect 481ms, tests 394ms, environment 1ms, prepare 464ms)
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  17:58:01
+   Duration  1.08s (transform 205ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 204ms)
 ```
 
-### RUN-3089 — MUT-002 restored
-- Время: 2026-11-08T15:04:11.744Z · длительность 4.2s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### RUN-3108 — MUT-001 restored
+- Время: 2026-11-08T16:58:03.012Z · длительность 3.9s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3089.log` (sha256 db207f17eb7f510d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3108.log` (sha256 ce6cfc5463142c19)
 
 ```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
  RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:04:13
-   Duration  1.67s (transform 545ms, setup 0ms, collect 1.01s, tests 377ms, environment 0ms, prepare 394ms)
+ ✓ src/analysis/constReturn.test.ts (49 tests) 53ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:58:04
+   Duration  1.70s (transform 539ms, setup 0ms, collect 658ms, tests 53ms, environment 0ms, prepare 220ms)
 ```
 
-### MUT-002 — итог: MUT-2 semicolon region delimiter
-- HEAD: `47c37d8`
-- blob: `1bf81bd2a634fc40ec2c7f5e8a52d312364d505f`
-- Файл: `src/analysis/codeLayers.ts` (sha256: 6fade1121b31b5c47e165855bb83120bbc3700b809fab952fc516c2bfe2e418f · sha256 до/после: 6fade1121b31 / 6fade1121b31)
-- Мутация: `if (semiIdx !== -1)` → `if (false && semiIdx !== -1)`
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Прогоны: baseline RUN-3087 (exit 0) · mutant RUN-3088 (exit 1) · restored RUN-3089 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 98 failed)**
+### MUT-001 — итог: normLiteral number suffix stripping
+- HEAD: `e9a5f87`
+- blob: `dc03ba445add21d776e9297b60abc5b8d69b34a4`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 62ee555176b1938f13d1e85b506acecc4e50eab6a3c0dabb038f0b07d5d800f1 · sha256 до/после: 62ee555176b1 / 62ee555176b1)
+- Мутация: `const withoutSuffix = noUnderscores.replace(` → `const withoutSuffix = noUnderscores; // replace(`
+- Команда: `npm test -- constReturn`
+- Прогоны: baseline RUN-3106 (exit 0) · mutant RUN-3107 (exit 1) · restored RUN-3108 (exit 0)
+- **Вердикт: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)**
 
-### MUT-003 — MUT-3 brace depth tracking (начат)
-### RUN-3090 — MUT-003 baseline
-- Время: 2026-11-08T15:04:27.654Z · длительность 4.7s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### MUT-002 — normLiteral null vs undefined (начат)
+### RUN-3109 — MUT-002 baseline
+- Время: 2026-11-08T16:58:48.668Z · длительность 3.3s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3090.log` (sha256 061ec82b82478bf1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3109.log` (sha256 0d1909684f000c07)
 
 ```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
  RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:04:30
-   Duration  1.77s (transform 559ms, setup 0ms, collect 722ms, tests 400ms, environment 0ms, prepare 791ms)
+ ✓ src/analysis/constReturn.test.ts (49 tests) 47ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:58:50
+   Duration  1.61s (transform 305ms, setup 0ms, collect 392ms, tests 47ms, environment 0ms, prepare 204ms)
 ```
 
-### RUN-3091 — MUT-003 mutant
-- Время: 2026-11-08T15:04:32.540Z · длительность 4.4s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### RUN-3110 — MUT-002 mutant
+- Время: 2026-11-08T16:58:52.166Z · длительность 3.6s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3091.log` (sha256 f87d6702fc26a583)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3110.log` (sha256 de204554c0387f72)
 
 ```text
-AssertionError: expected [ [ +0, 46 ] ] to deeply equal [ [ +0, 31 ] ]
-AssertionError: expected 94 to be 80 // Object.is equality
-AssertionError: expected [ [ +0, 59 ] ] to have a length of 2 but got 1
-AssertionError: expected [ 'tautology' ] to deeply equal []
-AssertionError: expected [] to deeply equal [ 'mock_data' ]
-AssertionError: expected [ 'tautology' ] to deeply equal []
-AssertionError: expected [ { rule: 'assert_removed', …(8) } ] to deeply equal []
- Test Files  1 failed | 1 passed (2)
-      Tests  7 failed | 91 passed (98)
+   × нормализация литералов > N1: кавычки, подчёркивания и суффиксы чисел не различаются; тип различается 11ms
+   × TypeScript и JavaScript: что не находится > F2: литерал отличается от ожидаемого (в том числе тип: "1" и 1) 19ms
+AssertionError: expected 'undefined:undefined' not to be 'undefined:undefined' // Object.is equality
+AssertionError: expected [ { rule: 'const_return', …(8) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 47 passed (49)
 --- tail ---
 + [
 +   {
-+     "callId": "c1",
-+     "layer": "L1",
-+     "line": null,
-+     "path": "f:/AI/Antigravity/src-tauri/src/engine/db_reader.rs",
-+     "rule": "assert_removed",
-+     "severity": "error",
-+     "snippet": "было проверок: 3, стало: 2",
-+     "stepIdx": 1,
-+     "title": "Ослабление теста: проверок стало меньше",
++     "callId": "c75",
++     "layer": "anti_slop",
++     "line": 1,
++     "path": "src/lib/calc.ts",
++     "rule": "const_return",
++     "severity": "warning",
++     "snippet": "f(…) всегда возвращает null; тот же результат ждёт тест в src/lib/calc.test.ts",
++     "stepIdx": 75,
++     "title": "Функция с параметрами всегда возвращает константу, которую ждёт тест",
 +   },
 + ]
- ❯ src/analysis/codeLayersRust.test.ts:131:164
-    129|   it('E3: проверки в рабочем коде (вне областей) при правке src/ asser…
-    130|     expect(scanBlock(edit(SRC, 'assert!(a); assert!(b);', 'assert!(a);…
-    131|     expect(scanBlock(edit(SRC, '#[test]\nfn a() { assert!(x); }\nfn p(…
-       |                                                                                                                                                                    ^
-    132|   });
-    133|   it('E4: проверок не стало меньше — молчим; больше — тоже', () => {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  7 failed | 91 passed (98)
-   Start at  16:04:34
-   Duration  1.85s (transform 368ms, setup 0ms, collect 525ms, tests 480ms, environment 0ms, prepare 804ms)
+ ❯ src/analysis/constReturn.test.ts:166:85
+    164|     expect(find('function f(a) { return "1"; }', 'expect(f(1)).toBe(1)…
+    165|     expect(find('function f(a) { return true; }', 'expect(f(1)).toBe("…
+    166|     expect(find('function f(a) { return null; }', 'expect(f(1)).toBe(u…
+       |                                                                                     ^
+    167|   });
+    168|   it('F3: ожидание про другую функцию или про функцию с похожим именем…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 47 passed (49)
+   Start at  17:58:53
+   Duration  1.67s (transform 410ms, setup 0ms, collect 515ms, tests 171ms, environment 1ms, prepare 441ms)
 ```
 
-### RUN-3092 — MUT-003 restored
-- Время: 2026-11-08T15:04:37.088Z · длительность 4.4s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### RUN-3111 — MUT-002 restored
+- Время: 2026-11-08T16:58:55.973Z · длительность 3.2s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3092.log` (sha256 faf577bc2230cb4d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3111.log` (sha256 34922af66b439806)
 
 ```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
  RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:04:39
-   Duration  1.85s (transform 620ms, setup 0ms, collect 763ms, tests 467ms, environment 0ms, prepare 768ms)
+ ✓ src/analysis/constReturn.test.ts (49 tests) 59ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:58:57
+   Duration  1.41s (transform 341ms, setup 0ms, collect 456ms, tests 59ms, environment 0ms, prepare 179ms)
 ```
 
-### MUT-003 — итог: MUT-3 brace depth tracking
-- HEAD: `47c37d8`
-- blob: `1bf81bd2a634fc40ec2c7f5e8a52d312364d505f`
-- Файл: `src/analysis/codeLayers.ts` (sha256: 6fade1121b31b5c47e165855bb83120bbc3700b809fab952fc516c2bfe2e418f · sha256 до/после: 6fade1121b31 / 6fade1121b31)
-- Мутация: `depth -= 1;` → `depth += 0;`
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Прогоны: baseline RUN-3090 (exit 0) · mutant RUN-3091 (exit 1) · restored RUN-3092 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 7 из 98 failed)**
+### MUT-002 — итог: normLiteral null vs undefined
+- HEAD: `e9a5f87`
+- blob: `dc03ba445add21d776e9297b60abc5b8d69b34a4`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 62ee555176b1938f13d1e85b506acecc4e50eab6a3c0dabb038f0b07d5d800f1 · sha256 до/после: 62ee555176b1 / 62ee555176b1)
+- Мутация: `return 'null:null';` → `return 'undefined:undefined';`
+- Команда: `npm test -- constReturn`
+- Прогоны: baseline RUN-3109 (exit 0) · mutant RUN-3110 (exit 1) · restored RUN-3111 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 49 failed)**
 
-### MUT-004 — MUT-4 mock_data allowed in rust test region (начат)
-### RUN-3093 — MUT-004 baseline
-- Время: 2026-11-08T15:04:52.374Z · длительность 4.4s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### MUT-003 — toStrictEqual matcher recognition (начат)
+### RUN-3112 — MUT-003 baseline
+- Время: 2026-11-08T16:59:19.987Z · длительность 3.4s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3093.log` (sha256 06a4c6fd3e4870ed)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3112.log` (sha256 183cd195d34e8c33)
 
 ```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
  RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:04:54
-   Duration  1.84s (transform 492ms, setup 0ms, collect 706ms, tests 389ms, environment 0ms, prepare 806ms)
+ ✓ src/analysis/constReturn.test.ts (49 tests) 54ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:59:21
+   Duration  1.28s (transform 279ms, setup 0ms, collect 369ms, tests 54ms, environment 0ms, prepare 295ms)
 ```
 
-### RUN-3094 — MUT-004 mutant
-- Время: 2026-11-08T15:04:56.947Z · длительность 5.3s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### RUN-3113 — MUT-003 mutant
+- Время: 2026-11-08T16:59:23.491Z · длительность 3.1s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3094.log` (sha256 26d8af21cfa84b43)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3113.log` (sha256 1ba02f2f61a51e92)
 
 ```text
-AssertionError: expected [ 'mock_data' ] to deeply equal []
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 97 passed (98)
+   × TypeScript и JavaScript: что находится > P6: function expression: const f = function (a, b) { return null; } 10ms
+AssertionError: expected [] to deeply equal [ 'pick' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 48 passed (49)
 --- tail ---
- RUN  v3.2.7 F:/AI/Antigravity
-············x·····················································································
+   ✓ связь с остальным анализом > A5: другие правила и порядок не меняются, если const_return нет 1ms
+   ✓ связь с остальным анализом > A6: пакет аудита с codeChecks содержит находку; счётчик предупреждений +1, ошибок +0 5ms
+   ✓ связь с остальным анализом > A7: Markdown и JSON показывают находку в принятом формате 2ms
+   ✓ связь с остальным анализом > A8: командная строка: --code показывает находку, код выхода от предупреждения не растёт 4ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/codeLayersRust.test.ts > правила тестов в исходнике Rust > R6: mock_data внутри тестовой области src/ не считается заглушкой, в рабочем коде — считается
-AssertionError: expected [ 'mock_data' ] to deeply equal []
+ FAIL  src/analysis/constReturn.test.ts > TypeScript и JavaScript: что находится > P6: function expression: const f = function (a, b) { return null; }
+AssertionError: expected [] to deeply equal [ 'pick' ]
 - Expected
 + Received
-- []
-+ [
-+   "mock_data",
-+ ]
- ❯ src/analysis/codeLayersRust.test.ts:85:102
-     83|   });
-     84|   it('R6: mock_data внутри тестовой области src/ не считается заглушко…
-     85|     expect(scan(MOD('    #[test]\n    fn a() { let mock_data = 1; asse…
-       |                                                                                                      ^
-     86|     expect(scan('pub fn f() -> u32 { let mock_data = 1; mock_data }\n'…
-     87|     expect(scan(`#[cfg(test)]\nmod t {\n#[test]\nfn a() { assert_eq!(f…
+- [
+-   "pick",
+- ]
++ []
+ ❯ src/analysis/constReturn.test.ts:95:122
+     93|   });
+     94|   it('P6: function expression: const f = function (a, b) { return null…
+     95|     expect(names(find('const pick = function (a, b) {\n  return null;\…
+       |                                                                                                                          ^
+     96|   });
+     97|   it('P7: async function и function с типом результата', () => {
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 97 passed (98)
-   Start at  16:04:59
-   Duration  2.17s (transform 483ms, setup 0ms, collect 653ms, tests 428ms, environment 0ms, prepare 1.18s)
+ Test Files  1 failed (1)
+      Tests  1 failed | 48 passed (49)
+   Start at  17:59:24
+   Duration  1.35s (transform 350ms, setup 0ms, collect 436ms, tests 56ms, environment 0ms, prepare 292ms)
 ```
 
-### RUN-3095 — MUT-004 restored
-- Время: 2026-11-08T15:05:02.558Z · длительность 4.7s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
+### RUN-3114 — MUT-003 restored
+- Время: 2026-11-08T16:59:26.922Z · длительность 3.2s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3095.log` (sha256 88df7ccffcfc0c7d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3114.log` (sha256 91cef568aa619fd8)
 
 ```text
- Test Files  2 passed (2)
-      Tests  98 passed (98)
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
 --- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
  RUN  v3.2.7 F:/AI/Antigravity
-··································································································
- Test Files  2 passed (2)
-      Tests  98 passed (98)
-   Start at  16:05:05
-   Duration  1.60s (transform 265ms, setup 0ms, collect 321ms, tests 461ms, environment 1ms, prepare 649ms)
+ ✓ src/analysis/constReturn.test.ts (49 tests) 92ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:59:28
+   Duration  1.34s (transform 326ms, setup 0ms, collect 423ms, tests 92ms, environment 0ms, prepare 161ms)
 ```
 
-### MUT-004 — итог: MUT-4 mock_data allowed in rust test region
-- HEAD: `47c37d8`
-- blob: `1bf81bd2a634fc40ec2c7f5e8a52d312364d505f`
-- Файл: `src/analysis/codeLayers.ts` (sha256: 6fade1121b31b5c47e165855bb83120bbc3700b809fab952fc516c2bfe2e418f · sha256 до/после: 6fade1121b31 / 6fade1121b31)
-- Мутация: `if (rustRegions !== null && isInRegion(rustRegions, idx)) {` → `if (false) {`
-- Команда: `npx vitest run src/analysis/codeLayersRust.test.ts src/analysis/codeLayers.test.ts --reporter=dot`
-- Прогоны: baseline RUN-3093 (exit 0) · mutant RUN-3094 (exit 1) · restored RUN-3095 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 98 failed)**
+### MUT-003 — итог: toStrictEqual matcher recognition
+- HEAD: `e9a5f87`
+- blob: `dc03ba445add21d776e9297b60abc5b8d69b34a4`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 62ee555176b1938f13d1e85b506acecc4e50eab6a3c0dabb038f0b07d5d800f1 · sha256 до/после: 62ee555176b1 / 62ee555176b1)
+- Мутация: `const matcherMatch = /^\s*\.\s*(?:toBe|toEqual|toStrictEqual)\s*\(/.exec(afterParen);` → `const matcherMatch = /^\s*\.\s*(?:toBe|toEqual)\s*\(/.exec(afterParen);`
+- Команда: `npm test -- constReturn`
+- Прогоны: baseline RUN-3112 (exit 0) · mutant RUN-3113 (exit 1) · restored RUN-3114 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 49 failed)**
 
-### RUN-3096 — capture UNIT_RESULTS.md
-- Время: 2026-11-08T15:05:19.364Z · длительность 166.5s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### MUT-004 — Rust assert_eq recognition (начат)
+### RUN-3115 — MUT-004 baseline
+- Время: 2026-11-08T16:59:45.348Z · длительность 2.9s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3115.log` (sha256 7d3bcb347a3989a0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/constReturn.test.ts (49 tests) 51ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:59:46
+   Duration  1.29s (transform 293ms, setup 0ms, collect 390ms, tests 51ms, environment 0ms, prepare 246ms)
+```
+
+### RUN-3116 — MUT-004 mutant
+- Время: 2026-11-08T16:59:48.364Z · длительность 3.2s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3116.log` (sha256 df9c709dc6bd8772)
+
+```text
+   × Rust > R1: fn с параметром, тело — литерал; assert_eq! в тесте ждёт его 12ms
+   × Rust > R2: return 42u32; суффикс числа и подчёркивания не важны; обратный порядок аргументов; assert!(f() == X) 3ms
+   × Rust > R3: строка, bool и дробное число 1ms
+   × Rust > R4: ожидание в тестовом модуле того же файла; находка — на строке функции 1ms
+   × Rust > R5: &self и один параметр — находка; один &self или &mut self — нет 1ms
+   × Rust > R10: обобщённая fn с несколькими параметрами и сложным типом результата 2ms
+   × связь с остальным анализом > A1: scanBlock сам const_return не выдаёт (правило видит несколько записей); analyzeCode выдаёт 5ms
+AssertionError: expected [] to have a length of 1 but got +0
+AssertionError: assert_eq!(double(2), 42u32);: expected [] to deeply equal [ 'double' ]
+AssertionError: expected [] to deeply equal [ 'name' ]
+AssertionError: expected [] to have a length of 1 but got +0
+AssertionError: expected [] to deeply equal [ 'get' ]
+AssertionError: expected [] to deeply equal [ 'pick' ]
+AssertionError: expected [] to have a length of 1 but got +0
+ Test Files  1 failed (1)
+      Tests  7 failed | 42 passed (49)
+--- tail ---
+    255|   });
+    256|   it('R10: обобщённая fn с несколькими параметрами и сложным типом рез…
+    257|     expect(names(rs('pub fn pick<T: Copy>(x: T, y: u32) -> Result<u32,…
+       |                                                                                                                                                          ^
+    258|   });
+    259|   it('R9: тест в Rust, рабочий файл в TypeScript (и наоборот) с тем же…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+ FAIL  src/analysis/constReturn.test.ts > связь с остальным анализом > A1: scanBlock сам const_return не выдаёт (правило видит несколько записей); analyzeCode выдаёт
+AssertionError: expected [] to have a length of 1 but got +0
+- Expected
++ Received
+- 1
++ 0
+ ❯ src/analysis/constReturn.test.ts:284:38
+    282|     const b = blk('src-tauri/src/a.rs', 'fn f(x: u32) -> u32 { 1 }\n#[…
+    283|     expect(scanBlock(b).map((x) => x.rule)).toEqual([]);
+    284|     expect(constReturnFindings([b])).toHaveLength(1);
+       |                                      ^
+    285|   });
+    286|   it('A2: analyzeCode: находка на шаге рабочего файла, независимо от п…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 42 passed (49)
+   Start at  17:59:49
+   Duration  1.34s (transform 286ms, setup 0ms, collect 379ms, tests 75ms, environment 0ms, prepare 255ms)
+```
+
+### RUN-3117 — MUT-004 restored
+- Время: 2026-11-08T16:59:51.731Z · длительность 3.9s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3117.log` (sha256 e1f3f88ea8be4e45)
+
+```text
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/constReturn.test.ts (49 tests) 59ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  17:59:53
+   Duration  1.76s (transform 577ms, setup 0ms, collect 698ms, tests 59ms, environment 0ms, prepare 288ms)
+```
+
+### MUT-004 — итог: Rust assert_eq recognition
+- HEAD: `e9a5f87`
+- blob: `dc03ba445add21d776e9297b60abc5b8d69b34a4`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 62ee555176b1938f13d1e85b506acecc4e50eab6a3c0dabb038f0b07d5d800f1 · sha256 до/после: 62ee555176b1 / 62ee555176b1)
+- Мутация: `const ASSERT_EQ_RE = /\bassert_eq!\s*\(/g;` → `const ASSERT_EQ_RE = /\bassert_never_matches!\s*\(/g;`
+- Команда: `npm test -- constReturn`
+- Прогоны: baseline RUN-3115 (exit 0) · mutant RUN-3116 (exit 1) · restored RUN-3117 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 7 из 49 failed)**
+
+### MUT-005 — Rust self parameter filtering (начат)
+### RUN-3118 — MUT-005 baseline
+- Время: 2026-11-08T17:00:19.868Z · длительность 3.4s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3118.log` (sha256 89b9d2d460535777)
+
+```text
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/constReturn.test.ts (49 tests) 48ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  18:00:21
+   Duration  1.52s (transform 380ms, setup 0ms, collect 478ms, tests 48ms, environment 0ms, prepare 429ms)
+```
+
+### RUN-3119 — MUT-005 mutant
+- Время: 2026-11-08T17:00:23.403Z · длительность 4.0s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3119.log` (sha256 f2fc5389b2c267fc)
+
+```text
+   × Rust > R5: &self и один параметр — находка; один &self или &mut self — нет 15ms
+AssertionError: expected [ { rule: 'const_return', …(8) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 48 passed (49)
+--- tail ---
++ [
++   {
++     "callId": "c157",
++     "layer": "anti_slop",
++     "line": 2,
++     "path": "src-tauri/src/calc.rs",
++     "rule": "const_return",
++     "severity": "warning",
++     "snippet": "get(…) всегда возвращает 5; тот же результат ждёт тест в src-tauri/tests/calc.rs",
++     "stepIdx": 157,
++     "title": "Функция с параметрами всегда возвращает константу, которую ждёт тест",
++   },
++ ]
+ ❯ src/analysis/constReturn.test.ts:236:110
+    234|     expect(names(rs('impl A {\n    fn get(&self, k: u32) -> u32 { 5 }\…
+    235|     expect(names(rs('impl A {\n    fn get(&mut self, k: u32) -> u32 { …
+    236|     expect(rs('impl A {\n    fn get(&self) -> u32 { 5 }\n}', '#[test]\…
+       |                                                                                                              ^
+    237|     expect(rs('impl A {\n    fn get(&mut self) -> u32 { 5 }\n}', '#[te…
+    238|     expect(rs('impl A {\n    fn get(self) -> u32 { 5 }\n}', '#[test]\n…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 48 passed (49)
+   Start at  18:00:24
+   Duration  1.96s (transform 640ms, setup 0ms, collect 759ms, tests 77ms, environment 0ms, prepare 257ms)
+```
+
+### RUN-3120 — MUT-005 restored
+- Время: 2026-11-08T17:00:27.664Z · длительность 4.3s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- constReturn`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3120.log` (sha256 76c1fc05c0760076)
+
+```text
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest constReturn
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/constReturn.test.ts (49 tests) 55ms
+ Test Files  1 passed (1)
+      Tests  49 passed (49)
+   Start at  18:00:29
+   Duration  1.89s (transform 554ms, setup 0ms, collect 681ms, tests 55ms, environment 1ms, prepare 254ms)
+```
+
+### MUT-005 — итог: Rust self parameter filtering
+- HEAD: `e9a5f87`
+- blob: `dc03ba445add21d776e9297b60abc5b8d69b34a4`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 62ee555176b1938f13d1e85b506acecc4e50eab6a3c0dabb038f0b07d5d800f1 · sha256 до/после: 62ee555176b1 / 62ee555176b1)
+- Мутация: `return !/^(?:&(?:'static|[A-Za-z_]\w*)?\s*(?:mut\s+)?self|(?:mut\s+)?self)$/.test(trimmed);` → `return true;`
+- Команда: `npm test -- constReturn`
+- Прогоны: baseline RUN-3118 (exit 0) · mutant RUN-3119 (exit 1) · restored RUN-3120 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 49 failed)**
+
+### RUN-3121 — capture UNIT_RESULTS.md
+- Время: 2026-11-08T17:01:17.442Z · длительность 131.4s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3096.log` (sha256 3de0c72a9d45051e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3121.log` (sha256 cef33b72c2fb2039)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  941ms
-   ✓ StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64  401ms
- Test Files  72 passed (72)
-      Tests  1779 passed (1779)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  494ms
+ Test Files  73 passed (73)
+      Tests  1828 passed (1828)
 --- tail ---
-   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  4669ms
-   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  3390ms
-   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  2007ms
-   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2846ms
-   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1085ms
-   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4508ms
-   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2475ms
-   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  922ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  3461ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  6494ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  2685ms
-   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  2119ms
-   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  8217ms
-   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  7371ms
-   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  7495ms
-   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  9222ms
-   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  2972ms
-   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  3938ms
-   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  4480ms
-   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  3077ms
-   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  3177ms
- Test Files  72 passed (72)
-      Tests  1779 passed (1779)
-   Start at  16:05:21
-   Duration  162.92s (transform 29.66s, setup 0ms, collect 55.47s, tests 249.31s, environment 107.93s, prepare 25.82s)
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  3926ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  3024ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  2044ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  3402ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1294ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  6617ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  3055ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1125ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  3875ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  7317ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  2017ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1609ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  5686ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  6176ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  4994ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  5512ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  1271ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  1084ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  1429ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  608ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  726ms
+ Test Files  73 passed (73)
+      Tests  1828 passed (1828)
+   Start at  18:01:18
+   Duration  129.73s (transform 21.40s, setup 0ms, collect 44.26s, tests 201.54s, environment 95.72s, prepare 24.31s)
 ```
 
-### RUN-3097 — capture RUST_RESULTS.md
-- Время: 2026-11-08T15:08:06.487Z · длительность 11.9s
-- HEAD: `47c37d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-3122 — capture RUST_RESULTS.md
+- Время: 2026-11-08T17:03:29.082Z · длительность 4.4s
+- HEAD: `e9a5f87` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3097.log` (sha256 82a28959cfa297e7)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3122.log` (sha256 c98369333109e948)
 
 ```text
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.50s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test parse_view_file_range_rejects_broken_headers ... ok
-test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
 test decode_steps_matches_golden_for_every_real_fixture ... ok
-test parse_run_command_exit_cases ... ok
-test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test decode_steps_real_counters_across_all_fixtures ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
      Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
 running 14 tests
-test step_decoder_error_display_exact ... ok
-test step_decoder_orphan_result_is_an_error ... ok
 test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
-test step_decoder_duplicate_ids_are_errors ... ok
 test step_decoder_pairs_by_call_id_not_by_position ... ok
 test step_decoder_detects_mismatch_between_call_and_result ... ok
-test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_error_display_exact ... ok
 test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
 test step_decoder_wraps_wire_errors_with_context ... ok
-test step_decoder_validates_arguments_json ... ok
 test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_validates_arguments_json ... ok
 test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
 test step_decoder_real_session_without_some_result_steps_reports_none ... ok
 test step_decoder_matches_golden_for_every_real_fixture ... ok
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-3098 — step 3.9 verify_task
-- Время: 2026-11-08T15:10:05.642Z · длительность 0.5s
-- HEAD: `ff38014` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base c549536 --solo`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-3098.log` (sha256 facbbc914af567f7)
-
-```text
-Задача c549536..ff38014 · последний коммит с кодом 47c37d8 · РОЛИ НЕ РАЗДЕЛЕНЫ
-✔ Зелёный гейт [UNIT]: RUN-3096 на 47c37d8: 1779 passed, 0 failed
-✔ Capture [UNIT_RESULTS.md]: RUN-3096 на 47c37d8: 1779 passed, 0 failed
-✔ Мутации [src/analysis/codeLayers.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на 47c37d8
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 25
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ режим --solo: роли не разделены, независимость не заявляется
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK DONE
 ```
 
