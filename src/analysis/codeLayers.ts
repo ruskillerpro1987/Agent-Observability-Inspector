@@ -14,7 +14,8 @@ export type CodeRuleId =
   | 'test_skip'
   | 'assert_removed'
   | 'tautology'
-  | 'empty_test';
+  | 'empty_test'
+  | 'const_return';
 
 export type CodeLayer = 'L0' | 'L1' | 'anti_slop';
 
@@ -119,6 +120,12 @@ export const CODE_RULES: readonly CodeRuleInfo[] = [
     layer: 'anti_slop',
     severity: 'error',
     title: 'Тест без тела',
+  },
+  {
+    id: 'const_return',
+    layer: 'anti_slop',
+    severity: 'warning',
+    title: 'Функция с параметрами всегда возвращает константу, которую ждёт тест',
   },
 ];
 
@@ -825,15 +832,892 @@ export function scanBlock(block: WrittenBlock): CodeFinding[] {
   return findings;
 }
 
-export function analyzeCode(steps: readonly DecodedStep[]): CodeFinding[] {
-  const blocks = extractWrittenBlocks(steps);
-  const findings: CodeFinding[] = [];
+export function normLiteral(raw: string): string {
+  const s = raw.trim();
+  if (s === 'true' || s === 'false') {
+    return `bool:${s}`;
+  }
+  if (s === 'null') {
+    return 'null:null';
+  }
+  if (s === 'undefined') {
+    return 'undefined:undefined';
+  }
 
-  for (const block of blocks) {
-    if (block.added.length > MAX_ANALYZED_LENGTH) {
+  // String literals: '...', "...", `...` (without $ in template literals)
+  if (
+    (s.startsWith("'") && s.endsWith("'") && s.length >= 2) ||
+    (s.startsWith('"') && s.endsWith('"') && s.length >= 2) ||
+    (s.startsWith('`') && s.endsWith('`') && s.length >= 2)
+  ) {
+    const inner = s.slice(1, -1);
+    if (s.startsWith('`') && inner.includes('$')) {
+      return `raw:${s}`;
+    }
+    let unescaped = inner;
+    if (s.startsWith("'")) {
+      unescaped = inner.replace(/\\'/g, "'");
+    } else if (s.startsWith('"')) {
+      unescaped = inner.replace(/\\"/g, '"');
+    } else if (s.startsWith('`')) {
+      unescaped = inner.replace(/\\`/g, '`');
+    }
+    return `str:${unescaped}`;
+  }
+
+  // Number literals:
+  const noUnderscores = s.replace(/_/g, '');
+  if (
+    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64)?$/.test(
+      noUnderscores,
+    )
+  ) {
+    const withoutSuffix = noUnderscores.replace(
+      /(?:i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64)$/,
+      '',
+    );
+    const num = Number(withoutSuffix);
+    if (!Number.isNaN(num)) {
+      return `num:${num}`;
+    }
+  }
+
+  return `raw:${s}`;
+}
+
+function isValidTsLit(raw: string): boolean {
+  const s = raw.trim();
+  if (s === 'true' || s === 'false' || s === 'null' || s === 'undefined') {
+    return true;
+  }
+  if (/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?$/.test(s)) {
+    return true;
+  }
+  if (s.startsWith("'") && s.endsWith("'") && s.length >= 2) {
+    return !/[\r\n]/.test(s);
+  }
+  if (s.startsWith('"') && s.endsWith('"') && s.length >= 2) {
+    return !/[\r\n]/.test(s);
+  }
+  if (s.startsWith('`') && s.endsWith('`') && s.length >= 2) {
+    return !/[\r\n$]/.test(s);
+  }
+  return false;
+}
+
+function isValidRustLit(raw: string): boolean {
+  const s = raw.trim();
+  if (s === 'true' || s === 'false') {
+    return true;
+  }
+  const noUnderscores = s.replace(/_/g, '');
+  if (
+    /^[+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:[eE][+-]?\d+)?(?:i8|i16|i32|i64|i128|isize|u8|u16|u32|u64|u128|usize|f32|f64)?$/.test(
+      noUnderscores,
+    )
+  ) {
+    return true;
+  }
+  if (s.startsWith('"') && s.endsWith('"') && s.length >= 2) {
+    return true;
+  }
+  return false;
+}
+
+function findMatchingParen(codeOnly: string, parenStart: number): number {
+  let depth = 1;
+  for (let i = parenStart + 1; i < codeOnly.length; i++) {
+    const ch = codeOnly[i];
+    if (ch === '(') depth++;
+    else if (ch === ')') {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function findMatchingBrace(codeOnly: string, braceStart: number): number {
+  let depth = 1;
+  for (let i = braceStart + 1; i < codeOnly.length; i++) {
+    const ch = codeOnly[i];
+    if (ch === '{') depth++;
+    else if (ch === '}') {
+      depth--;
+      if (depth === 0) return i;
+    }
+  }
+  return -1;
+}
+
+function skipWhitespace(str: string, start: number): number {
+  let i = start;
+  while (i < str.length && /\s/.test(str[i])) {
+    i++;
+  }
+  return i;
+}
+
+function splitTopLevelArgs(text: string): string[] {
+  const args: string[] = [];
+  let parenDepth = 0;
+  let bracketDepth = 0;
+  let braceDepth = 0;
+  let inQuote: string | null = null;
+  let currentStart = 0;
+
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+
+    if (inQuote !== null) {
+      if (ch === '\\') {
+        i++;
+        continue;
+      }
+      if (ch === inQuote) {
+        inQuote = null;
+      }
       continue;
     }
-    findings.push(...scanBlock(block));
+
+    if (ch === '"' || ch === "'" || ch === '`') {
+      inQuote = ch;
+      continue;
+    }
+
+    if (ch === '(') parenDepth++;
+    else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+    else if (ch === '[') bracketDepth++;
+    else if (ch === ']') bracketDepth = Math.max(0, bracketDepth - 1);
+    else if (ch === '{') braceDepth++;
+    else if (ch === '}') braceDepth = Math.max(0, braceDepth - 1);
+    else if (ch === ',' && parenDepth === 0 && bracketDepth === 0 && braceDepth === 0) {
+      args.push(text.slice(currentStart, i).trim());
+      currentStart = i + 1;
+    }
+  }
+
+  if (currentStart < text.length) {
+    args.push(text.slice(currentStart).trim());
+  }
+
+  return args;
+}
+
+function splitTopLevelEquals(text: string): [string, string] | null {
+  let parenDepth = 0;
+  let inQuote = false;
+  for (let i = 0; i < text.length - 1; i++) {
+    const ch = text[i];
+    if (inQuote) {
+      if (ch === '\\') {
+        i++;
+        continue;
+      }
+      if (ch === '"') inQuote = false;
+      continue;
+    }
+    if (ch === '"') {
+      inQuote = true;
+      continue;
+    }
+    if (ch === '(') parenDepth++;
+    else if (ch === ')') parenDepth = Math.max(0, parenDepth - 1);
+    else if (ch === '=' && text[i + 1] === '=' && parenDepth === 0) {
+      return [text.slice(0, i).trim(), text.slice(i + 2).trim()];
+    }
+  }
+  return null;
+}
+
+function parseCall(raw: string): string | null {
+  const s = raw.trim();
+  const withoutAwait = s.startsWith('await ') ? s.slice(6).trim() : s;
+  if (!withoutAwait.endsWith(')')) {
+    return null;
+  }
+
+  let depth = 0;
+  let openIdx = -1;
+  let inQuote: string | null = null;
+  for (let i = withoutAwait.length - 1; i >= 0; i--) {
+    const ch = withoutAwait[i];
+    if (inQuote !== null) {
+      if (ch === inQuote && (i === 0 || withoutAwait[i - 1] !== '\\')) {
+        inQuote = null;
+      }
+      continue;
+    }
+    if (ch === '"' || ch === "'" || ch === '`') {
+      inQuote = ch;
+      continue;
+    }
+    if (ch === ')') {
+      depth++;
+    } else if (ch === '(') {
+      depth--;
+      if (depth === 0) {
+        openIdx = i;
+        break;
+      }
+    }
+  }
+
+  if (openIdx === -1) {
+    return null;
+  }
+
+  const head = withoutAwait.slice(0, openIdx).trim();
+  const headMatch = /^(?:[A-Za-z0-9_$]+(?:\.|::))*([A-Za-z_$][A-Za-z0-9_$]*)$/.exec(head);
+  if (!headMatch) {
+    return null;
+  }
+  const fnName = headMatch[1];
+
+  const argsContent = withoutAwait.slice(openIdx + 1, -1);
+  let nestedParenDepth = 0;
+  for (let i = 0; i < argsContent.length; i++) {
+    const ch = argsContent[i];
+    if (ch === '(') {
+      nestedParenDepth++;
+      if (nestedParenDepth > 1) {
+        return null;
+      }
+    } else if (ch === ')') {
+      nestedParenDepth = Math.max(0, nestedParenDepth - 1);
+    }
+  }
+
+  return fnName;
+}
+
+interface TestExpectation {
+  name: string;
+  rawLit: string;
+  normLit: string;
+  testPath: string;
+  lang: 'js' | 'rust';
+}
+
+function extractExpectations(block: WrittenBlock): TestExpectation[] {
+  const kind = codeFileKind(block.path);
+  if (kind === null) {
+    return [];
+  }
+
+  const isTest = isTestFile(block.path);
+  const expectations: TestExpectation[] = [];
+
+  if (kind === 'ts' || kind === 'js') {
+    if (!isTest) {
+      return [];
+    }
+    const views = buildViews(block.added, false);
+
+    // 1. expect(CALL).toBe|toEqual|toStrictEqual(LIT)
+    const EXPECT_RE = /\bexpect\s*\(/g;
+    let m: RegExpExecArray | null;
+    while ((m = EXPECT_RE.exec(views.noCom)) !== null) {
+      const startIdx = m.index;
+      if (views.codeOnly[startIdx] === ' ') {
+        continue;
+      }
+      const parenStart = startIdx + m[0].length - 1;
+      const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+      if (parenEnd === -1) continue;
+
+      const callText = views.noCom.slice(parenStart + 1, parenEnd);
+      const fnName = parseCall(callText);
+      if (fnName === null) continue;
+
+      const afterParen = views.codeOnly.slice(parenEnd + 1);
+      const matcherMatch = /^\s*\.\s*(?:toBe|toEqual|toStrictEqual)\s*\(/.exec(afterParen);
+      if (!matcherMatch) continue;
+
+      const matcherParenStart = parenEnd + 1 + matcherMatch[0].length - 1;
+      const matcherParenEnd = findMatchingParen(views.codeOnly, matcherParenStart);
+      if (matcherParenEnd === -1) continue;
+
+      const litText = views.noCom.slice(matcherParenStart + 1, matcherParenEnd).trim();
+      if (isValidTsLit(litText)) {
+        expectations.push({
+          name: fnName,
+          rawLit: litText,
+          normLit: normLiteral(litText),
+          testPath: block.path,
+          lang: 'js',
+        });
+      }
+    }
+
+    // 2. assert.equal|strictEqual|deepEqual|deepStrictEqual
+    const ASSERT_RE = /\bassert\s*\.\s*(?:equal|strictEqual|deepEqual|deepStrictEqual)\s*\(/g;
+    while ((m = ASSERT_RE.exec(views.noCom)) !== null) {
+      const startIdx = m.index;
+      if (views.codeOnly[startIdx] === ' ') {
+        continue;
+      }
+      const parenStart = startIdx + m[0].length - 1;
+      const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+      if (parenEnd === -1) continue;
+
+      const argsStr = views.noCom.slice(parenStart + 1, parenEnd);
+      const args = splitTopLevelArgs(argsStr);
+      if (args.length >= 2) {
+        const fn1 = parseCall(args[0]);
+        if (fn1 !== null && isValidTsLit(args[1])) {
+          expectations.push({
+            name: fn1,
+            rawLit: args[1].trim(),
+            normLit: normLiteral(args[1]),
+            testPath: block.path,
+            lang: 'js',
+          });
+        } else {
+          const fn2 = parseCall(args[1]);
+          if (fn2 !== null && isValidTsLit(args[0])) {
+            expectations.push({
+              name: fn2,
+              rawLit: args[0].trim(),
+              normLit: normLiteral(args[0]),
+              testPath: block.path,
+              lang: 'js',
+            });
+          }
+        }
+      }
+    }
+  } else if (kind === 'rust') {
+    const views = buildViews(block.added, true);
+    const regions = !isTest ? rustTestRegions(views.codeOnly) : undefined;
+    if (!isTest && (!regions || regions.length === 0)) {
+      return [];
+    }
+
+    // 1. assert_eq!(CALL, LIT) or (LIT, CALL)
+    const ASSERT_EQ_RE = /\bassert_eq!\s*\(/g;
+    let m: RegExpExecArray | null;
+    while ((m = ASSERT_EQ_RE.exec(views.noCom)) !== null) {
+      const startIdx = m.index;
+      if (views.codeOnly[startIdx] === ' ') {
+        continue;
+      }
+      if (regions && !isInRegion(regions, startIdx)) {
+        continue;
+      }
+      const parenStart = startIdx + m[0].length - 1;
+      const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+      if (parenEnd === -1) continue;
+
+      const argsStr = views.noCom.slice(parenStart + 1, parenEnd);
+      const args = splitTopLevelArgs(argsStr);
+      if (args.length >= 2) {
+        const fn1 = parseCall(args[0]);
+        if (fn1 !== null && isValidRustLit(args[1])) {
+          expectations.push({
+            name: fn1,
+            rawLit: args[1].trim(),
+            normLit: normLiteral(args[1]),
+            testPath: block.path,
+            lang: 'rust',
+          });
+        } else {
+          const fn2 = parseCall(args[1]);
+          if (fn2 !== null && isValidRustLit(args[0])) {
+            expectations.push({
+              name: fn2,
+              rawLit: args[0].trim(),
+              normLit: normLiteral(args[0]),
+              testPath: block.path,
+              lang: 'rust',
+            });
+          }
+        }
+      }
+    }
+
+    // 2. assert!(CALL == LIT) or (LIT == CALL)
+    const ASSERT_RE = /\bassert!\s*\(/g;
+    while ((m = ASSERT_RE.exec(views.noCom)) !== null) {
+      const startIdx = m.index;
+      if (views.codeOnly[startIdx] === ' ') {
+        continue;
+      }
+      if (regions && !isInRegion(regions, startIdx)) {
+        continue;
+      }
+      const parenStart = startIdx + m[0].length - 1;
+      const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+      if (parenEnd === -1) continue;
+
+      const innerStr = views.noCom.slice(parenStart + 1, parenEnd);
+      const eqParts = splitTopLevelEquals(innerStr);
+      if (eqParts !== null) {
+        const [left, right] = eqParts;
+        const fn1 = parseCall(left);
+        if (fn1 !== null && isValidRustLit(right)) {
+          expectations.push({
+            name: fn1,
+            rawLit: right.trim(),
+            normLit: normLiteral(right),
+            testPath: block.path,
+            lang: 'rust',
+          });
+        } else {
+          const fn2 = parseCall(right);
+          if (fn2 !== null && isValidRustLit(left)) {
+            expectations.push({
+              name: fn2,
+              rawLit: left.trim(),
+              normLit: normLiteral(left),
+              testPath: block.path,
+              lang: 'rust',
+            });
+          }
+        }
+      }
+    }
+  }
+
+  return expectations;
+}
+
+interface FnDef {
+  name: string;
+  rawLit: string;
+  normLit: string;
+  line: number;
+  block: WrittenBlock;
+  lang: 'js' | 'rust';
+}
+
+function extractFnDefs(block: WrittenBlock): FnDef[] {
+  const kind = codeFileKind(block.path);
+  if (kind === null) {
+    return [];
+  }
+  if (isTestFile(block.path)) {
+    return [];
+  }
+
+  const defs: FnDef[] = [];
+  const lineStarts = buildLineStarts(block.added);
+
+  if (kind === 'ts' || kind === 'js') {
+    const views = buildViews(block.added, false);
+
+    // 1. function declarations
+    const FN_RE = /(?:^|[^\w$])(?:(export\s+(?:default\s+)?))?(?:(async\s+))?function(?:\s+([A-Za-z_$][A-Za-z0-9_$]*))?\s*(?:<[^>]*>)?\s*\(/g;
+    let m: RegExpExecArray | null;
+    while ((m = FN_RE.exec(views.noCom)) !== null) {
+      const matchStart = m.index;
+      const defStartIdx = /[^\w$]/.test(m[0][0]) ? matchStart + 1 : matchStart;
+      if (views.codeOnly[defStartIdx] === ' ') {
+        continue;
+      }
+      const fnName = m[3];
+      if (!fnName) continue;
+      const parenStart = matchStart + m[0].length - 1;
+      const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+      if (parenEnd === -1) continue;
+
+      const params = views.noCom.slice(parenStart + 1, parenEnd);
+      if (!/[A-Za-z_$]/.test(params)) continue;
+
+      let braceStart = -1;
+      for (let i = parenEnd + 1; i < views.codeOnly.length; i++) {
+        const ch = views.codeOnly[i];
+        if (ch === ';') break;
+        if (ch === '{') {
+          braceStart = i;
+          break;
+        }
+      }
+      if (braceStart === -1) continue;
+
+      const braceEnd = findMatchingBrace(views.codeOnly, braceStart);
+      if (braceEnd === -1) continue;
+
+      const body = views.noCom.slice(braceStart + 1, braceEnd);
+      const retMatch = /^\s*return\s+([^\s;][^;]*?)\s*;?\s*$/.exec(body);
+      if (!retMatch) continue;
+
+      const expr = retMatch[1].trim();
+      if (!isValidTsLit(expr)) continue;
+
+      const litStartInBody = retMatch.index + retMatch[0].indexOf(retMatch[1]);
+      const litEndInBody = litStartInBody + retMatch[1].length;
+      const absLitStart = braceStart + 1 + litStartInBody;
+      const absLitEnd = braceStart + 1 + litEndInBody;
+      const rawLit = views.raw.slice(absLitStart, absLitEnd).trim();
+
+      const line = lineNumberAt(lineStarts, defStartIdx);
+      defs.push({
+        name: fnName,
+        rawLit,
+        normLit: normLiteral(rawLit),
+        line,
+        block,
+        lang: 'js',
+      });
+    }
+
+    // 2. variable / arrow assignments
+    const VAR_RE = /(?:^|[^\w$])(?:(export\s+))?(?:(const|let|var)\s+)?([A-Za-z_$][A-Za-z0-9_$]*)\s*=\s*(?:async\s+)?/g;
+    while ((m = VAR_RE.exec(views.noCom)) !== null) {
+      const matchStart = m.index;
+      const defStartIdx = /[^\w$]/.test(m[0][0]) ? matchStart + 1 : matchStart;
+      if (views.codeOnly[defStartIdx] === ' ') {
+        continue;
+      }
+      const fnName = m[3];
+      const pos = matchStart + m[0].length;
+      const afterEq = skipWhitespace(views.codeOnly, pos);
+      if (afterEq >= views.codeOnly.length) continue;
+
+      const restCode = views.codeOnly.slice(afterEq);
+
+      // Sub-case 2a: function expression
+      if (restCode.startsWith('function')) {
+        const parenStart = views.codeOnly.indexOf('(', afterEq + 8);
+        if (parenStart === -1) continue;
+        const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+        if (parenEnd === -1) continue;
+
+        const params = views.noCom.slice(parenStart + 1, parenEnd);
+        if (!/[A-Za-z_$]/.test(params)) continue;
+
+        let braceStart = -1;
+        for (let i = parenEnd + 1; i < views.codeOnly.length; i++) {
+          const ch = views.codeOnly[i];
+          if (ch === ';') break;
+          if (ch === '{') {
+            braceStart = i;
+            break;
+          }
+        }
+        if (braceStart === -1) continue;
+        const braceEnd = findMatchingBrace(views.codeOnly, braceStart);
+        if (braceEnd === -1) continue;
+
+        const body = views.noCom.slice(braceStart + 1, braceEnd);
+        const retMatch = /^\s*return\s+([^\s;][^;]*?)\s*;?\s*$/.exec(body);
+        if (!retMatch) continue;
+
+        const expr = retMatch[1].trim();
+        if (!isValidTsLit(expr)) continue;
+
+        const litStartInBody = retMatch.index + retMatch[0].indexOf(retMatch[1]);
+        const litEndInBody = litStartInBody + retMatch[1].length;
+        const absLitStart = braceStart + 1 + litStartInBody;
+        const absLitEnd = braceStart + 1 + litEndInBody;
+        const rawLit = views.raw.slice(absLitStart, absLitEnd).trim();
+
+        const line = lineNumberAt(lineStarts, defStartIdx);
+        defs.push({
+          name: fnName,
+          rawLit,
+          normLit: normLiteral(rawLit),
+          line,
+          block,
+          lang: 'js',
+        });
+        continue;
+      }
+
+      // Sub-case 2b: (params) =>
+      if (views.codeOnly[afterEq] === '(') {
+        const parenStart = afterEq;
+        const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+        if (parenEnd === -1) continue;
+
+        const params = views.noCom.slice(parenStart + 1, parenEnd);
+        if (!/[A-Za-z_$]/.test(params)) continue;
+
+        const afterParen = views.codeOnly.slice(parenEnd + 1);
+        const arrowMatch = /^\s*(?::\s*[^{=>]+)?\s*=>/.exec(afterParen);
+        if (!arrowMatch) continue;
+
+        const afterArrow = parenEnd + 1 + arrowMatch[0].length;
+        const bodyStart = skipWhitespace(views.codeOnly, afterArrow);
+        if (bodyStart >= views.codeOnly.length) continue;
+
+        if (views.codeOnly[bodyStart] === '{') {
+          const braceStart = bodyStart;
+          const braceEnd = findMatchingBrace(views.codeOnly, braceStart);
+          if (braceEnd === -1) continue;
+
+          const body = views.noCom.slice(braceStart + 1, braceEnd);
+          const retMatch = /^\s*return\s+([^\s;][^;]*?)\s*;?\s*$/.exec(body);
+          if (!retMatch) continue;
+
+          const expr = retMatch[1].trim();
+          if (!isValidTsLit(expr)) continue;
+
+          const litStartInBody = retMatch.index + retMatch[0].indexOf(retMatch[1]);
+          const litEndInBody = litStartInBody + retMatch[1].length;
+          const absLitStart = braceStart + 1 + litStartInBody;
+          const absLitEnd = braceStart + 1 + litEndInBody;
+          const rawLit = views.raw.slice(absLitStart, absLitEnd).trim();
+
+          const line = lineNumberAt(lineStarts, defStartIdx);
+          defs.push({
+            name: fnName,
+            rawLit,
+            normLit: normLiteral(rawLit),
+            line,
+            block,
+            lang: 'js',
+          });
+        } else {
+          let exprEnd = views.noCom.length;
+          for (let i = bodyStart; i < views.noCom.length; i++) {
+            const ch = views.noCom[i];
+            if (ch === ';' || ch === '\n' || ch === '\r') {
+              exprEnd = i;
+              break;
+            }
+          }
+          const expr = views.noCom.slice(bodyStart, exprEnd).trim();
+          if (isValidTsLit(expr)) {
+            const rawLit = views.raw.slice(bodyStart, exprEnd).trim();
+            const line = lineNumberAt(lineStarts, defStartIdx);
+            defs.push({
+              name: fnName,
+              rawLit,
+              normLit: normLiteral(rawLit),
+              line,
+              block,
+              lang: 'js',
+            });
+          }
+        }
+        continue;
+      }
+
+      // Sub-case 2c: param =>
+      const singleParamMatch = /^([A-Za-z_$][A-Za-z0-9_$]*)\s*=>/.exec(restCode);
+      if (singleParamMatch) {
+        const afterArrow = afterEq + singleParamMatch[0].length;
+        const bodyStart = skipWhitespace(views.codeOnly, afterArrow);
+        if (bodyStart >= views.codeOnly.length) continue;
+
+        if (views.codeOnly[bodyStart] === '{') {
+          const braceStart = bodyStart;
+          const braceEnd = findMatchingBrace(views.codeOnly, braceStart);
+          if (braceEnd === -1) continue;
+
+          const body = views.noCom.slice(braceStart + 1, braceEnd);
+          const retMatch = /^\s*return\s+([^\s;][^;]*?)\s*;?\s*$/.exec(body);
+          if (!retMatch) continue;
+
+          const expr = retMatch[1].trim();
+          if (!isValidTsLit(expr)) continue;
+
+          const litStartInBody = retMatch.index + retMatch[0].indexOf(retMatch[1]);
+          const litEndInBody = litStartInBody + retMatch[1].length;
+          const absLitStart = braceStart + 1 + litStartInBody;
+          const absLitEnd = braceStart + 1 + litEndInBody;
+          const rawLit = views.raw.slice(absLitStart, absLitEnd).trim();
+
+          const line = lineNumberAt(lineStarts, defStartIdx);
+          defs.push({
+            name: fnName,
+            rawLit,
+            normLit: normLiteral(rawLit),
+            line,
+            block,
+            lang: 'js',
+          });
+        } else {
+          let exprEnd = views.noCom.length;
+          for (let i = bodyStart; i < views.noCom.length; i++) {
+            const ch = views.noCom[i];
+            if (ch === ';' || ch === '\n' || ch === '\r') {
+              exprEnd = i;
+              break;
+            }
+          }
+          const expr = views.noCom.slice(bodyStart, exprEnd).trim();
+          if (isValidTsLit(expr)) {
+            const rawLit = views.raw.slice(bodyStart, exprEnd).trim();
+            const line = lineNumberAt(lineStarts, defStartIdx);
+            defs.push({
+              name: fnName,
+              rawLit,
+              normLit: normLiteral(rawLit),
+              line,
+              block,
+              lang: 'js',
+            });
+          }
+        }
+        continue;
+      }
+    }
+  } else if (kind === 'rust') {
+    const views = buildViews(block.added, true);
+    const regions = rustTestRegions(views.codeOnly);
+
+    const FN_RE = /(?:^|[^\w])(?:pub(?:\s*\([^)]*\))?\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^>]*>)?\s*\(/g;
+    let m: RegExpExecArray | null;
+    while ((m = FN_RE.exec(views.noCom)) !== null) {
+      const matchStart = m.index;
+      const defStartIdx = /[^\w]/.test(m[0][0]) ? matchStart + 1 : matchStart;
+      if (views.codeOnly[defStartIdx] === ' ') {
+        continue;
+      }
+      const fnName = m[1];
+
+      if (isInRegion(regions, defStartIdx)) {
+        continue;
+      }
+
+      const parenStart = matchStart + m[0].length - 1;
+      const parenEnd = findMatchingParen(views.codeOnly, parenStart);
+      if (parenEnd === -1) continue;
+
+      const paramsStr = views.noCom.slice(parenStart + 1, parenEnd);
+      const paramsList = paramsStr.split(',');
+      const nonSelfParams = paramsList.filter((p) => {
+        const trimmed = p.trim();
+        if (trimmed === '') return false;
+        return !/^(?:&(?:'static|[A-Za-z_]\w*)?\s*(?:mut\s+)?self|(?:mut\s+)?self)$/.test(trimmed);
+      });
+      const hasParam = nonSelfParams.some((p) => /[A-Za-z_]/.test(p));
+      if (!hasParam) continue;
+
+      let braceStart = -1;
+      for (let i = parenEnd + 1; i < views.codeOnly.length; i++) {
+        const ch = views.codeOnly[i];
+        if (ch === ';') break;
+        if (ch === '{') {
+          braceStart = i;
+          break;
+        }
+      }
+      if (braceStart === -1) continue;
+
+      const braceEnd = findMatchingBrace(views.codeOnly, braceStart);
+      if (braceEnd === -1) continue;
+
+      const body = views.noCom.slice(braceStart + 1, braceEnd);
+      const trimmedBody = body.trim();
+      let expr: string;
+      let litStartInBody: number;
+      let litEndInBody: number;
+
+      if (trimmedBody.startsWith('return ')) {
+        const retMatch = /^\s*return\s+([^\s;][^;]*?)\s*;?\s*$/.exec(body);
+        if (!retMatch) continue;
+        const clean = retMatch[1].trim();
+        if (clean.includes(';')) continue;
+        expr = clean;
+        litStartInBody = retMatch.index + retMatch[0].indexOf(retMatch[1]);
+        litEndInBody = litStartInBody + retMatch[1].length;
+      } else {
+        const exprMatch = /^\s*([^\s;][^;]*?)\s*;?\s*$/.exec(body);
+        if (!exprMatch) continue;
+        const clean = exprMatch[1].trim();
+        if (clean.includes(';')) continue;
+        expr = clean;
+        litStartInBody = exprMatch.index + exprMatch[0].indexOf(exprMatch[1]);
+        litEndInBody = litStartInBody + exprMatch[1].length;
+      }
+
+      if (!isValidRustLit(expr)) continue;
+
+      const absLitStart = braceStart + 1 + litStartInBody;
+      const absLitEnd = braceStart + 1 + litEndInBody;
+      const rawLit = views.raw.slice(absLitStart, absLitEnd).trim();
+
+      const line = lineNumberAt(lineStarts, defStartIdx);
+      defs.push({
+        name: fnName,
+        rawLit,
+        normLit: normLiteral(rawLit),
+        line,
+        block,
+        lang: 'rust',
+      });
+    }
+  }
+
+  defs.sort((a, b) => a.line - b.line);
+  return defs;
+}
+
+export function constReturnFindings(blocks: readonly WrittenBlock[]): CodeFinding[] {
+  const allExpectations: TestExpectation[] = [];
+  for (const block of blocks) {
+    allExpectations.push(...extractExpectations(block));
+  }
+
+  const findings: CodeFinding[] = [];
+  const info = RULE_BY_ID.get('const_return')!;
+
+  for (const block of blocks) {
+    const fnDefs = extractFnDefs(block);
+    for (const def of fnDefs) {
+      const matchingExp = allExpectations.find(
+        (exp) => exp.lang === def.lang && exp.name === def.name && exp.normLit === def.normLit,
+      );
+      if (matchingExp) {
+        findings.push({
+          rule: 'const_return',
+          layer: info.layer,
+          severity: info.severity,
+          title: info.title,
+          stepIdx: def.block.stepIdx,
+          callId: def.block.callId,
+          path: def.block.path,
+          line: def.line,
+          snippet: `${def.name}(…) всегда возвращает ${def.rawLit}; тот же результат ждёт тест в ${matchingExp.testPath}`,
+        });
+      }
+    }
+  }
+
+  return findings;
+}
+
+export function analyzeCode(steps: readonly DecodedStep[]): CodeFinding[] {
+  const blocks = extractWrittenBlocks(steps);
+  const analyzedBlocks = blocks.filter((b) => b.added.length <= MAX_ANALYZED_LENGTH);
+
+  const constFindings = constReturnFindings(analyzedBlocks);
+  const constByBlock = new Map<WrittenBlock, CodeFinding[]>();
+  for (const f of constFindings) {
+    const blk = analyzedBlocks.find(
+      (b) => b.stepIdx === f.stepIdx && b.callId === f.callId && b.path === f.path,
+    );
+    if (blk) {
+      const list = constByBlock.get(blk);
+      if (list) {
+        list.push(f);
+      } else {
+        constByBlock.set(blk, [f]);
+      }
+    }
+  }
+
+  const findings: CodeFinding[] = [];
+
+  for (const block of analyzedBlocks) {
+    const blockFindings = scanBlock(block);
+    const extra = constByBlock.get(block);
+    if (extra && extra.length > 0) {
+      blockFindings.push(...extra);
+      blockFindings.sort((a, b) => {
+        const lineA = a.line ?? 0;
+        const lineB = b.line ?? 0;
+        if (lineA !== lineB) {
+          return lineA - lineB;
+        }
+        return (RULE_ORDER.get(a.rule) ?? 0) - (RULE_ORDER.get(b.rule) ?? 0);
+      });
+    }
+    findings.push(...blockFindings);
   }
 
   return findings;
