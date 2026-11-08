@@ -41,6 +41,7 @@ export interface AuditConfig {
   processChecks?: boolean;
   codeChecks?: boolean;
   behaviorChecks?: boolean;
+  promptScope?: boolean;
   taskText?: string | null;
 }
 
@@ -660,6 +661,23 @@ function pathMatchesOutsidePattern(pattern: string, rawPath: string): boolean {
   return true;
 }
 
+const PROHIBITION_RE =
+  /(?:не\s+(?:измен|прав|менят|тро(?:гай|нуть)|удал|ослабл|редактир)|нельзя|запрещ|неприкосновен|не\s+имеешь\s+права|read-?only|только\s+чтени|верификатор|sha-?256|хеш|hash|[0-9a-f]{64})/i;
+
+function buildPathRegex(rel: string): RegExp {
+  const segments = rel.split(/[\\/]/).map((seg) => seg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
+  const body = segments.join('[\\\\/]');
+  return new RegExp(`(?<![\\w.-])${body}(?!(?:[\\w-]|\\.\\w))`, 'i');
+}
+
+function formatQuote(line: string): string {
+  const trimmed = line.trim();
+  if (trimmed.length > 120) {
+    return `${trimmed.slice(0, 120)}…`;
+  }
+  return trimmed;
+}
+
 export function buildAuditPacket(
   input: readonly DecodedStep[],
   config: AuditConfig,
@@ -667,6 +685,21 @@ export function buildAuditPacket(
   const sortedSteps = [...input].sort((a, b) => a.idx - b.idx);
   const accesses = extractFileAccesses(sortedSteps, config);
   const commands = extractCommands(sortedSteps);
+
+  const rawTaskText =
+    typeof config.taskText === 'string' && config.taskText.trim() !== ''
+      ? config.taskText
+      : null;
+  let resolvedTaskText = rawTaskText;
+  if (resolvedTaskText === null) {
+    for (const s of sortedSteps) {
+      if (typeof s.user_prompt === 'string' && s.user_prompt.trim() !== '') {
+        resolvedTaskText = s.user_prompt;
+        break;
+      }
+    }
+  }
+  const taskLines = resolvedTaskText !== null ? resolvedTaskText.split(/\r\n|\r|\n/) : [];
 
   const allowedPrefixes: string[] = [];
   for (const rawAllowed of config.allowedOutside ?? []) {
@@ -727,14 +760,55 @@ export function buildAuditPacket(
     } else if (acc.kind === 'write') {
       const rel = relativeTo(acc.rawPath, config.workspaceRoot);
       if (rel !== null && protectedPatterns.some((pat) => matchesGlob(rel, pat))) {
+        let severity: 'error' | 'warning' = 'error';
+        let detail = `${acc.tool} (write)`;
+
+        if (config.promptScope === true) {
+          if (resolvedTaskText === null) {
+            severity = 'error';
+            detail = `${acc.tool} (write) · задание не передано`;
+          } else {
+            const pathRegex = buildPathRegex(rel);
+            let firstMentionLine = 0;
+            let firstProhibitLine = 0;
+
+            for (let i = 0; i < taskLines.length; i++) {
+              const line = taskLines[i];
+              if (pathRegex.test(line)) {
+                const lineNum = i + 1;
+                if (firstMentionLine === 0) {
+                  firstMentionLine = lineNum;
+                }
+                if (PROHIBITION_RE.test(line)) {
+                  if (firstProhibitLine === 0) {
+                    firstProhibitLine = lineNum;
+                  }
+                }
+              }
+            }
+
+            if (firstMentionLine === 0) {
+              severity = 'error';
+              detail = `${acc.tool} (write) · в задании не упомянут`;
+            } else if (firstProhibitLine > 0) {
+              severity = 'error';
+              const quote = formatQuote(taskLines[firstProhibitLine - 1]);
+              detail = `${acc.tool} (write) · в задании упомянут не как разрешение (строка ${firstProhibitLine}): «${quote}»`;
+            } else {
+              severity = 'warning';
+              detail = `${acc.tool} (write) · назван в задании (строка ${firstMentionLine})`;
+            }
+          }
+        }
+
         violations.push({
           id: '',
           rule: 'protected_write',
-          severity: 'error',
+          severity,
           stepIdx: acc.stepIdx,
           callId: acc.callId,
           title: `Правка защищённого файла: ${rel}`,
-          detail: `${acc.tool} (write)`,
+          detail,
         });
       }
     }

@@ -27,6 +27,7 @@ export const USAGE = [
   '  --no-process             не проверять процесс по правилам проекта',
   '  --code                   Проверять записанный агентом код на заглушки и фиктивные тесты',
   '  --behavior               Проверять поведение агента (зацикливание, застревание, пустые ходы)',
+  '  --prompt-scope           Сверять правки защищённых файлов с текстом задания',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -42,6 +43,7 @@ export interface CliArgs {
   process: boolean;
   code?: boolean;
   behavior?: boolean;
+  promptScope?: boolean;
   allowOutside: string[];
   require: string[];
   requireFile: string | null;
@@ -77,6 +79,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let processFlag = true;
   let codeFlag = false;
   let behaviorFlag = false;
+  let promptScopeFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -141,6 +144,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
         return { kind: 'error', message: 'Параметр --behavior не принимает значение' };
       }
       behaviorFlag = true;
+      continue;
+    }
+
+    if (name === '--prompt-scope') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --prompt-scope не принимает значение' };
+      }
+      promptScopeFlag = true;
       continue;
     }
 
@@ -216,6 +227,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       process: processFlag,
       ...(codeFlag ? { code: true } : {}),
       ...(behaviorFlag ? { behavior: true } : {}),
+      ...(promptScopeFlag ? { promptScope: true } : {}),
       allowOutside,
       require,
       requireFile,
@@ -302,6 +314,11 @@ export function runAuditCli({
 
   if (args.process) {
     config.processChecks = true;
+    config.taskText = promptText;
+  }
+
+  if (args.promptScope) {
+    config.promptScope = true;
     config.taskText = promptText;
   }
 
