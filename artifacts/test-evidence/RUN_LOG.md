@@ -820,3 +820,25 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-2927 — step 3.6 verify_task
+- Время: 2026-11-08T00:06:17.989Z · длительность 0.3s
+- HEAD: `6ea15d9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 3aa9ab7 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2927.log` (sha256 32cede3d04f90929)
+
+```text
+Задача 3aa9ab7..6ea15d9 · последний коммит с кодом dddc56b · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2923 на dddc56b: 1707 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2925 на dddc56b: 1707 passed, 0 failed
+✔ Мутации [src/analysis/behavior.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 KILLED на dddc56b
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 24
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
