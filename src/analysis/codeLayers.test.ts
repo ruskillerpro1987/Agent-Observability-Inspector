@@ -388,7 +388,7 @@ describe('L1: ослабление проверок', () => {
     expect(scan('src-tauri/tests/a.rs', '#[test]\n#[ignore]\nfn a() { assert_eq!(f(), 2); }')).toEqual(['test_skip']);
     expect(scan('src-tauri/tests/a.rs', '#[test]\n#[ignore = "slow"]\nfn a() { assert_eq!(f(), 2); }')).toEqual(['test_skip']);
     expect(scan('src-tauri/tests/a.rs', '#[test]\nfn a() { assert_eq!(f(), 2); }')).toEqual([]);
-    expect(scan('src-tauri/src/a.rs', '#[ignore]\nfn a() {}')).toEqual([]);
+    expect(scan('src-tauri/src/a.rs', '#[ignore]\nfn a() {}')).toEqual(['test_skip']); // шаг 3.9: #[ignore] бывает только у тестов, ищется в любом .rs
     expect(scan('src-tauri/tests/a.rs', '// #[ignore]\n#[test]\nfn a() { assert_eq!(f(), 2); }')).toEqual([]);
   });
   const three = "expect(a).toBe(1);\n  expect(b).toBe(2);\n  expect(c).toBe(3);";
@@ -486,7 +486,7 @@ describe('anti-slop: тавтологии и пустые тесты', () => {
   it('R12 empty_test (Rust): не срабатывает на тест с телом, на обычную функцию, на не-тест', () => {
     expect(scan('src-tauri/tests/a.rs', '#[test]\nfn a() { assert_eq!(f(), 2); }')).toEqual([]);
     expect(scan('src-tauri/tests/a.rs', 'fn helper() {}')).toEqual([]);
-    expect(scan('src-tauri/src/a.rs', '#[test]\nfn a() {}')).toEqual([]);
+    expect(scan('src-tauri/src/a.rs', 'fn helper() {}\nmod m { fn t() {} }')).toEqual([]); // #[test] без атрибута — не тест; тест внутри src/ см. codeLayersRust.test.ts
   });
 });
 

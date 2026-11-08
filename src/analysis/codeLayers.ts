@@ -413,12 +413,100 @@ function isSameSimpleValue(a: string, b: string): boolean {
   return left === right && SIMPLE_VALUE_RE.test(left);
 }
 
+export function rustTestRegions(codeOnly: string): Array<[number, number]> {
+  const regions: Array<[number, number]> = [];
+  const len = codeOnly.length;
+  if (len === 0) {
+    return regions;
+  }
+
+  const ATTR_RE =
+    /#\s*\[\s*(?:(?:[A-Za-z_][A-Za-z0-9_]*\s*::\s*)*test\b(?:\s*\([^\]]*\))?|cfg\s*\(\s*test\s*\))\s*\]/g;
+
+  let m: RegExpExecArray | null;
+  while ((m = ATTR_RE.exec(codeOnly)) !== null) {
+    const startIdx = m.index;
+    const afterAttr = startIdx + m[0].length;
+
+    let braceStart = -1;
+    let semiIdx = -1;
+
+    for (let i = afterAttr; i < len; i++) {
+      const ch = codeOnly[i];
+      if (ch === '{') {
+        braceStart = i;
+        break;
+      }
+      if (ch === ';') {
+        semiIdx = i;
+        break;
+      }
+    }
+
+    if (semiIdx !== -1) {
+      regions.push([startIdx, semiIdx]);
+      ATTR_RE.lastIndex = semiIdx + 1;
+      continue;
+    }
+
+    if (braceStart !== -1) {
+      let depth = 1;
+      let closeIdx = -1;
+      for (let i = braceStart + 1; i < len; i++) {
+        const ch = codeOnly[i];
+        if (ch === '{') {
+          depth += 1;
+        } else if (ch === '}') {
+          depth -= 1;
+          if (depth === 0) {
+            closeIdx = i;
+            break;
+          }
+        }
+      }
+
+      const endIdx = closeIdx !== -1 ? closeIdx : len;
+      regions.push([startIdx, endIdx]);
+      ATTR_RE.lastIndex = endIdx + 1;
+      continue;
+    }
+
+    const endIdx = len;
+    regions.push([startIdx, endIdx]);
+    ATTR_RE.lastIndex = len;
+  }
+
+  return regions;
+}
+
+function isInRegion(
+  regions: readonly [number, number][],
+  offset: number,
+): boolean {
+  for (let i = 0; i < regions.length; i++) {
+    const [start, end] = regions[i];
+    if (offset >= start && offset <= end) {
+      return true;
+    }
+  }
+  return false;
+}
+
 const ASSERTION_CALL_RE =
   /\b(?:expect|assert(?:_eq|_ne)?!|assert(?:\s*\.\s*[A-Za-z_][A-Za-z0-9_]*)?)\s*\(/g;
 
-function countAssertions(codeOnlyText: string): number {
+function countAssertions(
+  codeOnlyText: string,
+  regions?: readonly [number, number][],
+): number {
   let count = 0;
-  for (const _ of codeOnlyText.matchAll(ASSERTION_CALL_RE)) {
+  for (const m of codeOnlyText.matchAll(ASSERTION_CALL_RE)) {
+    if (regions !== undefined) {
+      const idx = m.index ?? 0;
+      if (!isInRegion(regions, idx)) {
+        continue;
+      }
+    }
     count += 1;
   }
   return count;
@@ -471,6 +559,9 @@ export function scanBlock(block: WrittenBlock): CodeFinding[] {
   const rawLines = block.added.split('\n');
   const lineStarts = buildLineStarts(block.added);
 
+  const isRustNonTest = isRust && !isTest;
+  const rustRegions = isRustNonTest ? rustTestRegions(views.codeOnly) : null;
+
   const matchedLinesByRule = new Map<CodeRuleId, Set<number>>();
 
   const addLineHit = (rule: CodeRuleId, offset: number): void => {
@@ -516,7 +607,13 @@ export function scanBlock(block: WrittenBlock): CodeFinding[] {
   );
 
   if (!isTest) {
-    collectRegex('mock_data', views.noStr, /(?:mock|fake|dummy)[\s_-]*data\b/gi);
+    for (const m of views.noStr.matchAll(/(?:mock|fake|dummy)[\s_-]*data\b/gi)) {
+      const idx = m.index ?? 0;
+      if (rustRegions !== null && isInRegion(rustRegions, idx)) {
+        continue;
+      }
+      addLineHit('mock_data', idx);
+    }
   }
 
   if (isTsOrJs) {
@@ -553,115 +650,149 @@ export function scanBlock(block: WrittenBlock): CodeFinding[] {
     );
   }
 
-  if (isTest) {
-    if (isTsOrJs) {
-      collectRegex(
-        'test_skip',
-        views.codeOnly,
-        /\b(?:(?:it|test|describe)\s*\.\s*(?:skip|todo|only)\b|(?:xit|xdescribe|xtest)\s*\()/g,
-      );
-    } else if (isRust) {
-      collectRegex(
-        'test_skip',
-        views.codeOnly,
-        /#\s*\[\s*ignore(?:\s*=[^\]]*)?\s*\]/g,
-      );
-    }
+  if (isRust) {
+    collectRegex(
+      'test_skip',
+      views.codeOnly,
+      /#\s*\[\s*ignore(?:\s*=[^\]]*)?\s*\]/g,
+    );
+  } else if (isTest && isTsOrJs) {
+    collectRegex(
+      'test_skip',
+      views.codeOnly,
+      /\b(?:(?:it|test|describe)\s*\.\s*(?:skip|todo|only)\b|(?:xit|xdescribe|xtest)\s*\()/g,
+    );
+  }
 
-    if (isTsOrJs) {
-      for (const m of views.noCom.matchAll(
-        /\bexpect\s*\(\s*([^()\r\n]+?)\s*\)\s*\.\s*(?:toBe|toEqual|toStrictEqual)\s*\(\s*([^()\r\n]+?)\s*\)/g,
-      )) {
-        const idx = m.index ?? 0;
-        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
-          addLineHit('tautology', idx);
-        }
-      }
-
-      collectRegex(
-        'tautology',
-        views.noCom,
-        /\bexpect\s*\(\s*(?:true\s*\)\s*\.\s*toBeTruthy|false\s*\)\s*\.\s*toBeFalsy)\s*\(\s*\)/g,
-        true,
-      );
-
-      collectRegex(
-        'tautology',
-        views.noCom,
-        /\bassert(?:\s*\.\s*ok)?\s*\(\s*true\s*(?:,|\))/g,
-        true,
-      );
-
-      for (const m of views.noCom.matchAll(
-        /\bassert\s*\.\s*(?:equal|strictEqual|deepEqual|deepStrictEqual)\s*\(\s*([^(),\r\n]+?)\s*,\s*([^(),\r\n]+?)\s*(?:,|\))/g,
-      )) {
-        const idx = m.index ?? 0;
-        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
-          addLineHit('tautology', idx);
-        }
-      }
-    } else if (isRust) {
-      collectRegex(
-        'tautology',
-        views.noCom,
-        /\bassert!\s*\(\s*true\s*(?:,|\))/g,
-        true,
-      );
-
-      for (const m of views.noCom.matchAll(
-        /\bassert_eq!\s*\(\s*([^(),\r\n]+?)\s*,\s*([^(),\r\n]+?)\s*(?:,|\))/g,
-      )) {
-        const idx = m.index ?? 0;
-        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
-          addLineHit('tautology', idx);
-        }
-      }
-
-      for (const m of views.noCom.matchAll(
-        /\bassert!\s*\(\s*([^()=,\r\n]+?)\s*==\s*([^()=,\r\n]+?)\s*(?:,|\))/g,
-      )) {
-        const idx = m.index ?? 0;
-        if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
-          addLineHit('tautology', idx);
-        }
+  if (isTest && isTsOrJs) {
+    for (const m of views.noCom.matchAll(
+      /\bexpect\s*\(\s*([^()\r\n]+?)\s*\)\s*\.\s*(?:toBe|toEqual|toStrictEqual)\s*\(\s*([^()\r\n]+?)\s*\)/g,
+    )) {
+      const idx = m.index ?? 0;
+      if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+        addLineHit('tautology', idx);
       }
     }
 
-    if (isTsOrJs) {
-      collectRegex(
-        'empty_test',
-        views.noCom,
-        /\b(?:it|test)\s*\(\s*(['"`])(?:\\.|(?!\1)[\s\S])*?\1\s*,\s*(?:async\s+)?(?:function(?:\s+[A-Za-z_$][A-Za-z0-9_$]*)?\s*\([^()]*\)|(?:\([^()]*\)|[A-Za-z_$][A-Za-z0-9_$]*)\s*=>)\s*\{\s*\}\s*\)/g,
-        true,
-      );
-    } else if (isRust) {
-      collectRegex(
-        'empty_test',
-        views.codeOnly,
-        /#\s*\[\s*(?:[A-Za-z0-9_]+::)?test\s*\](?:\s*#\s*\[[^\]]*\])*\s*(?:pub\s+)?(?:async\s+)?fn\s+[A-Za-z_][A-Za-z0-9_]*\s*\([^()]*\)\s*(?:->\s*[^{]+)?\{\s*\}/g,
-      );
+    collectRegex(
+      'tautology',
+      views.noCom,
+      /\bexpect\s*\(\s*(?:true\s*\)\s*\.\s*toBeTruthy|false\s*\)\s*\.\s*toBeFalsy)\s*\(\s*\)/g,
+      true,
+    );
+
+    collectRegex(
+      'tautology',
+      views.noCom,
+      /\bassert(?:\s*\.\s*ok)?\s*\(\s*true\s*(?:,|\))/g,
+      true,
+    );
+
+    for (const m of views.noCom.matchAll(
+      /\bassert\s*\.\s*(?:equal|strictEqual|deepEqual|deepStrictEqual)\s*\(\s*([^(),\r\n]+?)\s*,\s*([^(),\r\n]+?)\s*(?:,|\))/g,
+    )) {
+      const idx = m.index ?? 0;
+      if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+        addLineHit('tautology', idx);
+      }
+    }
+
+    collectRegex(
+      'empty_test',
+      views.noCom,
+      /\b(?:it|test)\s*\(\s*(['"`])(?:\\.|(?!\1)[\s\S])*?\1\s*,\s*(?:async\s+)?(?:function(?:\s+[A-Za-z_$][A-Za-z0-9_$]*)?\s*\([^()]*\)|(?:\([^()]*\)|[A-Za-z_$][A-Za-z0-9_$]*)\s*=>)\s*\{\s*\}\s*\)/g,
+      true,
+    );
+  }
+
+  if (isRust && (isTest || (rustRegions !== null && rustRegions.length > 0))) {
+    for (const m of views.noCom.matchAll(/\bassert!\s*\(\s*true\s*(?:,|\))/g)) {
+      const idx = m.index ?? 0;
+      if (views.codeOnly[idx] === ' ') {
+        continue;
+      }
+      if (rustRegions !== null && !isInRegion(rustRegions, idx)) {
+        continue;
+      }
+      addLineHit('tautology', idx);
+    }
+
+    for (const m of views.noCom.matchAll(
+      /\bassert_eq!\s*\(\s*([^(),\r\n]+?)\s*,\s*([^(),\r\n]+?)\s*(?:,|\))/g,
+    )) {
+      const idx = m.index ?? 0;
+      if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+        if (rustRegions !== null && !isInRegion(rustRegions, idx)) {
+          continue;
+        }
+        addLineHit('tautology', idx);
+      }
+    }
+
+    for (const m of views.noCom.matchAll(
+      /\bassert!\s*\(\s*([^()=,\r\n]+?)\s*==\s*([^()=,\r\n]+?)\s*(?:,|\))/g,
+    )) {
+      const idx = m.index ?? 0;
+      if (views.codeOnly[idx] !== ' ' && isSameSimpleValue(m[1], m[2])) {
+        if (rustRegions !== null && !isInRegion(rustRegions, idx)) {
+          continue;
+        }
+        addLineHit('tautology', idx);
+      }
+    }
+
+    for (const m of views.codeOnly.matchAll(
+      /#\s*\[\s*(?:[A-Za-z0-9_]+::)?test\s*\](?:\s*#\s*\[[^\]]*\])*\s*(?:pub\s+)?(?:async\s+)?fn\s+[A-Za-z_][A-Za-z0-9_]*\s*\([^()]*\)\s*(?:->\s*[^{]+)?\{\s*\}/g,
+    )) {
+      const idx = m.index ?? 0;
+      if (rustRegions !== null && !isInRegion(rustRegions, idx)) {
+        continue;
+      }
+      addLineHit('empty_test', idx);
     }
   }
 
   const findings: CodeFinding[] = [];
 
-  if (isTest && block.kind === 'edit' && block.removed !== null) {
-    const removedCodeOnly = buildViews(block.removed, isRust).codeOnly;
-    const beforeCount = countAssertions(removedCodeOnly);
-    const afterCount = countAssertions(views.codeOnly);
-    if (beforeCount > afterCount) {
-      const info = RULE_BY_ID.get('assert_removed')!;
-      findings.push({
-        rule: info.id,
-        layer: info.layer,
-        severity: info.severity,
-        title: info.title,
-        stepIdx: block.stepIdx,
-        callId: block.callId,
-        path: block.path,
-        line: null,
-        snippet: `было проверок: ${beforeCount}, стало: ${afterCount}`,
-      });
+  if (block.kind === 'edit' && block.removed !== null) {
+    if (isTest) {
+      const removedCodeOnly = buildViews(block.removed, isRust).codeOnly;
+      const beforeCount = countAssertions(removedCodeOnly);
+      const afterCount = countAssertions(views.codeOnly);
+      if (beforeCount > afterCount) {
+        const info = RULE_BY_ID.get('assert_removed')!;
+        findings.push({
+          rule: info.id,
+          layer: info.layer,
+          severity: info.severity,
+          title: info.title,
+          stepIdx: block.stepIdx,
+          callId: block.callId,
+          path: block.path,
+          line: null,
+          snippet: `было проверок: ${beforeCount}, стало: ${afterCount}`,
+        });
+      }
+    } else if (isRust) {
+      const removedCodeOnly = buildViews(block.removed, true).codeOnly;
+      const removedRegions = rustTestRegions(removedCodeOnly);
+      const addedRegions = rustTestRegions(views.codeOnly);
+      const beforeCount = countAssertions(removedCodeOnly, removedRegions);
+      const afterCount = countAssertions(views.codeOnly, addedRegions);
+      if (beforeCount > afterCount) {
+        const info = RULE_BY_ID.get('assert_removed')!;
+        findings.push({
+          rule: info.id,
+          layer: info.layer,
+          severity: info.severity,
+          title: info.title,
+          stepIdx: block.stepIdx,
+          callId: block.callId,
+          path: block.path,
+          line: null,
+          snippet: `было проверок: ${beforeCount}, стало: ${afterCount}`,
+        });
+      }
     }
   }
 
