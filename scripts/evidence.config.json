@@ -25,7 +25,7 @@
     {
       "id": "RUST",
       "file": "RUST_RESULTS.md",
-      "command": "cargo test --manifest-path src-tauri/Cargo.toml",
+      "command": "cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast",
       "min_tests": 1,
       "timeout_sec": 1800,
       "applies_to": [

@@ -22,3 +22,7 @@ tokio = { version = "1", features = ["full"] }
 
 [dev-dependencies]
 rusqlite = { version = "0.33", features = ["bundled"] }
+
+[lints.rust]
+linker_messages = "allow"
+

@@ -428,7 +428,7 @@ describe('evidence.config.json проекта: настроен для Rust', ()
   it('C1: есть набор RUST с командой cargo test по src-tauri/Cargo.toml, отдельным файлом результатов и applies_to src-tauri/**', async () => {
     const rust = cfg.suites.find((s: any) => s.id === 'RUST');
     expect(rust).toBeTruthy();
-    expect(rust.command).toBe('cargo test --manifest-path src-tauri/Cargo.toml');
+    expect(rust.command).toBe('cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast');
     expect(rust.file).toBe('RUST_RESULTS.md');
     expect(rust.min_tests).toBeGreaterThanOrEqual(1);
     expect(rust.applies_to).toEqual(['src-tauri/**']);
