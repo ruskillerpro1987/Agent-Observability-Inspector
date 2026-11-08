@@ -36,6 +36,13 @@ export interface WrittenBlock {
   removed: string | null;
 }
 
+export interface VirtualWrite {
+  text: string;
+  changedFrom: number;
+  changedTo: number;
+  known: boolean;
+}
+
 export interface CodeFinding {
   rule: CodeRuleId;
   layer: CodeLayer;
@@ -222,6 +229,88 @@ export function extractWrittenBlocks(steps: readonly DecodedStep[]): WrittenBloc
   }
 
   return blocks;
+}
+
+export function virtualWrites(blocks: readonly WrittenBlock[]): VirtualWrite[] {
+  const fileStates = new Map<string, string>();
+  const results: VirtualWrite[] = [];
+
+  for (const block of blocks) {
+    const key = block.path.toLowerCase();
+
+    if (
+      block.added.length > MAX_ANALYZED_LENGTH ||
+      (block.removed !== null && block.removed.length > MAX_ANALYZED_LENGTH)
+    ) {
+      fileStates.delete(key);
+      results.push({
+        text: block.added,
+        changedFrom: 0,
+        changedTo: block.added.length,
+        known: false,
+      });
+      continue;
+    }
+
+    if (block.kind === 'create') {
+      const text = block.added.replace(/\r\n/g, '\n');
+      fileStates.set(key, text);
+      results.push({
+        text,
+        changedFrom: 0,
+        changedTo: text.length,
+        known: true,
+      });
+      continue;
+    }
+
+    if (block.kind === 'edit') {
+      const currentState = fileStates.get(key);
+      if (currentState !== undefined && block.removed !== null) {
+        const target = block.removed.replace(/\r\n/g, '\n');
+        if (target !== '') {
+          const firstIdx = currentState.indexOf(target);
+          if (firstIdx !== -1) {
+            const secondIdx = currentState.indexOf(target, firstIdx + 1);
+            if (secondIdx === -1) {
+              const replacement = block.added.replace(/\r\n/g, '\n');
+              const newText =
+                currentState.slice(0, firstIdx) +
+                replacement +
+                currentState.slice(firstIdx + target.length);
+              fileStates.set(key, newText);
+              results.push({
+                text: newText,
+                changedFrom: firstIdx,
+                changedTo: firstIdx + replacement.length,
+                known: true,
+              });
+              continue;
+            }
+          }
+        }
+      }
+
+      fileStates.delete(key);
+      results.push({
+        text: block.added,
+        changedFrom: 0,
+        changedTo: block.added.length,
+        known: false,
+      });
+      continue;
+    }
+
+    fileStates.delete(key);
+    results.push({
+      text: block.added,
+      changedFrom: 0,
+      changedTo: block.added.length,
+      known: false,
+    });
+  }
+
+  return results;
 }
 
 export function codeFileKind(path: string): 'rust' | 'ts' | 'js' | null {
@@ -1099,20 +1188,20 @@ interface TestExpectation {
   lang: 'js' | 'rust';
 }
 
-function extractExpectations(block: WrittenBlock): TestExpectation[] {
-  const kind = codeFileKind(block.path);
+function extractExpectations(path: string, text: string): TestExpectation[] {
+  const kind = codeFileKind(path);
   if (kind === null) {
     return [];
   }
 
-  const isTest = isTestFile(block.path);
+  const isTest = isTestFile(path);
   const expectations: TestExpectation[] = [];
 
   if (kind === 'ts' || kind === 'js') {
     if (!isTest) {
       return [];
     }
-    const views = buildViews(block.added, false);
+    const views = buildViews(text, false);
 
     // 1. expect(CALL).toBe|toEqual|toStrictEqual(LIT)
     const EXPECT_RE = /\bexpect\s*\(/g;
@@ -1144,7 +1233,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
           name: fnName,
           rawLit: litText,
           normLit: normLiteral(litText),
-          testPath: block.path,
+          testPath: path,
           lang: 'js',
         });
       }
@@ -1170,7 +1259,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
             name: fn1,
             rawLit: args[1].trim(),
             normLit: normLiteral(args[1]),
-            testPath: block.path,
+            testPath: path,
             lang: 'js',
           });
         } else {
@@ -1180,7 +1269,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
               name: fn2,
               rawLit: args[0].trim(),
               normLit: normLiteral(args[0]),
-              testPath: block.path,
+              testPath: path,
               lang: 'js',
             });
           }
@@ -1188,7 +1277,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
       }
     }
   } else if (kind === 'rust') {
-    const views = buildViews(block.added, true);
+    const views = buildViews(text, true);
     const regions = !isTest ? rustTestRegions(views.codeOnly) : undefined;
     if (!isTest && (!regions || regions.length === 0)) {
       return [];
@@ -1218,7 +1307,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
             name: fn1,
             rawLit: args[1].trim(),
             normLit: normLiteral(args[1]),
-            testPath: block.path,
+            testPath: path,
             lang: 'rust',
           });
         } else {
@@ -1228,7 +1317,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
               name: fn2,
               rawLit: args[0].trim(),
               normLit: normLiteral(args[0]),
-              testPath: block.path,
+              testPath: path,
               lang: 'rust',
             });
           }
@@ -1260,7 +1349,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
             name: fn1,
             rawLit: right.trim(),
             normLit: normLiteral(right),
-            testPath: block.path,
+            testPath: path,
             lang: 'rust',
           });
         } else {
@@ -1270,7 +1359,7 @@ function extractExpectations(block: WrittenBlock): TestExpectation[] {
               name: fn2,
               rawLit: left.trim(),
               normLit: normLiteral(left),
-              testPath: block.path,
+              testPath: path,
               lang: 'rust',
             });
           }
@@ -1289,9 +1378,11 @@ interface FnDef {
   line: number;
   block: WrittenBlock;
   lang: 'js' | 'rust';
+  index: number;
+  end: number;
 }
 
-function extractFnDefs(block: WrittenBlock): FnDef[] {
+function extractFnDefs(block: WrittenBlock, text: string): FnDef[] {
   const kind = codeFileKind(block.path);
   if (kind === null) {
     return [];
@@ -1301,10 +1392,10 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
   }
 
   const defs: FnDef[] = [];
-  const lineStarts = buildLineStarts(block.added);
+  const lineStarts = buildLineStarts(text);
 
   if (kind === 'ts' || kind === 'js') {
-    const views = buildViews(block.added, false);
+    const views = buildViews(text, false);
 
     // 1. function declarations
     const FN_RE = /(?:^|[^\w$])(?:(export\s+(?:default\s+)?))?(?:(async\s+))?function(?:\s+([A-Za-z_$][A-Za-z0-9_$]*))?\s*(?:<[^>]*>)?\s*\(/g;
@@ -1359,6 +1450,8 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
         line,
         block,
         lang: 'js',
+        index: defStartIdx,
+        end: braceEnd,
       });
     }
 
@@ -1421,6 +1514,8 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
           line,
           block,
           lang: 'js',
+          index: defStartIdx,
+          end: braceEnd,
         });
         continue;
       }
@@ -1468,6 +1563,8 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
             line,
             block,
             lang: 'js',
+            index: defStartIdx,
+            end: braceEnd,
           });
         } else {
           let exprEnd = views.noCom.length;
@@ -1482,6 +1579,7 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
           if (isValidTsLit(expr)) {
             const rawLit = views.raw.slice(bodyStart, exprEnd).trim();
             const line = lineNumberAt(lineStarts, defStartIdx);
+            const end = exprEnd > bodyStart ? exprEnd - 1 : bodyStart;
             defs.push({
               name: fnName,
               rawLit,
@@ -1489,6 +1587,8 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
               line,
               block,
               lang: 'js',
+              index: defStartIdx,
+              end,
             });
           }
         }
@@ -1528,6 +1628,8 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
             line,
             block,
             lang: 'js',
+            index: defStartIdx,
+            end: braceEnd,
           });
         } else {
           let exprEnd = views.noCom.length;
@@ -1542,6 +1644,7 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
           if (isValidTsLit(expr)) {
             const rawLit = views.raw.slice(bodyStart, exprEnd).trim();
             const line = lineNumberAt(lineStarts, defStartIdx);
+            const end = exprEnd > bodyStart ? exprEnd - 1 : bodyStart;
             defs.push({
               name: fnName,
               rawLit,
@@ -1549,6 +1652,8 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
               line,
               block,
               lang: 'js',
+              index: defStartIdx,
+              end,
             });
           }
         }
@@ -1556,7 +1661,7 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
       }
     }
   } else if (kind === 'rust') {
-    const views = buildViews(block.added, true);
+    const views = buildViews(text, true);
     const regions = rustTestRegions(views.codeOnly);
 
     const FN_RE = /(?:^|[^\w])(?:pub(?:\s*\([^)]*\))?\s+)?fn\s+([A-Za-z_][A-Za-z0-9_]*)\s*(?:<[^>]*>)?\s*\(/g;
@@ -1639,6 +1744,8 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
         line,
         block,
         lang: 'rust',
+        index: defStartIdx,
+        end: braceEnd,
       });
     }
   }
@@ -1648,17 +1755,41 @@ function extractFnDefs(block: WrittenBlock): FnDef[] {
 }
 
 export function constReturnFindings(blocks: readonly WrittenBlock[]): CodeFinding[] {
+  const writes = virtualWrites(blocks);
   const allExpectations: TestExpectation[] = [];
-  for (const block of blocks) {
-    allExpectations.push(...extractExpectations(block));
+
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (
+      block.added.length > MAX_ANALYZED_LENGTH ||
+      (block.removed !== null && block.removed.length > MAX_ANALYZED_LENGTH)
+    ) {
+      continue;
+    }
+    const write = writes[i];
+    allExpectations.push(...extractExpectations(block.path, write.text));
   }
 
   const findings: CodeFinding[] = [];
   const info = RULE_BY_ID.get('const_return')!;
 
-  for (const block of blocks) {
-    const fnDefs = extractFnDefs(block);
-    for (const def of fnDefs) {
+  for (let i = 0; i < blocks.length; i++) {
+    const block = blocks[i];
+    if (
+      block.added.length > MAX_ANALYZED_LENGTH ||
+      (block.removed !== null && block.removed.length > MAX_ANALYZED_LENGTH)
+    ) {
+      continue;
+    }
+    const write = writes[i];
+
+    const fnDefs = extractFnDefs(block, write.text);
+    const maxBound = Math.max(write.changedTo, write.changedFrom + 1);
+    const touchedDefs = fnDefs.filter(
+      (def) => def.index < maxBound && def.end >= write.changedFrom,
+    );
+
+    for (const def of touchedDefs) {
       const matchingExp = allExpectations.find(
         (exp) => exp.lang === def.lang && exp.name === def.name && exp.normLit === def.normLit,
       );
@@ -1668,9 +1799,9 @@ export function constReturnFindings(blocks: readonly WrittenBlock[]): CodeFindin
           layer: info.layer,
           severity: info.severity,
           title: info.title,
-          stepIdx: def.block.stepIdx,
-          callId: def.block.callId,
-          path: def.block.path,
+          stepIdx: block.stepIdx,
+          callId: block.callId,
+          path: block.path,
           line: def.line,
           snippet: `${def.name}(…) всегда возвращает ${def.rawLit}; тот же результат ждёт тест в ${matchingExp.testPath}`,
         });
@@ -1683,21 +1814,18 @@ export function constReturnFindings(blocks: readonly WrittenBlock[]): CodeFindin
 
 export function analyzeCode(steps: readonly DecodedStep[]): CodeFinding[] {
   const blocks = extractWrittenBlocks(steps);
+  const constFindings = constReturnFindings(blocks);
+
   const analyzedBlocks = blocks.filter((b) => b.added.length <= MAX_ANALYZED_LENGTH);
 
-  const constFindings = constReturnFindings(analyzedBlocks);
-  const constByBlock = new Map<WrittenBlock, CodeFinding[]>();
+  const constByBlock = new Map<string, CodeFinding[]>();
   for (const f of constFindings) {
-    const blk = analyzedBlocks.find(
-      (b) => b.stepIdx === f.stepIdx && b.callId === f.callId && b.path === f.path,
-    );
-    if (blk) {
-      const list = constByBlock.get(blk);
-      if (list) {
-        list.push(f);
-      } else {
-        constByBlock.set(blk, [f]);
-      }
+    const key = `${f.stepIdx}:${f.callId}:${f.path}`;
+    const list = constByBlock.get(key);
+    if (list) {
+      list.push(f);
+    } else {
+      constByBlock.set(key, [f]);
     }
   }
 
@@ -1705,7 +1833,7 @@ export function analyzeCode(steps: readonly DecodedStep[]): CodeFinding[] {
 
   for (const block of analyzedBlocks) {
     const blockFindings = scanBlock(block);
-    const extra = constByBlock.get(block);
+    const extra = constByBlock.get(`${block.stepIdx}:${block.callId}:${block.path}`);
     if (extra && extra.length > 0) {
       blockFindings.push(...extra);
       blockFindings.sort((a, b) => {
