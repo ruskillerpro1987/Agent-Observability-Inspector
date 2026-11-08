@@ -784,3 +784,76 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 TASK DONE
 ```
 
+### MUT-006 — mut-empty-target-equivalent (начат)
+### RUN-3150 — MUT-006 baseline
+- Время: 2026-11-08T21:10:15.656Z · длительность 1.9s
+- HEAD: `8d3588d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/analysis/virtualFiles.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3150.log` (sha256 96004da46a31968c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/analysis/virtualFiles.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 25ms
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  22:10:16
+   Duration  663ms (transform 165ms, setup 0ms, collect 164ms, tests 25ms, environment 0ms, prepare 191ms)
+```
+
+### RUN-3151 — MUT-006 mutant
+- Время: 2026-11-08T21:10:17.653Z · длительность 1.8s
+- HEAD: `8d3588d` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/analysis/virtualFiles.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3151.log` (sha256 68530ba8ead7e74c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/analysis/virtualFiles.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 23ms
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  22:10:18
+   Duration  541ms (transform 107ms, setup 0ms, collect 123ms, tests 23ms, environment 0ms, prepare 158ms)
+```
+
+### RUN-3152 — MUT-006 restored
+- Время: 2026-11-08T21:10:19.547Z · длительность 1.8s
+- HEAD: `8d3588d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- src/analysis/virtualFiles.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3152.log` (sha256 dd955fdd29b5c25a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest src/analysis/virtualFiles.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 28ms
+ Test Files  1 passed (1)
+      Tests  33 passed (33)
+   Start at  22:10:20
+   Duration  624ms (transform 137ms, setup 0ms, collect 158ms, tests 28ms, environment 0ms, prepare 150ms)
+```
+
+### MUT-006 — итог: mut-empty-target-equivalent
+- HEAD: `8d3588d`
+- blob: `552c87cb1e3bb5b9f51c87effab506ac78dac933`
+- Файл: `src/analysis/codeLayers.ts` (sha256: f89686eec8fdc6e7df4d7484849ff7f98a2563cd4b7161316823d9a497be48c9 · sha256 до/после: f89686eec8fd / f89686eec8fd)
+- Мутация: `if (target !== '') {` → `if (true) {`
+- Команда: `npm test -- src/analysis/virtualFiles.test.ts`
+- Прогоны: baseline RUN-3150 (exit 0) · mutant RUN-3151 (exit 0) · restored RUN-3152 (exit 0)
+- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
+
