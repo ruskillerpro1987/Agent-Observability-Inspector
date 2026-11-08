@@ -791,3 +791,25 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3098 — step 3.9 verify_task
+- Время: 2026-11-08T15:10:05.642Z · длительность 0.5s
+- HEAD: `ff38014` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base c549536 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3098.log` (sha256 facbbc914af567f7)
+
+```text
+Задача c549536..ff38014 · последний коммит с кодом 47c37d8 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3096 на 47c37d8: 1779 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3096 на 47c37d8: 1779 passed, 0 failed
+✔ Мутации [src/analysis/codeLayers.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на 47c37d8
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 25
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
