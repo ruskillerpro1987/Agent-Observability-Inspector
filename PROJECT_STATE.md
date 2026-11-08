@@ -1,7 +1,7 @@
 # PROJECT_STATE.md — Срез текущего состояния проекта
 
 > **Единый источник истины (Single Source of Truth) о статусе реализации, активных работах и принятом тех.долге.**
-> **Дата обновления:** 2026-11-07.
+> **Дата обновления:** 2026-11-08.
 > Обновляется при завершении каждого этапа или изменении архитектурных решений.
 > **Формат доказательств:** ссылка на `artifacts/test-evidence/<SUITE>_RESULTS.md` + коммит H. Сырой вывод тестов сюда НЕ вставлять.
 
@@ -590,6 +590,13 @@
     3. `src/analysis/auditCli.ts` не изменялся: CLI без `--allow-agent-home` ведёт себя как прежде.
   - Тесты: 9 тестов в `src/analysis/auditConfigHome.test.ts` (SHA-256 `87dac353ccf6607fc5089af2b004811eb5ea9c8bc3273bd7a1bca6a4522386e5`) и 36 тестов в `src/components/audit/AuditPanel.test.tsx` (SHA-256 `798f3b75116ff8e1874aa81119019c6f2a86702a9de540ada33d04763093f425`); полный сьют Vitest 1682 passed, 0 failed (`RUN-2875`, `RUN-2900`); Rust `cargo test` 219 passed, 0 failed (`RUN-2901`); `npm run typecheck` (`RUN-2873`, exit 0); `npm run build` (`RUN-2874`, exit 0).
   - Мутационный аудит на коммите `a7c31bb`: 8 мутаций `MUT-001`–`MUT-008` (по 4 на файл: `MUT-001`–`MUT-004` в `src/analysis/auditConfig.ts`, `MUT-005`–`MUT-008` в `src/components/audit/AuditPanel.tsx`) — все 8 `KILLED`, 0 `SURVIVED`.
+- **Шаг 3.6**: Правило `evidence_reset` в анализе поведения (`--behavior`, `src/analysis/behavior.ts`, `src/analysis/behavior36.test.ts`, `docs/VERIFIER_GUIDE.md`):
+  - **Статус:** реализован и верифицирован (код `dddc56b`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2925`, `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2926`).
+  - Изменения:
+    1. `src/analysis/behavior.ts`: добавлено правило `evidence_reset` (тип `BehaviorRule` / `BehaviorRuleId`, заголовок «Сброс журнала evidence после запусков», порядок сортировки после `empty_turns`). По парным вызовам `pairCalls` учитываются успешные вызовы `run_command` (результат не `null`, статус не `6` и не `7`) со строкой `CommandLine`, содержащей слово `evidence.mjs`. Если собственная часть команды (до первого разделителя ` -- `) содержит токен `--reset`, вызов считается сбросом (при `runs > 0` формируется предупреждение `evidence_reset` на шаге вызова сброса с `count = runs` и `detail: "сброшено запусков evidence: ${runs}"`, затем `runs = 0`), иначе — запуском (`runs += 1`).
+    2. `docs/VERIFIER_GUIDE.md`: в раздел «Поведение агента (параметр `--behavior`)» добавлено описание правила `- \`evidence_reset\`:` (сброс журнала `evidence.mjs --reset` после запусков стирает записи о красном baseline).
+  - Тесты: 25 тестов в `src/analysis/behavior36.test.ts` (SHA-256 `b07df06c3f3cff04067968b0ffcc6eeb3a9f6dc86746ba11a83e77a66cd11b8c`); полный сьют Vitest 1707 passed, 0 failed (`RUN-2907`, `RUN-2925`); Rust `cargo test` 219 passed, 0 failed (`RUN-2926`, Rust-часть не менялась); `npm run typecheck` (`RUN-2905`, exit 0); `npm run build` (`RUN-2906`, exit 0).
+  - Мутационный аудит на коммите `dddc56b`: 5 мутаций `MUT-001`–`MUT-005` в `src/analysis/behavior.ts` (граница слова `evidence.mjs`, разделитель ` -- `, проверка статуса, обнуление счётчика, граница токена `--reset`) — все 5 `KILLED`, 0 `SURVIVED`.
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):
@@ -658,3 +665,4 @@
 45. **Шаг TD-04**: Поддержка результатов инструментов без поля `.140.2.1` (сводка `.140.2.3.10`, `schedule`, `manage_task` и др.) в декодере шагов (`src-tauri/src/engine/step_decoder.rs`, `src-tauri/tests/step_decoder_steps_test.rs`, `src-tauri/tests/step_decoder_collision_test.rs`). Реализован и верифицирован (код `7a8cb36`, свидетельства `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2811`, `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2810`, Vitest 1598 passed, Rust 219 passed, 4 мутации `MUT-001`–`MUT-004` KILLED, `verify_task` `RUN-2812` `TASK DONE`).
 46. **Шаг 3.4**: Анализ поведения агента (`--behavior`, `src/analysis/behavior.ts`, `src/analysis/audit.ts`, `src/analysis/auditExport.ts`, `src/analysis/auditCli.ts`, `docs/VERIFIER_GUIDE.md`). Реализован и верифицирован (код `1477116`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2869`, `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2870`, Vitest 1671 passed, Rust 219 passed, 16 мутаций `MUT-001`–`MUT-016` KILLED).
 47. **Шаг 3.5**: Разрешения на папку агента по умолчанию на странице «Аудит» (`src/analysis/auditConfig.ts`, `src/components/audit/AuditPanel.tsx`). Реализован и верифицирован (код `a7c31bb`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2900`, `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2901`, Vitest 1682 passed, Rust 219 passed, 8 мутаций `MUT-001`–`MUT-008` KILLED).
+48. **Шаг 3.6**: Правило `evidence_reset` в анализе поведения (`--behavior`, `src/analysis/behavior.ts`, `src/analysis/behavior36.test.ts`, `docs/VERIFIER_GUIDE.md`). Реализован и верифицирован (код `dddc56b`, свидетельства `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-2925`, `artifacts/test-evidence/RUST_RESULTS.md` `RUN-2926`, Vitest 1707 passed, Rust 219 passed, 5 мутаций `MUT-001`–`MUT-005` KILLED).
