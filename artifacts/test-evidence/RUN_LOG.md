@@ -1069,3 +1069,26 @@ Found 13 .db files in artifacts/audit-input
 Спутников нет
 ```
 
+### RUN-2971 — 3.7 verify_task
+- Время: 2026-11-08T08:16:57.949Z · длительность 0.2s
+- HEAD: `8d115c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2371f4f --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-2971.log` (sha256 2375e9ecbe09a58e)
+
+```text
+Задача 2371f4f..8d115c8 · последний коммит с кодом 3534406 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-2960 на 3534406: 1723 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-2961 на 3534406: 219 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-2960 на 3534406: 1723 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-2961 на 3534406: 219 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 43
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
