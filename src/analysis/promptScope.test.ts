@@ -256,6 +256,7 @@ describe('командная строка', () => {
     expect(r).toEqual({ kind: 'error', message: 'Параметр --prompt-scope не принимает значение' });
     expect(USAGE).toContain('--prompt-scope');
     expect(USAGE.split('\n').filter((l) => l.includes('--prompt-scope'))).toHaveLength(1);
+    expect(USAGE).toMatch(/^ {2}--prompt-scope {2,}\S/m); // имя параметра в справке — отдельным словом, затем описание
   });
   it('C3: с --prompt-scope и заданием: предупреждение, код выхода 1; без параметра — ошибка, код 2', () => {
     const task = 'Создай scripts/fixture_sidecars.mjs';
