@@ -2232,3 +2232,26 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3060 — TASK verify_task
+- Время: 2026-11-08T11:34:25.543Z · длительность 0.3s
+- HEAD: `45edf8c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base ece6637 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3060.log` (sha256 75af9af6ad8be2c7)
+
+```text
+Задача ece6637..45edf8c · последний коммит с кодом 673d3ec · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3033 на 673d3ec: 1753 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3058 на 673d3ec: 1753 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-011, MUT-012, MUT-013, MUT-014 KILLED на 673d3ec
+✔ Мутации [src/analysis/auditCli.ts]: MUT-015, MUT-016, MUT-017, MUT-018 KILLED на 673d3ec
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на 673d3ec или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 75
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
