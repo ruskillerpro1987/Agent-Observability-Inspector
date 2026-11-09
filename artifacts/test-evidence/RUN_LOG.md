@@ -1002,3 +1002,25 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3244 — 3.13 verify
+- Время: 2026-11-09T22:07:07.935Z · длительность 0.3s
+- HEAD: `1e145ca` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base d829ca8 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3244.log` (sha256 e0c720e62a040937)
+
+```text
+Задача d829ca8..1e145ca · последний коммит с кодом 9533b01 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3242 на 9533b01: 1972 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3242 на 9533b01: 1972 passed, 0 failed
+✔ Мутации [src/analysis/integrity.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на 9533b01
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 29
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
