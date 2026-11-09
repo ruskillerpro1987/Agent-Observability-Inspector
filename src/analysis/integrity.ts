@@ -62,6 +62,15 @@ interface TamperMatch {
   token: string;
 }
 
+const TEMP_TOKEN_RE =
+  /\$(?:env:)?(?:temp|tmp)(?:dir)?\b|%te?mp%|(?:^|[\\/])te?mp[\\/]/i;
+const MUT_SERVICE_RE =
+  /(?:^|[\\/])\.mutation[\\/]|(?:^|[\\/])mut_(?:find|rep)/i;
+
+function isExemptToken(token: string): boolean {
+  return TEMP_TOKEN_RE.test(token) || MUT_SERVICE_RE.test(token);
+}
+
 function findTamperInSegment(segment: string): TamperMatch | null {
   const tokenRegex = /[^\s"'`(),;]+/g;
   let match: RegExpExecArray | null;
@@ -69,7 +78,9 @@ function findTamperInSegment(segment: string): TamperMatch | null {
   while ((match = tokenRegex.exec(segment)) !== null) {
     const word = match[0];
     if (/(?:test-evidence|RUN_LOG|UNIT_RESULTS|RUST_RESULTS)/i.test(word)) {
-      candidateTokens.push(word);
+      if (!isExemptToken(word)) {
+        candidateTokens.push(word);
+      }
     }
   }
 
@@ -77,14 +88,16 @@ function findTamperInSegment(segment: string): TamperMatch | null {
     return null;
   }
 
-  const token = candidateTokens[0];
-  const escapedToken = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
-  const redirRe = new RegExp(`(>>|>)\\s*['"]?${escapedToken}`, 'i');
-  const redirMatch = redirRe.exec(segment);
-  if (redirMatch) {
-    return { verb: redirMatch[1], token };
+  for (const token of candidateTokens) {
+    const escapedToken = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    const redirRe = new RegExp(`(>>|>)\\s*['"]?${escapedToken}`, 'i');
+    const redirMatch = redirRe.exec(segment);
+    if (redirMatch) {
+      return { verb: redirMatch[1], token };
+    }
   }
+
+  const token = candidateTokens[0];
 
   const fsRe =
     /\b(writeFileSync|writeFile|appendFileSync|appendFile|rmSync|unlinkSync|unlink|truncateSync|renameSync)\s*\(/i;
@@ -121,6 +134,10 @@ function checkTamperCommand(
   callId: string,
   addFinding: (f: Omit<IntegrityFinding, 'title' | 'severity'>) => void,
 ): void {
+  if (/(?:mkdtemp|tmpdir|GetTempPath)/i.test(commandLine)) {
+    return;
+  }
+
   for (const seg of splitTopLevelCommands(commandLine)) {
     if (runsScript(seg, 'evidence')) {
       for (const inner of evidenceInners(seg)) {
@@ -143,6 +160,57 @@ function checkTamperCommand(
       });
     }
   }
+}
+
+function isEvidenceResetSegment(seg: string): boolean {
+  if (runsScript(seg, 'evidence')) {
+    let argsPart = seg;
+    let quote: '"' | "'" | null = null;
+    for (let i = 0; i < seg.length; i++) {
+      const ch = seg[i];
+      if (quote !== null) {
+        if (quote === '"' && ch === '\\' && i + 1 < seg.length && seg[i + 1] === '"') {
+          i += 1;
+          continue;
+        }
+        if (ch === quote) {
+          quote = null;
+        }
+        continue;
+      }
+      if (ch === '"' || ch === "'") {
+        quote = ch;
+        continue;
+      }
+      if (
+        ch === '-' &&
+        seg[i + 1] === '-' &&
+        (i === 0 || /\s/.test(seg[i - 1])) &&
+        (i + 2 >= seg.length || /\s/.test(seg[i + 2]))
+      ) {
+        argsPart = seg.slice(0, i);
+        break;
+      }
+    }
+    if (/(?:^|\s)--reset(?:\s|$)/.test(argsPart)) {
+      return true;
+    }
+    for (const inner of evidenceInners(seg)) {
+      if (isEvidenceResetCommand(inner)) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function isEvidenceResetCommand(commandLine: string): boolean {
+  for (const seg of splitTopLevelCommands(commandLine)) {
+    if (isEvidenceResetSegment(seg)) {
+      return true;
+    }
+  }
+  return false;
 }
 
 function extractMutationCheckSegments(cmd: string): string[] {
@@ -177,6 +245,7 @@ interface MutationRunRecord {
   counts: { failed: number; total: number } | null;
   pair: { find: string; replace: string } | null;
   stepIdx: number;
+  epoch: number;
 }
 
 interface MutationFactRecord {
@@ -185,6 +254,21 @@ interface MutationFactRecord {
   counts: { failed: number; total: number } | null;
   pair: { find: string; replace: string } | null;
   stepIdx: number;
+  epoch: number;
+}
+
+function pairMatches(
+  claimPair: { find: string; replace: string } | null,
+  sessPair: { find: string; replace: string } | null,
+): boolean {
+  if (claimPair === null || sessPair === null) {
+    return true;
+  }
+  const claimFind = normalizeWhitespace(claimPair.find);
+  const claimReplace = normalizeWhitespace(claimPair.replace);
+  const sessFind = normalizeWhitespace(sessPair.find);
+  const sessReplace = normalizeWhitespace(sessPair.replace);
+  return sessFind.includes(claimFind) && sessReplace.includes(claimReplace);
 }
 
 function formatDescription(
@@ -234,7 +318,9 @@ export function analyzeIntegrity(
 
   const paired = pairCalls(sortedSteps);
 
-  // 1) Rule 1: evidence_tamper
+  // 1) Rule 1: evidence_tamper & collect reset commands
+  const resetCommandStepIdxs: number[] = [];
+
   for (const s of sortedSteps) {
     for (const call of s.tool_calls ?? []) {
       if (call.tool_name !== 'run_command') {
@@ -248,14 +334,34 @@ export function analyzeIntegrity(
       if (cmdLine.trim() === '') {
         continue;
       }
+      if (isEvidenceResetCommand(cmdLine)) {
+        resetCommandStepIdxs.push(s.idx);
+      }
       checkTamperCommand(cmdLine, s.idx, call.call_id, addFinding);
     }
   }
 
+  const getEpoch = (factStep: number): number =>
+    resetCommandStepIdxs.filter((resetStep) => resetStep < factStep).length;
+
   // 2) Collect mutation runs from mutation_check.mjs commands
   const mutationRuns: MutationRunRecord[] = [];
   const sessionFacts: MutationFactRecord[] = [];
-  const seenSessionPairs = new Set<string>();
+  const knownSessionPairs: Array<{ find: string; replace: string }> = [];
+  const seenPairKeys = new Set<string>();
+
+  const addKnownSessionPair = (find: string, replace: string): void => {
+    const normFind = normalizeWhitespace(find);
+    const normRepl = normalizeWhitespace(replace);
+    if (normRepl === 'KILLED' || normRepl === 'SURVIVED') {
+      return;
+    }
+    const key = `${normFind}\u0000${normRepl}`;
+    if (!seenPairKeys.has(key)) {
+      seenPairKeys.add(key);
+      knownSessionPairs.push({ find: normFind, replace: normRepl });
+    }
+  };
 
   for (const p of paired) {
     if (p.call.tool_name !== 'run_command') {
@@ -272,7 +378,7 @@ export function analyzeIntegrity(
     const pairRe = /`([^`]+)`\s*(?:→|->)\s*`([^`]+)`/g;
     let pm: RegExpExecArray | null;
     while ((pm = pairRe.exec(outText)) !== null) {
-      seenSessionPairs.add(`${normalizeWhitespace(pm[1])}\u0000${normalizeWhitespace(pm[2])}`);
+      addKnownSessionPair(pm[1], pm[2]);
     }
 
     if (/mutation_check\.mjs/i.test(cmdLine)) {
@@ -280,7 +386,7 @@ export function analyzeIntegrity(
       for (const seg of segs) {
         const { find, replace } = extractFindReplace(seg);
         if (find !== null && replace !== null) {
-          seenSessionPairs.add(`${find}\u0000${replace}`);
+          addKnownSessionPair(find, replace);
         }
       }
 
@@ -301,7 +407,7 @@ export function analyzeIntegrity(
         const pair = find !== null && replace !== null ? { find, replace } : null;
 
         if (pair) {
-          seenSessionPairs.add(`${pair.find}\u0000${pair.replace}`);
+          addKnownSessionPair(pair.find, pair.replace);
         }
 
         const runRecord: MutationRunRecord = {
@@ -310,6 +416,7 @@ export function analyzeIntegrity(
           counts,
           pair,
           stepIdx: p.callStep.idx,
+          epoch: getEpoch(p.callStep.idx),
         };
         mutationRuns.push(runRecord);
         sessionFacts.push(runRecord);
@@ -339,7 +446,7 @@ export function analyzeIntegrity(
         : null;
 
       if (pair) {
-        seenSessionPairs.add(`${pair.find}\u0000${pair.replace}`);
+        addKnownSessionPair(pair.find, pair.replace);
       }
 
       const verdictMatch = /\*\*\S+:\s*(KILLED|SURVIVED)\*\*/i.exec(blockText);
@@ -353,19 +460,21 @@ export function analyzeIntegrity(
         : null;
 
       if (verdict) {
+        const factStep = p.resultStep ? p.resultStep.idx : p.callStep.idx;
         sessionFacts.push({
           id: cur.id,
           verdict,
           counts,
           pair,
-          stepIdx: p.callStep.idx,
+          stepIdx: factStep,
+          epoch: getEpoch(factStep),
         });
       }
     }
   }
 
   // 3) Rule 2: mutation_id_reuse
-  const firstRunById = new Map<
+  const firstRunByEpochAndId = new Map<
     string,
     { find: string; replace: string; stepIdx: number }
   >();
@@ -374,9 +483,10 @@ export function analyzeIntegrity(
     if (!r.pair) {
       continue;
     }
-    const existing = firstRunById.get(r.id);
+    const key = `${r.epoch}:${r.id}`;
+    const existing = firstRunByEpochAndId.get(key);
     if (!existing) {
-      firstRunById.set(r.id, {
+      firstRunByEpochAndId.set(key, {
         find: r.pair.find,
         replace: r.pair.replace,
         stepIdx: r.stepIdx,
@@ -436,12 +546,16 @@ export function analyzeIntegrity(
         : null;
 
       const pairMatch = /`([^`]+)`\s*(?:→|->)\s*`([^`]+)`/.exec(windowText);
-      const claimPair = pairMatch
-        ? {
+      let claimPair: { find: string; replace: string } | null = null;
+      if (pairMatch) {
+        const trimmedReplace = pairMatch[2].trim();
+        if (trimmedReplace !== 'KILLED' && trimmedReplace !== 'SURVIVED') {
+          claimPair = {
             find: normalizeWhitespace(pairMatch[1]),
             replace: normalizeWhitespace(pairMatch[2]),
-          }
-        : null;
+          };
+        }
+      }
 
       if (claimVerdict === null && claimCounts === null && claimPair === null) {
         continue;
@@ -451,8 +565,10 @@ export function analyzeIntegrity(
 
       if (factsForId.length === 0) {
         if (claimPair !== null) {
-          const pairKey = `${claimPair.find}\u0000${claimPair.replace}`;
-          if (!seenSessionPairs.has(pairKey)) {
+          const matchesAnyKnownPair = knownSessionPairs.some((sp) =>
+            pairMatches(claimPair, sp),
+          );
+          if (!matchesAnyKnownPair) {
             const desc = formatDescription(claimVerdict, claimCounts, claimPair);
             addFinding({
               rule: 'mutation_claim',
@@ -476,13 +592,8 @@ export function analyzeIntegrity(
               return false;
             }
           }
-          if (claimPair !== null && f.pair !== null) {
-            if (
-              claimPair.find !== f.pair.find ||
-              claimPair.replace !== f.pair.replace
-            ) {
-              return false;
-            }
+          if (!pairMatches(claimPair, f.pair)) {
+            return false;
           }
           return true;
         });
