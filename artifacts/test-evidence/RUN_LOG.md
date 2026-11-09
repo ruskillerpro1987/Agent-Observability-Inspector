@@ -1894,3 +1894,28 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3214 — TASK verify
+- Время: 2026-11-09T10:49:59.064Z · длительность 0.2s
+- HEAD: `1b19ee5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 7ad336c --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3214.log` (sha256 99977f152b28b90c)
+
+```text
+Задача 7ad336c..1b19ee5 · последний коммит с кодом 249ef63 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3212 на 249ef63: 1933 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3212 на 249ef63: 1933 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-006, MUT-007, MUT-008, MUT-009 KILLED на 249ef63
+✔ Мутации [src/analysis/auditCli.ts]: MUT-014, MUT-015, MUT-016, MUT-017 KILLED на 249ef63
+✔ Мутации [src/analysis/auditExport.ts]: MUT-010, MUT-011, MUT-012, MUT-013 KILLED на 249ef63
+✔ Мутации [src/analysis/integrity.ts]: MUT-004, MUT-005 KILLED на 249ef63
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 60
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
