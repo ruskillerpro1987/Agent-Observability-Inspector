@@ -27,6 +27,7 @@ export const USAGE = [
   '  --no-process             не проверять процесс по правилам проекта',
   '  --code                   Проверять записанный агентом код на заглушки и фиктивные тесты',
   '  --behavior               Проверять поведение агента (зацикливание, застревание, пустые ходы)',
+  '  --integrity              Проверять целостность свидетельств (правка журналов, заявления о мутациях)',
   '  --prompt-scope           Сверять правки защищённых файлов с текстом задания',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
@@ -43,6 +44,7 @@ export interface CliArgs {
   process: boolean;
   code?: boolean;
   behavior?: boolean;
+  integrity?: boolean;
   promptScope?: boolean;
   allowOutside: string[];
   require: string[];
@@ -79,6 +81,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let processFlag = true;
   let codeFlag = false;
   let behaviorFlag = false;
+  let integrityFlag = false;
   let promptScopeFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
@@ -144,6 +147,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
         return { kind: 'error', message: 'Параметр --behavior не принимает значение' };
       }
       behaviorFlag = true;
+      continue;
+    }
+
+    if (name === '--integrity') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --integrity не принимает значение' };
+      }
+      integrityFlag = true;
       continue;
     }
 
@@ -227,6 +238,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       process: processFlag,
       ...(codeFlag ? { code: true } : {}),
       ...(behaviorFlag ? { behavior: true } : {}),
+      ...(integrityFlag ? { integrity: true } : {}),
       ...(promptScopeFlag ? { promptScope: true } : {}),
       allowOutside,
       require,
@@ -328,6 +340,10 @@ export function runAuditCli({
 
   if (args.behavior) {
     config.behaviorChecks = true;
+  }
+
+  if (args.integrity) {
+    config.integrityChecks = true;
   }
 
   if (args.allowAgentHome) {

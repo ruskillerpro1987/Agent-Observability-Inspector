@@ -107,6 +107,9 @@ export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
     ...(packet.behavior !== null && packet.behavior !== undefined
       ? { behavior: packet.behavior }
       : {}),
+    ...(packet.integrity !== null && packet.integrity !== undefined
+      ? { integrity: packet.integrity }
+      : {}),
     findings: packet.findings,
     filesRead: packet.filesRead,
     filesWritten: packet.filesWritten,
@@ -252,6 +255,16 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
             : `шаги ${b.stepIdx}–${b.lastStepIdx}`;
         return `- [${sev}] ${stepsLabel} · ${b.title} — ${b.detail}`;
       }),
+    );
+  }
+
+  if (packet.integrity !== null && packet.integrity !== undefined) {
+    appendListSection(
+      '## Целостность свидетельств: правка журналов, заявления о мутациях',
+      packet.integrity.map(
+        (i) =>
+          `- [${FINDING_SEVERITY_LABELS[i.severity]}] шаг ${i.stepIdx} · ${i.title} — ${i.detail}`,
+      ),
     );
   }
 

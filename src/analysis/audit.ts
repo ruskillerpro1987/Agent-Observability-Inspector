@@ -4,6 +4,7 @@ import { pairCalls } from './callPairing';
 import { claimLines } from './claimChecks';
 import { analyzeBehavior, type BehaviorFinding } from './behavior';
 import { analyzeCode, type CodeFinding } from './codeLayers';
+import { analyzeIntegrity, type IntegrityFinding } from './integrity';
 import { findIssues, type Finding } from './findings';
 import { extractLoadedClaims } from './loadedClaims';
 import { isInside, matchesGlob, normalizePath, pathKey, relativeTo } from './paths';
@@ -41,6 +42,7 @@ export interface AuditConfig {
   processChecks?: boolean;
   codeChecks?: boolean;
   behaviorChecks?: boolean;
+  integrityChecks?: boolean;
   promptScope?: boolean;
   taskText?: string | null;
 }
@@ -167,6 +169,7 @@ export interface AuditPacket {
   process: ProcessCheck[] | null;
   code?: CodeFinding[] | null;
   behavior?: BehaviorFinding[] | null;
+  integrity?: IntegrityFinding[] | null;
   findings: Finding[];
   counts: { errors: number; warnings: number };
   verdict: 'clean' | 'warnings' | 'violations';
@@ -1388,6 +1391,11 @@ export function buildAuditPacket(
   const behaviorWarnings =
     behavior === null ? 0 : behavior.filter((f) => f.severity === 'warning').length;
 
+  const integrity: IntegrityFinding[] | null = config.integrityChecks
+    ? analyzeIntegrity(sortedSteps, finalResponse)
+    : null;
+  const integrityErrors = integrity === null ? 0 : integrity.length;
+
   const errorViolations = violations.filter((v) => v.severity === 'error').length;
   const contradictedClaims = claims.filter((c) => c.status === 'contradicted').length;
   const undoneRequired = required.filter((r) => !r.done).length;
@@ -1397,7 +1405,8 @@ export function buildAuditPacket(
     undoneRequired +
     processErrors +
     codeErrors +
-    behaviorErrors;
+    behaviorErrors +
+    integrityErrors;
 
   const warningViolations = violations.filter((v) => v.severity === 'warning').length;
   const nonInfoFindings = findings.filter((f) => f.severity !== 'info').length;
@@ -1411,7 +1420,7 @@ export function buildAuditPacket(
   const verdict: AuditPacket['verdict'] =
     errors > 0 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';
 
-  return {
+  const packet: AuditPacket = {
     prompt,
     finalResponse,
     filesRead,
@@ -1430,4 +1439,10 @@ export function buildAuditPacket(
     counts: { errors, warnings },
     verdict,
   };
+
+  if (config.integrityChecks) {
+    packet.integrity = integrity;
+  }
+
+  return packet;
 }
