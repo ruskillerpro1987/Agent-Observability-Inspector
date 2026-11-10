@@ -1982,3 +1982,26 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 TASK DONE
 ```
 
+### RUN-3276 — 3.14 record verify_task
+- Время: 2026-11-10T05:12:00.865Z · длительность 0.3s
+- HEAD: `e597892` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base dca2af6 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3276.log` (sha256 e8c93209dac49539)
+
+```text
+Задача dca2af6..e597892 · последний коммит с кодом 47fed55 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3273 на 47fed55: 2001 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3273 на 47fed55: 2001 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-009, MUT-010, MUT-011, MUT-012 KILLED на 47fed55
+✔ Мутации [src/analysis/integrity.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на 47fed55
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 61
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
