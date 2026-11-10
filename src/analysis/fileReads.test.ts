@@ -71,7 +71,7 @@ describe('разбор полного чтения', () => {
     expect(extractFullReads(call(1, 'read_file', { Path: PROD }, 'Showing lines 1-1 of 1\n1: a\n2: extra'))).toEqual([]);
     expect(extractFullReads(call(1, 'read_file', { Path: PROD }, 'Showing lines 1-1 of 1\nbad'))).toEqual([]);
   });
-  it('R8: другие инструменты чтения (view_file) и вызов без результата не считаются', () => {
+  it('R8: view_file с результатом в формате read_file, вызов без результата, нестроковый и пустой Path не считаются', () => {
     expect(extractFullReads(call(1, 'view_file', { Path: PROD }, numbered(SRC)))).toEqual([]);
     expect(extractFullReads(call(1, 'read_file', { Path: PROD }, null))).toEqual([]);
     expect(extractFullReads(call(1, 'read_file', { Path: 5 }, numbered(SRC)))).toEqual([]);

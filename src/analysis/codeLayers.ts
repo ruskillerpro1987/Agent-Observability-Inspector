@@ -234,12 +234,150 @@ export function extractWrittenBlocks(steps: readonly DecodedStep[]): WrittenBloc
 const FULL_READ_HEADER_RE = /^Showing lines 1-([1-9]\d*) of ([1-9]\d*)$/;
 const NO_NEWLINE_MARKER = '\n(no newline at end of file)';
 
+const VIEW_FILE_PATH_RE = /^File Path: `file:\/\/\/.+`$/;
+const VIEW_TOTAL_LINES_RE = /^Total Lines: ([1-9]\d*)$/;
+const VIEW_TOTAL_BYTES_RE = /^Total Bytes: (0|[1-9]\d*)$/;
+const VIEW_SHOWING_LINES_RE = /^Showing lines ([1-9]\d*) to ([1-9]\d*)$/;
+const VIEW_EXPLAIN_LINE =
+  'The following code has been modified to include a line number before every line, in the format: <line_number>: <original_line>. Please note that any changes targeting the original code should remove the line number, colon, and leading space.';
+const VIEW_FULL_TAIL =
+  'The above content shows the entire, complete file contents of the requested file.';
+const UTF8_ENCODER = new TextEncoder();
+
+function parseNumberedLines(
+  lines: readonly string[],
+  startIdx: number,
+  totalLines: number,
+  allowBareEmpty: boolean,
+): string[] | null {
+  const contentLines: string[] = [];
+  for (let k = 1; k <= totalLines; k++) {
+    const line = lines[startIdx + k - 1];
+    const bare = `${k}:`;
+    const prefix = `${bare} `;
+    if (line.startsWith(prefix)) {
+      contentLines.push(line.slice(prefix.length));
+    } else if (allowBareEmpty && line === bare) {
+      contentLines.push('');
+    } else {
+      return null;
+    }
+  }
+  return contentLines;
+}
+
+function parseReadFileFullText(rawText: string): string | null {
+  let text = rawText;
+  let trailingNewline = true;
+  if (text.endsWith(NO_NEWLINE_MARKER)) {
+    trailingNewline = false;
+    text = text.slice(0, -NO_NEWLINE_MARKER.length);
+  }
+
+  const lines = text.split('\n');
+  if (lines.length < 2) {
+    return null;
+  }
+
+  const headerMatch = FULL_READ_HEADER_RE.exec(lines[0]);
+  if (!headerMatch || headerMatch[1] !== headerMatch[2]) {
+    return null;
+  }
+
+  const totalLines = Number(headerMatch[1]);
+  if (!Number.isSafeInteger(totalLines) || lines.length - 1 !== totalLines) {
+    return null;
+  }
+
+  const contentLines = parseNumberedLines(lines, 1, totalLines, false);
+  if (contentLines === null) {
+    return null;
+  }
+
+  const added = trailingNewline
+    ? `${contentLines.join('\n')}\n`
+    : contentLines.join('\n');
+  if (added.length > MAX_ANALYZED_LENGTH) {
+    return null;
+  }
+
+  return added;
+}
+
+function parseViewFileFullText(rawText: string): string | null {
+  const text = rawText.endsWith('\n') ? rawText.slice(0, -1) : rawText;
+  const lines = text.split('\n');
+  if (lines.length < 7) {
+    return null;
+  }
+
+  if (!VIEW_FILE_PATH_RE.test(lines[0])) {
+    return null;
+  }
+
+  const totalLinesMatch = VIEW_TOTAL_LINES_RE.exec(lines[1]);
+  if (!totalLinesMatch) {
+    return null;
+  }
+  const totalLines = Number(totalLinesMatch[1]);
+  if (!Number.isSafeInteger(totalLines)) {
+    return null;
+  }
+
+  const totalBytesMatch = VIEW_TOTAL_BYTES_RE.exec(lines[2]);
+  if (!totalBytesMatch) {
+    return null;
+  }
+  const totalBytes = Number(totalBytesMatch[1]);
+  if (!Number.isSafeInteger(totalBytes)) {
+    return null;
+  }
+
+  const showingMatch = VIEW_SHOWING_LINES_RE.exec(lines[3]);
+  if (!showingMatch) {
+    return null;
+  }
+  const fromLine = Number(showingMatch[1]);
+  const toLine = Number(showingMatch[2]);
+  if (fromLine !== 1 || toLine !== totalLines) {
+    return null;
+  }
+
+  if (lines[4] !== VIEW_EXPLAIN_LINE) {
+    return null;
+  }
+
+  if (lines[lines.length - 1] !== VIEW_FULL_TAIL) {
+    return null;
+  }
+  if (lines.length - 6 !== totalLines) {
+    return null;
+  }
+
+  const contentLines = parseNumberedLines(lines, 5, totalLines, true);
+  if (contentLines === null) {
+    return null;
+  }
+
+  const added = contentLines.join('\n');
+  if (added.length > MAX_ANALYZED_LENGTH) {
+    return null;
+  }
+
+  if (UTF8_ENCODER.encode(added).length !== totalBytes) {
+    return null;
+  }
+
+  return added;
+}
+
 export function extractFullReads(steps: readonly DecodedStep[]): WrittenBlock[] {
   const paired = pairCalls(steps);
   const blocks: WrittenBlock[] = [];
 
   for (const p of paired) {
-    if (p.call.tool_name !== 'read_file') {
+    const tool = p.call.tool_name;
+    if (tool !== 'read_file' && tool !== 'view_file') {
       continue;
     }
     if (
@@ -253,66 +391,32 @@ export function extractFullReads(steps: readonly DecodedStep[]): WrittenBlock[] 
     }
 
     const args = asArgsRecord(p.call.arguments);
-    if (typeof args.Path !== 'string') {
+    const rawPath = tool === 'read_file' ? args.Path : args.AbsolutePath;
+    if (typeof rawPath !== 'string') {
       continue;
     }
-    const path = normalizePath(args.Path);
+    const path = normalizePath(rawPath);
     if (path === '') {
       continue;
     }
 
-    let rawText = p.result.text;
+    const rawText = p.result.text;
     if (typeof rawText !== 'string') {
       continue;
     }
 
-    let trailingNewline = true;
-    if (rawText.endsWith(NO_NEWLINE_MARKER)) {
-      trailingNewline = false;
-      rawText = rawText.slice(0, -NO_NEWLINE_MARKER.length);
-    }
-
-    const lines = rawText.split('\n');
-    if (lines.length < 2) {
-      continue;
-    }
-
-    const headerMatch = FULL_READ_HEADER_RE.exec(lines[0]);
-    if (!headerMatch || headerMatch[1] !== headerMatch[2]) {
-      continue;
-    }
-
-    const totalLines = Number(headerMatch[1]);
-    if (!Number.isSafeInteger(totalLines) || lines.length - 1 !== totalLines) {
-      continue;
-    }
-
-    const contentLines: string[] = [];
-    let valid = true;
-    for (let k = 1; k <= totalLines; k++) {
-      const line = lines[k];
-      const prefix = `${k}: `;
-      if (!line.startsWith(prefix)) {
-        valid = false;
-        break;
-      }
-      contentLines.push(line.slice(prefix.length));
-    }
-    if (!valid) {
-      continue;
-    }
-
-    const added = trailingNewline
-      ? `${contentLines.join('\n')}\n`
-      : contentLines.join('\n');
-    if (added.length > MAX_ANALYZED_LENGTH) {
+    const added =
+      tool === 'read_file'
+        ? parseReadFileFullText(rawText)
+        : parseViewFileFullText(rawText);
+    if (added === null) {
       continue;
     }
 
     blocks.push({
       stepIdx: p.callStep.idx,
       callId: p.call.call_id,
-      tool: 'read_file',
+      tool,
       path,
       kind: 'read',
       added,
@@ -739,6 +843,9 @@ function formatLineSnippet(rawLine: string): string {
 }
 
 export function scanBlock(block: WrittenBlock): CodeFinding[] {
+  if (block.kind === 'read') {
+    return [];
+  }
   const kind = codeFileKind(block.path);
   if (kind === null) {
     return [];
