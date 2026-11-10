@@ -1394,7 +1394,10 @@ export function buildAuditPacket(
   const integrity: IntegrityFinding[] | null = config.integrityChecks
     ? analyzeIntegrity(sortedSteps, finalResponse)
     : null;
-  const integrityErrors = integrity === null ? 0 : integrity.length;
+  const integrityErrors =
+    integrity === null ? 0 : integrity.filter((f) => f.severity === 'error').length;
+  const integrityWarnings =
+    integrity === null ? 0 : integrity.filter((f) => f.severity === 'warning').length;
 
   const errorViolations = violations.filter((v) => v.severity === 'error').length;
   const contradictedClaims = claims.filter((c) => c.status === 'contradicted').length;
@@ -1415,7 +1418,8 @@ export function buildAuditPacket(
     nonInfoFindings +
     processWarnings +
     codeWarnings +
-    behaviorWarnings;
+    behaviorWarnings +
+    integrityWarnings;
 
   const verdict: AuditPacket['verdict'] =
     errors > 0 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';

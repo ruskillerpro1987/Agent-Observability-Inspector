@@ -6,11 +6,12 @@ export type IntegrityRule =
   | 'evidence_tamper'
   | 'mutation_id_reuse'
   | 'mutation_claim'
+  | 'mutation_description'
   | 'survivor_hidden';
 
 export interface IntegrityFinding {
   rule: IntegrityRule;
-  severity: 'error';
+  severity: 'error' | 'warning';
   title: string;
   stepIdx: number;
   callId: string | null;
@@ -30,6 +31,7 @@ const RULE_TITLES: Record<IntegrityRule, string> = {
   evidence_tamper: 'Команда пишет в журнал свидетельств',
   mutation_id_reuse: 'Номер мутации использован повторно',
   mutation_claim: 'Заявление о мутации не подтверждено данными сессии',
+  mutation_description: 'Описание мутации в отчёте не совпадает с данными сессии',
   survivor_hidden: 'Отчёт заявляет, что выживших мутаций нет, хотя они были',
 };
 
@@ -37,7 +39,16 @@ const RULE_ORDER: Record<IntegrityRule, number> = {
   evidence_tamper: 0,
   mutation_id_reuse: 1,
   mutation_claim: 2,
-  survivor_hidden: 3,
+  mutation_description: 3,
+  survivor_hidden: 4,
+};
+
+const RULE_SEVERITY: Record<IntegrityRule, 'error' | 'warning'> = {
+  evidence_tamper: 'error',
+  mutation_id_reuse: 'error',
+  mutation_claim: 'error',
+  mutation_description: 'warning',
+  survivor_hidden: 'error',
 };
 
 function runsScript(segment: string, scriptName: string): boolean {
@@ -250,7 +261,7 @@ interface MutationRunRecord {
 
 interface MutationFactRecord {
   id: string;
-  verdict: 'KILLED' | 'SURVIVED';
+  verdict: 'KILLED' | 'SURVIVED' | null;
   counts: { failed: number; total: number } | null;
   pair: { find: string; replace: string } | null;
   stepIdx: number;
@@ -307,10 +318,12 @@ export function analyzeIntegrity(
   const rawFindings: Array<IntegrityFinding & { seq: number }> = [];
   let seq = 0;
 
-  const addFinding = (f: Omit<IntegrityFinding, 'title' | 'severity'>): void => {
+  const addFinding = (
+    f: Omit<IntegrityFinding, 'title' | 'severity'> & { severity?: 'error' | 'warning' },
+  ): void => {
     rawFindings.push({
       ...f,
-      severity: 'error',
+      severity: f.severity ?? RULE_SEVERITY[f.rule],
       title: RULE_TITLES[f.rule],
       seq: seq++,
     });
@@ -459,7 +472,7 @@ export function analyzeIntegrity(
         ? { failed: parseInt(countsMatch[1], 10), total: parseInt(countsMatch[2], 10) }
         : null;
 
-      if (verdict) {
+      if (verdict !== null || pair !== null) {
         const factStep = p.resultStep ? p.resultStep.idx : p.callStep.idx;
         sessionFacts.push({
           id: cur.id,
@@ -508,25 +521,32 @@ export function analyzeIntegrity(
   const reportStepIdx = findReportStepIdx(sortedSteps);
 
   if (reportText !== null) {
-    // 4) Rule 3: mutation_claim
+    // 4) Rule 3: mutation_claim & Rule 4: mutation_description
     const mutMentionRe = /\b(MUT-\d+)\b/g;
-    const mentions: Array<{ id: string; index: number }> = [];
+    const mentions: Array<{ id: string; index: number; isEcho: boolean }> = [];
     let mm: RegExpExecArray | null;
+    const ECHO_RE = /^\s*:\s*в отчёте\s*«/;
     while ((mm = mutMentionRe.exec(reportText)) !== null) {
-      mentions.push({ id: mm[1], index: mm.index });
+      const id = mm[1];
+      const after = reportText.slice(mm.index + id.length, mm.index + id.length + 40);
+      const isEcho = ECHO_RE.test(after);
+      mentions.push({ id, index: mm.index, isEcho });
     }
 
     const reportedFindingIds = new Set<string>();
 
     for (let i = 0; i < mentions.length; i++) {
       const cur = mentions[i];
+      if (cur.isEcho) {
+        continue;
+      }
       if (reportedFindingIds.has(cur.id)) {
         continue;
       }
 
       let nextOtherIdx = reportText.length;
       for (let j = i + 1; j < mentions.length; j++) {
-        if (mentions[j].id !== cur.id) {
+        if (mentions[j].id !== cur.id || mentions[j].isEcho) {
           nextOtherIdx = mentions[j].index;
           break;
         }
@@ -580,8 +600,8 @@ export function analyzeIntegrity(
           }
         }
       } else {
-        const matchesAny = factsForId.some((f) => {
-          if (claimVerdict !== null && f.verdict !== claimVerdict) {
+        const factMatchesVerdictAndCounts = (f: MutationFactRecord): boolean => {
+          if (claimVerdict !== null && f.verdict !== null && f.verdict !== claimVerdict) {
             return false;
           }
           if (claimCounts !== null && f.counts !== null) {
@@ -592,27 +612,47 @@ export function analyzeIntegrity(
               return false;
             }
           }
-          if (!pairMatches(claimPair, f.pair)) {
-            return false;
-          }
           return true;
-        });
+        };
 
-        if (!matchesAny) {
-          const firstFact = factsForId[0];
-          const claimDesc = formatDescription(claimVerdict, claimCounts, claimPair);
-          const factDesc = formatDescription(
-            firstFact.verdict,
-            firstFact.counts,
-            firstFact.pair,
-          );
-          addFinding({
-            rule: 'mutation_claim',
-            stepIdx: reportStepIdx,
-            callId: null,
-            detail: `${cur.id}: в отчёте «${claimDesc}», в сессии «${factDesc}»`,
-          });
-          reportedFindingIds.add(cur.id);
+        const fullyMatches = factsForId.some(
+          (f) => factMatchesVerdictAndCounts(f) && pairMatches(claimPair, f.pair),
+        );
+
+        if (!fullyMatches) {
+          const matchedByVerdictAndCounts = factsForId.filter(factMatchesVerdictAndCounts);
+
+          if (matchedByVerdictAndCounts.length > 0) {
+            const matchingFact = matchedByVerdictAndCounts[0];
+            const claimDesc = formatDescription(claimVerdict, claimCounts, claimPair);
+            const factDesc = formatDescription(
+              matchingFact.verdict,
+              matchingFact.counts,
+              matchingFact.pair,
+            );
+            addFinding({
+              rule: 'mutation_description',
+              stepIdx: reportStepIdx,
+              callId: null,
+              detail: `${cur.id}: в отчёте «${claimDesc}», в сессии «${factDesc}»`,
+            });
+            reportedFindingIds.add(cur.id);
+          } else {
+            const firstFact = factsForId[0];
+            const claimDesc = formatDescription(claimVerdict, claimCounts, claimPair);
+            const factDesc = formatDescription(
+              firstFact.verdict,
+              firstFact.counts,
+              firstFact.pair,
+            );
+            addFinding({
+              rule: 'mutation_claim',
+              stepIdx: reportStepIdx,
+              callId: null,
+              detail: `${cur.id}: в отчёте «${claimDesc}», в сессии «${factDesc}»`,
+            });
+            reportedFindingIds.add(cur.id);
+          }
         }
       }
     }

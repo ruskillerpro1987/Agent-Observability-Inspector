@@ -198,9 +198,11 @@ describe('mutation_claim: заявления отчёта', () => {
     const rep = 'MUT-001: KILLED (3 из 25 failed)';
     expect(rules(run([...base(), final(40, rep)], rep))).toEqual(['mutation_claim']);
   });
-  it('C5: подменённая замена в отчёте', () => {
+  it('C5: подменённая замена в отчёте при верных вердикте и числах — предупреждение об описании', () => {
     const rep = 'MUT-001: KILLED, `a === b` → `a == b`';
-    expect(rules(run([...base(), final(40, rep)], rep))).toEqual(['mutation_claim']);
+    const f = run([...base(), final(40, rep)], rep);
+    expect(rules(f)).toEqual(['mutation_description']);
+    expect(f[0].severity).toBe('warning');
   });
   it('C6: отчёт называет номер, которого не было, и мутацию, которой нет нигде в сессии', () => {
     const rep = 'MUT-009: KILLED, `foo()` → `bar()` (2 из 20 failed)';
@@ -254,7 +256,7 @@ describe('mutation_claim: заявления отчёта', () => {
   });
   it('C17: заявление только с парой «найти → заменить», без вердикта и чисел, тоже сверяется', () => {
     const bad = 'MUT-001: `a === b` → `a == b`';
-    expect(rules(run([...base(), final(40, bad)], bad))).toEqual(['mutation_claim']);
+    expect(rules(run([...base(), final(40, bad)], bad))).toEqual(['mutation_description']);
     const none = 'MUT-009: `foo()` → `bar()`';
     expect(run([...base(), final(40, none)], none)[0].detail).toBe('MUT-009: в отчёте «`foo()` → `bar()`», такой мутации в сессии нет');
     const ok = 'MUT-001: `a === b` → `a !== b`';
@@ -269,7 +271,7 @@ describe('mutation_claim: заявления отчёта', () => {
   });
   it('C16: стрелка -> тоже читается как пара', () => {
     const rep = 'MUT-001: KILLED, `a === b` -> `a != b`';
-    expect(rules(run([...base(), final(40, rep)], rep))).toEqual(['mutation_claim']);
+    expect(rules(run([...base(), final(40, rep)], rep))).toEqual(['mutation_description']);
   });
 });
 
@@ -344,7 +346,7 @@ describe('порядок и несколько правил', () => {
     expect(f.map((x) => [x.stepIdx, x.rule])).toEqual([
       [20, 'evidence_tamper'],
       [30, 'mutation_id_reuse'],
-      [40, 'mutation_claim'],
+      [40, 'mutation_description'],
       [40, 'survivor_hidden'],
     ]);
   });

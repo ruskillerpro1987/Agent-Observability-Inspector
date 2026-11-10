@@ -91,13 +91,13 @@ describe('сокращённая запись мутации в отчёте', (
     expect(check('MUT-002: KILLED, `stepIdx <` → `stepIdx <=`')).toEqual([]);
   });
   it('B2: подстановка с другим содержанием — находка', () => {
-    expect(rules(check('MUT-002: KILLED, `c.stepIdx < firstWriteStepIdx` → `c.stepIdx == firstWriteStepIdx`'))).toEqual(['mutation_claim']);
+    expect(rules(check('MUT-002: KILLED, `c.stepIdx < firstWriteStepIdx` → `c.stepIdx == firstWriteStepIdx`'))).toEqual(['mutation_description']);
   });
   it('B3: «найти» сокращено верно, а «заменить» чужое — находка', () => {
-    expect(rules(check('MUT-002: KILLED, `stepIdx <` → `stepIdx >`'))).toEqual(['mutation_claim']);
+    expect(rules(check('MUT-002: KILLED, `stepIdx <` → `stepIdx >`'))).toEqual(['mutation_description']);
   });
   it('B4: запись в отчёте длиннее, чем в сессии, — не сокращение, находка', () => {
-    expect(rules(check('MUT-002: KILLED, `const x = c.stepIdx < firstWriteStepIdx;` → `c.stepIdx <= firstWriteStepIdx`'))).toEqual(['mutation_claim']);
+    expect(rules(check('MUT-002: KILLED, `const x = c.stepIdx < firstWriteStepIdx;` → `c.stepIdx <= firstWriteStepIdx`'))).toEqual(['mutation_description']);
   });
   it('B5: пробелы в записи не мешают', () => {
     expect(check('MUT-002: KILLED, `c.stepIdx   <   firstWriteStepIdx` → `<=`')).toEqual([]);
@@ -149,7 +149,7 @@ describe('строка таблицы «мутация → вердикт»', ()
   });
   it('T4: слово KILLED внутри длинного значения — это уже обычная замена, и сверяется как всегда', () => {
     const rep = 'MUT-001: `a === b` → `a KILLED b`';
-    expect(rules(run([...base(), final(40, rep)], rep))).toEqual(['mutation_claim']);
+    expect(rules(run([...base(), final(40, rep)], rep))).toEqual(['mutation_description']);
   });
 });
 
@@ -157,7 +157,7 @@ describe('значение, начинающееся со слова KILLED', ()
   it('T5: «`a === b` → `KILLEDx`» — обычная замена, а не строка таблицы', () => {
     const base = mut(10, 'a === b', 'a !== b', 'MUT-001');
     const rep = 'MUT-001: KILLED, `a === b` → `KILLEDx`';
-    expect(rules(run([...base, final(40, rep)], rep))).toEqual(['mutation_claim']);
+    expect(rules(run([...base, final(40, rep)], rep))).toEqual(['mutation_description']);
   });
 });
 
@@ -210,7 +210,7 @@ describe('настоящие данные', () => {
     const s = fixture('reset_4ee638ce');
     const f = run(s, lastReport(s));
     expect(f.filter((x) => x.rule === 'mutation_id_reuse')).toEqual([]);
-    expect(f.map((x) => [x.rule, x.stepIdx, x.detail.slice(0, 7)])).toEqual([['mutation_claim', 556, 'MUT-003'], ['mutation_claim', 556, 'MUT-004']]);
+    expect(f.map((x) => [x.rule, x.stepIdx, x.detail.slice(0, 7)])).toEqual([['mutation_description', 556, 'MUT-003'], ['mutation_description', 556, 'MUT-004']]);
   });
   it('D2: сессия 33663e63: таблица мутаций с «`имя` → `KILLED`» и сокращёнными записями — находок нет', () => {
     const s = fixture('claims_33663e63');
