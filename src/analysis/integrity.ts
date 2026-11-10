@@ -310,6 +310,19 @@ function findReportStepIdx(steps: readonly DecodedStep[]): number {
   return steps.length > 0 ? steps[steps.length - 1].idx : 0;
 }
 
+const COUNT_BEFORE_VERDICT_RE = /(?<![\p{L}\p{N}_.-])\d+\s+$/u;
+const COUNT_AFTER_VERDICT_RE = /^\s*[:=]\s*\d+(?!\.\d)(?![\p{L}\p{N}_-])/u;
+
+/** Checks whether the matched KILLED/SURVIVED token is a mutation count rather than a verdict. */
+function isMutationCountMatch(windowText: string, match: RegExpExecArray): boolean {
+  const before = windowText.slice(0, match.index);
+  if (COUNT_BEFORE_VERDICT_RE.test(before)) {
+    return true;
+  }
+  const after = windowText.slice(match.index + match[0].length);
+  return COUNT_AFTER_VERDICT_RE.test(after);
+}
+
 export function analyzeIntegrity(
   steps: readonly DecodedStep[],
   finalResponse: string | null,
@@ -376,6 +389,19 @@ export function analyzeIntegrity(
     }
   };
 
+  const pairRe = /`([^`]+)`\s*(?:→|->)\s*`([^`]+)`/g;
+  for (const s of sortedSteps) {
+    const outText = s.tool_result?.text ?? '';
+    if (outText === '') {
+      continue;
+    }
+    pairRe.lastIndex = 0;
+    let pm: RegExpExecArray | null;
+    while ((pm = pairRe.exec(outText)) !== null) {
+      addKnownSessionPair(pm[1], pm[2]);
+    }
+  }
+
   for (const p of paired) {
     if (p.call.tool_name !== 'run_command') {
       continue;
@@ -386,13 +412,6 @@ export function analyzeIntegrity(
         ? String((rawArgs as Record<string, unknown>).CommandLine ?? '')
         : '';
     const outText = p.result?.text ?? '';
-
-    // Collect any explicit pairs mentioned in output
-    const pairRe = /`([^`]+)`\s*(?:→|->)\s*`([^`]+)`/g;
-    let pm: RegExpExecArray | null;
-    while ((pm = pairRe.exec(outText)) !== null) {
-      addKnownSessionPair(pm[1], pm[2]);
-    }
 
     if (/mutation_check\.mjs/i.test(cmdLine)) {
       const segs = extractMutationCheckSegments(cmdLine);
@@ -556,9 +575,10 @@ export function analyzeIntegrity(
       const windowText = reportText.slice(cur.index, windowEnd);
 
       const verdictMatch = /\b(KILLED|SURVIVED)\b/i.exec(windowText);
-      const claimVerdict = verdictMatch
-        ? (verdictMatch[1].toUpperCase() as 'KILLED' | 'SURVIVED')
-        : null;
+      const claimVerdict =
+        verdictMatch && !isMutationCountMatch(windowText, verdictMatch)
+          ? (verdictMatch[1].toUpperCase() as 'KILLED' | 'SURVIVED')
+          : null;
 
       const countsMatch = /(\d+)\s+из\s+(\d+)\s+failed/i.exec(windowText);
       const claimCounts = countsMatch
