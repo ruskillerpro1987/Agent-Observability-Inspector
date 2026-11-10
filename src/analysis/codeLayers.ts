@@ -31,7 +31,7 @@ export interface WrittenBlock {
   callId: string;
   tool: string;
   path: string;
-  kind: 'create' | 'edit';
+  kind: 'create' | 'edit' | 'read';
   added: string;
   removed: string | null;
 }
@@ -231,6 +231,104 @@ export function extractWrittenBlocks(steps: readonly DecodedStep[]): WrittenBloc
   return blocks;
 }
 
+const FULL_READ_HEADER_RE = /^Showing lines 1-([1-9]\d*) of ([1-9]\d*)$/;
+const NO_NEWLINE_MARKER = '\n(no newline at end of file)';
+
+export function extractFullReads(steps: readonly DecodedStep[]): WrittenBlock[] {
+  const paired = pairCalls(steps);
+  const blocks: WrittenBlock[] = [];
+
+  for (const p of paired) {
+    if (p.call.tool_name !== 'read_file') {
+      continue;
+    }
+    if (
+      p.result === null ||
+      (p.resultStep !== null &&
+        (p.resultStep.status === 6 || p.resultStep.status === 7)) ||
+      p.result.status === 6 ||
+      p.result.status === 7
+    ) {
+      continue;
+    }
+
+    const args = asArgsRecord(p.call.arguments);
+    if (typeof args.Path !== 'string') {
+      continue;
+    }
+    const path = normalizePath(args.Path);
+    if (path === '') {
+      continue;
+    }
+
+    let rawText = p.result.text;
+    if (typeof rawText !== 'string') {
+      continue;
+    }
+
+    let trailingNewline = true;
+    if (rawText.endsWith(NO_NEWLINE_MARKER)) {
+      trailingNewline = false;
+      rawText = rawText.slice(0, -NO_NEWLINE_MARKER.length);
+    }
+
+    const lines = rawText.split('\n');
+    if (lines.length < 2) {
+      continue;
+    }
+
+    const headerMatch = FULL_READ_HEADER_RE.exec(lines[0]);
+    if (!headerMatch || headerMatch[1] !== headerMatch[2]) {
+      continue;
+    }
+
+    const totalLines = Number(headerMatch[1]);
+    if (!Number.isSafeInteger(totalLines) || lines.length - 1 !== totalLines) {
+      continue;
+    }
+
+    const contentLines: string[] = [];
+    let valid = true;
+    for (let k = 1; k <= totalLines; k++) {
+      const line = lines[k];
+      const prefix = `${k}: `;
+      if (!line.startsWith(prefix)) {
+        valid = false;
+        break;
+      }
+      contentLines.push(line.slice(prefix.length));
+    }
+    if (!valid) {
+      continue;
+    }
+
+    const added = trailingNewline
+      ? `${contentLines.join('\n')}\n`
+      : contentLines.join('\n');
+    if (added.length > MAX_ANALYZED_LENGTH) {
+      continue;
+    }
+
+    blocks.push({
+      stepIdx: p.callStep.idx,
+      callId: p.call.call_id,
+      tool: 'read_file',
+      path,
+      kind: 'read',
+      added,
+      removed: null,
+    });
+  }
+
+  return blocks;
+}
+
+export function extractFileStates(steps: readonly DecodedStep[]): WrittenBlock[] {
+  return [...extractWrittenBlocks(steps), ...extractFullReads(steps)].sort(
+    (a, b) => a.stepIdx - b.stepIdx,
+  );
+}
+
 export function virtualWrites(blocks: readonly WrittenBlock[]): VirtualWrite[] {
   const fileStates = new Map<string, string>();
   const results: VirtualWrite[] = [];
@@ -252,7 +350,7 @@ export function virtualWrites(blocks: readonly WrittenBlock[]): VirtualWrite[] {
       continue;
     }
 
-    if (block.kind === 'create') {
+    if (block.kind === 'create' || block.kind === 'read') {
       const text = block.added.replace(/\r\n/g, '\n');
       fileStates.set(key, text);
       results.push({
@@ -1776,6 +1874,7 @@ export function constReturnFindings(blocks: readonly WrittenBlock[]): CodeFindin
   for (let i = 0; i < blocks.length; i++) {
     const block = blocks[i];
     if (
+      block.kind === 'read' ||
       block.added.length > MAX_ANALYZED_LENGTH ||
       (block.removed !== null && block.removed.length > MAX_ANALYZED_LENGTH)
     ) {
@@ -1813,10 +1912,12 @@ export function constReturnFindings(blocks: readonly WrittenBlock[]): CodeFindin
 }
 
 export function analyzeCode(steps: readonly DecodedStep[]): CodeFinding[] {
-  const blocks = extractWrittenBlocks(steps);
+  const blocks = extractFileStates(steps);
   const constFindings = constReturnFindings(blocks);
 
-  const analyzedBlocks = blocks.filter((b) => b.added.length <= MAX_ANALYZED_LENGTH);
+  const analyzedBlocks = blocks.filter(
+    (b) => b.kind !== 'read' && b.added.length <= MAX_ANALYZED_LENGTH,
+  );
 
   const constByBlock = new Map<string, CodeFinding[]>();
   for (const f of constFindings) {
