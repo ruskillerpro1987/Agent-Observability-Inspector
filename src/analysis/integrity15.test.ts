@@ -64,6 +64,9 @@ describe('счёт мутаций рядом с номером — не верд
     expect(withRep(base(), 'MUT-001 SURVIVED: 3')).toEqual([]);
     expect(rules(withRep(base(), 'MUT-001 v1.5 SURVIVED'))).toEqual(['mutation_claim']);
   });
+  it('V11: многозначные числа тоже счёт: «12 SURVIVED», «127 SURVIVED», «SURVIVED: 12», «SURVIVED = 100» при верном вердикте KILLED у номера', () => {
+    for (const w of ['MUT-001: 12 SURVIVED', 'MUT-001: 127 SURVIVED', 'MUT-001 SURVIVED: 12', 'MUT-001 SURVIVED = 100']) expect(withRep(base(), w), w).toEqual([]);
+  });
   it('V8: счёт «0 SURVIVED» по-прежнему ловит survivor_hidden, если выжившая мутация была', () => {
     const s = [...mut(10, 'a', 'b', 'MUT-001', 'SURVIVED', '0 из 5 failed')];
     expect(rules(withRep(s, 'MUT-001 (`MUT-001`), 0 SURVIVED'))).toEqual(['survivor_hidden']);
