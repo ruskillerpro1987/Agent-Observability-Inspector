@@ -134,6 +134,14 @@ describe('mutation_description: расхождение только пары «�
     const log = cmd(10, 'type artifacts\\test-evidence\\RUN_LOG.md', '### MUT-001 2026-01-01 12:00: m\n- файл: `a` → `b`\n\n---\n');
     expect(rules(withRep(log, 'MUT-001: KILLED, `x` → `y`'))).toEqual(['mutation_description']);
   });
+  it('M13: запись журнала без чисел подходит под любые числа отчёта: вердикт и пара верны — чисто', () => {
+    const log = cmd(10, 'type artifacts\\test-evidence\\RUN_LOG.md', '### MUT-001 2026-01-01 12:00: m\n- файл: `a` → `b`\n- **итог: KILLED**\n\n---\n');
+    expect(withRep(log, 'MUT-001: KILLED, 5 из 10 failed, `a` → `b`')).toEqual([]);
+  });
+  it('M14: при расхождении вердикта у номера несколько записей — в находке «в сессии» первая запись номера', () => {
+    const s = [...mut(10, 'a', 'b', 'MUT-001', 'KILLED', '1 из 5 failed'), ...cmd(20, 'node scripts/evidence.mjs --reset'), ...mut(30, 'c', 'd', 'MUT-001', 'KILLED', '2 из 5 failed')];
+    expect(withRep(s, 'MUT-001: SURVIVED')[0].detail).toBe('MUT-001: в отчёте «SURVIVED», в сессии «KILLED, 1 из 5 failed, `a` → `b`»');
+  });
   it('M10: порядок в шаге: mutation_claim, затем mutation_description, затем survivor_hidden', () => {
     const s = [...mut(10, 'a', 'b', 'MUT-001', 'SURVIVED', '0 из 5 failed'), ...mut(20, 'c', 'd', 'MUT-002', 'KILLED', '1 из 5 failed')];
     const rep = 'MUT-001: KILLED\nMUT-002: KILLED, `x` → `y`\n0 SURVIVED';
