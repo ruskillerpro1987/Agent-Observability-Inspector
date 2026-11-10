@@ -1024,3 +1024,961 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 TASK DONE
 ```
 
+### RUN-3245 — integrity tests
+- Время: 2026-11-10T05:03:50.734Z · длительность 2.5s
+- HEAD: `dca2af6` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 2
+- Команда: `npx vitest run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3245.log` (sha256 acb8712f640a6712)
+
+```text
+ Test Files  4 passed (4)
+      Tests  139 passed (139)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 15ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 49ms
+ ✓ src/analysis/integrity14.test.ts (29 tests) 53ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 80ms
+ Test Files  4 passed (4)
+      Tests  139 passed (139)
+   Start at  06:03:52
+   Duration  949ms (transform 403ms, setup 0ms, collect 924ms, tests 197ms, environment 1ms, prepare 762ms)
+```
+
+### RUN-3246 — full test suite
+- Время: 2026-11-10T05:03:58.364Z · длительность 74.6s
+- HEAD: `dca2af6` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3246.log` (sha256 9c0bbd1a3177aa30)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  339ms
+ Test Files  79 passed (79)
+      Tests  2001 passed (2001)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2525ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2077ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1452ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2295ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  828ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3998ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2224ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  818ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2248ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3381ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  984ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  990ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3640ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3653ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3228ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3512ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  898ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  599ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  808ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  445ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  677ms
+ Test Files  79 passed (79)
+      Tests  2001 passed (2001)
+   Start at  06:03:59
+   Duration  73.35s (transform 6.85s, setup 0ms, collect 21.90s, tests 112.16s, environment 53.96s, prepare 16.43s)
+```
+
+### RUN-3247 — typecheck
+- Время: 2026-11-10T05:06:23.632Z · длительность 4.5s
+- HEAD: `dca2af6` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3247.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3248 — build
+- Время: 2026-11-10T05:06:32.847Z · длительность 6.2s
+- HEAD: `dca2af6` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3248.log` (sha256 45d03fbf7f3a2074)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-BTGiS9ZJ.js   378.83 kB │ gzip: 118.62 kB
+✓ built in 1.29s
+```
+
+### MUT-005 — 3.14 MUT-1 echo regex (начат)
+### RUN-3249 — MUT-005 baseline
+- Время: 2026-11-10T05:07:19.438Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3249.log` (sha256 cc9b0e9e9f6a28d1)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 37ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:07:20
+   Duration  725ms (transform 195ms, setup 0ms, collect 244ms, tests 37ms, environment 0ms, prepare 143ms)
+```
+
+### RUN-3250 — MUT-005 mutant
+- Время: 2026-11-10T05:07:21.703Z · длительность 2.1s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3250.log` (sha256 1b8859144423792f)
+
+```text
+   × эхо вывода аудита в отчёте > E1: «MUT-N: в отчёте «…»» — цитата находки, а не заявление: даже неверный вердикт внутри не находка 15ms
+   × эхо вывода аудита в отчёте > E2: эхо номера, которого нет в сессии, не даёт «такой мутации нет» 3ms
+   × эхо вывода аудита в отчёте > E3: пробелы вокруг двоеточия не мешают узнать эхо 1ms
+   × эхо вывода аудита в отчёте > E4: эхо по-прежнему обрывает окно предыдущего номера: вердикт из цитаты не приписывается заявлению выше 1ms
+   × настоящие данные > D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); остаётся одно предупреждение MUT-012, ошибок нет 10ms
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: MUT-001 : в отчёте «SURVIVED»: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ [ 'mutation_claim', …(3) ], …(6) ] to deeply equal [ [ 'mutation_description', …(3) ] ]
+ Test Files  1 failed (1)
+      Tests  5 failed | 24 passed (29)
+--- tail ---
++   ],
++   [
++     "mutation_claim",
++     "error",
++     316,
++     "MUT-005",
++   ],
++   [
+      "mutation_description",
+      "warning",
+      316,
+      "MUT-012",
+    ],
+ ❯ src/analysis/integrity14.test.ts:184:81
+    182|     expect(rep.split('в отчёте «').length - 1).toBe(8);
+    183|     const f = run(s, rep);
+    184|     expect(f.map((x) => [x.rule, x.severity, x.stepIdx, x.detail.slice…
+       |                                                                                 ^
+    185|   });
+    186| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+ Test Files  1 failed (1)
+      Tests  5 failed | 24 passed (29)
+   Start at  06:07:22
+   Duration  664ms (transform 178ms, setup 0ms, collect 222ms, tests 55ms, environment 0ms, prepare 121ms)
+```
+
+### RUN-3251 — MUT-005 restored
+- Время: 2026-11-10T05:07:23.901Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3251.log` (sha256 fad8bc264564988f)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 35ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:07:25
+   Duration  682ms (transform 193ms, setup 0ms, collect 242ms, tests 35ms, environment 0ms, prepare 134ms)
+```
+
+### MUT-005 — итог: 3.14 MUT-1 echo regex
+- HEAD: `47fed55`
+- blob: `c0feea0f4a4368c982d7c857f071996ab2b7cd97`
+- Файл: `src/analysis/integrity.ts` (sha256: 30936a7d8b0026eabd9e5e11adda6d325e2f30f3664f46495de5ddd4ac44aa21 · sha256 до/после: 30936a7d8b00 / 30936a7d8b00)
+- Мутация: `const ECHO_RE = /^\s*:\s*в отчёте\s*«/;` → `const ECHO_RE = /^\s*:\s*в отчёте\s*»/;`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3249 (exit 0) · mutant RUN-3250 (exit 1) · restored RUN-3251 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 29 failed)**
+
+### MUT-006 — 3.14 MUT-2 mutation_description severity warning (начат)
+### RUN-3252 — MUT-006 baseline
+- Время: 2026-11-10T05:07:31.639Z · длительность 2.1s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3252.log` (sha256 aeff9ea804cd30af)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 34ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:07:32
+   Duration  655ms (transform 186ms, setup 0ms, collect 231ms, tests 34ms, environment 0ms, prepare 139ms)
+```
+
+### RUN-3253 — MUT-006 mutant
+- Время: 2026-11-10T05:07:33.832Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3253.log` (sha256 ad52cea4053b16c1)
+
+```text
+   × mutation_description: расхождение только пары «найти → заменить» > M1: формат находки, уровень «предупреждение», шаг отчёта 10ms
+   × mutation_description: расхождение только пары «найти → заменить» > M2: случай agent_2_12b: в отчёте мутация названа символом, в сессии выражение — предупреждение, не ошибка 2ms
+   × счётчики аудита и вывод > A1: предупреждение растит счётчик предупреждений, а не ошибок; вердикт «предупреждения» 7ms
+   × счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно 2ms
+   × счётчики аудита и вывод > A3: Markdown: строка с меткой «предупреждение» 9ms
+   × счётчики аудита и вывод > A4: JSON: severity warning 2ms
+   × настоящие данные > D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); остаётся одно предупреждение MUT-012, ошибок нет 8ms
+AssertionError: expected [ { …(6) } ] to deeply equal [ { …(6) } ]
+AssertionError: expected 'error' to be 'warning' // Object.is equality
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected [ 'error', 'error' ] to deeply equal [ 'error', 'warning' ]
+AssertionError: expected '# Аудит сессии s\n\nВердикт: **Наруше…' to contain '- [предупреждение] шаг 90 · Описание …'
+AssertionError: expected [ [ 'mutation_description', 'error' ] ] to deeply equal [ [ 'mutation_description', …(1) ] ]
+AssertionError: expected [ [ 'mutation_description', …(3) ] ] to deeply equal [ [ 'mutation_description', …(3) ] ]
+ Test Files  1 failed (1)
+      Tests  7 failed | 22 passed (29)
+--- tail ---
+ FAIL  src/analysis/integrity14.test.ts > настоящие данные > D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); остаётся одно предупреждение MUT-012, ошибок нет
+AssertionError: expected [ [ 'mutation_description', …(3) ] ] to deeply equal [ [ 'mutation_description', …(3) ] ]
+- Expected
++ Received
+  [
+    [
+      "mutation_description",
+-     "warning",
++     "error",
+      316,
+      "MUT-012",
+    ],
+  ]
+ ❯ src/analysis/integrity14.test.ts:184:81
+    182|     expect(rep.split('в отчёте «').length - 1).toBe(8);
+    183|     const f = run(s, rep);
+    184|     expect(f.map((x) => [x.rule, x.severity, x.stepIdx, x.detail.slice…
+       |                                                                                 ^
+    185|   });
+    186| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 22 passed (29)
+   Start at  06:07:35
+   Duration  706ms (transform 188ms, setup 0ms, collect 233ms, tests 62ms, environment 0ms, prepare 155ms)
+```
+
+### RUN-3254 — MUT-006 restored
+- Время: 2026-11-10T05:07:36.115Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3254.log` (sha256 8bca231f71440c1d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 35ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:07:37
+   Duration  721ms (transform 203ms, setup 0ms, collect 253ms, tests 35ms, environment 0ms, prepare 144ms)
+```
+
+### MUT-006 — итог: 3.14 MUT-2 mutation_description severity warning
+- HEAD: `47fed55`
+- blob: `c0feea0f4a4368c982d7c857f071996ab2b7cd97`
+- Файл: `src/analysis/integrity.ts` (sha256: 30936a7d8b0026eabd9e5e11adda6d325e2f30f3664f46495de5ddd4ac44aa21 · sha256 до/после: 30936a7d8b00 / 30936a7d8b00)
+- Мутация: `mutation_description: 'warning',` → `mutation_description: 'error',`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3252 (exit 0) · mutant RUN-3253 (exit 1) · restored RUN-3254 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 7 из 29 failed)**
+
+### MUT-007 — 3.14 MUT-3 mutation_description order (начат)
+### RUN-3255 — MUT-007 baseline
+- Время: 2026-11-10T05:07:42.704Z · длительность 2.1s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3255.log` (sha256 12a3c82273802148)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 35ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:07:44
+   Duration  685ms (transform 188ms, setup 0ms, collect 232ms, tests 35ms, environment 0ms, prepare 144ms)
+```
+
+### RUN-3256 — MUT-007 mutant
+- Время: 2026-11-10T05:07:44.972Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3256.log` (sha256 09426e6ee2a40625)
+
+```text
+   × mutation_description: расхождение только пары «найти → заменить» > M10: порядок в шаге: mutation_claim, затем mutation_description, затем survivor_hidden 8ms
+AssertionError: expected [ 'mutation_claim', …(2) ] to deeply equal [ 'mutation_claim', …(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+--- tail ---
+   ✓ счётчики аудита и вывод > A5: без флага ничего не меняется 1ms
+   ✓ настоящие данные > D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); остаётся одно предупреждение MUT-012, ошибок нет 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity14.test.ts > mutation_description: расхождение только пары «найти → заменить» > M10: порядок в шаге: mutation_claim, затем mutation_description, затем survivor_hidden
+AssertionError: expected [ 'mutation_claim', …(2) ] to deeply equal [ 'mutation_claim', …(2) ]
+- Expected
++ Received
+  [
+    "mutation_claim",
+-   "mutation_description",
+    "survivor_hidden",
++   "mutation_description",
+  ]
+ ❯ src/analysis/integrity14.test.ts:140:48
+    138|     const s = [...mut(10, 'a', 'b', 'MUT-001', 'SURVIVED', '0 из 5 fai…
+    139|     const rep = 'MUT-001: KILLED\nMUT-002: KILLED, `x` → `y`\n0 SURVIV…
+    140|     expect(withRep(s, rep).map((x) => x.rule)).toEqual(['mutation_clai…
+       |                                                ^
+    141|   });
+    142| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+   Start at  06:07:46
+   Duration  696ms (transform 191ms, setup 0ms, collect 237ms, tests 44ms, environment 0ms, prepare 135ms)
+```
+
+### RUN-3257 — MUT-007 restored
+- Время: 2026-11-10T05:07:47.312Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3257.log` (sha256 126c707604931aa7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 37ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:07:48
+   Duration  774ms (transform 252ms, setup 0ms, collect 307ms, tests 37ms, environment 0ms, prepare 162ms)
+```
+
+### MUT-007 — итог: 3.14 MUT-3 mutation_description order
+- HEAD: `47fed55`
+- blob: `c0feea0f4a4368c982d7c857f071996ab2b7cd97`
+- Файл: `src/analysis/integrity.ts` (sha256: 30936a7d8b0026eabd9e5e11adda6d325e2f30f3664f46495de5ddd4ac44aa21 · sha256 до/после: 30936a7d8b00 / 30936a7d8b00)
+- Мутация: `mutation_description: 3,` → `mutation_description: 10,`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3255 (exit 0) · mutant RUN-3256 (exit 1) · restored RUN-3257 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 29 failed)**
+
+### MUT-008 — 3.14 MUT-4 mutation_description rule selection (начат)
+### RUN-3258 — MUT-008 baseline
+- Время: 2026-11-10T05:07:55.088Z · длительность 2.4s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3258.log` (sha256 b282bae8dc7a06d5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 45ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:07:56
+   Duration  816ms (transform 230ms, setup 0ms, collect 301ms, tests 45ms, environment 0ms, prepare 138ms)
+```
+
+### RUN-3259 — MUT-008 mutant
+- Время: 2026-11-10T05:07:57.604Z · длительность 2.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3259.log` (sha256 4fad7a074341c723)
+
+```text
+   × mutation_description: расхождение только пары «найти → заменить» > M1: формат находки, уровень «предупреждение», шаг отчёта 10ms
+   × mutation_description: расхождение только пары «найти → заменить» > M2: случай agent_2_12b: в отчёте мутация названа символом, в сессии выражение — предупреждение, не ошибка 1ms
+   × mutation_description: расхождение только пары «найти → заменить» > M8: у номера две записи в сессии (разные эпохи): вердикт сходится с одной, пара — с другой → предупреждение; сходится целиком с одной → чисто 1ms
+   × mutation_description: расхождение только пары «найти → заменить» > M12: запись журнала без вердикта подходит под любой вердикт отчёта; расхождение пары — предупреждение 1ms
+   × mutation_description: расхождение только пары «найти → заменить» > M10: порядок в шаге: mutation_claim, затем mutation_description, затем survivor_hidden 1ms
+   × счётчики аудита и вывод > A1: предупреждение растит счётчик предупреждений, а не ошибок; вердикт «предупреждения» 8ms
+   × счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно 1ms
+   × счётчики аудита и вывод > A3: Markdown: строка с меткой «предупреждение» 8ms
+   × счётчики аудита и вывод > A4: JSON: severity warning 2ms
+   × настоящие данные > D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); остаётся одно предупреждение MUT-012, ошибок нет 8ms
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal [ { …(6) } ]
+AssertionError: expected [ 'mutation_claim' ] to deeply equal [ 'mutation_description' ]
+AssertionError: expected [ 'mutation_claim' ] to deeply equal [ 'mutation_description' ]
+AssertionError: expected [ 'mutation_claim' ] to deeply equal [ 'mutation_description' ]
+AssertionError: expected [ 'mutation_claim', …(2) ] to deeply equal [ 'mutation_claim', …(2) ]
+AssertionError: expected [ 'mutation_claim' ] to deeply equal [ 'mutation_description' ]
+AssertionError: expected [ 'error', 'error' ] to deeply equal [ 'error', 'warning' ]
+AssertionError: expected '# Аудит сессии s\n\nВердикт: **Наруше…' to contain '- [предупреждение] шаг 90 · Описание …'
+AssertionError: expected [ [ 'mutation_claim', 'error' ] ] to deeply equal [ [ 'mutation_description', …(1) ] ]
+AssertionError: expected [ [ 'mutation_claim', 'error', …(2) ] ] to deeply equal [ [ 'mutation_description', …(3) ] ]
+ Test Files  1 failed (1)
+      Tests  10 failed | 19 passed (29)
+--- tail ---
+AssertionError: expected [ [ 'mutation_claim', 'error', …(2) ] ] to deeply equal [ [ 'mutation_description', …(3) ] ]
+- Expected
++ Received
+  [
+    [
+-     "mutation_description",
+-     "warning",
++     "mutation_claim",
++     "error",
+      316,
+      "MUT-012",
+    ],
+  ]
+ ❯ src/analysis/integrity14.test.ts:184:81
+    182|     expect(rep.split('в отчёте «').length - 1).toBe(8);
+    183|     const f = run(s, rep);
+    184|     expect(f.map((x) => [x.rule, x.severity, x.stepIdx, x.detail.slice…
+       |                                                                                 ^
+    185|   });
+    186| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+ Test Files  1 failed (1)
+      Tests  10 failed | 19 passed (29)
+   Start at  06:07:58
+   Duration  756ms (transform 196ms, setup 0ms, collect 248ms, tests 57ms, environment 0ms, prepare 137ms)
+```
+
+### RUN-3260 — MUT-008 restored
+- Время: 2026-11-10T05:08:00.044Z · длительность 2.4s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3260.log` (sha256 a27123cb898dd91d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 38ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:01
+   Duration  757ms (transform 210ms, setup 0ms, collect 268ms, tests 38ms, environment 0ms, prepare 160ms)
+```
+
+### MUT-008 — итог: 3.14 MUT-4 mutation_description rule selection
+- HEAD: `47fed55`
+- blob: `c0feea0f4a4368c982d7c857f071996ab2b7cd97`
+- Файл: `src/analysis/integrity.ts` (sha256: 30936a7d8b0026eabd9e5e11adda6d325e2f30f3664f46495de5ddd4ac44aa21 · sha256 до/после: 30936a7d8b00 / 30936a7d8b00)
+- Мутация: `rule: 'mutation_description',` → `rule: 'mutation_claim',`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3258 (exit 0) · mutant RUN-3259 (exit 1) · restored RUN-3260 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 10 из 29 failed)**
+
+### MUT-009 — 3.14 MUT-5 integrityErrors counts all integrity (начат)
+### RUN-3261 — MUT-009 baseline
+- Время: 2026-11-10T05:08:09.197Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3261.log` (sha256 42624dcc08913496)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 38ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:10
+   Duration  791ms (transform 206ms, setup 0ms, collect 255ms, tests 38ms, environment 0ms, prepare 178ms)
+```
+
+### RUN-3262 — MUT-009 mutant
+- Время: 2026-11-10T05:08:11.541Z · длительность 2.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3262.log` (sha256 ac35af63ee9dd6f8)
+
+```text
+   × счётчики аудита и вывод > A1: предупреждение растит счётчик предупреждений, а не ошибок; вердикт «предупреждения» 16ms
+   × счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно 2ms
+AssertionError: expected 1 to be +0 // Object.is equality
+AssertionError: expected 2 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+--- tail ---
+    149|     const p = buildAuditPacket(steps(), { workspaceRoot: ROOT, integri…
+    150|     expect(p.integrity!.map((f) => f.rule)).toEqual(['mutation_descrip…
+    151|     expect(p.counts.errors - plain.counts.errors).toBe(0);
+       |                                                   ^
+    152|     expect(p.counts.warnings - plain.counts.warnings).toBe(1);
+    153|     expect(plain.verdict === 'clean' ? p.verdict : 'warnings').toBe('w…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/integrity14.test.ts > счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно
+AssertionError: expected 2 to be 1 // Object.is equality
+- Expected
++ Received
+- 1
++ 2
+ ❯ src/analysis/integrity14.test.ts:160:51
+    158|     const p = buildAuditPacket(s, { workspaceRoot: ROOT, integrityChec…
+    159|     expect(p.integrity!.map((f) => f.severity).sort()).toEqual(['error…
+    160|     expect(p.counts.errors - plain.counts.errors).toBe(1);
+       |                                                   ^
+    161|     expect(p.counts.warnings - plain.counts.warnings).toBe(1);
+    162|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+   Start at  06:08:12
+   Duration  754ms (transform 213ms, setup 0ms, collect 276ms, tests 55ms, environment 0ms, prepare 122ms)
+```
+
+### RUN-3263 — MUT-009 restored
+- Время: 2026-11-10T05:08:13.919Z · длительность 2.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3263.log` (sha256 3527facaeb1a95c6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 42ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:15
+   Duration  824ms (transform 250ms, setup 0ms, collect 303ms, tests 42ms, environment 0ms, prepare 146ms)
+```
+
+### MUT-009 — итог: 3.14 MUT-5 integrityErrors counts all integrity
+- HEAD: `47fed55`
+- blob: `0bc8c13bad452148f75937bcad5fa2e40b162d33`
+- Файл: `src/analysis/audit.ts` (sha256: c5d6167c04a070f81c07615fdccf2e6db9a5ca084d21a1dae9c646e0082c2af6 · sha256 до/после: c5d6167c04a0 / c5d6167c04a0)
+- Мутация: `integrity === null ? 0 : integrity.filter((f) => f.severity === 'error').length;` → `integrity === null ? 0 : integrity.length;`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3261 (exit 0) · mutant RUN-3262 (exit 1) · restored RUN-3263 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 29 failed)**
+
+### MUT-010 — 3.14 MUT-6 integrityWarnings zero (начат)
+### RUN-3264 — MUT-010 baseline
+- Время: 2026-11-10T05:08:20.932Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3264.log` (sha256 15520d440b66b63d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 37ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:22
+   Duration  694ms (transform 195ms, setup 0ms, collect 242ms, tests 37ms, environment 0ms, prepare 126ms)
+```
+
+### RUN-3265 — MUT-010 mutant
+- Время: 2026-11-10T05:08:23.249Z · длительность 2.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3265.log` (sha256 a1e43b2bbeef3d8f)
+
+```text
+   × счётчики аудита и вывод > A1: предупреждение растит счётчик предупреждений, а не ошибок; вердикт «предупреждения» 14ms
+   × счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно 2ms
+AssertionError: expected +0 to be 1 // Object.is equality
+AssertionError: expected +0 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+--- tail ---
+    150|     expect(p.integrity!.map((f) => f.rule)).toEqual(['mutation_descrip…
+    151|     expect(p.counts.errors - plain.counts.errors).toBe(0);
+    152|     expect(p.counts.warnings - plain.counts.warnings).toBe(1);
+       |                                                       ^
+    153|     expect(plain.verdict === 'clean' ? p.verdict : 'warnings').toBe('w…
+    154|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/integrity14.test.ts > счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+- 1
++ 0
+ ❯ src/analysis/integrity14.test.ts:161:55
+    159|     expect(p.integrity!.map((f) => f.severity).sort()).toEqual(['error…
+    160|     expect(p.counts.errors - plain.counts.errors).toBe(1);
+    161|     expect(p.counts.warnings - plain.counts.warnings).toBe(1);
+       |                                                       ^
+    162|   });
+    163|   it('A3: Markdown: строка с меткой «предупреждение»', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+   Start at  06:08:24
+   Duration  711ms (transform 197ms, setup 0ms, collect 248ms, tests 46ms, environment 0ms, prepare 148ms)
+```
+
+### RUN-3266 — MUT-010 restored
+- Время: 2026-11-10T05:08:25.618Z · длительность 2.2s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3266.log` (sha256 45559fb277f00e06)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 40ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:26
+   Duration  720ms (transform 199ms, setup 0ms, collect 254ms, tests 40ms, environment 0ms, prepare 152ms)
+```
+
+### MUT-010 — итог: 3.14 MUT-6 integrityWarnings zero
+- HEAD: `47fed55`
+- blob: `0bc8c13bad452148f75937bcad5fa2e40b162d33`
+- Файл: `src/analysis/audit.ts` (sha256: c5d6167c04a070f81c07615fdccf2e6db9a5ca084d21a1dae9c646e0082c2af6 · sha256 до/после: c5d6167c04a0 / c5d6167c04a0)
+- Мутация: `integrity === null ? 0 : integrity.filter((f) => f.severity === 'warning').length;` → `0;`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3264 (exit 0) · mutant RUN-3265 (exit 1) · restored RUN-3266 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 29 failed)**
+
+### MUT-011 — 3.14 MUT-7 warnings omit integrityWarnings (начат)
+### RUN-3267 — MUT-011 baseline
+- Время: 2026-11-10T05:08:38.194Z · длительность 2.4s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3267.log` (sha256 9606ed7a2414cbc7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:39
+   Duration  730ms (transform 199ms, setup 0ms, collect 253ms, tests 43ms, environment 0ms, prepare 158ms)
+```
+
+### RUN-3268 — MUT-011 mutant
+- Время: 2026-11-10T05:08:40.727Z · длительность 2.4s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3268.log` (sha256 83692406530f993d)
+
+```text
+   × счётчики аудита и вывод > A1: предупреждение растит счётчик предупреждений, а не ошибок; вердикт «предупреждения» 17ms
+   × счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно 1ms
+AssertionError: expected +0 to be 1 // Object.is equality
+AssertionError: expected +0 to be 1 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+--- tail ---
+    150|     expect(p.integrity!.map((f) => f.rule)).toEqual(['mutation_descrip…
+    151|     expect(p.counts.errors - plain.counts.errors).toBe(0);
+    152|     expect(p.counts.warnings - plain.counts.warnings).toBe(1);
+       |                                                       ^
+    153|     expect(plain.verdict === 'clean' ? p.verdict : 'warnings').toBe('w…
+    154|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/integrity14.test.ts > счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+- 1
++ 0
+ ❯ src/analysis/integrity14.test.ts:161:55
+    159|     expect(p.integrity!.map((f) => f.severity).sort()).toEqual(['error…
+    160|     expect(p.counts.errors - plain.counts.errors).toBe(1);
+    161|     expect(p.counts.warnings - plain.counts.warnings).toBe(1);
+       |                                                       ^
+    162|   });
+    163|   it('A3: Markdown: строка с меткой «предупреждение»', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+   Start at  06:08:42
+   Duration  820ms (transform 229ms, setup 0ms, collect 284ms, tests 53ms, environment 0ms, prepare 167ms)
+```
+
+### RUN-3269 — MUT-011 restored
+- Время: 2026-11-10T05:08:43.257Z · длительность 2.4s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3269.log` (sha256 a882a535161f9aee)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 45ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:44
+   Duration  759ms (transform 192ms, setup 0ms, collect 244ms, tests 45ms, environment 0ms, prepare 131ms)
+```
+
+### MUT-011 — итог: 3.14 MUT-7 warnings omit integrityWarnings
+- HEAD: `47fed55`
+- blob: `0bc8c13bad452148f75937bcad5fa2e40b162d33`
+- Файл: `src/analysis/audit.ts` (sha256: c5d6167c04a070f81c07615fdccf2e6db9a5ca084d21a1dae9c646e0082c2af6 · sha256 до/после: c5d6167c04a0 / c5d6167c04a0)
+- Мутация: `behaviorWarnings +
+    integrityWarnings;` → `behaviorWarnings;`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3267 (exit 0) · mutant RUN-3268 (exit 1) · restored RUN-3269 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 29 failed)**
+
+### MUT-012 — 3.14 MUT-8 integrityErrors filter warning instead of error (начат)
+### RUN-3270 — MUT-012 baseline
+- Время: 2026-11-10T05:08:50.864Z · длительность 2.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3270.log` (sha256 1c5e276da22dac63)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 41ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:52
+   Duration  713ms (transform 199ms, setup 0ms, collect 254ms, tests 41ms, environment 0ms, prepare 143ms)
+```
+
+### RUN-3271 — MUT-012 mutant
+- Время: 2026-11-10T05:08:53.254Z · длительность 2.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3271.log` (sha256 aec90b1a6ad45173)
+
+```text
+   × счётчики аудита и вывод > A1: предупреждение растит счётчик предупреждений, а не ошибок; вердикт «предупреждения» 15ms
+AssertionError: expected 1 to be +0 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+--- tail ---
+     → expected 1 to be +0 // Object.is equality
+   ✓ счётчики аудита и вывод > A2: ошибка и предупреждение вместе считаются раздельно 1ms
+   ✓ счётчики аудита и вывод > A3: Markdown: строка с меткой «предупреждение» 1ms
+   ✓ счётчики аудита и вывод > A4: JSON: severity warning 1ms
+   ✓ счётчики аудита и вывод > A5: без флага ничего не меняется 1ms
+   ✓ настоящие данные > D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); остаётся одно предупреждение MUT-012, ошибок нет 8ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity14.test.ts > счётчики аудита и вывод > A1: предупреждение растит счётчик предупреждений, а не ошибок; вердикт «предупреждения»
+AssertionError: expected 1 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 1
+ ❯ src/analysis/integrity14.test.ts:151:51
+    149|     const p = buildAuditPacket(steps(), { workspaceRoot: ROOT, integri…
+    150|     expect(p.integrity!.map((f) => f.rule)).toEqual(['mutation_descrip…
+    151|     expect(p.counts.errors - plain.counts.errors).toBe(0);
+       |                                                   ^
+    152|     expect(p.counts.warnings - plain.counts.warnings).toBe(1);
+    153|     expect(plain.verdict === 'clean' ? p.verdict : 'warnings').toBe('w…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+   Start at  06:08:54
+   Duration  685ms (transform 189ms, setup 0ms, collect 238ms, tests 48ms, environment 0ms, prepare 148ms)
+```
+
+### RUN-3272 — MUT-012 restored
+- Время: 2026-11-10T05:08:55.695Z · длительность 2.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3272.log` (sha256 ece84b6caf8e18c8)
+
+```text
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+--- tail ---
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity14.test.ts (29 tests) 44ms
+ Test Files  1 passed (1)
+      Tests  29 passed (29)
+   Start at  06:08:57
+   Duration  734ms (transform 207ms, setup 0ms, collect 263ms, tests 44ms, environment 0ms, prepare 174ms)
+```
+
+### MUT-012 — итог: 3.14 MUT-8 integrityErrors filter warning instead of error
+- HEAD: `47fed55`
+- blob: `0bc8c13bad452148f75937bcad5fa2e40b162d33`
+- Файл: `src/analysis/audit.ts` (sha256: c5d6167c04a070f81c07615fdccf2e6db9a5ca084d21a1dae9c646e0082c2af6 · sha256 до/после: c5d6167c04a0 / c5d6167c04a0)
+- Мутация: `integrity.filter((f) => f.severity === 'error')` → `integrity.filter((f) => f.severity === 'warning')`
+- Команда: `npx vitest run src/analysis/integrity14.test.ts`
+- Прогоны: baseline RUN-3270 (exit 0) · mutant RUN-3271 (exit 1) · restored RUN-3272 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 29 failed)**
+
+### RUN-3273 — capture UNIT_RESULTS.md
+- Время: 2026-11-10T05:09:06.596Z · длительность 75.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3273.log` (sha256 f9146d78ff3ce11e)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  538ms
+ Test Files  79 passed (79)
+      Tests  2001 passed (2001)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2690ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2126ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1444ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2451ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  835ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3963ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2287ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  782ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2334ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3292ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1056ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  970ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3770ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3870ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3482ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3752ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  879ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  671ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  800ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  416ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  523ms
+ Test Files  79 passed (79)
+      Tests  2001 passed (2001)
+   Start at  06:09:07
+   Duration  73.99s (transform 6.20s, setup 0ms, collect 20.15s, tests 113.48s, environment 54.70s, prepare 15.36s)
+```
+
+### RUN-3274 — capture RUST_RESULTS.md
+- Время: 2026-11-10T05:10:22.010Z · длительность 2.9s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3274.log` (sha256 6830a940b2fcd232)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-3275 — 3.14 verify_task
+- Время: 2026-11-10T05:10:31.919Z · длительность 0.3s
+- HEAD: `47fed55` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base dca2af6 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3275.log` (sha256 c98c0f2ee8e2dde7)
+
+```text
+Задача dca2af6..47fed55 · последний коммит с кодом 47fed55 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3273 на 47fed55: 2001 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3273 на 47fed55: 2001 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-009, MUT-010, MUT-011, MUT-012 KILLED на 47fed55
+✔ Мутации [src/analysis/integrity.ts]: MUT-005, MUT-006, MUT-007, MUT-008 KILLED на 47fed55
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 60
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
