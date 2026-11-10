@@ -5183,3 +5183,25 @@ RUST          : 219 passed, 0 failed, 0 errors, 0 skipped · exit 0 · bf68843 [
 COUNT OK
 ```
 
+### RUN-3394 — 3.17 verify_task
+- Время: 2026-11-10T22:40:29.746Z · длительность 0.4s
+- HEAD: `d693040` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base a2ca55c --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3394.log` (sha256 651de57de9aa1d44)
+
+```text
+Задача a2ca55c..d693040 · последний коммит с кодом bf68843 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3391 на bf68843: 2078 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3391 на bf68843: 2078 passed, 0 failed
+✔ Мутации [src/analysis/codeLayers.ts]: MUT-025, MUT-027, MUT-029, MUT-030, MUT-031, MUT-032, MUT-033 KILLED на bf68843
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 179
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
