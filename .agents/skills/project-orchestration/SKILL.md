@@ -35,7 +35,7 @@ description: Оркестрация субагентов и приёмка ка�
 
 ```text
 Step 0 (ОБЯЗАТЕЛЬНО — выполни ДО изменения любых файлов):
-  node scripts/evidence.mjs --reset
+  node scripts/evidence.mjs --reset   # только если это начало новой задачи; при продолжении задачи — пропустить
   node scripts/evidence.mjs --label "baseline" -- "<команда полного прогона тестов проекта>"
   Зафиксируй точные pass/fail числа из artifacts/test-evidence/RUN_LOG.md.
   Если что-то падает — СТОП и доклад до начала правок. Не предполагай, что падения «старые», без доказательства git log.

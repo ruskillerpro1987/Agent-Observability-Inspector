@@ -8,7 +8,7 @@
 ## 1. Архитектурные инварианты (Non-Negotiable)
 - **Fail Loudly & No Silent Fallbacks**: Ошибки при парсинге SQLite, Protobuf или JSON обязаны выбрасывать исключения без тихих дефолтов (`|| 'default'`).
 - **Honest Empty State**: Честное пустое состояние при отсутствии сессий без синтетических моков и демо-данных.
-- **Zero-Fake-Stub**: Запрещены `todo!()`, `unimplemented!()`, возврат пустых заглушек и фиктивные тесты в готовом коде.
+- **Zero-Fake-Stub**: Запрещены `todo!()`, `unimplemented!()` в принятом (готовом) коде; в дизайн-режиме тестера заглушки `todo!()` обязательны; возврат пустых заглушек и фиктивные тесты в готовом коде также запрещены.
 - **Pure Antigravity Domain Model**: Прямое отображение структур хранения Antigravity без разрозненных адаптеров под сторонние IDE.
 - **Rust -> TypeScript Single Source of Truth**: Единые типы данных экспортируются из Rust в TypeScript.
 - **Zero-Lock SQLite Reader**: Чтение баз данных сессий: `mode=ro` (`SQLITE_OPEN_READ_ONLY | SQLITE_OPEN_NO_MUTEX`) применяется к временной копии (snapshot), оригинал не открывается; чтение без мутации WAL и без создания побочных файлов.
