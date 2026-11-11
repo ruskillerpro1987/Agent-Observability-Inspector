@@ -305,7 +305,10 @@ function parseReadFileFullText(rawText: string): string | null {
 }
 
 function parseViewFileFullText(rawText: string): string | null {
-  const text = rawText.endsWith('\n') ? rawText.slice(0, -1) : rawText;
+  if (!rawText.endsWith('\n')) {
+    return null;
+  }
+  const text = rawText.slice(0, -1);
   const lines = text.split('\n');
   if (lines.length < 7) {
     return null;
