@@ -1,0 +1,18 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/verify_task_exempt.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 11481ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  2941ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  2796ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  2936ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  2805ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  19:55:38
+   Duration  11.88s (transform 41ms, setup 0ms, collect 45ms, tests 11.48s, environment 0ms, prepare 139ms)
+

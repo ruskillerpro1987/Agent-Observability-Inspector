@@ -1,0 +1,40 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.64s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)
+
+running 32 tests
+test analysis::timetravel_extra_tests::timetravel_x7_edit_file_with_two_occurrences_is_ambiguous ... ok
+test analysis::timetravel_extra_tests::timetravel_x6_crlf_normalized_in_write_file_and_edit_target ... ok
+test analysis::timetravel_extra_tests::timetravel_x3_overlapping_second_occurrence_is_ambiguous ... ok
+test analysis::timetravel_extra_tests::timetravel_x2_partial_read_file_in_real_format_is_not_full ... ok
+test analysis::timetravel_extra_tests::timetravel_x4_results_out_of_call_order_apply_in_result_order ... ok
+test analysis::timetravel_extra_tests::timetravel_x10_repeated_call_id_pairs_nth_call_with_nth_result ... ok
+test analysis::timetravel_extra_tests::timetravel_x5_file_uri_percent_encoding_is_decoded_in_path_key ... ok
+test analysis::timetravel_extra_tests::timetravel_x1_glob_and_recursive_deletes_touch_no_files ... ok
+test analysis::timetravel_extra_tests::timetravel_x8_view_file_with_wrong_tail_or_explain_line_is_not_full ... ok
+test analysis::timetravel_tests::timetravel_t11_determinism_and_final_state_equality ... ok
+test analysis::timetravel_tests::timetravel_t12b_file_written_again_after_deletion_is_not_deleted ... ok
+test analysis::timetravel_tests::timetravel_t14_steps_without_tool_calls_keep_state_unchanged ... ok
+test analysis::timetravel_tests::timetravel_t13_windows_path_normalization_merges_file_history ... ok
+test analysis::timetravel_tests::timetravel_t12_file_deletion_commands_and_non_destructive_ignores ... ok
+test analysis::timetravel_tests::timetravel_t10_gates_track_latest_evidence_run_without_future_leak ... ok
+test analysis::timetravel_tests::timetravel_t1_bounds_and_empty_session ... ok
+test analysis::timetravel_tests::timetravel_t15_allow_multiple_true_replaces_all_occurrences_false_conflicts ... ok
+test analysis::timetravel_tests::timetravel_t3_create_sets_exact_content_and_full_completeness ... ok
+test analysis::timetravel_tests::timetravel_t4b_create_after_partial_resets_patches ... ok
+test analysis::timetravel_tests::timetravel_t2_no_future_leak_and_result_step_timing ... ok
+test analysis::timetravel_tests::timetravel_t5_full_view_file_and_read_file_then_edit_restores_full_content ... ok
+test analysis::timetravel_tests::timetravel_t1b_unsorted_or_duplicate_idx_returns_invalid_session ... ok
+test analysis::timetravel_tests::timetravel_t4_edit_without_prior_read_or_create_is_partial_without_content ... ok
+test analysis::timetravel_tests::timetravel_t6_conflict_on_missing_or_ambiguous_target_and_recovery ... ok
+test analysis::timetravel_tests::timetravel_t7_status_6_or_7_never_changes_state ... ok
+test analysis::timetravel_tests::timetravel_t7b_step_status_and_result_status_are_checked_independently ... ok
+test analysis::timetravel_tests::timetravel_t9c_partial_view_after_full_knowledge_keeps_content ... ok
+test analysis::timetravel_tests::timetravel_t8_multiple_edits_applied_in_idx_order_with_intermediate_state ... ok
+test analysis::timetravel_tests::timetravel_t9_partial_view_file_and_read_file_yield_partial_on_edit ... ok
+test analysis::timetravel_tests::timetravel_t9b_view_file_with_wrong_total_bytes_is_not_full_read ... ok
+test analysis::timetravel_extra_tests::timetravel_x9_full_read_limit_is_2_000_000_chars ... ok
+test analysis::timetravel_tests::timetravel_real_db_7363ff4a_replay_via_temp_copy ... ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.03s
+
