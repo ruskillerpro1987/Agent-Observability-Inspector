@@ -44,9 +44,9 @@ interface Verdict { done: boolean; checks: { ok: boolean; title: string; detail:
 
 const LIB = 'src-tauri/src/lib.rs';
 const MOD = 'src-tauri/src/m/mod.rs';
-const TESTS = 'src-tauri/src/m/x_tests.rs';
+const REEXP = 'src-tauri/src/m/reexports.rs';
 
-/** Временный репозиторий: коммит с кодом (lib.rs с логикой + mod.rs и *_tests.rs без логики),
+/** Временный репозиторий: коммит с кодом (lib.rs с логикой + mod.rs и reexports.rs без логики),
  *  все доказательства на нём (cargo test, fmt, clippy, KILLED-мутация lib.rs, capture). */
 async function taskWithNonLogicFiles() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vt-exempt-'));
@@ -78,7 +78,7 @@ async function taskWithNonLogicFiles() {
 
   write(LIB, 'pub const V: i32 = 1;\n');
   write(MOD, 'pub mod x;\n');
-  write(TESTS, '// tests\n');
+  write(REEXP, 'pub use super::x::*;\n');
   git(dir, 'add', '-A');
   git(dir, 'commit', '-q', '-m', 'feat: code');
 
@@ -112,31 +112,31 @@ const ex = (file: string) => `Mutation-Exempt: ${file} — нет логики, 
 describe('verify_task: несколько строк Mutation-Exempt в одном коммите аудитора', () => {
   it('X1: две строки + Role: auditor → оба файла освобождены, TASK DONE', async () => {
     const t = await taskWithNonLogicFiles();
-    t.exempt([ex(MOD), ex(TESTS), 'Role: auditor']);
+    t.exempt([ex(MOD), ex(REEXP), 'Role: auditor']);
     const v = await t.verify();
     expect(failedTitles(v)).toEqual([]);
     expect(v.done).toBe(true);
     const w = v.warnings.join('\n');
     expect(w).toContain(`мутации для ${MOD} не требуются по трейлеру Mutation-Exempt`);
-    expect(w).toContain(`мутации для ${TESTS} не требуются по трейлеру Mutation-Exempt`);
+    expect(w).toContain(`мутации для ${REEXP} не требуются по трейлеру Mutation-Exempt`);
   }, T);
 
   it('X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна', async () => {
     const t = await taskWithNonLogicFiles();
-    t.exempt([ex(LIB), ex(MOD), ex(TESTS), 'Role: auditor']);
+    t.exempt([ex(LIB), ex(MOD), ex(REEXP), 'Role: auditor']);
     const v = await t.verify();
     expect(failedTitles(v)).toEqual([]);
     expect(v.done).toBe(true);
     const w = v.warnings.join('\n');
-    for (const f of [LIB, MOD, TESTS]) expect(w).toContain(`мутации для ${f} не требуются по трейлеру Mutation-Exempt`);
+    for (const f of [LIB, MOD, REEXP]) expect(w).toContain(`мутации для ${f} не требуются по трейлеру Mutation-Exempt`);
   }, T);
 
   it('X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы', async () => {
     const t = await taskWithNonLogicFiles();
-    t.exempt([ex(MOD), ex(TESTS)]);
+    t.exempt([ex(MOD), ex(REEXP)]);
     const v = await t.verify();
     expect(v.done).toBe(false);
-    expect(failedTitles(v)).toEqual(expect.arrayContaining([`Мутации [${MOD}]`, `Мутации [${TESTS}]`]));
+    expect(failedTitles(v)).toEqual(expect.arrayContaining([`Мутации [${MOD}]`, `Мутации [${REEXP}]`]));
   }, T);
 
   it('X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал', async () => {
@@ -144,6 +144,6 @@ describe('verify_task: несколько строк Mutation-Exempt в одно
     t.exempt([ex(MOD), 'Role: auditor']);
     const v = await t.verify();
     expect(v.done).toBe(false);
-    expect(failedTitles(v)).toEqual([`Мутации [${TESTS}]`]);
+    expect(failedTitles(v)).toEqual([`Мутации [${REEXP}]`]);
   }, T);
 });

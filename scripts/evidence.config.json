@@ -50,7 +50,8 @@
       "*.test.*",
       "*.spec.*",
       "*.d.ts",
-      "src-tauri/tests/**"
+      "src-tauri/tests/**",
+      "src-tauri/src/**/*_tests.rs"
     ],
     "required_commands": [
       {
