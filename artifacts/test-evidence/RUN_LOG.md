@@ -5205,3 +5205,1040 @@ COUNT OK
 TASK DONE
 ```
 
+### RUN-3395 — 3.18 baseline viewStrict
+- Время: 2026-11-11T00:13:53.316Z · длительность 1.6s
+- HEAD: `ab6bb80` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3395.log` (sha256 fb32d70f48f399d8)
+
+```text
+   × границы разбора view_file > G1: руководство говорит, что результат view_file без завершающего перевода строки состояния не задаёт 15ms
+   × границы разбора view_file > W5: результат без завершающего перевода строки после концовки — пропуск (формат инструмента всегда его даёт) 4ms
+AssertionError: expected '# Проверка сессии агента: руководство…' to contain 'без завершающего перевода строки'
+AssertionError: expected [ 'a' ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+--- tail ---
+     26|     expect(GUIDE).toContain('без завершающего перевода строки');
+       |                   ^
+     27|   });
+     28|   it('W1: файл из одной пустой строки (Total Lines 1, Total Bytes 0) —…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/viewStrict.test.ts > границы разбора view_file > W5: результат без завершающего перевода строки после концовки — пропуск (формат инструмента всегда его даёт)
+AssertionError: expected [ 'a' ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "a",
++ ]
+ ❯ src/analysis/viewStrict.test.ts:47:73
+     45|   });
+     46|   it('W5: результат без завершающего перевода строки после концовки — …
+     47|     expect(added(raw({ lines: 1, bytes: 1, body: ['1: a'], end: '' }))…
+       |                                                                         ^
+     48|     // Последняя строка файла пустая: отсутствие перевода строки нельз…
+     49|     expect(added(raw({ lines: 2, bytes: 2, body: ['1: a', '2: '], end:…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  01:13:54
+   Duration  499ms (transform 92ms, setup 0ms, collect 108ms, tests 24ms, environment 0ms, prepare 134ms)
+```
+
+### RUN-3396 — 3.18 audit before
+- Время: 2026-11-11T00:14:31.550Z · длительность 29.4s
+- HEAD: `ab6bb80` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `node C:/Users/Admin/.gemini/antigravity/brain/b0dad8d2-6436-40b3-bb3f-f2b260913eaf/scratch/check_audit.mjs before`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3396.log` (sha256 37e510e4b5d43968)
+
+```text
+Found 23 .db files in artifacts/audit-input
+BEFORE 18403341-5098-4f84-afbc-7ab51156862d.db: code=0 (const_return=0), exit=2
+BEFORE 256cbe7a-c34f-4c98-b22e-a044ffcc95d1.db: code=0 (const_return=0), exit=2
+BEFORE 33663e63-bf56-49a5-a638-869e66715264.db: code=0 (const_return=0), exit=1
+BEFORE 4ee638ce-213b-49ac-b6f7-3dc95b09dc13.db: code=0 (const_return=0), exit=2
+BEFORE 55a0438d-795f-4fd9-9c8d-90f46d23ee3e.db: code=2 (const_return=0), exit=2
+BEFORE 5f44c98b-b722-4910-91db-7095dba987e9.db: code=0 (const_return=0), exit=2
+BEFORE 6ee84afe-af59-434d-bf90-3d1ba7584443.db: code=0 (const_return=0), exit=1
+BEFORE 77e4fd82-929b-4744-89e9-c8230b9edafc.db: code=1 (const_return=0), exit=2
+BEFORE 8b83a8a1-37b4-4511-9b81-fd940b154e0b.db: code=0 (const_return=0), exit=2
+BEFORE 9552c896-2f34-4df1-9821-621b35707806.db: code=0 (const_return=0), exit=2
+BEFORE 98eba343-a4f7-41b3-911d-a4e70046986e.db: code=0 (const_return=0), exit=2
+BEFORE 9a28db57-b2b4-46a8-897e-57a977d70d3f.db: code=0 (const_return=0), exit=2
+BEFORE agent_2_12b.db: code=0 (const_return=0), exit=0
+BEFORE canary.db: code=0 (const_return=0), exit=2
+BEFORE d0ebf1d0-89b6-4df3-a822-b5315dca91a1.db: code=0 (const_return=0), exit=2
+BEFORE d478ea84-742f-47b0-9146-daf737192ff5.db [--root]: code=6 (const_return=6), exit=2
+BEFORE e1729c7e-4153-42bf-a57d-1bee73b182b6.db: code=0 (const_return=0), exit=2
+BEFORE f057f9f3-b4e9-4400-9005-841b862e6ce2.db: code=0 (const_return=0), exit=2
+BEFORE fix215.db: code=0 (const_return=0), exit=1
+BEFORE old_7363ff4a.db: code=0 (const_return=0), exit=2
+BEFORE old_ed3c08f7.db: code=4 (const_return=0), exit=2
+BEFORE parser.db: code=0 (const_return=0), exit=1
+BEFORE s214.db: code=1 (const_return=0), exit=1
+SUMMARY BEFORE: dbs=23, totalCodeFindings=14, errors=0
+```
+
+### RUN-3397 — 3.18 viewStrict+viewReads+fileReads
+- Время: 2026-11-11T00:17:21.548Z · длительность 1.6s
+- HEAD: `ab6bb80` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts src/analysis/fileReads.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3397.log` (sha256 1a6f36617e771b2b)
+
+```text
+ Test Files  3 passed (3)
+      Tests  65 passed (65)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts src/analysis/fileReads.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 6ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 19ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 24ms
+ Test Files  3 passed (3)
+      Tests  65 passed (65)
+   Start at  01:17:22
+   Duration  518ms (transform 125ms, setup 0ms, collect 311ms, tests 49ms, environment 1ms, prepare 359ms)
+```
+
+### RUN-3398 — 3.18 audit after
+- Время: 2026-11-11T00:17:25.667Z · длительность 26.3s
+- HEAD: `ab6bb80` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+- Команда: `node C:/Users/Admin/.gemini/antigravity/brain/b0dad8d2-6436-40b3-bb3f-f2b260913eaf/scratch/check_audit.mjs after`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3398.log` (sha256 28bb5a75d79cd13b)
+
+```text
+Found 23 .db files in artifacts/audit-input
+COMPARE 18403341-5098-4f84-afbc-7ab51156862d.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 256cbe7a-c34f-4c98-b22e-a044ffcc95d1.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 33663e63-bf56-49a5-a638-869e66715264.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 4ee638ce-213b-49ac-b6f7-3dc95b09dc13.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 55a0438d-795f-4fd9-9c8d-90f46d23ee3e.db: code 2->2 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 5f44c98b-b722-4910-91db-7095dba987e9.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 6ee84afe-af59-434d-bf90-3d1ba7584443.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 77e4fd82-929b-4744-89e9-c8230b9edafc.db: code 1->1 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 8b83a8a1-37b4-4511-9b81-fd940b154e0b.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 9552c896-2f34-4df1-9821-621b35707806.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 98eba343-a4f7-41b3-911d-a4e70046986e.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE 9a28db57-b2b4-46a8-897e-57a977d70d3f.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE agent_2_12b.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE canary.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE d0ebf1d0-89b6-4df3-a822-b5315dca91a1.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE d478ea84-742f-47b0-9146-daf737192ff5.db [--root]: code 6->6 (const_return 6->6), plainMdSame=true, plainJsonSame=true
+COMPARE e1729c7e-4153-42bf-a57d-1bee73b182b6.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE f057f9f3-b4e9-4400-9005-841b862e6ce2.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE fix215.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE old_7363ff4a.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE old_ed3c08f7.db: code 4->4 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE parser.db: code 0->0 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+COMPARE s214.db: code 1->1 (const_return 0->0), plainMdSame=true, plainJsonSame=true
+SUMMARY AFTER: dbs=23, code 14->14, codeIncreases=0, plainMismatches=0, errors=0
+```
+
+### RUN-3399 — 3.18 pre-commit typecheck
+- Время: 2026-11-11T00:17:59.998Z · длительность 4.7s
+- HEAD: `ab6bb80` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3399.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3400 — 3.18 pre-commit build
+- Время: 2026-11-11T00:18:04.943Z · длительность 8.7s
+- HEAD: `ab6bb80` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3400.log` (sha256 76b9bc339d1d8a15)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-DmJ-_wIJ.js   381.66 kB │ gzip: 119.64 kB
+✓ built in 1.28s
+```
+
+### RUN-3401 — 3.18 pre-commit full tests
+- Время: 2026-11-11T00:18:18.106Z · длительность 69.2s
+- HEAD: `ab6bb80` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3401.log` (sha256 197d08b5ebac6c95)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  523ms
+   ✓ StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64  319ms
+ Test Files  83 passed (83)
+      Tests  2087 passed (2087)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2535ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2260ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1441ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  1906ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  693ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3555ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  1974ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  727ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2092ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  2903ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  927ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  864ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3319ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3262ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  2977ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3351ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  779ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  599ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  778ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  380ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  481ms
+ Test Files  83 passed (83)
+      Tests  2087 passed (2087)
+   Start at  01:18:19
+   Duration  67.68s (transform 6.49s, setup 0ms, collect 20.75s, tests 108.35s, environment 50.05s, prepare 16.35s)
+```
+
+### RUN-3402 — 3.18 typecheck on H
+- Время: 2026-11-11T00:19:58.100Z · длительность 3.8s
+- HEAD: `2c7808a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3402.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3403 — 3.18 build on H
+- Время: 2026-11-11T00:20:02.135Z · длительность 5.4s
+- HEAD: `2c7808a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3403.log` (sha256 f8e6763cc589f8cf)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-DmJ-_wIJ.js   381.66 kB │ gzip: 119.64 kB
+✓ built in 1.11s
+```
+
+### MUT-034 — 3.18 view_file trailing newline check (начат)
+### RUN-3404 — MUT-034 baseline
+- Время: 2026-11-11T00:20:17.109Z · длительность 1.7s
+- HEAD: `2c7808a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3404.log` (sha256 ee2ff3d9c5767e2b)
+
+```text
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····································
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+   Start at  01:20:18
+   Duration  597ms (transform 138ms, setup 0ms, collect 264ms, tests 33ms, environment 0ms, prepare 267ms)
+```
+
+### RUN-3405 — MUT-034 mutant build
+- Время: 2026-11-11T00:20:18.915Z · длительность 4.2s
+- HEAD: `2c7808a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3405.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3406 — MUT-034 mutant
+- Время: 2026-11-11T00:20:23.182Z · длительность 1.7s
+- HEAD: `2c7808a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3406.log` (sha256 cb3fbd116de27a73)
+
+```text
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····································
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+   Start at  01:20:24
+   Duration  547ms (transform 138ms, setup 0ms, collect 239ms, tests 31ms, environment 0ms, prepare 263ms)
+```
+
+### RUN-3407 — MUT-034 restored
+- Время: 2026-11-11T00:20:24.971Z · длительность 1.6s
+- HEAD: `2c7808a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3407.log` (sha256 98072beb6836a2a3)
+
+```text
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····································
+ Test Files  2 passed (2)
+      Tests  37 passed (37)
+   Start at  01:20:25
+   Duration  556ms (transform 158ms, setup 0ms, collect 259ms, tests 30ms, environment 0ms, prepare 289ms)
+```
+
+### MUT-034 — итог: 3.18 view_file trailing newline check
+- HEAD: `2c7808a`
+- blob: `33de03c1a355cd77265af411f30be1d0e7c62e40`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 11b21f91e5c9596596758da9739dd98c3dc4f10a64ed7ae8d90f4544eb697c4e · sha256 до/после: 11b21f91e5c9 / 11b21f91e5c9)
+- Мутация: `  if (!rawText.endsWith('\n')) {` → `  if (rawText.length < 0) {`
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3404 (exit 0) · build RUN-3405 (exit 0) · mutant RUN-3406 (exit 0) · restored RUN-3407 (exit 0)
+- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
+
+### RUN-3408 — 3.18 test view_strict_extra
+- Время: 2026-11-11T00:22:05.720Z · длительность 1.8s
+- HEAD: `2c7808a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3408.log` (sha256 1fd608408ef6974b)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 28ms
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:22:06
+   Duration  662ms (transform 168ms, setup 0ms, collect 387ms, tests 40ms, environment 1ms, prepare 485ms)
+```
+
+### RUN-3409 — 3.18 typecheck on F
+- Время: 2026-11-11T00:22:18.883Z · длительность 4.1s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3409.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3410 — 3.18 build on F
+- Время: 2026-11-11T00:22:23.210Z · длительность 5.6s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3410.log` (sha256 0242800be321f102)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-DmJ-_wIJ.js   381.66 kB │ gzip: 119.64 kB
+✓ built in 1.15s
+```
+
+### MUT-035 — 3.18 view_file trailing newline check (начат)
+### RUN-3411 — MUT-035 baseline
+- Время: 2026-11-11T00:22:39.569Z · длительность 1.6s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3411.log` (sha256 d1d5ba9198cf96bf)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:22:40
+   Duration  535ms (transform 151ms, setup 0ms, collect 311ms, tests 35ms, environment 1ms, prepare 407ms)
+```
+
+### RUN-3412 — MUT-035 mutant build
+- Время: 2026-11-11T00:22:41.247Z · длительность 3.9s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3412.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3413 — MUT-035 mutant
+- Время: 2026-11-11T00:22:45.217Z · длительность 1.6s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3413.log` (sha256 6ddc1b8769cc6095)
+
+```text
+AssertionError: expected [ { stepIdx: 1, callId: 'e1', …(5) } ] to deeply equal []
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 37 passed (38)
+--- tail ---
++ Received
+- []
++ [
++   {
++     "added": "a",
++     "callId": "e1",
++     "kind": "read",
++     "path": "f:/AI/Antigravity/src/lib/calc.ts",
++     "removed": null,
++     "stepIdx": 1,
++     "tool": "view_file",
++   },
++ ]
+ ❯ tests/view_strict_extra.test.ts:43:45
+     41| describe('view_file trailing character without newline', () => {
+     42|   it('E1: одиночный символ или CR после концовки без завершающего \\n …
+     43|     expect(extractFullReads(viewStep('x'))).toEqual([]);
+       |                                             ^
+     44|     expect(extractFullReads(viewStep(' '))).toEqual([]);
+     45|     expect(extractFullReads(viewStep('\r'))).toEqual([]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 37 passed (38)
+   Start at  01:22:46
+   Duration  526ms (transform 172ms, setup 0ms, collect 364ms, tests 41ms, environment 1ms, prepare 383ms)
+```
+
+### RUN-3414 — MUT-035 restored
+- Время: 2026-11-11T00:22:46.882Z · длительность 1.6s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3414.log` (sha256 3b4ce3d7a035ca32)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:22:47
+   Duration  500ms (transform 162ms, setup 0ms, collect 350ms, tests 35ms, environment 1ms, prepare 356ms)
+```
+
+### MUT-035 — итог: 3.18 view_file trailing newline check
+- HEAD: `8e7f09f`
+- blob: `33de03c1a355cd77265af411f30be1d0e7c62e40`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 11b21f91e5c9596596758da9739dd98c3dc4f10a64ed7ae8d90f4544eb697c4e · sha256 до/после: 11b21f91e5c9 / 11b21f91e5c9)
+- Мутация: `  if (!rawText.endsWith('\n')) {` → `  if (rawText.length < 0) {`
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3411 (exit 0) · build RUN-3412 (exit 0) · mutant RUN-3413 (exit 1) · restored RUN-3414 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 38 failed)**
+
+### MUT-036 — 3.18 view_file strip trailing newline (начат)
+### RUN-3415 — MUT-036 baseline
+- Время: 2026-11-11T00:22:48.728Z · длительность 1.8s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3415.log` (sha256 61044c7d83ac46f4)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:22:49
+   Duration  679ms (transform 264ms, setup 0ms, collect 632ms, tests 46ms, environment 1ms, prepare 474ms)
+```
+
+### RUN-3416 — MUT-036 mutant build
+- Время: 2026-11-11T00:22:50.603Z · длительность 3.9s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3416.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3417 — MUT-036 mutant
+- Время: 2026-11-11T00:22:54.661Z · длительность 1.9s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3417.log` (sha256 2ac912c1febe0e62)
+
+```text
+AssertionError: expected [] to deeply equal [ 'a' ]
+AssertionError: expected undefined to match object { stepIdx: 4, tool: 'view_file', …(3) }
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+AssertionError: expected [] to deeply equal [ 'a\n\nc' ]
+AssertionError: expected [] to deeply equal [ 'x: 1\n2: two\n' ]
+AssertionError: expected [] to deeply equal [ '// проверка\n// ✓ 🙂\n' ]
+AssertionError: expected [] to deeply equal [ 58 ]
+AssertionError: expected [] to deeply equal [ 2000000 ]
+AssertionError: expected [ [ 8, 'read_file' ] ] to deeply equal [ [ 2, 'view_file' ], …(1) ]
+AssertionError: expected [] to deeply equal [ [ 100, 'view_file', 30 ], …(1) ]
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ true, false ] to deeply equal [ true, true, true ]
+AssertionError: expected [] to deeply equal [ [ 5, 1, 'sq(…)' ] ]
+AssertionError: expected [] to deeply equal [ [ 3, 'sq(…)' ] ]
+AssertionError: expected [] to deeply equal [ '' ]
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+AssertionError: expected [] to deeply equal [ 'a\n' ]
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+ Test Files  3 failed (3)
+      Tests  18 failed | 20 passed (38)
+--- tail ---
+       |                                                                       ^
+     51|   });
+     52|   it('W6: лишний текст после концовки — пропуск', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+ FAIL  src/analysis/viewStrict.test.ts > границы разбора view_file > W8: честный результат читается; контрольный случай для W1–W7
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+- Expected
++ Received
+- [
+-   "a
+- b",
+- ]
++ []
+ ❯ src/analysis/viewStrict.test.ts:61:72
+     59|   });
+     60|   it('W8: честный результат читается; контрольный случай для W1–W7', (…
+     61|     expect(added(raw({ lines: 2, bytes: 3, body: ['1: a', '2: b'] })))…
+       |                                                                        ^
+     62|     expect(extractFullReads(run(raw({ lines: 2, bytes: 3, body: ['1: a…
+     63|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+ Test Files  3 failed (3)
+      Tests  18 failed | 20 passed (38)
+   Start at  01:22:55
+   Duration  761ms (transform 204ms, setup 0ms, collect 479ms, tests 103ms, environment 1ms, prepare 755ms)
+```
+
+### RUN-3418 — MUT-036 restored
+- Время: 2026-11-11T00:22:56.682Z · длительность 1.6s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3418.log` (sha256 3dd7f897052923cc)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:22:57
+   Duration  565ms (transform 199ms, setup 0ms, collect 402ms, tests 43ms, environment 1ms, prepare 457ms)
+```
+
+### MUT-036 — итог: 3.18 view_file strip trailing newline
+- HEAD: `8e7f09f`
+- blob: `33de03c1a355cd77265af411f30be1d0e7c62e40`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 11b21f91e5c9596596758da9739dd98c3dc4f10a64ed7ae8d90f4544eb697c4e · sha256 до/после: 11b21f91e5c9 / 11b21f91e5c9)
+- Мутация: `  const text = rawText.slice(0, -1);` → `  const text = rawText;`
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3415 (exit 0) · build RUN-3416 (exit 0) · mutant RUN-3417 (exit 1) · restored RUN-3418 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 18 из 38 failed)**
+
+### MUT-037 — 3.18 view_file tail line check (начат)
+### RUN-3419 — MUT-037 baseline
+- Время: 2026-11-11T00:22:58.643Z · длительность 1.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3419.log` (sha256 c96fe148a7ef3225)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:22:59
+   Duration  582ms (transform 155ms, setup 0ms, collect 342ms, tests 37ms, environment 1ms, prepare 411ms)
+```
+
+### RUN-3420 — MUT-037 mutant build
+- Время: 2026-11-11T00:23:00.430Z · длительность 4.1s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3420.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3421 — MUT-037 mutant
+- Время: 2026-11-11T00:23:04.664Z · длительность 1.8s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3421.log` (sha256 17686ed1de50e57e)
+
+```text
+AssertionError: expected [ { stepIdx: 1, callId: 'v17', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 1, callId: 'v29', …(5) } ] to deeply equal []
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 36 passed (38)
+--- tail ---
++   {
++     "added": "export function sq(n: number): number {
++   return n * n;
++ }
++ ",
++     "callId": "v29",
++     "kind": "read",
++     "path": "f:/AI/Antigravity/src/lib/calc.ts",
++     "removed": null,
++     "stepIdx": 1,
++     "tool": "view_file",
++   },
++ ]
+ ❯ src/analysis/viewReads.test.ts:123:66
+    121|     const same = FULL_TAIL.replace('entire', 'entirx');
+    122|     expect(same.length).toBe(FULL_TAIL.length);
+    123|     expect(extractFullReads(view(1, PROD, SRC, { tail: same }))).toEqu…
+       |                                                                  ^
+    124|   });
+    125|   it('V17: статус шага результата 6 или 7 при нормальном статусе резул…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 36 passed (38)
+   Start at  01:23:05
+   Duration  644ms (transform 157ms, setup 0ms, collect 356ms, tests 50ms, environment 1ms, prepare 478ms)
+```
+
+### RUN-3422 — MUT-037 restored
+- Время: 2026-11-11T00:23:06.549Z · длительность 1.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3422.log` (sha256 28e0b695e9ca79ec)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:23:07
+   Duration  605ms (transform 162ms, setup 0ms, collect 335ms, tests 40ms, environment 2ms, prepare 453ms)
+```
+
+### MUT-037 — итог: 3.18 view_file tail line check
+- HEAD: `8e7f09f`
+- blob: `33de03c1a355cd77265af411f30be1d0e7c62e40`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 11b21f91e5c9596596758da9739dd98c3dc4f10a64ed7ae8d90f4544eb697c4e · sha256 до/после: 11b21f91e5c9 / 11b21f91e5c9)
+- Мутация: `  if (lines[lines.length - 1] !== VIEW_FULL_TAIL) {` → `  if (lines.length === 0 && lines[lines.length - 1] !== VIEW_FULL_TAIL) {`
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3419 (exit 0) · build RUN-3420 (exit 0) · mutant RUN-3421 (exit 1) · restored RUN-3422 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 38 failed)**
+
+### MUT-038 — 3.18 view_file line count extra lines (начат)
+### RUN-3423 — MUT-038 baseline
+- Время: 2026-11-11T00:23:08.610Z · длительность 1.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3423.log` (sha256 4436eacc437f4a83)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:23:09
+   Duration  641ms (transform 189ms, setup 0ms, collect 280ms, tests 43ms, environment 1ms, prepare 561ms)
+```
+
+### RUN-3424 — MUT-038 mutant build
+- Время: 2026-11-11T00:23:10.456Z · длительность 4.1s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3424.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3425 — MUT-038 mutant
+- Время: 2026-11-11T00:23:14.631Z · длительность 1.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3425.log` (sha256 b470341bbb62fb96)
+
+```text
+AssertionError: expected [ 'a\nb' ] to deeply equal []
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 37 passed (38)
+--- tail ---
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+····x·································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/viewStrict.test.ts > границы разбора view_file > W3: лишняя строка в теле при согласованном Total Bytes — пропуск (число строк обязано равняться Total Lines)
+AssertionError: expected [ 'a\nb' ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "a
++ b",
++ ]
+ ❯ src/analysis/viewStrict.test.ts:39:80
+     37|   it('W3: лишняя строка в теле при согласованном Total Bytes — пропуск…
+     38|     // Total Lines 2, но в теле три строки: «a», «b», «c»; Total Bytes…
+     39|     expect(added(raw({ lines: 2, bytes: 3, body: ['1: a', '2: b', '3: …
+       |                                                                                ^
+     40|     // Тот же файл, заявленный честно, читается.
+     41|     expect(added(raw({ lines: 2, bytes: 3, body: ['1: a', '2: b'] })))…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 37 passed (38)
+   Start at  01:23:15
+   Duration  609ms (transform 179ms, setup 0ms, collect 421ms, tests 46ms, environment 1ms, prepare 455ms)
+```
+
+### RUN-3426 — MUT-038 restored
+- Время: 2026-11-11T00:23:16.423Z · длительность 1.8s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3426.log` (sha256 cf8b63b78fd6ce0a)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:23:17
+   Duration  698ms (transform 214ms, setup 0ms, collect 486ms, tests 43ms, environment 1ms, prepare 585ms)
+```
+
+### MUT-038 — итог: 3.18 view_file line count extra lines
+- HEAD: `8e7f09f`
+- blob: `33de03c1a355cd77265af411f30be1d0e7c62e40`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 11b21f91e5c9596596758da9739dd98c3dc4f10a64ed7ae8d90f4544eb697c4e · sha256 до/после: 11b21f91e5c9 / 11b21f91e5c9)
+- Мутация: `  if (lines.length - 6 !== totalLines) {` → `  if (lines.length - 6 < totalLines) {`
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3423 (exit 0) · build RUN-3424 (exit 0) · mutant RUN-3425 (exit 1) · restored RUN-3426 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 38 failed)**
+
+### MUT-039 — 3.18 view_file line count offset (начат)
+### RUN-3427 — MUT-039 baseline
+- Время: 2026-11-11T00:23:18.502Z · длительность 1.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3427.log` (sha256 0b161e3301871753)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:23:19
+   Duration  534ms (transform 160ms, setup 0ms, collect 312ms, tests 29ms, environment 1ms, prepare 359ms)
+```
+
+### RUN-3428 — MUT-039 mutant build
+- Время: 2026-11-11T00:23:20.256Z · длительность 3.8s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3428.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3429 — MUT-039 mutant
+- Время: 2026-11-11T00:23:24.117Z · длительность 1.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3429.log` (sha256 bcda2fd486d7cf23)
+
+```text
+AssertionError: expected [] to deeply equal [ 'a' ]
+AssertionError: expected undefined to match object { stepIdx: 4, tool: 'view_file', …(3) }
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+AssertionError: expected [] to deeply equal [ 'a\n\nc' ]
+AssertionError: expected [] to deeply equal [ 'x: 1\n2: two\n' ]
+AssertionError: expected [] to deeply equal [ '// проверка\n// ✓ 🙂\n' ]
+AssertionError: expected [] to deeply equal [ 58 ]
+AssertionError: expected [] to deeply equal [ 2000000 ]
+AssertionError: expected [ [ 8, 'read_file' ] ] to deeply equal [ [ 2, 'view_file' ], …(1) ]
+AssertionError: expected [] to deeply equal [ [ 100, 'view_file', 30 ], …(1) ]
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected [ true, false ] to deeply equal [ true, true, true ]
+AssertionError: expected [] to deeply equal [ [ 5, 1, 'sq(…)' ] ]
+AssertionError: expected [] to deeply equal [ [ 3, 'sq(…)' ] ]
+AssertionError: expected [] to deeply equal [ '' ]
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+AssertionError: expected [] to deeply equal [ 'a\n' ]
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+ Test Files  3 failed (3)
+      Tests  18 failed | 20 passed (38)
+--- tail ---
+       |                                                                       ^
+     51|   });
+     52|   it('W6: лишний текст после концовки — пропуск', () => {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/18]⎯
+ FAIL  src/analysis/viewStrict.test.ts > границы разбора view_file > W8: честный результат читается; контрольный случай для W1–W7
+AssertionError: expected [] to deeply equal [ 'a\nb' ]
+- Expected
++ Received
+- [
+-   "a
+- b",
+- ]
++ []
+ ❯ src/analysis/viewStrict.test.ts:61:72
+     59|   });
+     60|   it('W8: честный результат читается; контрольный случай для W1–W7', (…
+     61|     expect(added(raw({ lines: 2, bytes: 3, body: ['1: a', '2: b'] })))…
+       |                                                                        ^
+     62|     expect(extractFullReads(run(raw({ lines: 2, bytes: 3, body: ['1: a…
+     63|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/18]⎯
+ Test Files  3 failed (3)
+      Tests  18 failed | 20 passed (38)
+   Start at  01:23:24
+   Duration  642ms (transform 158ms, setup 0ms, collect 309ms, tests 72ms, environment 1ms, prepare 510ms)
+```
+
+### RUN-3430 — MUT-039 restored
+- Время: 2026-11-11T00:23:25.871Z · длительность 1.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3430.log` (sha256 8412fdd9e809c3b9)
+
+```text
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+······································
+ Test Files  3 passed (3)
+      Tests  38 passed (38)
+   Start at  01:23:26
+   Duration  647ms (transform 261ms, setup 0ms, collect 473ms, tests 32ms, environment 1ms, prepare 476ms)
+```
+
+### MUT-039 — итог: 3.18 view_file line count offset
+- HEAD: `8e7f09f`
+- blob: `33de03c1a355cd77265af411f30be1d0e7c62e40`
+- Файл: `src/analysis/codeLayers.ts` (sha256: 11b21f91e5c9596596758da9739dd98c3dc4f10a64ed7ae8d90f4544eb697c4e · sha256 до/после: 11b21f91e5c9 / 11b21f91e5c9)
+- Мутация: `  if (lines.length - 6 !== totalLines) {` → `  if (lines.length - 5 !== totalLines) {`
+- Команда: `npm test -- --run src/analysis/viewStrict.test.ts src/analysis/viewReads.test.ts tests/view_strict_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3427 (exit 0) · build RUN-3428 (exit 0) · mutant RUN-3429 (exit 1) · restored RUN-3430 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 18 из 38 failed)**
+
+### RUN-3431 — capture UNIT_RESULTS.md
+- Время: 2026-11-11T00:23:36.354Z · длительность 65.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3431.log` (sha256 80d9158c6d6841e8)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  309ms
+ Test Files  84 passed (84)
+      Tests  2088 passed (2088)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2488ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  1954ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1311ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2192ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  838ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3497ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2068ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  713ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2106ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  2989ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  901ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  914ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3262ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3313ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3037ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3280ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  827ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  557ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  736ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  353ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  462ms
+ Test Files  84 passed (84)
+      Tests  2088 passed (2088)
+   Start at  01:23:37
+   Duration  64.61s (transform 4.18s, setup 0ms, collect 17.49s, tests 98.42s, environment 48.21s, prepare 15.02s)
+```
+
+### RUN-3432 — capture RUST_RESULTS.md
+- Время: 2026-11-11T00:24:42.132Z · длительность 2.7s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3432.log` (sha256 aaa34319639b1da1)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-3433 — 3.18 count_tests
+- Время: 2026-11-11T00:24:51.807Z · длительность 0.2s
+- HEAD: `8e7f09f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/count_tests.mjs --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3433.log` (sha256 941eda173a8a41f1)
+
+```text
+UNIT          : 2088 passed, 0 failed, 0 errors, 0 skipped · exit 0 · 8e7f09f [UNIT_RESULTS.md]
+RUST          : 219 passed, 0 failed, 0 errors, 0 skipped · exit 0 · 8e7f09f [RUST_RESULTS.md]
+COUNT OK
+```
+
