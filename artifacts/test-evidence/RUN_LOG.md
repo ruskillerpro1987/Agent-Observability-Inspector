@@ -9831,3 +9831,25 @@ RUST          : 219 passed, 0 failed, 0 errors, 0 skipped · exit 0 · c0019fe [
 COUNT OK
 ```
 
+### RUN-3575 — 3.20 verify_task
+- Время: 2026-11-11T10:35:23.974Z · длительность 0.3s
+- HEAD: `4288440` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 5414261 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3575.log` (sha256 f9333e79b76a3ccb)
+
+```text
+Задача 5414261..4288440 · последний коммит с кодом c0019fe · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3572 на c0019fe: 2136 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3572 на c0019fe: 2136 passed, 0 failed
+✔ Мутации [src/analysis/integrity.ts]: MUT-062, MUT-063, MUT-064, MUT-065, MUT-066, MUT-067, MUT-068 KILLED на c0019fe
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на c0019fe или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 360
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
