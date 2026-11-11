@@ -2603,3 +2603,30 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3660 — 4.1 verify_task
+- Время: 2026-11-11T18:59:25.633Z · длительность 0.3s
+- HEAD: `a15c1a1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 58ea92d --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3660.log` (sha256 e451bf0bfd7e9725)
+
+```text
+Задача 58ea92d..a15c1a1 · последний коммит с кодом 3770bb1 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3630 на 3770bb1: 2140 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-3628 на 3770bb1: 251 passed, 0 failed
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-3626 на 3770bb1: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-3627 на 3770bb1: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-3658 на 3770bb1: 2140 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-3659 на 3770bb1: 251 passed, 0 failed
+✔ Мутации [src-tauri/src/analysis/timetravel.rs]: MUT-007, MUT-008, MUT-009, MUT-010, MUT-011, MUT-012 KILLED на 3770bb1
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 78
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ мутации для src-tauri/src/analysis/mod.rs не требуются по трейлеру Mutation-Exempt: только объявления модулей, логики нет — аудитор проверяет обоснование
+~ мутации для src-tauri/src/analysis/timetravel_tests.rs не требуются по трейлеру Mutation-Exempt: файл тестов верификатора, не исходник — аудитор проверяет обоснование
+~ мутации для src-tauri/src/lib.rs не требуются по трейлеру Mutation-Exempt: только объявление модуля pub mod analysis, логики нет — аудитор проверяет обоснование
+~ мутации для src-tauri/src/analysis/timetravel_extra_tests.rs не требуются по трейлеру Mutation-Exempt: файл тестов верификатора, не исходник — аудитор проверяет обоснование
+TASK DONE
+```
+
