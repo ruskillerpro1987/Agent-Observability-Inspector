@@ -732,7 +732,7 @@
     2. `docs/timetravel_tests_plan.md`: обновлено описание `AllowMultiple: true`/`false` (строки 36, 54, 63) и добавлен перечень 6 дополнительных тестов верификатора.
   - Тесты: 22 теста верификатора в `src-tauri/src/analysis/timetravel_tests.rs` (SHA-256 `0B81F01CD0D9F8D5F94340FDE3994D4E4AAB7112313AE93C4A63A39BE6732ADD`); полный сьют Rust `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast` 241 passed, 0 failed (`RUN-3593`, `RUN-3620`); Vitest 2136 passed, 0 failed (`RUN-3619`); `cargo fmt --check` (`RUN-3591`, exit 0); `cargo clippy --all-targets -- -D warnings` (`RUN-3592`, exit 0). Сверка аудита без флагов по 26 `.db` в `artifacts/audit-input/` (через копии в `%TEMP%`): `RUN-3582` → `RUN-3594`, все 26 отчётов побайтно совпали (`mismatches: 0`).
   - Мутационный аудит на коммите `4206fb1`: 6 мутаций `MUT-001`–`MUT-006` в `src-tauri/src/analysis/timetravel.rs` — все 6 `KILLED`, 0 `SURVIVED`.
-  - Приёмка: выполняется через `verify_task.mjs --base 58ea92d --solo`.
+  - Приёмка: `node scripts/evidence.mjs --label "4.1 verify_task" -- "node scripts/verify_task.mjs --base 58ea92d --solo"` (`RUN-3621`, `TASK NOT DONE (4)` из-за бага парсинга нескольких `Mutation-Exempt:` в `verify_task.mjs` с `separator=%x1E` поверх `split('\x1e')` при пустом коммите `946f024`).
 #### В процессе:
 - *Нет.*
 #### Отложено (Технический долг):

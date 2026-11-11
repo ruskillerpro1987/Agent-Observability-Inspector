@@ -1299,3 +1299,28 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3621 — 4.1 verify_task
+- Время: 2026-11-11T18:07:38.434Z · длительность 0.3s
+- HEAD: `13bb665` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 58ea92d --solo`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3621.log` (sha256 d4e8410474fc44e9)
+
+```text
+Задача 58ea92d..13bb665 · последний коммит с кодом 4206fb1 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [RUST]: RUN-3593 на 4206fb1: 241 passed, 0 failed
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-3591 на 4206fb1: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-3592 на 4206fb1: exit 0
+✔ Capture [RUST_RESULTS.md]: RUN-3620 на 4206fb1: 241 passed, 0 failed
+✘ Мутации [src-tauri/src/analysis/mod.rs]: нет KILLED на 4206fb1
+✔ Мутации [src-tauri/src/analysis/timetravel.rs]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005, MUT-006 KILLED на 4206fb1
+✘ Мутации [src-tauri/src/analysis/timetravel_tests.rs]: нет KILLED на 4206fb1
+✘ Мутации [src-tauri/src/lib.rs]: нет KILLED на 4206fb1
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: src-tauri/src/lib.rs — причина «освобождение файла не от Auditor (946f024)»
+✔ Целостность runs/*.log: проверено записей: 39
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор UNIT не применим: файлы src/**, tests/**, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+TASK NOT DONE (4)
+```
+
