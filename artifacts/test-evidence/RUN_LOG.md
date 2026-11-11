@@ -344,3 +344,25 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3673 — verify rules and mutation_exclude
+- Время: 2026-11-11T20:02:18.647Z · длительность 0.3s
+- HEAD: `d615bc7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 37862f0 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3673.log` (sha256 711d948ef4bc28f6)
+
+```text
+Задача 37862f0..d615bc7 · последний коммит с кодом 018487b · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3666 на 018487b: 2143 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-3671 на 018487b: 2143 passed, 0 failed
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 11
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ изменённых файлов кода для мутаций нет
+TASK DONE
+```
+
