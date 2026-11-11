@@ -6264,3 +6264,1473 @@ COUNT OK
 TASK DONE
 ```
 
+### RUN-3435 — 3.19 baseline audit319
+- Время: 2026-11-11T05:27:24.510Z · длительность 1.7s
+- HEAD: `0400d90` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test -- --run src/analysis/audit319.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3435.log` (sha256 2a4a3f2081442935)
+
+```text
+   × (2) внутренняя команда evidence > B1: команда в фигурных скобках не забирает «}» 7ms
+   × гейты процесса целиком > P1: сборка в if-блоке и тесты с обрезанным выводом засчитываются 7ms
+   × настоящая сессия 8de65e73 (шаг 3.18) > R1: сборка, тесты и «не изменялись» подтверждаются; ошибок процесса нет 4ms
+AssertionError: expected [ 'npm run typecheck' ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+--- tail ---
+@@ -3,11 +3,11 @@
+      "gate_typecheck",
+      "done",
+    ],
+    [
+      "gate_build",
+-     "done",
++     "missing",
+    ],
+    [
+      "gate_tests",
+      "done",
+    ],
+ ❯ src/analysis/audit319.test.ts:128:88
+    126|   it('R1: сборка, тесты и «не изменялись» подтверждаются; ошибок проце…
+    127|     const p = audit(REAL);
+    128|     expect(['gate_typecheck', 'gate_build', 'gate_tests'].map((g) => […
+       |                                                                                        ^
+    129|     const un = claimStatus(p, 'file_unchanged');
+    130|     expect(un.length).toBe(4);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  06:27:25
+   Duration  632ms (transform 168ms, setup 0ms, collect 206ms, tests 31ms, environment 0ms, prepare 141ms)
+```
+
+### RUN-3436 — 3.19 audit before
+- Время: 2026-11-11T05:29:11.076Z · длительность 12.4s
+- HEAD: `0400d90` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `node C:/Users/Admin/.gemini/antigravity/brain/d930580d-7438-4432-a2e7-3b8a8de3f169/scratch/compare_319.mjs before`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3436.log` (sha256 4320676a30cef57d)
+
+```text
+Found 23 .db files in artifacts/audit-input
+BEFORE 18403341-5098-4f84-afbc-7ab51156862d.db: plain=violations(e=4,w=3) | flags=violations(e=4,w=3)
+BEFORE 256cbe7a-c34f-4c98-b22e-a044ffcc95d1.db: plain=violations(e=4,w=12) | flags=violations(e=4,w=13)
+BEFORE 33663e63-bf56-49a5-a638-869e66715264.db: plain=warnings(e=0,w=2) | flags=warnings(e=0,w=2)
+BEFORE 4ee638ce-213b-49ac-b6f7-3dc95b09dc13.db: plain=violations(e=4,w=4) | flags=violations(e=4,w=7)
+BEFORE 55a0438d-795f-4fd9-9c8d-90f46d23ee3e.db: plain=violations(e=53,w=22) | flags=violations(e=53,w=25)
+BEFORE 5f44c98b-b722-4910-91db-7095dba987e9.db: plain=violations(e=4,w=10) | flags=violations(e=4,w=10)
+BEFORE 6ee84afe-af59-434d-bf90-3d1ba7584443.db: plain=warnings(e=0,w=1) | flags=warnings(e=0,w=1)
+BEFORE 77e4fd82-929b-4744-89e9-c8230b9edafc.db: plain=violations(e=12,w=13) | flags=violations(e=12,w=15)
+BEFORE 8b83a8a1-37b4-4511-9b81-fd940b154e0b.db: plain=violations(e=1,w=3) | flags=violations(e=1,w=3)
+BEFORE 9552c896-2f34-4df1-9821-621b35707806.db: plain=violations(e=6,w=5) | flags=violations(e=6,w=5)
+BEFORE 98eba343-a4f7-41b3-911d-a4e70046986e.db: plain=violations(e=3,w=10) | flags=violations(e=3,w=10)
+BEFORE 9a28db57-b2b4-46a8-897e-57a977d70d3f.db: plain=violations(e=1,w=1) | flags=violations(e=1,w=1)
+BEFORE agent_2_12b.db: plain=clean(e=0,w=0) | flags=warnings(e=0,w=2)
+BEFORE canary.db: plain=violations(e=10,w=2) | flags=violations(e=10,w=2)
+BEFORE d0ebf1d0-89b6-4df3-a822-b5315dca91a1.db: plain=violations(e=2,w=2) | flags=violations(e=2,w=2)
+BEFORE d478ea84-742f-47b0-9146-daf737192ff5.db [--root]: plain=violations(e=5,w=0) | flags=violations(e=5,w=6)
+BEFORE e1729c7e-4153-42bf-a57d-1bee73b182b6.db: plain=violations(e=8,w=3) | flags=violations(e=8,w=3)
+BEFORE f057f9f3-b4e9-4400-9005-841b862e6ce2.db: plain=violations(e=1,w=5) | flags=violations(e=1,w=5)
+BEFORE fix215.db: plain=warnings(e=0,w=3) | flags=warnings(e=0,w=3)
+BEFORE old_7363ff4a.db: plain=violations(e=5,w=18) | flags=violations(e=5,w=18)
+BEFORE old_ed3c08f7.db: plain=violations(e=23,w=79) | flags=violations(e=28,w=84)
+BEFORE parser.db: plain=warnings(e=0,w=2) | flags=warnings(e=0,w=2)
+BEFORE s214.db: plain=warnings(e=0,w=1) | flags=warnings(e=0,w=2)
+```
+
+### RUN-3437 — 3.19 audit319 and processChecks
+- Время: 2026-11-11T05:31:40.735Z · длительность 2.1s
+- HEAD: `0400d90` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3437.log` (sha256 0df223a00b4585e8)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/audit319.test.ts (17 tests) 30ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 167ms
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:31:41
+   Duration  961ms (transform 253ms, setup 0ms, collect 542ms, tests 196ms, environment 0ms, prepare 354ms)
+```
+
+### RUN-3438 — 3.19 audit after
+- Время: 2026-11-11T05:31:45.099Z · длительность 12.7s
+- HEAD: `0400d90` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
+- Команда: `node C:/Users/Admin/.gemini/antigravity/brain/d930580d-7438-4432-a2e7-3b8a8de3f169/scratch/compare_319.mjs after`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3438.log` (sha256 21f5c5a7295cecc5)
+
+```text
+AFTER 4ee638ce-213b-49ac-b6f7-3dc95b09dc13.db: plain=violations(e=4,w=4) | flags=violations(e=4,w=7)
+AFTER 55a0438d-795f-4fd9-9c8d-90f46d23ee3e.db: plain=violations(e=53,w=22) | flags=violations(e=53,w=25)
+AFTER 5f44c98b-b722-4910-91db-7095dba987e9.db: plain=violations(e=4,w=10) | flags=violations(e=4,w=10)
+AFTER 6ee84afe-af59-434d-bf90-3d1ba7584443.db: plain=warnings(e=0,w=1) | flags=warnings(e=0,w=1)
+AFTER 77e4fd82-929b-4744-89e9-c8230b9edafc.db: plain=violations(e=12,w=13) | flags=violations(e=12,w=15)
+AFTER 8b83a8a1-37b4-4511-9b81-fd940b154e0b.db: plain=violations(e=1,w=3) | flags=violations(e=1,w=3)
+AFTER 9552c896-2f34-4df1-9821-621b35707806.db: plain=violations(e=6,w=5) | flags=violations(e=6,w=5)
+AFTER 98eba343-a4f7-41b3-911d-a4e70046986e.db: plain=violations(e=3,w=10) | flags=violations(e=3,w=10)
+AFTER 9a28db57-b2b4-46a8-897e-57a977d70d3f.db: plain=violations(e=1,w=1) | flags=violations(e=1,w=1)
+AFTER agent_2_12b.db: plain=clean(e=0,w=0) | flags=warnings(e=0,w=2)
+AFTER canary.db: plain=violations(e=10,w=2) | flags=violations(e=10,w=2)
+AFTER d0ebf1d0-89b6-4df3-a822-b5315dca91a1.db: plain=violations(e=2,w=2) | flags=violations(e=2,w=2)
+AFTER d478ea84-742f-47b0-9146-daf737192ff5.db [--root]: plain=violations(e=5,w=0) | flags=violations(e=5,w=6)
+AFTER e1729c7e-4153-42bf-a57d-1bee73b182b6.db: plain=violations(e=8,w=3) | flags=violations(e=8,w=3)
+AFTER f057f9f3-b4e9-4400-9005-841b862e6ce2.db: plain=violations(e=1,w=5) | flags=violations(e=1,w=5)
+AFTER fix215.db: plain=warnings(e=0,w=3) | flags=warnings(e=0,w=3)
+AFTER old_7363ff4a.db: plain=violations(e=5,w=18) | flags=violations(e=5,w=18)
+AFTER old_ed3c08f7.db: plain=violations(e=23,w=79) | flags=violations(e=28,w=84)
+AFTER parser.db: plain=warnings(e=0,w=2) | flags=warnings(e=0,w=2)
+AFTER s214.db: plain=warnings(e=0,w=1) | flags=warnings(e=0,w=2)
+=== DIFF BEFORE -> AFTER ===
+--- Variant: plain ---
+Total changed in plain: 0/23
+--- Variant: flags ---
+Total changed in flags: 0/23
+```
+
+### RUN-3439 — 3.19 pre-commit typecheck
+- Время: 2026-11-11T05:32:14.739Z · длительность 4.2s
+- HEAD: `0400d90` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3439.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3440 — 3.19 pre-commit build
+- Время: 2026-11-11T05:32:19.135Z · длительность 6.2s
+- HEAD: `0400d90` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3440.log` (sha256 ef68edae6ea0a149)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-BqZuiVHD.js   381.85 kB │ gzip: 119.76 kB
+✓ built in 1.35s
+```
+
+### RUN-3441 — 3.19 pre-commit full tests
+- Время: 2026-11-11T05:32:25.774Z · длительность 73.1s
+- HEAD: `0400d90` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3441.log` (sha256 258c38b92eb56fba)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  339ms
+ Test Files  85 passed (85)
+      Tests  2105 passed (2105)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2468ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2730ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1372ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2148ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  836ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3829ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2123ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  763ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2209ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3088ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  926ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  943ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3458ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3404ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3066ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3520ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  909ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  595ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  794ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  401ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  478ms
+ Test Files  85 passed (85)
+      Tests  2105 passed (2105)
+   Start at  06:32:26
+   Duration  72.02s (transform 6.27s, setup 0ms, collect 21.57s, tests 110.24s, environment 55.32s, prepare 16.60s)
+```
+
+### MUT-040 — 3.19 split open brace { (начат)
+### RUN-3442 — MUT-040 baseline
+- Время: 2026-11-11T05:34:04.132Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3442.log` (sha256 5978eb122b2c0de9)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:34:05
+   Duration  896ms (transform 234ms, setup 0ms, collect 518ms, tests 181ms, environment 0ms, prepare 292ms)
+```
+
+### RUN-3443 — MUT-040 mutant build
+- Время: 2026-11-11T05:34:06.242Z · длительность 4.3s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3443.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3444 — MUT-040 mutant
+- Время: 2026-11-11T05:34:10.678Z · длительность 2.1s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3444.log` (sha256 78360371afaf169c)
+
+```text
+AssertionError: expected [ 'npm run typecheck' ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 109 passed (112)
+--- tail ---
+@@ -3,11 +3,11 @@
+      "gate_typecheck",
+      "done",
+    ],
+    [
+      "gate_build",
+-     "done",
++     "missing",
+    ],
+    [
+      "gate_tests",
+      "done",
+    ],
+ ❯ src/analysis/audit319.test.ts:128:88
+    126|   it('R1: сборка, тесты и «не изменялись» подтверждаются; ошибок проце…
+    127|     const p = audit(REAL);
+    128|     expect(['gate_typecheck', 'gate_build', 'gate_tests'].map((g) => […
+       |                                                                                        ^
+    129|     const un = claimStatus(p, 'file_unchanged');
+    130|     expect(un.length).toBe(4);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 109 passed (112)
+   Start at  06:34:11
+   Duration  951ms (transform 255ms, setup 0ms, collect 545ms, tests 190ms, environment 0ms, prepare 370ms)
+```
+
+### RUN-3445 — MUT-040 restored
+- Время: 2026-11-11T05:34:12.861Z · длительность 2.1s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3445.log` (sha256 c3a9f3120c0596c4)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:34:13
+   Duration  959ms (transform 248ms, setup 0ms, collect 550ms, tests 206ms, environment 0ms, prepare 387ms)
+```
+
+### MUT-040 — итог: 3.19 split open brace {
+- HEAD: `26a211b`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `(splitBraces && (ch === '{' || ch === '}'))` → `(splitBraces && ch === '}')`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3442 (exit 0) · build RUN-3443 (exit 0) · mutant RUN-3444 (exit 1) · restored RUN-3445 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 112 failed)**
+
+### MUT-041 — 3.19 split close brace } (начат)
+### RUN-3446 — MUT-041 baseline
+- Время: 2026-11-11T05:34:24.139Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3446.log` (sha256 cea56b850e9d3ff8)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:34:25
+   Duration  856ms (transform 226ms, setup 0ms, collect 501ms, tests 185ms, environment 0ms, prepare 289ms)
+```
+
+### RUN-3447 — MUT-041 mutant build
+- Время: 2026-11-11T05:34:26.269Z · длительность 4.3s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3447.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3448 — MUT-041 mutant
+- Время: 2026-11-11T05:34:30.699Z · длительность 1.9s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3448.log` (sha256 5b993fed74633043)
+
+```text
+AssertionError: expected [ 'npm run build }' ] to deeply equal [ 'npm run build' ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 111 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····x··········································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/audit319.test.ts > (2) внутренняя команда evidence > B1: команда в фигурных скобках не забирает «}»
+AssertionError: expected [ 'npm run build }' ] to deeply equal [ 'npm run build' ]
+- Expected
++ Received
+  [
+-   "npm run build",
++   "npm run build }",
+  ]
+ ❯ src/analysis/audit319.test.ts:65:98
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 111 passed (112)
+   Start at  06:34:31
+   Duration  830ms (transform 241ms, setup 0ms, collect 510ms, tests 220ms, environment 0ms, prepare 271ms)
+```
+
+### RUN-3449 — MUT-041 restored
+- Время: 2026-11-11T05:34:32.705Z · длительность 1.9s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3449.log` (sha256 e27b3bed67ec6358)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:34:33
+   Duration  806ms (transform 212ms, setup 0ms, collect 485ms, tests 175ms, environment 0ms, prepare 271ms)
+```
+
+### MUT-041 — итог: 3.19 split close brace }
+- HEAD: `26a211b`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `(splitBraces && (ch === '{' || ch === '}'))` → `(splitBraces && ch === '{')`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3446 (exit 0) · build RUN-3447 (exit 0) · mutant RUN-3448 (exit 1) · restored RUN-3449 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 112 failed)**
+
+### MUT-042 — 3.19 evidenceInners splitBraces false (начат)
+### RUN-3450 — MUT-042 baseline
+- Время: 2026-11-11T05:34:34.908Z · длительность 2.1s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3450.log` (sha256 b9d7feacda96291d)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:34:35
+   Duration  984ms (transform 316ms, setup 0ms, collect 560ms, tests 265ms, environment 1ms, prepare 282ms)
+```
+
+### RUN-3451 — MUT-042 mutant build
+- Время: 2026-11-11T05:34:37.194Z · длительность 4.1s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3451.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3452 — MUT-042 mutant
+- Время: 2026-11-11T05:34:41.368Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3452.log` (sha256 7d795d05dc2f9f22)
+
+```text
+AssertionError: expected [ 'npm run typecheck' ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 109 passed (112)
+--- tail ---
+@@ -3,11 +3,11 @@
+      "gate_typecheck",
+      "done",
+    ],
+    [
+      "gate_build",
+-     "done",
++     "missing",
+    ],
+    [
+      "gate_tests",
+      "done",
+    ],
+ ❯ src/analysis/audit319.test.ts:128:88
+    126|   it('R1: сборка, тесты и «не изменялись» подтверждаются; ошибок проце…
+    127|     const p = audit(REAL);
+    128|     expect(['gate_typecheck', 'gate_build', 'gate_tests'].map((g) => […
+       |                                                                                        ^
+    129|     const un = claimStatus(p, 'file_unchanged');
+    130|     expect(un.length).toBe(4);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 109 passed (112)
+   Start at  06:34:42
+   Duration  918ms (transform 230ms, setup 0ms, collect 503ms, tests 218ms, environment 0ms, prepare 311ms)
+```
+
+### RUN-3453 — MUT-042 restored
+- Время: 2026-11-11T05:34:43.510Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3453.log` (sha256 0773074244e768f8)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:34:44
+   Duration  824ms (transform 238ms, setup 0ms, collect 508ms, tests 193ms, environment 0ms, prepare 236ms)
+```
+
+### MUT-042 — итог: 3.19 evidenceInners splitBraces false
+- HEAD: `26a211b`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `for (const seg of splitCommands(commandLine, true)) {` → `for (const seg of splitCommands(commandLine, false)) {`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3450 (exit 0) · build RUN-3451 (exit 0) · mutant RUN-3452 (exit 1) · restored RUN-3453 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 112 failed)**
+
+### MUT-043 — 3.19 double-quote tail check (начат)
+### RUN-3454 — MUT-043 baseline
+- Время: 2026-11-11T05:35:07.004Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3454.log` (sha256 9f1fc53f3988a6df)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:35:07
+   Duration  903ms (transform 238ms, setup 0ms, collect 463ms, tests 208ms, environment 0ms, prepare 380ms)
+```
+
+### RUN-3455 — MUT-043 mutant build
+- Время: 2026-11-11T05:35:09.113Z · длительность 4.5s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3455.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3456 — MUT-043 mutant
+- Время: 2026-11-11T05:35:13.696Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3456.log` (sha256 3a1c8a8172c68ace)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:35:14
+   Duration  806ms (transform 232ms, setup 0ms, collect 487ms, tests 175ms, environment 0ms, prepare 259ms)
+```
+
+### RUN-3457 — MUT-043 restored
+- Время: 2026-11-11T05:35:15.766Z · длительность 1.9s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3457.log` (sha256 fbaa0b7130fb94b8)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:35:16
+   Duration  758ms (transform 231ms, setup 0ms, collect 494ms, tests 167ms, environment 0ms, prepare 248ms)
+```
+
+### MUT-043 — итог: 3.19 double-quote tail check
+- HEAD: `26a211b`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `return trimmed.slice(1, i).trim();` → `return trimmed.endsWith('"') ? trimmed.slice(1, i).trim() : trimmed;`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3454 (exit 0) · build RUN-3455 (exit 0) · mutant RUN-3456 (exit 0) · restored RUN-3457 (exit 0)
+- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
+
+### MUT-044 — 3.19 single-quote tail check (начат)
+### RUN-3458 — MUT-044 baseline
+- Время: 2026-11-11T05:35:17.981Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3458.log` (sha256 a73a9f5465321c7b)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:35:18
+   Duration  924ms (transform 248ms, setup 0ms, collect 534ms, tests 192ms, environment 0ms, prepare 260ms)
+```
+
+### RUN-3459 — MUT-044 mutant build
+- Время: 2026-11-11T05:35:20.120Z · длительность 4.1s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3459.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3460 — MUT-044 mutant
+- Время: 2026-11-11T05:35:24.326Z · длительность 2.1s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3460.log` (sha256 5826369f8bf0d457)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:35:25
+   Duration  913ms (transform 271ms, setup 0ms, collect 531ms, tests 235ms, environment 0ms, prepare 267ms)
+```
+
+### RUN-3461 — MUT-044 restored
+- Время: 2026-11-11T05:35:26.505Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3461.log` (sha256 18c7a291813e2c59)
+
+```text
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················································································································
+ Test Files  2 passed (2)
+      Tests  112 passed (112)
+   Start at  06:35:27
+   Duration  953ms (transform 240ms, setup 0ms, collect 514ms, tests 290ms, environment 0ms, prepare 252ms)
+```
+
+### MUT-044 — итог: 3.19 single-quote tail check
+- HEAD: `26a211b`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `return trimmed.slice(1, closeIdx).trim();` → `return trimmed.endsWith("'") ? trimmed.slice(1, closeIdx).trim() : trimmed;`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3458 (exit 0) · build RUN-3459 (exit 0) · mutant RUN-3460 (exit 0) · restored RUN-3461 (exit 0)
+- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
+
+### RUN-3462 — 3.19 test process_checks_extra
+- Время: 2026-11-11T05:35:48.212Z · длительность 2.0s
+- HEAD: `26a211b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3462.log` (sha256 52f9cf4ed9632805)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/process_checks_extra.test.ts (3 tests) 6ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 28ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 156ms
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:35:49
+   Duration  869ms (transform 276ms, setup 0ms, collect 584ms, tests 190ms, environment 1ms, prepare 576ms)
+```
+
+### RUN-3463 — 3.19 typecheck on F
+- Время: 2026-11-11T05:36:04.996Z · длительность 4.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3463.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3464 — 3.19 build on F
+- Время: 2026-11-11T05:36:09.262Z · длительность 6.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3464.log` (sha256 fe6de40cf1d90e06)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-BqZuiVHD.js   381.85 kB │ gzip: 119.76 kB
+✓ built in 1.24s
+```
+
+### MUT-045 — 3.19 split open brace { (начат)
+### RUN-3465 — MUT-045 baseline
+- Время: 2026-11-11T05:36:32.568Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3465.log` (sha256 050f92a85eb434af)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:36:33
+   Duration  881ms (transform 315ms, setup 0ms, collect 670ms, tests 203ms, environment 1ms, prepare 440ms)
+```
+
+### RUN-3466 — MUT-045 mutant build
+- Время: 2026-11-11T05:36:34.662Z · длительность 4.2s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3466.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3467 — MUT-045 mutant
+- Время: 2026-11-11T05:36:38.987Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3467.log` (sha256 0d39896ea5b42739)
+
+```text
+AssertionError: expected [] to deeply equal [ 'npm run build' ]
+AssertionError: expected [ 'npm run typecheck' ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 111 passed (115)
+--- tail ---
+@@ -3,11 +3,11 @@
+      "gate_typecheck",
+      "done",
+    ],
+    [
+      "gate_build",
+-     "done",
++     "missing",
+    ],
+    [
+      "gate_tests",
+      "done",
+    ],
+ ❯ src/analysis/audit319.test.ts:128:88
+    126|   it('R1: сборка, тесты и «не изменялись» подтверждаются; ошибок проце…
+    127|     const p = audit(REAL);
+    128|     expect(['gate_typecheck', 'gate_build', 'gate_tests'].map((g) => […
+       |                                                                                        ^
+    129|     const un = claimStatus(p, 'file_unchanged');
+    130|     expect(un.length).toBe(4);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 111 passed (115)
+   Start at  06:36:39
+   Duration  896ms (transform 288ms, setup 0ms, collect 628ms, tests 215ms, environment 1ms, prepare 479ms)
+```
+
+### RUN-3468 — MUT-045 restored
+- Время: 2026-11-11T05:36:41.119Z · длительность 2.1s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3468.log` (sha256 49f53aa319a7bae3)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:36:42
+   Duration  921ms (transform 309ms, setup 0ms, collect 695ms, tests 189ms, environment 1ms, prepare 467ms)
+```
+
+### MUT-045 — итог: 3.19 split open brace {
+- HEAD: `178b7d7`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `(splitBraces && (ch === '{' || ch === '}'))` → `(splitBraces && ch === '}')`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3465 (exit 0) · build RUN-3466 (exit 0) · mutant RUN-3467 (exit 1) · restored RUN-3468 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 115 failed)**
+
+### MUT-046 — 3.19 split close brace } (начат)
+### RUN-3469 — MUT-046 baseline
+- Время: 2026-11-11T05:36:43.573Z · длительность 2.2s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3469.log` (sha256 7f01bb2d0072203e)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:36:44
+   Duration  1.02s (transform 372ms, setup 0ms, collect 756ms, tests 207ms, environment 1ms, prepare 600ms)
+```
+
+### RUN-3470 — MUT-046 mutant build
+- Время: 2026-11-11T05:36:45.915Z · длительность 4.3s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3470.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3471 — MUT-046 mutant
+- Время: 2026-11-11T05:36:50.314Z · длительность 2.1s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3471.log` (sha256 160dd63d939e9629)
+
+```text
+AssertionError: expected [ 'npm run build}' ] to deeply equal [ 'npm run build' ]
+AssertionError: expected [ 'npm run build }' ] to deeply equal [ 'npm run build' ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 113 passed (115)
+--- tail ---
+-   "npm run build",
++   "npm run build}",
+  ]
+ ❯ tests/process_checks_extra.test.ts:21:94
+     19| 
+     20|   it('T2: без кавычек команда в блоках {…} и перед «;»/«}» не забирает…
+     21|     expect(evidenceInners('if ($?) {node scripts/evidence.mjs --label …
+       |                                                                                              ^
+     22|       'npm run build',
+     23|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/audit319.test.ts > (2) внутренняя команда evidence > B1: команда в фигурных скобках не забирает «}»
+AssertionError: expected [ 'npm run build }' ] to deeply equal [ 'npm run build' ]
+- Expected
++ Received
+  [
+-   "npm run build",
++   "npm run build }",
+  ]
+ ❯ src/analysis/audit319.test.ts:65:98
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 113 passed (115)
+   Start at  06:36:51
+   Duration  876ms (transform 299ms, setup 0ms, collect 637ms, tests 196ms, environment 1ms, prepare 396ms)
+```
+
+### RUN-3472 — MUT-046 restored
+- Время: 2026-11-11T05:36:52.494Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3472.log` (sha256 328f57baa45070f0)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:36:53
+   Duration  903ms (transform 369ms, setup 0ms, collect 685ms, tests 176ms, environment 1ms, prepare 458ms)
+```
+
+### MUT-046 — итог: 3.19 split close brace }
+- HEAD: `178b7d7`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `(splitBraces && (ch === '{' || ch === '}'))` → `(splitBraces && ch === '{')`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3469 (exit 0) · build RUN-3470 (exit 0) · mutant RUN-3471 (exit 1) · restored RUN-3472 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 115 failed)**
+
+### MUT-047 — 3.19 evidenceInners splitBraces false (начат)
+### RUN-3473 — MUT-047 baseline
+- Время: 2026-11-11T05:36:54.817Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3473.log` (sha256 34c1793fd701688a)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:36:55
+   Duration  889ms (transform 342ms, setup 0ms, collect 749ms, tests 204ms, environment 1ms, prepare 377ms)
+```
+
+### RUN-3474 — MUT-047 mutant build
+- Время: 2026-11-11T05:36:56.954Z · длительность 4.3s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3474.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3475 — MUT-047 mutant
+- Время: 2026-11-11T05:37:01.353Z · длительность 2.1s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3475.log` (sha256 2d5f8c5299a3b297)
+
+```text
+AssertionError: expected [] to deeply equal [ 'npm run build' ]
+AssertionError: expected [ 'npm run typecheck' ] to deeply equal [ Array(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+AssertionError: expected [ [ 'gate_typecheck', 'done' ], …(2) ] to deeply equal [ [ 'gate_typecheck', 'done' ], …(2) ]
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 111 passed (115)
+--- tail ---
+@@ -3,11 +3,11 @@
+      "gate_typecheck",
+      "done",
+    ],
+    [
+      "gate_build",
+-     "done",
++     "missing",
+    ],
+    [
+      "gate_tests",
+      "done",
+    ],
+ ❯ src/analysis/audit319.test.ts:128:88
+    126|   it('R1: сборка, тесты и «не изменялись» подтверждаются; ошибок проце…
+    127|     const p = audit(REAL);
+    128|     expect(['gate_typecheck', 'gate_build', 'gate_tests'].map((g) => […
+       |                                                                                        ^
+    129|     const un = claimStatus(p, 'file_unchanged');
+    130|     expect(un.length).toBe(4);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 111 passed (115)
+   Start at  06:37:02
+   Duration  974ms (transform 370ms, setup 0ms, collect 816ms, tests 233ms, environment 1ms, prepare 484ms)
+```
+
+### RUN-3476 — MUT-047 restored
+- Время: 2026-11-11T05:37:03.535Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3476.log` (sha256 4e157015259ca6bd)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:37:04
+   Duration  915ms (transform 326ms, setup 0ms, collect 637ms, tests 189ms, environment 1ms, prepare 537ms)
+```
+
+### MUT-047 — итог: 3.19 evidenceInners splitBraces false
+- HEAD: `178b7d7`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `for (const seg of splitCommands(commandLine, true)) {` → `for (const seg of splitCommands(commandLine, false)) {`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3473 (exit 0) · build RUN-3474 (exit 0) · mutant RUN-3475 (exit 1) · restored RUN-3476 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 115 failed)**
+
+### MUT-048 — 3.19 double-quote tail check (начат)
+### RUN-3477 — MUT-048 baseline
+- Время: 2026-11-11T05:37:05.845Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3477.log` (sha256 bb76b9c51ccc9d57)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:37:06
+   Duration  775ms (transform 238ms, setup 0ms, collect 547ms, tests 176ms, environment 1ms, prepare 394ms)
+```
+
+### RUN-3478 — MUT-048 mutant build
+- Время: 2026-11-11T05:37:07.928Z · длительность 4.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3478.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3479 — MUT-048 mutant
+- Время: 2026-11-11T05:37:12.060Z · длительность 1.9s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3479.log` (sha256 1afa13f75dcd2e31)
+
+```text
+AssertionError: expected [ '"npm run build" 2>&1' ] to deeply equal [ 'npm run build' ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 114 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+x··················································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/process_checks_extra.test.ts > evidenceInners quote tails and block boundaries > T1: двойные и одинарные кавычки с хвостом после закрывающей кавычки отдают только содержимое кавычек
+AssertionError: expected [ '"npm run build" 2>&1' ] to deeply equal [ 'npm run build' ]
+- Expected
++ Received
+  [
+-   "npm run build",
++   "\"npm run build\" 2>&1",
+  ]
+ ❯ tests/process_checks_extra.test.ts:9:93
+      7| describe('evidenceInners quote tails and block boundaries', () => {
+      8|   it('T1: двойные и одинарные кавычки с хвостом после закрывающей кавы…
+      9|     expect(evidenceInners('node scripts/evidence.mjs --label "b" -- "n…
+       |                                                                                             ^
+     10|       'npm run build',
+     11|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 114 passed (115)
+   Start at  06:37:12
+   Duration  836ms (transform 334ms, setup 0ms, collect 661ms, tests 215ms, environment 1ms, prepare 416ms)
+```
+
+### RUN-3480 — MUT-048 restored
+- Время: 2026-11-11T05:37:14.115Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3480.log` (sha256 dfcf9c8af76f1ed8)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:37:15
+   Duration  949ms (transform 303ms, setup 0ms, collect 680ms, tests 202ms, environment 1ms, prepare 577ms)
+```
+
+### MUT-048 — итог: 3.19 double-quote tail check
+- HEAD: `178b7d7`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `return trimmed.slice(1, i).trim();` → `return trimmed.endsWith('"') ? trimmed.slice(1, i).trim() : trimmed;`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3477 (exit 0) · build RUN-3478 (exit 0) · mutant RUN-3479 (exit 1) · restored RUN-3480 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 115 failed)**
+
+### MUT-049 — 3.19 single-quote tail check (начат)
+### RUN-3481 — MUT-049 baseline
+- Время: 2026-11-11T05:37:16.558Z · длительность 2.1s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3481.log` (sha256 2fa32b1f8a0f1145)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:37:17
+   Duration  1.03s (transform 326ms, setup 0ms, collect 778ms, tests 246ms, environment 1ms, prepare 486ms)
+```
+
+### RUN-3482 — MUT-049 mutant build
+- Время: 2026-11-11T05:37:18.779Z · длительность 4.3s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3482.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3483 — MUT-049 mutant
+- Время: 2026-11-11T05:37:23.193Z · длительность 2.1s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3483.log` (sha256 3e3ecc2a2acc37ed)
+
+```text
+AssertionError: expected [ '\'npm run build\' > build.log' ] to deeply equal [ 'npm run build' ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 114 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+x··················································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/process_checks_extra.test.ts > evidenceInners quote tails and block boundaries > T1: двойные и одинарные кавычки с хвостом после закрывающей кавычки отдают только содержимое кавычек
+AssertionError: expected [ '\'npm run build\' > build.log' ] to deeply equal [ 'npm run build' ]
+- Expected
++ Received
+  [
+-   "npm run build",
++   "'npm run build' > build.log",
+  ]
+ ❯ tests/process_checks_extra.test.ts:12:100
+     10|       'npm run build',
+     11|     ]);
+     12|     expect(evidenceInners("node scripts/evidence.mjs --label 'b' -- 'n…
+       |                                                                                                    ^
+     13|       'npm run build',
+     14|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 114 passed (115)
+   Start at  06:37:24
+   Duration  989ms (transform 399ms, setup 0ms, collect 765ms, tests 212ms, environment 1ms, prepare 582ms)
+```
+
+### RUN-3484 — MUT-049 restored
+- Время: 2026-11-11T05:37:25.398Z · длительность 1.9s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3484.log` (sha256 8026228864260538)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:37:26
+   Duration  819ms (transform 295ms, setup 0ms, collect 648ms, tests 187ms, environment 1ms, prepare 427ms)
+```
+
+### MUT-049 — итог: 3.19 single-quote tail check
+- HEAD: `178b7d7`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `return trimmed.slice(1, closeIdx).trim();` → `return trimmed.endsWith("'") ? trimmed.slice(1, closeIdx).trim() : trimmed;`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3481 (exit 0) · build RUN-3482 (exit 0) · mutant RUN-3483 (exit 1) · restored RUN-3484 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 115 failed)**
+
+### MUT-050 — 3.19 splitTopLevelCommands keeps braces (начат)
+### RUN-3485 — MUT-050 baseline
+- Время: 2026-11-11T05:37:27.733Z · длительность 2.1s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3485.log` (sha256 9c29d1c2d952b0a6)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:37:28
+   Duration  946ms (transform 327ms, setup 0ms, collect 718ms, tests 213ms, environment 1ms, prepare 479ms)
+```
+
+### RUN-3486 — MUT-050 mutant build
+- Время: 2026-11-11T05:37:29.908Z · длительность 4.6s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3486.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3487 — MUT-050 mutant
+- Время: 2026-11-11T05:37:34.640Z · длительность 2.4s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3487.log` (sha256 82171e16beea25c4)
+
+```text
+AssertionError: expected [ 'if (Test-Path $d)', …(1) ] to deeply equal [ Array(1) ]
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 114 passed (115)
+--- tail ---
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+··x················································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/process_checks_extra.test.ts > evidenceInners quote tails and block boundaries > T3: splitTopLevelCommands не режет по фигурным скобкам, а evidence.mjs внутри кавычек игнорируется
+AssertionError: expected [ 'if (Test-Path $d)', …(1) ] to deeply equal [ Array(1) ]
+- Expected
++ Received
+  [
+-   "if (Test-Path $d) { Remove-Item $d }",
++   "if (Test-Path $d)",
++   "Remove-Item $d",
+  ]
+ ❯ tests/process_checks_extra.test.ts:32:75
+     30| 
+     31|   it('T3: splitTopLevelCommands не режет по фигурным скобкам, а eviden…
+     32|     expect(splitTopLevelCommands('if (Test-Path $d) { Remove-Item $d }…
+       |                                                                           ^
+     33|       'if (Test-Path $d) { Remove-Item $d }',
+     34|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 114 passed (115)
+   Start at  06:37:35
+   Duration  1.14s (transform 337ms, setup 0ms, collect 662ms, tests 334ms, environment 1ms, prepare 480ms)
+```
+
+### RUN-3488 — MUT-050 restored
+- Время: 2026-11-11T05:37:37.167Z · длительность 2.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3488.log` (sha256 4e3d07ab9519c535)
+
+```text
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···················································································································
+ Test Files  3 passed (3)
+      Tests  115 passed (115)
+   Start at  06:37:38
+   Duration  959ms (transform 343ms, setup 0ms, collect 731ms, tests 202ms, environment 1ms, prepare 445ms)
+```
+
+### MUT-050 — итог: 3.19 splitTopLevelCommands keeps braces
+- HEAD: `178b7d7`
+- blob: `b2b6548f35e546a6bad462d46768bbd04b3c7fdb`
+- Файл: `src/analysis/processChecks.ts` (sha256: 1fc6dd5c21a1e87e6c05c5bab1bc63fd45654d47546f185606c1937cb647fad6 · sha256 до/после: 1fc6dd5c21a1 / 1fc6dd5c21a1)
+- Мутация: `return splitCommands(commandLine, false);` → `return splitCommands(commandLine, true);`
+- Команда: `npm test -- --run src/analysis/audit319.test.ts src/analysis/processChecks.test.ts tests/process_checks_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3485 (exit 0) · build RUN-3486 (exit 0) · mutant RUN-3487 (exit 1) · restored RUN-3488 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 115 failed)**
+
+### RUN-3489 — capture UNIT_RESULTS.md
+- Время: 2026-11-11T05:37:45.577Z · длительность 73.7s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3489.log` (sha256 eb5c000c6363f694)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  306ms
+ Test Files  86 passed (86)
+      Tests  2108 passed (2108)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2420ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  1939ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1375ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2160ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  818ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3842ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2140ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  773ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2224ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3114ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  923ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  943ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3453ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  4127ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3109ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3456ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  858ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  585ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  795ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  393ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  486ms
+ Test Files  86 passed (86)
+      Tests  2108 passed (2108)
+   Start at  06:37:46
+   Duration  72.58s (transform 6.20s, setup 0ms, collect 20.88s, tests 113.62s, environment 54.75s, prepare 16.98s)
+```
+
+### RUN-3490 — capture RUST_RESULTS.md
+- Время: 2026-11-11T05:38:59.406Z · длительность 3.0s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3490.log` (sha256 e3dd7c8c95f0d102)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-3491 — 3.19 count_tests
+- Время: 2026-11-11T05:39:12.260Z · длительность 0.2s
+- HEAD: `178b7d7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/count_tests.mjs --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3491.log` (sha256 8f62835022c4bdb5)
+
+```text
+UNIT          : 2108 passed, 0 failed, 0 errors, 0 skipped · exit 0 · 178b7d7 [UNIT_RESULTS.md]
+RUST          : 219 passed, 0 failed, 0 errors, 0 skipped · exit 0 · 178b7d7 [RUST_RESULTS.md]
+COUNT OK
+```
+
