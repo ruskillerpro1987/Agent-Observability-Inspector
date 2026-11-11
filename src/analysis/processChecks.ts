@@ -35,7 +35,7 @@ export interface ProcessInput {
 
 export const MIN_MUTATIONS_PER_FILE = 4;
 
-export function splitTopLevelCommands(commandLine: string): string[] {
+function splitCommands(commandLine: string, splitBraces: boolean): string[] {
   const parts: string[] = [];
   let current = '';
   let quote: '"' | "'" | "@'" | '@"' | null = null;
@@ -114,7 +114,13 @@ export function splitTopLevelCommands(commandLine: string): string[] {
       continue;
     }
 
-    if (ch === ';' || ch === '|' || ch === '\r' || ch === '\n') {
+    if (
+      ch === ';' ||
+      ch === '|' ||
+      ch === '\r' ||
+      ch === '\n' ||
+      (splitBraces && (ch === '{' || ch === '}'))
+    ) {
       if (current.trim() !== '') {
         parts.push(current.trim());
       }
@@ -130,6 +136,10 @@ export function splitTopLevelCommands(commandLine: string): string[] {
   }
 
   return parts;
+}
+
+export function splitTopLevelCommands(commandLine: string): string[] {
+  return splitCommands(commandLine, false);
 }
 
 function findUnquotedDashDash(segment: string): number {
@@ -164,14 +174,26 @@ function findUnquotedDashDash(segment: string): number {
   return -1;
 }
 
-function stripOuterQuotes(text: string): string {
+function extractInnerCommand(text: string): string {
   const trimmed = text.trim();
-  if (
-    trimmed.length >= 2 &&
-    ((trimmed.startsWith('"') && trimmed.endsWith('"')) ||
-      (trimmed.startsWith("'") && trimmed.endsWith("'")))
-  ) {
-    return trimmed.slice(1, -1).trim();
+  if (trimmed.startsWith('"')) {
+    for (let i = 1; i < trimmed.length; i++) {
+      if (trimmed[i] === '\\' && i + 1 < trimmed.length && trimmed[i + 1] === '"') {
+        i += 1;
+        continue;
+      }
+      if (trimmed[i] === '"') {
+        return trimmed.slice(1, i).trim();
+      }
+    }
+    return trimmed;
+  }
+  if (trimmed.startsWith("'")) {
+    const closeIdx = trimmed.indexOf("'", 1);
+    if (closeIdx !== -1) {
+      return trimmed.slice(1, closeIdx).trim();
+    }
+    return trimmed;
   }
   return trimmed;
 }
@@ -193,7 +215,7 @@ export function isNodeScriptPart(
 
 export function evidenceInners(commandLine: string): string[] {
   const inners: string[] = [];
-  for (const seg of splitTopLevelCommands(commandLine)) {
+  for (const seg of splitCommands(commandLine, true)) {
     const dashIdx = findUnquotedDashDash(seg);
     if (dashIdx === -1) {
       continue;
@@ -203,7 +225,7 @@ export function evidenceInners(commandLine: string): string[] {
       continue;
     }
     const rawInner = seg.slice(dashIdx).replace(/^\s*--\s*/, '');
-    const inner = stripOuterQuotes(rawInner);
+    const inner = extractInnerCommand(rawInner);
     if (inner !== '') {
       inners.push(inner);
     }
