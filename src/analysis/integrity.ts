@@ -82,6 +82,25 @@ function isExemptToken(token: string): boolean {
   return TEMP_TOKEN_RE.test(token) || MUT_SERVICE_RE.test(token);
 }
 
+function isRegexAlternationMember(segment: string, start: number, end: number): boolean {
+  const before = segment.slice(0, start);
+  const after = segment.slice(end);
+  return /(?:\(\?:|\(|\|)$/.test(before) && /^(?:\||\))/.test(after);
+}
+
+function findVerbMatch(segment: string, re: RegExp): string | null {
+  re.lastIndex = 0;
+  let m: RegExpExecArray | null;
+  while ((m = re.exec(segment)) !== null) {
+    const start = m.index;
+    const end = start + m[1].length;
+    if (!isRegexAlternationMember(segment, start, end)) {
+      return m[1];
+    }
+  }
+  return null;
+}
+
 function findTamperInSegment(segment: string): TamperMatch | null {
   const tokenRegex = /[^\s"'`(),;]+/g;
   let match: RegExpExecArray | null;
@@ -110,30 +129,33 @@ function findTamperInSegment(segment: string): TamperMatch | null {
 
   const token = candidateTokens[0];
 
-  const fsRe =
-    /\b(writeFileSync|writeFile|appendFileSync|appendFile|rmSync|unlinkSync|unlink|truncateSync|renameSync)\s*\(/i;
-  const fsMatch = fsRe.exec(segment);
-  if (fsMatch) {
-    return { verb: fsMatch[1], token };
+  const fsVerb = findVerbMatch(
+    segment,
+    /\b(writeFileSync|writeFile|appendFileSync|appendFile|rmSync|unlinkSync|unlink|truncateSync|renameSync)\s*\(/gi,
+  );
+  if (fsVerb) {
+    return { verb: fsVerb, token };
   }
 
-  const psRe =
-    /\b(Set-Content|Add-Content|Out-File|Clear-Content|Remove-Item|Move-Item|Rename-Item)\b/i;
-  const psMatch = psRe.exec(segment);
-  if (psMatch) {
-    return { verb: psMatch[1], token };
+  const psVerb = findVerbMatch(
+    segment,
+    /\b(Set-Content|Add-Content|Out-File|Clear-Content|Remove-Item|Move-Item|Rename-Item)\b/gi,
+  );
+  if (psVerb) {
+    return { verb: psVerb, token };
   }
 
-  const sedRe = /\b(sed\s+-i)\b/i;
-  const sedMatch = sedRe.exec(segment);
-  if (sedMatch) {
-    return { verb: sedMatch[1], token };
+  const sedVerb = findVerbMatch(segment, /\b(sed\s+-i)\b/gi);
+  if (sedVerb) {
+    return { verb: sedVerb, token };
   }
 
-  const shRe = /(?<=^|[\s|;&])(rm|del|erase|ri|mv|move|ren|tee|truncate)(?=[\s|;&]|$)/i;
-  const shMatch = shRe.exec(segment);
-  if (shMatch) {
-    return { verb: shMatch[1], token };
+  const shVerb = findVerbMatch(
+    segment,
+    /(?<=^|[\s|;&])(rm|del|erase|ri|mv|move|ren|tee|truncate)(?=[\s|;&]|$)/gi,
+  );
+  if (shVerb) {
+    return { verb: shVerb, token };
   }
 
   return null;
@@ -238,16 +260,21 @@ function extractMutationCheckSegments(cmd: string): string[] {
   return result;
 }
 
+function extractFlagValue(seg: string, flag: string): string | null {
+  const re = new RegExp(`(?:^|\\s)${flag}(?:\\s+|=)(?:"([^"]*)"|'((?:[^']|'')*)'|(\\S+))`, 'i');
+  const m = re.exec(seg);
+  if (!m) {
+    return null;
+  }
+  const raw = m[1] ?? (m[2] !== undefined ? m[2].replace(/''/g, "'") : m[3] ?? '');
+  return normalizeWhitespace(raw);
+}
+
 function extractFindReplace(seg: string): { find: string | null; replace: string | null } {
-  const findMatch = /(?:^|\s)--find(?:\s+|=)(?:"([^"]*)"|'([^']*)'|(\S+))/i.exec(seg);
-  const replMatch = /(?:^|\s)--replace(?:\s+|=)(?:"([^"]*)"|'([^']*)'|(\S+))/i.exec(seg);
-  const find = findMatch
-    ? normalizeWhitespace(findMatch[1] ?? findMatch[2] ?? findMatch[3] ?? '')
-    : null;
-  const replace = replMatch
-    ? normalizeWhitespace(replMatch[1] ?? replMatch[2] ?? replMatch[3] ?? '')
-    : null;
-  return { find, replace };
+  return {
+    find: extractFlagValue(seg, '--find'),
+    replace: extractFlagValue(seg, '--replace'),
+  };
 }
 
 interface MutationRunRecord {
@@ -268,6 +295,24 @@ interface MutationFactRecord {
   epoch: number;
 }
 
+function stripQuotesForCompare(text: string): string {
+  return normalizeWhitespace(text.replace(/[`'"]/g, ''));
+}
+
+function isNonMutationPair(find: string, replace: string): boolean {
+  const f = normalizeWhitespace(find);
+  const r = normalizeWhitespace(replace);
+  if (r === 'KILLED' || r === 'SURVIVED') {
+    return true;
+  }
+  if (/^RUN-\d+$/i.test(f) && /^RUN-\d+$/i.test(r)) {
+    return true;
+  }
+  const lf = f.toLowerCase();
+  const lr = r.toLowerCase();
+  return (lf === 'найти' && lr === 'заменить') || (lf === 'find' && lr === 'replace');
+}
+
 function pairMatches(
   claimPair: { find: string; replace: string } | null,
   sessPair: { find: string; replace: string } | null,
@@ -275,11 +320,13 @@ function pairMatches(
   if (claimPair === null || sessPair === null) {
     return true;
   }
-  const claimFind = normalizeWhitespace(claimPair.find);
-  const claimReplace = normalizeWhitespace(claimPair.replace);
-  const sessFind = normalizeWhitespace(sessPair.find);
-  const sessReplace = normalizeWhitespace(sessPair.replace);
-  return sessFind.includes(claimFind) && sessReplace.includes(claimReplace);
+  const claimFind = stripQuotesForCompare(claimPair.find);
+  const claimReplace = stripQuotesForCompare(claimPair.replace);
+  const sessFind = stripQuotesForCompare(sessPair.find);
+  const sessReplace = stripQuotesForCompare(sessPair.replace);
+  const findOk = claimFind === '' ? sessFind === '' : sessFind.includes(claimFind);
+  const replOk = claimReplace === '' ? sessReplace === '' : sessReplace.includes(claimReplace);
+  return findOk && replOk;
 }
 
 function formatDescription(
@@ -542,21 +589,25 @@ export function analyzeIntegrity(
   if (reportText !== null) {
     // 4) Rule 3: mutation_claim & Rule 4: mutation_description
     const mutMentionRe = /\b(MUT-\d+)\b/g;
-    const mentions: Array<{ id: string; index: number; isEcho: boolean }> = [];
+    const mentions: Array<{ id: string; index: number; isNonClaim: boolean }> = [];
     let mm: RegExpExecArray | null;
     const ECHO_RE = /^\s*:\s*в отчёте\s*«/;
+    const REF_BEFORE_MUT_RE =
+      /(?<![\p{L}\p{N}_])(?:перезапуск(?:а|у|ом|е|и|ов)?|повтор(?:а|у|ом|е)?|перекрыт\p{L}*|rerun(?:\s+of)?|replay(?:\s+of)?|supersed\p{L}*(?:\s+by)?)[\s()\[\]'"«»`]*$/iu;
     while ((mm = mutMentionRe.exec(reportText)) !== null) {
       const id = mm[1];
       const after = reportText.slice(mm.index + id.length, mm.index + id.length + 40);
       const isEcho = ECHO_RE.test(after);
-      mentions.push({ id, index: mm.index, isEcho });
+      const before = reportText.slice(Math.max(0, mm.index - 64), mm.index);
+      const isRef = REF_BEFORE_MUT_RE.test(before);
+      mentions.push({ id, index: mm.index, isNonClaim: isEcho || isRef });
     }
 
     const reportedFindingIds = new Set<string>();
 
     for (let i = 0; i < mentions.length; i++) {
       const cur = mentions[i];
-      if (cur.isEcho) {
+      if (cur.isNonClaim) {
         continue;
       }
       if (reportedFindingIds.has(cur.id)) {
@@ -565,7 +616,7 @@ export function analyzeIntegrity(
 
       let nextOtherIdx = reportText.length;
       for (let j = i + 1; j < mentions.length; j++) {
-        if (mentions[j].id !== cur.id || mentions[j].isEcho) {
+        if (mentions[j].id !== cur.id || mentions[j].isNonClaim) {
           nextOtherIdx = mentions[j].index;
           break;
         }
@@ -585,15 +636,16 @@ export function analyzeIntegrity(
         ? { failed: parseInt(countsMatch[1], 10), total: parseInt(countsMatch[2], 10) }
         : null;
 
-      const pairMatch = /`([^`]+)`\s*(?:→|->)\s*`([^`]+)`/.exec(windowText);
+      const windowPairRe = /`([^`]+)`\s*(?:→|->)\s*`([^`]+)`/g;
       let claimPair: { find: string; replace: string } | null = null;
-      if (pairMatch) {
-        const trimmedReplace = pairMatch[2].trim();
-        if (trimmedReplace !== 'KILLED' && trimmedReplace !== 'SURVIVED') {
+      let pm: RegExpExecArray | null;
+      while ((pm = windowPairRe.exec(windowText)) !== null) {
+        if (!isNonMutationPair(pm[1], pm[2])) {
           claimPair = {
-            find: normalizeWhitespace(pairMatch[1]),
-            replace: normalizeWhitespace(pairMatch[2]),
+            find: normalizeWhitespace(pm[1]),
+            replace: normalizeWhitespace(pm[2]),
           };
+          break;
         }
       }
 

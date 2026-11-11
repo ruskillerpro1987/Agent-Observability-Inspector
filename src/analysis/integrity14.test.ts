@@ -184,11 +184,11 @@ describe('счётчики аудита и вывод', () => {
 });
 
 describe('настоящие данные', () => {
-  it('D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); остаётся одно предупреждение MUT-012, ошибок нет', () => {
+  it('D1: ранняя сессия 77e4fd82: отчёт цитирует вывод аудита (8 «в отчёте «»); с шага 3.20 находок нет (MUT-012 отличалась от сессии только видом кавычек)', () => {
     const s = fixture('echo_77e4fd82');
     const rep = lastReport(s)!;
     expect(rep.split('в отчёте «').length - 1).toBe(8);
     const f = run(s, rep);
-    expect(f.map((x) => [x.rule, x.severity, x.stepIdx, x.detail.slice(0, 7)])).toEqual([['mutation_description', 'warning', 316, 'MUT-012']]);
+    expect(f).toEqual([]);
   });
 });
