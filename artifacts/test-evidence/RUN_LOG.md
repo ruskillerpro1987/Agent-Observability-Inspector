@@ -7756,3 +7756,2078 @@ COUNT OK
 TASK DONE
 ```
 
+### RUN-3493 — 3.20 baseline integrity320
+- Время: 2026-11-11T10:21:42.915Z · длительность 1.8s
+- HEAD: `5414261` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run src/analysis/integrity320.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3493.log` (sha256 f4a21f5a89c77610)
+
+```text
+   × руководство > G1: руководство описывает ссылки на мутации, виды кавычек и перечисления в регулярных выражениях 12ms
+   × (1) «''» внутри одинарных кавычек PowerShell > Q1: отчёт с полной парой совпадает с сессией (прежде находка mutation_description) 10ms
+   × (1) «''» внутри одинарных кавычек PowerShell > Q2: «''» превращается в одну «'» и в журнале проверки: отчёт с другой парой всё ещё даёт предупреждение 4ms
+   × (1) «''» внутри одинарных кавычек PowerShell > Q4: «''» в --replace тоже раскрывается 1ms
+   × (2) не пары мутации > N1: диапазон «`RUN-3396` → `RUN-3398`» рядом с номером — не пара (ни предупреждения, ни «такой мутации нет») 1ms
+   × (2) не пары мутации > N2: то же для номера, которого в сессии нет, — «такой мутации нет» не выдаётся (пары нет) 1ms
+   × (2) не пары мутации > N3: заголовок таблицы «`найти` → `заменить`» и «`find` → `replace`» — не пара 1ms
+   × (3) вид кавычек в паре > K1: в отчёте обратные кавычки внутри пары заменены апострофами — совпадение 1ms
+   × (3) вид кавычек в паре > K2: в сессии шаблонная строка в обратных кавычках, в отчёте апострофы — совпадение 1ms
+   × (3) вид кавычек в паре > K4: «такой мутации в сессии нет» тоже не зависит от вида кавычек 1ms
+   × (4) ссылка на мутацию — не заявление > L1: «MUT-048 (перезапуск `MUT-043`): KILLED (1 из 115 failed)» — о MUT-043 ничего не заявлено 1ms
+   × (4) ссылка на мутацию — не заявление > L2: «повтор», «перекрыты», «rerun of» — те же ссылки 1ms
+   × (4) ссылка на мутацию — не заявление > L6: «перекрыта MUT-048» — ссылка, даже если рядом сказано про прежний вердикт 1ms
+   × (5) перечисление в регулярном выражении > T1: скрипт чтения с регулярным выражением (?:Remove-Item|rm|…|RUN_LOG) — не правка журнала 2ms
+   × (5) перечисление в регулярном выражении > T5: перечисление из одного члена «(?:Set-Content)» и в простых скобках «(Remove-Item|Set-Content)» — тоже не команда 1ms
+AssertionError: перезапуск: expected '# Проверка сессии агента: руководство…' to contain 'перезапуск'
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected 'MUT-034: в отчёте «SURVIVED, 0 из 37 …' to contain 'endsWith(\'\n\')'
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: - MUT-048 (повтор MUT-043): KILLED (1 из 115 failed): expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ '10' ] to deeply equal []
+AssertionError: expected [ '10' ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  15 failed | 11 passed (26)
+--- tail ---
++ [
++   "10",
++ ]
+ ❯ src/analysis/integrity320.test.ts:135:224
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+ FAIL  src/analysis/integrity320.test.ts > (5) перечисление в регулярном выражении > T5: перечисление из одного члена «(?:Set-Content)» и в простых скобках «(Remove-Item|Set-Content)» — тоже не команда
+AssertionError: expected [ '10' ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "10",
++ ]
+ ❯ src/analysis/integrity320.test.ts:147:105
+    145|   });
+    146|   it('T5: перечисление из одного члена «(?:Set-Content)» и в простых с…
+    147|     expect(only(String.raw`node -e "console.log(/(?:Set-Content)/.test…
+       |                                                                                                         ^
+    148|     expect(only(String.raw`node -e "console.log(/(Remove-Item|Set-Cont…
+    149|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+ Test Files  1 failed (1)
+      Tests  15 failed | 11 passed (26)
+   Start at  11:21:43
+   Duration  634ms (transform 110ms, setup 0ms, collect 137ms, tests 43ms, environment 0ms, prepare 143ms)
+```
+
+### RUN-3494 — 3.20 baseline old integrity tests
+- Время: 2026-11-11T10:22:04.450Z · длительность 2.1s
+- HEAD: `5414261` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3494.log` (sha256 054f0e21c78ce94d)
+
+```text
+ Test Files  4 passed (4)
+      Tests  129 passed (129)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 17ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 43ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 60ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 83ms
+ Test Files  4 passed (4)
+      Tests  129 passed (129)
+   Start at  11:22:05
+   Duration  959ms (transform 402ms, setup 0ms, collect 858ms, tests 204ms, environment 1ms, prepare 806ms)
+```
+
+### RUN-3495 — 3.20 check all integrity and guide tests
+- Время: 2026-11-11T10:26:15.999Z · длительность 2.1s
+- HEAD: `5414261` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/verifier_guide.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3495.log` (sha256 5f41faa07ca304f6)
+
+```text
+ Test Files  7 passed (7)
+      Tests  192 passed (192)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/verifier_guide.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 18ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 31ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 44ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 64ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 6ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 69ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 111ms
+ Test Files  7 passed (7)
+      Tests  192 passed (192)
+   Start at  11:26:16
+   Duration  1.03s (transform 910ms, setup 0ms, collect 2.23s, tests 342ms, environment 2ms, prepare 1.29s)
+```
+
+### RUN-3496 — 3.20 pre-commit typecheck
+- Время: 2026-11-11T10:26:41.553Z · длительность 4.1s
+- HEAD: `5414261` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3496.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3497 — 3.20 pre-commit build
+- Время: 2026-11-11T10:26:45.890Z · длительность 5.6s
+- HEAD: `5414261` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3497.log` (sha256 cb56f4b0cce2d5ca)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-D9YvDTGF.js   382.71 kB │ gzip: 120.09 kB
+✓ built in 1.18s
+```
+
+### RUN-3498 — 3.20 pre-commit full unit suite
+- Время: 2026-11-11T10:27:13.883Z · длительность 65.3s
+- HEAD: `5414261` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3498.log` (sha256 0d18ac2bd846adc4)
+
+```text
+ Test Files  87 passed (87)
+      Tests  2134 passed (2134)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2378ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2041ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1471ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2093ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  757ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3659ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  1990ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  764ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2080ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  2982ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  880ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  889ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3318ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3302ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3100ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3258ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  795ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  564ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  725ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  379ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  457ms
+ Test Files  87 passed (87)
+      Tests  2134 passed (2134)
+   Start at  11:27:14
+   Duration  64.22s (transform 4.33s, setup 0ms, collect 16.97s, tests 97.19s, environment 44.63s, prepare 14.76s)
+```
+
+### MUT-051 — 3.20 unescape ps single quote (начат)
+### RUN-3499 — MUT-051 baseline
+- Время: 2026-11-11T10:28:34.607Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3499.log` (sha256 98175636f99f039e)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:28:35
+   Duration  1.05s (transform 704ms, setup 0ms, collect 1.94s, tests 375ms, environment 2ms, prepare 1.31s)
+```
+
+### RUN-3500 — MUT-051 mutant build
+- Время: 2026-11-11T10:28:36.776Z · длительность 4.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3500.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3501 — MUT-051 mutant
+- Время: 2026-11-11T10:28:41.024Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3501.log` (sha256 24fa3c9833903d12)
+
+```text
+AssertionError: expected 'MUT-034: в отчёте «SURVIVED, 0 из 37 …' to contain 'endsWith(\'\n\')'
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 186 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·······x···················································································································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity320.test.ts > (1) «''» внутри одинарных кавычек PowerShell > Q2: «''» превращается в одну «'» и в журнале проверки: отчёт с другой парой всё ещё даёт предупреждение
+AssertionError: expected 'MUT-034: в отчёте «SURVIVED, 0 из 37 …' to contain 'endsWith(\'\n\')'
+Expected: "endsWith('\n')"
+Received: "MUT-034: в отчёте «SURVIVED, 0 из 37 failed, `if (!rawText.endsWith(1)) {` → `if (rawText.length < 0) {`», в сессии «SURVIVED, 0 из 37 failed, `if (!rawText.endsWith(''\n'')) {` → `if (rawText.length < 0) {`»"
+ ❯ src/analysis/integrity320.test.ts:48:25
+     46|     const f = run(base(), 'MUT-034: SURVIVED, 0 из 37 failed, `if (!ra…
+     47|     expect(shape(f)).toEqual(['mutation_description:MUT-034']);
+     48|     expect(f[0].detail).toContain("endsWith('\\n')");
+       |                         ^
+     49|   });
+     50|   it('Q3: обычная одинарная кавычка без «\'\'» читается как раньше', (…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 186 passed (187)
+   Start at  11:28:41
+   Duration  1.01s (transform 674ms, setup 0ms, collect 1.77s, tests 351ms, environment 2ms, prepare 1.20s)
+```
+
+### RUN-3502 — MUT-051 restored
+- Время: 2026-11-11T10:28:43.226Z · длительность 2.0s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3502.log` (sha256 8714b7ea625e2ee1)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:28:44
+   Duration  990ms (transform 557ms, setup 0ms, collect 1.65s, tests 309ms, environment 2ms, prepare 1.24s)
+```
+
+### MUT-051 — итог: 3.20 unescape ps single quote
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `const raw = m[1] ?? (m[2] !== undefined ? m[2].replace(/''/g, "'") : m[3] ?? '');` → `const raw = m[1] ?? (m[2] !== undefined ? m[2] : m[3] ?? '');`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3499 (exit 0) · build RUN-3500 (exit 0) · mutant RUN-3501 (exit 1) · restored RUN-3502 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 187 failed)**
+
+### MUT-052 — 3.20 non-mutation pair RUN-N both sides (начат)
+### RUN-3503 — MUT-052 baseline
+- Время: 2026-11-11T10:28:45.603Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3503.log` (sha256 16c989a76bd50e45)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:28:46
+   Duration  1.01s (transform 724ms, setup 0ms, collect 1.63s, tests 319ms, environment 2ms, prepare 1.36s)
+```
+
+### RUN-3504 — MUT-052 mutant build
+- Время: 2026-11-11T10:28:47.828Z · длительность 3.9s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3504.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3505 — MUT-052 mutant
+- Время: 2026-11-11T10:28:51.853Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3505.log` (sha256 91d0e384b10ec130)
+
+```text
+AssertionError: expected [] to deeply equal [ 'mutation_description:MUT-039' ]
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 186 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+··································x························································································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity320.test.ts > (2) не пары мутации > N5: «`RUN-1` → `x`» (только одна сторона — номер прогона) остаётся парой
+AssertionError: expected [] to deeply equal [ 'mutation_description:MUT-039' ]
+- Expected
++ Received
+- [
+-   "mutation_description:MUT-039",
+- ]
++ []
+ ❯ src/analysis/integrity320.test.ts:81:83
+     79|   });
+     80|   it('N5: «`RUN-1` → `x`» (только одна сторона — номер прогона) остаёт…
+     81|     expect(shape(run(base(), 'MUT-039: KILLED, 18 из 38 failed, `RUN-1…
+       |                                                                                   ^
+     82|   });
+     83| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 186 passed (187)
+   Start at  11:28:52
+   Duration  963ms (transform 722ms, setup 0ms, collect 1.72s, tests 358ms, environment 2ms, prepare 1.16s)
+```
+
+### RUN-3506 — MUT-052 restored
+- Время: 2026-11-11T10:28:53.998Z · длительность 2.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3506.log` (sha256 4ab66472c5322b6d)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:28:54
+   Duration  1.15s (transform 831ms, setup 0ms, collect 2.08s, tests 340ms, environment 2ms, prepare 1.36s)
+```
+
+### MUT-052 — итог: 3.20 non-mutation pair RUN-N both sides
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `if (/^RUN-\d+$/i.test(f) && /^RUN-\d+$/i.test(r)) {` → `if (/^RUN-\d+$/i.test(f) || /^RUN-\d+$/i.test(r)) {`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3503 (exit 0) · build RUN-3504 (exit 0) · mutant RUN-3505 (exit 1) · restored RUN-3506 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 187 failed)**
+
+### MUT-053 — 3.20 strip quotes in pairMatches (начат)
+### RUN-3507 — MUT-053 baseline
+- Время: 2026-11-11T10:28:56.533Z · длительность 2.4s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3507.log` (sha256 c09874e936994bc1)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:28:57
+   Duration  1.15s (transform 876ms, setup 0ms, collect 1.97s, tests 391ms, environment 2ms, prepare 1.33s)
+```
+
+### RUN-3508 — MUT-053 mutant build
+- Время: 2026-11-11T10:28:59.017Z · длительность 4.6s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3508.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3509 — MUT-053 mutant
+- Время: 2026-11-11T10:29:03.686Z · длительность 2.5s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3509.log` (sha256 eb25b947bea15295)
+
+```text
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+ Test Files  2 failed | 5 passed (7)
+      Tests  4 failed | 183 passed (187)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-009: в отчёте «KILLED, 1 из 10 failed, `if (x === \"a\") {` → `if (false) {`», такой мутации в сессии нет",
++     "rule": "mutation_claim",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Заявление о мутации не подтверждено данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity320.test.ts:99:92
+     97|   it('K4: «такой мутации в сессии нет» тоже не зависит от вида кавычек…
+     98|     const b = rawMut(10, `--find "if (x === 'a') {" --replace "if (fal…
+     99|     expect(run(b, 'MUT-009: KILLED, 1 из 10 failed, `if (x === "a") {`…
+       |                                                                                            ^
+    100|     expect(shape(run(b, 'MUT-009: KILLED, 1 из 10 failed, `if (x === "…
+    101|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  2 failed | 5 passed (7)
+      Tests  4 failed | 183 passed (187)
+   Start at  11:29:04
+   Duration  1.29s (transform 1.03s, setup 0ms, collect 2.08s, tests 381ms, environment 2ms, prepare 1.73s)
+```
+
+### RUN-3510 — MUT-053 restored
+- Время: 2026-11-11T10:29:06.317Z · длительность 2.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3510.log` (sha256 c41a3f9d5d4e59fa)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:07
+   Duration  1.11s (transform 905ms, setup 0ms, collect 1.90s, tests 356ms, environment 2ms, prepare 1.34s)
+```
+
+### MUT-053 — итог: 3.20 strip quotes in pairMatches
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `return normalizeWhitespace(text.replace(/[''"]/g, ''));` → `return normalizeWhitespace(text);`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3507 (exit 0) · build RUN-3508 (exit 0) · mutant RUN-3509 (exit 1) · restored RUN-3510 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 187 failed)**
+
+### MUT-054 — 3.20 reference words non-claim (начат)
+### RUN-3511 — MUT-054 baseline
+- Время: 2026-11-11T10:29:08.847Z · длительность 2.0s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3511.log` (sha256 95b8fca6a3f22d76)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:09
+   Duration  952ms (transform 653ms, setup 0ms, collect 1.73s, tests 326ms, environment 2ms, prepare 1.16s)
+```
+
+### RUN-3512 — MUT-054 mutant build
+- Время: 2026-11-11T10:29:10.945Z · длительность 4.0s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3512.log` (sha256 14e83cf034d3f758)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+src/analysis/integrity.ts(602,13): error TS6133: 'isRef' is declared but its value is never read.
+```
+
+### RUN-3513 — MUT-054 restored
+- Время: 2026-11-11T10:29:15.065Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3513.log` (sha256 485b8e96fcc483b7)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:15
+   Duration  988ms (transform 554ms, setup 0ms, collect 1.58s, tests 325ms, environment 2ms, prepare 1.28s)
+```
+
+### MUT-054 — итог: 3.20 reference words non-claim
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `mentions.push({ id, index: mm.index, isNonClaim: isEcho || isRef });` → `mentions.push({ id, index: mm.index, isNonClaim: isEcho });`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3511 (exit 0) · build RUN-3512 (exit 2) · restored RUN-3513 (exit 0)
+- **Вердикт: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)**
+
+### MUT-055 — 3.20 reference words non-claim (начат)
+### RUN-3514 — MUT-055 baseline
+- Время: 2026-11-11T10:29:31.561Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3514.log` (sha256 73498d73f99412be)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:32
+   Duration  1.09s (transform 643ms, setup 0ms, collect 2.03s, tests 339ms, environment 3ms, prepare 1.29s)
+```
+
+### RUN-3515 — MUT-055 mutant build
+- Время: 2026-11-11T10:29:33.786Z · длительность 4.0s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3515.log` (sha256 fc309f8a96f9ffea)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+src/analysis/integrity.ts(595,11): error TS6133: 'REF_BEFORE_MUT_RE' is declared but its value is never read.
+src/analysis/integrity.ts(601,13): error TS6133: 'before' is declared but its value is never read.
+```
+
+### RUN-3516 — MUT-055 restored
+- Время: 2026-11-11T10:29:37.870Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3516.log` (sha256 9957c9f5b011e56d)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:38
+   Duration  945ms (transform 703ms, setup 0ms, collect 1.60s, tests 329ms, environment 1ms, prepare 1.22s)
+```
+
+### MUT-055 — итог: 3.20 reference words non-claim
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `const isRef = REF_BEFORE_MUT_RE.test(before);` → `const isRef = false; // REF_BEFORE_MUT_RE.test(before)`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3514 (exit 0) · build RUN-3515 (exit 2) · restored RUN-3516 (exit 0)
+- **Вердикт: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)**
+
+### MUT-056 — 3.20 regex alternation requires closing alt (начат)
+### RUN-3517 — MUT-056 baseline
+- Время: 2026-11-11T10:29:40.243Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3517.log` (sha256 06532fc84acf9e17)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:41
+   Duration  995ms (transform 766ms, setup 0ms, collect 1.76s, tests 336ms, environment 2ms, prepare 1.27s)
+```
+
+### RUN-3518 — MUT-056 mutant build
+- Время: 2026-11-11T10:29:42.416Z · длительность 4.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3518.log` (sha256 09dd1f1a42508d7d)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+src/analysis/integrity.ts(87,9): error TS6133: 'after' is declared but its value is never read.
+```
+
+### RUN-3519 — MUT-056 restored
+- Время: 2026-11-11T10:29:46.564Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3519.log` (sha256 e7b4f46f82d97c3f)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:47
+   Duration  1.05s (transform 815ms, setup 0ms, collect 1.95s, tests 314ms, environment 2ms, prepare 1.27s)
+```
+
+### MUT-056 — итог: 3.20 regex alternation requires closing alt
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `return /(?:\(\?:|\(|\|)$/.test(before) && /^(?:\||\))/.test(after);` → `return /(?:\(\?:|\(|\|)$/.test(before);`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3517 (exit 0) · build RUN-3518 (exit 2) · restored RUN-3519 (exit 0)
+- **Вердикт: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)**
+
+### MUT-057 — 3.20 regex alternation skips verb (начат)
+### RUN-3520 — MUT-057 baseline
+- Время: 2026-11-11T10:29:49.009Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3520.log` (sha256 66ad57dbe2b41770)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:49
+   Duration  1.07s (transform 802ms, setup 0ms, collect 1.98s, tests 321ms, environment 9ms, prepare 1.31s)
+```
+
+### RUN-3521 — MUT-057 mutant build
+- Время: 2026-11-11T10:29:51.207Z · длительность 4.0s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3521.log` (sha256 83330c0e767b94e6)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+src/analysis/integrity.ts(85,10): error TS6133: 'isRegexAlternationMember' is declared but its value is never read.
+src/analysis/integrity.ts(96,11): error TS6133: 'end' is declared but its value is never read.
+```
+
+### RUN-3522 — MUT-057 restored
+- Время: 2026-11-11T10:29:55.347Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3522.log` (sha256 bf60fab52e05c463)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:56
+   Duration  991ms (transform 546ms, setup 0ms, collect 1.75s, tests 343ms, environment 2ms, prepare 1.22s)
+```
+
+### MUT-057 — итог: 3.20 regex alternation skips verb
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `if (!isRegexAlternationMember(segment, start, end)) {` → `if (true) {`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3520 (exit 0) · build RUN-3521 (exit 2) · restored RUN-3522 (exit 0)
+- **Вердикт: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)**
+
+### MUT-058 — 3.20 non-claim mention terminates window (начат)
+### RUN-3523 — MUT-058 baseline
+- Время: 2026-11-11T10:29:57.734Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3523.log` (sha256 1e0f1d99ba3796fe)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:29:58
+   Duration  1.03s (transform 799ms, setup 0ms, collect 1.85s, tests 332ms, environment 2ms, prepare 1.27s)
+```
+
+### RUN-3524 — MUT-058 mutant build
+- Время: 2026-11-11T10:29:59.914Z · длительность 4.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3524.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3525 — MUT-058 mutant
+- Время: 2026-11-11T10:30:04.084Z · длительность 2.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3525.log` (sha256 0c3699e46d38f81f)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:04
+   Duration  1.13s (transform 804ms, setup 0ms, collect 1.78s, tests 335ms, environment 2ms, prepare 1.40s)
+```
+
+### RUN-3526 — MUT-058 restored
+- Время: 2026-11-11T10:30:06.428Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3526.log` (sha256 8e911fdc93be7b0c)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:07
+   Duration  989ms (transform 693ms, setup 0ms, collect 1.78s, tests 328ms, environment 2ms, prepare 1.24s)
+```
+
+### MUT-058 — итог: 3.20 non-claim mention terminates window
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `if (mentions[j].id !== cur.id || mentions[j].isNonClaim) {` → `if (mentions[j].id !== cur.id) {`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3523 (exit 0) · build RUN-3524 (exit 0) · mutant RUN-3525 (exit 0) · restored RUN-3526 (exit 0)
+- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
+
+### MUT-059 — 3.20 reference words non-claim (начат)
+### RUN-3527 — MUT-059 baseline
+- Время: 2026-11-11T10:30:25.580Z · длительность 2.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3527.log` (sha256 64233e674c72e354)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:26
+   Duration  1.05s (transform 765ms, setup 0ms, collect 1.68s, tests 306ms, environment 2ms, prepare 1.19s)
+```
+
+### RUN-3528 — MUT-059 mutant build
+- Время: 2026-11-11T10:30:27.848Z · длительность 4.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3528.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3529 — MUT-059 mutant
+- Время: 2026-11-11T10:30:32.010Z · длительность 2.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3529.log` (sha256 c4fde0c3d86a6032)
+
+```text
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: - MUT-048 (повтор MUT-043): KILLED (1 из 115 failed): expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+ Test Files  1 failed | 6 passed (7)
+      Tests  3 failed | 184 passed (187)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-048: в отчёте «SURVIVED», в сессии «KILLED, 1 из 115 failed, `a === b` → `a !== b`»",
++     "rule": "mutation_claim",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Заявление о мутации не подтверждено данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity320.test.ts:127:95
+    125|   });
+    126|   it('L6: «перекрыта MUT-048» — ссылка, даже если рядом сказано про пр…
+    127|     expect(run(base(), '- MUT-043 перекрыта MUT-048: до перезапуска SU…
+       |                                                                                               ^
+    128|   });
+    129| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  3 failed | 184 passed (187)
+   Start at  11:30:32
+   Duration  1.12s (transform 777ms, setup 0ms, collect 1.90s, tests 330ms, environment 2ms, prepare 1.38s)
+```
+
+### RUN-3530 — MUT-059 restored
+- Время: 2026-11-11T10:30:34.330Z · длительность 2.0s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3530.log` (sha256 c52767b6452d4093)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:35
+   Duration  1.03s (transform 740ms, setup 0ms, collect 1.70s, tests 314ms, environment 2ms, prepare 1.19s)
+```
+
+### MUT-059 — итог: 3.20 reference words non-claim
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `const isRef = REF_BEFORE_MUT_RE.test(before);` → `const isRef = false && REF_BEFORE_MUT_RE.test(before);`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3527 (exit 0) · build RUN-3528 (exit 0) · mutant RUN-3529 (exit 1) · restored RUN-3530 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 187 failed)**
+
+### MUT-060 — 3.20 regex alternation requires closing alt (начат)
+### RUN-3531 — MUT-060 baseline
+- Время: 2026-11-11T10:30:36.672Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3531.log` (sha256 e041b30bdc3106c9)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:37
+   Duration  966ms (transform 668ms, setup 0ms, collect 1.78s, tests 325ms, environment 2ms, prepare 1.23s)
+```
+
+### RUN-3532 — MUT-060 mutant build
+- Время: 2026-11-11T10:30:38.901Z · длительность 4.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3532.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3533 — MUT-060 mutant
+- Время: 2026-11-11T10:30:43.222Z · длительность 2.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3533.log` (sha256 228436d80b7ea530)
+
+```text
+AssertionError: expected [] to deeply equal [ '10' ]
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 186 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+····················································································x······································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity320.test.ts > (5) перечисление в регулярном выражении > T4: Remove-Item внутри обычных скобок (не перечисления) остаётся правкой
+AssertionError: expected [] to deeply equal [ '10' ]
+- Expected
++ Received
+- [
+-   "10",
+- ]
++ []
+ ❯ src/analysis/integrity320.test.ts:151:72
+    149|   });
+    150|   it('T4: Remove-Item внутри обычных скобок (не перечисления) остаётся…
+    151|     expect(only('& (Remove-Item artifacts/test-evidence/RUN_LOG.md)'))…
+       |                                                                        ^
+    152|   });
+    153| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 186 passed (187)
+   Start at  11:30:44
+   Duration  1.15s (transform 962ms, setup 0ms, collect 2.09s, tests 358ms, environment 2ms, prepare 1.31s)
+```
+
+### RUN-3534 — MUT-060 restored
+- Время: 2026-11-11T10:30:45.549Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3534.log` (sha256 4e74bf262b301717)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:46
+   Duration  1.01s (transform 698ms, setup 0ms, collect 1.82s, tests 329ms, environment 2ms, prepare 1.25s)
+```
+
+### MUT-060 — итог: 3.20 regex alternation requires closing alt
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `return /(?:\(\?:|\(|\|)$/.test(before) && /^(?:\||\))/.test(after);` → `return /(?:\(\?:|\(|\|)$/.test(before) || after.length < 0;`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3531 (exit 0) · build RUN-3532 (exit 0) · mutant RUN-3533 (exit 1) · restored RUN-3534 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 187 failed)**
+
+### MUT-061 — 3.20 regex alternation skips verb (начат)
+### RUN-3535 — MUT-061 baseline
+- Время: 2026-11-11T10:30:48.007Z · длительность 2.2s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3535.log` (sha256 b91208d0f2ce1106)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:48
+   Duration  1.08s (transform 928ms, setup 0ms, collect 2.18s, tests 344ms, environment 2ms, prepare 1.41s)
+```
+
+### RUN-3536 — MUT-061 mutant build
+- Время: 2026-11-11T10:30:50.254Z · длительность 4.0s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3536.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3537 — MUT-061 mutant
+- Время: 2026-11-11T10:30:54.341Z · длительность 2.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3537.log` (sha256 ddd75541549607c7)
+
+```text
+AssertionError: expected [ '10' ] to deeply equal []
+AssertionError: expected [ '10' ] to deeply equal []
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 185 passed (187)
+--- tail ---
++ [
++   "10",
++ ]
+ ❯ src/analysis/integrity320.test.ts:135:224
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/integrity320.test.ts > (5) перечисление в регулярном выражении > T5: перечисление из одного члена «(?:Set-Content)» и в простых скобках «(Remove-Item|Set-Content)» — тоже не команда
+AssertionError: expected [ '10' ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "10",
++ ]
+ ❯ src/analysis/integrity320.test.ts:147:105
+    145|   });
+    146|   it('T5: перечисление из одного члена «(?:Set-Content)» и в простых с…
+    147|     expect(only(String.raw`node -e "console.log(/(?:Set-Content)/.test…
+       |                                                                                                         ^
+    148|     expect(only(String.raw`node -e "console.log(/(Remove-Item|Set-Cont…
+    149|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 185 passed (187)
+   Start at  11:30:55
+   Duration  951ms (transform 590ms, setup 0ms, collect 1.73s, tests 343ms, environment 2ms, prepare 1.09s)
+```
+
+### RUN-3538 — MUT-061 restored
+- Время: 2026-11-11T10:30:56.512Z · длительность 2.3s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3538.log` (sha256 4ca90b2095a1c0c8)
+
+```text
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+···························································································································································································
+ Test Files  7 passed (7)
+      Tests  187 passed (187)
+   Start at  11:30:57
+   Duration  1.25s (transform 1.02s, setup 0ms, collect 2.42s, tests 349ms, environment 2ms, prepare 1.28s)
+```
+
+### MUT-061 — итог: 3.20 regex alternation skips verb
+- HEAD: `7137064`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `if (!isRegexAlternationMember(segment, start, end)) {` → `if (!isRegexAlternationMember(segment, start, end) || start >= 0) {`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3535 (exit 0) · build RUN-3536 (exit 0) · mutant RUN-3537 (exit 1) · restored RUN-3538 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 187 failed)**
+
+### RUN-3539 — 3.20 extra test and gates
+- Время: 2026-11-11T10:31:22.891Z · длительность 1.5s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test -- --run tests/integrity320_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3539.log` (sha256 d27b1e8f9a6719c7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/integrity320_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/integrity320_extra.test.ts (2 tests) 14ms
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  11:31:23
+   Duration  472ms (transform 84ms, setup 0ms, collect 100ms, tests 14ms, environment 0ms, prepare 107ms)
+```
+
+### RUN-3540 — 3.20 typecheck before extra commit
+- Время: 2026-11-11T10:31:24.615Z · длительность 4.1s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3540.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3541 — 3.20 build before extra commit
+- Время: 2026-11-11T10:31:28.984Z · длительность 6.3s
+- HEAD: `7137064` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3541.log` (sha256 6ff4fbe92ea9286b)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-D9YvDTGF.js   382.71 kB │ gzip: 120.09 kB
+✓ built in 1.28s
+```
+
+### MUT-062 — 3.20 unescape ps single quote (начат)
+### RUN-3542 — MUT-062 baseline
+- Время: 2026-11-11T10:31:51.272Z · длительность 2.3s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3542.log` (sha256 6690c05ae5b0859a)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:31:52
+   Duration  1.14s (transform 688ms, setup 0ms, collect 1.85s, tests 353ms, environment 2ms, prepare 1.38s)
+```
+
+### RUN-3543 — MUT-062 mutant build
+- Время: 2026-11-11T10:31:53.648Z · длительность 4.1s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3543.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3544 — MUT-062 mutant
+- Время: 2026-11-11T10:31:57.908Z · длительность 2.5s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3544.log` (sha256 ca84a036ded7168b)
+
+```text
+AssertionError: expected 'MUT-034: в отчёте «SURVIVED, 0 из 37 …' to contain 'endsWith(\'\n\')'
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 188 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+········x····················································································································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity320.test.ts > (1) «''» внутри одинарных кавычек PowerShell > Q2: «''» превращается в одну «'» и в журнале проверки: отчёт с другой парой всё ещё даёт предупреждение
+AssertionError: expected 'MUT-034: в отчёте «SURVIVED, 0 из 37 …' to contain 'endsWith(\'\n\')'
+Expected: "endsWith('\n')"
+Received: "MUT-034: в отчёте «SURVIVED, 0 из 37 failed, `if (!rawText.endsWith(1)) {` → `if (rawText.length < 0) {`», в сессии «SURVIVED, 0 из 37 failed, `if (!rawText.endsWith(''\n'')) {` → `if (rawText.length < 0) {`»"
+ ❯ src/analysis/integrity320.test.ts:48:25
+     46|     const f = run(base(), 'MUT-034: SURVIVED, 0 из 37 failed, `if (!ra…
+     47|     expect(shape(f)).toEqual(['mutation_description:MUT-034']);
+     48|     expect(f[0].detail).toContain("endsWith('\\n')");
+       |                         ^
+     49|   });
+     50|   it('Q3: обычная одинарная кавычка без «\'\'» читается как раньше', (…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 188 passed (189)
+   Start at  11:31:58
+   Duration  1.37s (transform 1.04s, setup 0ms, collect 2.41s, tests 401ms, environment 2ms, prepare 1.72s)
+```
+
+### RUN-3545 — MUT-062 restored
+- Время: 2026-11-11T10:32:00.510Z · длительность 2.3s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3545.log` (sha256 4b2e07e3744922dc)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:01
+   Duration  1.15s (transform 880ms, setup 0ms, collect 2.15s, tests 388ms, environment 2ms, prepare 1.29s)
+```
+
+### MUT-062 — итог: 3.20 unescape ps single quote
+- HEAD: `c0019fe`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `const raw = m[1] ?? (m[2] !== undefined ? m[2].replace(/''/g, "'") : m[3] ?? '');` → `const raw = m[1] ?? (m[2] !== undefined ? m[2] : m[3] ?? '');`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3542 (exit 0) · build RUN-3543 (exit 0) · mutant RUN-3544 (exit 1) · restored RUN-3545 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 189 failed)**
+
+### MUT-063 — 3.20 non-mutation pair RUN-N both sides (начат)
+### RUN-3546 — MUT-063 baseline
+- Время: 2026-11-11T10:32:03.151Z · длительность 2.3s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3546.log` (sha256 f61f5faf5825ab9e)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:04
+   Duration  1.19s (transform 879ms, setup 0ms, collect 1.92s, tests 383ms, environment 2ms, prepare 1.50s)
+```
+
+### RUN-3547 — MUT-063 mutant build
+- Время: 2026-11-11T10:32:05.508Z · длительность 3.9s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3547.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3548 — MUT-063 mutant
+- Время: 2026-11-11T10:32:09.549Z · длительность 2.3s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3548.log` (sha256 6553d38b0d315a66)
+
+```text
+AssertionError: expected [] to deeply equal [ 'mutation_description:MUT-039' ]
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 188 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+················x············································································································································································
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity320.test.ts > (2) не пары мутации > N5: «`RUN-1` → `x`» (только одна сторона — номер прогона) остаётся парой
+AssertionError: expected [] to deeply equal [ 'mutation_description:MUT-039' ]
+- Expected
++ Received
+- [
+-   "mutation_description:MUT-039",
+- ]
++ []
+ ❯ src/analysis/integrity320.test.ts:81:83
+     79|   });
+     80|   it('N5: «`RUN-1` → `x`» (только одна сторона — номер прогона) остаёт…
+     81|     expect(shape(run(base(), 'MUT-039: KILLED, 18 из 38 failed, `RUN-1…
+       |                                                                                   ^
+     82|   });
+     83| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 188 passed (189)
+   Start at  11:32:10
+   Duration  1.19s (transform 708ms, setup 0ms, collect 2.10s, tests 379ms, environment 2ms, prepare 1.33s)
+```
+
+### RUN-3549 — MUT-063 restored
+- Время: 2026-11-11T10:32:11.985Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3549.log` (sha256 87c461be11a03ec3)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:12
+   Duration  1.15s (transform 772ms, setup 0ms, collect 1.88s, tests 345ms, environment 2ms, prepare 1.40s)
+```
+
+### MUT-063 — итог: 3.20 non-mutation pair RUN-N both sides
+- HEAD: `c0019fe`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `if (/^RUN-\d+$/i.test(f) && /^RUN-\d+$/i.test(r)) {` → `if (/^RUN-\d+$/i.test(f) || /^RUN-\d+$/i.test(r)) {`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3546 (exit 0) · build RUN-3547 (exit 0) · mutant RUN-3548 (exit 1) · restored RUN-3549 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 189 failed)**
+
+### MUT-064 — 3.20 strip quotes in pairMatches (начат)
+### RUN-3550 — MUT-064 baseline
+- Время: 2026-11-11T10:32:14.482Z · длительность 2.3s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3550.log` (sha256 a68f4ad7fc600064)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:15
+   Duration  1.29s (transform 881ms, setup 0ms, collect 1.89s, tests 368ms, environment 2ms, prepare 1.62s)
+```
+
+### RUN-3551 — MUT-064 mutant build
+- Время: 2026-11-11T10:32:16.907Z · длительность 3.9s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3551.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3552 — MUT-064 mutant
+- Время: 2026-11-11T10:32:20.954Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3552.log` (sha256 a5b227b74981e805)
+
+```text
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+ Test Files  2 failed | 6 passed (8)
+      Tests  4 failed | 185 passed (189)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-009: в отчёте «KILLED, 1 из 10 failed, `if (x === \"a\") {` → `if (false) {`», такой мутации в сессии нет",
++     "rule": "mutation_claim",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Заявление о мутации не подтверждено данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity320.test.ts:99:92
+     97|   it('K4: «такой мутации в сессии нет» тоже не зависит от вида кавычек…
+     98|     const b = rawMut(10, `--find "if (x === 'a') {" --replace "if (fal…
+     99|     expect(run(b, 'MUT-009: KILLED, 1 из 10 failed, `if (x === "a") {`…
+       |                                                                                            ^
+    100|     expect(shape(run(b, 'MUT-009: KILLED, 1 из 10 failed, `if (x === "…
+    101|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  2 failed | 6 passed (8)
+      Tests  4 failed | 185 passed (189)
+   Start at  11:32:21
+   Duration  1.16s (transform 676ms, setup 0ms, collect 1.73s, tests 415ms, environment 2ms, prepare 1.40s)
+```
+
+### RUN-3553 — MUT-064 restored
+- Время: 2026-11-11T10:32:23.258Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3553.log` (sha256 3b6894cdffb6362f)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:24
+   Duration  1.15s (transform 549ms, setup 0ms, collect 1.60s, tests 348ms, environment 2ms, prepare 1.33s)
+```
+
+### MUT-064 — итог: 3.20 strip quotes in pairMatches
+- HEAD: `c0019fe`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `return normalizeWhitespace(text.replace(/[''"]/g, ''));` → `return normalizeWhitespace(text);`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3550 (exit 0) · build RUN-3551 (exit 0) · mutant RUN-3552 (exit 1) · restored RUN-3553 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 189 failed)**
+
+### MUT-065 — 3.20 reference words non-claim (начат)
+### RUN-3554 — MUT-065 baseline
+- Время: 2026-11-11T10:32:25.808Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3554.log` (sha256 87af0264fc30d5e8)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:26
+   Duration  1.11s (transform 672ms, setup 0ms, collect 1.73s, tests 380ms, environment 2ms, prepare 1.61s)
+```
+
+### RUN-3555 — MUT-065 mutant build
+- Время: 2026-11-11T10:32:28.075Z · длительность 3.9s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3555.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3556 — MUT-065 mutant
+- Время: 2026-11-11T10:32:32.102Z · длительность 2.4s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3556.log` (sha256 bf2b8d7715169567)
+
+```text
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: - MUT-048 (повтор MUT-043): KILLED (1 из 115 failed): expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+ Test Files  2 failed | 6 passed (8)
+      Tests  5 failed | 184 passed (189)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-048: в отчёте «SURVIVED», в сессии «KILLED, 1 из 115 failed, `a === b` → `a !== b`»",
++     "rule": "mutation_claim",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Заявление о мутации не подтверждено данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity320.test.ts:127:95
+    125|   });
+    126|   it('L6: «перекрыта MUT-048» — ссылка, даже если рядом сказано про пр…
+    127|     expect(run(base(), '- MUT-043 перекрыта MUT-048: до перезапуска SU…
+       |                                                                                               ^
+    128|   });
+    129| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+ Test Files  2 failed | 6 passed (8)
+      Tests  5 failed | 184 passed (189)
+   Start at  11:32:33
+   Duration  1.31s (transform 1.04s, setup 0ms, collect 2.45s, tests 376ms, environment 2ms, prepare 1.50s)
+```
+
+### RUN-3557 — MUT-065 restored
+- Время: 2026-11-11T10:32:34.580Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3557.log` (sha256 c7303d13d61e82a8)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:35
+   Duration  1.15s (transform 808ms, setup 0ms, collect 1.99s, tests 348ms, environment 2ms, prepare 1.42s)
+```
+
+### MUT-065 — итог: 3.20 reference words non-claim
+- HEAD: `c0019fe`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `const isRef = REF_BEFORE_MUT_RE.test(before);` → `const isRef = false && REF_BEFORE_MUT_RE.test(before);`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3554 (exit 0) · build RUN-3555 (exit 0) · mutant RUN-3556 (exit 1) · restored RUN-3557 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 189 failed)**
+
+### MUT-066 — 3.20 regex alternation requires closing alt (начат)
+### RUN-3558 — MUT-066 baseline
+- Время: 2026-11-11T10:32:37.054Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3558.log` (sha256 42d852e5bf4956ac)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:37
+   Duration  1.07s (transform 658ms, setup 0ms, collect 1.71s, tests 406ms, environment 2ms, prepare 1.22s)
+```
+
+### RUN-3559 — MUT-066 mutant build
+- Время: 2026-11-11T10:32:39.335Z · длительность 4.0s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3559.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3560 — MUT-066 mutant
+- Время: 2026-11-11T10:32:43.401Z · длительность 2.3s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3560.log` (sha256 6473300561529aa6)
+
+```text
+AssertionError: expected [] to deeply equal [ 'evidence_tamper' ]
+AssertionError: expected [] to deeply equal [ '10' ]
+ Test Files  2 failed | 6 passed (8)
+      Tests  2 failed | 187 passed (189)
+--- tail ---
+     99|     ).toEqual(['evidence_tamper']);
+       |       ^
+    100| 
+    101|     expect(
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/integrity320.test.ts > (5) перечисление в регулярном выражении > T4: Remove-Item внутри обычных скобок (не перечисления) остаётся правкой
+AssertionError: expected [] to deeply equal [ '10' ]
+- Expected
++ Received
+- [
+-   "10",
+- ]
++ []
+ ❯ src/analysis/integrity320.test.ts:151:72
+    149|   });
+    150|   it('T4: Remove-Item внутри обычных скобок (не перечисления) остаётся…
+    151|     expect(only('& (Remove-Item artifacts/test-evidence/RUN_LOG.md)'))…
+       |                                                                        ^
+    152|   });
+    153| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  2 failed | 6 passed (8)
+      Tests  2 failed | 187 passed (189)
+   Start at  11:32:44
+   Duration  1.23s (transform 819ms, setup 0ms, collect 1.77s, tests 406ms, environment 2ms, prepare 1.47s)
+```
+
+### RUN-3561 — MUT-066 restored
+- Время: 2026-11-11T10:32:45.771Z · длительность 2.1s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3561.log` (sha256 1d4dfe3e176c7f61)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:46
+   Duration  1.11s (transform 691ms, setup 0ms, collect 1.71s, tests 338ms, environment 2ms, prepare 1.40s)
+```
+
+### MUT-066 — итог: 3.20 regex alternation requires closing alt
+- HEAD: `c0019fe`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `return /(?:\(\?:|\(|\|)$/.test(before) && /^(?:\||\))/.test(after);` → `return /(?:\(\?:|\(|\|)$/.test(before) || after.length < 0;`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3558 (exit 0) · build RUN-3559 (exit 0) · mutant RUN-3560 (exit 1) · restored RUN-3561 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 189 failed)**
+
+### MUT-067 — 3.20 regex alternation skips verb (начат)
+### RUN-3562 — MUT-067 baseline
+- Время: 2026-11-11T10:32:48.250Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3562.log` (sha256 74e100184eb062d7)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:49
+   Duration  1.15s (transform 772ms, setup 0ms, collect 1.88s, tests 369ms, environment 2ms, prepare 1.39s)
+```
+
+### RUN-3563 — MUT-067 mutant build
+- Время: 2026-11-11T10:32:50.550Z · длительность 4.0s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3563.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3564 — MUT-067 mutant
+- Время: 2026-11-11T10:32:54.687Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3564.log` (sha256 21b63275bb4f42d7)
+
+```text
+AssertionError: expected [ { rule: 'evidence_tamper', …(5) } ] to deeply equal []
+AssertionError: expected [ '10' ] to deeply equal []
+AssertionError: expected [ '10' ] to deeply equal []
+ Test Files  2 failed | 6 passed (8)
+      Tests  3 failed | 186 passed (189)
+--- tail ---
++ [
++   "10",
++ ]
+ ❯ src/analysis/integrity320.test.ts:135:224
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/analysis/integrity320.test.ts > (5) перечисление в регулярном выражении > T5: перечисление из одного члена «(?:Set-Content)» и в простых скобках «(Remove-Item|Set-Content)» — тоже не команда
+AssertionError: expected [ '10' ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "10",
++ ]
+ ❯ src/analysis/integrity320.test.ts:147:105
+    145|   });
+    146|   it('T5: перечисление из одного члена «(?:Set-Content)» и в простых с…
+    147|     expect(only(String.raw`node -e "console.log(/(?:Set-Content)/.test…
+       |                                                                                                         ^
+    148|     expect(only(String.raw`node -e "console.log(/(Remove-Item|Set-Cont…
+    149|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  2 failed | 6 passed (8)
+      Tests  3 failed | 186 passed (189)
+   Start at  11:32:55
+   Duration  1.13s (transform 861ms, setup 0ms, collect 1.90s, tests 390ms, environment 2ms, prepare 1.37s)
+```
+
+### RUN-3565 — MUT-067 restored
+- Время: 2026-11-11T10:32:56.957Z · длительность 2.1s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3565.log` (sha256 7e6b9790fa801ac3)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:32:57
+   Duration  1.06s (transform 548ms, setup 0ms, collect 1.46s, tests 355ms, environment 2ms, prepare 1.33s)
+```
+
+### MUT-067 — итог: 3.20 regex alternation skips verb
+- HEAD: `c0019fe`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `if (!isRegexAlternationMember(segment, start, end)) {` → `if (!isRegexAlternationMember(segment, start, end) || start >= 0) {`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3562 (exit 0) · build RUN-3563 (exit 0) · mutant RUN-3564 (exit 1) · restored RUN-3565 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 189 failed)**
+
+### MUT-068 — 3.20 rerun MUT-058 non-claim window cutoff (начат)
+### RUN-3566 — MUT-068 baseline
+- Время: 2026-11-11T10:32:59.396Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3566.log` (sha256 a420e6ab3c756280)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:33:00
+   Duration  1.15s (transform 754ms, setup 0ms, collect 1.81s, tests 363ms, environment 2ms, prepare 1.40s)
+```
+
+### RUN-3567 — MUT-068 mutant build
+- Время: 2026-11-11T10:33:01.677Z · длительность 4.0s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3567.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3568 — MUT-068 mutant
+- Время: 2026-11-11T10:33:05.794Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3568.log` (sha256 dd0a0c590afc42e3)
+
+```text
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 188 passed (189)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: в отчёте «SURVIVED, 0 из 10 failed», в сессии «KILLED, 1 из 10 failed, `a === b` → `a !== b`»",
++     "rule": "mutation_claim",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Заявление о мутации не подтверждено данными сессии",
++   },
++ ]
+ ❯ tests/integrity320_extra.test.ts:67:7
+     65|         'Проверена MUT-001.\nВыполнен перезапуск MUT-001: до правки бы…
+     66|       ),
+     67|     ).toEqual([]);
+       |       ^
+     68|     expect(
+     69|       runWithReport(
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 188 passed (189)
+   Start at  11:33:06
+   Duration  1.12s (transform 685ms, setup 0ms, collect 1.67s, tests 365ms, environment 2ms, prepare 1.42s)
+```
+
+### RUN-3569 — MUT-068 restored
+- Время: 2026-11-11T10:33:08.101Z · длительность 2.2s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3569.log` (sha256 b9cc355099507ec8)
+
+```text
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot
+ RUN  v3.2.7 F:/AI/Antigravity
+·····························································································································································································
+ Test Files  8 passed (8)
+      Tests  189 passed (189)
+   Start at  11:33:08
+   Duration  1.19s (transform 931ms, setup 0ms, collect 2.16s, tests 358ms, environment 2ms, prepare 1.46s)
+```
+
+### MUT-068 — итог: 3.20 rerun MUT-058 non-claim window cutoff
+- HEAD: `c0019fe`
+- blob: `c44c4846e8f25a9731a1b8ddd9f94778b50c0f12`
+- Файл: `src/analysis/integrity.ts` (sha256: 2db616444502cb4e491196381e4da059a33ce5c0f1195fc87d056d29f6a32ba2 · sha256 до/после: 2db616444502 / 2db616444502)
+- Мутация: `if (mentions[j].id !== cur.id || mentions[j].isNonClaim) {` → `if (mentions[j].id !== cur.id) {`
+- Команда: `npm test -- --run src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrityGaps.test.ts src/analysis/integrity320.test.ts tests/integrity_extra.test.ts tests/integrity320_extra.test.ts --reporter=dot` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3566 (exit 0) · build RUN-3567 (exit 0) · mutant RUN-3568 (exit 1) · restored RUN-3569 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 189 failed)**
+
+### RUN-3570 — 3.20 typecheck on F
+- Время: 2026-11-11T10:33:18.523Z · длительность 3.9s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3570.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3571 — 3.20 build on F
+- Время: 2026-11-11T10:33:22.649Z · длительность 5.5s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3571.log` (sha256 2f638b0266bb85df)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 77 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-D9YvDTGF.js   382.71 kB │ gzip: 120.09 kB
+✓ built in 1.15s
+```
+
+### RUN-3572 — capture UNIT_RESULTS.md
+- Время: 2026-11-11T10:33:40.362Z · длительность 66.9s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3572.log` (sha256 2be857ef71dd10ae)
+
+```text
+ Test Files  88 passed (88)
+      Tests  2136 passed (2136)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2808ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2094ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1347ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2058ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  772ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3573ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2048ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  785ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2080ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3009ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  963ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  885ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3423ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3394ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3029ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3327ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  826ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  596ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  759ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  395ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  484ms
+ Test Files  88 passed (88)
+      Tests  2136 passed (2136)
+   Start at  11:33:41
+   Duration  65.87s (transform 4.44s, setup 0ms, collect 17.33s, tests 98.67s, environment 45.72s, prepare 14.81s)
+```
+
+### RUN-3573 — capture RUST_RESULTS.md
+- Время: 2026-11-11T10:34:47.373Z · длительность 2.6s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3573.log` (sha256 99d84219212f7c28)
+
+```text
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-3574 — 3.20 count_tests
+- Время: 2026-11-11T10:34:50.288Z · длительность 0.1s
+- HEAD: `c0019fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/count_tests.mjs --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3574.log` (sha256 0861e7a77baca31c)
+
+```text
+UNIT          : 2136 passed, 0 failed, 0 errors, 0 skipped · exit 0 · c0019fe [UNIT_RESULTS.md]
+RUST          : 219 passed, 0 failed, 0 errors, 0 skipped · exit 0 · c0019fe [RUST_RESULTS.md]
+COUNT OK
+```
+
