@@ -56,13 +56,13 @@ const add = (ok, title, detail = '') => checks.push({ ok, title, detail });
 const warnings = [];
 
 // ---------- коммиты задачи ----------
-const logOut = git(['log', '--reverse', '--topo-order', '--name-only', `--format=%x1e%H%x1f%s%x1f%(trailers:key=${roleTrailer},valueonly,separator=%x2C)%x1f%(trailers:key=Mutation-Exempt,valueonly,separator=%x1E)%x1f%B%x1f`, `${base}..${headRef}`]);
+const logOut = git(['log', '--reverse', '--topo-order', '--name-only', `--format=%x1e%H%x1f%s%x1f%(trailers:key=${roleTrailer},valueonly,separator=%x2C)%x1f%(trailers:key=Mutation-Exempt,valueonly,separator=%x1D)%x1f%B%x1f`, `${base}..${headRef}`]);
 const commits = logOut.split('\x1e').filter((block) => block.trim()).map((block) => {
   const [sha, subject, rawRole, exemptTrailers, rawMsg, rawFiles] = block.split('\x1f');
   const cleanSha = sha.trim();
   const role = rawRole?.split(',')[0]?.trim().toLowerCase() || null;
   const files = (rawFiles || '').split('\n').map((s) => s.trim()).filter(Boolean);
-  const exemptLines = exemptTrailers ? exemptTrailers.split('\x1e').map((s) => s.trim()).filter(Boolean) : [];
+  const exemptLines = exemptTrailers ? exemptTrailers.split('\x1d').map((s) => s.trim()).filter(Boolean) : [];
   return { sha: cleanSha, short: cleanSha.slice(0, 7), role, files, subject: subject?.trim() || '', rawMsg: rawMsg?.trim() || '', exemptLines };
 });
 if (commits.length === 0) usage('в диапазоне BASE..HEAD нет коммитов');
