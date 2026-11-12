@@ -4036,3 +4036,115 @@ TASK NOT DONE (2)
 TASK DONE
 ```
 
+### RUN-3815 — 4.2-A verifier extra V5-V8
+- Время: 2026-11-12T19:40:10.793Z · длительность 2.0s
+- HEAD: `df82d5c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/timetravel_ipc_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3815.log` (sha256 ae1531a33535ea4d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 135ms
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+   Start at  20:40:11
+   Duration  756ms (transform 102ms, setup 0ms, collect 121ms, tests 135ms, environment 0ms, prepare 235ms)
+```
+
+### RUN-3816 — capture UNIT_RESULTS.md
+- Время: 2026-11-12T19:42:02.569Z · длительность 80.7s
+- HEAD: `336a35c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3816.log` (sha256 9cf3896d94c6e064)
+
+```text
+ Test Files  95 passed (95)
+      Tests  2192 passed (2192)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  2857ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2067ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1532ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2349ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  908ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4234ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2255ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  857ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2365ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3301ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  970ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1009ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3605ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3624ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3268ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3592ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  881ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  658ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  774ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  440ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  520ms
+ Test Files  95 passed (95)
+      Tests  2192 passed (2192)
+   Start at  20:42:03
+   Duration  79.55s (transform 5.66s, setup 0ms, collect 21.17s, tests 174.84s, environment 52.03s, prepare 16.90s)
+```
+
+### RUN-3817 — capture RUST_RESULTS.md
+- Время: 2026-11-12T19:43:23.423Z · длительность 3.2s
+- HEAD: `336a35c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3817.log` (sha256 b94b3fac48fd4469)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
