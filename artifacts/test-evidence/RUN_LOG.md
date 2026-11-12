@@ -3955,3 +3955,84 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3811 — 4.2-A verify_task
+- Время: 2026-11-12T06:56:05.787Z · длительность 0.3s
+- HEAD: `f906d4a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base bbbfa20 --solo`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3811.log` (sha256 e7eb00dc1e337fe7)
+
+```text
+Задача bbbfa20..f906d4a · последний коммит с кодом f41bc2f · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3809 на f41bc2f: 2188 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-3810 на f41bc2f: 259 passed, 0 failed
+✘ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: нет успешного прогона на f41bc2f
+✘ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: нет успешного прогона на f41bc2f
+✔ Capture [UNIT_RESULTS.md]: RUN-3809 на f41bc2f: 2188 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-3810 на f41bc2f: 259 passed, 0 failed
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-006, MUT-007, MUT-008, MUT-009 KILLED на f41bc2f
+✔ Мутации [src-tauri/src/interfaces/timetravel_ipc.rs]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 KILLED на f41bc2f
+✔ Мутации [src-tauri/src/lib.rs]: MUT-011, MUT-012, MUT-013, MUT-014 KILLED на f41bc2f
+✔ Мутации [src/components/diff/lineDiff.ts]: MUT-026, MUT-027, MUT-028, MUT-029 KILLED на f41bc2f
+✔ Мутации [src/services/ipcClient.ts]: MUT-020, MUT-021, MUT-022, MUT-024, MUT-025 KILLED на f41bc2f
+✔ Мутации [src/types/timetravel.ts]: MUT-015, MUT-016, MUT-017, MUT-018 KILLED на f41bc2f
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 137
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ мутации для src-tauri/src/interfaces/mod.rs не требуются по трейлеру Mutation-Exempt: только объявления модулей и реэкспорт, логики нет — аудитор проверяет обоснование
+TASK NOT DONE (2)
+```
+
+### RUN-3812 — 4.2-A cargo fmt on f41bc2f
+- Время: 2026-11-12T06:59:02.465Z · длительность 0.5s
+- HEAD: `f906d4a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3812.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-3813 — 4.2-A clippy on f41bc2f
+- Время: 2026-11-12T06:59:07.322Z · длительность 3.1s
+- HEAD: `f906d4a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3813.log` (sha256 e0c70e28eceda09f)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.92s
+```
+
+### RUN-3814 — 4.2-A verify_task
+- Время: 2026-11-12T06:59:15.840Z · длительность 0.3s
+- HEAD: `f906d4a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base bbbfa20 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3814.log` (sha256 c986671f54f1c962)
+
+```text
+Задача bbbfa20..f906d4a · последний коммит с кодом f41bc2f · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3809 на f41bc2f: 2188 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-3810 на f41bc2f: 259 passed, 0 failed
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-3812 на f41bc2f: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-3813 на f41bc2f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-3809 на f41bc2f: 2188 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-3810 на f41bc2f: 259 passed, 0 failed
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-006, MUT-007, MUT-008, MUT-009 KILLED на f41bc2f
+✔ Мутации [src-tauri/src/interfaces/timetravel_ipc.rs]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 KILLED на f41bc2f
+✔ Мутации [src-tauri/src/lib.rs]: MUT-011, MUT-012, MUT-013, MUT-014 KILLED на f41bc2f
+✔ Мутации [src/components/diff/lineDiff.ts]: MUT-026, MUT-027, MUT-028, MUT-029 KILLED на f41bc2f
+✔ Мутации [src/services/ipcClient.ts]: MUT-020, MUT-021, MUT-022, MUT-024, MUT-025 KILLED на f41bc2f
+✔ Мутации [src/types/timetravel.ts]: MUT-015, MUT-016, MUT-017, MUT-018 KILLED на f41bc2f
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 140
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ мутации для src-tauri/src/interfaces/mod.rs не требуются по трейлеру Mutation-Exempt: только объявления модулей и реэкспорт, логики нет — аудитор проверяет обоснование
+TASK DONE
+```
+
