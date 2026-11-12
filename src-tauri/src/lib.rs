@@ -7,11 +7,13 @@ pub mod interfaces;
 pub fn run() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
+        .manage(interfaces::timetravel_ipc::LoadedSessionCache::default())
         .invoke_handler(tauri::generate_handler![
             interfaces::ipc_commands::get_system_status,
             interfaces::session_ipc::list_antigravity_sessions,
             interfaces::session_ipc::load_session_details,
-            interfaces::session_ipc::open_session_db
+            interfaces::session_ipc::open_session_db,
+            interfaces::timetravel_ipc::get_timetravel_snapshot
         ])
         .setup(|_app| Ok(()))
         .run(tauri::generate_context!())

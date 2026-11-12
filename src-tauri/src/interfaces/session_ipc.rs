@@ -9,6 +9,7 @@ use crate::engine::discovery::{
 };
 use crate::engine::step_decoder::decode_steps;
 use crate::interfaces::ipc_commands::IpcError;
+use crate::interfaces::timetravel_ipc::{remember_session, LoadedSessionCache};
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct SubagentDto {
@@ -263,21 +264,29 @@ pub async fn list_antigravity_sessions(
 #[tauri::command]
 pub async fn load_session_details(
     app: tauri::AppHandle,
+    cache: tauri::State<'_, LoadedSessionCache>,
     session_id: String,
     roots: Option<Vec<String>>,
 ) -> Result<SessionDetailsDto, IpcError> {
     let home = app.path().home_dir().ok();
     let resolved = resolve_roots(roots, home)?;
-    tauri::async_runtime::spawn_blocking(move || {
+    let dto = tauri::async_runtime::spawn_blocking(move || {
         load_session_details_from_roots(&resolved, &session_id)
     })
     .await
-    .map_err(|e| IpcError::new("internal", e.to_string()))?
+    .map_err(|e| IpcError::new("internal", e.to_string()))??;
+    remember_session(&cache, &dto.cascade_id, &dto.steps)?;
+    Ok(dto)
 }
 
 #[tauri::command]
-pub async fn open_session_db(path: String) -> Result<SessionDetailsDto, IpcError> {
-    tauri::async_runtime::spawn_blocking(move || open_session_db_from_path(&path))
+pub async fn open_session_db(
+    cache: tauri::State<'_, LoadedSessionCache>,
+    path: String,
+) -> Result<SessionDetailsDto, IpcError> {
+    let dto = tauri::async_runtime::spawn_blocking(move || open_session_db_from_path(&path))
         .await
-        .map_err(|e| IpcError::new("internal", e.to_string()))?
+        .map_err(|e| IpcError::new("internal", e.to_string()))??;
+    remember_session(&cache, &dto.cascade_id, &dto.steps)?;
+    Ok(dto)
 }

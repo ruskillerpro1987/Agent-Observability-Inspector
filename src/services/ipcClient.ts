@@ -1,6 +1,7 @@
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
 import type { SessionDetails, SessionList } from '../types/sessions';
+import { parseTimeTravelSnapshot, type TimeTravelSnapshot } from '../types/timetravel';
 
 export interface SystemStatus {
   app_version: string;
@@ -110,4 +111,30 @@ export async function pickSessionDbPath(): Promise<string | null> {
   } catch (err: unknown) {
     throw normalizeIpcError(err);
   }
+}
+
+export async function getTimeTravelSnapshot(
+  cascadeId: string,
+  stepIdx: number,
+): Promise<TimeTravelSnapshot> {
+  let raw: unknown;
+  try {
+    raw = await invoke<unknown>('get_timetravel_snapshot', { cascadeId, stepIdx });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
+  }
+  const parsed = parseTimeTravelSnapshot(raw);
+  if (parsed.cascade_id !== cascadeId) {
+    throw new IpcCommandError(
+      `Mismatched cascade_id in get_timetravel_snapshot response: expected ${JSON.stringify(cascadeId)}, got ${JSON.stringify(parsed.cascade_id)}`,
+      'bad_response',
+    );
+  }
+  if (parsed.snapshot.step_idx !== stepIdx) {
+    throw new IpcCommandError(
+      `Mismatched snapshot.step_idx in get_timetravel_snapshot response: expected ${stepIdx}, got ${parsed.snapshot.step_idx}`,
+      'bad_response',
+    );
+  }
+  return parsed;
 }
