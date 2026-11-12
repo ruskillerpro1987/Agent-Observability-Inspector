@@ -4148,3 +4148,758 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-3818 — 4.2-A verify_task
+- Время: 2026-11-12T19:44:33.673Z · длительность 0.3s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base bbbfa20 --solo`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3818.log` (sha256 19c0725ab4d6ee66)
+
+```text
+Задача bbbfa20..1c73d58 · последний коммит с кодом 336a35c · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3816 на 336a35c: 2192 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-3817 на 336a35c: 259 passed, 0 failed
+✘ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: нет успешного прогона на 336a35c
+✘ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: нет успешного прогона на 336a35c
+✔ Capture [UNIT_RESULTS.md]: RUN-3816 на 336a35c: 2192 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-3817 на 336a35c: 259 passed, 0 failed
+✘ Мутации [src-tauri/src/interfaces/session_ipc.rs]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src-tauri/src/interfaces/timetravel_ipc.rs]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src-tauri/src/lib.rs]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/components/diff/lineDiff.ts]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/services/ipcClient.ts]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/types/timetravel.ts]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 144
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ мутации для src-tauri/src/interfaces/mod.rs не требуются по трейлеру Mutation-Exempt: только объявления модулей и реэкспорт, логики нет — аудитор проверяет обоснование
+TASK NOT DONE (8)
+```
+
+### RUN-3819 — 4.2-A cargo fmt on 336a35c
+- Время: 2026-11-12T20:01:09.334Z · длительность 0.6s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3819.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-3820 — 4.2-A clippy on 336a35c
+- Время: 2026-11-12T20:01:15.091Z · длительность 1.1s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3820.log` (sha256 f44cef9000df6c90)
+
+```text
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.90s
+```
+
+### MUT-030 — timetravel_ipc: cascade_id check (rerun on 336a35c) (начат)
+### RUN-3821 — MUT-030 baseline
+- Время: 2026-11-12T20:01:38.650Z · длительность 0.7s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib interfaces::timetravel_ipc_tests`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3821.log` (sha256 c5abbafc4699ae80)
+
+```text
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.02s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.60s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)
+running 8 tests
+test interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded ... ok
+test interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic ... ok
+test interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages ... ok
+test interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic ... ok
+test interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched ... ok
+test interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id ... ok
+test interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds ... ok
+test interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.02s
+```
+
+### RUN-3822 — MUT-030 mutant build
+- Время: 2026-11-12T20:01:39.516Z · длительность 4.9s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib --no-run`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3822.log` (sha256 405a50d2570287c6)
+
+```text
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 4.77s
+  Executable unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)
+```
+
+### RUN-3823 — MUT-030 mutant
+- Время: 2026-11-12T20:01:44.563Z · длительность 0.8s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib interfaces::timetravel_ipc_tests`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3823.log` (sha256 0ae6a3037c63b1fa)
+
+```text
+test interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded ... FAILED
+test interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched ... FAILED
+test interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id ... FAILED
+thread 'interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded' (12672) panicked at src\interfaces\timetravel_ipc_tests.rs:240:66:
+thread 'interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched' (26212) panicked at src\interfaces\timetravel_ipc_tests.rs:180:14:
+thread 'interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id' (27660) panicked at src\interfaces\timetravel_ipc_tests.rs:134:5:
+test result: FAILED. 5 passed; 3 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--lib`
+--- tail ---
+test interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic ... ok
+test interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched ... FAILED
+test interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic ... ok
+test interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages ... ok
+test interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id ... FAILED
+test interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds ... ok
+test interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt ... ok
+failures:
+---- interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded stdout ----
+thread 'interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded' (12672) panicked at src\interfaces\timetravel_ipc_tests.rs:240:66:
+mismatch id: TimeTravelSnapshotDto { cascade_id: "requested-beta", step_count: 1, first_idx: 0, last_idx: 0, snapshot: SessionSnapshot { step_idx: 0, files: {}, gates: GateSummary { typecheck: None, build: None, tests: None, cargo_test: None } } }
+---- interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched stdout ----
+thread 'interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched' (26212) panicked at src\interfaces\timetravel_ipc_tests.rs:180:14:
+wrong id: TimeTravelSnapshotDto { cascade_id: "wrong-id", step_count: 2, first_idx: 2, last_idx: 3, snapshot: SessionSnapshot { step_idx: 3, files: {"f:/repo/keep.ts": FileSnapshot { path: "f:/repo/keep.ts", completeness: Full, content: Some("keep\n"), partial_patches: [], conflicts: [], deleted: false }}, gates: GateSummary { typecheck: None, build: None, tests: None, cargo_test: None } } }
+---- interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id stdout ----
+thread 'interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id' (27660) panicked at src\interfaces\timetravel_ipc_tests.rs:134:5:
+assertion `left == right` failed
+  left: Some("out_of_range")
+ right: Some("session_not_loaded")
+failures:
+    interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched
+    interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id
+    interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded
+test result: FAILED. 5 passed; 3 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.02s
+error: test failed, to rerun pass `--lib`
+```
+
+### RUN-3824 — MUT-030 restored
+- Время: 2026-11-12T20:01:45.548Z · длительность 3.5s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib interfaces::timetravel_ipc_tests`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3824.log` (sha256 7e4bdfe260ebb0f7)
+
+```text
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.02s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.32s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)
+running 8 tests
+test interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded ... ok
+test interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic ... ok
+test interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched ... ok
+test interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages ... ok
+test interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id ... ok
+test interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic ... ok
+test interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt ... ok
+test interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.02s
+```
+
+### MUT-030 — итог: timetravel_ipc: cascade_id check (rerun on 336a35c)
+- HEAD: `1c73d58`
+- blob: `28c814dada0b1cbb00b763d3c13e7b6e016e55a7`
+- Файл: `src-tauri/src/interfaces/timetravel_ipc.rs` (sha256: 523f0537fd5e2e56bcacc1e6097724f645c2d1d0af4c9ad9a64b1547f74063da · sha256 до/после: 523f0537fd5e / 523f0537fd5e)
+- Мутация: `if cached.cascade_id != cascade_id {` → `if false && cached.cascade_id != cascade_id {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --lib interfaces::timetravel_ipc_tests` · сборка: `cargo test --manifest-path src-tauri/Cargo.toml --lib --no-run`
+- Прогоны: baseline RUN-3821 (exit 0) · build RUN-3822 (exit 0) · mutant RUN-3823 (exit 101) · restored RUN-3824 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 8 failed)**
+
+### MUT-031 — src-tauri/src/interfaces/session_ipc.rs (начат)
+### RUN-3825 — MUT-031 baseline
+- Время: 2026-11-12T20:01:59.212Z · длительность 0.0s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `--run tests/timetravel_ipc_setup.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3825.log` (sha256 14dd15058dbf47f3)
+
+```text
+'--run' is not recognized as an internal or external command,
+operable program or batch file.
+```
+
+### MUT-031 — итог
+- HEAD: `1c73d58`
+- blob: `a3dad57d34dd69ccbe3d4d6201d8da944552a905`
+- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: 97eeae1e7618f9bb6e7f0b50105e0c33154cd5ff83665659333cfeddc1cf8f9a · sha256 до/после: 97eeae1e7618 / 97eeae1e7618)
+- Мутация: `let dto = tauri::async_runtime::spawn_blocking(move || open_session_db_from_path(&path))` → `let _ = remember_session(&cache, " \,`
+- Команда: `--run tests/timetravel_ipc_setup.test.ts`
+- Прогоны: baseline RUN-3825 (exit 1)
+- **Вердикт: INVALID (baseline красный — мутация не проводилась)**
+
+### MUT-032 — session_ipc: remember_session before open_session_db result (rerun on 336a35c) (начат)
+### RUN-3826 — MUT-032 baseline
+- Время: 2026-11-12T20:11:52.567Z · длительность 1.7s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3826.log` (sha256 46fde5a97d68e1b9)
+
+```text
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:11:53
+   Duration  507ms (transform 98ms, setup 0ms, collect 109ms, tests 7ms, environment 0ms, prepare 149ms)
+```
+
+### RUN-3827 — MUT-032 mutant build
+- Время: 2026-11-12T20:11:54.395Z · длительность 2.5s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo check --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3827.log` (sha256 1d5fbd29c1f8583f)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.41s
+```
+
+### RUN-3828 — MUT-032 mutant
+- Время: 2026-11-12T20:11:57.038Z · длительность 1.8s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3828.log` (sha256 ecceaab01a26ba4e)
+
+```text
+   × подключение Time-Travel IPC в lib.rs и session_ipc.rs > S3: load_session_details и open_session_db принимают LoadedSessionCache и вызывают remember_session только при успехе 7ms
+AssertionError: open_session_db: open_session_db_from_path обязан выполняться до remember_session: expected 116 to be less than 14
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ❯ tests/timetravel_ipc_setup.test.ts (4 tests | 1 failed) 13ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S1: lib.rs регистрирует .manage(LoadedSessionCache::default()) 2ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S2: lib.rs регистрирует get_timetravel_snapshot в generate_handler! и сохраняет прежние 4 команды 2ms
+   × подключение Time-Travel IPC в lib.rs и session_ipc.rs > S3: load_session_details и open_session_db принимают LoadedSessionCache и вызывают remember_session только при успехе 7ms
+     → open_session_db: open_session_db_from_path обязан выполняться до remember_session: expected 116 to be less than 14
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S4: *_from_roots и *_from_path сохраняют прежние сигнатуры и не вызывают remember_session 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/timetravel_ipc_setup.test.ts > подключение Time-Travel IPC в lib.rs и session_ipc.rs > S3: load_session_details и open_session_db принимают LoadedSessionCache и вызывают remember_session только при успехе
+AssertionError: open_session_db: open_session_db_from_path обязан выполняться до remember_session: expected 116 to be less than 14
+ ❯ tests/timetravel_ipc_setup.test.ts:94:9
+     92|         helperPos,
+     93|         `${name}: ${helperName} обязан выполняться до remember_session…
+     94|       ).toBeLessThan(rememberPos);
+       |         ^
+     95| 
+     96|       const between = body.slice(helperPos, rememberPos);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  21:11:58
+   Duration  611ms (transform 52ms, setup 0ms, collect 58ms, tests 13ms, environment 0ms, prepare 147ms)
+```
+
+### RUN-3829 — MUT-032 restored
+- Время: 2026-11-12T20:11:58.931Z · длительность 1.6s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3829.log` (sha256 bb67fb54a7db4e67)
+
+```text
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:11:59
+   Duration  520ms (transform 40ms, setup 0ms, collect 43ms, tests 6ms, environment 0ms, prepare 152ms)
+```
+
+### MUT-032 — итог: session_ipc: remember_session before open_session_db result (rerun on 336a35c)
+- HEAD: `1c73d58`
+- blob: `a3dad57d34dd69ccbe3d4d6201d8da944552a905`
+- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: 97eeae1e7618f9bb6e7f0b50105e0c33154cd5ff83665659333cfeddc1cf8f9a · sha256 до/после: 97eeae1e7618 / 97eeae1e7618)
+- Мутация: `let dto = tauri::async_runtime::spawn_blocking(move || open_session_db_from_path(&path))` → `let _ = remember_session(&cache, &String::new(), &[]); let dto = tauri::async_runtime::spawn_blocking(move || open_session_db_from_path(&path))`
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts` · сборка: `cargo check --manifest-path src-tauri/Cargo.toml`
+- Прогоны: baseline RUN-3826 (exit 0) · build RUN-3827 (exit 0) · mutant RUN-3828 (exit 1) · restored RUN-3829 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-033 — lib.rs: unregister get_timetravel_snapshot (rerun on 336a35c) (начат)
+### RUN-3830 — MUT-033 baseline
+- Время: 2026-11-12T20:12:16.086Z · длительность 1.8s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3830.log` (sha256 2692c2a00185b286)
+
+```text
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:12:17
+   Duration  590ms (transform 44ms, setup 0ms, collect 49ms, tests 7ms, environment 0ms, prepare 151ms)
+```
+
+### RUN-3831 — MUT-033 mutant build
+- Время: 2026-11-12T20:12:17.985Z · длительность 2.3s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo check --manifest-path src-tauri/Cargo.toml`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3831.log` (sha256 f4aa35152b99e415)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.18s
+```
+
+### RUN-3832 — MUT-033 mutant
+- Время: 2026-11-12T20:12:20.401Z · длительность 1.8s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3832.log` (sha256 2d08ed63cdc0d2ae)
+
+```text
+   × подключение Time-Travel IPC в lib.rs и session_ipc.rs > S2: lib.rs регистрирует get_timetravel_snapshot в generate_handler! и сохраняет прежние 4 команды 7ms
+AssertionError: expected [ …(4) ] to include 'interfaces::timetravel_ipc::get_timet…'
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ❯ tests/timetravel_ipc_setup.test.ts (4 tests | 1 failed) 12ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S1: lib.rs регистрирует .manage(LoadedSessionCache::default()) 2ms
+   × подключение Time-Travel IPC в lib.rs и session_ipc.rs > S2: lib.rs регистрирует get_timetravel_snapshot в generate_handler! и сохраняет прежние 4 команды 7ms
+     → expected [ …(4) ] to include 'interfaces::timetravel_ipc::get_timet…'
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S3: load_session_details и open_session_db принимают LoadedSessionCache и вызывают remember_session только при успехе 1ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S4: *_from_roots и *_from_path сохраняют прежние сигнатуры и не вызывают remember_session 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/timetravel_ipc_setup.test.ts > подключение Time-Travel IPC в lib.rs и session_ipc.rs > S2: lib.rs регистрирует get_timetravel_snapshot в generate_handler! и сохраняет прежние 4 команды
+AssertionError: expected [ …(4) ] to include 'interfaces::timetravel_ipc::get_timet…'
+ ❯ tests/timetravel_ipc_setup.test.ts:56:19
+     54|       .filter(Boolean);
+     55| 
+     56|     expect(names).toContain('interfaces::timetravel_ipc::get_timetrave…
+       |                   ^
+     57|     for (const existing of [
+     58|       'interfaces::ipc_commands::get_system_status',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  21:12:21
+   Duration  534ms (transform 45ms, setup 0ms, collect 45ms, tests 12ms, environment 0ms, prepare 184ms)
+```
+
+### RUN-3833 — MUT-033 restored
+- Время: 2026-11-12T20:12:22.241Z · длительность 1.7s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3833.log` (sha256 6c93e3ece23719ee)
+
+```text
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  21:12:23
+   Duration  546ms (transform 43ms, setup 0ms, collect 47ms, tests 7ms, environment 0ms, prepare 155ms)
+```
+
+### MUT-033 — итог: lib.rs: unregister get_timetravel_snapshot (rerun on 336a35c)
+- HEAD: `1c73d58`
+- blob: `962b9470f6c468784b71895e91f053a31c95f61a`
+- Файл: `src-tauri/src/lib.rs` (sha256: 5d227f221db1aa5014e435675bfb87bd33f61b013b74f5486efc30058ee9e9f6 · sha256 до/после: 5d227f221db1 / 5d227f221db1)
+- Мутация: `interfaces::timetravel_ipc::get_timetravel_snapshot` → `/* removed get_timetravel_snapshot */`
+- Команда: `npm test -- --run tests/timetravel_ipc_setup.test.ts` · сборка: `cargo check --manifest-path src-tauri/Cargo.toml`
+- Прогоны: baseline RUN-3830 (exit 0) · build RUN-3831 (exit 0) · mutant RUN-3832 (exit 1) · restored RUN-3833 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
+
+### MUT-034 — timetravel.ts: filePath key check (rerun on 336a35c) (начат)
+### RUN-3834 — MUT-034 baseline
+- Время: 2026-11-12T20:12:36.861Z · длительность 2.2s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3834.log` (sha256 2fd8daeb914f34f1)
+
+```text
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_contract.test.ts (5 tests) 10ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 19ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 229ms
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  21:12:37
+   Duration  1.01s (transform 200ms, setup 0ms, collect 357ms, tests 258ms, environment 1ms, prepare 780ms)
+```
+
+### RUN-3835 — MUT-034 mutant build
+- Время: 2026-11-12T20:12:39.161Z · длительность 5.1s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3835.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3836 — MUT-034 mutant
+- Время: 2026-11-12T20:12:44.378Z · длительность 2.1s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3836.log` (sha256 eea3cba6cbf17ca0)
+
+```text
+   × parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P5: отклоняет ключ в files != FileSnapshot.path с кодом bad_response 10ms
+AssertionError: parseTimeTravelSnapshot must reject path: expected undefined to be an instance of IpcCommandError
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 36 passed (37)
+--- tail ---
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P4: отклоняет дробный и нечисловой step_idx снимка и вложенных записей 1ms
+   × parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P5: отклоняет ключ в files != FileSnapshot.path с кодом bad_response 10ms
+     → parseTimeTravelSnapshot must reject path: expected undefined to be an instance of IpcCommandError
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P6: отклоняет ненулевой (строковый) content при completeness === Partial 1ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P7: отклоняет отсутствие поля gates или его обязательных ключей без подстановки по умолчанию 0ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P8: отклоняет некорректные типы в FileSnapshot, FileConflict и GateRun 0ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M1: getTimeTravelSnapshot отклоняет чужой cascade_id с кодом bad_response 0ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M2: getTimeTravelSnapshot отклоняет чужой snapshot.step_idx с кодом bad_response 0ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 201ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/services/ipcClient.timetravel.test.ts > parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P5: отклоняет ключ в files != FileSnapshot.path с кодом bad_response
+AssertionError: parseTimeTravelSnapshot must reject path: expected undefined to be an instance of IpcCommandError
+ ❯ expectBadResponse src/services/ipcClient.timetravel.test.ts:165:73
+    163|       syncErr = e;
+    164|     }
+    165|     expect(syncErr, `parseTimeTravelSnapshot must reject ${fieldHint}`…
+       |                                                                         ^
+    166|       IpcCommandError,
+    167|     );
+ ❯ src/services/ipcClient.timetravel.test.ts:259:11
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 36 passed (37)
+   Start at  21:12:45
+   Duration  907ms (transform 164ms, setup 0ms, collect 364ms, tests 235ms, environment 1ms, prepare 497ms)
+```
+
+### RUN-3837 — MUT-034 restored
+- Время: 2026-11-12T20:12:46.603Z · длительность 2.1s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3837.log` (sha256 0831681bfab40229)
+
+```text
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_contract.test.ts (5 tests) 9ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 16ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 177ms
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  21:12:47
+   Duration  979ms (transform 301ms, setup 0ms, collect 452ms, tests 202ms, environment 1ms, prepare 577ms)
+```
+
+### MUT-034 — итог: timetravel.ts: filePath key check (rerun on 336a35c)
+- HEAD: `1c73d58`
+- blob: `2174467bfb96149ab709ebe88265058d05aa4d27`
+- Файл: `src/types/timetravel.ts` (sha256: c0fd300031afca60c7c45615a1870c9142fef28bc6698ee050ec5b7780df6e19 · sha256 до/после: c0fd300031af / c0fd300031af)
+- Мутация: `if (filePath !== key) {` → `if (false && filePath !== key) {`
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3834 (exit 0) · build RUN-3835 (exit 0) · mutant RUN-3836 (exit 1) · restored RUN-3837 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 37 failed)**
+
+### MUT-035 — ipcClient.ts: cascade_id check (rerun on 336a35c) (начат)
+### RUN-3838 — MUT-035 baseline
+- Время: 2026-11-12T20:13:03.153Z · длительность 1.9s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3838.log` (sha256 1aa70ebea80cd40e)
+
+```text
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_contract.test.ts (5 tests) 9ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 18ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 200ms
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  21:13:04
+   Duration  810ms (transform 184ms, setup 0ms, collect 349ms, tests 227ms, environment 1ms, prepare 500ms)
+```
+
+### RUN-3839 — MUT-035 mutant build
+- Время: 2026-11-12T20:13:05.209Z · длительность 4.6s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3839.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3840 — MUT-035 mutant
+- Время: 2026-11-12T20:13:09.941Z · длительность 2.0s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3840.log` (sha256 b2b978a61e29997f)
+
+```text
+   × parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M1: getTimeTravelSnapshot отклоняет чужой cascade_id с кодом bad_response 5ms
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 36 passed (37)
+--- tail ---
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P4: отклоняет дробный и нечисловой step_idx снимка и вложенных записей 1ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P5: отклоняет ключ в files != FileSnapshot.path с кодом bad_response 0ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P6: отклоняет ненулевой (строковый) content при completeness === Partial 0ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P7: отклоняет отсутствие поля gates или его обязательных ключей без подстановки по умолчанию 0ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P8: отклоняет некорректные типы в FileSnapshot, FileConflict и GateRun 1ms
+   × parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M1: getTimeTravelSnapshot отклоняет чужой cascade_id с кодом bad_response 5ms
+     → promise did not reject
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M2: getTimeTravelSnapshot отклоняет чужой snapshot.step_idx с кодом bad_response 0ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 167ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/services/ipcClient.timetravel.test.ts > parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M1: getTimeTravelSnapshot отклоняет чужой cascade_id с кодом bad_response
+Error: promise did not reject
+ ❯ caught src/services/ipcClient.timetravel.test.ts:24:9
+     22|     return e;
+     23|   }
+     24|   throw new Error('promise did not reject');
+       |         ^
+     25| }
+     26| 
+ ❯ src/services/ipcClient.timetravel.test.ts:322:17
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 36 passed (37)
+   Start at  21:13:10
+   Duration  788ms (transform 152ms, setup 0ms, collect 304ms, tests 197ms, environment 1ms, prepare 555ms)
+```
+
+### RUN-3841 — MUT-035 restored
+- Время: 2026-11-12T20:13:12.073Z · длительность 1.9s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3841.log` (sha256 ecdab25737b0022c)
+
+```text
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/timetravel_contract.test.ts (5 tests) 9ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 18ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 182ms
+ Test Files  3 passed (3)
+      Tests  37 passed (37)
+   Start at  21:13:13
+   Duration  753ms (transform 253ms, setup 0ms, collect 399ms, tests 209ms, environment 1ms, prepare 443ms)
+```
+
+### MUT-035 — итог: ipcClient.ts: cascade_id check (rerun on 336a35c)
+- HEAD: `1c73d58`
+- blob: `3defc742b1782d85aa58acc771951e06fae08f39`
+- Файл: `src/services/ipcClient.ts` (sha256: a9b3fb79eb333657babbcdcc4efbc8d9a67c63e488ce7ee9b9509403839682d6 · sha256 до/после: a9b3fb79eb33 / a9b3fb79eb33)
+- Мутация: `if (parsed.cascade_id !== cascadeId) {` → `if (false && parsed.cascade_id !== cascadeId) {`
+- Команда: `npm test -- --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3838 (exit 0) · build RUN-3839 (exit 0) · mutant RUN-3840 (exit 1) · restored RUN-3841 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 37 failed)**
+
+### MUT-036 — lineDiff.ts: oldNo start (rerun on 336a35c) (начат)
+### RUN-3842 — MUT-036 baseline
+- Время: 2026-11-12T20:13:28.607Z · длительность 2.0s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3842.log` (sha256 6682705af018c48d)
+
+```text
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 72ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 145ms
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  21:13:29
+   Duration  824ms (transform 136ms, setup 0ms, collect 204ms, tests 217ms, environment 0ms, prepare 392ms)
+```
+
+### RUN-3843 — MUT-036 mutant build
+- Время: 2026-11-12T20:13:30.683Z · длительность 4.9s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3843.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-3844 — MUT-036 mutant
+- Время: 2026-11-12T20:13:35.649Z · длительность 1.9s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3844.log` (sha256 d9dde64505baf177)
+
+```text
+   × lineDiff > L1: null и "" дают 0 строк и noEol === false; добавление и удаление с нуля точны 13ms
+   × lineDiff > L2: разбиение по \n, завершающий \n не создаёт пустую строку, а \r сохраняется внутри строки 2ms
+   × lineDiff > L3: минимальный дифф: в блоке замены все del идут до add, нумерация 1-based без пропусков 3ms
+   × lineDiff > L4: различие только в завершающем \n даёт 0 правок и отражается в oldNoEol / newNoEol 2ms
+   × lineDiff > L8: перебор LCS с фиксированным сидом на 60 случайных парах — same === LCS, восстановление и порядок del<add 3ms
+   × verifier extra: lineDiff (ТЗ A5 п.1–2) > V7: "\n" — одна пустая строка, а не ноль строк 16ms
+AssertionError: expected [ Array(1) ] to deeply equal [ { kind: 'del', text: '', oldNo: 1 } ]
+AssertionError: expected { lines: [ …(2) ], added: +0, …(3) } to deeply equal { lines: [ …(2) ], added: +0, …(3) }
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+AssertionError: expected [ { kind: 'same', …(3) }, …(6) ] to deeply equal [ { kind: 'same', …(3) }, …(6) ]
+AssertionError: expected { lines: [ { …(4) }, { …(4) } ], …(4) } to deeply equal { lines: [ { …(4) }, { …(4) } ], …(4) }
+AssertionError: expected +0 to be 1 // Object.is equality
+ Test Files  2 failed (2)
+      Tests  6 failed | 11 passed (17)
+--- tail ---
+    183|     if (isLineDiff(r1)) {
+    184|       expect(r1).toEqual({
+       |                  ^
+    185|         lines: [
+    186|           { kind: 'same', text: 'a', oldNo: 1, newNo: 1 },
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+ FAIL  src/components/diff/lineDiff.test.ts > lineDiff > L8: перебор LCS с фиксированным сидом на 60 случайных парах — same === LCS, восстановление и порядок del<add
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+- 1
++ 0
+ ❯ assertLineInvariants src/components/diff/lineDiff.test.ts:43:26
+     41|   for (const line of diff.lines) {
+     42|     if (line.kind === 'same') {
+     43|       expect(line.oldNo).toBe(expectedOldNo++);
+       |                          ^
+     44|       expect(line.newNo).toBe(expectedNewNo++);
+     45|       rebuiltOld.push(line.text);
+ ❯ src/components/diff/lineDiff.test.ts:293:9
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+ Test Files  2 failed (2)
+      Tests  6 failed | 11 passed (17)
+   Start at  21:13:36
+   Duration  738ms (transform 115ms, setup 0ms, collect 170ms, tests 247ms, environment 0ms, prepare 301ms)
+```
+
+### RUN-3845 — MUT-036 restored
+- Время: 2026-11-12T20:13:37.652Z · длительность 2.0s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3845.log` (sha256 4d2e5f7eb9b5c5f0)
+
+```text
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 99ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 172ms
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  21:13:38
+   Duration  790ms (transform 159ms, setup 0ms, collect 229ms, tests 270ms, environment 0ms, prepare 312ms)
+```
+
+### MUT-036 — итог: lineDiff.ts: oldNo start (rerun on 336a35c)
+- HEAD: `1c73d58`
+- blob: `d2142845d47998688dbc78bb8b8e7620c84723e2`
+- Файл: `src/components/diff/lineDiff.ts` (sha256: 63e5347c26c76215f615c5bdd5d227347c546c55990df65ffda55d9a56dea705 · sha256 до/после: 63e5347c26c7 / 63e5347c26c7)
+- Мутация: `let oldNo = 1;` → `let oldNo = 0;`
+- Команда: `npm test -- --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-3842 (exit 0) · build RUN-3843 (exit 0) · mutant RUN-3844 (exit 1) · restored RUN-3845 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 6 из 17 failed)**
+
+### RUN-3846 — 4.2-A verify_task
+- Время: 2026-11-12T20:13:52.986Z · длительность 0.3s
+- HEAD: `1c73d58` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base bbbfa20 --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-3846.log` (sha256 c26feb57c15cf993)
+
+```text
+Задача bbbfa20..1c73d58 · последний коммит с кодом 336a35c · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3816 на 336a35c: 2192 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-3817 на 336a35c: 259 passed, 0 failed
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-3819 на 336a35c: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-3820 на 336a35c: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-3816 на 336a35c: 2192 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-3817 на 336a35c: 259 passed, 0 failed
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-032 KILLED на 336a35c
+✔ Мутации [src-tauri/src/interfaces/timetravel_ipc.rs]: MUT-030 KILLED на 336a35c
+✔ Мутации [src-tauri/src/lib.rs]: MUT-033 KILLED на 336a35c
+✔ Мутации [src/components/diff/lineDiff.ts]: MUT-036 KILLED на 336a35c
+✔ Мутации [src/services/ipcClient.ts]: MUT-035 KILLED на 336a35c
+✔ Мутации [src/types/timetravel.ts]: MUT-034 KILLED на 336a35c
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 172
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ мутации для src-tauri/src/interfaces/mod.rs не требуются по трейлеру Mutation-Exempt: только объявления модулей и реэкспорт, логики нет — аудитор проверяет обоснование
+TASK DONE
+```
+

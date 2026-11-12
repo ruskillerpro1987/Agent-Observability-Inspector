@@ -1,0 +1,19 @@
+Задача bbbfa20..1c73d58 · последний коммит с кодом 336a35c · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-3816 на 336a35c: 2192 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-3817 на 336a35c: 259 passed, 0 failed
+✘ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: нет успешного прогона на 336a35c
+✘ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: нет успешного прогона на 336a35c
+✔ Capture [UNIT_RESULTS.md]: RUN-3816 на 336a35c: 2192 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-3817 на 336a35c: 259 passed, 0 failed
+✘ Мутации [src-tauri/src/interfaces/session_ipc.rs]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src-tauri/src/interfaces/timetravel_ipc.rs]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src-tauri/src/lib.rs]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/components/diff/lineDiff.ts]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/services/ipcClient.ts]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✘ Мутации [src/types/timetravel.ts]: нет KILLED на 336a35c (есть мутации на других коммитах — код менялся после них)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 144
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ мутации для src-tauri/src/interfaces/mod.rs не требуются по трейлеру Mutation-Exempt: только объявления модулей и реэкспорт, логики нет — аудитор проверяет обоснование
+TASK NOT DONE (8)

@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 99ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 172ms
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  21:13:38
+   Duration  790ms (transform 159ms, setup 0ms, collect 229ms, tests 270ms, environment 0ms, prepare 312ms)
+
