@@ -1,0 +1,230 @@
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error[E0425]: cannot find value `label` in this scope
+  --> src\lib.rs:10:3
+   |
+10 | --label        .invoke_handler(tauri::generate_handler![
+   |   ^^^^^ not found in this scope
+
+error[E0308]: mismatched types
+  --> src\interfaces\ipc_commands.rs:41:1
+   |
+41 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^ expected `bool`, found `!`
+   |
+  ::: src\lib.rs:10:32
+   |
+10 |   --label        .invoke_handler(tauri::generate_handler![
+   |  ________________________________-
+11 | |             interfaces::ipc_commands::get_system_status,
+12 | |             interfaces::session_ipc::list_antigravity_sessions,
+13 | |             interfaces::session_ipc::load_session_details,
+14 | |             interfaces::session_ipc::open_session_db,
+15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+16 | |         ])
+   | |_________- in this macro invocation
+   |
+   = note: expected type `bool`
+              found type `!`
+note: return type inferred to be `bool` here
+  --> src\interfaces\ipc_commands.rs:41:1
+   |
+41 |   #[tauri::command]
+   |   ^^^^^^^^^^^^^^^^^
+   |
+  ::: src\lib.rs:10:32
+   |
+10 |   --label        .invoke_handler(tauri::generate_handler![
+   |  ________________________________-
+11 | |             interfaces::ipc_commands::get_system_status,
+12 | |             interfaces::session_ipc::list_antigravity_sessions,
+13 | |             interfaces::session_ipc::load_session_details,
+14 | |             interfaces::session_ipc::open_session_db,
+15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+16 | |         ])
+   | |_________- in this macro invocation
+   = note: this error originates in the macro `interfaces::ipc_commands::__cmd__get_system_status` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src\interfaces\session_ipc.rs:252:1
+    |
+252 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^ expected `bool`, found `!`
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    |
+    = note: expected type `bool`
+               found type `!`
+note: return type inferred to be `bool` here
+   --> src\interfaces\session_ipc.rs:252:1
+    |
+252 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    = note: this error originates in the macro `interfaces::session_ipc::__cmd__list_antigravity_sessions` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src\interfaces\session_ipc.rs:264:1
+    |
+264 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^ expected `bool`, found `!`
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    |
+    = note: expected type `bool`
+               found type `!`
+note: return type inferred to be `bool` here
+   --> src\interfaces\session_ipc.rs:264:1
+    |
+264 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    = note: this error originates in the macro `interfaces::session_ipc::__cmd__load_session_details` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src\interfaces\session_ipc.rs:282:1
+    |
+282 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^ expected `bool`, found `!`
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    |
+    = note: expected type `bool`
+               found type `!`
+note: return type inferred to be `bool` here
+   --> src\interfaces\session_ipc.rs:282:1
+    |
+282 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    = note: this error originates in the macro `interfaces::session_ipc::__cmd__open_session_db` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: mismatched types
+   --> src\interfaces\timetravel_ipc.rs:115:1
+    |
+115 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^ expected `bool`, found `!`
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    |
+    = note: expected type `bool`
+               found type `!`
+note: return type inferred to be `bool` here
+   --> src\interfaces\timetravel_ipc.rs:115:1
+    |
+115 |   #[tauri::command]
+    |   ^^^^^^^^^^^^^^^^^
+    |
+   ::: src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________-
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |_________- in this macro invocation
+    = note: this error originates in the macro `interfaces::timetravel_ipc::__cmd__get_timetravel_snapshot` which comes from the expansion of the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0308]: `match` arms have incompatible types
+   --> src\lib.rs:10:32
+    |
+ 10 |   --label        .invoke_handler(tauri::generate_handler![
+    |  ________________________________^
+ 11 | |             interfaces::ipc_commands::get_system_status,
+ 12 | |             interfaces::session_ipc::list_antigravity_sessions,
+ 13 | |             interfaces::session_ipc::load_session_details,
+ 14 | |             interfaces::session_ipc::open_session_db,
+ 15 | |             interfaces::timetravel_ipc::get_timetravel_snapshot
+ 16 | |         ])
+    | |         ^
+    | |         |
+    | |_________expected `bool`, found `!`
+    |           `match` arms have incompatible types
+    |
+   ::: src\interfaces\timetravel_ipc.rs:115:1
+    |
+115 |   #[tauri::command]
+    |   ----------------- this and all prior arms are found to be of type `bool`
+    |
+    = note: expected type `bool`
+               found type `!`
+    = note: this error originates in the macro `tauri::generate_handler` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+Some errors have detailed explanations: E0308, E0425.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `antigravity-inspector` (lib) due to 7 previous errors

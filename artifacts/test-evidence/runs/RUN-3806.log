@@ -1,0 +1,205 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/lineDiff.test.ts tests/timetravel_ipc_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/lineDiff.test.ts (8 tests | 5 failed) 63ms
+   × lineDiff > L1: null и "" дают 0 строк и noEol === false; добавление и удаление с нуля точны 17ms
+     → expected { lines: [ …(2) ], added: +0, …(3) } to deeply equal { lines: [ …(2) ], added: +0, …(3) }
+   × lineDiff > L2: разбиение по \n, завершающий \n не создаёт пустую строку, а \r сохраняется внутри строки 3ms
+     → expected [ …(2) ] to deeply equal [ …(2) ]
+   × lineDiff > L3: минимальный дифф: в блоке замены все del идут до add, нумерация 1-based без пропусков 3ms
+     → expected [ { kind: 'same', …(3) }, …(6) ] to deeply equal [ { kind: 'same', …(3) }, …(6) ]
+   × lineDiff > L4: различие только в завершающем \n даёт 0 правок и отражается в oldNoEol / newNoEol 2ms
+     → expected { lines: [ { …(4) }, { …(4) } ], …(4) } to deeply equal { lines: [ { …(4) }, { …(4) } ], …(4) }
+   ✓ lineDiff > L5: ограничение MAX_DIFF_LINES === 20_000 — на границе считается, свыше возвращает { tooLarge: true } 19ms
+   ✓ lineDiff > L6: детерминированность — повторные вызовы на неоднозначных входах дают идентичный результат 1ms
+   ✓ lineDiff > L7: производительность — 10_000 + 10_000 строк с 10 изменениями укладываются в <= 5000 мс 12ms
+   × lineDiff > L8: перебор LCS с фиксированным сидом на 60 случайных парах — same === LCS, восстановление и порядок del<add 4ms
+     → expected +0 to be 1 // Object.is equality
+ ✓ tests/timetravel_ipc_extra.test.ts (5 tests) 44ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/lineDiff.test.ts > lineDiff > L1: null и "" дают 0 строк и noEol === false; добавление и удаление с нуля точны
+AssertionError: expected { lines: [ …(2) ], added: +0, …(3) } to deeply equal { lines: [ …(2) ], added: +0, …(3) }
+
+- Expected
++ Received
+
+@@ -1,16 +1,16 @@
+  {
+    "added": 0,
+    "lines": [
+      {
+        "kind": "del",
+-       "oldNo": 1,
++       "oldNo": 0,
+        "text": "one",
+      },
+      {
+        "kind": "del",
+-       "oldNo": 2,
++       "oldNo": 1,
+        "text": "two",
+      },
+    ],
+    "newNoEol": false,
+    "oldNoEol": false,
+
+ ❯ src/components/diff/lineDiff.test.ts:119:19
+    117|     expect(isLineDiff(del)).toBe(true);
+    118|     if (isLineDiff(del)) {
+    119|       expect(del).toEqual({
+       |                   ^
+    120|         lines: [
+    121|           { kind: 'del', text: 'one', oldNo: 1 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/diff/lineDiff.test.ts > lineDiff > L2: разбиение по \n, завершающий \n не создаёт пустую строку, а \r сохраняется внутри строки
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+@@ -1,10 +1,10 @@
+  [
+    {
+      "kind": "same",
+      "newNo": 1,
+-     "oldNo": 1,
++     "oldNo": 0,
+      "text": "a",
+    },
+    {
+      "kind": "add",
+      "newNo": 2,
+
+ ❯ src/components/diff/lineDiff.test.ts:136:35
+    134|     expect(isLineDiff(trailingEmpty)).toBe(true);
+    135|     if (isLineDiff(trailingEmpty)) {
+    136|       expect(trailingEmpty.lines).toEqual([
+       |                                   ^
+    137|         { kind: 'same', text: 'a', oldNo: 1, newNo: 1 },
+    138|         { kind: 'add', text: '', newNo: 2 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/diff/lineDiff.test.ts > lineDiff > L3: минимальный дифф: в блоке замены все del идут до add, нумерация 1-based без пропусков
+AssertionError: expected [ { kind: 'same', …(3) }, …(6) ] to deeply equal [ { kind: 'same', …(3) }, …(6) ]
+
+- Expected
++ Received
+
+@@ -1,20 +1,20 @@
+  [
+    {
+      "kind": "same",
+      "newNo": 1,
+-     "oldNo": 1,
++     "oldNo": 0,
+      "text": "head",
+    },
+    {
+      "kind": "del",
+-     "oldNo": 2,
++     "oldNo": 1,
+      "text": "old1",
+    },
+    {
+      "kind": "del",
+-     "oldNo": 3,
++     "oldNo": 2,
+      "text": "old2",
+    },
+    {
+      "kind": "add",
+      "newNo": 2,
+@@ -31,9 +31,9 @@
+      "text": "new3",
+    },
+    {
+      "kind": "same",
+      "newNo": 5,
+-     "oldNo": 4,
++     "oldNo": 3,
+      "text": "tail",
+    },
+  ]
+
+ ❯ src/components/diff/lineDiff.test.ts:173:23
+    171|         { kind: 'same', text: 'tail', oldNo: 4, newNo: 5 },
+    172|       ];
+    173|       expect(r.lines).toEqual(expected);
+       |                       ^
+    174|       expect(r.removed).toBe(2);
+    175|       expect(r.added).toBe(3);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/diff/lineDiff.test.ts > lineDiff > L4: различие только в завершающем \n даёт 0 правок и отражается в oldNoEol / newNoEol
+AssertionError: expected { lines: [ { …(4) }, { …(4) } ], …(4) } to deeply equal { lines: [ { …(4) }, { …(4) } ], …(4) }
+
+- Expected
++ Received
+
+@@ -2,17 +2,17 @@
+    "added": 0,
+    "lines": [
+      {
+        "kind": "same",
+        "newNo": 1,
+-       "oldNo": 1,
++       "oldNo": 0,
+        "text": "a",
+      },
+      {
+        "kind": "same",
+        "newNo": 2,
+-       "oldNo": 2,
++       "oldNo": 1,
+        "text": "b",
+      },
+    ],
+    "newNoEol": false,
+    "oldNoEol": true,
+
+ ❯ src/components/diff/lineDiff.test.ts:184:18
+    182|     expect(isLineDiff(r1)).toBe(true);
+    183|     if (isLineDiff(r1)) {
+    184|       expect(r1).toEqual({
+       |                  ^
+    185|         lines: [
+    186|           { kind: 'same', text: 'a', oldNo: 1, newNo: 1 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/diff/lineDiff.test.ts > lineDiff > L8: перебор LCS с фиксированным сидом на 60 случайных парах — same === LCS, восстановление и порядок del<add
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ assertLineInvariants src/components/diff/lineDiff.test.ts:43:26
+     41|   for (const line of diff.lines) {
+     42|     if (line.kind === 'same') {
+     43|       expect(line.oldNo).toBe(expectedOldNo++);
+       |                          ^
+     44|       expect(line.newNo).toBe(expectedNewNo++);
+     45|       rebuiltOld.push(line.text);
+ ❯ src/components/diff/lineDiff.test.ts:293:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 8 passed (13)
+   Start at  07:51:55
+   Duration  691ms (transform 184ms, setup 0ms, collect 250ms, tests 106ms, environment 0ms, prepare 365ms)
+

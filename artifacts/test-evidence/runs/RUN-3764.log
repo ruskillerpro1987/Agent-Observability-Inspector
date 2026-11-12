@@ -1,0 +1,87 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/timetravel_contract.test.ts (5 tests) 11ms
+ ❯ src/services/ipcClient.timetravel.test.ts (23 tests | 2 failed) 54ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > I1: вызывает get_timetravel_snapshot с ровно двумя ключами cascadeId и stepIdx без изменения id 10ms
+   × getTimeTravelSnapshot: вызов и нормализация ошибок > I2: принимает оба элемента реального эталона и все варианты ConflictReason 21ms
+     → expected { cascade_id: 'sess-1', …(4) } to deeply equal { cascade_id: 'sess-1', …(4) }
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (session_not_loaded) 1ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (empty_session) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (out_of_range) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (invalid_session) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (internal) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (строка) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (Error) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (без code) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (нестроковый code) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (без message) 0ms
+   ✓ getTimeTravelSnapshot: вызов и нормализация ошибок > E: нормализация ошибки (число) 0ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P1: отклоняет некорректный корень и поля верхнего уровня с кодом bad_response 2ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P2: отклоняет неизвестный completeness с кодом bad_response и указанием поля 1ms
+   × parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P3: отклоняет неизвестный reason с кодом bad_response и указанием поля 3ms
+     → parseTimeTravelSnapshot must reject reason: expected undefined to be an instance of IpcCommandError
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P4: отклоняет дробный и нечисловой step_idx снимка и вложенных записей 1ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P5: отклоняет ключ в files != FileSnapshot.path с кодом bad_response 1ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P6: отклоняет ненулевой (строковый) content при completeness === Partial 1ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P7: отклоняет отсутствие поля gates или его обязательных ключей без подстановки по умолчанию 6ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P8: отклоняет некорректные типы в FileSnapshot, FileConflict и GateRun 1ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M1: getTimeTravelSnapshot отклоняет чужой cascade_id с кодом bad_response 1ms
+   ✓ parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > M2: getTimeTravelSnapshot отклоняет чужой snapshot.step_idx с кодом bad_response 1ms
+ ✓ tests/timetravel_ipc_extra.test.ts (5 tests) 53ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/ipcClient.timetravel.test.ts > getTimeTravelSnapshot: вызов и нормализация ошибок > I2: принимает оба элемента реального эталона и все варианты ConflictReason
+AssertionError: expected { cascade_id: 'sess-1', …(4) } to deeply equal { cascade_id: 'sess-1', …(4) }
+
+- Expected
++ Received
+
+@@ -7,11 +7,11 @@
+        "f:/repo/c.ts": {
+          "completeness": "Conflict",
+          "conflicts": [
+            {
+              "call_id": "c1",
+-             "reason": "AmbiguousTarget",
++             "reason": "TargetNotFound",
+              "replacement": "y",
+              "step_idx": 2,
+              "target": "x",
+              "tool": "edit_file",
+            },
+
+ ❯ src/services/ipcClient.timetravel.test.ts:107:53
+    105|         },
+    106|       };
+    107|       expect(parseTimeTravelSnapshot(withConflict)).toEqual(withConfli…
+       |                                                     ^
+    108|     }
+    109| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/services/ipcClient.timetravel.test.ts > parseTimeTravelSnapshot и сверка ответа клиентом (bad_response) > P3: отклоняет неизвестный reason с кодом bad_response и указанием поля
+AssertionError: parseTimeTravelSnapshot must reject reason: expected undefined to be an instance of IpcCommandError
+ ❯ expectBadResponse src/services/ipcClient.timetravel.test.ts:165:73
+    163|       syncErr = e;
+    164|     }
+    165|     expect(syncErr, `parseTimeTravelSnapshot must reject ${fieldHint}`…
+       |                                                                         ^
+    166|       IpcCommandError,
+    167|     );
+ ❯ src/services/ipcClient.timetravel.test.ts:227:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  2 failed | 31 passed (33)
+   Start at  07:42:52
+   Duration  857ms (transform 317ms, setup 0ms, collect 517ms, tests 118ms, environment 3ms, prepare 667ms)
+

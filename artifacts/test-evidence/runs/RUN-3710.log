@@ -1,0 +1,16 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.41s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)
+
+running 8 tests
+test interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded ... ok
+test interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages ... ok
+test interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic ... ok
+test interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic ... ok
+test interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id ... ok
+test interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched ... ok
+test interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds ... ok
+test interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.03s
+

@@ -1,0 +1,34 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/timetravel_ipc_setup.test.ts (4 tests | 1 failed) 14ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S1: lib.rs регистрирует .manage(LoadedSessionCache::default()) 2ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S2: lib.rs регистрирует get_timetravel_snapshot в generate_handler! и сохраняет прежние 4 команды 2ms
+   × подключение Time-Travel IPC в lib.rs и session_ipc.rs > S3: load_session_details и open_session_db принимают LoadedSessionCache и вызывают remember_session только при успехе 8ms
+     → open_session_db: не вызывает remember_session: expected null not to be null
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S4: *_from_roots и *_from_path сохраняют прежние сигнатуры и не вызывают remember_session 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/timetravel_ipc_setup.test.ts > подключение Time-Travel IPC в lib.rs и session_ipc.rs > S3: load_session_details и open_session_db принимают LoadedSessionCache и вызывают remember_session только при успехе
+AssertionError: open_session_db: не вызывает remember_session: expected null not to be null
+ ❯ tests/timetravel_ipc_setup.test.ts:88:74
+     86|       const rememberMatch = /remember_session\s*\(([^)]*)\)/.exec(body…
+     87|       expect(helperPos, `${name}: не вызывает ${helperName}`).toBeGrea…
+     88|       expect(rememberMatch, `${name}: не вызывает remember_session`).n…
+       |                                                                          ^
+     89| 
+     90|       const rememberPos = rememberMatch!.index;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  07:39:36
+   Duration  603ms (transform 54ms, setup 0ms, collect 45ms, tests 14ms, environment 0ms, prepare 187ms)
+

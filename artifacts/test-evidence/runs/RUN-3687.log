@@ -1,0 +1,165 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.65s
+     Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)
+
+running 8 tests
+test interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded ... FAILED
+test interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id ... FAILED
+test interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched ... FAILED
+test interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic ... FAILED
+test interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages ... FAILED
+test interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic ... FAILED
+test interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt ... FAILED
+test interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds ... FAILED
+
+failures:
+
+---- interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded stdout ----
+
+thread 'interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded' (6128) panicked at src\interfaces\timetravel_ipc.rs:45:5:
+not yet implemented: not implemented
+
+---- interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id stdout ----
+
+thread 'interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id' (4608) panicked at src\interfaces\timetravel_ipc.rs:36:5:
+not yet implemented: not implemented
+
+---- interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched stdout ----
+
+thread 'interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched' (21240) panicked at src\interfaces\timetravel_ipc.rs:36:5:
+not yet implemented: not implemented
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic stdout ----
+
+thread 'interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic' (23404) panicked at src\interfaces\timetravel_ipc.rs:36:5:
+not yet implemented: not implemented
+
+---- interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages stdout ----
+
+thread 'interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages' (17512) panicked at src\interfaces\timetravel_ipc.rs:36:5:
+not yet implemented: not implemented
+
+---- interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic stdout ----
+
+thread '<unnamed>' (4380) panicked at src\interfaces\timetravel_ipc_tests.rs:209:9:
+intentional poison
+
+thread 'interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic' (20716) panicked at src\interfaces\timetravel_ipc.rs:36:5:
+not yet implemented: not implemented
+
+---- interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt stdout ----
+
+thread 'interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt' (22188) panicked at src\interfaces\timetravel_ipc.rs:36:5:
+not yet implemented: not implemented
+
+---- interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds stdout ----
+
+thread 'interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds' (17832) panicked at src\interfaces\timetravel_ipc.rs:36:5:
+not yet implemented: not implemented
+
+
+failures:
+    interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic
+    interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched
+    interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id
+    interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded
+    interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic
+    interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages
+    interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds
+    interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt
+
+test result: FAILED. 0 passed; 8 failed; 0 ignored; 0 measured; 35 filtered out; finished in 0.02s
+
+error: test failed, to rerun pass `--lib`
+     Running unittests src\main.rs (src-tauri\target\debug\deps\antigravity_inspector-7bf08d0d5d06b9a0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src\bin\aoi_dump.rs (src-tauri\target\debug\deps\aoi_dump-388a1bd15e17257c.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests\aoi_dump_test.rs (src-tauri\target\debug\deps\aoi_dump_test-83ce322e3a7d7d79.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+     Running tests\db_reader_test.rs (src-tauri\target\debug\deps\db_reader_test-254e44c362b317ad.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 17 filtered out; finished in 0.00s
+
+     Running tests\discovery_test.rs (src-tauri\target\debug\deps\discovery_test-8e599ea7c9658a54.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 43 filtered out; finished in 0.00s
+
+     Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-7e0be563b5e55bc9.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+
+     Running tests\fixture_test.rs (src-tauri\target\debug\deps\fixture_test-69e91e185d9bacfa.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 8 filtered out; finished in 0.00s
+
+     Running tests\ipc_test.rs (src-tauri\target\debug\deps\ipc_test-ee490e6c13b61041.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 4 filtered out; finished in 0.00s
+
+     Running tests\logs_reader_test.rs (src-tauri\target\debug\deps\logs_reader_test-8acbf97376cbd5c5.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests\open_db_test.rs (src-tauri\target\debug\deps\open_db_test-49088b98c32b096a.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+
+     Running tests\proto_wire_test.rs (src-tauri\target\debug\deps\proto_wire_test-3fc83422ad76c740.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests\session_ipc_test.rs (src-tauri\target\debug\deps\session_ipc_test-d58fdcb735b0b20d.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 27 filtered out; finished in 0.00s
+
+     Running tests\step_decoder_collision_test.rs (src-tauri\target\debug\deps\step_decoder_collision_test-974fc253069ffbc0.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 16 filtered out; finished in 0.00s
+
+     Running tests\step_decoder_steps_test.rs (src-tauri\target\debug\deps\step_decoder_steps_test-64ae5dd84c30e30f.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 24 filtered out; finished in 0.00s
+
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 14 filtered out; finished in 0.00s
+
+error: 1 target failed:
+    `--lib`

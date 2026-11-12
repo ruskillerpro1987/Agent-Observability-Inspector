@@ -1,0 +1,5 @@
+
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+
+tests/timetravel_contract.test.ts(46,42): error TS7006: Parameter 'conflict' implicitly has an 'any' type.

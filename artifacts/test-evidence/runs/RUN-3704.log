@@ -1,0 +1,12 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: unused variable: `first`
+  --> src\interfaces\timetravel_ipc.rs:75:15
+   |
+75 |     let (Some(first), Some(last)) = (steps.first(), steps.last()) else {
+   |               ^^^^^ help: if this is intentional, prefix it with an underscore: `_first`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib test) generated 1 warning (run `cargo fix --lib -p antigravity-inspector --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 3.41s
+  Executable unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)

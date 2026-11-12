@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.timetravel.test.ts tests/timetravel_ipc_extra.test.ts tests/timetravel_contract.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/timetravel_ipc_extra.test.ts (5 tests) 51ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 13ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 19ms
+
+ Test Files  3 passed (3)
+      Tests  33 passed (33)
+   Start at  07:42:07
+   Duration  1.03s (transform 223ms, setup 0ms, collect 392ms, tests 83ms, environment 1ms, prepare 901ms)
+

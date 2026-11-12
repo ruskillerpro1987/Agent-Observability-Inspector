@@ -1,0 +1,34 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/timetravel_ipc_setup.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/timetravel_ipc_setup.test.ts (4 tests | 1 failed) 12ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S1: lib.rs регистрирует .manage(LoadedSessionCache::default()) 2ms
+   × подключение Time-Travel IPC в lib.rs и session_ipc.rs > S2: lib.rs регистрирует get_timetravel_snapshot в generate_handler! и сохраняет прежние 4 команды 7ms
+     → expected [ …(4) ] to include 'interfaces::timetravel_ipc::get_timet…'
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S3: load_session_details и open_session_db принимают LoadedSessionCache и вызывают remember_session только при успехе 1ms
+   ✓ подключение Time-Travel IPC в lib.rs и session_ipc.rs > S4: *_from_roots и *_from_path сохраняют прежние сигнатуры и не вызывают remember_session 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/timetravel_ipc_setup.test.ts > подключение Time-Travel IPC в lib.rs и session_ipc.rs > S2: lib.rs регистрирует get_timetravel_snapshot в generate_handler! и сохраняет прежние 4 команды
+AssertionError: expected [ …(4) ] to include 'interfaces::timetravel_ipc::get_timet…'
+ ❯ tests/timetravel_ipc_setup.test.ts:56:19
+     54|       .filter(Boolean);
+     55| 
+     56|     expect(names).toContain('interfaces::timetravel_ipc::get_timetrave…
+       |                   ^
+     57|     for (const existing of [
+     58|       'interfaces::ipc_commands::get_system_status',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  07:40:57
+   Duration  449ms (transform 44ms, setup 0ms, collect 40ms, tests 12ms, environment 0ms, prepare 153ms)
+

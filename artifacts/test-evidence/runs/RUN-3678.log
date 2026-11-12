@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+
+tests/timetravel_contract.test.ts(47,7): error TS2322: Type '({ cascade_id: string; step_count: number; first_idx: number; last_idx: number; snapshot: { step_idx: number; files: { "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": { ...; }; ... 11 more ...; "f:/ai/antigravity/scripts/check_roles.mjs"?: undefined; }; gates: { ...; ...' is not assignable to type 'GoldenItem[]'.
+  Type '{ cascade_id: string; step_count: number; first_idx: number; last_idx: number; snapshot: { step_idx: number; files: { "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": { ...; }; ... 11 more ...; "f:/ai/antigravity/scripts/check_roles.mjs"?: undefined; }; gates: { ...; }...' is not assignable to type 'GoldenItem'.
+    Type '{ cascade_id: string; step_count: number; first_idx: number; last_idx: number; snapshot: { step_idx: number; files: { "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": { ...; }; ... 11 more ...; "f:/ai/antigravity/scripts/check_roles.mjs"?: undefined; }; gates: { ...; }...' is not assignable to type 'GoldenItem'.
+      Type '{ cascade_id: string; step_count: number; first_idx: number; last_idx: number; snapshot: { step_idx: number; files: { "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": { ...; }; ... 11 more ...; "f:/ai/antigravity/scripts/check_roles.mjs"?: undefined; }; gates: { ...; }...' is not assignable to type '{ snapshot: Omit<SessionSnapshot, "files"> & { files: Record<string, GoldenFile>; }; }'.
+        Types of property 'snapshot' are incompatible.
+          Type '{ step_idx: number; files: { "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": { path: string; completeness: string; content: string; partial_patches: never[]; conflicts: never[]; deleted: boolean; }; ... 11 more ...; "f:/ai/antigravity/scripts/check_roles.mjs"?: undefi...' is not assignable to type 'Omit<SessionSnapshot, "files"> & { files: Record<string, GoldenFile>; }'.
+            Type '{ step_idx: number; files: { "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": { path: string; completeness: string; content: string; partial_patches: never[]; conflicts: never[]; deleted: boolean; }; ... 11 more ...; "f:/ai/antigravity/scripts/check_roles.mjs"?: undefi...' is not assignable to type '{ files: Record<string, GoldenFile>; }'.
+              Types of property 'files' are incompatible.
+                Type '{ "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": { path: string; completeness: string; content: string; partial_patches: never[]; conflicts: never[]; deleted: boolean; }; ... 11 more ...; "f:/ai/antigravity/scripts/check_roles.mjs"?: undefined; }' is not assignable to type 'Record<string, GoldenFile>'.
+                  Property '"f:/ai/antigravity/scripts/check_roles.mjs"' is incompatible with index signature.
+                    Type 'undefined' is not assignable to type 'GoldenFile'.
+                      Type 'undefined' is not assignable to type 'Omit<FileSnapshot, "completeness" | "conflicts">'.

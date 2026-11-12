@@ -1,0 +1,11 @@
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: unused variable: `cache`
+   --> src\interfaces\session_ipc.rs:284:5
+    |
+284 |     cache: tauri::State<'_, LoadedSessionCache>,
+    |     ^^^^^ help: if this is intentional, prefix it with an underscore: `_cache`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib) generated 1 warning (run `cargo fix --lib -p antigravity-inspector` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1.64s
