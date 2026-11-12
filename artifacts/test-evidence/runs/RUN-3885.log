@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/DiffViewer.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 467ms
+   ✓ DiffViewer (B5) > D1: Full — секция «Просмотр файла» с заголовком-путём и строками diff-line по lineDiff  303ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  22:19:04
+   Duration  3.99s (transform 93ms, setup 0ms, collect 530ms, tests 467ms, environment 2.35s, prepare 182ms)
+

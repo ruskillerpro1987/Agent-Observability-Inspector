@@ -1,0 +1,48 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.files.test.tsx src/components/session/SessionPane.audit.test.tsx src/components/session/SessionPane.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/SessionPane.files.test.tsx (4 tests | 1 failed) 296ms
+   ✓ SessionPane: вкладка «Файлы» (B7) > S1: третья кнопка «Файлы» в группе «Вид сессии» с aria-pressed 189ms
+   × SessionPane: вкладка «Файлы» (B7) > S2: клик по «Файлы» монтирует FilesPanel с cascadeId и отсортированными уникальными stepIdxs 41ms
+     → expected [ 10, 5, 2 ] to deeply equal [ 2, 5, 10 ]
+   ✓ SessionPane: вкладка «Файлы» (B7) > S3: переключение между Файлы / Лента / Аудит и сброс на Ленту при смене сессии 46ms
+   ✓ SessionPane: вкладка «Файлы» (B7) > S4: при пустой сессии (нет шагов) вкладка «Файлы» показывает «В сессии нет шагов» и не монтирует FilesPanel 19ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 330ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 233ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.files.test.tsx > SessionPane: вкладка «Файлы» (B7) > S2: клик по «Файлы» монтирует FilesPanel с cascadeId и отсортированными уникальными stepIdxs
+AssertionError: expected [ 10, 5, 2 ] to deeply equal [ 2, 5, 10 ]
+
+- Expected
++ Received
+
+  [
+-   2,
+-   5,
+    10,
++   5,
++   2,
+  ]
+
+ ❯ src/components/session/SessionPane.files.test.tsx:81:56
+     79|     const files = screen.getByTestId('files-panel');
+     80|     expect(files.dataset.cascadeId).toBe(SID_A);
+     81|     expect(JSON.parse(files.dataset.stepIdxs ?? '[]')).toEqual([2, 5, …
+       |                                                        ^
+     82|   });
+     83| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 21 passed (22)
+   Start at  22:21:06
+   Duration  2.45s (transform 435ms, setup 0ms, collect 1.45s, tests 859ms, environment 3.17s, prepare 490ms)
+

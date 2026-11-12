@@ -1,0 +1,43 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/TimeTravelBar.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/TimeTravelBar.test.tsx (4 tests | 1 failed) 597ms
+   ✓ TimeTravelBar (B2) > T1: ползунок использует позиции stepIdxs (пропуски idx не создают позиций) и подпись «Шаг {idx} ({поз} из {N})»  329ms
+   ✓ TimeTravelBar (B2) > T2: состояние disabled кнопок на краях, в середине и при N=1 153ms
+   × TimeTravelBar (B2) > T3: движение ползунка и каждая из 4 кнопок передают точный idx в onSelect 38ms
+     → expected last "spy" call to have been called with [ 20 ]
+   ✓ TimeTravelBar (B2) > T4: выключенные кнопки не вызывают onSelect при клике 76ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/TimeTravelBar.test.tsx > TimeTravelBar (B2) > T3: движение ползунка и каждая из 4 кнопок передают точный idx в onSelect
+AssertionError: expected last "spy" call to have been called with [ 20 ]
+
+- Expected
++ Received
+
+  [
+-   20,
++   4,
+  ]
+
+ ❯ src/components/diff/TimeTravelBar.test.tsx:75:22
+     73| 
+     74|     fireEvent.change(slider(), { target: { value: '4' } });
+     75|     expect(onSelect).toHaveBeenLastCalledWith(20);
+       |                      ^
+     76| 
+     77|     fireEvent.change(slider(), { target: { value: '0' } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  22:17:32
+   Duration  3.85s (transform 80ms, setup 0ms, collect 445ms, tests 597ms, environment 2.09s, prepare 256ms)
+

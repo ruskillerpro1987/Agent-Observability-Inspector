@@ -1,0 +1,49 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/TimeTravelBar.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/TimeTravelBar.test.tsx (4 tests | 4 failed) 41ms
+   × TimeTravelBar (B2) > T1: ползунок использует позиции stepIdxs (пропуски idx не создают позиций) и подпись «Шаг {idx} ({поз} из {N})» 31ms
+     → not implemented
+   × TimeTravelBar (B2) > T2: состояние disabled кнопок на краях, в середине и при N=1 3ms
+     → not implemented
+   × TimeTravelBar (B2) > T3: движение ползунка и каждая из 4 кнопок передают точный idx в onSelect 3ms
+     → not implemented
+   × TimeTravelBar (B2) > T4: выключенные кнопки не вызывают onSelect при клике 2ms
+     → not implemented
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/TimeTravelBar.test.tsx > TimeTravelBar (B2) > T1: ползунок использует позиции stepIdxs (пропуски idx не создают позиций) и подпись «Шаг {idx} ({поз} из {N})»
+ FAIL  src/components/diff/TimeTravelBar.test.tsx > TimeTravelBar (B2) > T2: состояние disabled кнопок на краях, в середине и при N=1
+ FAIL  src/components/diff/TimeTravelBar.test.tsx > TimeTravelBar (B2) > T3: движение ползунка и каждая из 4 кнопок передают точный idx в onSelect
+ FAIL  src/components/diff/TimeTravelBar.test.tsx > TimeTravelBar (B2) > T4: выключенные кнопки не вызывают onSelect при клике
+Error: not implemented
+ ❯ TimeTravelBar src/components/diff/TimeTravelBar.tsx:10:9
+      8| 
+      9| export function TimeTravelBar(_props: TimeTravelBarProps): React.JSX.E…
+     10|   throw new Error('not implemented');
+       |         ^
+     11| }
+     12| 
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  21:47:11
+   Duration  2.18s (transform 59ms, setup 0ms, collect 273ms, tests 41ms, environment 1.25s, prepare 188ms)
+

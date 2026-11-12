@@ -1,0 +1,41 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/DiffViewer.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/DiffViewer.test.tsx (7 tests | 1 failed) 287ms
+   ✓ DiffViewer (B5) > D1: Full — секция «Просмотр файла» с заголовком-путём и строками diff-line по lineDiff 183ms
+   ✓ DiffViewer (B5) > D2: oldNoEol и newNoEol — «нет перевода строки в конце» по 1 разу на каждую сторону без EOL 29ms
+   × DiffViewer (B5) > D3: base === null — выводит baseLabel, все строки add, без слова «создан» 14ms
+     → expected 'src/fresh.ts+first_line+second_line' to contain 'нет в снимке шага 3'
+   ✓ DiffViewer (B5) > D4: tooLarge — выводит числа строк и не строит diff-line 9ms
+   ✓ DiffViewer (B5) > D5: Partial — без diff-line, список «Частичные правки», новые с data-new="true" и «новая» 17ms
+   ✓ DiffViewer (B5) > D6: Conflict — дифф по content (или «Текст неизвестен» при null) и перевод всех трёх причин 31ms
+   ✓ DiffViewer (B5) > D7: deleted — «Помечен удалённым на этом шаге или раньше» дополняет просмотр 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/DiffViewer.test.tsx > DiffViewer (B5) > D3: base === null — выводит baseLabel, все строки add, без слова «создан»
+AssertionError: expected 'src/fresh.ts+first_line+second_line' to contain 'нет в снимке шага 3'
+
+Expected: "нет в снимке шага 3"
+Received: "src/fresh.ts+first_line+second_line"
+
+ ❯ src/components/diff/DiffViewer.test.tsx:100:30
+     98| 
+     99|     const root = viewer();
+    100|     expect(root.textContent).toContain('нет в снимке шага 3');
+       |                              ^
+    101|     expect(root.textContent).not.toMatch(/создан/i);
+    102|     assertMatchesLineDiff(root, null, current.content);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  22:18:19
+   Duration  2.53s (transform 76ms, setup 0ms, collect 278ms, tests 287ms, environment 1.32s, prepare 199ms)
+

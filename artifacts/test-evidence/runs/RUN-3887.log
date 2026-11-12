@@ -1,0 +1,43 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/FilesPanel.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/FilesPanel.test.tsx (9 tests | 1 failed) 541ms
+   ✓ FilesPanel (B3, B4, B6) > F1: при selectedStepIdx=null открывает последний шаг, показывает «Загрузка снимка…» до обоих ответов и проверяет аргументы вызовов 188ms
+   ✓ FilesPanel (B3, B4, B6) > F2: двусторонняя синхронизация с selectedStepIdx хранилища 42ms
+   ✓ FilesPanel (B3, B4, B6) > F3: на первой позиции в режиме «С предыдущим шагом» базовый запрос не делается и используется «нет в начальном состоянии» 23ms
+   ✓ FilesPanel (B3, B4, B6) > F4: режим «С шага…» — select базового шага, «нет в снимке шага X» и валидация base >= current 61ms
+   ✓ FilesPanel (B3, B4, B6) > F5: отброс устаревших ответов и ошибок после переключения шага 27ms
+   ✓ FilesPanel (B3, B4, B6) > F6: ошибка запроса (с кодом и без кода) скрывает файлы, просмотр и проверки; новый шаг очищает ошибку 52ms
+   × FilesPanel (B3, B4, B6) > F7: список файлов — сортировка, значки, deleted, +/− с U+2212, скрытие неизменённых и флажок 37ms
+     → expected 'src/a/edited.tsПолныйудалён' to contain '+2'
+   ✓ FilesPanel (B3, B4, B6) > F8: выбор файла — «Выберите файл», aria-pressed, сохранение выбора при смене шага и сброс при исчезновении 98ms
+   ✓ FilesPanel (B3, B4, B6) > F9: проверки (гейты) — порядок и форматы для code / null exit_code / null gate 10ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/FilesPanel.test.tsx > FilesPanel (B3, B4, B6) > F7: список файлов — сортировка, значки, deleted, +/− с U+2212, скрытие неизменённых и флажок
+AssertionError: expected 'src/a/edited.tsПолныйудалён' to contain '+2'
+
+Expected: "+2"
+Received: "src/a/edited.tsПолныйудалён"
+
+ ❯ src/components/diff/FilesPanel.test.tsx:407:34
+    405|     expect(within(items[0]).getByText('Полный')).toBeTruthy();
+    406|     expect(within(items[0]).getByText('удалён')).toBeTruthy();
+    407|     expect(items[0].textContent).toContain('+2');
+       |                                  ^
+    408|     expect(items[0].textContent).toContain('\u22121');
+    409| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  22:19:28
+   Duration  3.00s (transform 195ms, setup 0ms, collect 493ms, tests 541ms, environment 1.17s, prepare 256ms)
+

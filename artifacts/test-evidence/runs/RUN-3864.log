@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/TimeTravelBar.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 490ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  22:16:22
+   Duration  3.93s (transform 83ms, setup 0ms, collect 403ms, tests 490ms, environment 1.82s, prepare 464ms)
+

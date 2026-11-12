@@ -1,0 +1,44 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/DiffViewer.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/DiffViewer.test.tsx (7 tests | 1 failed) 229ms
+   ✓ DiffViewer (B5) > D1: Full — секция «Просмотр файла» с заголовком-путём и строками diff-line по lineDiff 141ms
+   ✓ DiffViewer (B5) > D2: oldNoEol и newNoEol — «нет перевода строки в конце» по 1 разу на каждую сторону без EOL 26ms
+   ✓ DiffViewer (B5) > D3: base === null — выводит baseLabel, все строки add, без слова «создан» 12ms
+   ✓ DiffViewer (B5) > D4: tooLarge — выводит числа строк и не строит diff-line 6ms
+   × DiffViewer (B5) > D5: Partial — без diff-line, список «Частичные правки», новые с data-new="true" и «новая» 18ms
+     → expected null to be 'true' // Object.is equality
+   ✓ DiffViewer (B5) > D6: Conflict — дифф по content (или «Текст неизвестен» при null) и перевод всех трёх причин 17ms
+   ✓ DiffViewer (B5) > D7: deleted — «Помечен удалённым на этом шаге или раньше» дополняет просмотр 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/DiffViewer.test.tsx > DiffViewer (B5) > D5: Partial — без diff-line, список «Частичные правки», новые с data-new="true" и «новая»
+AssertionError: expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ src/components/diff/DiffViewer.test.tsx:168:47
+    166| 
+    167|     expect(items[1].textContent).toContain('шаг 8, replace_file_conten…
+    168|     expect(items[1].getAttribute('data-new')).toBe('true');
+       |                                               ^
+    169|     expect(items[1].textContent).toContain('новая');
+    170|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  22:17:54
+   Duration  2.37s (transform 74ms, setup 0ms, collect 286ms, tests 229ms, environment 1.35s, prepare 178ms)
+

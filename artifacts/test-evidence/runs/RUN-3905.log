@@ -1,0 +1,208 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.files.test.tsx src/components/session/SessionPane.audit.test.tsx src/components/session/SessionPane.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/SessionPane.files.test.tsx (4 tests | 1 failed) 279ms
+   ✓ SessionPane: вкладка «Файлы» (B7) > S1: третья кнопка «Файлы» в группе «Вид сессии» с aria-pressed 172ms
+   ✓ SessionPane: вкладка «Файлы» (B7) > S2: клик по «Файлы» монтирует FilesPanel с cascadeId и отсортированными уникальными stepIdxs 28ms
+   × SessionPane: вкладка «Файлы» (B7) > S3: переключение между Файлы / Лента / Аудит и сброс на Ленту при смене сессии 55ms
+     → expected 'false' to be 'true' // Object.is equality
+   ✓ SessionPane: вкладка «Файлы» (B7) > S4: при пустой сессии (нет шагов) вкладка «Файлы» показывает «В сессии нет шагов» и не монтирует FilesPanel 23ms
+ ❯ src/components/session/SessionPane.audit.test.tsx (11 tests | 1 failed) 319ms
+   ✓ SessionPane: переключатель вида > V1: по умолчанию «Лента» нажата, «Аудит» нет; видна лента, аудита нет 157ms
+   ✓ SessionPane: переключатель вида > V2: «Аудит» показывает страницу аудита вместо ленты, с шагами и идентификатором сессии 34ms
+   ✓ SessionPane: переключатель вида > V3: обратно на «Ленту» 26ms
+   ✓ SessionPane: переключатель вида > V4: повторное нажатие на уже выбранный вид ничего не меняет 18ms
+   ✓ SessionPane: переключатель вида > V5: кнопки собраны в группу «Вид сессии», порядок: Лента, Аудит, Файлы (шаг 4.2-B) 10ms
+   × SessionPane: переключатель вида > V6: при смене сессии вид возвращается на «Ленту» 26ms
+     → Unable to find an element by: [data-testid="stream"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        bbbbbbbb
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          bbbbbbbb-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        class="audit-panel"
+        data-n="2"
+        data-sid="bbbbbbbb-f549-4add-938c-9611919cb1f7"
+        data-testid="audit"
+      />
+    </section>
+  </div>
+</body>
+   ✓ SessionPane: переключатель вида > V7: пока сессия та же, обновление данных не сбрасывает вид 10ms
+   ✓ SessionPane: переключатель вида > V8: переключателя нет, пока сессия не загружена (пусто, загрузка, ошибка) 4ms
+   ✓ SessionPane: структура для вёрстки с аудитом > W1: в виде «Аудит» страница — прямой ребёнок секции и последний; h2 и dl тоже прямые 11ms
+   ✓ SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между сведениями и содержимым, в обоих видах 16ms
+   ✓ SessionPane: структура для вёрстки с аудитом > W3: в виде «Лента» лента — последний ребёнок, список ровно один, у секции нет встроенных размеров 8ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 228ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: переключатель вида > V6: при смене сессии вид возвращается на «Ленту»
+TestingLibraryElementError: Unable to find an element by: [data-testid="stream"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        bbbbbbbb
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          bbbbbbbb-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        class="audit-panel"
+        data-n="2"
+        data-sid="bbbbbbbb-f549-4add-938c-9611919cb1f7"
+        data-testid="audit"
+      />
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.audit.test.tsx:83:19
+     81|     act(() => seed(B));
+     82|     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe…
+     83|     expect(screen.getByTestId('stream')).toBeTruthy();
+       |                   ^
+     84|     expect(screen.queryByTestId('audit')).toBeNull();
+     85|     expect(btn('Лента').getAttribute('aria-pressed')).toBe('true');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/session/SessionPane.files.test.tsx > SessionPane: вкладка «Файлы» (B7) > S3: переключение между Файлы / Лента / Аудит и сброс на Ленту при смене сессии
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ src/components/session/SessionPane.files.test.tsx:102:55
+    100| 
+    101|     act(() => seed(SID_B, [1]));
+    102|     expect(btn('Лента').getAttribute('aria-pressed')).toBe('true');
+       |                                                       ^
+    103|     expect(btn('Файлы').getAttribute('aria-pressed')).toBe('false');
+    104|     expect(screen.getByTestId('stream')).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 20 passed (22)
+   Start at  22:21:43
+   Duration  2.42s (transform 445ms, setup 0ms, collect 1.42s, tests 826ms, environment 3.15s, prepare 487ms)
+

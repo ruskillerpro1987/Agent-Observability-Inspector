@@ -1,0 +1,118 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/DiffViewer.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/DiffViewer.test.tsx (7 tests | 1 failed) 265ms
+   ✓ DiffViewer (B5) > D1: Full — секция «Просмотр файла» с заголовком-путём и строками diff-line по lineDiff 176ms
+   × DiffViewer (B5) > D2: oldNoEol и newNoEol — «нет перевода строки в конце» по 1 разу на каждую сторону без EOL 27ms
+     → Unable to find an element with the text: /нет перевода строки в конце/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Просмотр файла"
+>
+  <h3>
+    src/example.ts
+  </h3>
+  <div
+    class="diff-lines"
+  >
+    <div
+      data-kind="same"
+      data-new="1"
+      data-old="1"
+      data-testid="diff-line"
+    >
+      <span>
+         
+      </span>
+      <span>
+        alpha
+      </span>
+    </div>
+    <div
+      data-kind="same"
+      data-new="2"
+      data-old="2"
+      data-testid="diff-line"
+    >
+      <span>
+         
+      </span>
+      <span>
+        beta
+      </span>
+    </div>
+  </div>
+</section>
+   ✓ DiffViewer (B5) > D3: base === null — выводит baseLabel, все строки add, без слова «создан» 13ms
+   ✓ DiffViewer (B5) > D4: tooLarge — выводит числа строк и не строит diff-line 10ms
+   ✓ DiffViewer (B5) > D5: Partial — без diff-line, список «Частичные правки», новые с data-new="true" и «новая» 13ms
+   ✓ DiffViewer (B5) > D6: Conflict — дифф по content (или «Текст неизвестен» при null) и перевод всех трёх причин 20ms
+   ✓ DiffViewer (B5) > D7: deleted — «Помечен удалённым на этом шаге или раньше» дополняет просмотр 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/DiffViewer.test.tsx > DiffViewer (B5) > D2: oldNoEol и newNoEol — «нет перевода строки в конце» по 1 разу на каждую сторону без EOL
+TestingLibraryElementError: Unable to find an element with the text: /нет перевода строки в конце/. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Просмотр файла"
+>
+  <h3>
+    src/example.ts
+  </h3>
+  <div
+    class="diff-lines"
+  >
+    <div
+      data-kind="same"
+      data-new="1"
+      data-old="1"
+      data-testid="diff-line"
+    >
+      <span>
+         
+      </span>
+      <span>
+        alpha
+      </span>
+    </div>
+    <div
+      data-kind="same"
+      data-new="2"
+      data-old="2"
+      data-testid="diff-line"
+    >
+      <span>
+         
+      </span>
+      <span>
+        beta
+      </span>
+    </div>
+  </div>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:109:15
+ ❯ src/components/diff/DiffViewer.test.tsx:75:29
+     73|       <DiffViewer current={currWithEol} base={baseNoEol} baseLabel="не…
+     74|     );
+     75|     expect(within(viewer()).getAllByText(/нет перевода строки в конце/…
+       |                             ^
+     76|     assertMatchesLineDiff(viewer(), baseNoEol.content, currWithEol.con…
+     77| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  22:19:00
+   Duration  2.52s (transform 82ms, setup 0ms, collect 303ms, tests 265ms, environment 1.23s, prepare 238ms)
+

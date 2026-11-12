@@ -1,0 +1,41 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/diff/DiffViewer.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/diff/DiffViewer.test.tsx (7 tests | 1 failed) 239ms
+   ✓ DiffViewer (B5) > D1: Full — секция «Просмотр файла» с заголовком-путём и строками diff-line по lineDiff 149ms
+   ✓ DiffViewer (B5) > D2: oldNoEol и newNoEol — «нет перевода строки в конце» по 1 разу на каждую сторону без EOL 25ms
+   ✓ DiffViewer (B5) > D3: base === null — выводит baseLabel, все строки add, без слова «создан» 9ms
+   ✓ DiffViewer (B5) > D4: tooLarge — выводит числа строк и не строит diff-line 11ms
+   ✓ DiffViewer (B5) > D5: Partial — без diff-line, список «Частичные правки», новые с data-new="true" и «новая» 12ms
+   ✓ DiffViewer (B5) > D6: Conflict — дифф по content (или «Текст неизвестен» при null) и перевод всех трёх причин 18ms
+   × DiffViewer (B5) > D7: deleted — «Помечен удалённым на этом шаге или раньше» дополняет просмотр 13ms
+     → expected 'src/gone.tsнет в начальном состоянии+…' to contain 'Помечен удалённым на этом шаге или ра…'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/diff/DiffViewer.test.tsx > DiffViewer (B5) > D7: deleted — «Помечен удалённым на этом шаге или раньше» дополняет просмотр
+AssertionError: expected 'src/gone.tsнет в начальном состоянии+…' to contain 'Помечен удалённым на этом шаге или ра…'
+
+Expected: "Помечен удалённым на этом шаге или раньше"
+Received: "src/gone.tsнет в начальном состоянии+removed_body"
+
+ ❯ src/components/diff/DiffViewer.test.tsx:242:30
+    240| 
+    241|     const root = viewer();
+    242|     expect(root.textContent).toContain('Помечен удалённым на этом шаге…
+       |                              ^
+    243|     assertMatchesLineDiff(root, null, current.content);
+    244|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  22:18:40
+   Duration  2.43s (transform 87ms, setup 0ms, collect 377ms, tests 239ms, environment 1.23s, prepare 194ms)
+
