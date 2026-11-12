@@ -1,5 +1,6 @@
-// Написан верификатором по ТЗ 4.2-A (A4 п.3, A5 п.8). Дополняет тесты tester: закрывает выживших мутантов
-// «content любого типа принимается» и «полная матрица N·M проходит лимит 5 с».
+// Написан верификатором по ТЗ 4.2-A (A4 п.3, A5 п.1, п.2, п.8). Дополняет тесты tester: закрывает выживших мутантов
+// «content любого типа принимается», «полная матрица N·M проходит лимит 5 с», «нет files/content → подстановка»,
+// «"\n" → ноль строк», «неминимальный дифф на средних входах».
 import './_guard.mjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
@@ -168,5 +169,63 @@ describe('verifier extra: lineDiff без полной матрицы N·M (ТЗ
       }
     }
     expect(best).toBeLessThanOrEqual(200);
+  });
+});
+
+describe('verifier extra: обязательные поля без подстановок (ТЗ A4 п.3 «никаких подстановок по умолчанию»)', () => {
+  it('V5: нет snapshot.files — отклоняется, а не считается пустым', async () => {
+    const raw = valid();
+    delete (raw.snapshot as Obj).files;
+    await expectBad(raw, 'files');
+  });
+
+  it('V6: нет поля content — отклоняется, а не считается null', async () => {
+    const raw = valid();
+    delete file(raw).content;
+    await expectBad(raw, 'content');
+  });
+});
+
+describe('verifier extra: lineDiff (ТЗ A5 п.1–2)', () => {
+  it('V7: "\\n" — одна пустая строка, а не ноль строк', () => {
+    const res = lineDiff('\n', null);
+    expect('tooLarge' in res).toBe(false);
+    if ('tooLarge' in res) return;
+    expect(res.lines).toEqual([{ kind: 'del', text: '', oldNo: 1 }]);
+    expect(res.removed).toBe(1);
+    expect(res.oldNoEol).toBe(false);
+  });
+
+  it('V8: минимальность на средних случайных входах (до 200 строк, сид фиксирован): same = LCS', () => {
+    let s = 12345;
+    const rnd = (): number => {
+      s = (s * 1664525 + 1013904223) >>> 0;
+      return s / 2 ** 32;
+    };
+    const gen = (n: number, alpha: number): string[] =>
+      Array.from({ length: n }, () => String.fromCharCode(97 + Math.floor(rnd() * alpha)));
+    const lcs = (a: string[], b: string[]): number => {
+      let prev = new Array<number>(b.length + 1).fill(0);
+      for (let i = 1; i <= a.length; i++) {
+        const cur = new Array<number>(b.length + 1).fill(0);
+        for (let j = 1; j <= b.length; j++) {
+          cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+        }
+        prev = cur;
+      }
+      return prev[b.length];
+    };
+    for (let t = 0; t < 300; t++) {
+      const alpha = 2 + Math.floor(rnd() * 3);
+      const a = gen(Math.floor(rnd() * 200), alpha);
+      const b = gen(Math.floor(rnd() * 200), alpha);
+      const res = lineDiff(a.length ? a.join('\n') + '\n' : '', b.length ? b.join('\n') + '\n' : '');
+      expect('tooLarge' in res).toBe(false);
+      if ('tooLarge' in res) return;
+      const same = res.lines.filter((l) => l.kind === 'same').length;
+      expect(same, `case ${t}`).toBe(lcs(a, b));
+      expect(res.lines.filter((l) => l.kind !== 'add').map((l) => l.text), `case ${t} old`).toEqual(a);
+      expect(res.lines.filter((l) => l.kind !== 'del').map((l) => l.text), `case ${t} new`).toEqual(b);
+    }
   });
 });
