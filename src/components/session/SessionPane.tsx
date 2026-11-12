@@ -1,7 +1,8 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { useSessionStore } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
+import { FilesPanel } from '../diff/FilesPanel';
 import { StepStream } from '../stream/StepStream';
 
 function parentLabel(details: SessionDetails): string {
@@ -15,7 +16,14 @@ function parentLabel(details: SessionDetails): string {
 }
 
 function SessionContent({ details }: { details: SessionDetails }): React.JSX.Element {
-  const [view, setView] = useState<'stream' | 'audit'>('stream');
+  const [view, setView] = useState<'stream' | 'audit' | 'files'>('stream');
+  const stepIdxs = useMemo(() => {
+    const unique = new Set<number>();
+    for (const step of details.steps) {
+      unique.add(step.idx);
+    }
+    return [...unique].sort((a, b) => a - b);
+  }, [details.steps]);
 
   return (
     <>
@@ -45,12 +53,22 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
         >
           Аудит
         </button>
+        <button
+          type="button"
+          aria-pressed={view === 'files'}
+          onClick={() => setView('files')}
+        >
+          Файлы
+        </button>
       </div>
-      {view === 'stream' ? (
-        <StepStream steps={details.steps} />
-      ) : (
-        <AuditPanel steps={details.steps} sessionId={details.cascade_id} />
-      )}
+      {view === 'stream' && <StepStream steps={details.steps} />}
+      {view === 'audit' && <AuditPanel steps={details.steps} sessionId={details.cascade_id} />}
+      {view === 'files' &&
+        (stepIdxs.length === 0 ? (
+          <p>В сессии нет шагов</p>
+        ) : (
+          <FilesPanel cascadeId={details.cascade_id} stepIdxs={stepIdxs} />
+        ))}
     </>
   );
 }

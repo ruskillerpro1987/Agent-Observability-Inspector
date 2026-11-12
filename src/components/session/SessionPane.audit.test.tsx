@@ -66,11 +66,11 @@ describe('SessionPane: переключатель вида', () => {
     fireEvent.click(btn('Аудит'));
     expect(screen.getByTestId('audit')).toBeTruthy();
   });
-  it('V5: кнопки собраны в группу «Вид сессии», порядок: Лента, затем Аудит', () => {
+  it('V5: кнопки собраны в группу «Вид сессии», порядок: Лента, Аудит, Файлы (шаг 4.2-B)', () => {
     seed(A);
     render(<SessionPane />);
     const g = screen.getByRole('group', { name: 'Вид сессии' });
-    expect([...g.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Лента', 'Аудит']);
+    expect([...g.querySelectorAll('button')].map((b) => b.textContent)).toEqual(['Лента', 'Аудит', 'Файлы']);
     expect(g.classList.contains('view-switch')).toBe(true);
   });
   it('V6: при смене сессии вид возвращается на «Ленту»', () => {
