@@ -1,0 +1,47 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/telemetry_cli.test.ts tests/telemetry_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/telemetry_extra.test.ts (2 tests) 792ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  789ms
+ ❯ tests/telemetry_cli.test.ts (7 tests | 1 failed) 1136ms
+   ✓ CLI телеметрии: разбор аргументов и справка > C1: --telemetry распознаётся как флаг без значения и указан в USAGE 1ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs) 220ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений 179ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C4: без --telemetry вывод и коды выхода прежние даже при переданной telemetry и undecoded 152ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр» 297ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C6: --telemetry при непустом undecoded поднимает код выхода не ниже 1 139ms
+   × CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ) 144ms
+     → expected 'Ошибка при сверке с репозиторием: Can…' to contain 'Ошибка разбора шагов сессии:'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/telemetry_cli.test.ts > CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)
+AssertionError: expected 'Ошибка при сверке с репозиторием: Can…' to contain 'Ошибка разбора шагов сессии:'
+
+- Expected
++ Received
+
+- Ошибка разбора шагов сессии:
++ Ошибка при сверке с репозиторием: Cannot read properties of null (reading 'tool_calls')
++
+
+ ❯ tests/telemetry_cli.test.ts:245:29
+    243|     const withoutRepo = cli(['--steps-json', badSteps, '--root', ROOT]…
+    244|     expect(withoutRepo.code).toBe(66);
+    245|     expect(withoutRepo.err).toContain('Ошибка разбора шагов сессии:');
+       |                             ^
+    246|     expect(withoutRepo.err).not.toContain('Ошибка при сверке с репозит…
+    247| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed (9)
+   Start at  11:51:19
+   Duration  1.83s (transform 234ms, setup 0ms, collect 360ms, tests 1.93s, environment 0ms, prepare 256ms)
+

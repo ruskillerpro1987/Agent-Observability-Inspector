@@ -1,0 +1,20 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/telemetry_contract.test.ts tests/telemetry_report.test.ts tests/telemetry_cli.test.ts tests/telemetry_extra.test.ts tests/sessions_contract.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/telemetry_contract.test.ts (2 tests) 3ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 5ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 7ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 873ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  869ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 1313ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  308ms
+
+ Test Files  5 passed (5)
+      Tests  21 passed (21)
+   Start at  11:29:18
+   Duration  2.15s (transform 394ms, setup 0ms, collect 727ms, tests 2.20s, environment 1ms, prepare 732ms)
+

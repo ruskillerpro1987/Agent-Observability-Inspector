@@ -1,0 +1,46 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/telemetry_report.test.ts tests/telemetry_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/telemetry_report.test.ts (2 tests | 1 failed) 11ms
+   ✓ formatTelemetryMarkdown > M1: полный отчёт по expected фикстурам (модели, точные числа, оценка, обе причины сжатия, запуски, ошибки, undecoded) 3ms
+   × formatTelemetryMarkdown > M2: без сжатий и без ошибок по fixture_db_7363ff4a («сжатий контекста не было») 7ms
+     → expected '## Модели и токены\n- Модель gemini-3…' to match /сжатий контекста не было/i
+ ✓ tests/telemetry_extra.test.ts (2 tests) 662ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  658ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/telemetry_report.test.ts > formatTelemetryMarkdown > M2: без сжатий и без ошибок по fixture_db_7363ff4a («сжатий контекста не было»)
+AssertionError: expected '## Модели и токены\n- Модель gemini-3…' to match /сжатий контекста не было/i
+
+- Expected: 
+/сжатий контекста не было/i
+
++ Received: 
+"## Модели и токены
+- Модель gemini-3.8-flash-n: вызовов 23
+- Итого токенов (вызовов с usage: 23): вход 106100, из кэша 1122706, запись в кэш 0, выход 34392 (размышления 22340 / ответ 12052)
+- Контекст (оценка): 95808 / 256000
+- Запуск #0: EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL, последний шаг 47, вызовов 16
+- Запуск #1: EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL, последний шаг 102, вызовов 7"
+
+ ❯ tests/telemetry_report.test.ts:224:16
+    222|     expect(md).toContain(String(db.last_call.context.max_context_token…
+    223|     expect(md).toMatch(/оценка/i);
+    224|     expect(md).toMatch(/сжатий контекста не было/i);
+       |                ^
+    225|     expect(md).not.toContain('Не разобрано строк телеметрии');
+    226|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  11:50:30
+   Duration  1.06s (transform 81ms, setup 0ms, collect 117ms, tests 673ms, environment 0ms, prepare 223ms)
+

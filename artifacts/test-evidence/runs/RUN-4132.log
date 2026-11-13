@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/telemetry_cli.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/telemetry_cli.test.ts (7 tests) 1177ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:50:42
+   Duration  1.75s (transform 180ms, setup 0ms, collect 262ms, tests 1.18s, environment 0ms, prepare 115ms)
+

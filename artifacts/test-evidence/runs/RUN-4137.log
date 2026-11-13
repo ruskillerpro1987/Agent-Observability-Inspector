@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/telemetry_cli.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/telemetry_cli.test.ts (7 tests) 1305ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  321ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  11:50:55
+   Duration  1.96s (transform 185ms, setup 0ms, collect 271ms, tests 1.31s, environment 0ms, prepare 159ms)
+

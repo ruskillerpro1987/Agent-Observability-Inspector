@@ -1,0 +1,53 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/telemetry_report.test.ts tests/telemetry_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/telemetry_report.test.ts (2 tests | 1 failed) 13ms
+   × formatTelemetryMarkdown > M1: полный отчёт по expected фикстурам (модели, точные числа, оценка, обе причины сжатия, запуски, ошибки, undecoded) 11ms
+     → expected '## Модели и токены\n- Модель Gemini 3…' to contain 'лимит токенов'
+   ✓ formatTelemetryMarkdown > M2: без сжатий и без ошибок по fixture_db_7363ff4a («сжатий контекста не было») 1ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 692ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  689ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/telemetry_report.test.ts > formatTelemetryMarkdown > M1: полный отчёт по expected фикстурам (модели, точные числа, оценка, обе причины сжатия, запуски, ошибки, undecoded)
+AssertionError: expected '## Модели и токены\n- Модель Gemini 3…' to contain 'лимит токенов'
+
+- Expected
++ Received
+
+- лимит токенов
++ ## Модели и токены
++ - Модель Gemini 3.8 Flash (High): вызовов 3
++ - Модель Gemini 4 Hydrogen (High): вызовов 1
++ - Итого токенов (вызовов с usage: 4): вход 286880, из кэша 281245, запись в кэш 0, выход 31733 (размышления 1948 / ответ 29785)
++ - Контекст (оценка): 242502 / 512000
++ - Сжатие контекста (#29): шаги 81, 82 — причина 2 (оценка 42448)
++ - Сжатие контекста (#45): шаги 155 — истёк кэш (оценка 47880)
++ - Запуск #6: EXECUTOR_TERMINATION_REASON_USER_CANCELED, последний шаг 193, вызовов 8
++ - Запуск #7: EXECUTOR_TERMINATION_REASON_ERROR, последний шаг 205, вызовов 2 — backend timeout
++ - Ошибка вызова #80: stream reading error: context canceled
++ - Не разобрано строк телеметрии: 2
++   - gen_metadata#12: missing field 1 (chat_model)
++   - executor_metadata#3: NULL data
+
+ ❯ tests/telemetry_report.test.ts:143:16
+    141| 
+    142|     // Сжатия контекста: номера шагов и обе причины («лимит токенов», …
+    143|     expect(md).toContain('лимит токенов');
+       |                ^
+    144|     expect(md).toContain('истёк кэш');
+    145|     expect(md).toContain('81');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  11:50:24
+   Duration  1.11s (transform 71ms, setup 0ms, collect 112ms, tests 706ms, environment 0ms, prepare 228ms)
+

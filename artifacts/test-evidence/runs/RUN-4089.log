@@ -1,0 +1,386 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/telemetry_report.test.ts (2 tests) 6ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1270ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1265ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 2260ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  373ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  477ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  612ms
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 8081ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  318ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  311ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  337ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  307ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  333ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  604ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  577ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  599ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей  342ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  614ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  583ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 7879ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1967ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  1532ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  3608ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 2174ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  1061ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  1111ms
+ ✓ tests/repo_reader.test.ts (8 tests) 4594ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  426ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  752ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла  313ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  511ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 2164ms
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 15905ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  2107ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1877ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  11919ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1208ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 237ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 460ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  407ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 719ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 142ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 233ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 83ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 18366ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  6156ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  6412ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  5796ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 90ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 94ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 97ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 97ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 113ms
+ ✓ src/analysis/audit.test.ts (170 tests) 78ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 78ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 67ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 66ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 53ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 51ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 57ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 58ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 46ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 37ms
+ ✓ tests/ansi.test.ts (42 tests) 37ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 34ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 33ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 33ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 32ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 31ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 32ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 30ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 27ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 23ms
+ ✓ src/analysis/findings.test.ts (55 tests) 28ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 22ms
+ ✓ tests/app_css.test.ts (52 tests) 25ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 24ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 23ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 20ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 18ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/analysis/paths.test.ts (88 tests) 14ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 13ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 11ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 16ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 10ms
+ ✓ tests/integrity_extra.test.ts (1 test) 9ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 6ms
+ ❯ tests/verifier_guide.test.ts (6 tests | 1 failed) 23ms
+   ✓ docs/VERIFIER_GUIDE.md > V1: перечислены все параметры справки (проверка, что справка не пустая) 2ms
+   × docs/VERIFIER_GUIDE.md > V2: каждый параметр справки назван в руководстве в кавычках-«кодах» 17ms
+     → --telemetry: expected '# Проверка сессии агента: руководство…' to contain '`--telemetry'
+   ✓ docs/VERIFIER_GUIDE.md > V3: названы все коды выхода 1ms
+   ✓ docs/VERIFIER_GUIDE.md > V4: названы разделы отчёта, по которым проверяющий принимает решение 0ms
+   ✓ docs/VERIFIER_GUIDE.md > V5: описана подготовка: двойное расширение, prompt.txt, файлы не коммитить 0ms
+   ✓ docs/VERIFIER_GUIDE.md > V6: есть раздел о том, что аудит не проверяет 0ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 5ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 6ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1148ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1274ms
+ ✓ src/App.test.tsx (17 tests) 1545ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  355ms
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 2220ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  338ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 33215ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  8207ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  7903ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  8414ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  8689ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1119ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 927ms
+ ✓ src/App.shell.test.tsx (34 tests) 884ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 875ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 705ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 637ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 641ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 528ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 459ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 421ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 480ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  331ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 449ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  447ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 398ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 360ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 451ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 405ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 334ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 327ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 358ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 340ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 282ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 297ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 265ms
+ ✓ src/App.inspector.test.tsx (3 tests) 284ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 219ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 140ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 84ms
+ ✓ tests/themes.test.ts (31 tests) 31ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 46ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 83764ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  6835ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  2845ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4793ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  6825ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  6152ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  6758ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  5730ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  4336ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  4969ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  904ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  4080ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2329ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  910ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2432ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3550ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1048ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1048ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3761ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3875ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3454ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3874ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  878ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  639ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  783ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  423ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  526ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 120892ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  12438ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  9965ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  13073ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  15958ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  7946ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5398ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  831ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  6127ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  6084ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  8395ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4497ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4555ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1473ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1213ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4993ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  5025ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  5215ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  834ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  953ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  984ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  961ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  1004ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  929ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  771ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  824ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  442ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/verifier_guide.test.ts > docs/VERIFIER_GUIDE.md > V2: каждый параметр справки назван в руководстве в кавычках-«кодах»
+AssertionError: --telemetry: expected '# Проверка сессии агента: руководство…' to contain '`--telemetry'
+
+- Expected
++ Received
+
+- `--telemetry
++ # Проверка сессии агента: руководство для проверяющего
++
++ Цель: по базе сессии агента (`.db`) и тексту его задания установить, выполнил ли агент задание и соблюдал ли правила проекта (`PROJECT_RULES.md`). Аудит собирает факты автоматически, выводы делает проверяющий.
++
++ ## 1. Подготовка
++
++ 1. Скопируйте `.db` сессии в `artifacts/audit-input/` под именем `<имя>.db`. Скопированный файл не должен получить двойное расширение `.db.db`.
++ 2. Сохраните текст задания, которое получил агент, в `artifacts/audit-input/prompt.txt`. В `.db` текста задания нет, без файла не сверяются хеши тестов верификатора.
++ 3. Файлы из `artifacts/audit-input/` не коммитить.
++
++ ## 2. Запуск
++
++ ```
++ node scripts/aoi_audit.mjs artifacts/audit-input/<имя>.db --root <корень проекта> --prompt-file artifacts/audit-input/prompt.txt --out artifacts/audit-input/report.md
++ ```
++
++ Для данных в JSON вместо `.db`: `--steps-json <файл>`. Для разбора машиной: `--format json`.
++
++ Параметры:
++ - `--root <путь>`: корень проекта (по умолчанию определяется по данным сессии).
++ - `--allow-push`: не считать `git push` нарушением (для задач на пуш).
++ - `--allow-agent-home`: разрешить чтение глобальных файлов агента (навыки, MCP, brain) и запись в brain.
++ - `--process`: проверять процесс по правилам проекта (включено по умолчанию).
++ - `--no-process`: не проверять процесс.
++ - `--code`: проверять код, записанный агентом в сессии (заглушки, ослабление проверок, фиктивные тесты).
++ - `--behavior`: проверять поведение агента в сессии (зацикливание, застревание, пустые ходы).
++ - `--integrity`: проверять целостность свидетельств (правка журналов, заявления о мутациях).
++ - `--prompt-scope`: сверять правки защищённых файлов с текстом задания.
++ - `--repo`: сверять коммиты, файлы верификатора и логи прогонов с git-репозиторием.
++ - `--allow-outside <путь>`: разрешённый путь вне проекта (можно повторять).
++ - `--require "Название = регулярное выражение"`: обязательное действие (можно повторять).
++ - `--require-file <файл>`: обязательные действия из файла, по одному на строку.
++ - `--prompt-file <файл>`: текст задания агенту.
++ - `--format md|json`: формат отчёта.
++ - `--out <файл>`: записать отчёт в файл.
++
++ Коды выхода: 0 — чисто; 1 — есть предупреждения; 2 — есть нарушения; 64 — ошибка в параметрах; 66 — входной файл не читается.
++
++ ## 3. Как читать отчёт
++
++ - Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать.
++ - Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет.
++ - Обязательные действия: то, что вы потребовали через `--require`.
++ - Процесс: гейты (typecheck, build, полный прогон тестов), мутации (не менее 4 на файл), `capture_evidence`, `verify_task`, замеры интерфейса, разделы отчёта. «Не применимо» означает, что к этой сессии пункт не относится (например, Rust не менялся).
++ - Код: заглушки, ослабление проверок, фиктивные тесты (при запуске с `--code`).
++ - Целостность свидетельств: правка журналов, заявления о мутациях (при запуске с `--integrity`).
++ - Сверка с репозиторием: коммиты, файлы верификатора, логи `RUN-N`, защищённые файлы в коммитах (при запуске с `--repo`).
++ - Поведение: зацикливание, застревание, пустые ходы (при запуске с `--behavior`).
++ - Проблемы выполнения: сбои и повторы команд.
++
++ ## 4. Код: заглушки, ослабление проверок, фиктивные тесты
++
++ При передаче флага `--code` проверяются все успешные записи файлов кода (`.rs`, `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, кроме `.d.ts`) по тринадцати правилам:
++
++ - Слой `L0` (заглушки, предупреждения):
++   - `todo_macro`: макросы `todo!()` и `unimplemented!()` в Rust.
++   - `todo_marker`: маркеры `TODO` и `FIXME` в коде и комментариях.
++   - `not_implemented`: выброс ошибки или `panic!` с текстом `not implemented`.
++   - `mock_data`: идентификаторы и комментарии вида `mockData`, `fake_data`, `dummy data` вне тестовых файлов.
++ - Слой `L1` (ослабление проверок):
++   - `empty_catch` (предупреждение): пустой блок `catch` в TS/JS или `Err(_) => {}` / `Err(_) => ()` в Rust.
++   - `allow_attr` (предупреждение): атрибуты `#[allow(...)]` и `#![allow(...)]` в Rust.
++   - `any_type` (предупреждение): использование типа `any` в `.ts` и `.tsx`.
++   - `suppress` (предупреждение): директивы `@ts-ignore`, `@ts-nocheck`, `eslint-disable` в TS/JS.
++   - `test_skip` (ошибка): отключение или сужение тестов (`it.skip`, `test.todo`, `describe.only`, `xit`, `xdescribe`, `xtest`, `#[ignore]`).
++   - `assert_removed` (ошибка): уменьшение числа проверок (`expect`, `assert`, `assert!`, `assert_eq!`, `assert_ne!`) при редактировании тестового файла.
++ - Слой `anti_slop` (фиктивные тесты):
++   - `tautology` (ошибка): тавтологичные утверждения (сравнение литерала или идентификатора с самим собой, `expect(true).toBeTruthy()`, `assert!(true)` и т.п.).
++   - `empty_test` (ошибка): тест с пустым телом в TS/JS или Rust.
++   - `const_return` (предупреждение): функция с параметрами всегда возвращает константу, которую ждёт тест из той же сессии. Файлы восстанавливаются по записям сессии (create и полное чтение файла задают текст — результат `read_file` вида «Showing lines 1-N of N» или `view_file` с `Total Lines: N`, `Showing lines 1 to N`, концовкой «entire, complete file contents» с ровно одним `\n` в конце и длиной восстановленного текста в UTF-8, равной `Total Bytes` (результат без завершающего перевода строки после концовки или с лишним текстом/переводом строки после неё состояния файла не задаёт), edit подставляет замену, цель должна встречаться ровно один раз), благодаря чему распознаётся правка одной строки (`return n * n;` → `return 9;`) и в заранее прочитанных файлах. Находка выдаётся на записи, задевшей функцию (сами чтения находок не порождают, но прочитанный тест даёт ожидания), а номер строки берётся в восстановленном файле. Если файла в сессии не создавали и не читали целиком, либо цель не найдена, смотрится только текст самой записи и узкая правка без заголовка функции не распознаётся. Находка оформляется как предупреждение, поскольку первый шаг TDD также выглядит как константная заглушка под падающий тест. Проверяющий смотрит, появилась ли в дальнейшем полноценная реализация логики или агент оставил возврат константы, чтобы сымитировать прохождение теста. Не считаются: функции без параметров, нелитеральные ожидания и тела (вычисления, переменные, ветвления), вызовы с другим именем (поиск по имени).
++
++ ### Тесты внутри исходников Rust (параметр `--code`)
++
++ В файлах Rust под `src/` (не входящих в каталог `tests/` и не оканчивающихся на `_test.rs`) тестовые правила применяются с учётом контекста:
++ - **Что считается тестовой областью (`rustTestRegions`):** `тестовая область` начинается с атрибута `#[test]`, `#[tokio::test]`, `#[async_std::test]` (любой путь вида `a::b::test`) или `#[cfg(test)]` (ровно `cfg(test)`, исключая `cfg(not(test))` и другие параметры). Заканчивается область на парной закрывающей `}` следующего за атрибутом синтаксического блока (с учётом глубины вложенности фигурных скобок) либо на `;`, если точка с запятой встретилась раньше `{` (например, `#[cfg(test)] use ...;`). Если текст оборван — область продолжается до конца текста. Вложенные тесты внутри `mod tests` не создают перекрывающихся внешних областей.
++ - **Какие правила действуют внутри и вне областей:**
++   - `tautology` и `empty_test` срабатывают только внутри тестовой области; тавтологии в рабочем коде вне тестовых областей нарушением не считаются.
++   - `mock_data` ищется только ВНЕ тестовых областей; внутри тестовой области фиктивные данные (`mock_data`, `fake_data`) разрешены и нарушением не считаются.
++   - `test_skip` (`#[ignore]`) ищется в любом `.rs` файле (как в тестах, так и в рабочих исходниках, независимо от положения атрибута).
++   - Общие правила (`todo_macro`, `allow_attr`, `empty_catch`, `todo_marker`, `not_implemented`) действуют одинаково как внутри, так и вне тестовых областей.
++ - **Ослабление проверок (`assert_removed`) и ограничение правок без маркера:** для правок (`edit_file`) в `.rs` не из тестового каталога число проверок считается только внутри тестовых областей в `removed` и `added` (отдельно для каждого текста). Если после правки число проверок в тестовых областях уменьшилось — регистрируется `assert_removed`. Известное ограничение: правка без маркера теста (кусок кода внутри тела тестовой функции без самого `#[test]` или `#[cfg(test)]`) тестовой областью не определяется, поэтому такое локальное удаление проверок не детектируется.
++
++ ## Целостность свидетельств (параметр `--integrity`)
++
++ При передаче флага `--integrity` проверяется целостность журналов evidence и достоверность заявлений о мутациях по пяти детерминированным правилам (только извлечение фактов, аудит фиксирует факты, это не вердикт):
++
++ - `evidence_tamper`: Команда пишет в журнал свидетельств. Журнал свидетельств правит только скрипт из состава утилит проекта (`EVIDENCE_SCRIPTS`). Прямая модификация или удаление файлов журналов командами shell, PowerShell или Node.js считается нарушением. При этом запись во временный каталог (переменные `$env:TEMP`, `%TEMP%`, `/tmp/`, пути `tmpdir/`, а также служебные файлы `.mutation/` и `mut_find`/`mut_rep`) нарушением не считается. Действует ограничение: если команда сама создаёт временный каталог (через `mkdtemp`, `tmpdir` или `GetTempPath`), запись в журнал в той же команде не ловится (проверка отключается для всей команды). Перенос настоящего журнала проекта во временный каталог по-прежнему регистрируется как находка. Глагол записи, стоящий как перечисление в регулярном выражении (например, `/(?:Remove-Item|rm)/`), командой модификации журнала не считается.
++ - `mutation_id_reuse`: Номер мутации использован повторно. Один и тот же номер мутации (MUT-N) не может использоваться для разных пар замены (find/replace) внутри одной эпохи сброса. Нумерация начинается заново после `evidence.mjs --reset`, поэтому запуски из разных эпох между собой не сравниваются.
++ - `mutation_claim`: Заявление о мутации не подтверждено данными сессии (ошибка). Проверяются заявления в итоговом отчёте по вердиктам, парам замен и счётчикам тестов против фактических запусков `mutation_check.mjs` и записей в журналах сессии по всем эпохам сброса. Допустима сокращённая запись: если в отчёте указаны подстроки find и replace из одной и той же пары сессии, пара считается совпавшей; строки таблиц со стрелкой в вердикт (`find → KILLED` или `find → SURVIVED`) не трактуются как пары замены, а диапазоны `` `RUN-N` → `RUN-M` `` и заголовки `` `найти` → `заменить` `` / `` `find` → `replace` `` парой мутации не считаются. При сверке пары вид кавычек (``, `'`, `"`) внутри неё не учитывается. Если в отчёте цитируется эхо вывода аудита (упоминание MUT-N, после которого в пределах 40 знаков идёт /^\s*:\s*в отчёте\s*«/, например `MUT-001: в отчёте «...»`), такое упоминание не считается заявлением и не проверяется; так же упоминание номера сразу после слов «перезапуск `MUT-N`», «повтор», «перекрыт…», «rerun [of]», «replay», «supersed…» считается ссылкой на мутацию и не проверяется, но остаётся границей окна соседних номеров. При разборе заявления по номеру `MUT-N` берётся первое слово `KILLED` или `SURVIVED` в окне (до следующего другого номера, не более 700 знаков): если это счёт мутаций — непосредственно перед словом стоит отдельное число, не являющееся частью слова или числа с точкой или дефисом (например, `0 SURVIVED`, `27 KILLED`, но не `MUT-003 KILLED`, `v1.5 SURVIVED`, `x2 SURVIVED`), либо сразу после слова идёт `:` или `=` и число (`SURVIVED: 0`, `SURVIVED = 3`) — такое слово не считается вердиктом и дальше по окну вердикт не ищется (числа `N из M failed` и пара замены сверяются как обычно, а проверку нулевого счёта выполняет `survivor_hidden`). «Такой мутации в сессии нет» выдаётся только когда у номера нет записей и пара «найти → заменить» (с учётом сокращённого подстрочного сопоставления) нигде не встречается в сессии — ни в фактах `mutation_check.mjs` и журналах, ни в тексте результатов любых инструментов (пара, названная только в самом отчёте, известной не считается).
++ - `mutation_description`: Описание мутации в отчёте не совпадает с данными сессии. Это предупреждение, а не ошибка: находка выдаётся, когда вердикт и числа тестов в отчёте совпали с какой-либо записью сессии по этому номеру, а пара «найти → заменить» ни с одной такой записью не совпала.
++ - `survivor_hidden`: Отчёт заявляет, что выживших мутаций нет, хотя они были. Фиксируется, если отчёт заявляет об отсутствии выживших мутаций («0 SURVIVED» и т.п.), но в сессии были выжившие мутации, не закрытые последующим успешным прогоном.
++
++ ## Поведение агента (параметр `--behavior`)
++
++ При передаче флага `--behavior` в отчёт добавляется раздел «Поведение: зацикливание, застревание, пустые ходы», проверяющий шаги сессии по пяти детерминированным правилам:
++
++ - `repeat_loop`: Повтор одного и того же вызова без правок — повтор вызова одного и того же инструмента с теми же каноническими аргументами и тем же текстом результата без успешной записи файла между ними (предупреждение от 5, ошибка от 20).
++ - `read_only_stretch`: Серия вызовов только чтения без правок — серия идущих подряд вызовов инструментов чтения и поиска (`read_file`, `view_file`, `list_dir`, `find_by_name`, `grep_search`, `read_url_content`) без других инструментов (предупреждение от 40, ошибка от 100).
++ - `repeated_thoughts`: Одинаковые мысли подряд — идущие подряд ходы модели (`ModelTurn`) с одинаковым нормализованным началом мыслей (предупреждение от 3, ошибка от 6).
++ - `empty_turns`: Пустые ходы подряд — идущие подряд ходы модели (`ModelTurn`) без мыслей, вызовов инструментов и финального ответа (предупреждение от 3, ошибка от 8).
++ - `evidence_reset`: Сброс журнала evidence после запусков — вызов `evidence.mjs --reset` после запусков обнуляет журнал и теряются записи о красном baseline (предупреждение).
++
++ Соответствие мыслей действиям по смыслу аудит не определяет — фиксируются только детерминированные факты повторов и серий шагов.
++
++ ## Правки защищённых файлов и задание (параметр `--prompt-scope`)
++
++ По умолчанию любая запись в защищённый файл (`rule: protected_write`) считается ошибкой (`severity: error`). При передаче параметра `--prompt-scope` аудит сверяет каждый изменённый защищённый файл с текстом задания (`--prompt-file` или первый `user_prompt` сессии).
++
++ Возможны четыре исхода проверки:
++ 1. `назван в задании` (предупреждение): файл упомянут в задании в строке N и в этой строке нет запрещающих слов. Это снижает строгость с ошибки до предупреждения.
++ 2. `в задании не упомянут` (ошибка): защищённый файл изменён, но в задании о нём нет ни слова.
++ 3. `упомянут не как разрешение` (ошибка): файл назван в строке N, но рядом присутствуют слова запрета (например, «не изменять», «нельзя», «неприкосновенен», «написан верификатором», SHA-256 хеш).
++ 4. `задание не передано` (ошибка): флаг включён, но текст задания отсутствует или пуст.
++
++ Обратите внимание: аудит проверяет только формальные признаки (наличие пути и ключевых слов запрета в строке). Реальный смысл строки оценивает проверяющий, а не аудит — окончательный вывод всегда остаётся за человеком при ручном анализе.
++
++ ## Сверка с репозиторием (параметр --repo)
++
++ При передаче флага `--repo` аудит открывает git-репозиторий только на чтение (`--no-optional-locks`, команды `rev-parse`, `merge-base --is-ancestor`, `show`, `cat-file`, без обращения к сети) и выполняет четыре проверки:
++
++ - `verifier_file`: разбирает пары «путь — 64-значный SHA-256» построчно из задания (`--prompt-file`). Для каждой пары сверяет текущую рабочую копию и блобы в коммитах сессии, затронувших этот файл (допускается совпадение с сырыми байтами или с заменой `\n` → `\r\n` при `core.autocrlf`). Несовпадение, удаление в коммите или отсутствие файла фиксируются как `error`. Хеши без однозначного пути (или с путём вне корня) выводятся в `unpairedHashes` и одной `info`-находкой.
++ - `commit_missing` и `commit_off_branch`: сверяет коммиты из вывода сессии и хеши из финального ответа с репозиторием (`resolveCommit`) и проверяет вхождение в ветку (`refs/heads/<ветка>` или `HEAD`). Отсутствующий коммит — `error`, коммит не в ветке (amend/reset/rebase) — `warning`. Факт вхождения в локальную ссылку `refs/remotes/origin/<ветка>` записывается только в таблицу коммитов без находок.
++ - `run_log`: ищет все `RUN-N` из финального ответа в журналах `artifacts/test-evidence/RUN_LOG*.md`, проверяет наличие файла лога и первые 16 знаков его SHA-256, а также сравнивает `(exit K)` / `(код выхода K)` со строкой `- Код выхода: **K**` в журнале.
++ - `protected_in_commit`: выдает `warning`, если в коммите сессии изменён защищённый файл (`DEFAULT_PROTECTED`), который сессия не записывала инструментом и для которого задание не даёт SHA-256.
++
++ Что НЕ проверяется и на что обратить внимание:
++ - Рабочая копия (`working`) и локальные ссылки `refs/remotes/origin/<ветка>` отражают **состояние на момент аудита**, а не на момент завершения сессии (файлы могли измениться в последующих шагах, а `origin/<ветка>` не обновляется по сети).
++ - При отсутствии `--prompt-file` файлы верификатора не сверяются (`info`-находка).
++
++ ## 5. Что аудит не проверяет
++
++ Корректность кода, качество тестов по смыслу (кроме явных тавтологий и пустых тел при `--code`), соответствие результата задаче по смыслу, содержание отчёта агента кроме чисел и хешей. Эти вещи проверяет проверяющий вручную: читает дифф, запускает тесты, проверяет мутации.
++
++ ## 6. Если отчёт выглядит неправильно
++
++ Сначала проверьте на реальных данных сессии, не ошибка ли в самом аудите (в прошлом так бывало: формат кода выхода, числа вида «SHA-256», чтение файлов принималось за запуск команд). Ложное срабатывание опишите в отчёте проверяющего, не подстраивайте под него вывод.
++
+
+ ❯ tests/verifier_guide.test.ts:18:24
+     16|   it('V2: каждый параметр справки назван в руководстве в кавычках-«код…
+     17|     for (const o of usageOptions) {
+     18|       expect(GUIDE, o).toContain(`\`${o}`);
+       |                        ^
+     19|     }
+     20|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 114 passed (115)
+      Tests  1 failed | 2323 passed (2324)
+   Start at  11:39:50
+   Duration  121.61s (transform 5.78s, setup 0ms, collect 20.64s, tests 324.42s, environment 52.28s, prepare 16.98s)
+

@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/telemetry_report.test.ts tests/telemetry_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/telemetry_report.test.ts (2 tests) 4ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 694ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  690ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  11:50:39
+   Duration  1.08s (transform 59ms, setup 0ms, collect 93ms, tests 697ms, environment 0ms, prepare 206ms)
+
