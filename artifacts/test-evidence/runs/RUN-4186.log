@@ -1,0 +1,98 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/telemetry/TelemetryHeader.test.tsx (10 tests | 1 failed) 221ms
+   ✓ TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок 118ms
+   ✓ TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него 12ms
+   ✓ TelemetryHeader > T3 (п.2 C–H): точный вывод строк на expected-данных фикстуры telemetry_rows.json 20ms
+   × TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе) 10ms
+     → Unable to find an element with the text: Токены: вход 26 404, из кэша 0, выход 473 (размышления 263, ответ 210) — по 1 из 2 вызовов. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Телеметрия модели"
+  class="telemetry-header"
+>
+  <div
+    class="telemetry-row"
+  >
+    Модели: Gemini 4 Hydrogen (High) (1)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Токены: вход 26 404, из кэша 0, выход 473 (размышления 263, ответ 210)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Контекст: 72 347 из 256 000 (оценка)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Сжатий контекста не было
+  </div>
+</section>
+   ✓ TelemetryHeader > T5 (п.2 E): берёт последний вызов с не-null context; если у всех context: null — строки нет 4ms
+   ✓ TelemetryHeader > T6 (п.2 F): причины сжатия (1, 2, иное), порядок событий и «Сжатий контекста не было» 10ms
+   ✓ TelemetryHeader > T7 (п.2 G): все строки таблицы termination_reason (1, 2, 3, 6, 11, иное), пропуск 4 и execution_error 16ms
+   ✓ TelemetryHeader > T8 (п.2 H): ошибки модели (игнор пустых/null) и role="alert" только при undecoded.length > 0 8ms
+   ✓ TelemetryHeader > T9 (п.2 Кнопки шагов): нажатие вызывает onJumpToStep(idx), отсутствующий шаг — disabled, title «шага нет в сессии» 17ms
+   ✓ TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе)
+TestingLibraryElementError: Unable to find an element with the text: Токены: вход 26 404, из кэша 0, выход 473 (размышления 263, ответ 210) — по 1 из 2 вызовов. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Телеметрия модели"
+  class="telemetry-header"
+>
+  <div
+    class="telemetry-row"
+  >
+    Модели: Gemini 4 Hydrogen (High) (1)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Токены: вход 26 404, из кэша 0, выход 473 (размышления 263, ответ 210)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Контекст: 72 347 из 256 000 (оценка)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Сжатий контекста не было
+  </div>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/telemetry/TelemetryHeader.test.tsx:271:27
+    269|     );
+    270|     const onlyPartial = `Токены: вход 26${NBSP}404, из кэша 0, выход 4…
+    271|     expect(within(region).getByText(onlyPartial, EXACT).textContent).t…
+       |                           ^
+    272| 
+    273|     // 3) Оба условия одновременно
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  13:54:43
+   Duration  1.58s (transform 67ms, setup 0ms, collect 242ms, tests 221ms, environment 788ms, prepare 103ms)
+

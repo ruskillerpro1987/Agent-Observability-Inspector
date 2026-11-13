@@ -1,0 +1,1837 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/telemetry/TelemetryHeader.test.tsx (10 tests | 10 failed) 35ms
+   × TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок 21ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него 1ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T3 (п.2 C–H): точный вывод строк на expected-данных фикстуры telemetry_rows.json 2ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе) 2ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T5 (п.2 E): берёт последний вызов с не-null context; если у всех context: null — строки нет 2ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T6 (п.2 F): причины сжатия (1, 2, иное), порядок событий и «Сжатий контекста не было» 1ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T7 (п.2 G): все строки таблицы termination_reason (1, 2, 3, 6, 11, иное), пропуск 4 и execution_error 1ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T8 (п.2 H): ошибки модели (игнор пустых/null) и role="alert" только при undecoded.length > 0 1ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T9 (п.2 Кнопки шагов): нажатие вызывает onJumpToStep(idx), отсутствующий шаг — disabled, title «шага нет в сессии» 1ms
+     → not implemented: step 5.2-B
+   × TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json 1ms
+     → not implemented: step 5.2-B
+ ❯ src/components/session/SessionPane.telemetry.test.tsx (5 tests | 5 failed) 465ms
+   × SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида 264ms
+     → Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      4
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+</section>
+   × SessionPane: шапка телеметрии (шаг 5.2-B) > P2: при отсутствии details.telemetry показывается «Нет данных телеметрии» 39ms
+     → Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      2
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+</section>
+   × SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе 73ms
+     → Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      3
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    data-n="3"
+    data-sid="7363ff4a-5f34-40b5-85c8-0b899c254816"
+    data-testid="audit"
+  />
+</section>
+   × SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled 40ms
+     → Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      3
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    data-cascade-id="7363ff4a-5f34-40b5-85c8-0b899c254816"
+    data-step-idxs="[1,2,5]"
+    data-testid="files-panel"
+  />
+</section>
+   × SessionPane: шапка телеметрии (шаг 5.2-B) > P5: настоящие данные fixture_db_7363ff4a в SessionPane показывают точные итоги, модель, «Сжатий контекста не было» и 2 запуска без строк запусков 48ms
+     → Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      4
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+</section>
+ ❯ src/components/session/SessionPane.audit.test.tsx (11 tests | 1 failed) 497ms
+   ✓ SessionPane: переключатель вида > V1: по умолчанию «Лента» нажата, «Аудит» нет; видна лента, аудита нет 242ms
+   ✓ SessionPane: переключатель вида > V2: «Аудит» показывает страницу аудита вместо ленты, с шагами и идентификатором сессии 47ms
+   ✓ SessionPane: переключатель вида > V3: обратно на «Ленту» 48ms
+   ✓ SessionPane: переключатель вида > V4: повторное нажатие на уже выбранный вид ничего не меняет 23ms
+   ✓ SessionPane: переключатель вида > V5: кнопки собраны в группу «Вид сессии», порядок: Лента, Аудит, Файлы (шаг 4.2-B) 14ms
+   ✓ SessionPane: переключатель вида > V6: при смене сессии вид возвращается на «Ленту» 33ms
+   ✓ SessionPane: переключатель вида > V7: пока сессия та же, обновление данных не сбрасывает вид 17ms
+   ✓ SessionPane: переключатель вида > V8: переключателя нет, пока сессия не загружена (пусто, загрузка, ошибка) 6ms
+   ✓ SessionPane: структура для вёрстки с аудитом > W1: в виде «Аудит» страница — прямой ребёнок секции и последний; h2 и dl тоже прямые 24ms
+   × SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах 30ms
+     → expected [ Array(4) ] to deeply equal [ 'H2', 'DL', 'SECTION', …(1) ]
+   ✓ SessionPane: структура для вёрстки с аудитом > W3: в виде «Лента» лента — последний ребёнок, список ровно один, у секции нет встроенных размеров 10ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1187ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  331ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1262ms
+ ✓ src/App.test.tsx (17 tests) 1567ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  348ms
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 2211ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  340ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1075ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 876ms
+ ✓ src/App.shell.test.tsx (34 tests) 944ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 855ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 658ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 630ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 584ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 551ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 475ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  366ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 438ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 431ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 433ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 408ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  406ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 345ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 311ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 390ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 342ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 368ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 363ms
+ ✓ src/App.inspector.test.tsx (3 tests) 333ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 335ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 291ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 263ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 244ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 88ms
+ ❯ src/components/telemetry/format.test.ts (2 tests | 2 failed) 8ms
+   × formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений 6ms
+     → not implemented: step 5.2-B
+   × formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений 1ms
+     → not implemented: step 5.2-B
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 152ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 48ms
+ ✓ tests/themes.test.ts (31 tests) 31ms
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 7384ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  311ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  321ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  304ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  532ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  611ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  500ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  634ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  480ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 6974ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1790ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  1413ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  3092ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/telemetry_cli.test.ts (7 tests) 2112ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  331ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  446ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  547ms
+ ✓ tests/repo_reader.test.ts (8 tests) 4060ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  379ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  641ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  465ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 1827ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  847ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  977ms
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 13625ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1597ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1690ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  10336ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1219ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1214ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 2074ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1068ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 692ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 16010ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  5419ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  5486ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  5103ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 456ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  405ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 245ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 109ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 151ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 111ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 239ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 94ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 91ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 107ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 94ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 63ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 76ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 63ms
+ ✓ src/analysis/audit.test.ts (170 tests) 83ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 59ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 49ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 52ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 52ms
+ ✓ tests/ansi.test.ts (42 tests) 35ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 49ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 33ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 38ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 35ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 31ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 33ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 29ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 32ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 30ms
+ ✓ src/analysis/findings.test.ts (55 tests) 31ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 25ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 22ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 22ms
+ ✓ tests/app_css.test.ts (52 tests) 22ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 23ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 30ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 17ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 13ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 13ms
+ ✓ src/analysis/paths.test.ts (88 tests) 14ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 9ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 8ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ tests/integrity_extra.test.ts (1 test) 8ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 6ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 5ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 6ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 5ms
+ ❯ tests/telemetry_header_extra.test.ts (2 tests | 1 failed) 8ms
+   ✓ Доп. тесты верификатора: формат чисел 5.2-B > X1: в format.ts нет toLocaleString и Intl 2ms
+   × Доп. тесты верификатора: формат чисел 5.2-B > X2: старшая группа из 2 цифр, разделитель U+00A0 5ms
+     → not implemented: step 5.2-B
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 26670ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  7350ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  6802ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  6828ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  5687ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 65751ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  5794ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  2396ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4077ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  5615ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  5385ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  3598ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2087ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1534ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2335ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  897ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3897ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2189ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  885ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2358ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3284ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1016ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  986ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3663ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3634ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3316ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3619ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  863ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  647ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  795ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  391ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  483ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 100716ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  10652ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  8622ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  8129ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  7482ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  7565ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5092ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  784ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5838ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5829ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  8007ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4268ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4247ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1425ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1149ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4684ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4773ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4934ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  780ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  892ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  887ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  895ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  962ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  900ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  725ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  781ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  408ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 19 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/telemetry_header_extra.test.ts > Доп. тесты верификатора: формат чисел 5.2-B > X2: старшая группа из 2 цифр, разделитель U+00A0
+Error: not implemented: step 5.2-B
+ ❯ formatCount src/components/telemetry/format.ts:4:9
+      2| export function formatCount(n: number): string {
+      3|   void n;
+      4|   throw new Error('not implemented: step 5.2-B');
+       |         ^
+      5| }
+      6| 
+ ❯ tests/telemetry_header_extra.test.ts:19:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/19]⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах
+AssertionError: expected [ Array(4) ] to deeply equal [ 'H2', 'DL', 'SECTION', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "H2",
+    "DL",
+-   "SECTION",
+    "DIV.view-switch",
++   "DIV",
+  ]
+
+ ❯ src/components/session/SessionPane.audit.test.tsx:121:32
+    119|       fireEvent.click(btn(v));
+    120|       const kids = [...pane().children].map((c) => c.tagName + (c.clas…
+    121|       expect(kids.slice(0, 4)).toEqual(['H2', 'DL', 'SECTION', 'DIV.vi…
+       |                                ^
+    122|       expect(kids).toHaveLength(5);
+    123|       expect(pane().children[2].getAttribute('aria-label')).toBe('Теле…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/19]⎯
+
+ FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      4
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ telemetryRegion src/components/session/SessionPane.telemetry.test.tsx:151:46
+    149| 
+    150| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+    151| const telemetryRegion = () => within(pane()).getByRole('region', { nam…
+       |                                              ^
+    152| const viewBtn = (name: string) => screen.getByRole('button', { name });
+    153| 
+ ❯ checkPosition src/components/session/SessionPane.telemetry.test.tsx:168:19
+ ❯ src/components/session/SessionPane.telemetry.test.tsx:175:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/19]⎯
+
+ FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P2: при отсутствии details.telemetry показывается «Нет данных телеметрии»
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      2
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ telemetryRegion src/components/session/SessionPane.telemetry.test.tsx:151:46
+    149| 
+    150| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+    151| const telemetryRegion = () => within(pane()).getByRole('region', { nam…
+       |                                              ^
+    152| const viewBtn = (name: string) => screen.getByRole('button', { name });
+    153| 
+ ❯ src/components/session/SessionPane.telemetry.test.tsx:191:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/19]⎯
+
+ FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      3
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    data-n="3"
+    data-sid="7363ff4a-5f34-40b5-85c8-0b899c254816"
+    data-testid="audit"
+  />
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ telemetryRegion src/components/session/SessionPane.telemetry.test.tsx:151:46
+    149| 
+    150| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+    151| const telemetryRegion = () => within(pane()).getByRole('region', { nam…
+       |                                              ^
+    152| const viewBtn = (name: string) => screen.getByRole('button', { name });
+    153| 
+ ❯ src/components/session/SessionPane.telemetry.test.tsx:204:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/19]⎯
+
+ FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      3
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    data-cascade-id="7363ff4a-5f34-40b5-85c8-0b899c254816"
+    data-step-idxs="[1,2,5]"
+    data-testid="files-panel"
+  />
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ telemetryRegion src/components/session/SessionPane.telemetry.test.tsx:151:46
+    149| 
+    150| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+    151| const telemetryRegion = () => within(pane()).getByRole('region', { nam…
+       |                                              ^
+    152| const viewBtn = (name: string) => screen.getByRole('button', { name });
+    153| 
+ ❯ src/components/session/SessionPane.telemetry.test.tsx:221:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/19]⎯
+
+ FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P5: настоящие данные fixture_db_7363ff4a в SessionPane показывают точные итоги, модель, «Сжатий контекста не было» и 2 запуска без строк запусков
+TestingLibraryElementError: Unable to find an accessible element with the role "region" and name "Телеметрия модели"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      t-7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      4
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ telemetryRegion src/components/session/SessionPane.telemetry.test.tsx:151:46
+    149| 
+    150| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+    151| const telemetryRegion = () => within(pane()).getByRole('region', { nam…
+       |                                              ^
+    152| const viewBtn = (name: string) => screen.getByRole('button', { name });
+    153| 
+ ❯ src/components/session/SessionPane.telemetry.test.tsx:241:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/19]⎯
+
+ FAIL  src/components/telemetry/format.test.ts > formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений
+Error: not implemented: step 5.2-B
+ ❯ formatCount src/components/telemetry/format.ts:4:9
+      2| export function formatCount(n: number): string {
+      3|   void n;
+      4|   throw new Error('not implemented: step 5.2-B');
+       |         ^
+      5| }
+      6| 
+ ❯ src/components/telemetry/format.test.ts:10:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/19]⎯
+
+ FAIL  src/components/telemetry/format.test.ts > formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений
+Error: not implemented: step 5.2-B
+ ❯ formatCount src/components/telemetry/format.ts:4:9
+      2| export function formatCount(n: number): string {
+      3|   void n;
+      4|   throw new Error('not implemented: step 5.2-B');
+       |         ^
+      5| }
+      6| 
+ ❯ src/components/telemetry/format.test.ts:26:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/19]⎯
+
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T3 (п.2 C–H): точный вывод строк на expected-данных фикстуры telemetry_rows.json
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе)
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T5 (п.2 E): берёт последний вызов с не-null context; если у всех context: null — строки нет
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T6 (п.2 F): причины сжатия (1, 2, иное), порядок событий и «Сжатий контекста не было»
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T7 (п.2 G): все строки таблицы termination_reason (1, 2, 3, 6, 11, иное), пропуск 4 и execution_error
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T8 (п.2 H): ошибки модели (игнор пустых/null) и role="alert" только при undecoded.length > 0
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T9 (п.2 Кнопки шагов): нажатие вызывает onJumpToStep(idx), отсутствующий шаг — disabled, title «шага нет в сессии»
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json
+Error: not implemented: step 5.2-B
+ ❯ TelemetryHeader src/components/telemetry/TelemetryHeader.tsx:13:9
+     11| export function TelemetryHeader(props: TelemetryHeaderProps): React.JS…
+     12|   void props;
+     13|   throw new Error('not implemented: step 5.2-B');
+       |         ^
+     14| }
+     15| 
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
+
+
+ Test Files  5 failed | 114 passed (119)
+      Tests  19 failed | 2324 passed (2343)
+   Start at  13:47:36
+   Duration  115.43s (transform 4.54s, setup 0ms, collect 20.35s, tests 272.71s, environment 53.92s, prepare 16.98s)
+

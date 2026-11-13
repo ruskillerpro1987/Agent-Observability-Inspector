@@ -1,0 +1,57 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/SessionPane.telemetry.test.tsx (5 tests | 2 failed) 227ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида 153ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P2: при отсутствии details.telemetry показывается «Нет данных телеметрии» 6ms
+   × SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе 33ms
+     → expected 'false' to be 'true' // Object.is equality
+   × SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled 25ms
+     → expected 'false' to be 'true' // Object.is equality
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P5: настоящие данные fixture_db_7363ff4a в SessionPane показывают точные итоги, модель, «Сжатий контекста не было» и 2 запуска без строк запусков 8ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 237ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ src/components/session/SessionPane.telemetry.test.tsx:207:59
+    205|     fireEvent.click(stepBtn);
+    206| 
+    207|     expect(viewBtn('Лента').getAttribute('aria-pressed')).toBe('true');
+       |                                                           ^
+    208|     expect(viewBtn('Аудит').getAttribute('aria-pressed')).toBe('false'…
+    209|     expect(screen.getByTestId('stream')).toBeTruthy();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ src/components/session/SessionPane.telemetry.test.tsx:232:59
+    230|     const validBtn = within(telemetryRegion()).getByRole('button', { n…
+    231|     fireEvent.click(validBtn);
+    232|     expect(viewBtn('Лента').getAttribute('aria-pressed')).toBe('true');
+       |                                                           ^
+    233|     expect(screen.getByTestId('stream')).toBeTruthy();
+    234|     expect(useSessionStore.getState().selectedStepIdx).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 14 passed (16)
+   Start at  13:55:00
+   Duration  1.78s (transform 206ms, setup 0ms, collect 613ms, tests 464ms, environment 1.62s, prepare 251ms)
+

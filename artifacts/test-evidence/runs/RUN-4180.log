@@ -1,0 +1,88 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/telemetry/TelemetryHeader.test.tsx (10 tests | 1 failed) 205ms
+   ✓ TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок 96ms
+   × TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него 16ms
+     → Unable to find an element with the text: В базе нет записей о вызовах модели. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Телеметрия модели"
+  class="telemetry-header"
+>
+  <div
+    class="telemetry-row"
+  >
+    Модели: 
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Токены: вход 0, из кэша 0, выход 0 (размышления 0, ответ 0)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Сжатий контекста не было
+  </div>
+</section>
+   ✓ TelemetryHeader > T3 (п.2 C–H): точный вывод строк на expected-данных фикстуры telemetry_rows.json 22ms
+   ✓ TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе) 6ms
+   ✓ TelemetryHeader > T5 (п.2 E): берёт последний вызов с не-null context; если у всех context: null — строки нет 4ms
+   ✓ TelemetryHeader > T6 (п.2 F): причины сжатия (1, 2, иное), порядок событий и «Сжатий контекста не было» 12ms
+   ✓ TelemetryHeader > T7 (п.2 G): все строки таблицы termination_reason (1, 2, 3, 6, 11, иное), пропуск 4 и execution_error 17ms
+   ✓ TelemetryHeader > T8 (п.2 H): ошибки модели (игнор пустых/null) и role="alert" только при undecoded.length > 0 10ms
+   ✓ TelemetryHeader > T9 (п.2 Кнопки шагов): нажатие вызывает onJumpToStep(idx), отсутствующий шаг — disabled, title «шага нет в сессии» 18ms
+   ✓ TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него
+TestingLibraryElementError: Unable to find an element with the text: В базе нет записей о вызовах модели. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Телеметрия модели"
+  class="telemetry-header"
+>
+  <div
+    class="telemetry-row"
+  >
+    Модели: 
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Токены: вход 0, из кэша 0, выход 0 (размышления 0, ответ 0)
+  </div>
+  <div
+    class="telemetry-row"
+  >
+    Сжатий контекста не было
+  </div>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/telemetry/TelemetryHeader.test.tsx:110:27
+    108| 
+    109|     const region = screen.getByRole('region', { name: 'Телеметрия моде…
+    110|     expect(within(region).getByText('В базе нет записей о вызовах моде…
+       |                           ^
+    111|       'В базе нет записей о вызовах модели',
+    112|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  13:54:26
+   Duration  1.57s (transform 69ms, setup 0ms, collect 213ms, tests 205ms, environment 779ms, prepare 136ms)
+

@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 224ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 234ms
+
+ Test Files  2 passed (2)
+      Tests  16 passed (16)
+   Start at  13:55:28
+   Duration  1.69s (transform 204ms, setup 0ms, collect 611ms, tests 458ms, environment 1.56s, prepare 234ms)
+

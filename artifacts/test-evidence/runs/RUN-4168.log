@@ -1,0 +1,37 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
+ ❯ src/components/telemetry/format.test.ts (2 tests | 1 failed) 9ms
+   ✓ formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений 2ms
+   × formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений 6ms
+     → expected '-1 000' to be '-1000' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/telemetry/format.test.ts > formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений
+AssertionError: expected '-1 000' to be '-1000' // Object.is equality
+
+Expected: "-1000"
+Received: "-1 000"
+
+ ❯ src/components/telemetry/format.test.ts:29:32
+     27|     expect(formatCount(1234.5)).toBe('1234.5');
+     28|     expect(formatCount(-1)).toBe('-1');
+     29|     expect(formatCount(-1000)).toBe('-1000');
+       |                                ^
+     30|     expect(formatCount(Number.NaN)).toBe('NaN');
+     31|     expect(formatCount(Number.POSITIVE_INFINITY)).toBe('Infinity');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 3 passed (4)
+   Start at  13:53:55
+   Duration  370ms (transform 45ms, setup 0ms, collect 70ms, tests 12ms, environment 0ms, prepare 214ms)
+

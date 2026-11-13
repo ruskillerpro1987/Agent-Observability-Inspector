@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 191ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:54:41
+   Duration  1.58s (transform 62ms, setup 0ms, collect 204ms, tests 191ms, environment 841ms, prepare 117ms)
+

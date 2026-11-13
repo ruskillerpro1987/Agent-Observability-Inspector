@@ -1,0 +1,49 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/telemetry/TelemetryHeader.test.tsx (10 tests | 1 failed) 197ms
+   × TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок 18ms
+     → Cannot read properties of undefined (reading 'undecoded')
+   ✓ TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него 90ms
+   ✓ TelemetryHeader > T3 (п.2 C–H): точный вывод строк на expected-данных фикстуры telemetry_rows.json 22ms
+   ✓ TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе) 5ms
+   ✓ TelemetryHeader > T5 (п.2 E): берёт последний вызов с не-null context; если у всех context: null — строки нет 4ms
+   ✓ TelemetryHeader > T6 (п.2 F): причины сжатия (1, 2, иное), порядок событий и «Сжатий контекста не было» 11ms
+   ✓ TelemetryHeader > T7 (п.2 G): все строки таблицы termination_reason (1, 2, 3, 6, 11, иное), пропуск 4 и execution_error 16ms
+   ✓ TelemetryHeader > T8 (п.2 H): ошибки модели (игнор пустых/null) и role="alert" только при undecoded.length > 0 8ms
+   ✓ TelemetryHeader > T9 (п.2 Кнопки шагов): нажатие вызывает onJumpToStep(idx), отсутствующий шаг — disabled, title «шага нет в сессии» 16ms
+   ✓ TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок
+TypeError: Cannot read properties of undefined (reading 'undecoded')
+ ❯ TelemetryHeader src/components/telemetry/TelemetryHeader.tsx:59:15
+     57| 
+     58|   const undecodedAlert =
+     59|     telemetry.undecoded.length > 0 ? (
+       |               ^
+     60|       <div className="telemetry-row telemetry-alert" role="alert">
+     61|         {`Не разобрано строк телеметрии: ${telemetry.undecoded.length}…
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  13:54:18
+   Duration  1.55s (transform 64ms, setup 0ms, collect 211ms, tests 197ms, environment 778ms, prepare 108ms)
+
