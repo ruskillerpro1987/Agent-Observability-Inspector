@@ -1304,3 +1304,30 @@ SyntaxError: Unexpected token 'Н', "Не удалось"... is not valid JSON
 - Прогоны: baseline RUN-4313 (exit 0) · mutant RUN-4314 (exit 1) · restored RUN-4315 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 1 из 12 failed)**
 
+### RUN-4316 — step 6.2 verify
+- Время: 2026-11-13T21:34:22.095Z · длительность 0.8s
+- HEAD: `4e20661` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 090f147`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4316.log` (sha256 d319f7a4793642e4)
+
+```text
+Задача 090f147..4e20661 · последний коммит с кодом 2acf3ef
+✔ Роли (check_roles): ROLES OK, 5 коммитов
+✔ Красный гейт [UNIT]: RUN-4276 на 963dade: exit 1, 2416 passed, 31 failed
+✔ Зелёный гейт [UNIT]: RUN-4295 на 2acf3ef: 2448 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4293 на 2acf3ef: exit 0
+✔ Обязательная команда «npm run build»: RUN-4294 на 2acf3ef: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4296 на 2acf3ef: 2448 passed, 0 failed
+✔ Мутации [scripts/aoi_mcp.mjs]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на 2acf3ef: MUT-006, MUT-007, MUT-008, MUT-009)
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-001, MUT-002, MUT-004, MUT-005 (4/4 разных KILLED на текущей версии, на 2acf3ef: MUT-004, MUT-005)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на 2acf3ef или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 40
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
