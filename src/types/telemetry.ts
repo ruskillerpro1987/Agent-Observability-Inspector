@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 export interface TokenUsage {
   input_tokens: number;
   output_tokens: number;

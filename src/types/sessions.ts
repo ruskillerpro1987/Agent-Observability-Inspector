@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 import type { DecodedStep, TrajectoryMeta } from './domain';
 import type { SessionTelemetry } from './telemetry';
 

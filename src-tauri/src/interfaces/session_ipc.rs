@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use tauri::Manager;

@@ -128,6 +128,16 @@ async function main() {
     return;
   }
 
+  const telemetry =
+    rawJson !== null &&
+    typeof rawJson === 'object' &&
+    !Array.isArray(rawJson) &&
+    rawJson.telemetry !== null &&
+    typeof rawJson.telemetry === 'object' &&
+    !Array.isArray(rawJson.telemetry)
+      ? rawJson.telemetry
+      : null;
+
   let requireFileText = null;
   if (args.requireFile !== null) {
     try {
@@ -182,9 +192,13 @@ async function main() {
       requireFileText,
       promptText,
       repoReader,
+      telemetry,
     });
   } catch (e) {
-    process.stderr.write(`Ошибка при сверке с репозиторием: ${e.message}\n`);
+    const prefix = args.repo
+      ? 'Ошибка при сверке с репозиторием'
+      : 'Ошибка разбора шагов сессии';
+    process.stderr.write(`${prefix}: ${e.message}\n`);
     process.exitCode = EXIT_CODES.input;
     return;
   }

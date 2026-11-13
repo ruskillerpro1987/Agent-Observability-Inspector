@@ -1,10 +1,10 @@
-// CONTRACT-STUB
 import type { DecodedStep } from '../types/domain';
 import type { SessionTelemetry } from '../types/telemetry';
 import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
 import type { RepoReader } from './repoCheck';
+import { formatTelemetryMarkdown } from './telemetryReport';
 
 export const EXIT_CODES = {
   clean: 0,
@@ -33,6 +33,7 @@ export const USAGE = [
   '  --integrity              Проверять целостность свидетельств (правка журналов, заявления о мутациях)',
   '  --prompt-scope           Сверять правки защищённых файлов с текстом задания',
   '  --repo                   Сверять коммиты, файлы верификатора и логи прогонов с git-репозиторием',
+  '  --telemetry              Добавить раздел телеметрии модели (токены, контекст, запуски)',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -90,6 +91,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let integrityFlag = false;
   let promptScopeFlag = false;
   let repoFlag = false;
+  let telemetryFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -181,6 +183,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       continue;
     }
 
+    if (name === '--telemetry') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --telemetry не принимает значение' };
+      }
+      telemetryFlag = true;
+      continue;
+    }
+
     if (!VALUE_OPTIONS.has(name)) {
       return { kind: 'error', message: `Неизвестный параметр: ${name}` };
     }
@@ -256,6 +266,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       ...(integrityFlag ? { integrity: true } : {}),
       ...(promptScopeFlag ? { promptScope: true } : {}),
       ...(repoFlag ? { repo: true } : {}),
+      ...(telemetryFlag ? { telemetry: true } : {}),
       allowOutside,
       require,
       requireFile,
@@ -307,7 +318,16 @@ export function runAuditCli({
   requireFileText,
   promptText,
   repoReader = null,
+  telemetry = null,
 }: RunAuditCliInput): RunAuditCliResult {
+  if (args.telemetry && !telemetry) {
+    return {
+      exitCode: EXIT_CODES.input,
+      stdout: '',
+      stderr: 'Нет данных телеметрии модели для параметра --telemetry.\n',
+    };
+  }
+
   const explicitRoot = args.root !== null ? args.root.trim() : '';
   const workspaceRoot = explicitRoot !== '' ? explicitRoot : guessWorkspaceRoot(steps);
 
@@ -390,13 +410,28 @@ export function runAuditCli({
   }
 
   const meta = { workspaceRoot, sessionId };
-  const stdout =
-    args.format === 'json'
-      ? `${auditToJson(packet, meta)}\n`
-      : auditToMarkdown(packet, meta);
+  let stdout: string;
+  if (args.format === 'json') {
+    const baseJson = auditToJson(packet, meta);
+    if (args.telemetry && telemetry) {
+      const obj = JSON.parse(baseJson) as Record<string, unknown>;
+      obj.telemetry = telemetry;
+      stdout = `${JSON.stringify(obj, null, 2)}\n`;
+    } else {
+      stdout = `${baseJson}\n`;
+    }
+  } else {
+    const md = auditToMarkdown(packet, meta);
+    stdout = args.telemetry && telemetry ? `${md}\n${formatTelemetryMarkdown(telemetry)}\n` : md;
+  }
+
+  let exitCode: number = EXIT_CODES[packet.verdict];
+  if (args.telemetry && telemetry && telemetry.undecoded.length > 0 && exitCode < EXIT_CODES.warnings) {
+    exitCode = EXIT_CODES.warnings;
+  }
 
   return {
-    exitCode: EXIT_CODES[packet.verdict],
+    exitCode,
     stdout,
     stderr: '',
   };
