@@ -58,6 +58,8 @@ async function taskWithNonLogicFiles() {
   fs.cpSync(path.join(REPO, 'scripts'), path.join(dir, 'scripts'), { recursive: true });
   const cfgPath = path.join(dir, 'scripts', 'evidence.config.json');
   const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
+  // Здесь проверяется только Mutation-Exempt: порог мутаций — в verify_task_rules2.test.ts.
+  cfg.verify.min_killed_per_file = 1;
   for (const s of cfg.suites) {
     if (s.id === 'UNIT') s.command = 'node fake/unit.mjs';
     if (s.id === 'RUST') s.command = 'node fake/rust.mjs';

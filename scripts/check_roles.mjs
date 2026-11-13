@@ -4,7 +4,7 @@
 // Правила — в scripts/roles.config.json. Каждый коммит в BASE..HEAD обязан иметь трейлер "Role: <роль>"
 // (git commit -m "..." --trailer "Role: builder") и менять только разрешённые этой роли файлы.
 // Дополнительно: защищённые ключи JSON (напр. scripts.test в package.json) меняют только их владельцы;
-// на HEAD в src/ не должно остаться маркеров CONTRACT-STUB; удаление проверок в тестах после
+// на HEAD по путям из require_marker_in не должно остаться маркеров CONTRACT-STUB; удаление проверок в тестах после
 // появления реализации — предупреждение для аудитора.
 // Коды выхода: 0 — нарушений нет · 1 — есть нарушения · 2 — ошибка использования/конфига.
 import fs from 'node:fs';
@@ -141,9 +141,34 @@ export function runCheckRoles(base, head = 'HEAD', rootDir = ROOT, skipRefCheck 
     if (role === 'builder') builderSeen = true;
   }
 
-  // На HEAD не должно остаться заготовок оркестратора.
-  const stubHits = gitRaw(['grep', '-n', '-F', marker, head, '--', 'src', 'src-tauri/src']).out.split('\n').filter(Boolean);
-  for (const h of stubHits) violations.push(`HEAD: осталась заготовка ${marker}: ${h.replace(`${head}:`, '')}`);
+  // На HEAD не должно остаться заготовок оркестратора (по всем путям require_marker_in всех ролей).
+  const markerGlobs = [...new Set(Object.values(cfg.roles).flatMap((rc) => rc.require_marker_in || []))];
+  const ACCEPTANCE_SCRIPTS = new Set([
+    'scripts/check_roles.mjs',
+    'scripts/verify_task.mjs',
+    'scripts/roles.config.json',
+    'scripts/evidence.config.json',
+    'scripts/evidence.mjs',
+    'scripts/capture_evidence.mjs',
+    'scripts/count_tests.mjs',
+    'scripts/mutation_check.mjs',
+    'scripts/require_evidence.mjs',
+    'scripts/fixture_sidecars.mjs',
+    'scripts/_evidence_lib.mjs',
+  ]);
+  if (markerGlobs.length > 0) {
+    const stubHits = gitRaw(['grep', '-n', '-F', marker, head]).out.split('\n').filter(Boolean);
+    const headPrefix = `${head}:`;
+    for (const h of stubHits) {
+      const rest = h.startsWith(headPrefix) ? h.slice(headPrefix.length) : h;
+      const colonIdx = rest.indexOf(':');
+      const file = colonIdx === -1 ? rest : rest.slice(0, colonIdx);
+      if (ACCEPTANCE_SCRIPTS.has(file)) continue;
+      if (matchAny(file, markerGlobs)) {
+        violations.push(`HEAD: осталась заготовка ${marker}: ${rest}`);
+      }
+    }
+  }
 
   return { ok: violations.length === 0, base, head, commits: perCommit, violations, warnings, commitBlocksCount: commitBlocks.length };
 }

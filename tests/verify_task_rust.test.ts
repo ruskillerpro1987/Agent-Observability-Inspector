@@ -75,6 +75,9 @@ function makeRepo(tweak?: (cfg: any) => void): Repo {
   git(dir, 'init', '-q', '-b', 'main');
   fs.cpSync(path.join(REPO, 'scripts'), path.join(dir, 'scripts'), { recursive: true });
   const cfg = JSON.parse(fs.readFileSync(path.join(dir, 'scripts', 'evidence.config.json'), 'utf8'));
+  // Эти тесты проверяют наборы, роли и fmt/clippy: порог мутаций и TS-команды (typecheck/build) — в verify_task_rules2.test.ts.
+  cfg.verify.min_killed_per_file = 1;
+  cfg.verify.required_commands = (cfg.verify.required_commands ?? []).filter((e: any) => /^cargo /.test(typeof e === 'string' ? e : e.command));
   tweak?.(cfg);
   for (const s of cfg.suites) {
     if (s.id === 'UNIT') s.command = 'node fake/unit.mjs';

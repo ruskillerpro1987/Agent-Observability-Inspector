@@ -22,6 +22,9 @@ __pycache__/
 
 # Mutation Check & Temporary Files
 artifacts/test-evidence/.mutation/
+artifacts/test-evidence/RUN_LOG.*.md
+artifacts/audit-input/
+artifacts/canary/
 *.mutation_backup
 *.tmp
 *.temp

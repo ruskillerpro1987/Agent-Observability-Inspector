@@ -38,16 +38,16 @@ description: Обязательный протокол для любой TASK-с
 
 ## 4. Коммит в три фазы
 1. **Фаза 1 — код + тесты.**
-   - Обязательные гейты (все через `evidence.mjs`): проверка типов (`typecheck`), линтер, сборка (`build`), полный прогон тестов (`test`).
+   - Обязательные гейты (все через `evidence.mjs`): проверка типов (`npm run typecheck`), сборка (`npm run build`), для Rust также `cargo fmt --check` и `cargo clippy`, полный прогон тестов (`npm test` / `cargo test`).
    - `git add <явные пути изменённых файлов>` → `git commit -m "feat/fix: …"`. Полученный хэш = **H**.
 2. **Фаза 2 — захват на H.**
    - `node scripts/capture_evidence.mjs` (проверит чистоту отслеживаемого кода, перезапишет канонические файлы `*_RESULTS.md` с валидной шапкой и вызовет `count_tests.mjs`). Ошибка → FAIL захвата, не докладывать.
 3. **Фаза 3 — документы.**
-   - `git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md <свои новые artifacts/test-evidence/runs/RUN-*.log> PROJECT_STATE.md <отчёт partN.md>` →
-     `git commit -m "docs: test evidence & <partN> for <H>"`.
+   - `git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md <свои новые artifacts/test-evidence/runs/RUN-*.log> PROJECT_STATE.md <итоговый отчёт>` →
+     `git commit -m "docs: test evidence & state for <H>"`.
    - Перед финальным ответом проверить `git status` — эти файлы не должны оставаться `modified`.
 
-## 5. Отчёт (`partN.md` / финальный рапорт) — обязательные разделы
+## 5. Итоговый отчёт — обязательные разделы
 1. Таблица пунктов задачи: `DONE / PARTIAL / NOT DONE` + доказательство (`RUN-NNN`, `MUT-NNN`, `путь:строка`).
 2. Чувствительность: таблица `MUT-NNN` по DoD п.4 (`find` → `replace` дословно, вердикт).
 3. Изменённые существующие тесты: **было → стало → почему** (без этого правка теста = подгонка).

@@ -4,21 +4,70 @@
   "always_allow": ["artifacts/test-evidence/**", "PROJECT_STATE.md"],
   "roles": {
     "orchestrator": {
-      "allow": ["docs/tasks/**", "src/**", "src-tauri/src/**"],
+      "allow": [
+        "docs/tasks/**",
+        "src/**",
+        "src-tauri/src/**",
+        "scripts/aoi_audit.mjs",
+        "scripts/repo_reader.mjs",
+        "scripts/repo_reader.d.mts"
+      ],
       "deny": ["tests/**", "**/*.test.*", "**/*.spec.*", "src-tauri/tests/**"],
-      "require_marker_in": ["src/**", "src-tauri/src/**"]
+      "require_marker_in": [
+        "src/**",
+        "src-tauri/src/**",
+        "scripts/aoi_audit.mjs",
+        "scripts/repo_reader.mjs",
+        "scripts/repo_reader.d.mts"
+      ]
     },
     "tester": {
-      "allow": ["tests/**", "**/*.test.*", "**/*.spec.*", "**/conftest.py", "pytest.ini",
-                "vitest.config.*", "jest.config.*", "package.json", "package-lock.json",
-                "src-tauri/tests/**"],
-      "deny": []
+      "allow": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/conftest.py",
+        "pytest.ini",
+        "vitest.config.*",
+        "jest.config.*",
+        "package.json",
+        "package-lock.json",
+        "src-tauri/tests/**",
+        "docs/**"
+      ],
+      "deny": ["docs/tasks/**"]
     },
     "builder": {
-      "allow": ["src/**", "src-tauri/src/**", "package.json", "package-lock.json", "pnpm-lock.yaml", "yarn.lock",
-                "requirements*.txt", "pyproject.toml", "Cargo.toml", "Cargo.lock", "go.mod", "go.sum"],
-      "deny": ["tests/**", "**/*.test.*", "**/*.spec.*", "**/conftest.py", "scripts/**",
-                "vitest.config.*", "jest.config.*", "pytest.ini", "src-tauri/tests/**"]
+      "allow": [
+        "src/**",
+        "src-tauri/src/**",
+        "scripts/aoi_audit.mjs",
+        "scripts/repo_reader.mjs",
+        "scripts/repo_reader.d.mts",
+        "docs/**",
+        "README.md",
+        "package.json",
+        "package-lock.json",
+        "pnpm-lock.yaml",
+        "yarn.lock",
+        "requirements*.txt",
+        "pyproject.toml",
+        "Cargo.toml",
+        "Cargo.lock",
+        "go.mod",
+        "go.sum"
+      ],
+      "deny": [
+        "tests/**",
+        "**/*.test.*",
+        "**/*.spec.*",
+        "**/conftest.py",
+        "vitest.config.*",
+        "jest.config.*",
+        "pytest.ini",
+        "src-tauri/tests/**",
+        "docs/tasks/**"
+      ]
     },
     "auditor": {
       "allow": ["docs/audits/**"],

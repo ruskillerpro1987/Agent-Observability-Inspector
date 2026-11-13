@@ -31,8 +31,8 @@ description: "Доказательства тестов, Evidence Gate, трёх
 ### Фаза 1 — Коммит реализации и тестов (Target Code Commit $H$):
 1. Вносятся правки в рабочий код и unit/интеграционные тесты (`src/`, `tests/`).
 2. **Обязательный гейт перед коммитом (без исключений):**
-   - Строгая проверка типов (`typecheck-command` из `PROJECT_RULES.md`) запускается на КАЖДЫЙ коммит, затрагивающий код. Тестовые раннеры, транспилирующие без полной проверки типов (esbuild, ts-node и т.п.), НЕ заменяют эту проверку!
-   - Линтер и сборка (`build-command`) обязаны проходить чисто.
+   - Строгая проверка типов (`npm run typecheck` для TS; `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings` и `cargo fmt --manifest-path src-tauri/Cargo.toml --check` для Rust) запускается на КАЖДЫЙ коммит, затрагивающий код. Тестовые раннеры, транспилирующие без полной проверки типов (esbuild, ts-node и т.п.), НЕ заменяют эту проверку!
+   - Сборка (`npm run build` для TS) и Rust-гейты обязаны проходить чисто (линтер для TS не используется, lint-скрипта в проекте нет).
    - Полный сьют тестов проекта обязан быть зелёным.
 3. Создаётся коммит кода без артефактов отчётов (только явные пути изменённых файлов):
    ```bash
@@ -59,7 +59,7 @@ description: "Доказательства тестов, Evidence Gate, трёх
 ### Фаза 3 — Коммит свидетельств и аттестации (Attestation Commit):
 1. Фиксируются только файлы свидетельств и реестр состояния:
    ```bash
-   git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md <свои новые artifacts/test-evidence/runs/RUN-*.log> PROJECT_STATE.md <отчёт partN.md>
+   git add artifacts/test-evidence/*_RESULTS.md artifacts/test-evidence/RUN_LOG.md <свои новые artifacts/test-evidence/runs/RUN-*.log> PROJECT_STATE.md <итоговый отчёт>
    git commit -m "docs: test evidence & state for <$commit>"
    ```
 2. **Гарантия независимого аудита:** внешний аудитор делает `git checkout <$commit>`, запускает команду из шапки отчёта и получает бит-в-бит идентичный результат.

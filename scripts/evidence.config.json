@@ -3,7 +3,8 @@
     "src",
     "tests",
     "src-tauri/src",
-    "src-tauri/tests"
+    "src-tauri/tests",
+    "scripts"
   ],
   "timeout_sec": 900,
   "suites": [
@@ -15,6 +16,9 @@
       "applies_to": [
         "src/**",
         "tests/**",
+        "scripts/aoi_audit.mjs",
+        "scripts/repo_reader.mjs",
+        "scripts/repo_reader.d.mts",
         "package.json",
         "package-lock.json",
         "tsconfig.json",
@@ -34,6 +38,7 @@
     }
   ],
   "verify": {
+    "min_killed_per_file": 4,
     "non_code": [
       "artifacts/**",
       "docs/**",
@@ -44,16 +49,49 @@
     ],
     "mutation_paths": [
       "src/**",
-      "src-tauri/src/**/*.rs"
+      "src-tauri/src/**/*.rs",
+      "scripts/aoi_audit.mjs",
+      "scripts/repo_reader.mjs"
     ],
     "mutation_exclude": [
       "*.test.*",
       "*.spec.*",
       "*.d.ts",
+      "*.d.mts",
       "src-tauri/tests/**",
       "src-tauri/src/**/*_tests.rs"
     ],
     "required_commands": [
+      {
+        "command": "npm run typecheck",
+        "applies_to": [
+          "src/**",
+          "tests/**",
+          "scripts/aoi_audit.mjs",
+          "scripts/repo_reader.mjs",
+          "scripts/repo_reader.d.mts",
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json",
+          "vite.config.ts",
+          "vitest.config.ts"
+        ]
+      },
+      {
+        "command": "npm run build",
+        "applies_to": [
+          "src/**",
+          "tests/**",
+          "scripts/aoi_audit.mjs",
+          "scripts/repo_reader.mjs",
+          "scripts/repo_reader.d.mts",
+          "package.json",
+          "package-lock.json",
+          "tsconfig.json",
+          "vite.config.ts",
+          "vitest.config.ts"
+        ]
+      },
       {
         "command": "cargo fmt --manifest-path src-tauri/Cargo.toml --check",
         "applies_to": [

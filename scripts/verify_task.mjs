@@ -12,9 +12,13 @@
 //   3. ЗЕЛЁНЫЙ гейт: на последнем коммите с кодом (F) прогон каждого набора из evidence.config.json — exit 0,
 //      0 failed, passed >= min_tests; плюс каждая команда из verify.required_commands — exit 0;
 //   4. capture: <SUITE>_RESULTS.md снят на F и проходит те же условия;
-//   5. мутации: на каждый изменённый файл кода есть KILLED на F, нет SURVIVED на F
-//      (исключение — трейлер "Mutation-Exempt: <путь> — <причина>" в коммите задачи);
-//   6. целостность: sha256 файлов runs/RUN-NNN.log совпадает с записями RUN_LOG.
+//   5. мутации: на каждый изменённый файл кода есть KILLED на F, нет непокрытых SURVIVED на F (правило А1:
+//      SURVIVED покрывается KILLED с теми же file/find/replace на текущем blob), и число разных KILLED-мутаций
+//      (пар find/replace) с чистым baseline и текущим blob файла >= verify.min_killed_per_file
+//      (исключение — трейлер "Mutation-Exempt: <путь> — <причина>" в коммите аудитора);
+//   6. целостность: sha256 файлов runs/RUN-NNN.log совпадает с записями RUN_LOG;
+//   7. неизменность исторических логов runs/;
+//   8. чистое дерево: нет незакоммиченных изменений отслеживаемых файлов (кроме artifacts/test-evidence/**).
 // Итог засчитывается только при запуске через evidence.mjs (иначе exit 3).
 // Коды выхода: 0 TASK DONE · 1 TASK NOT DONE · 2 ошибка использования · 3 запуск вне evidence.mjs.
 import fs from 'node:fs';
@@ -50,6 +54,11 @@ if (gitR(['merge-base', '--is-ancestor', base, headRef]).status !== 0) usage('--
 
 const config = loadConfig();
 const vcfg = { ...DEFAULT_VERIFY, ...(config.verify || {}) };
+const rawMinKilled = config.verify?.min_killed_per_file;
+if (rawMinKilled !== undefined && (!Number.isInteger(rawMinKilled) || rawMinKilled < 1)) {
+  usage(`некорректный verify.min_killed_per_file=${JSON.stringify(rawMinKilled)}: нужно целое >= 1`);
+}
+const minKilledPerFile = rawMinKilled ?? 1;
 const roleTrailer = 'Role';
 const checks = [];
 const add = (ok, title, detail = '') => checks.push({ ok, title, detail });
@@ -296,23 +305,6 @@ for (const c of commits) {
     }
   }
 }
-const changedSrc = [...new Set(commits.filter((c) => solo || c.role === 'builder').flatMap((c) => c.files))]
-  .filter((f) => globMatch(f, vcfg.mutation_paths) && !globMatch(f, vcfg.mutation_exclude))
-  .filter((f) => fs.existsSync(path.join(ROOT, f)) || gitR(['cat-file', '-e', `${F.sha}:${f}`]).status === 0);
-for (const f of changedSrc) {
-  const onF = muts.filter((m) => m.file === f && m.baseline && onCodeOfF(runs.get(m.baseline)?.head) && clean(runs.get(m.baseline)));
-  const killed = onF.filter((m) => m.verdict === 'KILLED');
-  const survived = onF.filter((m) => m.verdict === 'SURVIVED' && !exemptMuts.has(m.id) && !invalidExemptFiles.has(m.file?.replace(/\\/g, '/')));
-  if (exempt.has(f.replace(/\\/g, '/'))) { warnings.push(`мутации для ${f} не требуются по трейлеру Mutation-Exempt: ${exempt.get(f.replace(/\\/g, '/'))} — аудитор проверяет обоснование`); continue; }
-  const ok = killed.length > 0 && survived.length === 0;
-  add(ok, `Мутации [${f}]`, ok ? `${killed.map((m) => m.id).join(', ')} KILLED на ${F.short}`
-    : survived.length ? `${survived.map((m) => m.id).join(', ')} SURVIVED на ${F.short} — тесты не ловят изменение`
-      : `нет KILLED на ${F.short}${muts.some((m) => m.file === f) ? ' (есть мутации на других коммитах — код менялся после них)' : ''}`);
-}
-if (changedSrc.length === 0) warnings.push('изменённых файлов кода для мутаций нет');
-
-// Правило А1: каждая мутация со статусом SURVIVED в диапазоне BASE..HEAD должна быть
-// перезапущена на текущем F и получить KILLED (или освобождена трейлером Mutation-Exempt: MUT-NNN <причина>).
 const inRange = (shortSha) => !!shortSha && commits.some((c) => sameCommit(shortSha, c.sha));
 const headBlobCache = new Map();
 const getHeadBlob = (filePath) => {
@@ -323,7 +315,66 @@ const getHeadBlob = (filePath) => {
   headBlobCache.set(normPath, hash);
   return hash;
 };
+const isCleanBaseline = (m) => !!(m.baseline && runs.get(m.baseline) && clean(runs.get(m.baseline)));
+const matchesHeadBlob = (m) => {
+  const headBlob = m.file ? getHeadBlob(m.file) : null;
+  return !!(m.blob && headBlob && (m.blob === headBlob || headBlob.startsWith(m.blob)));
+};
+const findKilledCoverage = (m) => {
+  const candidates = muts.filter((k) =>
+    k.file === m.file &&
+    k.find === m.find &&
+    k.replace === m.replace &&
+    k.verdict === 'KILLED'
+  );
+  if (candidates.length === 0) return { covered: false, reason: 'нет KILLED перезапуска' };
+  const headBlob = getHeadBlob(m.file);
+  const covered = candidates.some((k) => k.blob && headBlob && (k.blob === headBlob || headBlob.startsWith(k.blob)));
+  if (covered) return { covered: true, reason: null };
+  return {
+    covered: false,
+    reason: candidates.some((k) => !k.blob) ? 'нет blob (старый формат)' : 'blob не совпадает с HEAD',
+  };
+};
 
+const changedSrc = [...new Set(commits.filter((c) => solo || c.role === 'builder').flatMap((c) => c.files))]
+  .filter((f) => globMatch(f, vcfg.mutation_paths) && !globMatch(f, vcfg.mutation_exclude))
+  .filter((f) => fs.existsSync(path.join(ROOT, f)) || gitR(['cat-file', '-e', `${F.sha}:${f}`]).status === 0);
+for (const f of changedSrc) {
+  if (exempt.has(f.replace(/\\/g, '/'))) {
+    warnings.push(`мутации для ${f} не требуются по трейлеру Mutation-Exempt: ${exempt.get(f.replace(/\\/g, '/'))} — аудитор проверяет обоснование`);
+    continue;
+  }
+  const onF = muts.filter((m) => m.file === f && m.baseline && onCodeOfF(runs.get(m.baseline)?.head) && clean(runs.get(m.baseline)));
+  const killedOnF = onF.filter((m) => m.verdict === 'KILLED' && matchesHeadBlob(m));
+  const killedCurrent = muts.filter((m) => m.file === f && m.verdict === 'KILLED' && isCleanBaseline(m) && matchesHeadBlob(m));
+  const distinctKilled = new Map();
+  for (const m of killedCurrent) {
+    const key = `${m.find ?? ''}\0${m.replace ?? ''}`;
+    if (!distinctKilled.has(key)) distinctKilled.set(key, m.id);
+  }
+  const distinctCount = distinctKilled.size;
+  const survivedOnF = onF.filter((m) => m.verdict === 'SURVIVED' && !exemptMuts.has(m.id) && !invalidExemptFiles.has(m.file?.replace(/\\/g, '/')));
+  const uncoveredSurvived = survivedOnF.filter((m) => !findKilledCoverage(m).covered);
+  const ok = uncoveredSurvived.length === 0 && killedOnF.length > 0 && distinctCount >= minKilledPerFile;
+  let detail;
+  if (ok) {
+    detail = `${[...distinctKilled.values()].join(', ')} (${distinctCount}/${minKilledPerFile} разных KILLED на текущей версии, на ${F.short}: ${killedOnF.map((m) => m.id).join(', ')})`;
+  } else if (uncoveredSurvived.length > 0) {
+    detail = `${uncoveredSurvived.map((m) => m.id).join(', ')} SURVIVED на ${F.short} — тесты не ловят изменение`;
+  } else if (killedOnF.length === 0) {
+    detail = `нет KILLED на ${F.short} (${distinctCount} из ${minKilledPerFile} разных KILLED на текущей версии` +
+      `${muts.some((m) => m.file === f) ? '; есть мутации на других коммитах — код менялся после них' : ''})`;
+  } else {
+    detail = `недостаточно разных KILLED-мутаций на текущей версии файла: есть ${distinctCount}, нужно ${minKilledPerFile}` +
+      (distinctCount > 0 ? ` (${[...distinctKilled.values()].join(', ')})` : '');
+  }
+  add(ok, `Мутации [${f}]`, detail);
+}
+if (changedSrc.length === 0) warnings.push('изменённых файлов кода для мутаций нет');
+
+// Правило А1: каждая мутация со статусом SURVIVED в диапазоне BASE..HEAD должна быть
+// перезапущена на текущем F и получить KILLED (или освобождена трейлером Mutation-Exempt: MUT-NNN <причина>).
 const survivedInRange = muts.filter((m) => m.verdict === 'SURVIVED' && inRange(m.head || runs.get(m.baseline)?.head));
 const uncovered = [];
 for (const m of survivedInRange) {
@@ -337,24 +388,9 @@ for (const m of survivedInRange) {
     uncovered.push({ id: m.id, file: mFile, reason: `освобождение файла не от Auditor (${invalidExemptFiles.get(mFile)})` });
     continue;
   }
-  const candidates = muts.filter((k) =>
-    k.file === m.file &&
-    k.find === m.find &&
-    k.replace === m.replace &&
-    k.verdict === 'KILLED'
-  );
-  const headBlob = candidates.length > 0 ? getHeadBlob(m.file) : null;
-  const covered = candidates.some((k) => k.blob && headBlob && (k.blob === headBlob || headBlob.startsWith(k.blob)));
-  if (!covered) {
-    let reason = 'нет KILLED перезапуска';
-    if (candidates.length > 0) {
-      if (candidates.some((k) => !k.blob)) {
-        reason = 'нет blob (старый формат)';
-      } else {
-        reason = 'blob не совпадает с HEAD';
-      }
-    }
-    uncovered.push({ id: m.id, file: mFile, reason });
+  const cov = findKilledCoverage(m);
+  if (!cov.covered) {
+    uncovered.push({ id: m.id, file: mFile, reason: cov.reason });
   }
 }
 for (const [id, short] of invalidExemptMuts) {
@@ -410,6 +446,20 @@ const histDetail = histOk
   ? 'исторические логи в runs/ не изменялись'
   : `изменены или удалены исторические логи: ${affectedRuns.join(', ')}`;
 add(histOk, 'Неизменность исторических логов', histDetail);
+
+// ---------- 8. чистое дерево ----------
+const statusOut = gitR(['status', '--porcelain', '--untracked-files=no', '--', '.', ':(exclude)artifacts/test-evidence']);
+if (statusOut.status !== 0) usage(`git status: ${(statusOut.stderr || '').trim()}`);
+const dirtyTracked = statusOut.stdout
+  .split(/\r?\n/)
+  .filter((l) => l.length > 0)
+  .map((l) => l.slice(3).trim());
+const cleanTreeOk = dirtyTracked.length === 0;
+add(
+  cleanTreeOk,
+  'Чистое дерево',
+  cleanTreeOk ? 'нет незакоммиченных изменений отслеживаемых файлов' : `незакоммиченные изменения отслеживаемых файлов: ${dirtyTracked.join(', ')}`
+);
 
 // ---------- итог ----------
 const viaEvidence = Boolean(process.env.EVIDENCE_RUN);
