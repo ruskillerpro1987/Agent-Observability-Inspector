@@ -1,0 +1,39 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/check_roles_acceptance_guard.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/check_roles_acceptance_guard.test.ts (2 tests | 1 failed) 949ms
+   × check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD 456ms
+     → expected 1 to be +0 // Object.is equality
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  492ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/check_roles_acceptance_guard.test.ts > check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/check_roles_acceptance_guard.test.ts:49:26
+     47| 
+     48|       const res = run(dir, 'node', ['scripts/check_roles.mjs', '--base…
+     49|       expect(res.status).toBe(0);
+       |                          ^
+     50|       const parsed = JSON.parse(res.stdout);
+     51|       expect(parsed.ok).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  09:21:34
+   Duration  1.31s (transform 32ms, setup 0ms, collect 35ms, tests 949ms, environment 0ms, prepare 109ms)
+

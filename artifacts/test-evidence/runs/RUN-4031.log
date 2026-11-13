@@ -1,0 +1,463 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/verify_task_rules2.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/verify_task_rules2.test.ts (26 tests | 20 failed) 18881ms
+   × verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE 892ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4 781ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово 744ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17) 780ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово 768ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово 763ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию 733ms
+     → expected 1 to be 2 // Object.is equality
+   × verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021) 770ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают) 744ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена 751ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда 741ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда 848ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust 219ms
+     → npm run typecheck: expected undefined to be truthy
+   × verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4 287ms
+     → expected false to be true // Object.is equality
+   × verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово 695ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван 788ms
+     → expected 1 to be +0 // Object.is equality
+   × verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает 733ms
+     → expected 1 to be +0 // Object.is equality
+   × check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK 751ms
+     → expected [ …(5) ] to deeply equal []
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  925ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  841ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  885ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  865ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  886ms
+   × check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение 693ms
+     → expected '6ab2803 «contract»: роль orchestrator…' to match /осталась заготовка CO…/repo_reader\.mjs
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  759ms
+   × .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет 236ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:159:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:168:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:179:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:188:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:201:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:214:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ tests/verify_task_rules2.test.ts:230:24
+    228|     await r.ev('node fake/ok.mjs x');
+    229|     const res = await r.verifyRaw();
+    230|     expect(res.status).toBe(2);
+       |                        ^
+    231|     expect(res.stderr).toMatch(/min_killed_per_file/);
+    232|   }, T);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:238:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:248:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:261:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:278:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:286:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust
+AssertionError: npm run typecheck: expected undefined to be truthy
+
+- Expected: 
+true
+
++ Received: 
+undefined
+
+ ❯ tests/verify_task_rules2.test.ts:299:22
+    297|     for (const cmd of ['npm run typecheck', 'npm run build']) {
+    298|       const e = req.find((x: any) => x.command === cmd);
+    299|       expect(e, cmd).toBeTruthy();
+       |                      ^
+    300|       expect(Array.isArray(e.applies_to)).toBe(true);
+    301|       for (const f of ['src/analysis/audit.ts', 'tests/x.test.ts', 'sc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/verify_task_rules2.test.ts:314:50
+    312|     const { mutation_paths: inc, mutation_exclude: exc } = cfg.verify;
+    313|     const needs = async (f: string) => (await probe(f, inc)) && !(awai…
+    314|     expect(await needs('scripts/aoi_audit.mjs')).toBe(true);
+       |                                                  ^
+    315|     expect(await needs('scripts/repo_reader.mjs')).toBe(true);
+    316|     expect(await needs('scripts/repo_reader.d.mts')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:330:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:345:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ Object.tsGates tests/verify_task_rules2.test.ts:119:100
+    117|     async tsGates(skip: string[] = []) {
+    118|       expect(await r.ev('node fake/unit.mjs')).toBe(0);
+    119|       for (const k of ['typecheck', 'build']) if (!skip.includes(k)) e…
+       |                                                                                                    ^
+    120|       expect((await runA(dir, 'node', ['scripts/capture_evidence.mjs']…
+    121|     },
+ ❯ tests/verify_task_rules2.test.ts:357:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK
+AssertionError: expected [ …(5) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "d505b18 «contract»: роль orchestrator не может менять scripts/repo_reader.mjs (вне разрешённых путей)",
++   "4873f15 «tests»: роль tester не может менять docs/x_tests_plan.md (вне разрешённых путей)",
++   "e69f5bc «feat»: роль builder не может менять docs/VERIFIER_GUIDE.md (вне разрешённых путей)",
++   "e69f5bc «feat»: роль builder не может менять scripts/aoi_audit.mjs (запрещено)",
++   "e69f5bc «feat»: роль builder не может менять scripts/repo_reader.mjs (запрещено)",
++ ]
+
+ ❯ tests/verify_task_rules2.test.ts:390:26
+    388|     flow(r);
+    389|     const j = await r.roles();
+    390|     expect(j.violations).toEqual([]);
+       |                          ^
+    391|     expect(j.ok).toBe(true);
+    392|   }, T);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение
+AssertionError: expected '6ab2803 «contract»: роль orchestrator…' to match /осталась заготовка CO…/repo_reader\.mjs
+
+- Expected: 
+/осталась заготовка CONTRACT-STUB: scripts\/repo_reader\.mjs/
+
++ Received: 
+"6ab2803 «contract»: роль orchestrator не может менять scripts/repo_reader.mjs (вне разрешённых путей)"
+
+ ❯ tests/verify_task_rules2.test.ts:420:37
+    418|     const j = await r.roles();
+    419|     expect(j.ok).toBe(false);
+    420|     expect(j.violations.join('\n')).toMatch(/осталась заготовка CONTRA…
+       |                                     ^
+    421|   }, T);
+    422| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/20]⎯
+
+ FAIL  tests/verify_task_rules2.test.ts > .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/verify_task_rules2.test.ts:436:86
+    434|     const r = makeRepo();
+    435|     const ignored = (f: string) => run(r.dir, 'git', ['check-ignore', …
+    436|     expect(ignored('artifacts/audit-input/18403341-5098-4f84-afbc-7ab5…
+       |                                                                                      ^
+    437|     expect(ignored('artifacts/audit-input/report_x.md')).toBe(true);
+    438|     expect(ignored('artifacts/canary/a.txt')).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/20]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  20 failed | 6 passed (26)
+   Start at  08:37:59
+   Duration  19.29s (transform 50ms, setup 0ms, collect 62ms, tests 18.88s, environment 0ms, prepare 104ms)
+
