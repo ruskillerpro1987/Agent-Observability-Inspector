@@ -341,4 +341,44 @@ button.audit-row:hover {
   margin: 8px 0;
 }
 
+.telemetry-header {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  max-height: 220px;
+  overflow-y: auto;
+  margin: 0 0 12px;
+  padding: 8px 10px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 4px;
+  background: var(--aoi-bg-panel);
+  font-size: 13px;
+}
+
+.telemetry-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.telemetry-step-btn {
+  padding: 1px 6px;
+  font-size: 12px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 3px;
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
+  cursor: pointer;
+}
+
+.telemetry-step-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.telemetry-alert {
+  color: var(--aoi-error);
+}
+
 

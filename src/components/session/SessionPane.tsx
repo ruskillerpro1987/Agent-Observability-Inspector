@@ -4,6 +4,7 @@ import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
 import { FilesPanel } from '../diff/FilesPanel';
 import { StepStream } from '../stream/StepStream';
+import { TelemetryHeader } from '../telemetry/TelemetryHeader';
 
 function parentLabel(details: SessionDetails): string {
   if (details.parent_cascade_id === null) {
@@ -25,6 +26,11 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
     return [...unique].sort((a, b) => a - b);
   }, [details.steps]);
 
+  const handleJumpToStep = (idx: number) => {
+    setView('stream');
+    useSessionStore.getState().selectStep(idx);
+  };
+
   return (
     <>
       <h2>Сессия {details.cascade_id.slice(0, 8)}</h2>
@@ -38,6 +44,11 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
         <dt>Родительская сессия</dt>
         <dd>{parentLabel(details)}</dd>
       </dl>
+      <TelemetryHeader
+        telemetry={details.telemetry}
+        stepIdxs={stepIdxs}
+        onJumpToStep={handleJumpToStep}
+      />
       <div className="view-switch" role="group" aria-label="Вид сессии">
         <button
           type="button"
