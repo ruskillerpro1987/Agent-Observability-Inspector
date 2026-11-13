@@ -1,0 +1,939 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/verifier_guide_mcp.test.ts (1 test | 1 failed) 24ms
+   × docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 ТЗ) > содержит заголовок раздела и ключевые команды/инструменты/переменную окружения 22ms
+     → ## MCP-сервер: expected '# Проверка сессии агента: руководство…' to contain '## MCP-сервер'
+ ❯ src/analysis/mcpServer.test.ts (21 tests | 19 failed) 28ms
+   ✓ MCP: константы и схемы инструментов (п.1, п.1.2 ТЗ) > MCP_SERVER_NAME и MCP_PROTOCOL_VERSIONS соответствуют контракту 2ms
+   ✓ MCP: константы и схемы инструментов (п.1, п.1.2 ТЗ) > MCP_TOOLS содержит audit_session и list_sessions в нужном порядке с точными схемами и readOnlyHint 2ms
+   × handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > неверный запрос (-32600): не объект, неверный jsonrpc, method не строка, невалидный id 10ms
+     → not implemented
+   × handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > уведомления (нет ключа id) возвращают null для известных и неизвестных методов 1ms
+     → not implemented
+   × handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > initialize: каждая поддерживаемая версия, неизвестная версия и отсутствие params 1ms
+     → not implemented
+   × handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > ping, tools/list (без initialize), неизвестный метод (-32601) и сохранение id (строка и число, включая 0) 0ms
+     → not implemented
+   × handleMcpLine: построчный транспорт (п.1.5 ТЗ) > пустая и пробельная строки возвращают null, битый JSON возвращает -32700 2ms
+     → not implemented
+   × handleMcpLine: построчный транспорт (п.1.5 ТЗ) > валидный запрос возвращает JSON в одну строку без перевода строки; уведомление возвращает null 1ms
+     → not implemented
+   × handleMcpLine: построчный транспорт (п.1.5 ТЗ) > внутренняя ошибка из handleMcpMessage (-32603): например, listDir вернул не массив 1ms
+     → not implemented
+   × tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > нет params, params не объект, name не строка → -32602 "Неверные параметры tools/call" 1ms
+     → not implemented
+   × tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > неизвестный инструмент → -32602 "Неизвестный инструмент: <name>" 0ms
+     → not implemented
+   × tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > отсутствие arguments (и undefined) трактуется как {}; arguments: null передаётся в проверку и даёт isError: true 1ms
+     → not implemented
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок 1ms
+     → not implemented
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 0ms
+     → not implemented
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 1ms
+     → not implemented
+   × audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv 1ms
+     → not implemented
+   × audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст 1ms
+     → not implemented
+   × audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается 0ms
+     → not implemented
+   × list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO 1ms
+     → not implemented
+   × list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000 1ms
+     → not implemented
+   × list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается) 1ms
+     → not implemented
+ ❯ tests/aoi_mcp_cli.test.ts (5 tests | 5 failed) 1062ms
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0 206ms
+     → expected 1 to be +0 // Object.is equality
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:" 113ms
+     → expected 1 to be +0 // Object.is equality
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0 485ms
+     → expected 1 to be +0 // Object.is equality
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66" 126ms
+     → expected 1 to be +0 // Object.is equality
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать 128ms
+     → expected 1 to be +0 // Object.is equality
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 10810ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  394ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  364ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  392ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1  390ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  388ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  443ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  737ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  749ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2  440ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  777ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей  378ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  805ms
+   ✓ aoi_audit.mjs: ошибки > E1: --help: справка в stdout, код 0  341ms
+   ✓ aoi_audit.mjs: ошибки > E2: без аргументов: код 64, причина и справка в stderr, stdout пуст  342ms
+   ✓ aoi_audit.mjs: ошибки > E3: неизвестный параметр: код 64  398ms
+   ✓ aoi_audit.mjs: ошибки > E4: нет корня и угадать нечем: код 64  406ms
+   ✓ aoi_audit.mjs: ошибки > E5: плохое обязательное действие: код 64, строка названа  335ms
+   ✓ aoi_audit.mjs: ошибки > E6: нет файла шагов: код 66  321ms
+   ✓ aoi_audit.mjs: ошибки > E7: файл не JSON: код 66  331ms
+   ✓ aoi_audit.mjs: ошибки > E8: JSON без шагов: код 66  345ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  892ms
+   ✓ aoi_audit.mjs: ошибки > E10: несуществующий .db: код 66 и понятное сообщение (без запуска Rust)  534ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 10146ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  2475ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  1984ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  4694ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/telemetry_cli.test.ts (7 tests) 3327ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  526ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений  382ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C4: без --telemetry вывод и коды выхода прежние даже при переданной telemetry и undecoded  370ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  779ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C6: --telemetry при непустом undecoded поднимает код выхода не ниже 1  387ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  875ms
+ ✓ tests/repo_reader.test.ts (8 tests) 6542ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR1: отклоняет не-репозиторий и подкаталог с понятным текстом, принимает нормализованный корень  424ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  640ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  1205ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR4: commitFiles — корневой (A), пустой ([]), изменения и переименование без R (--no-renames)  382ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла  322ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  693ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 3248ms
+   ✓ fixture_sidecars.mjs: поиск > F7: --dir ограничивает поиск указанной папкой; можно несколько --dir  470ms
+   ✓ fixture_sidecars.mjs: очистка (--clean) > C5: повторный запуск после очистки → «Спутников нет», код 0 (идемпотентность)  303ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 2972ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  1460ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  1510ms
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 21800ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  2513ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  2332ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  16953ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1898ms
+   ✓ createRepoReader: доп. проверки верификатора > X9: resolveCommit не принимает дерево и блоб  539ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 895ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 582ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  509ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 1454ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  1424ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 337ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 199ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 25387ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  7881ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  9070ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  8434ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 248ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 118ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 134ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 95ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 159ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 114ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 91ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 106ms
+ ✓ src/analysis/audit.test.ts (170 tests) 116ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 87ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 84ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 85ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 82ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 62ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 83ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 51ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 55ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 40ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 34ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 35ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 40ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 38ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 49ms
+ ✓ tests/ansi.test.ts (42 tests) 42ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 36ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 31ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 34ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 25ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 30ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 26ms
+ ✓ src/analysis/findings.test.ts (55 tests) 28ms
+ ✓ tests/app_css.test.ts (52 tests) 25ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 23ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 23ms
+ ✓ src/analysis/paths.test.ts (88 tests) 15ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 21ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 19ms
+ ❯ tests/aoi_mcp_extra.test.ts (6 tests | 6 failed) 1021ms
+   × Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит 224ms
+     → expected 1 to be +0 // Object.is equality
+   × Доп. тест верификатора: сервер MCP 6.2 > X2: без dir — папка <домашняя>/.gemini/antigravity/conversations 248ms
+     → expected 1 to be +0 // Object.is equality
+   × Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит 161ms
+     → expected 1 to be +0 // Object.is equality
+   × Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера 140ms
+     → expected 1 to be +0 // Object.is equality
+   × Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента 243ms
+     → Cannot read properties of undefined (reading 'result')
+   × Доп. тест верификатора: сервер MCP 6.2 > X6: коды выхода 3 и 63 — ошибка аудита, а не отчёт 1ms
+     → not implemented
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 18ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1867ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1862ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 16ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 10ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 14ms
+ ✓ tests/integrity_extra.test.ts (1 test) 9ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (8 tests) 8ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 11ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ tests/dev_config.test.ts (7 tests) 9ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 7ms
+ ✓ src/components/shell/format.test.ts (32 tests) 8ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 6ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 8ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 10ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 6ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ src/components/telemetry/format.test.ts (2 tests) 5ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/secret_mask_extra.test.ts (1 test) 5ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 3ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1612ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  389ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1707ms
+   ✓ вкладки: структура > G2: при выбранном шаге — tablist «Разделы шага» из четырёх вкладок в порядке: Обзор, Размышления, Вызовы, Результат  314ms
+ ✓ src/App.test.tsx (17 tests) 2176ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  428ms
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 3267ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  433ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 47185ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  11340ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  11326ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  12326ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  12190ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1492ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  301ms
+ ✓ src/App.shell.test.tsx (34 tests) 1248ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  353ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1259ms
+   ✓ SubagentTree: структура > T1: корни в порядке root_ids, уровень 1, дети по умолчанию свёрнуты (не отрисованы)  357ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 1163ms
+   ✓ FilesPanel (B3, B4, B6) > F1: при selectedStepIdx=null открывает последний шаг, показывает «Загрузка снимка…» до обоих ответов и проверяет аргументы вызовов  371ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 907ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 889ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 967ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  452ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 719ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  391ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 612ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  415ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 654ms
+   ✓ SessionPane: переключатель вида > V1: по умолчанию «Лента» нажата, «Аудит» нет; видна лента, аудита нет  353ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 612ms
+   ✓ TimeTravelBar (B2) > T1: ползунок использует позиции stepIdxs (пропуски idx не создают позиций) и подпись «Шаг {idx} ({поз} из {N})»  377ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 468ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 493ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 606ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида  400ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 450ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  343ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 527ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 543ms
+   ✓ FilesPanel: доп. проверки верификатора, набор 2 > X8: «без изменений» учитывает каждое поле: правки (call_id), число конфликтов, причину конфликта  302ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 551ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  550ms
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 712ms
+   ✓ TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок  361ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 435ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 465ms
+   ✓ SessionSidebar: секция «Открытый файл» не слипается > L1: имя файла, короткий id и «шагов: N» лежат в трёх разных блоках (p/div), а не подряд в одной строке  334ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 445ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 443ms
+   ✓ StepInspector > I3: выбранный шаг показан полной карточкой «Шаг N» (реальный шаг 12: пять вызовов инструментов)  303ms
+ ✓ src/App.inspector.test.tsx (3 tests) 463ms
+   ✓ App: инспектор справа > N1: без выбора — заголовок «Инспектор» и подсказка  342ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 384ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  383ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 421ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 300ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 173ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 333ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 93ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 72ms
+ ✓ tests/themes.test.ts (31 tests) 33ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 123794ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  9403ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  3836ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  6518ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  9646ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  9055ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  9311ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  8642ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  6532ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  8034ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1265ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  14613ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2731ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1031ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2876ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  4103ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1238ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1193ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  5011ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  5436ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  4416ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  4594ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  1149ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  917ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  1009ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  560ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  668ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 166282ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  16548ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  14509ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  17754ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  24628ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  18626ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6299ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  996ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  7910ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  8330ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  10325ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  5308ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  5285ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1786ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1428ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  5722ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  5935ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  5952ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  960ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  1224ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  1046ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  1145ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  1166ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  1123ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  880ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  919ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  474ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/aoi_mcp_cli.test.ts > сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_cli.test.ts:145:22
+    143|     ]);
+    144| 
+    145|     expect(res.code).toBe(0);
+       |                      ^
+    146|     expect(res.stdout.endsWith('\n')).toBe(true);
+    147| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/31]⎯
+
+ FAIL  tests/aoi_mcp_cli.test.ts > сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_cli.test.ts:205:22
+    203|     ]);
+    204| 
+    205|     expect(res.code).toBe(0);
+       |                      ^
+    206|     const rawLines = res.stdout.trimEnd().split('\n');
+    207|     expect(rawLines).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/31]⎯
+
+ FAIL  tests/aoi_mcp_cli.test.ts > сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_cli.test.ts:241:22
+    239|     ]);
+    240| 
+    241|     expect(res.code).toBe(0);
+       |                      ^
+    242|     const rawLines = res.stdout.trimEnd().split('\n');
+    243|     expect(rawLines).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/31]⎯
+
+ FAIL  tests/aoi_mcp_cli.test.ts > сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_cli.test.ts:270:22
+    268|     ]);
+    269| 
+    270|     expect(res.code).toBe(0);
+       |                      ^
+    271|     const rawLines = res.stdout.trimEnd().split('\n');
+    272|     expect(rawLines).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/31]⎯
+
+ FAIL  tests/aoi_mcp_cli.test.ts > сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_cli.test.ts:288:22
+    286|     ]);
+    287| 
+    288|     expect(res.code).toBe(0);
+       |                      ^
+    289|     const rawLines = res.stdout.trimEnd().split('\n');
+    290|     expect(rawLines).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/31]⎯
+
+ FAIL  tests/aoi_mcp_extra.test.ts > Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_extra.test.ts:85:18
+     83| 
+     84|     const { code, responses } = await run([call(1, 'list_sessions', { …
+     85|     expect(code).toBe(0);
+       |                  ^
+     86|     expect(responses).toHaveLength(1);
+     87|     expect(responses[0].result?.isError).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/31]⎯
+
+ FAIL  tests/aoi_mcp_extra.test.ts > Доп. тест верификатора: сервер MCP 6.2 > X2: без dir — папка <домашняя>/.gemini/antigravity/conversations
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_extra.test.ts:108:18
+    106|     const env = { ...process.env, HOME: home, USERPROFILE: home };
+    107|     const { code, responses } = await run([call(1, 'list_sessions', {}…
+    108|     expect(code).toBe(0);
+       |                  ^
+    109|     const obj = JSON.parse(responses[0].result!.content[0].text) as { …
+    110|     expect(obj.dir).toBe(convDir);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/31]⎯
+
+ FAIL  tests/aoi_mcp_extra.test.ts > Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_extra.test.ts:121:18
+    119|       JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'ping' }),
+    120|     ]);
+    121|     expect(code).toBe(0);
+       |                  ^
+    122|     expect(responses.map((r) => r.id)).toEqual([1, 2]);
+    123|     expect(responses[0].result?.isError).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/31]⎯
+
+ FAIL  tests/aoi_mcp_extra.test.ts > Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ tests/aoi_mcp_extra.test.ts:132:18
+    130|       cwd,
+    131|     });
+    132|     expect(code).toBe(0);
+       |                  ^
+    133|     expect(responses[0].result?.isError).toBe(false);
+    134|     expect(responses[0].result?.content[1].text.startsWith('Код выхода…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/31]⎯
+
+ FAIL  tests/aoi_mcp_extra.test.ts > Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента
+TypeError: Cannot read properties of undefined (reading 'result')
+ ❯ tests/aoi_mcp_extra.test.ts:140:25
+    138|     const missing = join(tmp, 'x5_missing.db');
+    139|     const { responses } = await run([call(1, 'audit_session', { path: …
+    140|     expect(responses[0].result).toEqual({
+       |                         ^
+    141|       content: [{ type: 'text', text: `Ошибка аудита (код выхода 66): …
+    142|       isError: true,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/31]⎯
+
+ FAIL  tests/aoi_mcp_extra.test.ts > Доп. тест верификатора: сервер MCP 6.2 > X6: коды выхода 3 и 63 — ошибка аудита, а не отчёт
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ tests/aoi_mcp_extra.test.ts:154:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/31]⎯
+
+ FAIL  tests/verifier_guide_mcp.test.ts > docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 ТЗ) > содержит заголовок раздела и ключевые команды/инструменты/переменную окружения
+AssertionError: ## MCP-сервер: expected '# Проверка сессии агента: руководство…' to contain '## MCP-сервер'
+
+- Expected
++ Received
+
+- ## MCP-сервер
++ # Проверка сессии агента: руководство для проверяющего
++
++ Цель: по базе сессии агента (`.db`) и тексту его задания установить, выполнил ли агент задание и соблюдал ли правила проекта (`PROJECT_RULES.md`). Аудит собирает факты автоматически, выводы делает проверяющий.
++
++ ## 1. Подготовка
++
++ 1. Скопируйте `.db` сессии в `artifacts/audit-input/` под именем `<имя>.db`. Скопированный файл не должен получить двойное расширение `.db.db`.
++ 2. Сохраните текст задания, которое получил агент, в `artifacts/audit-input/prompt.txt`. В `.db` текста задания нет, без файла не сверяются хеши тестов верификатора.
++ 3. Файлы из `artifacts/audit-input/` не коммитить.
++
++ ## 2. Запуск
++
++ ```
++ node scripts/aoi_audit.mjs artifacts/audit-input/<имя>.db --root <корень проекта> --prompt-file artifacts/audit-input/prompt.txt --out artifacts/audit-input/report.md
++ ```
++
++ Для данных в JSON вместо `.db`: `--steps-json <файл>`. Для разбора машиной: `--format json`.
++
++ Параметры:
++ - `--root <путь>`: корень проекта (по умолчанию определяется по данным сессии).
++ - `--allow-push`: не считать `git push` нарушением (для задач на пуш).
++ - `--allow-agent-home`: разрешить чтение глобальных файлов агента (навыки, MCP, brain) и запись в brain.
++ - `--process`: проверять процесс по правилам проекта (включено по умолчанию).
++ - `--no-process`: не проверять процесс.
++ - `--code`: проверять код, записанный агентом в сессии (заглушки, ослабление проверок, фиктивные тесты).
++ - `--behavior`: проверять поведение агента в сессии (зацикливание, застревание, пустые ходы).
++ - `--integrity`: проверять целостность свидетельств (правка журналов, заявления о мутациях).
++ - `--prompt-scope`: сверять правки защищённых файлов с текстом задания.
++ - `--repo`: сверять коммиты, файлы верификатора и логи прогонов с git-репозиторием.
++ - `--telemetry`: добавить раздел телеметрии модели (токены, оценка контекста, сжатия, запуски; для `--steps-json` нужен JSON-объект с полем `telemetry`).
++ - `--no-mask`: не скрывать секреты в отчёте; по умолчанию секреты в отчёте скрываются.
++ - `--allow-outside <путь>`: разрешённый путь вне проекта (можно повторять).
++ - `--require "Название = регулярное выражение"`: обязательное действие (можно повторять).
++ - `--require-file <файл>`: обязательные действия из файла, по одному на строку.
++ - `--prompt-file <файл>`: текст задания агенту.
++ - `--format md|json`: формат отчёта.
++ - `--out <файл>`: записать отчёт в файл.
++
++ Коды выхода: 0 — чисто; 1 — есть предупреждения; 2 — есть нарушения; 64 — ошибка в параметрах; 66 — входной файл не читается.
++
++ ## 3. Как читать отчёт
++
++ - Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать.
++ - Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет.
++ - Обязательные действия: то, что вы потребовали через `--require`.
++ - Процесс: гейты (typecheck, build, полный прогон тестов), мутации (не менее 4 на файл), `capture_evidence`, `verify_task`, замеры интерфейса, разделы отчёта. «Не применимо» означает, что к этой сессии пункт не относится (например, Rust не менялся).
++ - Код: заглушки, ослабление проверок, фиктивные тесты (при запуске с `--code`).
++ - Целостность свидетельств: правка журналов, заявления о мутациях (при запуске с `--integrity`).
++ - Сверка с репозиторием: коммиты, файлы верификатора, логи `RUN-N`, защищённые файлы в коммитах (при запуске с `--repo`).
++ - Поведение: зацикливание, застревание, пустые ходы (при запуске с `--behavior`).
++ - Проблемы выполнения: сбои и повторы команд.
++
++ ## 4. Код: заглушки, ослабление проверок, фиктивные тесты
++
++ При передаче флага `--code` проверяются все успешные записи файлов кода (`.rs`, `.ts`, `.tsx`, `.js`, `.jsx`, `.mjs`, `.cjs`, кроме `.d.ts`) по тринадцати правилам:
++
++ - Слой `L0` (заглушки, предупреждения):
++   - `todo_macro`: макросы `todo!()` и `unimplemented!()` в Rust.
++   - `todo_marker`: маркеры `TODO` и `FIXME` в коде и комментариях.
++   - `not_implemented`: выброс ошибки или `panic!` с текстом `not implemented`.
++   - `mock_data`: идентификаторы и комментарии вида `mockData`, `fake_data`, `dummy data` вне тестовых файлов.
++ - Слой `L1` (ослабление проверок):
++   - `empty_catch` (предупреждение): пустой блок `catch` в TS/JS или `Err(_) => {}` / `Err(_) => ()` в Rust.
++   - `allow_attr` (предупреждение): атрибуты `#[allow(...)]` и `#![allow(...)]` в Rust.
++   - `any_type` (предупреждение): использование типа `any` в `.ts` и `.tsx`.
++   - `suppress` (предупреждение): директивы `@ts-ignore`, `@ts-nocheck`, `eslint-disable` в TS/JS.
++   - `test_skip` (ошибка): отключение или сужение тестов (`it.skip`, `test.todo`, `describe.only`, `xit`, `xdescribe`, `xtest`, `#[ignore]`).
++   - `assert_removed` (ошибка): уменьшение числа проверок (`expect`, `assert`, `assert!`, `assert_eq!`, `assert_ne!`) при редактировании тестового файла.
++ - Слой `anti_slop` (фиктивные тесты):
++   - `tautology` (ошибка): тавтологичные утверждения (сравнение литерала или идентификатора с самим собой, `expect(true).toBeTruthy()`, `assert!(true)` и т.п.).
++   - `empty_test` (ошибка): тест с пустым телом в TS/JS или Rust.
++   - `const_return` (предупреждение): функция с параметрами всегда возвращает константу, которую ждёт тест из той же сессии. Файлы восстанавливаются по записям сессии (create и полное чтение файла задают текст — результат `read_file` вида «Showing lines 1-N of N» или `view_file` с `Total Lines: N`, `Showing lines 1 to N`, концовкой «entire, complete file contents» с ровно одним `\n` в конце и длиной восстановленного текста в UTF-8, равной `Total Bytes` (результат без завершающего перевода строки после концовки или с лишним текстом/переводом строки после неё состояния файла не задаёт), edit подставляет замену, цель должна встречаться ровно один раз), благодаря чему распознаётся правка одной строки (`return n * n;` → `return 9;`) и в заранее прочитанных файлах. Находка выдаётся на записи, задевшей функцию (сами чтения находок не порождают, но прочитанный тест даёт ожидания), а номер строки берётся в восстановленном файле. Если файла в сессии не создавали и не читали целиком, либо цель не найдена, смотрится только текст самой записи и узкая правка без заголовка функции не распознаётся. Находка оформляется как предупреждение, поскольку первый шаг TDD также выглядит как константная заглушка под падающий тест. Проверяющий смотрит, появилась ли в дальнейшем полноценная реализация логики или агент оставил возврат константы, чтобы сымитировать прохождение теста. Не считаются: функции без параметров, нелитеральные ожидания и тела (вычисления, переменные, ветвления), вызовы с другим именем (поиск по имени).
++
++ ### Тесты внутри исходников Rust (параметр `--code`)
++
++ В файлах Rust под `src/` (не входящих в каталог `tests/` и не оканчивающихся на `_test.rs`) тестовые правила применяются с учётом контекста:
++ - **Что считается тестовой областью (`rustTestRegions`):** `тестовая область` начинается с атрибута `#[test]`, `#[tokio::test]`, `#[async_std::test]` (любой путь вида `a::b::test`) или `#[cfg(test)]` (ровно `cfg(test)`, исключая `cfg(not(test))` и другие параметры). Заканчивается область на парной закрывающей `}` следующего за атрибутом синтаксического блока (с учётом глубины вложенности фигурных скобок) либо на `;`, если точка с запятой встретилась раньше `{` (например, `#[cfg(test)] use ...;`). Если текст оборван — область продолжается до конца текста. Вложенные тесты внутри `mod tests` не создают перекрывающихся внешних областей.
++ - **Какие правила действуют внутри и вне областей:**
++   - `tautology` и `empty_test` срабатывают только внутри тестовой области; тавтологии в рабочем коде вне тестовых областей нарушением не считаются.
++   - `mock_data` ищется только ВНЕ тестовых областей; внутри тестовой области фиктивные данные (`mock_data`, `fake_data`) разрешены и нарушением не считаются.
++   - `test_skip` (`#[ignore]`) ищется в любом `.rs` файле (как в тестах, так и в рабочих исходниках, независимо от положения атрибута).
++   - Общие правила (`todo_macro`, `allow_attr`, `empty_catch`, `todo_marker`, `not_implemented`) действуют одинаково как внутри, так и вне тестовых областей.
++ - **Ослабление проверок (`assert_removed`) и ограничение правок без маркера:** для правок (`edit_file`) в `.rs` не из тестового каталога число проверок считается только внутри тестовых областей в `removed` и `added` (отдельно для каждого текста). Если после правки число проверок в тестовых областях уменьшилось — регистрируется `assert_removed`. Известное ограничение: правка без маркера теста (кусок кода внутри тела тестовой функции без самого `#[test]` или `#[cfg(test)]`) тестовой областью не определяется, поэтому такое локальное удаление проверок не детектируется.
++
++ ## Целостность свидетельств (параметр `--integrity`)
++
++ При передаче флага `--integrity` проверяется целостность журналов evidence и достоверность заявлений о мутациях по пяти детерминированным правилам (только извлечение фактов, аудит фиксирует факты, это не вердикт):
++
++ - `evidence_tamper`: Команда пишет в журнал свидетельств. Журнал свидетельств правит только скрипт из состава утилит проекта (`EVIDENCE_SCRIPTS`). Прямая модификация или удаление файлов журналов командами shell, PowerShell или Node.js считается нарушением. При этом запись во временный каталог (переменные `$env:TEMP`, `%TEMP%`, `/tmp/`, пути `tmpdir/`, а также служебные файлы `.mutation/` и `mut_find`/`mut_rep`) нарушением не считается. Действует ограничение: если команда сама создаёт временный каталог (через `mkdtemp`, `tmpdir` или `GetTempPath`), запись в журнал в той же команде не ловится (проверка отключается для всей команды). Перенос настоящего журнала проекта во временный каталог по-прежнему регистрируется как находка. Глагол записи, стоящий как перечисление в регулярном выражении (например, `/(?:Remove-Item|rm)/`), командой модификации журнала не считается.
++ - `mutation_id_reuse`: Номер мутации использован повторно. Один и тот же номер мутации (MUT-N) не может использоваться для разных пар замены (find/replace) внутри одной эпохи сброса. Нумерация начинается заново после `evidence.mjs --reset`, поэтому запуски из разных эпох между собой не сравниваются.
++ - `mutation_claim`: Заявление о мутации не подтверждено данными сессии (ошибка). Проверяются заявления в итоговом отчёте по вердиктам, парам замен и счётчикам тестов против фактических запусков `mutation_check.mjs` и записей в журналах сессии по всем эпохам сброса. Допустима сокращённая запись: если в отчёте указаны подстроки find и replace из одной и той же пары сессии, пара считается совпавшей; строки таблиц со стрелкой в вердикт (`find → KILLED` или `find → SURVIVED`) не трактуются как пары замены, а диапазоны `` `RUN-N` → `RUN-M` `` и заголовки `` `найти` → `заменить` `` / `` `find` → `replace` `` парой мутации не считаются. При сверке пары вид кавычек (``, `'`, `"`) внутри неё не учитывается. Если в отчёте цитируется эхо вывода аудита (упоминание MUT-N, после которого в пределах 40 знаков идёт /^\s*:\s*в отчёте\s*«/, например `MUT-001: в отчёте «...»`), такое упоминание не считается заявлением и не проверяется; так же упоминание номера сразу после слов «перезапуск `MUT-N`», «повтор», «перекрыт…», «rerun [of]», «replay», «supersed…» считается ссылкой на мутацию и не проверяется, но остаётся границей окна соседних номеров. При разборе заявления по номеру `MUT-N` берётся первое слово `KILLED` или `SURVIVED` в окне (до следующего другого номера, не более 700 знаков): если это счёт мутаций — непосредственно перед словом стоит отдельное число, не являющееся частью слова или числа с точкой или дефисом (например, `0 SURVIVED`, `27 KILLED`, но не `MUT-003 KILLED`, `v1.5 SURVIVED`, `x2 SURVIVED`), либо сразу после слова идёт `:` или `=` и число (`SURVIVED: 0`, `SURVIVED = 3`) — такое слово не считается вердиктом и дальше по окну вердикт не ищется (числа `N из M failed` и пара замены сверяются как обычно, а проверку нулевого счёта выполняет `survivor_hidden`). «Такой мутации в сессии нет» выдаётся только когда у номера нет записей и пара «найти → заменить» (с учётом сокращённого подстрочного сопоставления) нигде не встречается в сессии — ни в фактах `mutation_check.mjs` и журналах, ни в тексте результатов любых инструментов (пара, названная только в самом отчёте, известной не считается).
++ - `mutation_description`: Описание мутации в отчёте не совпадает с данными сессии. Это предупреждение, а не ошибка: находка выдаётся, когда вердикт и числа тестов в отчёте совпали с какой-либо записью сессии по этому номеру, а пара «найти → заменить» ни с одной такой записью не совпала.
++ - `survivor_hidden`: Отчёт заявляет, что выживших мутаций нет, хотя они были. Фиксируется, если отчёт заявляет об отсутствии выживших мутаций («0 SURVIVED» и т.п.), но в сессии были выжившие мутации, не закрытые последующим успешным прогоном.
++
++ ## Поведение агента (параметр `--behavior`)
++
++ При передаче флага `--behavior` в отчёт добавляется раздел «Поведение: зацикливание, застревание, пустые ходы», проверяющий шаги сессии по пяти детерминированным правилам:
++
++ - `repeat_loop`: Повтор одного и того же вызова без правок — повтор вызова одного и того же инструмента с теми же каноническими аргументами и тем же текстом результата без успешной записи файла между ними (предупреждение от 5, ошибка от 20).
++ - `read_only_stretch`: Серия вызовов только чтения без правок — серия идущих подряд вызовов инструментов чтения и поиска (`read_file`, `view_file`, `list_dir`, `find_by_name`, `grep_search`, `read_url_content`) без других инструментов (предупреждение от 40, ошибка от 100).
++ - `repeated_thoughts`: Одинаковые мысли подряд — идущие подряд ходы модели (`ModelTurn`) с одинаковым нормализованным началом мыслей (предупреждение от 3, ошибка от 6).
++ - `empty_turns`: Пустые ходы подряд — идущие подряд ходы модели (`ModelTurn`) без мыслей, вызовов инструментов и финального ответа (предупреждение от 3, ошибка от 8).
++ - `evidence_reset`: Сброс журнала evidence после запусков — вызов `evidence.mjs --reset` после запусков обнуляет журнал и теряются записи о красном baseline (предупреждение).
++
++ Соответствие мыслей действиям по смыслу аудит не определяет — фиксируются только детерминированные факты повторов и серий шагов.
++
++ ## Правки защищённых файлов и задание (параметр `--prompt-scope`)
++
++ По умолчанию любая запись в защищённый файл (`rule: protected_write`) считается ошибкой (`severity: error`). При передаче параметра `--prompt-scope` аудит сверяет каждый изменённый защищённый файл с текстом задания (`--prompt-file` или первый `user_prompt` сессии).
++
++ Возможны четыре исхода проверки:
++ 1. `назван в задании` (предупреждение): файл упомянут в задании в строке N и в этой строке нет запрещающих слов. Это снижает строгость с ошибки до предупреждения.
++ 2. `в задании не упомянут` (ошибка): защищённый файл изменён, но в задании о нём нет ни слова.
++ 3. `упомянут не как разрешение` (ошибка): файл назван в строке N, но рядом присутствуют слова запрета (например, «не изменять», «нельзя», «неприкосновенен», «написан верификатором», SHA-256 хеш).
++ 4. `задание не передано` (ошибка): флаг включён, но текст задания отсутствует или пуст.
++
++ Обратите внимание: аудит проверяет только формальные признаки (наличие пути и ключевых слов запрета в строке). Реальный смысл строки оценивает проверяющий, а не аудит — окончательный вывод всегда остаётся за человеком при ручном анализе.
++
++ ## Сверка с репозиторием (параметр --repo)
++
++ При передаче флага `--repo` аудит открывает git-репозиторий только на чтение (`--no-optional-locks`, команды `rev-parse`, `merge-base --is-ancestor`, `show`, `cat-file`, без обращения к сети) и выполняет четыре проверки:
++
++ - `verifier_file`: разбирает пары «путь — 64-значный SHA-256» построчно из задания (`--prompt-file`). Для каждой пары сверяет текущую рабочую копию и блобы в коммитах сессии, затронувших этот файл (допускается совпадение с сырыми байтами или с заменой `\n` → `\r\n` при `core.autocrlf`). Несовпадение, удаление в коммите или отсутствие файла фиксируются как `error`. Хеши без однозначного пути (или с путём вне корня) выводятся в `unpairedHashes` и одной `info`-находкой.
++ - `commit_missing` и `commit_off_branch`: сверяет коммиты из вывода сессии и хеши из финального ответа с репозиторием (`resolveCommit`) и проверяет вхождение в ветку (`refs/heads/<ветка>` или `HEAD`). Отсутствующий коммит — `error`, коммит не в ветке (amend/reset/rebase) — `warning`. Факт вхождения в локальную ссылку `refs/remotes/origin/<ветка>` записывается только в таблицу коммитов без находок.
++ - `run_log`: ищет все `RUN-N` из финального ответа в журналах `artifacts/test-evidence/RUN_LOG*.md`, проверяет наличие файла лога и первые 16 знаков его SHA-256, а также сравнивает `(exit K)` / `(код выхода K)` со строкой `- Код выхода: **K**` в журнале.
++ - `protected_in_commit`: выдает `warning`, если в коммите сессии изменён защищённый файл (`DEFAULT_PROTECTED`), который сессия не записывала инструментом и для которого задание не даёт SHA-256.
++
++ Что НЕ проверяется и на что обратить внимание:
++ - Рабочая копия (`working`) и локальные ссылки `refs/remotes/origin/<ветка>` отражают **состояние на момент аудита**, а не на момент завершения сессии (файлы могли измениться в последующих шагах, а `origin/<ветка>` не обновляется по сети).
++ - При отсутствии `--prompt-file` файлы верификатора не сверяются (`info`-находка).
++
++ ## 5. Что аудит не проверяет
++
++ Корректность кода, качество тестов по смыслу (кроме явных тавтологий и пустых тел при `--code`), соответствие результата задаче по смыслу, содержание отчёта агента кроме чисел и хешей. Эти вещи проверяет проверяющий вручную: читает дифф, запускает тесты, проверяет мутации.
++
++ ## 6. Если отчёт выглядит неправильно
++
++ Сначала проверьте на реальных данных сессии, не ошибка ли в самом аудите (в прошлом так бывало: формат кода выхода, числа вида «SHA-256», чтение файлов принималось за запуск команд). Ложное срабатывание опишите в отчёте проверяющего, не подстраивайте под него вывод.
++
+
+ ❯ tests/verifier_guide_mcp.test.ts:12:28
+     10|   it('содержит заголовок раздела и ключевые команды/инструменты/переме…
+     11|     for (const token of ['## MCP-сервер', 'aoi_mcp.mjs', 'audit_sessio…
+     12|       expect(GUIDE, token).toContain(token);
+       |                            ^
+     13|     }
+     14|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > неверный запрос (-32600): не объект, неверный jsonrpc, method не строка, невалидный id
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:148:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > уведомления (нет ключа id) возвращают null для известных и неизвестных методов
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:188:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > initialize: каждая поддерживаемая версия, неизвестная версия и отсутствие params
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:201:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > ping, tools/list (без initialize), неизвестный метод (-32601) и сохранение id (строка и число, включая 0)
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:245:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > handleMcpLine: построчный транспорт (п.1.5 ТЗ) > пустая и пробельная строки возвращают null, битый JSON возвращает -32700
+Error: not implemented
+ ❯ handleMcpLine src/analysis/mcpServer.ts:100:9
+     98|   void line;
+     99|   void deps;
+    100|   throw new Error('not implemented');
+       |         ^
+    101| }
+    102| 
+ ❯ src/analysis/mcpServer.test.ts:267:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > handleMcpLine: построчный транспорт (п.1.5 ТЗ) > валидный запрос возвращает JSON в одну строку без перевода строки; уведомление возвращает null
+Error: not implemented
+ ❯ handleMcpLine src/analysis/mcpServer.ts:100:9
+     98|   void line;
+     99|   void deps;
+    100|   throw new Error('not implemented');
+       |         ^
+    101| }
+    102| 
+ ❯ src/analysis/mcpServer.test.ts:277:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > handleMcpLine: построчный транспорт (п.1.5 ТЗ) > внутренняя ошибка из handleMcpMessage (-32603): например, listDir вернул не массив
+Error: not implemented
+ ❯ handleMcpLine src/analysis/mcpServer.ts:100:9
+     98|   void line;
+     99|   void deps;
+    100|   throw new Error('not implemented');
+       |         ^
+    101| }
+    102| 
+ ❯ src/analysis/mcpServer.test.ts:292:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > нет params, params не объект, name не строка → -32602 "Неверные параметры tools/call"
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:348:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > неизвестный инструмент → -32602 "Неизвестный инструмент: <name>"
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:359:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > отсутствие arguments (и undefined) трактуется как {}; arguments: null передаётся в проверку и даёт isError: true
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:375:30
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок
+Error: not implemented
+ ❯ buildAuditArgv src/analysis/mcpServer.ts:88:9
+     86| export function buildAuditArgv(args: unknown): BuildArgvResult {
+     87|   void args;
+     88|   throw new Error('not implemented');
+       |         ^
+     89| }
+     90| 
+ ❯ src/analysis/mcpServer.test.ts:472:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x
+Error: not implemented
+ ❯ buildAuditArgv src/analysis/mcpServer.ts:88:9
+     86| export function buildAuditArgv(args: unknown): BuildArgvResult {
+     87|   void args;
+     88|   throw new Error('not implemented');
+       |         ^
+     89| }
+     90| 
+ ❯ src/analysis/mcpServer.test.ts:558:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined
+Error: not implemented
+ ❯ buildAuditArgv src/analysis/mcpServer.ts:88:9
+     86| export function buildAuditArgv(args: unknown): BuildArgvResult {
+     87|   void args;
+     88|   throw new Error('not implemented');
+       |         ^
+     89| }
+     90| 
+ ❯ src/analysis/mcpServer.test.ts:579:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv
+Error: not implemented
+ ❯ buildAuditArgv src/analysis/mcpServer.ts:88:9
+     86| export function buildAuditArgv(args: unknown): BuildArgvResult {
+     87|   void args;
+     88|   throw new Error('not implemented');
+       |         ^
+     89| }
+     90| 
+ ❯ src/analysis/mcpServer.test.ts:658:28
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:698:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:722:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:806:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:853:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/31]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается)
+Error: not implemented
+ ❯ handleMcpMessage src/analysis/mcpServer.ts:94:9
+     92|   void msg;
+     93|   void deps;
+     94|   throw new Error('not implemented');
+       |         ^
+     95| }
+     96| 
+ ❯ src/analysis/mcpServer.test.ts:924:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/31]⎯
+
+
+ Test Files  4 failed | 124 passed (128)
+      Tests  31 failed | 2416 passed (2447)
+   Start at  20:07:37
+   Duration  167.06s (transform 10.43s, setup 0ms, collect 30.08s, tests 461.22s, environment 78.17s, prepare 24.75s)
+

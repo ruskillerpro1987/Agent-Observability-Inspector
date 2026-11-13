@@ -1,0 +1,23 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts tests/aoi_mcp_cli.test.ts tests/verifier_guide_mcp.test.ts tests/aoi_mcp_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 4ms
+ ✓ src/analysis/mcpServer.test.ts (21 tests) 25ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 1399ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  407ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  333ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  322ms
+ ✓ tests/aoi_mcp_cli.test.ts (5 tests) 1682ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  426ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  636ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  317ms
+
+ Test Files  4 passed (4)
+      Tests  33 passed (33)
+   Start at  20:11:37
+   Duration  2.24s (transform 178ms, setup 0ms, collect 383ms, tests 3.11s, environment 1ms, prepare 618ms)
+

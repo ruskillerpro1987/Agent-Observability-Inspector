@@ -1,0 +1,17 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/aoi_mcp_cli.test.ts tests/aoi_mcp_extra.test.ts tests/aoi_mcp_extra2.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 5ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 997ms
+ ✓ tests/aoi_mcp_cli.test.ts (5 tests) 1198ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  468ms
+
+ Test Files  3 passed (3)
+      Tests  12 passed (12)
+   Start at  22:32:58
+   Duration  1.63s (transform 120ms, setup 0ms, collect 201ms, tests 2.20s, environment 1ms, prepare 345ms)
+
