@@ -8,7 +8,8 @@
     "build": "tsc && vite build",
     "test": "node scripts/require_evidence.mjs && vitest",
     "typecheck": "tsc --noEmit",
-    "aoi:audit": "node scripts/aoi_audit.mjs"
+    "aoi:audit": "node scripts/aoi_audit.mjs",
+    "aoi:mcp": "node scripts/aoi_mcp.mjs"
   },
   "dependencies": {
     "@tanstack/react-virtual": "^3.14.23",

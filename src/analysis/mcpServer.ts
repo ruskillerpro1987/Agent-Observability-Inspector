@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 export const MCP_SERVER_NAME = 'aoi';
 
 export const MCP_PROTOCOL_VERSIONS = [
@@ -83,19 +82,379 @@ export interface McpDeps {
 
 export type BuildArgvResult = { ok: true; argv: string[] } | { ok: false; message: string };
 
+type JsonRpcId = string | number;
+
+interface TextContent {
+  type: 'text';
+  text: string;
+}
+
+const DEFAULT_PROTOCOL_VERSION = '2025-11-25';
+const DEFAULT_SESSIONS_LIMIT = 50;
+const MAX_SESSIONS_LIMIT = 1000;
+
+const AUDIT_SCHEMA_KEYS = new Set<string>([
+  'path',
+  'steps_json',
+  'format',
+  'root',
+  'allow_push',
+  'allow_agent_home',
+  'process',
+  'code',
+  'behavior',
+  'integrity',
+  'prompt_scope',
+  'repo',
+  'telemetry',
+  'allow_outside',
+  'require',
+  'require_file',
+  'prompt_file',
+]);
+
+const AUDIT_BOOLEAN_KEYS = [
+  'allow_push',
+  'allow_agent_home',
+  'process',
+  'code',
+  'behavior',
+  'integrity',
+  'prompt_scope',
+  'repo',
+  'telemetry',
+] as const;
+
+const AUDIT_TRUE_FLAGS: ReadonlyArray<readonly [key: string, flag: string]> = [
+  ['code', '--code'],
+  ['behavior', '--behavior'],
+  ['integrity', '--integrity'],
+  ['prompt_scope', '--prompt-scope'],
+  ['repo', '--repo'],
+  ['telemetry', '--telemetry'],
+];
+
+const EXIT_STATUS_LABELS: Readonly<Record<number, string>> = {
+  0: 'Код выхода: 0 — чисто',
+  1: 'Код выхода: 1 — есть предупреждения',
+  2: 'Код выхода: 2 — есть нарушения',
+};
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function isValidId(value: unknown): value is JsonRpcId {
+  return typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value));
+}
+
+function extractValidId(msg: unknown): JsonRpcId | null {
+  if (!isPlainObject(msg) || !Object.prototype.hasOwnProperty.call(msg, 'id')) {
+    return null;
+  }
+  return isValidId(msg.id) ? msg.id : null;
+}
+
+function rpcResult(id: JsonRpcId, result: unknown): object {
+  return { jsonrpc: '2.0', id, result };
+}
+
+function rpcError(id: JsonRpcId | null, code: number, message: string): object {
+  return { jsonrpc: '2.0', id, error: { code, message } };
+}
+
+function toolResult(id: JsonRpcId, content: TextContent[], isError: boolean): object {
+  return rpcResult(id, { content, isError });
+}
+
+function toolError(id: JsonRpcId, message: string): object {
+  return toolResult(id, [{ type: 'text', text: message }], true);
+}
+
+function isNonEmptyString(value: unknown): value is string {
+  return typeof value === 'string' && value.trim() !== '';
+}
+
+function isNonEmptyStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => isNonEmptyString(item));
+}
+
+/** Валидирует аргументы `audit_session` и собирает argv для `scripts/aoi_audit.mjs`. */
 export function buildAuditArgv(args: unknown): BuildArgvResult {
-  void args;
-  throw new Error('not implemented');
+  if (!isPlainObject(args)) {
+    return { ok: false, message: 'Аргументы должны быть объектом' };
+  }
+
+  for (const key of Object.keys(args)) {
+    if (!AUDIT_SCHEMA_KEYS.has(key)) {
+      return { ok: false, message: `Неизвестный параметр: ${key}` };
+    }
+  }
+
+  const rawPath = args.path;
+  if (!isNonEmptyString(rawPath)) {
+    return { ok: false, message: 'Параметр path обязателен (непустая строка)' };
+  }
+  if (rawPath.startsWith('-')) {
+    return { ok: false, message: 'Параметр path не может начинаться с «-»' };
+  }
+
+  if (args.steps_json !== undefined && typeof args.steps_json !== 'boolean') {
+    return { ok: false, message: 'Параметр steps_json должен быть true или false' };
+  }
+
+  if (args.format !== undefined && args.format !== 'md' && args.format !== 'json') {
+    return { ok: false, message: 'Параметр format должен быть md или json' };
+  }
+
+  if (args.root !== undefined && !isNonEmptyString(args.root)) {
+    return { ok: false, message: 'Параметр root должен быть непустой строкой' };
+  }
+
+  for (const key of AUDIT_BOOLEAN_KEYS) {
+    const val = args[key];
+    if (val !== undefined && typeof val !== 'boolean') {
+      return { ok: false, message: `Параметр ${key} должен быть true или false` };
+    }
+  }
+
+  for (const key of ['allow_outside', 'require'] as const) {
+    const val = args[key];
+    if (val !== undefined && !isNonEmptyStringArray(val)) {
+      return { ok: false, message: `Параметр ${key} должен быть списком непустых строк` };
+    }
+  }
+
+  for (const key of ['require_file', 'prompt_file'] as const) {
+    const val = args[key];
+    if (val !== undefined && !isNonEmptyString(val)) {
+      return { ok: false, message: `Параметр ${key} должен быть непустой строкой` };
+    }
+  }
+
+  const argv: string[] = [
+    args.steps_json === true ? `--steps-json=${rawPath}` : rawPath,
+    `--format=${typeof args.format === 'string' ? args.format : 'md'}`,
+  ];
+
+  if (typeof args.root === 'string') {
+    argv.push(`--root=${args.root}`);
+  }
+  if (args.allow_push === true) {
+    argv.push('--allow-push');
+  }
+  if (args.allow_agent_home === true) {
+    argv.push('--allow-agent-home');
+  }
+  if (args.process === false) {
+    argv.push('--no-process');
+  }
+
+  for (const [key, flag] of AUDIT_TRUE_FLAGS) {
+    if (args[key] === true) {
+      argv.push(flag);
+    }
+  }
+
+  if (Array.isArray(args.allow_outside)) {
+    for (const val of args.allow_outside) {
+      argv.push(`--allow-outside=${val}`);
+    }
+  }
+  if (Array.isArray(args.require)) {
+    for (const val of args.require) {
+      argv.push(`--require=${val}`);
+    }
+  }
+  if (typeof args.require_file === 'string') {
+    argv.push(`--require-file=${args.require_file}`);
+  }
+  if (typeof args.prompt_file === 'string') {
+    argv.push(`--prompt-file=${args.prompt_file}`);
+  }
+
+  return { ok: true, argv };
 }
 
+async function callAuditSession(id: JsonRpcId, toolArgs: unknown, deps: McpDeps): Promise<object> {
+  const built = buildAuditArgv(toolArgs);
+  if (!built.ok) {
+    return toolError(id, built.message);
+  }
+
+  let run: AuditRunResult;
+  try {
+    run = await deps.runAudit(built.argv);
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    return toolError(id, `Ошибка запуска аудита: ${message}`);
+  }
+
+  const statusText = run.exitCode !== null ? EXIT_STATUS_LABELS[run.exitCode] : undefined;
+  if (statusText !== undefined) {
+    const content: TextContent[] = [
+      { type: 'text', text: run.stdout },
+      { type: 'text', text: statusText },
+    ];
+    const errTrim = run.stderr.trim();
+    if (errTrim !== '') {
+      content.push({ type: 'text', text: errTrim });
+    }
+    return toolResult(id, content, false);
+  }
+
+  const codeLabel = run.exitCode === null ? 'нет' : String(run.exitCode);
+  const errTrim = run.stderr.trim();
+  const message =
+    errTrim !== ''
+      ? `Ошибка аудита (код выхода ${codeLabel}): ${errTrim}`
+      : `Ошибка аудита (код выхода ${codeLabel})`;
+  return toolError(id, message);
+}
+
+async function callListSessions(id: JsonRpcId, toolArgs: unknown, deps: McpDeps): Promise<object> {
+  if (!isPlainObject(toolArgs)) {
+    return toolError(id, 'Аргументы должны быть объектом');
+  }
+
+  for (const key of Object.keys(toolArgs)) {
+    if (key !== 'dir' && key !== 'limit') {
+      return toolError(id, `Неизвестный параметр: ${key}`);
+    }
+  }
+
+  if (toolArgs.dir !== undefined && !isNonEmptyString(toolArgs.dir)) {
+    return toolError(id, 'Параметр dir должен быть непустой строкой');
+  }
+
+  if (
+    toolArgs.limit !== undefined &&
+    (typeof toolArgs.limit !== 'number' ||
+      !Number.isInteger(toolArgs.limit) ||
+      toolArgs.limit < 1 ||
+      toolArgs.limit > MAX_SESSIONS_LIMIT)
+  ) {
+    return toolError(id, 'Параметр limit должен быть целым числом от 1 до 1000');
+  }
+
+  const dir = typeof toolArgs.dir === 'string' ? toolArgs.dir : deps.defaultSessionsDir;
+  const limit = typeof toolArgs.limit === 'number' ? toolArgs.limit : DEFAULT_SESSIONS_LIMIT;
+
+  let entries: DirEntry[];
+  try {
+    entries = await deps.listDir(dir);
+  } catch (e) {
+    const message = e instanceof Error ? e.message : String(e);
+    return toolError(id, `Не удалось прочитать папку «${dir}»: ${message}`);
+  }
+
+  const dbFiles = entries.filter((entry) => entry.isFile === true && entry.name.endsWith('.db'));
+  dbFiles.sort((a, b) => {
+    if (b.modifiedMs !== a.modifiedMs) {
+      return b.modifiedMs - a.modifiedMs;
+    }
+    return a.name < b.name ? -1 : a.name > b.name ? 1 : 0;
+  });
+
+  const payload = {
+    dir,
+    total: dbFiles.length,
+    sessions: dbFiles.slice(0, limit).map((entry) => ({
+      id: entry.name.slice(0, -3),
+      path: entry.path,
+      sizeBytes: entry.sizeBytes,
+      modified: new Date(entry.modifiedMs).toISOString(),
+    })),
+  };
+
+  return toolResult(id, [{ type: 'text', text: JSON.stringify(payload, null, 2) }], false);
+}
+
+/** Обрабатывает разобранное JSON-RPC 2.0 сообщение MCP-сервера. */
 export async function handleMcpMessage(msg: unknown, deps: McpDeps): Promise<object | null> {
-  void msg;
-  void deps;
-  throw new Error('not implemented');
+  if (!isPlainObject(msg)) {
+    return rpcError(null, -32600, 'Неверный запрос');
+  }
+
+  const hasId = Object.prototype.hasOwnProperty.call(msg, 'id');
+  const validId = extractValidId(msg);
+
+  if (msg.jsonrpc !== '2.0' || typeof msg.method !== 'string' || (hasId && !isValidId(msg.id))) {
+    return rpcError(validId, -32600, 'Неверный запрос');
+  }
+
+  if (!hasId) {
+    return null;
+  }
+
+  const id = msg.id as JsonRpcId;
+
+  switch (msg.method) {
+    case 'initialize': {
+      let protocolVersion = DEFAULT_PROTOCOL_VERSION;
+      if (isPlainObject(msg.params) && typeof msg.params.protocolVersion === 'string') {
+        if ((MCP_PROTOCOL_VERSIONS as readonly string[]).includes(msg.params.protocolVersion)) {
+          protocolVersion = msg.params.protocolVersion;
+        }
+      }
+      return rpcResult(id, {
+        protocolVersion,
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: { name: MCP_SERVER_NAME, version: deps.version },
+      });
+    }
+
+    case 'ping':
+      return rpcResult(id, {});
+
+    case 'tools/list':
+      return rpcResult(id, { tools: MCP_TOOLS });
+
+    case 'tools/call': {
+      if (!isPlainObject(msg.params) || typeof msg.params.name !== 'string') {
+        return rpcError(id, -32602, 'Неверные параметры tools/call');
+      }
+
+      const toolName = msg.params.name;
+      const toolArgs =
+        !Object.prototype.hasOwnProperty.call(msg.params, 'arguments') ||
+        msg.params.arguments === undefined
+          ? {}
+          : msg.params.arguments;
+
+      if (toolName === 'audit_session') {
+        return callAuditSession(id, toolArgs, deps);
+      }
+      if (toolName === 'list_sessions') {
+        return callListSessions(id, toolArgs, deps);
+      }
+      return rpcError(id, -32602, `Неизвестный инструмент: ${toolName}`);
+    }
+
+    default:
+      return rpcError(id, -32601, `Метод не найден: ${msg.method}`);
+  }
 }
 
+/** Разбирает одну входную строку NDJSON и возвращает строку ответа или null для уведомлений/пустых строк. */
 export async function handleMcpLine(line: string, deps: McpDeps): Promise<string | null> {
-  void line;
-  void deps;
-  throw new Error('not implemented');
+  if (line.trim() === '') {
+    return null;
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(line);
+  } catch {
+    return '{"jsonrpc":"2.0","id":null,"error":{"code":-32700,"message":"Ошибка разбора JSON"}}';
+  }
+
+  try {
+    const response = await handleMcpMessage(parsed, deps);
+    return response === null ? null : JSON.stringify(response);
+  } catch (e) {
+    const id = extractValidId(parsed);
+    const message = e instanceof Error ? e.message : String(e);
+    return JSON.stringify(rpcError(id, -32603, `Внутренняя ошибка: ${message}`));
+  }
 }
