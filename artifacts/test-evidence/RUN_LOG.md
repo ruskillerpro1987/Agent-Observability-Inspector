@@ -1722,3 +1722,31 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-4258 — step 6.1 verify
+- Время: 2026-11-13T17:58:40.215Z · длительность 1.0s
+- HEAD: `e6707ca` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2001979`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4258.log` (sha256 de1364133ec0cedf)
+
+```text
+Задача 2001979..e6707ca · последний коммит с кодом 8740b83
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-4205 на de04334: exit 1, 2342 passed, 71 failed
+✔ Зелёный гейт [UNIT]: RUN-4211 на 8740b83: 2413 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4209 на 8740b83: exit 0
+✔ Обязательная команда «npm run build»: RUN-4210 на 8740b83: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4256 на 8740b83: 2413 passed, 0 failed
+✔ Мутации [src/analysis/auditCli.ts]: MUT-009, MUT-010, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на 8740b83: MUT-009, MUT-010, MUT-013, MUT-014)
+✔ Мутации [src/analysis/auditExport.ts]: MUT-006, MUT-007, MUT-008, MUT-012 (4/4 разных KILLED на текущей версии, на 8740b83: MUT-006, MUT-007, MUT-008, MUT-012)
+✘ Мутации [src/analysis/secretMask.ts]: MUT-004 SURVIVED на 8740b83 — тесты не ловят изменение
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-004 — причина «нет KILLED перезапуска»
+✔ Целостность runs/*.log: проверено записей: 53
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK NOT DONE (2)
+```
+
