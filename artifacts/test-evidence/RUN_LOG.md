@@ -2204,3 +2204,31 @@ AssertionError: expected '# Аудит сессии —\n\nВердикт: **Ч�
 - Прогоны: baseline RUN-4270 (exit 0) · mutant RUN-4271 (exit 1) · restored RUN-4272 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 4 из 5 failed)**
 
+### RUN-4273 — step 6.1 verify
+- Время: 2026-11-13T18:18:11.043Z · длительность 1.3s
+- HEAD: `fac8107` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2001979`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4273.log` (sha256 5c3042a111a651f3)
+
+```text
+Задача 2001979..fac8107 · последний коммит с кодом de6481f
+✔ Роли (check_roles): ROLES OK, 8 коммитов
+✔ Красный гейт [UNIT]: RUN-4205 на de04334: exit 1, 2342 passed, 71 failed
+✔ Зелёный гейт [UNIT]: RUN-4261 на de6481f: 2414 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4259 на de6481f: exit 0
+✔ Обязательная команда «npm run build»: RUN-4260 на de6481f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4262 на de6481f: 2414 passed, 0 failed
+✔ Мутации [src/analysis/auditCli.ts]: MUT-009, MUT-010, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на de6481f: MUT-017)
+✔ Мутации [src/analysis/auditExport.ts]: MUT-006, MUT-007, MUT-008, MUT-012 (4/4 разных KILLED на текущей версии, на de6481f: MUT-016)
+✔ Мутации [src/analysis/secretMask.ts]: MUT-001, MUT-002, MUT-003, MUT-005, MUT-011, MUT-015 (6/4 разных KILLED на текущей версии, на de6481f: MUT-015)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на de6481f или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 68
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
