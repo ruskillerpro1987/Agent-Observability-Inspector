@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/secretMask.test.ts (57 tests) 12ms
+
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:51:49
+   Duration  634ms (transform 89ms, setup 0ms, collect 91ms, tests 12ms, environment 0ms, prepare 229ms)
+

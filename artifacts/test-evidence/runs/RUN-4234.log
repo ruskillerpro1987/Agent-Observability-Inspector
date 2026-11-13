@@ -1,0 +1,170 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/auditExport.test.ts (38 tests) 57ms
+ ❯ src/analysis/auditExportMask.test.ts (7 tests | 3 failed) 118ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны 22ms
+     → expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'tok1tok1tok1tok1'
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты 3ms
+     → expected 'curl -H "Authorization: Bearer tok1to…' to be 'curl -H "Authorization: Bearer [скрыт…' // Object.is equality
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > граница обрезки: вывод команды 1990 символов + секрет из 40 символов → нет первых 10 символов секрета и outputTruncated: false 10ms
+     → expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'ghp_A1A1A1'
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > хвост Markdown — точный текст из п.2 в обоих режимах 1ms
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > meta (workspaceRoot, sessionId) не маскируется; переданный packet после вызова не меняется 1ms
+   ✓ auditExport: настоящие данные — нет ложных срабатываний > real_steps_7363ff4a.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 43ms
+   ✓ auditExport: настоящие данные — нет ложных срабатываний > repo317_steps_404239c0.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'tok1tok1tok1tok1'
+
+- Expected
++ Received
+
+- tok1tok1tok1tok1
++ {
++   "schema": "aoi.audit.v1",
++   "sessionId": "s-mask",
++   "workspaceRoot": "f:\\AI\\Antigravity",
++   "verdict": "warnings",
++   "counts": {
++     "errors": 0,
++     "warnings": 1
++   },
++   "prompt": "Проверь токен [скрыто]",
++   "finalResponse": "Готово, использован [скрыто]",
++   "violations": [
++     {
++       "id": "v1",
++       "rule": "push",
++       "severity": "warning",
++       "stepIdx": 1,
++       "callId": "c1",
++       "title": "git push",
++       "detail": "git push https://bob:[скрыто]@host/repo.git"
++     }
++   ],
++   "claims": [],
++   "required": [],
++   "findings": [],
++   "filesRead": [],
++   "filesWritten": [],
++   "outside": [],
++   "commands": [
++     {
++       "stepIdx": 1,
++       "callId": "c1",
++       "commandLine": "curl -H \"Authorization: Bearer tok1tok1tok1tok1\" https://example.com",
++       "cwd": "f:\\AI\\Antigravity",
++       "exitCode": 0,
++       "status": 3,
++       "output": "GOOGLE_KEY=AIzaA1_b-A1_b-A1_b-A1_b-A1_b-A1_b-A1_b-",
++       "outputTruncated": false
++     }
++   ],
++   "testRuns": [],
++   "commits": [],
++   "secretsMasked": 5
++ }
+
+ ❯ src/analysis/auditExportMask.test.ts:87:30
+     85| 
+     86|     for (const secret of [SEC_PROMPT, SEC_FINAL, 'tok1'.repeat(4), SEC…
+     87|       expect(jsonMasked).not.toContain(secret);
+       |                              ^
+     88|     }
+     89| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты
+AssertionError: expected 'curl -H "Authorization: Bearer tok1to…' to be 'curl -H "Authorization: Bearer [скрыт…' // Object.is equality
+
+Expected: "curl -H "Authorization: Bearer [скрыто]" https://example.com"
+Received: "curl -H "Authorization: Bearer tok1tok1tok1tok1" https://example.com"
+
+ ❯ src/analysis/auditExportMask.test.ts:116:44
+    114|     expect(parsed.finalResponse).toBe(`Готово, использован ${SECRET_MA…
+    115|     expect(parsed.violations[0].detail).toBe(`git push https://bob:${S…
+    116|     expect(parsed.commands[0].commandLine).toBe(
+       |                                            ^
+    117|       `curl -H "Authorization: Bearer ${SECRET_MARK}" https://example.…
+    118|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > граница обрезки: вывод команды 1990 символов + секрет из 40 символов → нет первых 10 символов секрета и outputTruncated: false
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'ghp_A1A1A1'
+
+- Expected
++ Received
+
+- ghp_A1A1A1
++ {
++   "schema": "aoi.audit.v1",
++   "sessionId": null,
++   "workspaceRoot": "f:\\AI\\Antigravity",
++   "verdict": "warnings",
++   "counts": {
++     "errors": 0,
++     "warnings": 1
++   },
++   "prompt": null,
++   "finalResponse": null,
++   "violations": [],
++   "claims": [],
++   "required": [],
++   "findings": [
++     {
++       "id": "no_final_response-2-0",
++       "kind": "no_final_response",
++       "severity": "warning",
++       "stepIdx": 2,
++       "stepIdxs": [
++         2
++       ],
++       "title": "Нет финального ответа",
++       "detail": "Последний шаг: 2"
++     }
++   ],
++   "filesRead": [],
++   "filesWritten": [],
++   "outside": [],
++   "commands": [
++     {
++       "stepIdx": 1,
++       "callId": "c1",
++       "commandLine": "x",
++       "cwd": null,
++       "exitCode": 0,
++       "status": 3,
++       "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ghp_A1A1A1…",
++       "outputTruncated": true
++     }
++   ],
++   "testRuns": [],
++   "commits": [],
++   "secretsMasked": 1
++ }
+
+ ❯ src/analysis/auditExportMask.test.ts:177:22
+    175| 
+    176|     const json = auditToJson(packet, { workspaceRoot: ROOT });
+    177|     expect(json).not.toContain(secret40.slice(0, 10));
+       |                      ^
+    178| 
+    179|     const parsed = JSON.parse(json) as {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 42 passed (45)
+   Start at  18:51:17
+   Duration  1.03s (transform 320ms, setup 0ms, collect 756ms, tests 175ms, environment 0ms, prepare 348ms)
+

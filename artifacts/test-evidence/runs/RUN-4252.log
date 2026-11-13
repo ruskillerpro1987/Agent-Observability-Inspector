@@ -1,0 +1,42 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/secret_mask_cli.test.ts (5 tests | 1 failed) 730ms
+   × CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > parseCliArgs: --no-mask → noMask: true; без флага ключа нет; --no-mask=1 → точная ошибка 8ms
+     → expected true to be false // Object.is equality
+   ✓ CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > USAGE: строка --no-mask идёт сразу после --telemetry и совпадает посимвольно 0ms
+   ✓ CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli на шагах с секретом в команде: без флага скрыт, с --no-mask виден и secretsMasked: null 13ms
+   ✓ CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli с --telemetry: секрет в error вызова модели скрыт в JSON и Markdown, но не входит в secretsMasked; исходная телеметрия не мутирует 2ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  704ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/secret_mask_cli.test.ts > CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > parseCliArgs: --no-mask → noMask: true; без флага ключа нет; --no-mask=1 → точная ошибка
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/secret_mask_cli.test.ts:145:37
+    143| 
+    144|     const withoutFlag = okArgs(['s.db']) as CliArgs & { noMask?: boole…
+    145|     expect('noMask' in withoutFlag).toBe(false);
+       |                                     ^
+    146|     expect(withoutFlag.noMask).toBeUndefined();
+    147| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  18:52:14
+   Duration  1.54s (transform 223ms, setup 0ms, collect 321ms, tests 730ms, environment 0ms, prepare 155ms)
+

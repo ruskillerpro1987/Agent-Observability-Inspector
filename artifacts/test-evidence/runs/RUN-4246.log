@@ -1,0 +1,88 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/auditExport.test.ts (38 tests) 39ms
+ ❯ src/analysis/auditExportMask.test.ts (7 tests | 1 failed) 72ms
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны 6ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты 11ms
+     → expected '# Аудит сессии s-fields\n\nВердикт: *…' to contain '> Проверь токен [скрыто]'
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > граница обрезки: вывод команды 1990 символов + секрет из 40 символов → нет первых 10 символов секрета и outputTruncated: false 3ms
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > хвост Markdown — точный текст из п.2 в обоих режимах 0ms
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > meta (workspaceRoot, sessionId) не маскируется; переданный packet после вызова не меняется 1ms
+   ✓ auditExport: настоящие данные — нет ложных срабатываний > real_steps_7363ff4a.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 24ms
+   ✓ auditExport: настоящие данные — нет ложных срабатываний > repo317_steps_404239c0.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты
+AssertionError: expected '# Аудит сессии s-fields\n\nВердикт: *…' to contain '> Проверь токен [скрыто]'
+
+- Expected
++ Received
+
+- > Проверь токен [скрыто]
++ # Аудит сессии s-fields
++
++ Вердикт: **Предупреждения** (ошибок: 0, предупреждений: 1)
++ Корень проекта: `f:\AI\Antigravity`
++
++ ## Задание
++ > Проверь токен ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1
++
++ ## Нарушения (1)
++ - [предупреждение] шаг 1 · git push — git push https://bob:[скрыто]@host/repo.git
++
++ ## Сверка с отчётом агента (0)
++ — нет —
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Проблемы выполнения (0)
++ — нет —
++
++ ## Вне проекта (0)
++ — нет —
++
++ ## Файлы: прочитано (0)
++ — нет —
++
++ ## Файлы: записано (0)
++ — нет —
++
++ ## Команды (1)
++ - шаг 1 · `curl -H "Authorization: Bearer [скрыто]" https://example.com` → код 0
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Готово, использован [скрыто]
++
++ ## Маскировка секретов
++ Скрыто фрагментов: 5
++
+
+ ❯ src/analysis/auditExportMask.test.ts:122:16
+    120| 
+    121|     const md = auditToMarkdown(packet, meta);
+    122|     expect(md).toContain(`> Проверь токен ${SECRET_MARK}`);
+       |                ^
+    123|     expect(md).toContain(`> Готово, использован ${SECRET_MARK}`);
+    124|     expect(md).toContain(`- [предупреждение] шаг 1 · git push — git pu…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 44 passed (45)
+   Start at  18:51:57
+   Duration  831ms (transform 261ms, setup 0ms, collect 644ms, tests 111ms, environment 0ms, prepare 301ms)
+

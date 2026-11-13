@@ -1,1357 +1,1698 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-13T12:47:10.583Z, HEAD `514b89f`
+> Сессия начата 2026-11-13T17:40:58.319Z, HEAD `2001979`
 
-### RUN-4159 — step-5.2b red
-- Время: 2026-11-13T12:47:36.126Z · длительность 116.4s
-- HEAD: `27dcf80` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-4205 — step 6.1 red
+- Время: 2026-11-13T17:41:16.302Z · длительность 144.8s
+- HEAD: `de04334` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4159.log` (sha256 da987c38aa92a388)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4205.log` (sha256 1a95c3d0d80c6a79)
 
 ```text
-   × TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок 21ms
-   × TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него 1ms
-   × TelemetryHeader > T3 (п.2 C–H): точный вывод строк на expected-данных фикстуры telemetry_rows.json 2ms
-   × TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе) 2ms
-   × TelemetryHeader > T5 (п.2 E): берёт последний вызов с не-null context; если у всех context: null — строки нет 2ms
-   × TelemetryHeader > T6 (п.2 F): причины сжатия (1, 2, иное), порядок событий и «Сжатий контекста не было» 1ms
-   × TelemetryHeader > T7 (п.2 G): все строки таблицы termination_reason (1, 2, 3, 6, 11, иное), пропуск 4 и execution_error 1ms
-   × TelemetryHeader > T8 (п.2 H): ошибки модели (игнор пустых/null) и role="alert" только при undecoded.length > 0 1ms
-   × TelemetryHeader > T9 (п.2 Кнопки шагов): нажатие вызывает onJumpToStep(idx), отсутствующий шаг — disabled, title «шага нет в сессии» 1ms
-   × TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json 1ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида 264ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P2: при отсутствии details.telemetry показывается «Нет данных телеметрии» 39ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе 73ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled 40ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P5: настоящие данные fixture_db_7363ff4a в SessionPane показывают точные итоги, модель, «Сжатий контекста не было» и 2 запуска без строк запусков 48ms
-   × SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах 30ms
-   × formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений 6ms
-   × formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений 1ms
-   × Доп. тесты верификатора: формат чисел 5.2-B > X2: старшая группа из 2 цифр, разделитель U+00A0 5ms
-AssertionError: expected [ Array(4) ] to deeply equal [ 'H2', 'DL', 'SECTION', …(1) ]
- Test Files  5 failed | 114 passed (119)
-      Tests  19 failed | 2324 passed (2343)
+   × secretMask: SECRET_MARK и базовые правила R1–R3 > R1: закрытый ключ с BEGIN и END заменяется целиком; ближайший END ограничивает блок 7ms
+   × secretMask: SECRET_MARK и базовые правила R1–R3 > R1: закрытый ключ без строки END скрывается до конца текста 1ms
+   × secretMask: SECRET_MARK и базовые правила R1–R3 > R2: пароль в URL скрывается, схема, логин и хост остаются 0ms
+   × secretMask: SECRET_MARK и базовые правила R1–R3 > R3: Bearer и bearer с токеном 8+ скрывают только токен; 7 символов и без границы слева — не скрываются 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (GitHub ghp_) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (GitHub gho_) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (GitHub ghu_) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (GitHub ghs_) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (GitHub ghr_) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (GitHub fine-grained) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (OpenAI / Anthropic) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (Google API) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (AWS) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (Slack xoxa-) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (Slack xoxb-) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (Slack xoxp-) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (Slack xoxr-) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (Slack xoxs-) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (JWT) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (Google OAuth) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 положительный пример (npm) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (GitHub длина - 1 (29)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (GitHub без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (GitHub fine-grained длина - 1 (19)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (GitHub fine-grained без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (OpenAI sk- длина - 1 (19)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (OpenAI sk- без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (OpenAI sk- без цифры) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (Google API длина - 1 (34)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (Google API без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (AWS длина - 1 (15)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (AWS без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (Slack длина - 1 (9)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (Slack без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (JWT часть 1 длина - 1 (7)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (JWT часть 2 длина - 1 (7)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (JWT часть 3 длина - 1 (7)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (JWT без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (Google OAuth длина - 1 (19)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (Google OAuth без границы слева) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (npm длина - 1 (35)) 0ms
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (npm без границы слева) 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > R5: три вида значения (двойные кавычки, одинарные, без кавычек с цифрой) 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > R5: прочие суффиксы имён и составное имя с точкой/дефисом 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > R5: значение из 7 символов не скрывается ни в одном виде 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > R5: значение без кавычек и без цифры не скрывается; max_tokens / TOKEN_LIMIT / tokens не срабатывают 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: нет ложного совпадения для «const name = eqIdx === -1 ? token : token.slice(0, eqIdx);» 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: нет ложного совпадения для «const token = candidateTokens[0];» 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: нет ложного совпадения для «max_tokens: 123456789» 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: нет ложного совпадения для «password: string;» 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: нет ложного совпадения для «task-1234567890abcdefghijk» 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: повторный вызов даёт тот же текст и count: 0 для всех правил R1–R5 1ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: один секрет под двумя правилами считается 1 раз (count: 1) 0ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: два разных секрета в одной строке дают count: 2 1ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: текст без секретов возвращается без изменений с count: 0 0ms
+   × secretMask: maskDeep > маскирует строки во вложенных объектах и массивах, сохраняя ключи, их порядок и примитивы, без мутации входа 1ms
+   × auditToJson > J1: схема, порядок ключей и отступ в 2 пробела 14ms
+   × auditToMarkdown > M1: полный образец 7ms
+   × auditToMarkdown > M4: порядок разделов 13ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны 17ms
 --- tail ---
- FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T8 (п.2 H): ошибки модели (игнор пустых/null) и role="alert" только при undecoded.length > 0
- FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T9 (п.2 Кнопки шагов): нажатие вызывает onJumpToStep(idx), отсутствующий шаг — disabled, title «шага нет в сессии»
- FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json
-Error: not implemented: step 5.2-B
- ❯ TelemetryHeader src/components/telemetry/TelemetryHeader.tsx:13:9
-     11| export function TelemetryHeader(props: TelemetryHeaderProps): React.JS…
-     12|   void props;
-     13|   throw new Error('not implemented: step 5.2-B');
-       |         ^
-     14| }
-     15| 
- ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
- ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
- ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
- ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
- ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
- ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
- ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
- ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
- ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/19]⎯
- Test Files  5 failed | 114 passed (119)
-      Tests  19 failed | 2324 passed (2343)
-   Start at  13:47:36
-   Duration  115.43s (transform 4.54s, setup 0ms, collect 20.35s, tests 272.71s, environment 53.92s, prepare 16.98s)
++       "stepIdx": 1,
++       "callId": "c1",
++       "commandLine": "echo ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1",
++       "cwd": "f:\\AI\\Antigravity",
++       "exitCode": 0,
++       "status": 3,
++       "output": "Command exited with code 0.\n\nok",
++       "outputTruncated": false
++     }
++   ],
++   "testRuns": [],
++   "commits": []
++ }
+ ❯ src/components/audit/AuditPanel.mask.test.tsx:73:28
+     71|     expect(writeText).toHaveBeenCalledTimes(1);
+     72|     const copiedJson = writeText.mock.calls[0][0] as string;
+     73|     expect(copiedJson).not.toContain(SECRET_GH);
+       |                            ^
+     74|     expect(copiedJson).toContain('"secretsMasked": 1');
+     75|     const parsed = JSON.parse(copiedJson) as {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/71]⎯
+ Test Files  5 failed | 118 passed (123)
+      Tests  71 failed | 2342 passed (2413)
+   Start at  18:41:17
+   Duration  143.74s (transform 6.48s, setup 0ms, collect 25.63s, tests 395.72s, environment 70.48s, prepare 21.98s)
 ```
 
-### RUN-4160 — step-5.2b targeted
-- Время: 2026-11-13T12:50:40.157Z · длительность 3.0s
-- HEAD: `27dcf80` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts src/components/telemetry/TelemetryHeader.test.tsx src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx tests/telemetry_header_extra.test.ts tests/app_css.test.ts`
+### RUN-4206 — step 6.1 targeted tests
+- Время: 2026-11-13T17:45:56.193Z · длительность 4.0s
+- HEAD: `de04334` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts src/analysis/auditExportMask.test.ts tests/secret_mask_cli.test.ts src/components/audit/AuditPanel.mask.test.tsx src/analysis/auditExport.test.ts tests/verifier_guide.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4160.log` (sha256 e4d646c8095cff1c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4206.log` (sha256 ff3e0399be8f26a5)
 
 ```text
  Test Files  6 passed (6)
-      Tests  82 passed (82)
+      Tests  114 passed (114)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts src/components/telemetry/TelemetryHeader.test.tsx src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx tests/telemetry_header_extra.test.ts tests/app_css.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts src/analysis/auditExportMask.test.ts tests/secret_mask_cli.test.ts src/components/audit/AuditPanel.mask.test.tsx src/analysis/auditExport.test.ts tests/verifier_guide.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 4ms
- ✓ tests/app_css.test.ts (52 tests) 21ms
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 278ms
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 271ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 322ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 15ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 10ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 50ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 93ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 909ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  880ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 206ms
  Test Files  6 passed (6)
-      Tests  82 passed (82)
-   Start at  13:50:40
-   Duration  2.00s (transform 343ms, setup 0ms, collect 1.08s, tests 901ms, environment 2.97s, prepare 832ms)
+      Tests  114 passed (114)
+   Start at  18:45:57
+   Duration  2.74s (transform 770ms, setup 0ms, collect 2.26s, tests 1.28s, environment 1.40s, prepare 1.30s)
 ```
 
-### RUN-4161 — step-5.2b typecheck
-- Время: 2026-11-13T12:51:23.429Z · длительность 3.9s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-4207 — step 6.1 pre-commit typecheck
+- Время: 2026-11-13T17:46:20.337Z · длительность 5.1s
+- HEAD: `de04334` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4161.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4207.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-4162 — step-5.2b build
-- Время: 2026-11-13T12:51:27.552Z · длительность 5.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-4208 — step 6.1 pre-commit build
+- Время: 2026-11-13T17:46:25.665Z · длительность 7.1s
+- HEAD: `de04334` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4162.log` (sha256 f502c8926df67796)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4208.log` (sha256 3481aba9ba6ba4ee)
 
 ```text
 > antigravity-inspector@0.1.0 build
 > tsc && vite build
 vite v6.4.4 building for production...
 transforming...
-✓ 85 modules transformed.
+✓ 86 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.28 kB
 dist/assets/index-BD-6iuFF.css    5.71 kB │ gzip:   1.51 kB
-dist/assets/index-Ctud8jBN.js   412.38 kB │ gzip: 129.08 kB
-✓ built in 1.08s
+dist/assets/index-NRw--S0s.js   414.19 kB │ gzip: 129.85 kB
+✓ built in 1.47s
 ```
 
-### RUN-4163 — step-5.2b green
-- Время: 2026-11-13T12:51:38.008Z · длительность 115.6s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-4209 — step 6.1 typecheck
+- Время: 2026-11-13T17:46:53.411Z · длительность 5.0s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4209.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-4210 — step 6.1 build
+- Время: 2026-11-13T17:46:58.654Z · длительность 7.0s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4210.log` (sha256 ac27feb5afd8a95f)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 86 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-BD-6iuFF.css    5.71 kB │ gzip:   1.51 kB
+dist/assets/index-NRw--S0s.js   414.19 kB │ gzip: 129.85 kB
+✓ built in 1.40s
+```
+
+### RUN-4211 — step 6.1 green
+- Время: 2026-11-13T17:47:05.926Z · длительность 147.9s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4163.log` (sha256 7e786f28597f3d97)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4211.log` (sha256 0f6d3511477d9249)
 
 ```text
- Test Files  119 passed (119)
-      Tests  2343 passed (2343)
+ Test Files  123 passed (123)
+      Tests  2413 passed (2413)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5097ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  785ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5760ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5820ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7955ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4377ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4325ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1463ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1189ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4811ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4794ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  5067ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  805ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  892ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  919ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  947ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  934ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  918ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  719ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  828ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  426ms
- Test Files  119 passed (119)
-      Tests  2343 passed (2343)
-   Start at  13:51:38
-   Duration  114.58s (transform 4.50s, setup 0ms, collect 19.42s, tests 310.30s, environment 50.97s, prepare 16.90s)
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6668ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1003ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  7425ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  7329ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  9983ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  5211ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  5355ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1720ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1423ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  5692ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  5953ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  5992ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  930ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  1108ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  1053ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  1112ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  1057ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  1024ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  814ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  962ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  478ms
+ Test Files  123 passed (123)
+      Tests  2413 passed (2413)
+   Start at  18:47:07
+   Duration  146.63s (transform 5.91s, setup 0ms, collect 23.20s, tests 405.61s, environment 64.97s, prepare 20.24s)
 ```
 
-### MUT-001 — format M1 (начат)
-### RUN-4164 — MUT-001 baseline
-- Время: 2026-11-13T12:53:48.337Z · длительность 1.3s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
+### MUT-001 — mut secretMask R1 (начат)
+### RUN-4212 — MUT-001 baseline
+- Время: 2026-11-13T17:49:54.534Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4164.log` (sha256 ddae92ffd0cbbb23)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:53:49
-   Duration  381ms (transform 56ms, setup 0ms, collect 80ms, tests 5ms, environment 0ms, prepare 215ms)
-```
-
-### RUN-4165 — MUT-001 mutant
-- Время: 2026-11-13T12:53:49.798Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4165.log` (sha256 9fb9fe6e1a362ba2)
-
-```text
-   × formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений 5ms
-AssertionError: expected '123 4.5' to be '1234.5' // Object.is equality
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 3 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ❯ src/components/telemetry/format.test.ts (2 tests | 1 failed) 8ms
-   ✓ formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений 1ms
-   × formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений 5ms
-     → expected '123 4.5' to be '1234.5' // Object.is equality
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/telemetry/format.test.ts > formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений
-AssertionError: expected '123 4.5' to be '1234.5' // Object.is equality
-Expected: "1234.5"
-Received: "123 4.5"
- ❯ src/components/telemetry/format.test.ts:27:33
-     25|   it('F2: дробные, отрицательные, NaN и бесконечность возвращаются чер…
-     26|     expect(formatCount(1.5)).toBe('1.5');
-     27|     expect(formatCount(1234.5)).toBe('1234.5');
-       |                                 ^
-     28|     expect(formatCount(-1)).toBe('-1');
-     29|     expect(formatCount(-1000)).toBe('-1000');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 3 passed (4)
-   Start at  13:53:50
-   Duration  385ms (transform 54ms, setup 0ms, collect 78ms, tests 10ms, environment 0ms, prepare 211ms)
-```
-
-### RUN-4166 — MUT-001 restored
-- Время: 2026-11-13T12:53:51.309Z · длительность 1.3s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4166.log` (sha256 8939fd7ef1d76703)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:53:52
-   Duration  364ms (transform 55ms, setup 0ms, collect 80ms, tests 5ms, environment 0ms, prepare 220ms)
-```
-
-### MUT-001 — итог: format M1
-- HEAD: `6fbe7e7`
-- blob: `ebedf4bf665a35686e3009829fce77229308a709`
-- Файл: `src/components/telemetry/format.ts` (sha256: 263ab980946b632a6038a1e35bbffaa460b54cd52cc62b0921a21fc324e76bb5 · sha256 до/после: 263ab980946b / 263ab980946b)
-- Мутация: `Number.isInteger(n)` → `true`
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Прогоны: baseline RUN-4164 (exit 0) · mutant RUN-4165 (exit 1) · restored RUN-4166 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
-
-### MUT-002 — format M2 (начат)
-### RUN-4167 — MUT-002 baseline
-- Время: 2026-11-13T12:53:52.920Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4167.log` (sha256 3b485afcf666dc23)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:53:53
-   Duration  370ms (transform 51ms, setup 0ms, collect 76ms, tests 5ms, environment 0ms, prepare 213ms)
-```
-
-### RUN-4168 — MUT-002 mutant
-- Время: 2026-11-13T12:53:54.441Z · длительность 1.3s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4168.log` (sha256 8dea0373b7d0302c)
-
-```text
-   × formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений 6ms
-AssertionError: expected '-1 000' to be '-1000' // Object.is equality
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 3 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ❯ src/components/telemetry/format.test.ts (2 tests | 1 failed) 9ms
-   ✓ formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений 2ms
-   × formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений 6ms
-     → expected '-1 000' to be '-1000' // Object.is equality
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/telemetry/format.test.ts > formatCount > F2: дробные, отрицательные, NaN и бесконечность возвращаются через String(n) без изменений
-AssertionError: expected '-1 000' to be '-1000' // Object.is equality
-Expected: "-1000"
-Received: "-1 000"
- ❯ src/components/telemetry/format.test.ts:29:32
-     27|     expect(formatCount(1234.5)).toBe('1234.5');
-     28|     expect(formatCount(-1)).toBe('-1');
-     29|     expect(formatCount(-1000)).toBe('-1000');
-       |                                ^
-     30|     expect(formatCount(Number.NaN)).toBe('NaN');
-     31|     expect(formatCount(Number.POSITIVE_INFINITY)).toBe('Infinity');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 3 passed (4)
-   Start at  13:53:55
-   Duration  370ms (transform 45ms, setup 0ms, collect 70ms, tests 12ms, environment 0ms, prepare 214ms)
-```
-
-### RUN-4169 — MUT-002 restored
-- Время: 2026-11-13T12:53:55.835Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4169.log` (sha256 ebcb006e9d6b2617)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:53:56
-   Duration  378ms (transform 56ms, setup 0ms, collect 80ms, tests 5ms, environment 0ms, prepare 219ms)
-```
-
-### MUT-002 — итог: format M2
-- HEAD: `6fbe7e7`
-- blob: `ebedf4bf665a35686e3009829fce77229308a709`
-- Файл: `src/components/telemetry/format.ts` (sha256: 263ab980946b632a6038a1e35bbffaa460b54cd52cc62b0921a21fc324e76bb5 · sha256 до/после: 263ab980946b / 263ab980946b)
-- Мутация: `n < 0` → `false`
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Прогоны: baseline RUN-4167 (exit 0) · mutant RUN-4168 (exit 1) · restored RUN-4169 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 4 failed)**
-
-### MUT-003 — format M3 (начат)
-### RUN-4170 — MUT-003 baseline
-- Время: 2026-11-13T12:53:57.535Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4170.log` (sha256 ab888cf76131d457)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:53:58
-   Duration  373ms (transform 54ms, setup 0ms, collect 80ms, tests 5ms, environment 0ms, prepare 207ms)
-```
-
-### RUN-4171 — MUT-003 mutant
-- Время: 2026-11-13T12:53:58.997Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4171.log` (sha256 8bf7034c097823fb)
-
-```text
-   × Доп. тесты верификатора: формат чисел 5.2-B > X2: старшая группа из 2 цифр, разделитель U+00A0 5ms
-   × formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений 6ms
-AssertionError: expected '1 123 345' to be '12 345' // Object.is equality
-AssertionError: expected '10 000' to be '1 000' // Object.is equality
- Test Files  2 failed (2)
-      Tests  2 failed | 2 passed (4)
---- tail ---
-Received: "1 123 345"
- ❯ tests/telemetry_header_extra.test.ts:19:32
-     17| 
-     18|   it('X2: старшая группа из 2 цифр, разделитель U+00A0', () => {
-     19|     expect(formatCount(12345)).toBe('12 345');
-       |                                ^
-     20|     expect(formatCount(12345678)).toBe('12 345 678');
-     21|     expect(formatCount(100000)).toBe('100 000');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/telemetry/format.test.ts > formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений
-AssertionError: expected '10 000' to be '1 000' // Object.is equality
-Expected: "1 000"
-Received: "10 000"
- ❯ src/components/telemetry/format.test.ts:13:31
-     11|     expect(formatCount(7)).toBe('7');
-     12|     expect(formatCount(999)).toBe('999');
-     13|     expect(formatCount(1000)).toBe(`1${NBSP}000`);
-       |                               ^
-     14|     expect(formatCount(1000000)).toBe(`1${NBSP}000${NBSP}000`);
-     15|     expect(formatCount(1122706)).toBe(`1${NBSP}122${NBSP}706`);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  2 failed (2)
-      Tests  2 failed | 2 passed (4)
-   Start at  13:53:59
-   Duration  410ms (transform 56ms, setup 0ms, collect 83ms, tests 15ms, environment 0ms, prepare 223ms)
-```
-
-### RUN-4172 — MUT-003 restored
-- Время: 2026-11-13T12:54:00.527Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4172.log` (sha256 add9d109c0d4577f)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 3ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:54:01
-   Duration  433ms (transform 57ms, setup 0ms, collect 83ms, tests 6ms, environment 0ms, prepare 236ms)
-```
-
-### MUT-003 — итог: format M3
-- HEAD: `6fbe7e7`
-- blob: `ebedf4bf665a35686e3009829fce77229308a709`
-- Файл: `src/components/telemetry/format.ts` (sha256: 263ab980946b632a6038a1e35bbffaa460b54cd52cc62b0921a21fc324e76bb5 · sha256 до/после: 263ab980946b / 263ab980946b)
-- Мутация: `end -= 3` → `end -= 2`
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Прогоны: baseline RUN-4170 (exit 0) · mutant RUN-4171 (exit 1) · restored RUN-4172 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 4 failed)**
-
-### MUT-004 — format M4 (начат)
-### RUN-4173 — MUT-004 baseline
-- Время: 2026-11-13T12:54:02.288Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4173.log` (sha256 609a54bc9abd609b)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:54:03
-   Duration  384ms (transform 54ms, setup 0ms, collect 80ms, tests 5ms, environment 0ms, prepare 216ms)
-```
-
-### RUN-4174 — MUT-004 mutant
-- Время: 2026-11-13T12:54:03.763Z · длительность 1.3s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4174.log` (sha256 e8f47fbcacd266ec)
-
-```text
-   × Доп. тесты верификатора: формат чисел 5.2-B > X2: старшая группа из 2 цифр, разделитель U+00A0 6ms
-   × formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений 7ms
-AssertionError: expected '12 345' to be '12 345' // Object.is equality
-AssertionError: expected '1 000' to be '1 000' // Object.is equality
- Test Files  2 failed (2)
-      Tests  2 failed | 2 passed (4)
---- tail ---
-Received: "12 345"
- ❯ tests/telemetry_header_extra.test.ts:19:32
-     17| 
-     18|   it('X2: старшая группа из 2 цифр, разделитель U+00A0', () => {
-     19|     expect(formatCount(12345)).toBe('12 345');
-       |                                ^
-     20|     expect(formatCount(12345678)).toBe('12 345 678');
-     21|     expect(formatCount(100000)).toBe('100 000');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/telemetry/format.test.ts > formatCount > F1: целые неотрицательные числа форматируются с разделителем U+00A0 без ASCII-пробелов и сокращений
-AssertionError: expected '1 000' to be '1 000' // Object.is equality
-Expected: "1 000"
-Received: "1 000"
- ❯ src/components/telemetry/format.test.ts:13:31
-     11|     expect(formatCount(7)).toBe('7');
-     12|     expect(formatCount(999)).toBe('999');
-     13|     expect(formatCount(1000)).toBe(`1${NBSP}000`);
-       |                               ^
-     14|     expect(formatCount(1000000)).toBe(`1${NBSP}000${NBSP}000`);
-     15|     expect(formatCount(1122706)).toBe(`1${NBSP}122${NBSP}706`);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  2 failed (2)
-      Tests  2 failed | 2 passed (4)
-   Start at  13:54:04
-   Duration  379ms (transform 55ms, setup 0ms, collect 80ms, tests 16ms, environment 0ms, prepare 214ms)
-```
-
-### RUN-4175 — MUT-004 restored
-- Время: 2026-11-13T12:54:05.177Z · длительность 1.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4175.log` (sha256 47df38ab48a082b8)
-
-```text
- Test Files  2 passed (2)
-      Tests  4 passed (4)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/telemetry_header_extra.test.ts (2 tests) 2ms
- ✓ src/components/telemetry/format.test.ts (2 tests) 3ms
- Test Files  2 passed (2)
-      Tests  4 passed (4)
-   Start at  13:54:06
-   Duration  369ms (transform 56ms, setup 0ms, collect 81ms, tests 5ms, environment 0ms, prepare 205ms)
-```
-
-### MUT-004 — итог: format M4
-- HEAD: `6fbe7e7`
-- blob: `ebedf4bf665a35686e3009829fce77229308a709`
-- Файл: `src/components/telemetry/format.ts` (sha256: 263ab980946b632a6038a1e35bbffaa460b54cd52cc62b0921a21fc324e76bb5 · sha256 до/после: 263ab980946b / 263ab980946b)
-- Мутация: `\u00A0` → ` `
-- Команда: `npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts`
-- Прогоны: baseline RUN-4173 (exit 0) · mutant RUN-4174 (exit 1) · restored RUN-4175 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 4 failed)**
-
-### MUT-005 — TelemetryHeader M1 (начат)
-### RUN-4176 — MUT-005 baseline
-- Время: 2026-11-13T12:54:15.148Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4176.log` (sha256 fe23b392735afe7b)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4212.log` (sha256 864becdfd7c8c612)
 
 ```text
  Test Files  1 passed (1)
-      Tests  10 passed (10)
+      Tests  57 passed (57)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 199ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 10ms
  Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:15
-   Duration  1.52s (transform 61ms, setup 0ms, collect 205ms, tests 199ms, environment 786ms, prepare 112ms)
+      Tests  57 passed (57)
+   Start at  18:49:55
+   Duration  552ms (transform 55ms, setup 0ms, collect 62ms, tests 10ms, environment 0ms, prepare 178ms)
 ```
 
-### RUN-4177 — MUT-005 mutant
-- Время: 2026-11-13T12:54:17.761Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
+### RUN-4213 — MUT-001 mutant
+- Время: 2026-11-13T17:49:56.380Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4177.log` (sha256 957b05994088932c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4213.log` (sha256 6481cb1bb8b5ec8a)
 
 ```text
-   × TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок 18ms
+   × secretMask: SECRET_MARK и базовые правила R1–R3 > R1: закрытый ключ с BEGIN и END заменяется целиком; ближайший END ограничивает блок 9ms
+   × secretMask: SECRET_MARK и базовые правила R1–R3 > R1: закрытый ключ без строки END скрывается до конца текста 1ms
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: повторный вызов даёт тот же текст и count: 0 для всех правил R1–R5 1ms
+AssertionError: expected { …(2) } to deeply equal { text: 'до\n[скрыто]\nпосле', …(1) }
+AssertionError: expected { …(2) } to deeply equal { text: 'ключ:\n[скрыто]', count: 1 }
+AssertionError: expected +0 to be 1 // Object.is equality
  Test Files  1 failed (1)
-      Tests  1 failed | 9 passed (10)
+      Tests  3 failed | 54 passed (57)
 --- tail ---
-   ✓ TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json 5ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T1 (п.2 A): telemetry === undefined — единственная строка «Нет данных телеметрии» без чисел и кнопок
-TypeError: Cannot read properties of undefined (reading 'undecoded')
- ❯ TelemetryHeader src/components/telemetry/TelemetryHeader.tsx:59:15
-     57| 
-     58|   const undecodedAlert =
-     59|     telemetry.undecoded.length > 0 ? (
-       |               ^
-     60|       <div className="telemetry-row telemetry-alert" role="alert">
-     61|         {`Не разобрано строк телеметрии: ${telemetry.undecoded.length}…
- ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
- ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
- ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
- ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
- ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
- ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
- ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
- ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
- ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 9 passed (10)
-   Start at  13:54:18
-   Duration  1.55s (transform 64ms, setup 0ms, collect 211ms, tests 197ms, environment 778ms, prepare 108ms)
-```
-
-### RUN-4178 — MUT-005 restored
-- Время: 2026-11-13T12:54:20.376Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4178.log` (sha256 c95e73b1f4f24619)
-
-```text
- Test Files  1 passed (1)
-      Tests  10 passed (10)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 194ms
- Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:21
-   Duration  1.51s (transform 60ms, setup 0ms, collect 204ms, tests 194ms, environment 779ms, prepare 94ms)
-```
-
-### MUT-005 — итог: TelemetryHeader M1
-- HEAD: `6fbe7e7`
-- blob: `374da2259aeeaa09f62890dcdeebdb090547c96d`
-- Файл: `src/components/telemetry/TelemetryHeader.tsx` (sha256: 6718d57842c642a6ada5173ef249d9b37e1778f1d44e975025b448bd3c4b946a · sha256 до/после: 6718d57842c6 / 6718d57842c6)
-- Мутация: `telemetry === undefined` → `false`
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Прогоны: baseline RUN-4176 (exit 0) · mutant RUN-4177 (exit 1) · restored RUN-4178 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
-
-### MUT-006 — TelemetryHeader M2 (начат)
-### RUN-4179 — MUT-006 baseline
-- Время: 2026-11-13T12:54:23.167Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4179.log` (sha256 627a0a3c06409674)
-
-```text
- Test Files  1 passed (1)
-      Tests  10 passed (10)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 191ms
- Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:24
-   Duration  1.54s (transform 67ms, setup 0ms, collect 230ms, tests 191ms, environment 791ms, prepare 110ms)
-```
-
-### RUN-4180 — MUT-006 mutant
-- Время: 2026-11-13T12:54:25.812Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4180.log` (sha256 c60fe26e0cf4557a)
-
-```text
-   × TelemetryHeader > T2 (п.2 B): calls.length === 0 — сообщение об отсутствии вызовов, с undecoded и без него 16ms
- Test Files  1 failed (1)
-      Tests  1 failed | 9 passed (10)
---- tail ---
-  >
-    Токены: вход 0, из кэша 0, выход 0 (размышления 0, ответ 0)
-  </div>
-  <div
-    class="telemetry-row"
-  >
-    Сжатий контекста не было
-  </div>
-</section>
- ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
- ❯ src/components/telemetry/TelemetryHeader.test.tsx:110:27
-    108| 
-    109|     const region = screen.getByRole('region', { name: 'Телеметрия моде…
-    110|     expect(within(region).getByText('В базе нет записей о вызовах моде…
+     43|   it('R1: закрытый ключ без строки END скрывается до конца текста', ()…
+     44|     const noEnd = `ключ:\n-----BEGIN EC PRIVATE KEY-----\n${'XYZ1'.rep…
+     45|     expect(maskSecrets(noEnd)).toEqual({ text: `ключ:\n${MARK}`, count…
+       |                                ^
+     46|   });
+     47| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/analysis/secretMask.test.ts > secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: повторный вызов даёт тот же текст и count: 0 для всех правил R1–R5
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+- 1
++ 0
+ ❯ src/analysis/secretMask.test.ts:218:27
+    216|     for (const s of samples) {
+    217|       const first = maskSecrets(s);
+    218|       expect(first.count).toBe(1);
        |                           ^
-    111|       'В базе нет записей о вызовах модели',
-    112|     );
+    219|       const second = maskSecrets(first.text);
+    220|       expect(second).toEqual({ text: first.text, count: 0 });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 54 passed (57)
+   Start at  18:49:57
+   Duration  545ms (transform 56ms, setup 0ms, collect 62ms, tests 19ms, environment 0ms, prepare 172ms)
+```
+
+### RUN-4214 — MUT-001 restored
+- Время: 2026-11-13T17:49:58.204Z · длительность 1.8s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4214.log` (sha256 f85fc507dd2840ad)
+
+```text
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/secretMask.test.ts (57 tests) 12ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:49:59
+   Duration  546ms (transform 51ms, setup 0ms, collect 59ms, tests 12ms, environment 0ms, prepare 127ms)
+```
+
+### MUT-001 — итог: mut secretMask R1
+- HEAD: `8740b83`
+- blob: `5111e6b66f9f379f6d6a28908ad1e4f8493a5ed0`
+- Файл: `src/analysis/secretMask.ts` (sha256: 7260606f934661b20a253220082083a638df610fde3f5fa97b607f3fa0151920 · sha256 до/после: 7260606f9346 / 7260606f9346)
+- Мутация: `BEGIN [A-Z ]*PRIVATE` → `BEGIN PRIVATE`
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Прогоны: baseline RUN-4212 (exit 0) · mutant RUN-4213 (exit 1) · restored RUN-4214 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 57 failed)**
+
+### MUT-002 — mut secretMask R2 (начат)
+### RUN-4215 — MUT-002 baseline
+- Время: 2026-11-13T17:50:00.446Z · длительность 1.8s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4215.log` (sha256 354ae995ffd09d23)
+
+```text
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/secretMask.test.ts (57 tests) 11ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:50:01
+   Duration  562ms (transform 57ms, setup 0ms, collect 67ms, tests 11ms, environment 0ms, prepare 126ms)
+```
+
+### RUN-4216 — MUT-002 mutant
+- Время: 2026-11-13T17:50:02.323Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4216.log` (sha256 df02a943834c8e8c)
+
+```text
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: повторный вызов даёт тот же текст и count: 0 для всех правил R1–R5 9ms
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+ Test Files  1 failed (1)
+      Tests  1 failed | 56 passed (57)
+--- tail ---
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: два разных секрета в одной строке дают count: 2 0ms
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: текст без секретов возвращается без изменений с count: 0 0ms
+   ✓ secretMask: maskDeep > маскирует строки во вложенных объектах и массивах, сохраняя ключи, их порядок и примитивы, без мутации входа 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/secretMask.test.ts > secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: повторный вызов даёт тот же текст и count: 0 для всех правил R1–R5
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
+  {
+-   "count": 0,
++   "count": 1,
+    "text": "https://bob:[скрыто]@host",
+  }
+ ❯ src/analysis/secretMask.test.ts:220:22
+    218|       expect(first.count).toBe(1);
+    219|       const second = maskSecrets(first.text);
+    220|       expect(second).toEqual({ text: first.text, count: 0 });
+       |                      ^
+    221|     }
+    222|   });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 9 passed (10)
-   Start at  13:54:26
-   Duration  1.57s (transform 69ms, setup 0ms, collect 213ms, tests 205ms, environment 779ms, prepare 136ms)
+      Tests  1 failed | 56 passed (57)
+   Start at  18:50:03
+   Duration  539ms (transform 57ms, setup 0ms, collect 64ms, tests 20ms, environment 0ms, prepare 149ms)
 ```
 
-### RUN-4181 — MUT-006 restored
-- Время: 2026-11-13T12:54:28.464Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
+### RUN-4217 — MUT-002 restored
+- Время: 2026-11-13T17:50:04.098Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4181.log` (sha256 fdda9ef45365c453)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4217.log` (sha256 db87c63cb1cbb4d4)
 
 ```text
  Test Files  1 passed (1)
-      Tests  10 passed (10)
+      Tests  57 passed (57)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 197ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 10ms
  Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:29
-   Duration  1.57s (transform 65ms, setup 0ms, collect 214ms, tests 197ms, environment 822ms, prepare 101ms)
+      Tests  57 passed (57)
+   Start at  18:50:05
+   Duration  603ms (transform 93ms, setup 0ms, collect 100ms, tests 10ms, environment 0ms, prepare 169ms)
 ```
 
-### MUT-006 — итог: TelemetryHeader M2
-- HEAD: `6fbe7e7`
-- blob: `374da2259aeeaa09f62890dcdeebdb090547c96d`
-- Файл: `src/components/telemetry/TelemetryHeader.tsx` (sha256: 6718d57842c642a6ada5173ef249d9b37e1778f1d44e975025b448bd3c4b946a · sha256 до/после: 6718d57842c6 / 6718d57842c6)
-- Мутация: `telemetry.calls.length === 0` → `false`
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Прогоны: baseline RUN-4179 (exit 0) · mutant RUN-4180 (exit 1) · restored RUN-4181 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
+### MUT-002 — итог: mut secretMask R2
+- HEAD: `8740b83`
+- blob: `5111e6b66f9f379f6d6a28908ad1e4f8493a5ed0`
+- Файл: `src/analysis/secretMask.ts` (sha256: 7260606f934661b20a253220082083a638df610fde3f5fa97b607f3fa0151920 · sha256 до/после: 7260606f9346 / 7260606f9346)
+- Мутация: `if (pass === SECRET_MARK)` → `if (pass === '')`
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Прогоны: baseline RUN-4215 (exit 0) · mutant RUN-4216 (exit 1) · restored RUN-4217 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 57 failed)**
 
-### MUT-007 — TelemetryHeader M3 (начат)
-### RUN-4182 — MUT-007 baseline
-- Время: 2026-11-13T12:54:31.335Z · длительность 3.0s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
+### MUT-003 — mut secretMask R4 (начат)
+### RUN-4218 — MUT-003 baseline
+- Время: 2026-11-13T17:50:06.176Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4182.log` (sha256 0ab7cfa5c95e96e6)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4218.log` (sha256 1a5922c07ed2fce4)
 
 ```text
  Test Files  1 passed (1)
-      Tests  10 passed (10)
+      Tests  57 passed (57)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 450ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 10ms
  Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:32
-   Duration  2.01s (transform 68ms, setup 0ms, collect 223ms, tests 450ms, environment 951ms, prepare 97ms)
+      Tests  57 passed (57)
+   Start at  18:50:07
+   Duration  469ms (transform 49ms, setup 0ms, collect 57ms, tests 10ms, environment 0ms, prepare 149ms)
 ```
 
-### RUN-4183 — MUT-007 mutant
-- Время: 2026-11-13T12:54:34.589Z · длительность 3.0s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
+### RUN-4219 — MUT-003 mutant
+- Время: 2026-11-13T17:50:08.018Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4183.log` (sha256 bc5f3954ddbbd4ea)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4219.log` (sha256 b89041bb1ffd612e)
 
 ```text
-   × TelemetryHeader > T7 (п.2 G): все строки таблицы termination_reason (1, 2, 3, 6, 11, иное), пропуск 4 и execution_error 11ms
-   × TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json 6ms
-AssertionError: expected 'Модели: Gemini 4 Hydrogen (High) (1)Т…' not to contain 'Запуск 0:'
-AssertionError: expected 'Модели: gemini-3.8-flash-n (23)Токены…' not to contain 'Запуск 0:'
+   × secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (OpenAI sk- без цифры) 8ms
+AssertionError: expected { text: '[скрыто]', count: 1 } to deeply equal { …(2) }
  Test Files  1 failed (1)
-      Tests  2 failed | 8 passed (10)
+      Tests  1 failed | 56 passed (57)
 --- tail ---
-Received: "Модели: Gemini 4 Hydrogen (High) (1)Токены: вход 26 404, из кэша 0, выход 473 (размышления 263, ответ 210)Контекст: 41 487 из 256 000 (оценка)Сжатий контекста не былоЗапусков агента: 8Запуск 0: EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL шаг 5Запуск 1: ошибка: stream timeout шаг 11Запуск 2: остановлен пользователем шаг 12Запуск 3: лимит вызовов модели шаг 13Запуск 4: лимит принудительных вызовов шаг 14Запуск 5: исчерпан бюджет токенов шаг 15Запуск 6: EXECUTOR_TERMINATION_REASON_EARLY_CONTINUE шаг 16Запуск 7: UNKNOWN(99): unexpected code шаг 17"
- ❯ src/components/telemetry/TelemetryHeader.test.tsx:461:36
-    459|       'Запусков агента: 8',
-    460|     );
-    461|     expect(region.textContent).not.toContain('Запуск 0:');
-       |                                    ^
-    462|     expect(region.textContent).not.toContain('NO_TOOL_CALL');
-    463| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/telemetry/TelemetryHeader.test.tsx > TelemetryHeader > T10 (п.4 Настоящие данные): объект из fixture_db_7363ff4a в telemetry_rows.json
-AssertionError: expected 'Модели: gemini-3.8-flash-n (23)Токены…' not to contain 'Запуск 0:'
-Expected: "Запуск 0:"
-Received: "Модели: gemini-3.8-flash-n (23)Токены: вход 106 100, из кэша 1 122 706, выход 34 392 (размышления 22 340, ответ 12 052)Контекст: 95 808 из 256 000 (оценка)Сжатий контекста не былоЗапусков агента: 2Запуск 0: EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL шаг 47Запуск 1: EXECUTOR_TERMINATION_REASON_NO_TOOL_CALL шаг 102"
- ❯ src/components/telemetry/TelemetryHeader.test.tsx:665:36
-    663|       'Запусков агента: 2',
-    664|     );
-    665|     expect(region.textContent).not.toContain('Запуск 0:');
-       |                                    ^
-    666|     expect(region.textContent).not.toContain('Запуск 1:');
-    667|     expect(region.textContent).not.toContain('Ошибки модели');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 8 passed (10)
-   Start at  13:54:35
-   Duration  1.72s (transform 77ms, setup 0ms, collect 243ms, tests 226ms, environment 864ms, prepare 147ms)
-```
-
-### RUN-4184 — MUT-007 restored
-- Время: 2026-11-13T12:54:37.704Z · длительность 2.4s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4184.log` (sha256 c9b700d6a7005ed1)
-
-```text
- Test Files  1 passed (1)
-      Tests  10 passed (10)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 193ms
- Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:38
-   Duration  1.51s (transform 66ms, setup 0ms, collect 208ms, tests 193ms, environment 805ms, prepare 107ms)
-```
-
-### MUT-007 — итог: TelemetryHeader M3
-- HEAD: `6fbe7e7`
-- blob: `374da2259aeeaa09f62890dcdeebdb090547c96d`
-- Файл: `src/components/telemetry/TelemetryHeader.tsx` (sha256: 6718d57842c642a6ada5173ef249d9b37e1778f1d44e975025b448bd3c4b946a · sha256 до/после: 6718d57842c6 / 6718d57842c6)
-- Мутация: `exec.termination_reason !== 4` → `true`
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Прогоны: baseline RUN-4182 (exit 0) · mutant RUN-4183 (exit 1) · restored RUN-4184 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 10 failed)**
-
-### MUT-008 — TelemetryHeader M4 (начат)
-### RUN-4185 — MUT-008 baseline
-- Время: 2026-11-13T12:54:40.460Z · длительность 2.6s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4185.log` (sha256 320e43101ad1550e)
-
-```text
- Test Files  1 passed (1)
-      Tests  10 passed (10)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 191ms
- Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:41
-   Duration  1.58s (transform 62ms, setup 0ms, collect 204ms, tests 191ms, environment 841ms, prepare 117ms)
-```
-
-### RUN-4186 — MUT-008 mutant
-- Время: 2026-11-13T12:54:43.144Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4186.log` (sha256 c170a8917c3e7f00)
-
-```text
-   × TelemetryHeader > T4 (п.2 D): условные части строки «Токены» (запись в кэш, «по N из M вызовов» и оба условия вместе) 10ms
- Test Files  1 failed (1)
-      Tests  1 failed | 9 passed (10)
---- tail ---
-  >
-    Контекст: 72 347 из 256 000 (оценка)
-  </div>
-  <div
-    class="telemetry-row"
-  >
-    Сжатий контекста не было
-  </div>
-</section>
- ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
- ❯ src/components/telemetry/TelemetryHeader.test.tsx:271:27
-    269|     );
-    270|     const onlyPartial = `Токены: вход 26${NBSP}404, из кэша 0, выход 4…
-    271|     expect(within(region).getByText(onlyPartial, EXACT).textContent).t…
-       |                           ^
-    272| 
-    273|     // 3) Оба условия одновременно
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: текст без секретов возвращается без изменений с count: 0 0ms
+   ✓ secretMask: maskDeep > маскирует строки во вложенных объектах и массивах, сохраняя ключи, их порядок и примитивы, без мутации входа 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/secretMask.test.ts > secretMask: R4 — все форматы таблицы и граничные отрицательные случаи > R4 граница НЕ срабатывает (OpenAI sk- без цифры)
+AssertionError: expected { text: '[скрыто]', count: 1 } to deeply equal { …(2) }
+- Expected
++ Received
+  {
+-   "count": 0,
+-   "text": "sk-abcd_efgh-ijklm_nopq",
++   "count": 1,
++   "text": "[скрыто]",
+  }
+ ❯ src/analysis/secretMask.test.ts:129:32
+    127|     ['npm без границы слева', `_${NPM_TOK}`],
+    128|   ])('R4 граница НЕ срабатывает (%s)', (_name, input) => {
+    129|     expect(maskSecrets(input)).toEqual({ text: input, count: 0 });
+       |                                ^
+    130|   });
+    131| });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 9 passed (10)
-   Start at  13:54:43
-   Duration  1.58s (transform 67ms, setup 0ms, collect 242ms, tests 221ms, environment 788ms, prepare 103ms)
+      Tests  1 failed | 56 passed (57)
+   Start at  18:50:09
+   Duration  511ms (transform 53ms, setup 0ms, collect 62ms, tests 18ms, environment 0ms, prepare 122ms)
 ```
 
-### RUN-4187 — MUT-008 restored
-- Время: 2026-11-13T12:54:45.756Z · длительность 2.5s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
+### RUN-4220 — MUT-003 restored
+- Время: 2026-11-13T17:50:09.812Z · длительность 1.6s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4187.log` (sha256 e9d6d92db078d897)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4220.log` (sha256 1b04be4954475e50)
 
 ```text
  Test Files  1 passed (1)
-      Tests  10 passed (10)
+      Tests  57 passed (57)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/telemetry/TelemetryHeader.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 200ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 12ms
  Test Files  1 passed (1)
-      Tests  10 passed (10)
-   Start at  13:54:46
-   Duration  1.54s (transform 60ms, setup 0ms, collect 201ms, tests 200ms, environment 775ms, prepare 117ms)
+      Tests  57 passed (57)
+   Start at  18:50:10
+   Duration  513ms (transform 55ms, setup 0ms, collect 64ms, tests 12ms, environment 0ms, prepare 168ms)
 ```
 
-### MUT-008 — итог: TelemetryHeader M4
-- HEAD: `6fbe7e7`
-- blob: `374da2259aeeaa09f62890dcdeebdb090547c96d`
-- Файл: `src/components/telemetry/TelemetryHeader.tsx` (sha256: 6718d57842c642a6ada5173ef249d9b37e1778f1d44e975025b448bd3c4b946a · sha256 до/после: 6718d57842c6 / 6718d57842c6)
-- Мутация: `telemetry.calls_with_usage < telemetry.calls.length` → `false`
-- Команда: `npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx`
-- Прогоны: baseline RUN-4185 (exit 0) · mutant RUN-4186 (exit 1) · restored RUN-4187 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
+### MUT-003 — итог: mut secretMask R4
+- HEAD: `8740b83`
+- blob: `5111e6b66f9f379f6d6a28908ad1e4f8493a5ed0`
+- Файл: `src/analysis/secretMask.ts` (sha256: 7260606f934661b20a253220082083a638df610fde3f5fa97b607f3fa0151920 · sha256 до/после: 7260606f9346 / 7260606f9346)
+- Мутация: `sk-(?=[A-Za-z0-9_-]*[0-9])[A-Za-z0-9_-]{20,}` → `sk-[A-Za-z0-9_-]{20,}`
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Прогоны: baseline RUN-4218 (exit 0) · mutant RUN-4219 (exit 1) · restored RUN-4220 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 57 failed)**
 
-### MUT-009 — SessionPane M1 (начат)
-### RUN-4188 — MUT-009 baseline
-- Время: 2026-11-13T12:54:56.742Z · длительность 2.7s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### MUT-004 — mut secretMask R5 (начат)
+### RUN-4221 — MUT-004 baseline
+- Время: 2026-11-13T17:50:11.739Z · длительность 1.6s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4188.log` (sha256 ba3c105336c47aac)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4221.log` (sha256 40ac9e4be68699d5)
 
 ```text
- Test Files  2 passed (2)
-      Tests  16 passed (16)
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 220ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 241ms
- Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:54:57
-   Duration  1.72s (transform 205ms, setup 0ms, collect 598ms, tests 461ms, environment 1.63s, prepare 235ms)
+ ✓ src/analysis/secretMask.test.ts (57 tests) 9ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:50:12
+   Duration  487ms (transform 50ms, setup 0ms, collect 60ms, tests 9ms, environment 0ms, prepare 124ms)
 ```
 
-### RUN-4189 — MUT-009 mutant
-- Время: 2026-11-13T12:54:59.529Z · длительность 2.8s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### RUN-4222 — MUT-004 mutant
+- Время: 2026-11-13T17:50:13.455Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4222.log` (sha256 3ef82fd06fc72c91)
+
+```text
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/secretMask.test.ts (57 tests) 9ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:50:14
+   Duration  512ms (transform 58ms, setup 0ms, collect 63ms, tests 9ms, environment 0ms, prepare 172ms)
+```
+
+### RUN-4223 — MUT-004 restored
+- Время: 2026-11-13T17:50:15.223Z · длительность 1.6s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4223.log` (sha256 517039e067c233aa)
+
+```text
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/secretMask.test.ts (57 tests) 10ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:50:16
+   Duration  475ms (transform 52ms, setup 0ms, collect 60ms, tests 10ms, environment 0ms, prepare 137ms)
+```
+
+### MUT-004 — итог: mut secretMask R5
+- HEAD: `8740b83`
+- blob: `5111e6b66f9f379f6d6a28908ad1e4f8493a5ed0`
+- Файл: `src/analysis/secretMask.ts` (sha256: 7260606f934661b20a253220082083a638df610fde3f5fa97b607f3fa0151920 · sha256 до/после: 7260606f9346 / 7260606f9346)
+- Мутация: `(?![A-Za-z0-9_])` → `(?![A-Za-z0-9])`
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Прогоны: baseline RUN-4221 (exit 0) · mutant RUN-4222 (exit 0) · restored RUN-4223 (exit 0)
+- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
+
+### MUT-005 — mut secretMask maskDeep (начат)
+### RUN-4224 — MUT-005 baseline
+- Время: 2026-11-13T17:50:17.202Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4224.log` (sha256 42ff97a19ae56d4c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/secretMask.test.ts (57 tests) 11ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:50:18
+   Duration  517ms (transform 79ms, setup 0ms, collect 90ms, tests 11ms, environment 0ms, prepare 167ms)
+```
+
+### RUN-4225 — MUT-005 mutant
+- Время: 2026-11-13T17:50:18.961Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4189.log` (sha256 34b4cf6eca564318)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4225.log` (sha256 17ac8bbf2ad7e253)
 
 ```text
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе 33ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled 25ms
-AssertionError: expected 'false' to be 'true' // Object.is equality
-AssertionError: expected 'false' to be 'true' // Object.is equality
- Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 14 passed (16)
+   × secretMask: maskDeep > маскирует строки во вложенных объектах и массивах, сохраняя ключи, их порядок и примитивы, без мутации входа 10ms
+AssertionError: expected +0 to be 3 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 56 passed (57)
 --- tail ---
-Received: "false"
- ❯ src/components/session/SessionPane.telemetry.test.tsx:207:59
-    205|     fireEvent.click(stepBtn);
-    206| 
-    207|     expect(viewBtn('Лента').getAttribute('aria-pressed')).toBe('true');
-       |                                                           ^
-    208|     expect(viewBtn('Аудит').getAttribute('aria-pressed')).toBe('false'…
-    209|     expect(screen.getByTestId('stream')).toBeTruthy();
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled
-AssertionError: expected 'false' to be 'true' // Object.is equality
-Expected: "true"
-Received: "false"
- ❯ src/components/session/SessionPane.telemetry.test.tsx:232:59
-    230|     const validBtn = within(telemetryRegion()).getByRole('button', { n…
-    231|     fireEvent.click(validBtn);
-    232|     expect(viewBtn('Лента').getAttribute('aria-pressed')).toBe('true');
-       |                                                           ^
-    233|     expect(screen.getByTestId('stream')).toBeTruthy();
-    234|     expect(useSessionStore.getState().selectedStepIdx).toBe(2);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 14 passed (16)
-   Start at  13:55:00
-   Duration  1.78s (transform 206ms, setup 0ms, collect 613ms, tests 464ms, environment 1.62s, prepare 251ms)
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: повторный вызов даёт тот же текст и count: 0 для всех правил R1–R5 1ms
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: один секрет под двумя правилами считается 1 раз (count: 1) 0ms
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: два разных секрета в одной строке дают count: 2 0ms
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: текст без секретов возвращается без изменений с count: 0 0ms
+   × secretMask: maskDeep > маскирует строки во вложенных объектах и массивах, сохраняя ключи, их порядок и примитивы, без мутации входа 10ms
+     → expected +0 to be 3 // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/secretMask.test.ts > secretMask: maskDeep > маскирует строки во вложенных объектах и массивах, сохраняя ключи, их порядок и примитивы, без мутации входа
+AssertionError: expected +0 to be 3 // Object.is equality
+- Expected
++ Received
+- 3
++ 0
+ ❯ src/analysis/secretMask.test.ts:277:23
+    275|     const res = maskDeep(input);
+    276| 
+    277|     expect(res.count).toBe(3);
+       |                       ^
+    278|     expect(res.value).not.toBe(input);
+    279|     expect(res.value.nested).not.toBe(input.nested);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 56 passed (57)
+   Start at  18:50:19
+   Duration  541ms (transform 65ms, setup 0ms, collect 73ms, tests 23ms, environment 0ms, prepare 144ms)
 ```
 
-### RUN-4190 — MUT-009 restored
-- Время: 2026-11-13T12:55:02.379Z · длительность 2.7s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### RUN-4226 — MUT-005 restored
+- Время: 2026-11-13T17:50:20.782Z · длительность 1.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4190.log` (sha256 73808d40ffab7cc1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4226.log` (sha256 c497b3b8d8734dab)
 
 ```text
- Test Files  2 passed (2)
-      Tests  16 passed (16)
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 222ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 237ms
- Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:55:03
-   Duration  1.73s (transform 201ms, setup 0ms, collect 621ms, tests 459ms, environment 1.62s, prepare 244ms)
+ ✓ src/analysis/secretMask.test.ts (57 tests) 12ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:50:21
+   Duration  566ms (transform 56ms, setup 0ms, collect 66ms, tests 12ms, environment 0ms, prepare 133ms)
 ```
 
-### MUT-009 — итог: SessionPane M1
-- HEAD: `6fbe7e7`
-- blob: `ded5d2894ba2c6d9dee4feaafc6b536d45991ca3`
-- Файл: `src/components/session/SessionPane.tsx` (sha256: ba0b57f0efa9e5801fe1e1dbaf47a3c4424effe383b2028faf5389ac30efc471 · sha256 до/после: ba0b57f0efa9 / ba0b57f0efa9)
-- Мутация: `setView('stream');` → `setView('audit');`
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
-- Прогоны: baseline RUN-4188 (exit 0) · mutant RUN-4189 (exit 1) · restored RUN-4190 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 16 failed)**
+### MUT-005 — итог: mut secretMask maskDeep
+- HEAD: `8740b83`
+- blob: `5111e6b66f9f379f6d6a28908ad1e4f8493a5ed0`
+- Файл: `src/analysis/secretMask.ts` (sha256: 7260606f934661b20a253220082083a638df610fde3f5fa97b607f3fa0151920 · sha256 до/после: 7260606f9346 / 7260606f9346)
+- Мутация: `return node.map((item) => visit(item));` → `return node;`
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Прогоны: baseline RUN-4224 (exit 0) · mutant RUN-4225 (exit 1) · restored RUN-4226 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 57 failed)**
 
-### MUT-010 — SessionPane M2 (начат)
-### RUN-4191 — MUT-010 baseline
-- Время: 2026-11-13T12:55:05.314Z · длительность 2.7s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### MUT-006 — mut auditExport null (начат)
+### RUN-4227 — MUT-006 baseline
+- Время: 2026-11-13T17:50:58.925Z · длительность 2.3s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4191.log` (sha256 4ea38080a437e776)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4227.log` (sha256 9e4f5e31a83bb348)
 
 ```text
  Test Files  2 passed (2)
-      Tests  16 passed (16)
+      Tests  45 passed (45)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 233ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 250ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 46ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 79ms
  Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:55:06
-   Duration  1.74s (transform 202ms, setup 0ms, collect 596ms, tests 483ms, environment 1.66s, prepare 220ms)
+      Tests  45 passed (45)
+   Start at  18:51:00
+   Duration  949ms (transform 273ms, setup 0ms, collect 666ms, tests 125ms, environment 0ms, prepare 404ms)
 ```
 
-### RUN-4192 — MUT-010 mutant
-- Время: 2026-11-13T12:55:08.114Z · длительность 2.8s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### RUN-4228 — MUT-006 mutant
+- Время: 2026-11-13T17:51:01.356Z · длительность 2.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4192.log` (sha256 752a2733728a3c3e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4228.log` (sha256 9c721bb2d9ff9b8c)
 
 ```text
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе 37ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled 31ms
-AssertionError: expected null to be 5 // Object.is equality
-AssertionError: expected null to be 2 // Object.is equality
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны 14ms
+   × auditExport: настоящие данные — нет ложных срабатываний > real_steps_7363ff4a.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 33ms
+   × auditExport: настоящие данные — нет ложных срабатываний > repo317_steps_404239c0.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 30ms
+AssertionError: expected +0 to be null
+AssertionError: expected +0 to be null
  Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 14 passed (16)
+      Tests  3 failed | 42 passed (45)
 --- tail ---
-    209|     expect(screen.getByTestId('stream')).toBeTruthy();
-    210|     expect(screen.queryByTestId('audit')).toBeNull();
-    211|     expect(useSessionStore.getState().selectedStepIdx).toBe(5);
-       |                                                        ^
-    212|   });
-    213| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled
-AssertionError: expected null to be 2 // Object.is equality
+     93|     expect(keysUnmasked[keysUnmasked.length - 1]).toBe('secretsMasked'…
+     94|     expect(parsedUnmasked.secretsMasked).toBeNull();
+       |                                          ^
+     95| 
+     96|     for (const secret of [SEC_PROMPT, SEC_FINAL, SEC_CMD, SEC_OUT, SEC…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: настоящие данные — нет ложных срабатываний > real_steps_7363ff4a.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null)
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: настоящие данные — нет ложных срабатываний > repo317_steps_404239c0.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null)
+AssertionError: expected +0 to be null
 - Expected: 
-2
-+ Received: 
 null
- ❯ src/components/session/SessionPane.telemetry.test.tsx:234:56
-    232|     expect(viewBtn('Лента').getAttribute('aria-pressed')).toBe('true');
-    233|     expect(screen.getByTestId('stream')).toBeTruthy();
-    234|     expect(useSessionStore.getState().selectedStepIdx).toBe(2);
-       |                                                        ^
-    235|   });
++ Received: 
+0
+ ❯ src/analysis/auditExportMask.test.ts:238:36
     236| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+    237|     expect(masked.secretsMasked).toBe(0);
+    238|     expect(unmasked.secretsMasked).toBeNull();
+       |                                    ^
+    239| 
+    240|     const { secretsMasked: _m, ...maskedRest } = masked;
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
  Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 14 passed (16)
-   Start at  13:55:08
-   Duration  1.75s (transform 155ms, setup 0ms, collect 596ms, tests 472ms, environment 1.66s, prepare 230ms)
+      Tests  3 failed | 42 passed (45)
+   Start at  18:51:02
+   Duration  1.16s (transform 382ms, setup 0ms, collect 846ms, tests 142ms, environment 0ms, prepare 383ms)
 ```
 
-### RUN-4193 — MUT-010 restored
-- Время: 2026-11-13T12:55:10.977Z · длительность 2.8s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### RUN-4229 — MUT-006 restored
+- Время: 2026-11-13T17:51:04.245Z · длительность 2.3s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4193.log` (sha256 cdb0a124b4cebbf3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4229.log` (sha256 8f3fdd90b065cc42)
 
 ```text
  Test Files  2 passed (2)
-      Tests  16 passed (16)
+      Tests  45 passed (45)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 214ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 237ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 41ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 65ms
  Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:55:11
-   Duration  1.81s (transform 162ms, setup 0ms, collect 584ms, tests 452ms, environment 1.84s, prepare 258ms)
+      Tests  45 passed (45)
+   Start at  18:51:05
+   Duration  935ms (transform 275ms, setup 0ms, collect 696ms, tests 105ms, environment 0ms, prepare 365ms)
 ```
 
-### MUT-010 — итог: SessionPane M2
-- HEAD: `6fbe7e7`
-- blob: `ded5d2894ba2c6d9dee4feaafc6b536d45991ca3`
-- Файл: `src/components/session/SessionPane.tsx` (sha256: ba0b57f0efa9e5801fe1e1dbaf47a3c4424effe383b2028faf5389ac30efc471 · sha256 до/после: ba0b57f0efa9 / ba0b57f0efa9)
-- Мутация: `useSessionStore.getState().selectStep(idx);` → `void idx;`
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
-- Прогоны: baseline RUN-4191 (exit 0) · mutant RUN-4192 (exit 1) · restored RUN-4193 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 16 failed)**
+### MUT-006 — итог: mut auditExport null
+- HEAD: `8740b83`
+- blob: `f80ff679df7ce2ee81f4127809556aa6ca507e42`
+- Файл: `src/analysis/auditExport.ts` (sha256: 0643e96f675bb7a94a8a6a157c28a3f57368a20b79a8778934bf827d36508f73 · sha256 до/после: 0643e96f675b / 0643e96f675b)
+- Мутация: `shouldMask ? masked.count : null` → `shouldMask ? masked.count : 0`
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Прогоны: baseline RUN-4227 (exit 0) · mutant RUN-4228 (exit 1) · restored RUN-4229 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 45 failed)**
 
-### MUT-011 — SessionPane M3 (начат)
-### RUN-4194 — MUT-011 baseline
-- Время: 2026-11-13T12:55:14.064Z · длительность 2.7s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### MUT-007 — mut auditExport prompt (начат)
+### RUN-4230 — MUT-007 baseline
+- Время: 2026-11-13T17:51:07.052Z · длительность 2.1s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4194.log` (sha256 246d2edaf00fa73b)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4230.log` (sha256 456d82df17aac9fd)
 
 ```text
  Test Files  2 passed (2)
-      Tests  16 passed (16)
+      Tests  45 passed (45)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 227ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 249ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 44ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 63ms
  Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:55:14
-   Duration  1.79s (transform 154ms, setup 0ms, collect 549ms, tests 476ms, environment 1.82s, prepare 243ms)
+      Tests  45 passed (45)
+   Start at  18:51:08
+   Duration  809ms (transform 257ms, setup 0ms, collect 600ms, tests 107ms, environment 0ms, prepare 305ms)
 ```
 
-### RUN-4195 — MUT-011 mutant
-- Время: 2026-11-13T12:55:16.903Z · длительность 2.6s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### RUN-4231 — MUT-007 mutant
+- Время: 2026-11-13T17:51:09.321Z · длительность 2.3s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4195.log` (sha256 db0a6a0effae8f3e)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4231.log` (sha256 26ced5f106e698d4)
 
 ```text
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида 119ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе 25ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled 12ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P5: настоящие данные fixture_db_7363ff4a в SessionPane показывают точные итоги, модель, «Сжатий контекста не было» и 2 запуска без строк запусков 6ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны 22ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты 3ms
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A…'
+AssertionError: expected 'Проверь токен ghp_A1A1A1A1A1A1A1A1A1A…' to be 'Проверь токен [скрыто]' // Object.is equality
  Test Files  1 failed | 1 passed (2)
-      Tests  4 failed | 12 passed (16)
+      Tests  2 failed | 43 passed (45)
 --- tail ---
-  aria-label="Телеметрия модели"
-  class="telemetry-header"
->
-  <div
-    class="telemetry-row"
-  >
-    Нет данных телеметрии
-  </div>
-</section>
- ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
- ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
- ❯ src/components/session/SessionPane.telemetry.test.tsx:242:24
-    240| 
-    241|     const tel = telemetryRegion();
-    242|     expect(within(tel).getByText('Модели: gemini-3.8-flash-n (23)', EX…
-       |                        ^
-    243|     expect(
-    244|       within(tel).getByText(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  4 failed | 12 passed (16)
-   Start at  13:55:17
-   Duration  1.71s (transform 208ms, setup 0ms, collect 613ms, tests 400ms, environment 1.69s, prepare 205ms)
-```
-
-### RUN-4196 — MUT-011 restored
-- Время: 2026-11-13T12:55:19.633Z · длительность 2.7s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4196.log` (sha256 d19b06382d71b0ec)
-
-```text
- Test Files  2 passed (2)
-      Tests  16 passed (16)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 242ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 248ms
- Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:55:20
-   Duration  1.72s (transform 202ms, setup 0ms, collect 641ms, tests 490ms, environment 1.60s, prepare 203ms)
-```
-
-### MUT-011 — итог: SessionPane M3
-- HEAD: `6fbe7e7`
-- blob: `ded5d2894ba2c6d9dee4feaafc6b536d45991ca3`
-- Файл: `src/components/session/SessionPane.tsx` (sha256: ba0b57f0efa9e5801fe1e1dbaf47a3c4424effe383b2028faf5389ac30efc471 · sha256 до/после: ba0b57f0efa9 / ba0b57f0efa9)
-- Мутация: `telemetry={details.telemetry}` → `telemetry={undefined}`
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
-- Прогоны: baseline RUN-4194 (exit 0) · mutant RUN-4195 (exit 1) · restored RUN-4196 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 16 failed)**
-
-### MUT-012 — SessionPane M4 (начат)
-### RUN-4197 — MUT-012 baseline
-- Время: 2026-11-13T12:55:22.603Z · длительность 2.7s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4197.log` (sha256 4b05f2a57c20d06c)
-
-```text
- Test Files  2 passed (2)
-      Tests  16 passed (16)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 245ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 265ms
- Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:55:23
-   Duration  1.72s (transform 173ms, setup 0ms, collect 606ms, tests 510ms, environment 1.64s, prepare 207ms)
-```
-
-### RUN-4198 — MUT-012 mutant
-- Время: 2026-11-13T12:55:25.401Z · длительность 2.7s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4198.log` (sha256 c5f4c952b3e209f0)
-
-```text
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P3: нажатие кнопки шага из вида «Аудит» переключает на «Лента» и выставляет selectedStepIdx в сторе 27ms
-   × SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled 21ms
-AssertionError: expected 'false' to be 'true' // Object.is equality
-AssertionError: expected 'false' to be 'true' // Object.is equality
- Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 14 passed (16)
---- tail ---
-Received: "false"
- ❯ src/components/session/SessionPane.telemetry.test.tsx:207:59
-    205|     fireEvent.click(stepBtn);
-    206| 
-    207|     expect(viewBtn('Лента').getAttribute('aria-pressed')).toBe('true');
-       |                                                           ^
-    208|     expect(viewBtn('Аудит').getAttribute('aria-pressed')).toBe('false'…
-    209|     expect(screen.getByTestId('stream')).toBeTruthy();
++ }
+ ❯ src/analysis/auditExportMask.test.ts:87:30
+     85| 
+     86|     for (const secret of [SEC_PROMPT, SEC_FINAL, 'tok1'.repeat(4), SEC…
+     87|       expect(jsonMasked).not.toContain(secret);
+       |                              ^
+     88|     }
+     89| 
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/session/SessionPane.telemetry.test.tsx > SessionPane: шапка телеметрии (шаг 5.2-B) > P4: нажатие кнопки шага из вида «Файлы» тоже переключает на «Лента» и выставляет selectedStepIdx; отсутствующий шаг disabled
-AssertionError: expected 'false' to be 'true' // Object.is equality
-Expected: "true"
-Received: "false"
- ❯ src/components/session/SessionPane.telemetry.test.tsx:232:59
-    230|     const validBtn = within(telemetryRegion()).getByRole('button', { n…
-    231|     fireEvent.click(validBtn);
-    232|     expect(viewBtn('Лента').getAttribute('aria-pressed')).toBe('true');
-       |                                                           ^
-    233|     expect(screen.getByTestId('stream')).toBeTruthy();
-    234|     expect(useSessionStore.getState().selectedStepIdx).toBe(2);
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты
+AssertionError: expected 'Проверь токен ghp_A1A1A1A1A1A1A1A1A1A…' to be 'Проверь токен [скрыто]' // Object.is equality
+Expected: "Проверь токен [скрыто]"
+Received: "Проверь токен ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1"
+ ❯ src/analysis/auditExportMask.test.ts:113:27
+    111|     };
+    112| 
+    113|     expect(parsed.prompt).toBe(`Проверь токен ${SECRET_MARK}`);
+       |                           ^
+    114|     expect(parsed.finalResponse).toBe(`Готово, использован ${SECRET_MA…
+    115|     expect(parsed.violations[0].detail).toBe(`git push https://bob:${S…
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
  Test Files  1 failed | 1 passed (2)
-      Tests  2 failed | 14 passed (16)
-   Start at  13:55:26
-   Duration  1.69s (transform 200ms, setup 0ms, collect 613ms, tests 446ms, environment 1.62s, prepare 192ms)
+      Tests  2 failed | 43 passed (45)
+   Start at  18:51:10
+   Duration  949ms (transform 264ms, setup 0ms, collect 648ms, tests 148ms, environment 0ms, prepare 318ms)
 ```
 
-### RUN-4199 — MUT-012 restored
-- Время: 2026-11-13T12:55:28.164Z · длительность 2.6s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
+### RUN-4232 — MUT-007 restored
+- Время: 2026-11-13T17:51:11.750Z · длительность 2.2s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4199.log` (sha256 aa6cc02f9d469dbc)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4232.log` (sha256 33155409a7b9f79f)
 
 ```text
  Test Files  2 passed (2)
-      Tests  16 passed (16)
+      Tests  45 passed (45)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 224ms
- ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 234ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 40ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 67ms
  Test Files  2 passed (2)
-      Tests  16 passed (16)
-   Start at  13:55:28
-   Duration  1.69s (transform 204ms, setup 0ms, collect 611ms, tests 458ms, environment 1.56s, prepare 234ms)
+      Tests  45 passed (45)
+   Start at  18:51:12
+   Duration  914ms (transform 250ms, setup 0ms, collect 652ms, tests 107ms, environment 0ms, prepare 307ms)
 ```
 
-### MUT-012 — итог: SessionPane M4
-- HEAD: `6fbe7e7`
-- blob: `ded5d2894ba2c6d9dee4feaafc6b536d45991ca3`
-- Файл: `src/components/session/SessionPane.tsx` (sha256: ba0b57f0efa9e5801fe1e1dbaf47a3c4424effe383b2028faf5389ac30efc471 · sha256 до/после: ba0b57f0efa9 / ba0b57f0efa9)
-- Мутация: `onJumpToStep={handleJumpToStep}` → `onJumpToStep={() => {}}`
-- Команда: `npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx`
-- Прогоны: baseline RUN-4197 (exit 0) · mutant RUN-4198 (exit 1) · restored RUN-4199 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 16 failed)**
+### MUT-007 — итог: mut auditExport prompt
+- HEAD: `8740b83`
+- blob: `f80ff679df7ce2ee81f4127809556aa6ca507e42`
+- Файл: `src/analysis/auditExport.ts` (sha256: 0643e96f675bb7a94a8a6a157c28a3f57368a20b79a8778934bf827d36508f73 · sha256 до/после: 0643e96f675b / 0643e96f675b)
+- Мутация: `prompt: p.prompt === null ? null : cut(p.prompt, TEXT_EXPORT_LIMIT).text,` → `prompt: packet.prompt === null ? null : cut(packet.prompt, TEXT_EXPORT_LIMIT).text,`
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Прогоны: baseline RUN-4230 (exit 0) · mutant RUN-4231 (exit 1) · restored RUN-4232 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 45 failed)**
 
-### RUN-4200 — capture UNIT_RESULTS.md
-- Время: 2026-11-13T12:55:37.915Z · длительность 119.3s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
+### MUT-008 — mut auditExport commands (начат)
+### RUN-4233 — MUT-008 baseline
+- Время: 2026-11-13T17:51:14.379Z · длительность 2.3s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4200.log` (sha256 eb47a16060524d6a)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4233.log` (sha256 75376be284513e1b)
 
 ```text
- Test Files  119 passed (119)
-      Tests  2343 passed (2343)
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5190ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  853ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  6192ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  6238ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  8328ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4519ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4493ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1535ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1262ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4937ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  5036ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  5270ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  811ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  995ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  959ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  977ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  984ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  962ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  773ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  804ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  465ms
- Test Files  119 passed (119)
-      Tests  2343 passed (2343)
-   Start at  13:55:38
-   Duration  118.35s (transform 4.95s, setup 0ms, collect 19.54s, tests 312.06s, environment 52.63s, prepare 16.87s)
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/auditExport.test.ts (38 tests) 42ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 64ms
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  18:51:15
+   Duration  940ms (transform 244ms, setup 0ms, collect 632ms, tests 107ms, environment 1ms, prepare 320ms)
 ```
 
-### RUN-4201 — capture RUST_RESULTS.md
-- Время: 2026-11-13T12:57:37.336Z · длительность 14.1s
-- HEAD: `6fbe7e7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-4234 — MUT-008 mutant
+- Время: 2026-11-13T17:51:16.829Z · длительность 2.4s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4234.log` (sha256 19e5fdf6aa6b0501)
+
+```text
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны 22ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты 3ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > граница обрезки: вывод команды 1990 символов + секрет из 40 символов → нет первых 10 символов секрета и outputTruncated: false 10ms
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'tok1tok1tok1tok1'
+AssertionError: expected 'curl -H "Authorization: Bearer tok1to…' to be 'curl -H "Authorization: Bearer [скрыт…' // Object.is equality
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'ghp_A1A1A1'
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 42 passed (45)
+--- tail ---
++       "callId": "c1",
++       "commandLine": "x",
++       "cwd": null,
++       "exitCode": 0,
++       "status": 3,
++       "output": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa ghp_A1A1A1…",
++       "outputTruncated": true
++     }
++   ],
++   "testRuns": [],
++   "commits": [],
++   "secretsMasked": 1
++ }
+ ❯ src/analysis/auditExportMask.test.ts:177:22
+    175| 
+    176|     const json = auditToJson(packet, { workspaceRoot: ROOT });
+    177|     expect(json).not.toContain(secret40.slice(0, 10));
+       |                      ^
+    178| 
+    179|     const parsed = JSON.parse(json) as {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 42 passed (45)
+   Start at  18:51:17
+   Duration  1.03s (transform 320ms, setup 0ms, collect 756ms, tests 175ms, environment 0ms, prepare 348ms)
+```
+
+### RUN-4235 — MUT-008 restored
+- Время: 2026-11-13T17:51:19.392Z · длительность 2.5s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4235.log` (sha256 64de6c49b2852fb7)
+
+```text
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/auditExport.test.ts (38 tests) 52ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 76ms
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  18:51:20
+   Duration  1.12s (transform 354ms, setup 0ms, collect 798ms, tests 127ms, environment 0ms, prepare 379ms)
+```
+
+### MUT-008 — итог: mut auditExport commands
+- HEAD: `8740b83`
+- blob: `f80ff679df7ce2ee81f4127809556aa6ca507e42`
+- Файл: `src/analysis/auditExport.ts` (sha256: 0643e96f675bb7a94a8a6a157c28a3f57368a20b79a8778934bf827d36508f73 · sha256 до/после: 0643e96f675b / 0643e96f675b)
+- Мутация: `commands: p.commands.map((c) => {` → `commands: packet.commands.map((c) => {`
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Прогоны: baseline RUN-4233 (exit 0) · mutant RUN-4234 (exit 1) · restored RUN-4235 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 45 failed)**
+
+### MUT-009 — mut auditCli exportOptions (начат)
+### RUN-4236 — MUT-009 baseline
+- Время: 2026-11-13T17:51:22.264Z · длительность 3.1s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4236.log` (sha256 f7782b5b72a9139e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 843ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  825ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:51:23
+   Duration  1.59s (transform 243ms, setup 0ms, collect 354ms, tests 843ms, environment 0ms, prepare 136ms)
+```
+
+### RUN-4237 — MUT-009 mutant
+- Время: 2026-11-13T17:51:25.425Z · длительность 2.6s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4237.log` (sha256 bb27ea5630eb7019)
+
+```text
+   × CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli на шагах с секретом в команде: без флага скрыт, с --no-mask виден и secretsMasked: null 20ms
+   × сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть 511ms
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to contain 'ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A…'
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Чисто*…' to contain 'ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A…'
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+--- tail ---
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Готово
++
++ ## Маскировка секретов
++ Скрыто фрагментов: 1
++
+ ❯ tests/secret_mask_cli.test.ts:291:28
+    289|     const mdUnmasked = cli(['--steps-json', stepsFile, '--no-process',…
+    290|     expect(mdUnmasked.code).toBe(0);
+    291|     expect(mdUnmasked.out).toContain(SECRET_GH);
+       |                            ^
+    292| 
+    293|     const jsonUnmasked = cli([
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  18:51:26
+   Duration  1.38s (transform 248ms, setup 0ms, collect 353ms, tests 536ms, environment 0ms, prepare 153ms)
+```
+
+### RUN-4238 — MUT-009 restored
+- Время: 2026-11-13T17:51:28.189Z · длительность 3.0s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4238.log` (sha256 39bbe0fdd528a4ba)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 794ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  775ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:51:29
+   Duration  1.63s (transform 257ms, setup 0ms, collect 365ms, tests 794ms, environment 0ms, prepare 170ms)
+```
+
+### MUT-009 — итог: mut auditCli exportOptions
+- HEAD: `8740b83`
+- blob: `9cb32a33bec7e8cd2b2478330157544adea82f75`
+- Файл: `src/analysis/auditCli.ts` (sha256: 7dd7c950794c933004551a8179386b00ea5e01e5cd6f2d1308e13be76c10ac14 · sha256 до/после: 7dd7c950794c / 7dd7c950794c)
+- Мутация: `const exportOptions = args.noMask ? { mask: false } : undefined;` → `const exportOptions = undefined;`
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Прогоны: baseline RUN-4236 (exit 0) · mutant RUN-4237 (exit 1) · restored RUN-4238 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 5 failed)**
+
+### MUT-010 — mut auditCli telemetry-mask (начат)
+### RUN-4239 — MUT-010 baseline
+- Время: 2026-11-13T17:51:31.580Z · длительность 3.3s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4239.log` (sha256 c5df56e8f6a619d8)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 904ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  883ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:51:32
+   Duration  1.95s (transform 325ms, setup 0ms, collect 446ms, tests 904ms, environment 0ms, prepare 121ms)
+```
+
+### RUN-4240 — MUT-010 mutant
+- Время: 2026-11-13T17:51:34.994Z · длительность 3.0s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4240.log` (sha256 19ba2044af738ae9)
+
+```text
+   × CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli с --telemetry: секрет в error вызова модели скрыт в JSON и Markdown, но не входит в secretsMasked; исходная телеметрия не мутирует 11ms
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' not to contain 'sk-ab12ab12ab12ab12ab12'
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+--- tail ---
++       "input_tokens": 100,
++       "output_tokens": 20,
++       "cache_read_tokens": 0,
++       "cache_write_tokens": 0,
++       "thinking_output_tokens": 5,
++       "response_output_tokens": 15
++     },
++     "calls_with_usage": 1,
++     "compactions": [],
++     "undecoded": []
++   }
++ }
++
+ ❯ tests/secret_mask_cli.test.ts:230:32
+    228|     });
+    229|     expect(jsonRes.exitCode).toBe(0);
+    230|     expect(jsonRes.stdout).not.toContain(SECRET_TEL);
+       |                                ^
+    231|     const parsed = JSON.parse(jsonRes.stdout) as {
+    232|       secretsMasked: number;
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  18:51:36
+   Duration  1.73s (transform 286ms, setup 0ms, collect 387ms, tests 893ms, environment 0ms, prepare 150ms)
+```
+
+### RUN-4241 — MUT-010 restored
+- Время: 2026-11-13T17:51:38.070Z · длительность 2.9s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4241.log` (sha256 58303521c4734269)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 762ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  742ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:51:39
+   Duration  1.64s (transform 268ms, setup 0ms, collect 382ms, tests 762ms, environment 0ms, prepare 126ms)
+```
+
+### MUT-010 — итог: mut auditCli telemetry-mask
+- HEAD: `8740b83`
+- blob: `9cb32a33bec7e8cd2b2478330157544adea82f75`
+- Файл: `src/analysis/auditCli.ts` (sha256: 7dd7c950794c933004551a8179386b00ea5e01e5cd6f2d1308e13be76c10ac14 · sha256 до/после: 7dd7c950794c / 7dd7c950794c)
+- Мутация: `telemetry && !args.noMask ? maskDeep(telemetry).value : telemetry;` → `telemetry;`
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Прогоны: baseline RUN-4239 (exit 0) · mutant RUN-4240 (exit 1) · restored RUN-4241 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
+
+### MUT-011 — mut secretMask R5-sq-len (начат)
+### RUN-4242 — MUT-011 baseline
+- Время: 2026-11-13T17:51:48.072Z · длительность 1.9s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4242.log` (sha256 8cfd6bde20c9cbe5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/secretMask.test.ts (57 tests) 12ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:51:49
+   Duration  634ms (transform 89ms, setup 0ms, collect 91ms, tests 12ms, environment 0ms, prepare 229ms)
+```
+
+### RUN-4243 — MUT-011 mutant
+- Время: 2026-11-13T17:51:50.069Z · длительность 1.8s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4243.log` (sha256 76848a4425c19be6)
+
+```text
+   × secretMask: R5 — именованные значения и свойства (п.1.2) > R5: значение из 7 символов не скрывается ни в одном виде 10ms
+AssertionError: $env:X_TOKEN = '1234567': expected { …(2) } to deeply equal { …(2) }
+ Test Files  1 failed (1)
+      Tests  1 failed | 56 passed (57)
+--- tail ---
+   ✓ secretMask: R5 — именованные значения и свойства (п.1.2) > п.1.2: текст без секретов возвращается без изменений с count: 0 0ms
+   ✓ secretMask: maskDeep > маскирует строки во вложенных объектах и массивах, сохраняя ключи, их порядок и примитивы, без мутации входа 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/secretMask.test.ts > secretMask: R5 — именованные значения и свойства (п.1.2) > R5: значение из 7 символов не скрывается ни в одном виде
+AssertionError: $env:X_TOKEN = '1234567': expected { …(2) } to deeply equal { …(2) }
+- Expected
++ Received
+  {
+-   "count": 0,
+-   "text": "$env:X_TOKEN = '1234567'",
++   "count": 1,
++   "text": "$env:X_TOKEN = '[скрыто]'",
+  }
+ ❯ src/analysis/secretMask.test.ts:181:33
+    179|   it('R5: значение из 7 символов не скрывается ни в одном виде', () =>…
+    180|     for (const s of ['API_KEY=val1234', 'API_KEY="1234567"', "$env:X_T…
+    181|       expect(maskSecrets(s), s).toEqual({ text: s, count: 0 });
+       |                                 ^
+    182|     }
+    183|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 56 passed (57)
+   Start at  18:51:51
+   Duration  560ms (transform 60ms, setup 0ms, collect 69ms, tests 21ms, environment 0ms, prepare 197ms)
+```
+
+### RUN-4244 — MUT-011 restored
+- Время: 2026-11-13T17:51:51.980Z · длительность 1.8s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4244.log` (sha256 bdd658b3a970ef2c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/secretMask.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/secretMask.test.ts (57 tests) 13ms
+ Test Files  1 passed (1)
+      Tests  57 passed (57)
+   Start at  18:51:53
+   Duration  536ms (transform 60ms, setup 0ms, collect 72ms, tests 13ms, environment 0ms, prepare 158ms)
+```
+
+### MUT-011 — итог: mut secretMask R5-sq-len
+- HEAD: `8740b83`
+- blob: `5111e6b66f9f379f6d6a28908ad1e4f8493a5ed0`
+- Файл: `src/analysis/secretMask.ts` (sha256: 7260606f934661b20a253220082083a638df610fde3f5fa97b607f3fa0151920 · sha256 до/после: 7260606f9346 / 7260606f9346)
+- Мутация: `([^'\\r\\n]{8,})` → `([^'\\r\\n]{7,})`
+- Команда: `npm test -- --run src/analysis/secretMask.test.ts`
+- Прогоны: baseline RUN-4242 (exit 0) · mutant RUN-4243 (exit 1) · restored RUN-4244 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 57 failed)**
+
+### MUT-012 — mut auditExport md-prompt (начат)
+### RUN-4245 — MUT-012 baseline
+- Время: 2026-11-13T17:51:54.235Z · длительность 2.2s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4245.log` (sha256 00b44241cdb028c6)
+
+```text
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/auditExport.test.ts (38 tests) 40ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 65ms
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  18:51:55
+   Duration  888ms (transform 263ms, setup 0ms, collect 620ms, tests 106ms, environment 0ms, prepare 321ms)
+```
+
+### RUN-4246 — MUT-012 mutant
+- Время: 2026-11-13T17:51:56.586Z · длительность 2.0s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4246.log` (sha256 5469762724391c42)
+
+```text
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты 11ms
+AssertionError: expected '# Аудит сессии s-fields\n\nВердикт: *…' to contain '> Проверь токен [скрыто]'
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 44 passed (45)
+--- tail ---
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Готово, использован [скрыто]
++
++ ## Маскировка секретов
++ Скрыто фрагментов: 5
++
+ ❯ src/analysis/auditExportMask.test.ts:122:16
+    120| 
+    121|     const md = auditToMarkdown(packet, meta);
+    122|     expect(md).toContain(`> Проверь токен ${SECRET_MARK}`);
+       |                ^
+    123|     expect(md).toContain(`> Готово, использован ${SECRET_MARK}`);
+    124|     expect(md).toContain(`- [предупреждение] шаг 1 · git push — git pu…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 44 passed (45)
+   Start at  18:51:57
+   Duration  831ms (transform 261ms, setup 0ms, collect 644ms, tests 111ms, environment 0ms, prepare 301ms)
+```
+
+### RUN-4247 — MUT-012 restored
+- Время: 2026-11-13T17:51:58.751Z · длительность 2.2s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4247.log` (sha256 40b38dd1f3d1bccc)
+
+```text
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/auditExport.test.ts (38 tests) 37ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 63ms
+ Test Files  2 passed (2)
+      Tests  45 passed (45)
+   Start at  18:51:59
+   Duration  971ms (transform 297ms, setup 0ms, collect 686ms, tests 100ms, environment 1ms, prepare 358ms)
+```
+
+### MUT-012 — итог: mut auditExport md-prompt
+- HEAD: `8740b83`
+- blob: `f80ff679df7ce2ee81f4127809556aa6ca507e42`
+- Файл: `src/analysis/auditExport.ts` (sha256: 0643e96f675bb7a94a8a6a157c28a3f57368a20b79a8778934bf827d36508f73 · sha256 до/после: 0643e96f675b / 0643e96f675b)
+- Мутация: `appendQuoteSection('## Задание', p.prompt);` → `appendQuoteSection('## Задание', packet.prompt);`
+- Команда: `npm test -- --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts`
+- Прогоны: baseline RUN-4245 (exit 0) · mutant RUN-4246 (exit 1) · restored RUN-4247 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 45 failed)**
+
+### MUT-013 — mut auditCli parse (начат)
+### RUN-4248 — MUT-013 baseline
+- Время: 2026-11-13T17:52:01.404Z · длительность 2.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4248.log` (sha256 4106149a4958109d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 667ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  649ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:52:02
+   Duration  1.51s (transform 250ms, setup 0ms, collect 356ms, tests 667ms, environment 0ms, prepare 150ms)
+```
+
+### RUN-4249 — MUT-013 mutant
+- Время: 2026-11-13T17:52:04.307Z · длительность 2.6s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4249.log` (sha256 c655d15f1287a6c7)
+
+```text
+   × CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > parseCliArgs: --no-mask → noMask: true; без флага ключа нет; --no-mask=1 → точная ошибка 7ms
+   × CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli на шагах с секретом в команде: без флага скрыт, с --no-mask виден и secretsMasked: null 18ms
+   × CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli с --telemetry: секрет в error вызова модели скрыт в JSON и Markdown, но не входит в secretsMasked; исходная телеметрия не мутирует 6ms
+   × сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть 555ms
+AssertionError: expected undefined to be true // Object.is equality
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to contain 'ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A…'
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to contain 'sk-ab12ab12ab12ab12ab12'
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Чисто*…' to contain 'ghp_A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A1A…'
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+--- tail ---
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ > Готово
++
++ ## Маскировка секретов
++ Скрыто фрагментов: 1
++
+ ❯ tests/secret_mask_cli.test.ts:291:28
+    289|     const mdUnmasked = cli(['--steps-json', stepsFile, '--no-process',…
+    290|     expect(mdUnmasked.code).toBe(0);
+    291|     expect(mdUnmasked.out).toContain(SECRET_GH);
+       |                            ^
+    292| 
+    293|     const jsonUnmasked = cli([
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  18:52:05
+   Duration  1.34s (transform 245ms, setup 0ms, collect 352ms, tests 590ms, environment 0ms, prepare 140ms)
+```
+
+### RUN-4250 — MUT-013 restored
+- Время: 2026-11-13T17:52:07.033Z · длительность 2.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4250.log` (sha256 6904e90a2f51ba47)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 666ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  647ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:52:08
+   Duration  1.55s (transform 245ms, setup 0ms, collect 348ms, tests 666ms, environment 0ms, prepare 142ms)
+```
+
+### MUT-013 — итог: mut auditCli parse
+- HEAD: `8740b83`
+- blob: `9cb32a33bec7e8cd2b2478330157544adea82f75`
+- Файл: `src/analysis/auditCli.ts` (sha256: 7dd7c950794c933004551a8179386b00ea5e01e5cd6f2d1308e13be76c10ac14 · sha256 до/после: 7dd7c950794c / 7dd7c950794c)
+- Мутация: `noMaskFlag = true;` → `noMaskFlag = false;`
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Прогоны: baseline RUN-4248 (exit 0) · mutant RUN-4249 (exit 1) · restored RUN-4250 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 5 failed)**
+
+### MUT-014 — mut auditCli key-omit (начат)
+### RUN-4251 — MUT-014 baseline
+- Время: 2026-11-13T17:52:10.189Z · длительность 2.8s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4251.log` (sha256 29a88812fe85c9f3)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 725ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  703ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:52:11
+   Duration  1.52s (transform 259ms, setup 0ms, collect 368ms, tests 725ms, environment 0ms, prepare 199ms)
+```
+
+### RUN-4252 — MUT-014 mutant
+- Время: 2026-11-13T17:52:13.117Z · длительность 2.8s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4252.log` (sha256 fb93b1894d992c69)
+
+```text
+   × CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > parseCliArgs: --no-mask → noMask: true; без флага ключа нет; --no-mask=1 → точная ошибка 8ms
+AssertionError: expected true to be false // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+--- tail ---
+   × CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > parseCliArgs: --no-mask → noMask: true; без флага ключа нет; --no-mask=1 → точная ошибка 8ms
+     → expected true to be false // Object.is equality
+   ✓ CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > USAGE: строка --no-mask идёт сразу после --telemetry и совпадает посимвольно 0ms
+   ✓ CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli на шагах с секретом в команде: без флага скрыт, с --no-mask виден и secretsMasked: null 13ms
+   ✓ CLI маскировки: runAuditCli и --telemetry (п.3, п.5 ТЗ) > runAuditCli с --telemetry: секрет в error вызова модели скрыт в JSON и Markdown, но не входит в secretsMasked; исходная телеметрия не мутирует 2ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  704ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/secret_mask_cli.test.ts > CLI маскировки: parseCliArgs и USAGE (п.3, п.5 ТЗ) > parseCliArgs: --no-mask → noMask: true; без флага ключа нет; --no-mask=1 → точная ошибка
+AssertionError: expected true to be false // Object.is equality
+- Expected
++ Received
+- false
++ true
+ ❯ tests/secret_mask_cli.test.ts:145:37
+    143| 
+    144|     const withoutFlag = okArgs(['s.db']) as CliArgs & { noMask?: boole…
+    145|     expect('noMask' in withoutFlag).toBe(false);
+       |                                     ^
+    146|     expect(withoutFlag.noMask).toBeUndefined();
+    147| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  18:52:14
+   Duration  1.54s (transform 223ms, setup 0ms, collect 321ms, tests 730ms, environment 0ms, prepare 155ms)
+```
+
+### RUN-4253 — MUT-014 restored
+- Время: 2026-11-13T17:52:16.014Z · длительность 2.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4253.log` (sha256 7413c4b80f52deef)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/secret_mask_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 739ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  721ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  18:52:16
+   Duration  1.57s (transform 251ms, setup 0ms, collect 355ms, tests 739ms, environment 0ms, prepare 181ms)
+```
+
+### MUT-014 — итог: mut auditCli key-omit
+- HEAD: `8740b83`
+- blob: `9cb32a33bec7e8cd2b2478330157544adea82f75`
+- Файл: `src/analysis/auditCli.ts` (sha256: 7dd7c950794c933004551a8179386b00ea5e01e5cd6f2d1308e13be76c10ac14 · sha256 до/после: 7dd7c950794c / 7dd7c950794c)
+- Мутация: `...(noMaskFlag ? { noMask: true } : {}),` → `noMask: noMaskFlag,`
+- Команда: `npm test -- --run tests/secret_mask_cli.test.ts`
+- Прогоны: baseline RUN-4251 (exit 0) · mutant RUN-4252 (exit 1) · restored RUN-4253 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
+
+### RUN-4254 — capture UNIT_RESULTS.md
+- Время: 2026-11-13T17:52:24.094Z · длительность 163.9s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4254.log` (sha256 c8976e8d08ca518f)
+
+```text
+   × aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66) 5660ms
+ Test Files  1 failed | 122 passed (123)
+      Tests  1 failed | 2412 passed (2413)
+--- tail ---
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  1044ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  1126ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  1209ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  1097ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  1267ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  1252ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  897ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  1052ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  508ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/repo_check_real.test.ts > aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ tests/repo_check_real.test.ts:195:3
+    193|   }
+    194| 
+    195|   it('RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный вр…
+       |   ^
+    196|     const emptySteps = join(tmp, 'empty.json');
+    197|     writeFileSync(emptySteps, '[]', 'utf8');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 122 passed (123)
+      Tests  1 failed | 2412 passed (2413)
+   Start at  18:52:25
+   Duration  162.71s (transform 6.85s, setup 0ms, collect 27.06s, tests 450.19s, environment 72.24s, prepare 22.61s)
+```
+
+### RUN-4255 — capture RUST_RESULTS.md
+- Время: 2026-11-13T17:55:08.143Z · длительность 3.2s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4201.log` (sha256 d223d27d97a7db41)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4255.log` (sha256 015ab63a4410412a)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
+running 5 tests
+test e1_retries_nonzero_is_read_from_field_14 ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
+test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
+test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
+test e5_json_field_names_match_ts_types ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-4256 — capture UNIT_RESULTS.md
+- Время: 2026-11-13T17:55:22.684Z · длительность 160.0s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4256.log` (sha256 c4a2d3f10b23edd3)
+
+```text
+ Test Files  123 passed (123)
+      Tests  2413 passed (2413)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6590ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1030ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  7543ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  7473ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  9937ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  5321ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  5211ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1719ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1905ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  7410ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  6672ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  6354ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  1012ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  1159ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  1119ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  1098ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  1131ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  1146ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  932ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  989ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  512ms
+ Test Files  123 passed (123)
+      Tests  2413 passed (2413)
+   Start at  18:55:23
+   Duration  158.81s (transform 9.70s, setup 0ms, collect 29.16s, tests 437.84s, environment 73.05s, prepare 22.52s)
+```
+
+### RUN-4257 — capture RUST_RESULTS.md
+- Время: 2026-11-13T17:58:02.787Z · длительность 2.7s
+- HEAD: `8740b83` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4257.log` (sha256 d21b6c82bc30e790)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
@@ -1366,47 +1707,18 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t3_step_indices_packed_and_unpacked ... ok
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
 test t5_model_identity_label_all_four_cases ... ok
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-4202 — step-5.2b verify
-- Время: 2026-11-13T12:59:14.135Z · длительность 0.8s
-- HEAD: `b8d289e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 514b89f`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-4202.log` (sha256 ab7b6e438bc795bd)
-
-```text
-Задача 514b89f..b8d289e · последний коммит с кодом 6fbe7e7
-✔ Роли (check_roles): ROLES OK, 5 коммитов
-✔ Красный гейт [UNIT]: RUN-4159 на 27dcf80: exit 1, 2324 passed, 19 failed
-✔ Зелёный гейт [UNIT]: RUN-4163 на 6fbe7e7: 2343 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-4161 на 6fbe7e7: exit 0
-✔ Обязательная команда «npm run build»: RUN-4162 на 6fbe7e7: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-4200 на 6fbe7e7: 2343 passed, 0 failed
-✔ Мутации [src/components/session/SessionPane.tsx]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на 6fbe7e7: MUT-009, MUT-010, MUT-011, MUT-012)
-✔ Мутации [src/components/telemetry/TelemetryHeader.tsx]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 6fbe7e7: MUT-005, MUT-006, MUT-007, MUT-008)
-✔ Мутации [src/components/telemetry/format.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 6fbe7e7: MUT-001, MUT-002, MUT-003, MUT-004)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 43
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ мутации для src/App.css не требуются по трейлеру Mutation-Exempt: только стили, поведения нет — аудитор проверяет обоснование
-TASK DONE
 ```
 
