@@ -1,0 +1,67 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/auditExportMask.test.ts src/analysis/auditExport.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/auditExport.test.ts (38 tests) 42ms
+ ❯ src/analysis/auditExportMask.test.ts (7 tests | 3 failed) 68ms
+   × auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны 11ms
+     → expected +0 to be null
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON и Markdown: секреты в prompt, finalResponse, commandLine, output и detail нарушения скрыты 2ms
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > граница обрезки: вывод команды 1990 символов + секрет из 40 символов → нет первых 10 символов секрета и outputTruncated: false 2ms
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > хвост Markdown — точный текст из п.2 в обоих режимах 0ms
+   ✓ auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > meta (workspaceRoot, sessionId) не маскируется; переданный packet после вызова не меняется 2ms
+   × auditExport: настоящие данные — нет ложных срабатываний > real_steps_7363ff4a.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 26ms
+     → expected +0 to be null
+   × auditExport: настоящие данные — нет ложных срабатываний > repo317_steps_404239c0.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null) 25ms
+     → expected +0 to be null
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: маскировка секретов в JSON и Markdown (п.2, п.5 ТЗ) > JSON: secretsMasked — последний ключ, равен числу скрытых фрагментов; при { mask: false } равен null и секреты видны
+AssertionError: expected +0 to be null
+
+- Expected: 
+null
+
++ Received: 
+0
+
+ ❯ src/analysis/auditExportMask.test.ts:94:42
+     92|     const keysUnmasked = Object.keys(parsedUnmasked);
+     93|     expect(keysUnmasked[keysUnmasked.length - 1]).toBe('secretsMasked'…
+     94|     expect(parsedUnmasked.secretsMasked).toBeNull();
+       |                                          ^
+     95| 
+     96|     for (const secret of [SEC_PROMPT, SEC_FINAL, SEC_CMD, SEC_OUT, SEC…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: настоящие данные — нет ложных срабатываний > real_steps_7363ff4a.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null)
+ FAIL  src/analysis/auditExportMask.test.ts > auditExport: настоящие данные — нет ложных срабатываний > repo317_steps_404239c0.json: JSON со скрытием и без совпадают во всём кроме secretsMasked (0 vs null)
+AssertionError: expected +0 to be null
+
+- Expected: 
+null
+
++ Received: 
+0
+
+ ❯ src/analysis/auditExportMask.test.ts:238:36
+    236| 
+    237|     expect(masked.secretsMasked).toBe(0);
+    238|     expect(unmasked.secretsMasked).toBeNull();
+       |                                    ^
+    239| 
+    240|     const { secretsMasked: _m, ...maskedRest } = masked;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 42 passed (45)
+   Start at  19:17:40
+   Duration  839ms (transform 243ms, setup 0ms, collect 593ms, tests 110ms, environment 0ms, prepare 297ms)
+
