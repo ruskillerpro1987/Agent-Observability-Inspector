@@ -1,4 +1,6 @@
+// CONTRACT-STUB
 import type { DecodedStep } from '../types/domain';
+import type { SessionTelemetry } from '../types/telemetry';
 import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
@@ -49,6 +51,7 @@ export interface CliArgs {
   integrity?: boolean;
   promptScope?: boolean;
   repo?: boolean;
+  telemetry?: boolean;
   allowOutside: string[];
   require: string[];
   requireFile: string | null;
@@ -288,6 +291,7 @@ export interface RunAuditCliInput {
   requireFileText: string | null;
   promptText: string | null;
   repoReader?: RepoReader | null;
+  telemetry?: SessionTelemetry | null;
 }
 
 export interface RunAuditCliResult {

@@ -1,4 +1,6 @@
+// CONTRACT-STUB
 import type { DecodedStep, TrajectoryMeta } from './domain';
+import type { SessionTelemetry } from './telemetry';
 
 export const SUBAGENT_STATE_VARIANTS = ['alive', 'killed', 'unknown'] as const;
 export type SubagentState = (typeof SUBAGENT_STATE_VARIANTS)[number];
@@ -44,4 +46,5 @@ export interface SessionDetails {
   parent_missing: boolean;
   step_count: number;
   steps: DecodedStep[];
+  telemetry?: SessionTelemetry;
 }

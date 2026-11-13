@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use tauri::Manager;
@@ -8,6 +9,7 @@ use crate::engine::discovery::{
     discover_sessions_with, DiscoveryError, DiscoveryOptions, IdentityMode, SubagentState,
 };
 use crate::engine::step_decoder::decode_steps;
+use crate::engine::telemetry::{build_session_telemetry, SessionTelemetry};
 use crate::interfaces::ipc_commands::IpcError;
 use crate::interfaces::timetravel_ipc::{remember_session, LoadedSessionCache};
 
@@ -57,6 +59,7 @@ pub struct SessionDetailsDto {
     pub parent_missing: bool,
     pub step_count: u64,
     pub steps: Vec<DecodedStep>,
+    pub telemetry: SessionTelemetry,
 }
 
 pub fn discovery_error_code(e: &DiscoveryError) -> &'static str {
@@ -203,6 +206,7 @@ pub fn load_session_details_from_roots(
 
     let steps =
         decode_steps(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
+    let telemetry = build_session_telemetry(&raw.gen_metadata, &raw.executor_metadata);
 
     Ok(SessionDetailsDto {
         cascade_id: session_id.to_string(),
@@ -211,6 +215,7 @@ pub fn load_session_details_from_roots(
         parent_missing: discovered.parent_missing,
         step_count: steps.len() as u64,
         steps,
+        telemetry,
     })
 }
 
@@ -238,6 +243,7 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
 
     let steps =
         decode_steps(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
+    let telemetry = build_session_telemetry(&raw.gen_metadata, &raw.executor_metadata);
 
     Ok(SessionDetailsDto {
         cascade_id: raw.trajectory_meta.cascade_id.clone(),
@@ -246,6 +252,7 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
         parent_missing: false,
         step_count: steps.len() as u64,
         steps,
+        telemetry,
     })
 }
 
