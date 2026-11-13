@@ -4,6 +4,7 @@ import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
 import type { RepoReader } from './repoCheck';
+import { maskDeep } from './secretMask';
 import { formatTelemetryMarkdown } from './telemetryReport';
 
 export const EXIT_CODES = {
@@ -34,6 +35,7 @@ export const USAGE = [
   '  --prompt-scope           Сверять правки защищённых файлов с текстом задания',
   '  --repo                   Сверять коммиты, файлы верификатора и логи прогонов с git-репозиторием',
   '  --telemetry              Добавить раздел телеметрии модели (токены, контекст, запуски)',
+  '  --no-mask                Не скрывать секреты в отчёте (по умолчанию скрываются)',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -53,6 +55,7 @@ export interface CliArgs {
   promptScope?: boolean;
   repo?: boolean;
   telemetry?: boolean;
+  noMask?: boolean;
   allowOutside: string[];
   require: string[];
   requireFile: string | null;
@@ -92,6 +95,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let promptScopeFlag = false;
   let repoFlag = false;
   let telemetryFlag = false;
+  let noMaskFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -191,6 +195,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       continue;
     }
 
+    if (name === '--no-mask') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --no-mask не принимает значение' };
+      }
+      noMaskFlag = true;
+      continue;
+    }
+
     if (!VALUE_OPTIONS.has(name)) {
       return { kind: 'error', message: `Неизвестный параметр: ${name}` };
     }
@@ -267,6 +279,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       ...(promptScopeFlag ? { promptScope: true } : {}),
       ...(repoFlag ? { repo: true } : {}),
       ...(telemetryFlag ? { telemetry: true } : {}),
+      ...(noMaskFlag ? { noMask: true } : {}),
       allowOutside,
       require,
       requireFile,
@@ -409,20 +422,26 @@ export function runAuditCli({
     packet.prompt = promptText.trimEnd();
   }
 
+  const exportOptions = args.noMask ? { mask: false } : undefined;
+  const effectiveTelemetry =
+    telemetry && !args.noMask ? maskDeep(telemetry).value : telemetry;
   const meta = { workspaceRoot, sessionId };
   let stdout: string;
   if (args.format === 'json') {
-    const baseJson = auditToJson(packet, meta);
-    if (args.telemetry && telemetry) {
+    const baseJson = auditToJson(packet, meta, exportOptions);
+    if (args.telemetry && effectiveTelemetry) {
       const obj = JSON.parse(baseJson) as Record<string, unknown>;
-      obj.telemetry = telemetry;
+      obj.telemetry = effectiveTelemetry;
       stdout = `${JSON.stringify(obj, null, 2)}\n`;
     } else {
       stdout = `${baseJson}\n`;
     }
   } else {
-    const md = auditToMarkdown(packet, meta);
-    stdout = args.telemetry && telemetry ? `${md}\n${formatTelemetryMarkdown(telemetry)}\n` : md;
+    const md = auditToMarkdown(packet, meta, exportOptions);
+    stdout =
+      args.telemetry && effectiveTelemetry
+        ? `${md}\n${formatTelemetryMarkdown(effectiveTelemetry)}\n`
+        : md;
   }
 
   let exitCode: number = EXIT_CODES[packet.verdict];

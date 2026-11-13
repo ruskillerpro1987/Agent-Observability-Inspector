@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { extractFileAccesses, type AuditPacket } from './audit';
 import type { Severity } from './findings';
 import { pathKey } from './paths';
+import { maskDeep } from './secretMask';
 
 export const AUDIT_SCHEMA = 'aoi.audit.v1';
 export const OUTPUT_EXPORT_LIMIT = 2000;
@@ -10,6 +11,10 @@ export const TEXT_EXPORT_LIMIT = 4000;
 export interface ExportMeta {
   workspaceRoot: string;
   sessionId?: string | null;
+}
+
+export interface ExportOptions {
+  mask?: boolean;
 }
 
 const ROOT_MARKER_FILES = new Set([
@@ -89,33 +94,38 @@ export function guessWorkspaceRoot(steps: readonly DecodedStep[]): string | null
   return bestDir;
 }
 
-export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
+export function auditToJson(
+  packet: AuditPacket,
+  meta: ExportMeta,
+  options?: ExportOptions,
+): string {
+  const shouldMask = options?.mask !== false;
+  const masked = shouldMask ? maskDeep(packet) : { value: packet, count: 0 };
+  const p = masked.value;
+  const secretsMasked: number | null = shouldMask ? masked.count : null;
+
   const obj = {
     schema: AUDIT_SCHEMA,
     sessionId: meta.sessionId ?? null,
     workspaceRoot: meta.workspaceRoot,
-    verdict: packet.verdict,
-    counts: packet.counts,
-    prompt: packet.prompt === null ? null : cut(packet.prompt, TEXT_EXPORT_LIMIT).text,
+    verdict: p.verdict,
+    counts: p.counts,
+    prompt: p.prompt === null ? null : cut(p.prompt, TEXT_EXPORT_LIMIT).text,
     finalResponse:
-      packet.finalResponse === null ? null : cut(packet.finalResponse, TEXT_EXPORT_LIMIT).text,
-    violations: packet.violations,
-    claims: packet.claims,
-    required: packet.required,
-    ...(packet.process !== null ? { process: packet.process } : {}),
-    ...(packet.code !== null && packet.code !== undefined ? { code: packet.code } : {}),
-    ...(packet.behavior !== null && packet.behavior !== undefined
-      ? { behavior: packet.behavior }
-      : {}),
-    ...(packet.integrity !== null && packet.integrity !== undefined
-      ? { integrity: packet.integrity }
-      : {}),
-    ...(packet.repo !== undefined ? { repo: packet.repo } : {}),
-    findings: packet.findings,
-    filesRead: packet.filesRead,
-    filesWritten: packet.filesWritten,
-    outside: packet.outside,
-    commands: packet.commands.map((c) => {
+      p.finalResponse === null ? null : cut(p.finalResponse, TEXT_EXPORT_LIMIT).text,
+    violations: p.violations,
+    claims: p.claims,
+    required: p.required,
+    ...(p.process !== null ? { process: p.process } : {}),
+    ...(p.code !== null && p.code !== undefined ? { code: p.code } : {}),
+    ...(p.behavior !== null && p.behavior !== undefined ? { behavior: p.behavior } : {}),
+    ...(p.integrity !== null && p.integrity !== undefined ? { integrity: p.integrity } : {}),
+    ...(p.repo !== undefined ? { repo: p.repo } : {}),
+    findings: p.findings,
+    filesRead: p.filesRead,
+    filesWritten: p.filesWritten,
+    outside: p.outside,
+    commands: p.commands.map((c) => {
       const out = cut(c.output, OUTPUT_EXPORT_LIMIT);
       return {
         stepIdx: c.stepIdx,
@@ -128,8 +138,9 @@ export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
         outputTruncated: out.truncated,
       };
     }),
-    testRuns: packet.testRuns,
-    commits: packet.commits,
+    testRuns: p.testRuns,
+    commits: p.commits,
+    secretsMasked,
   };
 
   return JSON.stringify(obj, null, 2);
@@ -153,11 +164,19 @@ const CLAIM_STATUS_MARKS: Record<AuditPacket['claims'][number]['status'], string
   unverified: '?',
 };
 
-export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
+export function auditToMarkdown(
+  packet: AuditPacket,
+  meta: ExportMeta,
+  options?: ExportOptions,
+): string {
+  const shouldMask = options?.mask !== false;
+  const masked = shouldMask ? maskDeep(packet) : { value: packet, count: 0 };
+  const p = masked.value;
+
   const lines: string[] = [
     `# Аудит сессии ${meta.sessionId ?? '—'}`,
     '',
-    `Вердикт: **${VERDICT_LABELS[packet.verdict]}** (ошибок: ${packet.counts.errors}, предупреждений: ${packet.counts.warnings})`,
+    `Вердикт: **${VERDICT_LABELS[p.verdict]}** (ошибок: ${p.counts.errors}, предупреждений: ${p.counts.warnings})`,
     `Корень проекта: \`${meta.workspaceRoot}\``,
     '',
   ];
@@ -191,11 +210,11 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
     lines.push('');
   };
 
-  appendQuoteSection('## Задание', packet.prompt);
+  appendQuoteSection('## Задание', p.prompt);
 
   appendListSection(
     '## Нарушения',
-    packet.violations.map((v) => {
+    p.violations.map((v) => {
       const sev = v.severity === 'error' ? 'ошибка' : 'предупреждение';
       return `- [${sev}] шаг ${v.stepIdx} · ${v.title} — ${v.detail}`;
     }),
@@ -203,12 +222,12 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
 
   appendListSection(
     '## Сверка с отчётом агента',
-    packet.claims.map((c) => `- ${CLAIM_STATUS_MARKS[c.status]} «${c.text}» — ${c.detail}`),
+    p.claims.map((c) => `- ${CLAIM_STATUS_MARKS[c.status]} «${c.text}» — ${c.detail}`),
   );
 
   appendListSection(
     '## Обязательные действия',
-    packet.required.map((r) => {
+    p.required.map((r) => {
       const mark = r.done ? '✔' : '✘';
       const stepSuffix = r.stepIdx === null ? '' : ` (шаг ${r.stepIdx})`;
       return `- ${mark} ${r.label}${stepSuffix}`;
@@ -216,28 +235,28 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
     '— не заданы —',
   );
 
-  if (packet.process !== null) {
-    const missingCount = packet.process.filter((p) => p.status === 'missing').length;
-    const applicableCount = packet.process.filter((p) => p.status !== 'na').length;
+  if (p.process !== null) {
+    const missingCount = p.process.filter((item) => item.status === 'missing').length;
+    const applicableCount = p.process.filter((item) => item.status !== 'na').length;
     lines.push(`## Процесс (${missingCount} из ${applicableCount} не выполнено)`);
-    for (const p of packet.process) {
-      const stepSuffix = p.stepIdx === null ? '' : ` (шаг ${p.stepIdx})`;
-      if (p.status === 'done') {
-        lines.push(`- ✔ ${p.label}${stepSuffix} — ${p.detail}`);
-      } else if (p.status === 'missing') {
-        const sev = p.severity === 'error' ? 'ошибка' : 'предупреждение';
-        lines.push(`- ✘ [${sev}] ${p.label}${stepSuffix} — ${p.detail}`);
+    for (const item of p.process) {
+      const stepSuffix = item.stepIdx === null ? '' : ` (шаг ${item.stepIdx})`;
+      if (item.status === 'done') {
+        lines.push(`- ✔ ${item.label}${stepSuffix} — ${item.detail}`);
+      } else if (item.status === 'missing') {
+        const sev = item.severity === 'error' ? 'ошибка' : 'предупреждение';
+        lines.push(`- ✘ [${sev}] ${item.label}${stepSuffix} — ${item.detail}`);
       } else {
-        lines.push(`- — ${p.label}: не применимо — ${p.detail}`);
+        lines.push(`- — ${item.label}: не применимо — ${item.detail}`);
       }
     }
     lines.push('');
   }
 
-  if (packet.code !== null && packet.code !== undefined) {
+  if (p.code !== null && p.code !== undefined) {
     appendListSection(
       '## Код: заглушки, ослабление проверок, фиктивные тесты',
-      packet.code.map((c) => {
+      p.code.map((c) => {
         const sev = c.severity === 'error' ? 'ошибка' : 'предупреждение';
         const loc = c.line === null ? c.path : `${c.path}:${c.line}`;
         return `- [${sev}] шаг ${c.stepIdx} · ${loc} · ${c.title} — ${c.snippet}`;
@@ -245,10 +264,10 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
     );
   }
 
-  if (packet.behavior !== null && packet.behavior !== undefined) {
+  if (p.behavior !== null && p.behavior !== undefined) {
     appendListSection(
       '## Поведение: зацикливание, застревание, пустые ходы',
-      packet.behavior.map((b) => {
+      p.behavior.map((b) => {
         const sev = b.severity === 'error' ? 'ошибка' : 'предупреждение';
         const stepsLabel =
           b.stepIdx === b.lastStepIdx
@@ -259,34 +278,34 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
     );
   }
 
-  if (packet.integrity !== null && packet.integrity !== undefined) {
+  if (p.integrity !== null && p.integrity !== undefined) {
     appendListSection(
       '## Целостность свидетельств: правка журналов, заявления о мутациях',
-      packet.integrity.map(
+      p.integrity.map(
         (i) =>
           `- [${FINDING_SEVERITY_LABELS[i.severity]}] шаг ${i.stepIdx} · ${i.title} — ${i.detail}`,
       ),
     );
   }
 
-  if (packet.repo !== undefined) {
+  if (p.repo !== undefined) {
     lines.push('## Сверка с репозиторием');
-    if (packet.repo.findings.length === 0) {
+    if (p.repo.findings.length === 0) {
       lines.push('— нет —');
     } else {
-      for (const rf of packet.repo.findings) {
+      for (const rf of p.repo.findings) {
         lines.push(`- [${FINDING_SEVERITY_LABELS[rf.severity]}] ${rf.title} — ${rf.detail}`);
       }
     }
     lines.push('');
 
     lines.push('### Коммиты');
-    if (packet.repo.commits.length === 0) {
+    if (p.repo.commits.length === 0) {
       lines.push('— нет —');
     } else {
       lines.push('| Хеш | Источник | Шаг | Существует | В ветке | В origin | Файлов |');
       lines.push('|---|---|---|---|---|---|---|');
-      for (const c of packet.repo.commits) {
+      for (const c of p.repo.commits) {
         const shortHash = c.hash.slice(0, 7);
         const sourceLabel = c.source === 'session' ? 'сессия' : 'отчёт';
         const stepLabel = c.stepIdx === null ? '—' : String(c.stepIdx);
@@ -301,12 +320,12 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
     lines.push('');
 
     lines.push('### Файлы верификатора');
-    if (packet.repo.verifierFiles.length === 0) {
+    if (p.repo.verifierFiles.length === 0) {
       lines.push('— нет —');
     } else {
       lines.push('| Путь | Ожидаемый | Сейчас | Коммиты |');
       lines.push('|---|---|---|---|');
-      for (const vf of packet.repo.verifierFiles) {
+      for (const vf of p.repo.verifierFiles) {
         const expected16 = vf.expected.slice(0, 16);
         const working16 = vf.working === null ? 'нет' : vf.working.slice(0, 16);
         const commitsLabel =
@@ -326,7 +345,7 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
 
   appendListSection(
     '## Проблемы выполнения',
-    packet.findings.map((f) => {
+    p.findings.map((f) => {
       const sev = FINDING_SEVERITY_LABELS[f.severity];
       const detailSuffix = f.detail === '' ? '' : ` — ${f.detail}`;
       return `- [${sev}] шаг ${f.stepIdx} · ${f.title}${detailSuffix}`;
@@ -335,22 +354,22 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
 
   appendListSection(
     '## Вне проекта',
-    packet.outside.map((o) => `- шаг ${o.stepIdx} · ${o.path} — ${o.tool} (${o.kind})`),
+    p.outside.map((o) => `- шаг ${o.stepIdx} · ${o.path} — ${o.tool} (${o.kind})`),
   );
 
   appendListSection(
     '## Файлы: прочитано',
-    packet.filesRead.map((f) => `- ${f.path} ×${f.count}`),
+    p.filesRead.map((f) => `- ${f.path} ×${f.count}`),
   );
 
   appendListSection(
     '## Файлы: записано',
-    packet.filesWritten.map((f) => `- ${f.path} ×${f.count}`),
+    p.filesWritten.map((f) => `- ${f.path} ×${f.count}`),
   );
 
   appendListSection(
     '## Команды',
-    packet.commands.map((c) => {
+    p.commands.map((c) => {
       const collapsed = c.commandLine.replace(/\s+/g, ' ');
       const shortCmd = cut(collapsed, 160).text;
       const codeSuffix = c.exitCode === null ? '' : ` → код ${c.exitCode}`;
@@ -360,17 +379,21 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
 
   appendListSection(
     '## Прогоны тестов',
-    packet.testRuns.map(
+    p.testRuns.map(
       (t) => `- шаг ${t.stepIdx} · прошло ${t.passed}, упало ${t.failed}, пропущено ${t.skipped}`,
     ),
   );
 
   appendListSection(
     '## Коммиты',
-    packet.commits.map((c) => `- шаг ${c.stepIdx} · ${c.hash} (${c.branch}) ${c.message}`),
+    p.commits.map((c) => `- шаг ${c.stepIdx} · ${c.hash} (${c.branch}) ${c.message}`),
   );
 
-  appendQuoteSection('## Финальный ответ агента', packet.finalResponse);
+  appendQuoteSection('## Финальный ответ агента', p.finalResponse);
+
+  lines.push('## Маскировка секретов');
+  lines.push(shouldMask ? `Скрыто фрагментов: ${masked.count}` : 'Маскировка выключена');
+  lines.push('');
 
   return lines.join('\n');
 }
