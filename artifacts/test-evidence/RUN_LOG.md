@@ -3220,3 +3220,729 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-4011 — step 3.17 verify_task
+- Время: 2026-11-13T00:27:23.437Z · длительность 0.4s
+- HEAD: `5cc94f1` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 5198d8a --solo`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4011.log` (sha256 bc2d466c8981ea48)
+
+```text
+Задача 5198d8a..5cc94f1 · последний коммит с кодом cfc71a2 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-4009 на cfc71a2: 2266 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-4009 на cfc71a2: 2266 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-009, MUT-010, MUT-011, MUT-012 KILLED на cfc71a2
+✔ Мутации [src/analysis/auditCli.ts]: MUT-013, MUT-014, MUT-015, MUT-016 KILLED на cfc71a2
+✘ Мутации [src/analysis/auditExport.ts]: MUT-020 SURVIVED на cfc71a2 — тесты не ловят изменение
+✔ Мутации [src/analysis/repoCheck.ts]: MUT-001, MUT-002, MUT-003, MUT-004 KILLED на cfc71a2
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на cfc71a2 или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 98
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK NOT DONE (1)
+```
+
+### RUN-4012 — step 3.17 extra typecheck
+- Время: 2026-11-13T00:50:42.051Z · длительность 4.3s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4012.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-4013 — step 3.17 extra npm test
+- Время: 2026-11-13T00:50:51.535Z · длительность 75.9s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4013.log` (sha256 6b57bf5301011a76)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  301ms
+ Test Files  108 passed (108)
+      Tests  2280 passed (2280)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  6612ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2385ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1396ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2132ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  790ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3599ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2053ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  794ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2124ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  2985ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  939ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  922ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3466ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3361ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3023ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3440ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  815ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  590ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  723ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  378ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  476ms
+ Test Files  108 passed (108)
+      Tests  2280 passed (2280)
+   Start at  01:50:52
+   Duration  74.85s (transform 5.80s, setup 0ms, collect 21.66s, tests 177.88s, environment 56.55s, prepare 17.62s)
+```
+
+### RUN-4014 — step 3.17 extra cargo test
+- Время: 2026-11-13T00:52:26.192Z · длительность 2.5s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4014.log` (sha256 6c4a693c6aedf63a)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-4015 — step 3.17 extra build
+- Время: 2026-11-13T00:52:49.082Z · длительность 6.0s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4015.log` (sha256 35314abc74162026)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 83 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-Bpf-UpDt.css    5.14 kB │ gzip:   1.40 kB
+dist/assets/index-BbAqWM1k.js   408.39 kB │ gzip: 127.90 kB
+✓ built in 1.22s
+```
+
+### MUT-026 — step 3.17 extra repoCheck inFence (начат)
+### RUN-4016 — MUT-026 baseline
+- Время: 2026-11-13T00:53:20.372Z · длительность 6.2s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4016.log` (sha256 29f530062d0d9a2f)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 18ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 35ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 508ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 887ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2674ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  391ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4208ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1270ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  845ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1657ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:53:21
+   Duration  5.12s (transform 543ms, setup 0ms, collect 1.83s, tests 8.33s, environment 1ms, prepare 1.02s)
+```
+
+### RUN-4017 — MUT-026 mutant
+- Время: 2026-11-13T00:53:26.701Z · длительность 6.3s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4017.log` (sha256 61a719d08d03765e)
+
+```text
+   × analyzeRepo: доп. проверки верификатора (код builder) > Y4: заголовок RUN внутри блока ``` в журнале — не запись 13ms
+AssertionError: expected [ { rule: 'run_log', …(5) } ] to deeply equal []
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 52 passed (53)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "commit": null,
++     "detail": "Найдено в: artifacts/test-evidence/RUN_LOG.md, artifacts/test-evidence/RUN_LOG.md",
++     "path": null,
++     "rule": "run_log",
++     "severity": "warning",
++     "title": "RUN-7 есть в нескольких журналах, сверка неоднозначна",
++   },
++ ]
+ ❯ tests/repo_check_extra2.test.ts:87:30
+     85|     const text = ['## Пример', '```', '### RUN-7 — пример записи', '- …
+     86|     const res = analyzeRepo(input({ finalResponse: 'RUN-7 (exit 0)' })…
+     87|     expect(runFindings(res)).toEqual([]);
+       |                              ^
+     88|   });
+     89| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 52 passed (53)
+   Start at  01:53:27
+   Duration  5.27s (transform 543ms, setup 0ms, collect 1.80s, tests 8.73s, environment 1ms, prepare 1.05s)
+```
+
+### RUN-4018 — MUT-026 restored
+- Время: 2026-11-13T00:53:33.091Z · длительность 6.4s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4018.log` (sha256 124e499de642ec1f)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 20ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 33ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 516ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 945ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2807ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  399ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4459ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1335ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  909ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1756ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:53:33
+   Duration  5.38s (transform 523ms, setup 0ms, collect 1.83s, tests 8.78s, environment 1ms, prepare 972ms)
+```
+
+### MUT-026 — итог: step 3.17 extra repoCheck inFence
+- HEAD: `ad35305`
+- blob: `be30e0925337c9b70f894ca8bb9432e4c8e2e239`
+- Файл: `src/analysis/repoCheck.ts` (sha256: 0d0c2423e63295c463f4ff40f2b6c20166ee0ae3db79703bad8fc13ebf7e95cb · sha256 до/после: 0d0c2423e632 / 0d0c2423e632)
+- Мутация: `inFence = !inFence;` → `inFence = false;`
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Прогоны: baseline RUN-4016 (exit 0) · mutant RUN-4017 (exit 1) · restored RUN-4018 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 53 failed)**
+
+### MUT-027 — step 3.17 extra audit protectedPaths (начат)
+### RUN-4019 — MUT-027 baseline
+- Время: 2026-11-13T00:53:46.323Z · длительность 6.4s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4019.log` (sha256 0bf420d0b0e0349a)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 20ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 34ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 588ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 907ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2773ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  393ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4413ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1285ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  874ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1761ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:53:47
+   Duration  5.39s (transform 597ms, setup 0ms, collect 1.97s, tests 8.73s, environment 2ms, prepare 1.11s)
+```
+
+### RUN-4020 — MUT-027 mutant
+- Время: 2026-11-13T00:53:52.826Z · длительность 6.4s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4020.log` (sha256 11850f6c3590b647)
+
+```text
+   × подключение и отчёт: доп. проверки верификатора (код builder) > Y11: защищённые пути по умолчанию доходят до сверки (тест в коммите, не записан сессией) 18ms
+AssertionError: expected [] to have a length of 1 but got +0
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 52 passed (53)
+--- tail ---
+ ✓ tests/repo_reader.test.ts (8 tests) 2830ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  381ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4391ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1336ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  869ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1750ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/repo_check_extra2.test.ts > подключение и отчёт: доп. проверки верификатора (код builder) > Y11: защищённые пути по умолчанию доходят до сверки (тест в коммите, не записан сессией)
+AssertionError: expected [] to have a length of 1 but got +0
+- Expected
++ Received
+- 1
++ 0
+ ❯ tests/repo_check_extra2.test.ts:188:18
+    186|     });
+    187|     const prot = packet.repo?.findings.filter((f) => f.rule === 'prote…
+    188|     expect(prot).toHaveLength(1);
+       |                  ^
+    189|     expect(prot[0].path).toBe('src/x.test.ts');
+    190|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 52 passed (53)
+   Start at  01:53:53
+   Duration  5.37s (transform 570ms, setup 0ms, collect 2.06s, tests 8.78s, environment 1ms, prepare 1.07s)
+```
+
+### RUN-4021 — MUT-027 restored
+- Время: 2026-11-13T00:53:59.342Z · длительность 6.4s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4021.log` (sha256 cf48983d7f0b8db7)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 21ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 39ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 518ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 848ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2703ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  410ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4221ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1213ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  894ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1658ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:54:00
+   Duration  5.20s (transform 584ms, setup 0ms, collect 1.90s, tests 8.35s, environment 2ms, prepare 1.09s)
+```
+
+### MUT-027 — итог: step 3.17 extra audit protectedPaths
+- HEAD: `ad35305`
+- blob: `6be30063b154e39d7d3820ec2e2eb149895ffd1a`
+- Файл: `src/analysis/audit.ts` (sha256: 64b734bd3cc3551aecf67550c1ccaed06c2e2be0e6653e023a46957769188df7 · sha256 до/после: 64b734bd3cc3 / 64b734bd3cc3)
+- Мутация: `protectedPaths: protectedPatterns,` → `protectedPaths: [],`
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Прогоны: baseline RUN-4019 (exit 0) · mutant RUN-4020 (exit 1) · restored RUN-4021 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 53 failed)**
+
+### MUT-028 — step 3.17 extra auditCli repoChecks (начат)
+### RUN-4022 — MUT-028 baseline
+- Время: 2026-11-13T00:54:10.666Z · длительность 6.4s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4022.log` (sha256 0146b0adcaa09273)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 21ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 41ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 595ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 972ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2785ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  388ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4412ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1304ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  906ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1715ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:54:11
+   Duration  5.36s (transform 609ms, setup 0ms, collect 2.03s, tests 8.83s, environment 1ms, prepare 1.02s)
+```
+
+### RUN-4023 — MUT-028 mutant
+- Время: 2026-11-13T00:54:17.146Z · длительность 4.9s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4023.log` (sha256 e7f0c6c1c9d72242)
+
+```text
+   × --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL5: при --repo и --no-process текст задания из promptText передаётся в analyzeRepo 12ms
+   × --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL8: вклад находок repo в counts.errors, counts.warnings и код выхода (error → 2, warning → 1, info → 0) 2ms
+   × aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66) 232ms
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Чисто*…' to contain '## Сверка с репозиторием'
+AssertionError: expected +0 to be 2 // Object.is equality
+AssertionError: expected +0 to be 1 // Object.is equality
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 50 passed (53)
+--- tail ---
+    133|       repoReader: makeFakeReader(),
+    134|     });
+    135|     expect(res.exitCode).toBe(2);
+       |                          ^
+    136|     expect(res.stdout).toContain('файл верификатора сейчас отличается …
+    137|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/analysis/repoCli.test.ts > --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL8: вклад находок repo в counts.errors, counts.warnings и код выхода (error → 2, warning → 1, info → 0)
+AssertionError: expected +0 to be 1 // Object.is equality
+- Expected
++ Received
+- 1
++ 0
+ ❯ src/analysis/repoCli.test.ts:216:30
+    214|       repoReader: makeFakeReader({ isAncestor: () => false }),
+    215|     });
+    216|     expect(warnRes.exitCode).toBe(1);
+       |                              ^
+    217|     expect(JSON.parse(warnRes.stdout).counts).toEqual({ errors: 0, war…
+    218| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  2 failed | 4 passed (6)
+      Tests  3 failed | 50 passed (53)
+   Start at  01:54:18
+   Duration  3.92s (transform 668ms, setup 0ms, collect 2.20s, tests 7.31s, environment 1ms, prepare 1.03s)
+```
+
+### RUN-4024 — MUT-028 restored
+- Время: 2026-11-13T00:54:22.200Z · длительность 6.5s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4024.log` (sha256 99c7c859e6f5c092)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 19ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 40ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 651ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1044ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2946ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  414ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4600ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1375ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  869ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1836ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:54:23
+   Duration  5.50s (transform 506ms, setup 0ms, collect 1.93s, tests 9.30s, environment 1ms, prepare 974ms)
+```
+
+### MUT-028 — итог: step 3.17 extra auditCli repoChecks
+- HEAD: `ad35305`
+- blob: `5ff297a34c5f0bff9a3736c052a6230a1437ef6f`
+- Файл: `src/analysis/auditCli.ts` (sha256: ccce3dc7e24298c178866e067642e427f89141de2fd5d37c2d634e3283b8e208 · sha256 до/после: ccce3dc7e242 / ccce3dc7e242)
+- Мутация: `config.repoChecks = true;` → `config.repoChecks = false;`
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Прогоны: baseline RUN-4022 (exit 0) · mutant RUN-4023 (exit 1) · restored RUN-4024 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 53 failed)**
+
+### MUT-029 — step 3.17 extra auditExport working16 (начат)
+### RUN-4025 — MUT-029 baseline
+- Время: 2026-11-13T00:54:35.286Z · длительность 6.4s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4025.log` (sha256 46bbdd4dac709886)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 20ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 37ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 603ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 983ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2910ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  439ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4387ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1279ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  911ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1736ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:54:36
+   Duration  5.33s (transform 530ms, setup 0ms, collect 1.92s, tests 8.94s, environment 2ms, prepare 1.10s)
+```
+
+### RUN-4026 — MUT-029 mutant
+- Время: 2026-11-13T00:54:41.767Z · длительность 6.5s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4026.log` (sha256 4fd949221b14e6a0)
+
+```text
+   × подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит 13ms
+AssertionError: expected '| docs/v.md | b2b2b2b2b2b2b2b2 | a1a1…' to contain 'a1a1a1a1a1a1a1a1'
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 52 passed (53)
+--- tail ---
+   ✓ createRepoReader: доп. проверки верификатора > X10: blobHashes считает по сырым байтам (не UTF-8) 104ms
+   ✓ createRepoReader: доп. проверки верификатора > X11: абсолютный путь — исключение, даже внутри корня 42ms
+ ✓ tests/repo_reader.test.ts (8 tests) 2892ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  379ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4453ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1375ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  890ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1759ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/repo_check_extra.test.ts > подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит
+AssertionError: expected '| docs/v.md | b2b2b2b2b2b2b2b2 | a1a1…' to contain 'a1a1a1a1a1a1a1a1'
+Expected: "a1a1a1a1a1a1a1a1"
+Received: "| docs/v.md | b2b2b2b2b2b2b2b2 | a1a1a1a1 | 1111aaa: нет |"
+ ❯ tests/repo_check_extra.test.ts:221:17
+    219|     expect(row).toBeDefined();
+    220|     expect(row).toContain(H2.slice(0, 16));
+    221|     expect(row).toContain(H1.slice(0, 16));
+       |                 ^
+    222|     expect(row).toContain('1111aaa');
+    223|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 5 passed (6)
+      Tests  1 failed | 52 passed (53)
+   Start at  01:54:42
+   Duration  5.49s (transform 667ms, setup 0ms, collect 2.34s, tests 8.91s, environment 2ms, prepare 1.03s)
+```
+
+### RUN-4027 — MUT-029 restored
+- Время: 2026-11-13T00:54:48.401Z · длительность 6.5s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4027.log` (sha256 5cb3c4259165f72a)
+
+```text
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 24ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 39ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 602ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 947ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2852ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  435ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4429ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1309ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  968ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1692ms
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:54:49
+   Duration  5.49s (transform 662ms, setup 0ms, collect 2.02s, tests 8.89s, environment 1ms, prepare 1.31s)
+```
+
+### MUT-029 — итог: step 3.17 extra auditExport working16
+- HEAD: `ad35305`
+- blob: `ec49c7b904285645ccb617639cbdae542f402010`
+- Файл: `src/analysis/auditExport.ts` (sha256: 55c1a9e537cc06a7a0b60e59fce719986405d9e7acfcd8e979db86f195774004 · sha256 до/после: 55c1a9e537cc / 55c1a9e537cc)
+- Мутация: `vf.working.slice(0, 16)` → `vf.working.slice(0, 8)`
+- Команда: `npm test -- --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts`
+- Прогоны: baseline RUN-4025 (exit 0) · mutant RUN-4026 (exit 1) · restored RUN-4027 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 53 failed)**
+
+### RUN-4028 — capture UNIT_RESULTS.md
+- Время: 2026-11-13T00:55:00.091Z · длительность 82.3s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4028.log` (sha256 4bb23a997b08c5ff)
+
+```text
+ Test Files  108 passed (108)
+      Tests  2280 passed (2280)
+--- tail ---
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  6063ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  2076ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  1448ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  2218ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  816ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  3884ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  2221ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  797ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  2270ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  3231ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  964ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  976ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  3526ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  3612ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  3257ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  3551ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  893ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  613ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  782ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  396ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  495ms
+ Test Files  108 passed (108)
+      Tests  2280 passed (2280)
+   Start at  01:55:00
+   Duration  81.27s (transform 6.31s, setup 0ms, collect 23.53s, tests 194.72s, environment 59.72s, prepare 18.41s)
+```
+
+### RUN-4029 — capture RUST_RESULTS.md
+- Время: 2026-11-13T00:56:22.539Z · длительность 2.5s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4029.log` (sha256 dd930fab70bac026)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 27 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 24 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+     Running tests\step_decoder_test.rs (src-tauri\target\debug\deps\step_decoder_test-0ad657f59999f838.exe)
+running 14 tests
+test step_decoder_error_display_exact ... ok
+test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
+test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_reports_missing_and_empty_required_fields ... ok
+test step_decoder_unpaired_call_has_no_result ... ok
+test step_decoder_wraps_wire_errors_with_context ... ok
+test step_decoder_validates_arguments_json ... ok
+test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
+test step_decoder_root_file_calls_have_exact_paths_and_ranges ... ok
+test step_decoder_real_session_without_some_result_steps_reports_none ... ok
+test step_decoder_matches_golden_for_every_real_fixture ... ok
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-4030 — step 3.17 extra verify_task
+- Время: 2026-11-13T00:56:35.296Z · длительность 0.3s
+- HEAD: `ad35305` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 5198d8a --solo`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4030.log` (sha256 13d2a13b71f354b4)
+
+```text
+Задача 5198d8a..ad35305 · последний коммит с кодом ad35305 · РОЛИ НЕ РАЗДЕЛЕНЫ
+✔ Зелёный гейт [UNIT]: RUN-4013 на ad35305: 2280 passed, 0 failed
+✔ Capture [UNIT_RESULTS.md]: RUN-4028 на ad35305: 2280 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-027 KILLED на ad35305
+✔ Мутации [src/analysis/auditCli.ts]: MUT-028 KILLED на ad35305
+✔ Мутации [src/analysis/auditExport.ts]: MUT-029 KILLED на ad35305
+✔ Мутации [src/analysis/repoCheck.ts]: MUT-026 KILLED на ad35305
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на ad35305 или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 117
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ режим --solo: роли не разделены, независимость не заявляется
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+

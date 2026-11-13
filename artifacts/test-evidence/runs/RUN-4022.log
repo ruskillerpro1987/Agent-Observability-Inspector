@@ -1,0 +1,25 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_reader.test.ts tests/repo_check_real.test.ts src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts tests/repo_check_extra2.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 21ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 41ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 595ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_extra.test.ts (11 tests) 972ms
+Switched to branch 'main'
+ ✓ tests/repo_reader.test.ts (8 tests) 2785ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  388ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 4412ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1304ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  906ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  1715ms
+
+ Test Files  6 passed (6)
+      Tests  53 passed (53)
+   Start at  01:54:11
+   Duration  5.36s (transform 609ms, setup 0ms, collect 2.03s, tests 8.83s, environment 1ms, prepare 1.02s)
+
