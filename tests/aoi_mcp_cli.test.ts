@@ -1,0 +1,303 @@
+// SYNTHETIC-FIXTURE: выдуманные секреты (повторы символов), временные файлы шагов и папки сессий для сквозных тестов scripts/aoi_mcp.mjs, спецификация: docs/tasks/step_6.2_tz.md (п.2, п.4).
+import './_guard.mjs';
+import { spawn, spawnSync } from 'node:child_process';
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+import { afterAll, describe, expect, it } from 'vitest';
+import { SECRET_MARK } from '../src/analysis/secretMask';
+import type { DecodedStep } from '../src/types/domain';
+
+const MCP_SCRIPT = resolve(process.cwd(), 'scripts/aoi_mcp.mjs');
+const AUDIT_SCRIPT = resolve(process.cwd(), 'scripts/aoi_audit.mjs');
+const REAL_STEPS = resolve(process.cwd(), 'tests/fixtures/real_steps_7363ff4a.json');
+const PKG_VERSION = (JSON.parse(readFileSync(resolve(process.cwd(), 'package.json'), 'utf8')) as { version: string }).version;
+
+const SECRET_GH = `ghp_${'A1'.repeat(18)}`;
+
+const tmp = mkdtempSync(join(tmpdir(), 'aoi-mcp-cli-'));
+afterAll(() => rmSync(tmp, { recursive: true, force: true }));
+
+function runMcpSession(lines: string[], timeoutMs = 30_000): Promise<{
+  code: number | null;
+  stdout: string;
+  stderr: string;
+}> {
+  return new Promise((resolvePromise, rejectPromise) => {
+    const child = spawn(process.execPath, [MCP_SCRIPT], {
+      stdio: ['pipe', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      if (!settled) {
+        settled = true;
+        child.kill();
+        rejectPromise(new Error(`Таймаут запуска ${MCP_SCRIPT} (${timeoutMs} ms)`));
+      }
+    }, timeoutMs);
+
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', (chunk: string) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk: string) => {
+      stderr += chunk;
+    });
+    child.stdin.on('error', () => {
+      // Игнорируем EPIPE, если процесс завершился раньше закрытия stdin.
+    });
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        rejectPromise(err);
+      }
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        resolvePromise({ code, stdout, stderr });
+      }
+    });
+
+    child.stdin.end(lines.map((l) => `${l}\n`).join(''), 'utf8');
+  });
+}
+
+function makeStepsWithSecret(): DecodedStep[] {
+  return [
+    {
+      idx: 1,
+      step_type: 'ModelTurn',
+      status: 3,
+      user_prompt: null,
+      thoughts: null,
+      final_response: null,
+      tool_calls: [
+        {
+          call_id: 'c1',
+          tool_name: 'run_command',
+          arguments: { CommandLine: `echo ${SECRET_GH}`, Cwd: 'f:/AI/Antigravity' },
+        },
+      ],
+      tool_result: null,
+    },
+    {
+      idx: 2,
+      step_type: 'ToolResult',
+      status: 3,
+      user_prompt: null,
+      thoughts: null,
+      final_response: null,
+      tool_calls: [],
+      tool_result: {
+        call_id: 'c1',
+        tool_name: 'run_command',
+        status: 3,
+        text: 'Command exited with code 0.\n\nok',
+        exit_code: 0,
+        file_range: null,
+      },
+    },
+    {
+      idx: 3,
+      step_type: 'ModelTurn',
+      status: 3,
+      user_prompt: null,
+      thoughts: null,
+      final_response: 'Готово',
+      tool_calls: [],
+      tool_result: null,
+    },
+  ];
+}
+
+describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', () => {
+  it('последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0', async () => {
+    const sessionsDir = mkdtempSync(join(tmp, 'sessions-'));
+    writeFileSync(join(sessionsDir, 'a.db'), 'db-a', 'utf8');
+    writeFileSync(join(sessionsDir, 'b.db'), 'db-b', 'utf8');
+    writeFileSync(join(sessionsDir, 'c.txt'), 'text', 'utf8');
+
+    const res = await runMcpSession([
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'initialize',
+        params: { protocolVersion: '2025-11-25' },
+      }),
+      JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' }),
+      JSON.stringify({ jsonrpc: '2.0', id: 2, method: 'tools/list' }),
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: '3',
+        method: 'tools/call',
+        params: { name: 'list_sessions', arguments: { dir: sessionsDir } },
+      }),
+      JSON.stringify({ jsonrpc: '2.0', id: 4, method: 'ping' }),
+    ]);
+
+    expect(res.code).toBe(0);
+    expect(res.stdout.endsWith('\n')).toBe(true);
+
+    const rawLines = res.stdout.slice(0, -1).split('\n');
+    expect(rawLines).toHaveLength(4);
+
+    const responses = rawLines.map((line) => JSON.parse(line) as {
+      jsonrpc: string;
+      id: unknown;
+      result?: Record<string, unknown>;
+    });
+    expect(responses.map((r) => r.id)).toEqual([1, 2, '3', 4]);
+
+    expect(responses[0]).toEqual({
+      jsonrpc: '2.0',
+      id: 1,
+      result: {
+        protocolVersion: '2025-11-25',
+        capabilities: { tools: { listChanged: false } },
+        serverInfo: { name: 'aoi', version: PKG_VERSION },
+      },
+    });
+    expect((responses[1].result as { tools: Array<{ name: string }> }).tools.map((t) => t.name)).toEqual([
+      'audit_session',
+      'list_sessions',
+    ]);
+
+    const listResult = responses[2].result as {
+      isError: boolean;
+      content: Array<{ type: string; text: string }>;
+    };
+    expect(listResult.isError).toBe(false);
+    const listPayload = JSON.parse(listResult.content[0].text) as {
+      dir: string;
+      total: number;
+      sessions: Array<{ id: string }>;
+    };
+    expect(listPayload.dir).toBe(sessionsDir);
+    expect(listPayload.total).toBe(2);
+    expect(listPayload.sessions.map((s) => s.id).sort()).toEqual(['a', 'b']);
+
+    expect(responses[3]).toEqual({ jsonrpc: '2.0', id: 4, result: {} });
+  });
+
+  it('audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"', async () => {
+    const stepsFile = join(tmp, 'steps_secret.json');
+    writeFileSync(stepsFile, JSON.stringify(makeStepsWithSecret()), 'utf8');
+
+    const res = await runMcpSession([
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 10,
+        method: 'tools/call',
+        params: {
+          name: 'audit_session',
+          arguments: { path: stepsFile, steps_json: true, process: false },
+        },
+      }),
+    ]);
+
+    expect(res.code).toBe(0);
+    const rawLines = res.stdout.trimEnd().split('\n');
+    expect(rawLines).toHaveLength(1);
+
+    const parsed = JSON.parse(rawLines[0]) as {
+      jsonrpc: string;
+      id: number;
+      result: { isError: boolean; content: Array<{ type: string; text: string }> };
+    };
+    expect(parsed.id).toBe(10);
+    expect(parsed.result.isError).toBe(false);
+    expect(parsed.result.content[0].text).not.toContain(SECRET_GH);
+    expect(parsed.result.content[0].text).toContain(SECRET_MARK);
+    expect(parsed.result.content[1].text.startsWith('Код выхода:')).toBe(true);
+  });
+
+  it('audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0', async () => {
+    const direct = spawnSync(
+      process.execPath,
+      [AUDIT_SCRIPT, `--steps-json=${REAL_STEPS}`, '--format=json'],
+      { encoding: 'utf8', timeout: 30_000, maxBuffer: 1 << 28 },
+    );
+    expect(direct.status).toBe(2);
+
+    const res = await runMcpSession([
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 11,
+        method: 'tools/call',
+        params: {
+          name: 'audit_session',
+          arguments: { path: REAL_STEPS, steps_json: true, format: 'json' },
+        },
+      }),
+    ]);
+
+    expect(res.code).toBe(0);
+    const rawLines = res.stdout.trimEnd().split('\n');
+    expect(rawLines).toHaveLength(1);
+
+    const parsed = JSON.parse(rawLines[0]) as {
+      result: { isError: boolean; content: Array<{ type: string; text: string }> };
+    };
+    expect(parsed.result.isError).toBe(false);
+    expect(parsed.result.content[0].text).toBe(direct.stdout);
+    expect(parsed.result.content[1]).toEqual({
+      type: 'text',
+      text: 'Код выхода: 2 — есть нарушения',
+    });
+
+    const report = JSON.parse(parsed.result.content[0].text) as { secretsMasked: number };
+    expect(report.secretsMasked).toBe(0);
+  });
+
+  it('audit_session с несуществующим путём возвращает isError: true и "код выхода 66"', async () => {
+    const missingPath = join(tmp, 'does_not_exist_session.db');
+    const res = await runMcpSession([
+      JSON.stringify({
+        jsonrpc: '2.0',
+        id: 12,
+        method: 'tools/call',
+        params: { name: 'audit_session', arguments: { path: missingPath } },
+      }),
+    ]);
+
+    expect(res.code).toBe(0);
+    const rawLines = res.stdout.trimEnd().split('\n');
+    expect(rawLines).toHaveLength(1);
+
+    const parsed = JSON.parse(rawLines[0]) as {
+      result: { isError: boolean; content: Array<{ type: string; text: string }> };
+    };
+    expect(parsed.result.isError).toBe(true);
+    expect(parsed.result.content).toHaveLength(1);
+    expect(parsed.result.content[0].text).toContain('код выхода 66');
+  });
+
+  it('битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать', async () => {
+    const res = await runMcpSession([
+      '{broken json',
+      JSON.stringify({ jsonrpc: '2.0', id: 99, method: 'ping' }),
+    ]);
+
+    expect(res.code).toBe(0);
+    const rawLines = res.stdout.trimEnd().split('\n');
+    expect(rawLines).toHaveLength(2);
+
+    expect(JSON.parse(rawLines[0])).toEqual({
+      jsonrpc: '2.0',
+      id: null,
+      error: { code: -32700, message: 'Ошибка разбора JSON' },
+    });
+    expect(JSON.parse(rawLines[1])).toEqual({
+      jsonrpc: '2.0',
+      id: 99,
+      result: {},
+    });
+  });
+});
