@@ -677,9 +677,11 @@ fn t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths() {
         conv.join("7363ff4a-5f34-40b5-85c8-0b899c254816.db"),
     )
     .unwrap();
-    let dto_roots =
-        load_session_details_from_roots(&[tmp.0.clone()], "7363ff4a-5f34-40b5-85c8-0b899c254816")
-            .expect("load_session_details_from_roots");
+    let dto_roots = load_session_details_from_roots(
+        std::slice::from_ref(&tmp.0),
+        "7363ff4a-5f34-40b5-85c8-0b899c254816",
+    )
+    .expect("load_session_details_from_roots");
     assert_eq!(dto_roots.telemetry, tel_direct);
 
     // Сверка с fixture_db_7363ff4a
