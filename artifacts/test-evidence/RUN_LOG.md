@@ -3033,3 +3033,38 @@ AssertionError: expected 'Нет данных телеметрии модели 
 - Прогоны: baseline RUN-4153 (exit 0) · mutant RUN-4154 (exit 1) · restored RUN-4155 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 4 из 9 failed)**
 
+### RUN-4156 — 5.2-A verify
+- Время: 2026-11-13T10:54:03.973Z · длительность 1.0s
+- HEAD: `eb830dd` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 66dca41`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4156.log` (sha256 cbe89c06173c7a01)
+
+```text
+Задача 66dca41..eb830dd · последний коммит с кодом c23343e
+✔ Роли (check_roles): ROLES OK, 7 коммитов
+✔ Красный гейт [UNIT]: RUN-4083 на d49fc0f: exit 1, 2314 passed, 10 failed
+✔ Красный гейт [RUST]: RUN-4082 на d49fc0f: exit 101, 246 passed, 28 failed
+✔ Зелёный гейт [UNIT]: RUN-4090 на c23343e: 2324 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-4088 на c23343e: 274 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4084 на c23343e: exit 0
+✔ Обязательная команда «npm run build»: RUN-4085 на c23343e: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-4086 на c23343e: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-4087 на c23343e: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4091 на c23343e: 2324 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-4092 на c23343e: 274 passed, 0 failed
+✔ Мутации [scripts/aoi_audit.mjs]: MUT-018, MUT-019, MUT-020, MUT-021 (4/4 разных KILLED на текущей версии, на c23343e: MUT-018, MUT-019, MUT-020, MUT-021)
+✔ Мутации [src-tauri/src/engine/telemetry.rs]: MUT-001, MUT-002, MUT-003, MUT-005 (4/4 разных KILLED на текущей версии, на c23343e: MUT-001, MUT-002, MUT-003, MUT-005)
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на c23343e: MUT-006, MUT-007, MUT-008, MUT-009)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-014, MUT-015, MUT-016, MUT-017 (4/4 разных KILLED на текущей версии, на c23343e: MUT-014, MUT-015, MUT-016, MUT-017)
+✔ Мутации [src/analysis/telemetryReport.ts]: MUT-010, MUT-011, MUT-012, MUT-013 (4/4 разных KILLED на текущей версии, на c23343e: MUT-010, MUT-011, MUT-012, MUT-013)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 79
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ мутации для src-tauri/src/engine/mod.rs не требуются по трейлеру Mutation-Exempt: только объявление модуля telemetry — аудитор проверяет обоснование
+~ мутации для src/types/sessions.ts не требуются по трейлеру Mutation-Exempt: только тип (поле telemetry) — аудитор проверяет обоснование
+~ мутации для src/types/telemetry.ts не требуются по трейлеру Mutation-Exempt: только типы — аудитор проверяет обоснование
+TASK DONE
+```
+
