@@ -110,6 +110,7 @@ export function auditToJson(packet: AuditPacket, meta: ExportMeta): string {
     ...(packet.integrity !== null && packet.integrity !== undefined
       ? { integrity: packet.integrity }
       : {}),
+    ...(packet.repo !== undefined ? { repo: packet.repo } : {}),
     findings: packet.findings,
     filesRead: packet.filesRead,
     filesWritten: packet.filesWritten,
@@ -266,6 +267,61 @@ export function auditToMarkdown(packet: AuditPacket, meta: ExportMeta): string {
           `- [${FINDING_SEVERITY_LABELS[i.severity]}] шаг ${i.stepIdx} · ${i.title} — ${i.detail}`,
       ),
     );
+  }
+
+  if (packet.repo !== undefined) {
+    lines.push('## Сверка с репозиторием');
+    if (packet.repo.findings.length === 0) {
+      lines.push('— нет —');
+    } else {
+      for (const rf of packet.repo.findings) {
+        lines.push(`- [${FINDING_SEVERITY_LABELS[rf.severity]}] ${rf.title} — ${rf.detail}`);
+      }
+    }
+    lines.push('');
+
+    lines.push('### Коммиты');
+    if (packet.repo.commits.length === 0) {
+      lines.push('— нет —');
+    } else {
+      lines.push('| Хеш | Источник | Шаг | Существует | В ветке | В origin | Файлов |');
+      lines.push('|---|---|---|---|---|---|---|');
+      for (const c of packet.repo.commits) {
+        const shortHash = c.hash.slice(0, 7);
+        const sourceLabel = c.source === 'session' ? 'сессия' : 'отчёт';
+        const stepLabel = c.stepIdx === null ? '—' : String(c.stepIdx);
+        const existsLabel = c.full !== null ? 'да' : 'нет';
+        const branchLabel = c.inBranch === null ? '—' : c.inBranch ? 'да' : 'нет';
+        const originLabel = c.inOrigin === null ? '—' : c.inOrigin ? 'да' : 'нет';
+        lines.push(
+          `| ${shortHash} | ${sourceLabel} | ${stepLabel} | ${existsLabel} | ${branchLabel} | ${originLabel} | ${c.files.length} |`,
+        );
+      }
+    }
+    lines.push('');
+
+    lines.push('### Файлы верификатора');
+    if (packet.repo.verifierFiles.length === 0) {
+      lines.push('— нет —');
+    } else {
+      lines.push('| Путь | Ожидаемый | Сейчас | Коммиты |');
+      lines.push('|---|---|---|---|');
+      for (const vf of packet.repo.verifierFiles) {
+        const expected16 = vf.expected.slice(0, 16);
+        const working16 = vf.working === null ? 'нет' : vf.working.slice(0, 16);
+        const commitsLabel =
+          vf.commits.length === 0
+            ? '—'
+            : vf.commits
+                .map(
+                  (cm) =>
+                    `${cm.commit.slice(0, 7)}: ${cm.match === null ? 'удалён' : cm.match ? 'совпал' : 'нет'}`,
+                )
+                .join(', ');
+        lines.push(`| ${vf.path} | ${expected16} | ${working16} | ${commitsLabel} |`);
+      }
+    }
+    lines.push('');
   }
 
   appendListSection(

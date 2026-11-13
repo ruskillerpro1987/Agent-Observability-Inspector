@@ -1,0 +1,34 @@
+НОВАЯ СЕССИЯ. Роль: builder. Шаг 4.2-B (интерфейс Time-Travel: вкладка «Файлы»). Тесты НЕ менять.
+
+Первой строкой: «Загружено: <список>». Открой evidence-protocol, PROJECT_RULES.md, ТЗ docs/tasks/step_4.2b_tz.md.
+Тесты и ТЗ уже лежат в проекте (часть правил верификатором). Сверь SHA-256 (LF), не совпало — стоп и вопрос:
+docs/tasks/step_4.2b_tz.md = B494F90933690D34296025DEF7E5AA06B309C7A5BAEBE0956A2490FB8042DF7B
+docs/timetravel_ui_tests_plan.md = 3F856B50E524FFF5F1F9C3EDAF79EADE2CB2327AD82E15D4786966BDE7C64382
+src/components/diff/TimeTravelBar.test.tsx = CE4387DC456AA1EC102CEC079D2A8F8E6B82BFFCA707CB57AAF703F1BD1BEB6C
+src/components/diff/DiffViewer.test.tsx = B71A1745CB0D9FD41C01E523C97EF72D4FE543FF4A38EBCAE18A4F6D130895F2
+src/components/diff/FilesPanel.test.tsx = B0A42BDBF86336709D2775EBF76B121F0F6CA6C03DC5AF57233CA40AB0EB0389
+src/components/session/SessionPane.files.test.tsx = E28A415F169A6C6BB23EEAE84723F0F6A726ACC68DE19528D90B9D93D5A6B883
+src/components/session/SessionPane.audit.test.tsx = D5386ED98778DAA69137EFFB821089EA67E6CE049AED0ABCFC91ED7BEB88D69B
+tests/timetravel_ui_real.test.tsx = 70802D5B82A10171D9DFC5D5B61026C0330E41B2483BC1DEE1011E2D190D302C
+tests/timetravel_ui_extra.test.tsx = 145AC6FD79E6631EA1B26970F731A0944F7A985D3E9CC6FDCEFE5975EF7DC6DA
+Правки верификатора после tester: FilesPanel.test.tsx (F4: повторный запрос при смене режима не обязателен), SessionPane.audit.test.tsx (V5: три кнопки), новый tests/timetravel_ui_extra.test.tsx (X1–X7).
+
+0. git log --oneline -3: HEAD = origin/main = 565a36b. git status: изменён только SessionPane.audit.test.tsx и artifacts/test-evidence/RUN_LOG.md; неотслеживаемые — файлы выше, заглушки TimeTravelBar.tsx / DiffViewer.tsx / FilesPanel.tsx и прежние (audit-input, canary, RUN_LOG.*.md, runs, step_4.2_tz.md, timetravel_red.txt). Иначе стоп и вопрос. --reset НЕ делать (журнал этой задачи уже начат tester'ом, RUN-3847…3855).
+
+1. Реализация по ТЗ B2–B7: TimeTravelBar.tsx, DiffViewer.tsx, FilesPanel.tsx, кнопка «Файлы» в SessionPane.tsx. Rust, ipcClient.ts, timetravel.ts, lineDiff.ts не трогать. Никаких заглушек и подмен данных.
+
+2. Гейты через evidence, строго по одному: npm run typecheck, npm test (все зелёные; ожидается 2224 passed), cargo test, npm run build.
+
+3. Коммит фазы 1 «feat(timetravel): step 4.2-B files tab, time-travel bar and diff viewer»: реализация + все тест-файлы выше + план + docs/tasks/step_4.2b_tz.md. Явным списком, без artifacts/, без step_4.2_tz.md и timetravel_red.txt.
+
+4. ПОСЛЕ коммита через evidence: cargo fmt --manifest-path src-tauri/Cargo.toml --check и cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings (они должны быть на коммите фазы 1).
+
+5. Мутации по PROJECT_RULES.md: ≥4 на каждый файл с логикой (TimeTravelBar.tsx, DiffViewer.tsx, FilesPanel.tsx, SessionPane.tsx), через scripts/mutation_check.mjs, строго по одному запуску. В PowerShell все аргументы — только в одинарных кавычках, двойных кавычек внутри аргументов не использовать (их разрезает оболочка). После каждого запуска сверить строки «Мутация:» и «Команда:» в RUN_LOG.md — обрезаны → стоп. SURVIVED → стоп и вопрос, тесты не менять. INVALID из-за своей команды — переделать и назвать в отчёте.
+
+6. Коммит auditor (пустой, если не нужен Mutation-Exempt), затем capture_evidence.mjs и docs-коммит (PROJECT_STATE.md, RUN_LOG.md, результаты, runs/RUN-*.log этой задачи явным списком).
+
+7. Через evidence: node scripts/verify_task.mjs --base 565a36b --solo → нужно TASK DONE. Иначе стоп, строки дословно.
+
+Не пушить. Без Co-Authored-By. Дождался результата команды — сразу следующий шаг; не повторяй «Ожидаю завершения» и не печатай пустые ходы.
+
+Отчёт: хеши тестов до/после (должны совпасть); все RUN-NNN с кодами; MUT-NNN по файлам с вердиктами; три коммита (хеш + заголовок); строка итога verify_task с RUN; git status --short; «Не проверялось».

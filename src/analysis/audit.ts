@@ -8,6 +8,7 @@ import { analyzeIntegrity, type IntegrityFinding } from './integrity';
 import { findIssues, type Finding } from './findings';
 import { extractLoadedClaims } from './loadedClaims';
 import { isInside, matchesGlob, normalizePath, pathKey, relativeTo } from './paths';
+import { analyzeRepo, type RepoCheckResult, type RepoReader } from './repoCheck';
 import {
   checkProcess,
   evidenceInners,
@@ -45,6 +46,8 @@ export interface AuditConfig {
   integrityChecks?: boolean;
   promptScope?: boolean;
   taskText?: string | null;
+  repoChecks?: boolean;
+  repoReader?: RepoReader;
 }
 
 export const AGENT_HOME_READS = [
@@ -170,6 +173,7 @@ export interface AuditPacket {
   code?: CodeFinding[] | null;
   behavior?: BehaviorFinding[] | null;
   integrity?: IntegrityFinding[] | null;
+  repo?: RepoCheckResult;
   findings: Finding[];
   counts: { errors: number; warnings: number };
   verdict: 'clean' | 'warnings' | 'violations';
@@ -1399,6 +1403,31 @@ export function buildAuditPacket(
   const integrityWarnings =
     integrity === null ? 0 : integrity.filter((f) => f.severity === 'warning').length;
 
+  let repo: RepoCheckResult | undefined;
+  if (config.repoChecks) {
+    if (!config.repoReader) {
+      throw new Error('Для проверки репозитория (repoChecks) требуется repoReader');
+    }
+    repo = analyzeRepo(
+      {
+        workspaceRoot: config.workspaceRoot,
+        taskText: resolvedTaskText,
+        finalResponse,
+        sessionCommits: commits,
+        reportCommitHashes: claims
+          .filter((c) => c.kind === 'commit_hash')
+          .map((c) => c.text),
+        filesWritten,
+        protectedPaths: protectedPatterns,
+      },
+      config.repoReader,
+    );
+  }
+  const repoErrors =
+    repo === undefined ? 0 : repo.findings.filter((f) => f.severity === 'error').length;
+  const repoWarnings =
+    repo === undefined ? 0 : repo.findings.filter((f) => f.severity === 'warning').length;
+
   const errorViolations = violations.filter((v) => v.severity === 'error').length;
   const contradictedClaims = claims.filter((c) => c.status === 'contradicted').length;
   const undoneRequired = required.filter((r) => !r.done).length;
@@ -1409,7 +1438,8 @@ export function buildAuditPacket(
     processErrors +
     codeErrors +
     behaviorErrors +
-    integrityErrors;
+    integrityErrors +
+    repoErrors;
 
   const warningViolations = violations.filter((v) => v.severity === 'warning').length;
   const nonInfoFindings = findings.filter((f) => f.severity !== 'info').length;
@@ -1419,7 +1449,8 @@ export function buildAuditPacket(
     processWarnings +
     codeWarnings +
     behaviorWarnings +
-    integrityWarnings;
+    integrityWarnings +
+    repoWarnings;
 
   const verdict: AuditPacket['verdict'] =
     errors > 0 ? 'violations' : warnings > 0 ? 'warnings' : 'clean';
@@ -1446,6 +1477,10 @@ export function buildAuditPacket(
 
   if (config.integrityChecks) {
     packet.integrity = integrity;
+  }
+
+  if (repo !== undefined) {
+    packet.repo = repo;
   }
 
   return packet;

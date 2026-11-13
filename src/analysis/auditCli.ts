@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
+import type { RepoReader } from './repoCheck';
 
 export const EXIT_CODES = {
   clean: 0,
@@ -29,6 +30,7 @@ export const USAGE = [
   '  --behavior               Проверять поведение агента (зацикливание, застревание, пустые ходы)',
   '  --integrity              Проверять целостность свидетельств (правка журналов, заявления о мутациях)',
   '  --prompt-scope           Сверять правки защищённых файлов с текстом задания',
+  '  --repo                   Сверять коммиты, файлы верификатора и логи прогонов с git-репозиторием',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -46,6 +48,7 @@ export interface CliArgs {
   behavior?: boolean;
   integrity?: boolean;
   promptScope?: boolean;
+  repo?: boolean;
   allowOutside: string[];
   require: string[];
   requireFile: string | null;
@@ -83,6 +86,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let behaviorFlag = false;
   let integrityFlag = false;
   let promptScopeFlag = false;
+  let repoFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -166,6 +170,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       continue;
     }
 
+    if (name === '--repo') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --repo не принимает значение' };
+      }
+      repoFlag = true;
+      continue;
+    }
+
     if (!VALUE_OPTIONS.has(name)) {
       return { kind: 'error', message: `Неизвестный параметр: ${name}` };
     }
@@ -240,6 +252,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       ...(behaviorFlag ? { behavior: true } : {}),
       ...(integrityFlag ? { integrity: true } : {}),
       ...(promptScopeFlag ? { promptScope: true } : {}),
+      ...(repoFlag ? { repo: true } : {}),
       allowOutside,
       require,
       requireFile,
@@ -274,6 +287,7 @@ export interface RunAuditCliInput {
   args: CliArgs;
   requireFileText: string | null;
   promptText: string | null;
+  repoReader?: RepoReader | null;
 }
 
 export interface RunAuditCliResult {
@@ -288,6 +302,7 @@ export function runAuditCli({
   args,
   requireFileText,
   promptText,
+  repoReader = null,
 }: RunAuditCliInput): RunAuditCliResult {
   const explicitRoot = args.root !== null ? args.root.trim() : '';
   const workspaceRoot = explicitRoot !== '' ? explicitRoot : guessWorkspaceRoot(steps);
@@ -297,6 +312,14 @@ export function runAuditCli({
       exitCode: EXIT_CODES.usage,
       stdout: '',
       stderr: 'Не удалось определить корень проекта — укажите --root.\n',
+    };
+  }
+
+  if (args.repo && !repoReader) {
+    return {
+      exitCode: EXIT_CODES.usage,
+      stdout: '',
+      stderr: 'Параметр --repo требует подключения читателя репозитория.\n',
     };
   }
 
@@ -344,6 +367,12 @@ export function runAuditCli({
 
   if (args.integrity) {
     config.integrityChecks = true;
+  }
+
+  if (args.repo) {
+    config.repoChecks = true;
+    config.repoReader = repoReader!;
+    config.taskText = promptText;
   }
 
   if (args.allowAgentHome) {

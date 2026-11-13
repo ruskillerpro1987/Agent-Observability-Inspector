@@ -30,8 +30,11 @@ const ROOT_DIR = resolve(__dirname, '..');
 const { EXIT_CODES, USAGE, extractSteps, parseCliArgs, runAuditCli } = await import(
   pathToFileURL(resolve(ROOT_DIR, 'src/analysis/auditCli.ts')).href
 );
+const { guessWorkspaceRoot } = await import(
+  pathToFileURL(resolve(ROOT_DIR, 'src/analysis/auditExport.ts')).href
+);
 
-function main() {
+async function main() {
   const parsed = parseCliArgs(process.argv.slice(2));
   if (parsed.kind === 'help') {
     process.stdout.write(`${USAGE}\n`);
@@ -149,13 +152,42 @@ function main() {
     }
   }
 
-  const result = runAuditCli({
-    steps: extracted.steps,
-    sessionId: extracted.sessionId,
-    args,
-    requireFileText,
-    promptText,
-  });
+  let repoReader = null;
+  if (args.repo) {
+    const explicitRoot = args.root !== null ? args.root.trim() : '';
+    const repoRoot = explicitRoot !== '' ? explicitRoot : guessWorkspaceRoot(extracted.steps);
+    if (!repoRoot) {
+      process.stderr.write('Не удалось определить корень проекта — укажите --root.\n');
+      process.exitCode = EXIT_CODES.usage;
+      return;
+    }
+    try {
+      const { createRepoReader } = await import(
+        pathToFileURL(resolve(ROOT_DIR, 'scripts/repo_reader.mjs')).href
+      );
+      repoReader = createRepoReader(repoRoot);
+    } catch (e) {
+      process.stderr.write(`Ошибка открытия репозитория «${repoRoot}»: ${e.message}\n`);
+      process.exitCode = EXIT_CODES.input;
+      return;
+    }
+  }
+
+  let result;
+  try {
+    result = runAuditCli({
+      steps: extracted.steps,
+      sessionId: extracted.sessionId,
+      args,
+      requireFileText,
+      promptText,
+      repoReader,
+    });
+  } catch (e) {
+    process.stderr.write(`Ошибка при сверке с репозиторием: ${e.message}\n`);
+    process.exitCode = EXIT_CODES.input;
+    return;
+  }
 
   if (result.stderr) {
     process.stderr.write(result.stderr);
@@ -178,4 +210,4 @@ function main() {
   process.exitCode = result.exitCode;
 }
 
-main();
+await main();
