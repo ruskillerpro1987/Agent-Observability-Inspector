@@ -216,6 +216,8 @@ fn o6_json_shape_has_exact_keys_and_roundtrips() {
             "parent_missing",
             "step_count",
             "steps",
+            // Шаг 5.2-A (верификатор): добавлено поле telemetry.
+            "telemetry",
             "trajectory"
         ]
     );

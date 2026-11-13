@@ -45,6 +45,8 @@ const detailsKeys: Record<keyof SessionDetails, true> = {
   parent_missing: true,
   step_count: true,
   steps: true,
+  // Шаг 5.2-A (верификатор): поле telemetry; в типе необязательное, но ключ обязан быть объявлен.
+  telemetry: true,
 };
 
 const sorted = (o: object): string[] => Object.keys(o).sort();
@@ -87,7 +89,7 @@ describe('sessions contract', () => {
 
   it('C7: ключи SessionDetails зафиксированы', () => {
     expect(sorted(detailsKeys)).toEqual(
-      ['cascade_id', 'parent_cascade_id', 'parent_missing', 'step_count', 'steps', 'trajectory'],
+      ['cascade_id', 'parent_cascade_id', 'parent_missing', 'step_count', 'steps', 'telemetry', 'trajectory'],
     );
   });
 
