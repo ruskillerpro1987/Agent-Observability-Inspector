@@ -1,0 +1,89 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_check_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/repoCheck.test.ts (9 tests | 1 failed) 23ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC1: разбор пар (/, \, абсолютный внутри и вне корня, кавычки, верхний регистр) и совпадение в рабочей копии и коммите 5ms
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC2: хеши без однозначного пути (без пути, без каталога, два пути, два хеша, 65 hex) 6ms
+     → Cannot read properties of undefined (reading 'trim')
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC3: при taskText: null выдаётся info о непереданном задании, остальные проверки работают 2ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC4: crlf-совпадение в коммите и файл верификатора, отсутствующий в коммитах сессии 1ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC5: нарушения verifier_file (нет файла, изменён в рабочей копии, изменён/удалён в коммите сессии; игнор report-коммита) 1ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC6: коммиты — дедупликация session+report, порядок, missing, off_branch, null ветка, inOrigin 3ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC7: run_log — все исходы (архивный журнал, дубль, без вывода, нет файла, битый sha, код выхода, без ответа) 2ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC8: protected_in_commit — все условия исключения (filesWritten, пары 2.1, незащищённый путь, коммит отчёта) 1ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC9: порядок находок (verifier_file → commit_missing → commit_off_branch → run_log → protected_in_commit), проброс ошибки и детерминизм 2ms
+ ❯ tests/repo_check_extra.test.ts (11 tests | 2 failed) 659ms
+   × analyzeRepo: доп. проверки верификатора > X1: токен со слешем без расширения — не путь (строка остаётся без пары) 9ms
+     → Cannot read properties of undefined (reading 'trim')
+   × analyzeRepo: доп. проверки верификатора > X2: один и тот же хеш без пары на двух строках — в unpairedHashes один раз 1ms
+     → Cannot read properties of undefined (reading 'trim')
+   ✓ analyzeRepo: доп. проверки верификатора > X3: задание из одних пробелов — «задание не передано» 2ms
+   ✓ analyzeRepo: доп. проверки верификатора > X4: RUN в двух журналах — только предупреждение, дальше не сверяется (лога нет, код другой) 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X5: код выхода — форма «(код выхода K)», отрицательный K, EXIT в верхнем регистре 1ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X6: хеш коммита из финального отчёта попадает в сверку как коммит отчёта 4ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X7: файл, записанный в сессии инструментом, не даёт protected_in_commit 3ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит 2ms
+   ✓ createRepoReader: доп. проверки верификатора > X9: resolveCommit не принимает дерево и блоб 128ms
+   ✓ createRepoReader: доп. проверки верификатора > X10: blobHashes считает по сырым байтам (не UTF-8) 68ms
+   ✓ createRepoReader: доп. проверки верификатора > X11: абсолютный путь — исключение, даже внутри корня 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_check_extra.test.ts > analyzeRepo: доп. проверки верификатора > X1: токен со слешем без расширения — не путь (строка остаётся без пары)
+TypeError: Cannot read properties of undefined (reading 'trim')
+ ❯ normalizePath src/analysis/paths.ts:2:17
+      1| export function normalizePath(input: string): string {
+      2|   let s = input.trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+       |                 ^
+      3|   if (!s) {
+      4|     return '';
+ ❯ pathKey src/analysis/paths.ts:53:10
+ ❯ isInside src/analysis/paths.ts:61:15
+ ❯ parseTaskVerifierPairs src/analysis/repoCheck.ts:132:11
+ ❯ analyzeRepo src/analysis/repoCheck.ts:366:20
+ ❯ tests/repo_check_extra.test.ts:62:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/repo_check_extra.test.ts > analyzeRepo: доп. проверки верификатора > X2: один и тот же хеш без пары на двух строках — в unpairedHashes один раз
+TypeError: Cannot read properties of undefined (reading 'trim')
+ ❯ normalizePath src/analysis/paths.ts:2:17
+      1| export function normalizePath(input: string): string {
+      2|   let s = input.trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+       |                 ^
+      3|   if (!s) {
+      4|     return '';
+ ❯ pathKey src/analysis/paths.ts:53:10
+ ❯ isInside src/analysis/paths.ts:61:15
+ ❯ parseTaskVerifierPairs src/analysis/repoCheck.ts:132:11
+ ❯ analyzeRepo src/analysis/repoCheck.ts:366:20
+ ❯ tests/repo_check_extra.test.ts:71:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC2: хеши без однозначного пути (без пути, без каталога, два пути, два хеша, 65 hex)
+TypeError: Cannot read properties of undefined (reading 'trim')
+ ❯ normalizePath src/analysis/paths.ts:2:17
+      1| export function normalizePath(input: string): string {
+      2|   let s = input.trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+       |                 ^
+      3|   if (!s) {
+      4|     return '';
+ ❯ pathKey src/analysis/paths.ts:53:10
+ ❯ isInside src/analysis/paths.ts:61:15
+ ❯ parseTaskVerifierPairs src/analysis/repoCheck.ts:132:11
+ ❯ analyzeRepo src/analysis/repoCheck.ts:366:20
+ ❯ src/analysis/repoCheck.test.ts:168:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 17 passed (20)
+   Start at  01:07:53
+   Duration  1.39s (transform 312ms, setup 0ms, collect 438ms, tests 683ms, environment 0ms, prepare 283ms)
+

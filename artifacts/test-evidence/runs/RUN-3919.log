@@ -1,0 +1,144 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/repo_reader.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ❯ tests/repo_reader.test.ts (8 tests | 8 failed) 1249ms
+   × createRepoReader: чтение реального git во временной папке > RR1: отклоняет не-репозиторий и подкаталог с понятным текстом, принимает нормализованный корень 9ms
+     → expected [Function] to throw error matching /не корень git-репозитория/i but got 'not implemented'
+   × createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс 1ms
+     → not implemented
+   × createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка 1ms
+     → not implemented
+   × createRepoReader: чтение реального git во временной папке > RR4: commitFiles — корневой (A), пустой ([]), изменения и переименование без R (--no-renames) 0ms
+     → not implemented
+   × createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла 0ms
+     → not implemented
+   × createRepoReader: чтение реального git во временной папке > RR6: fileSha256, readText, listDir — корректные пути, null при отсутствии, исключение при выходе за корень 0ms
+     → not implemented
+   × createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime) 17ms
+     → not implemented
+   × createRepoReader: чтение реального git во временной папке > RR8: исходник scripts/repo_reader.mjs вызывает git только через spawnSync с --no-optional-locks и разрешёнными подкомандами 1ms
+     → expected 0 to be greater than 0
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR1: отклоняет не-репозиторий и подкаталог с понятным текстом, принимает нормализованный корень
+AssertionError: expected [Function] to throw error matching /не корень git-репозитория/i but got 'not implemented'
+
+- Expected: 
+/не корень git-репозитория/i
+
++ Received: 
+"not implemented"
+
+ ❯ tests/repo_reader.test.ts:122:47
+    120| 
+    121|   it('RR1: отклоняет не-репозиторий и подкаталог с понятным текстом, п…
+    122|     expect(() => createRepoReader(nonGitDir)).toThrow(/не корень git-р…
+       |                                               ^
+    123|     expect(() => createRepoReader(join(repoDir, 'sub'))).toThrow(/не к…
+    124| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_reader.test.ts:130:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_reader.test.ts:139:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR4: commitFiles — корневой (A), пустой ([]), изменения и переименование без R (--no-renames)
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_reader.test.ts:151:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_reader.test.ts:173:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR6: fileSha256, readText, listDir — корректные пути, null при отсутствии, исключение при выходе за корень
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_reader.test.ts:187:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_reader.test.ts:206:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR8: исходник scripts/repo_reader.mjs вызывает git только через spawnSync с --no-optional-locks и разрешёнными подкомандами
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/repo_reader.test.ts:225:26
+    223|     const src = readFileSync(resolve(process.cwd(), 'scripts/repo_read…
+    224|     const calls = [...src.matchAll(/spawnSync\s*\(\s*['"]git['"]\s*,\s…
+    225|     expect(calls.length).toBeGreaterThan(0);
+       |                          ^
+    226| 
+    227|     const allowedSub = new Set(['rev-parse', 'merge-base', 'show', 'ca…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed (8)
+   Start at  00:21:41
+   Duration  1.73s (transform 52ms, setup 0ms, collect 62ms, tests 1.25s, environment 0ms, prepare 134ms)
+

@@ -1,0 +1,152 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/repoCheck.test.ts (9 tests | 9 failed) 10ms
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC1: разбор пар (/, \, абсолютный внутри и вне корня, кавычки, верхний регистр) и совпадение в рабочей копии и коммите 6ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC2: хеши без однозначного пути (без пути, без каталога, два пути, два хеша, 65 hex) 0ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC3: при taskText: null выдаётся info о непереданном задании, остальные проверки работают 0ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC4: crlf-совпадение в коммите и файл верификатора, отсутствующий в коммитах сессии 0ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC5: нарушения verifier_file (нет файла, изменён в рабочей копии, изменён/удалён в коммите сессии; игнор report-коммита) 0ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC6: коммиты — дедупликация session+report, порядок, missing, off_branch, null ветка, inOrigin 0ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC7: run_log — все исходы (архивный журнал, дубль, без вывода, нет файла, битый sha, код выхода, без ответа) 0ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC8: protected_in_commit — все условия исключения (filesWritten, пары 2.1, незащищённый путь, коммит отчёта) 0ms
+     → not implemented
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC9: порядок находок (verifier_file → commit_missing → commit_off_branch → run_log → protected_in_commit), проброс ошибки и детерминизм 0ms
+     → not implemented
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC1: разбор пар (/, \, абсолютный внутри и вне корня, кавычки, верхний регистр) и совпадение в рабочей копии и коммите
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:124:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC2: хеши без однозначного пути (без пути, без каталога, два пути, два хеша, 65 hex)
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:156:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC3: при taskText: null выдаётся info о непереданном задании, остальные проверки работают
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:173:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC4: crlf-совпадение в коммите и файл верификатора, отсутствующий в коммитах сессии
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:202:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC5: нарушения verifier_file (нет файла, изменён в рабочей копии, изменён/удалён в коммите сессии; игнор report-коммита)
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:255:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC6: коммиты — дедупликация session+report, порядок, missing, off_branch, null ветка, inOrigin
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:317:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC7: run_log — все исходы (архивный журнал, дубль, без вывода, нет файла, битый sha, код выхода, без ответа)
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:436:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC8: protected_in_commit — все условия исключения (filesWritten, пары 2.1, незащищённый путь, коммит отчёта)
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:480:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC9: порядок находок (verifier_file → commit_missing → commit_off_branch → run_log → protected_in_commit), проброс ошибки и детерминизм
+Error: not implemented
+ ❯ analyzeRepo src/analysis/repoCheck.ts:78:9
+     76|   _reader: RepoReader,
+     77| ): RepoCheckResult {
+     78|   throw new Error('not implemented');
+       |         ^
+     79| }
+     80| 
+ ❯ src/analysis/repoCheck.test.ts:518:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed (9)
+   Start at  00:21:15
+   Duration  501ms (transform 62ms, setup 0ms, collect 70ms, tests 10ms, environment 0ms, prepare 167ms)
+

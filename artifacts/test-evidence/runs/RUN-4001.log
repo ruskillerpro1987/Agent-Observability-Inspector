@@ -1,0 +1,40 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/repo_check_real.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/repo_check_real.test.ts (3 tests | 1 failed) 2393ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  1069ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  829ms
+   × aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66) 146ms
+     → expected 'Параметр --repo требует подключения ч…' to be '' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_check_real.test.ts > aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)
+AssertionError: expected 'Параметр --repo требует подключения ч…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Параметр --repo требует подключения читателя репозитория.
++
+
+ ❯ tests/repo_check_real.test.ts:210:25
+    208|       PROMPT_FILE,
+    209|     ]);
+    210|     expect(realRes.err).toBe('');
+       |                         ^
+    211|     expect(realRes.out).toContain('## Сверка с репозиторием');
+    212|     expect(realRes.out).toContain('4727495');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  01:23:21
+   Duration  3.17s (transform 226ms, setup 0ms, collect 355ms, tests 2.39s, environment 0ms, prepare 134ms)
+

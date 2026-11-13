@@ -1,0 +1,67 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/repo_reader.test.ts tests/repo_check_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+Switched to a new branch 'feature'
+ ❯ tests/repo_check_extra.test.ts (11 tests | 1 failed) 716ms
+   ✓ analyzeRepo: доп. проверки верификатора > X1: токен со слешем без расширения — не путь (строка остаётся без пары) 4ms
+   ✓ analyzeRepo: доп. проверки верификатора > X2: один и тот же хеш без пары на двух строках — в unpairedHashes один раз 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X3: задание из одних пробелов — «задание не передано» 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X4: RUN в двух журналах — только предупреждение, дальше не сверяется (лога нет, код другой) 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X5: код выхода — форма «(код выхода K)», отрицательный K, EXIT в верхнем регистре 2ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X6: хеш коммита из финального отчёта попадает в сверку как коммит отчёта 4ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X7: файл, записанный в сессии инструментом, не даёт protected_in_commit 4ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит 3ms
+   × createRepoReader: доп. проверки верификатора > X9: resolveCommit не принимает дерево и блоб 146ms
+     → git rev-parse --verify --quiet a4ebcfdf78bafaf9d868de3df3a4b208f8318eef^{commit} (код 1): error: a4ebcfdf78bafaf9d868de3df3a4b208f8318eef^{commit}: expected commit type, but the object dereferences to tree type
+   ✓ createRepoReader: доп. проверки верификатора > X10: blobHashes считает по сырым байтам (не UTF-8) 83ms
+   ✓ createRepoReader: доп. проверки верификатора > X11: абсолютный путь — исключение, даже внутри корня 38ms
+Switched to branch 'main'
+ ❯ tests/repo_reader.test.ts (8 tests | 1 failed) 2396ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR1: отклоняет не-репозиторий и подкаталог с понятным текстом, принимает нормализованный корень 155ms
+   × createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс 171ms
+     → git rev-parse --verify --quiet 0000000000^{commit} (код 1)
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  344ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR4: commitFiles — корневой (A), пустой ([]), изменения и переименование без R (--no-renames) 128ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла 165ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR6: fileSha256, readText, listDir — корректные пути, null при отсутствии, исключение при выходе за корень 35ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime) 257ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR8: исходник scripts/repo_reader.mjs вызывает git только через spawnSync с --no-optional-locks и разрешёнными подкомандами 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_check_extra.test.ts > createRepoReader: доп. проверки верификатора > X9: resolveCommit не принимает дерево и блоб
+Error: git rev-parse --verify --quiet a4ebcfdf78bafaf9d868de3df3a4b208f8318eef^{commit} (код 1): error: a4ebcfdf78bafaf9d868de3df3a4b208f8318eef^{commit}: expected commit type, but the object dereferences to tree type
+ ❯ Object.resolveCommit scripts/repo_reader.mjs:193:13
+    191|         return null;
+    192|       }
+    193|       throw new Error(formatGitError(['rev-parse', '--verify', '--quie…
+       |             ^
+    194|     },
+    195| 
+ ❯ tests/repo_check_extra.test.ts:255:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс
+Error: git rev-parse --verify --quiet 0000000000^{commit} (код 1)
+ ❯ Object.resolveCommit scripts/repo_reader.mjs:193:13
+    191|         return null;
+    192|       }
+    193|       throw new Error(formatGitError(['rev-parse', '--verify', '--quie…
+       |             ^
+    194|     },
+    195| 
+ ❯ tests/repo_reader.test.ts:133:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 17 passed (19)
+   Start at  01:09:30
+   Duration  2.86s (transform 258ms, setup 0ms, collect 393ms, tests 3.11s, environment 0ms, prepare 272ms)
+

@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_check_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 16ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 600ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  01:08:10
+   Duration  1.31s (transform 285ms, setup 0ms, collect 420ms, tests 616ms, environment 0ms, prepare 301ms)
+

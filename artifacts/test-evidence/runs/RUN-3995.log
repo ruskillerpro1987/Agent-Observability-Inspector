@@ -1,0 +1,46 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCli.test.ts tests/repo_check_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/repoCli.test.ts (8 tests) 27ms
+ ❯ tests/repo_check_extra.test.ts (11 tests | 1 failed) 617ms
+   ✓ analyzeRepo: доп. проверки верификатора > X1: токен со слешем без расширения — не путь (строка остаётся без пары) 3ms
+   ✓ analyzeRepo: доп. проверки верификатора > X2: один и тот же хеш без пары на двух строках — в unpairedHashes один раз 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X3: задание из одних пробелов — «задание не передано» 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X4: RUN в двух журналах — только предупреждение, дальше не сверяется (лога нет, код другой) 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X5: код выхода — форма «(код выхода K)», отрицательный K, EXIT в верхнем регистре 1ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X6: хеш коммита из финального отчёта попадает в сверку как коммит отчёта 4ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X7: файл, записанный в сессии инструментом, не даёт protected_in_commit 3ms
+   × подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит 10ms
+     → expected '| docs/v.md | b2b2b2b2 | a1a1a1a1a1a1…' to contain 'b2b2b2b2b2b2b2b2'
+   ✓ createRepoReader: доп. проверки верификатора > X9: resolveCommit не принимает дерево и блоб 138ms
+   ✓ createRepoReader: доп. проверки верификатора > X10: blobHashes считает по сырым байтам (не UTF-8) 66ms
+   ✓ createRepoReader: доп. проверки верификатора > X11: абсолютный путь — исключение, даже внутри корня 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_check_extra.test.ts > подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит
+AssertionError: expected '| docs/v.md | b2b2b2b2 | a1a1a1a1a1a1…' to contain 'b2b2b2b2b2b2b2b2'
+
+Expected: "b2b2b2b2b2b2b2b2"
+Received: "| docs/v.md | b2b2b2b2 | a1a1a1a1a1a1a1a1 | 1111aaa: нет |"
+
+ ❯ tests/repo_check_extra.test.ts:220:17
+    218|     const row = md.split('\n').find((l) => l.startsWith('|') && l.incl…
+    219|     expect(row).toBeDefined();
+    220|     expect(row).toContain(H2.slice(0, 16));
+       |                 ^
+    221|     expect(row).toContain(H1.slice(0, 16));
+    222|     expect(row).toContain('1111aaa');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 18 passed (19)
+   Start at  01:22:40
+   Duration  1.39s (transform 278ms, setup 0ms, collect 610ms, tests 644ms, environment 0ms, prepare 338ms)
+

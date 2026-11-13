@@ -1,0 +1,91 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/repo_check_real.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/repo_check_real.test.ts (3 tests | 3 failed) 528ms
+   × repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*) 5ms
+     → not implemented
+   × repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850 0ms
+     → not implemented
+   × aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66) 148ms
+     → expected 'Неизвестный параметр: --repo\n\nИспол…' to be '' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_check_real.test.ts > repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_check_real.test.ts:52:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/repo_check_real.test.ts > repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850
+Error: not implemented
+ ❯ createRepoReader scripts/repo_reader.mjs:3:9
+      1| // CONTRACT-STUB
+      2| export function createRepoReader(_root) {
+      3|   throw new Error('not implemented');
+       |         ^
+      4| }
+      5| 
+ ❯ tests/repo_check_real.test.ts:108:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/repo_check_real.test.ts > aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)
+AssertionError: expected 'Неизвестный параметр: --repo\n\nИспол…' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Неизвестный параметр: --repo
++
++ Использование: node scripts/aoi_audit.mjs <файл.db | --steps-json файл.json> [параметры]
++
++ Параметры:
++   --steps-json <путь>      Читать декодированные шаги из JSON вместо файла .db
++   --root <путь>            Корень проекта (по умолчанию определяется по шагам)
++   --allow-push             Не считать обычный git push нарушением
++   --allow-agent-home       Разрешить чтение глобальных файлов агента (навыки, MCP, brain) и запись в brain
++   --allow-outside <путь>   Разрешённый путь вне корня проекта (можно повторять)
++   --require <правило>      Обязательное действие «Название = регэксп» (можно повторять)
++   --require-file <путь>    Файл со списком обязательных действий (по одному на строку)
++   --prompt-file <путь>     Файл с текстом исходного задания
++   --process                проверять процесс по правилам проекта (включено по умолчанию)
++   --no-process             не проверять процесс по правилам проекта
++   --code                   Проверять записанный агентом код на заглушки и фиктивные тесты
++   --behavior               Проверять поведение агента (зацикливание, застревание, пустые ходы)
++   --integrity              Проверять целостность свидетельств (правка журналов, заявления о мутациях)
++   --prompt-scope           Сверять правки защищённых файлов с текстом задания
++   --format <md|json>       Формат отчёта: md (по умолчанию) или json
++   --out <путь>             Записать отчёт в файл вместо stdout
++   -h, --help               Показать эту справку
++
++ Код выхода: 0 чисто, 1 предупреждения, 2 нарушения, 64 ошибка параметров, 66 ошибка входных данных
++
+
+ ❯ tests/repo_check_real.test.ts:193:25
+    191|       PROMPT_FILE,
+    192|     ]);
+    193|     expect(realRes.err).toBe('');
+       |                         ^
+    194|     expect(realRes.out).toContain('## Сверка с репозиторием');
+    195|     expect(realRes.out).toContain('4727495');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+   Start at  00:22:12
+   Duration  1.33s (transform 225ms, setup 0ms, collect 346ms, tests 528ms, environment 0ms, prepare 168ms)
+

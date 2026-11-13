@@ -1,0 +1,85 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/repo_reader.test.ts tests/repo_check_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ❯ tests/repo_check_extra.test.ts (11 tests | 1 failed) 733ms
+   ✓ analyzeRepo: доп. проверки верификатора > X1: токен со слешем без расширения — не путь (строка остаётся без пары) 5ms
+   ✓ analyzeRepo: доп. проверки верификатора > X2: один и тот же хеш без пары на двух строках — в unpairedHashes один раз 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X3: задание из одних пробелов — «задание не передано» 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X4: RUN в двух журналах — только предупреждение, дальше не сверяется (лога нет, код другой) 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X5: код выхода — форма «(код выхода K)», отрицательный K, EXIT в верхнем регистре 1ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X6: хеш коммита из финального отчёта попадает в сверку как коммит отчёта 6ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X7: файл, записанный в сессии инструментом, не даёт protected_in_commit 4ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит 3ms
+   ✓ createRepoReader: доп. проверки верификатора > X9: resolveCommit не принимает дерево и блоб 156ms
+   × createRepoReader: доп. проверки верификатора > X10: blobHashes считает по сырым байтам (не UTF-8) 79ms
+     → expected { …(2) } to deeply equal { …(2) }
+   ✓ createRepoReader: доп. проверки верификатора > X11: абсолютный путь — исключение, даже внутри корня 33ms
+ ❯ tests/repo_reader.test.ts (8 tests | 1 failed) 2311ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR1: отклоняет не-репозиторий и подкаталог с понятным текстом, принимает нормализованный корень 150ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс 191ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  358ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR4: commitFiles — корневой (A), пустой ([]), изменения и переименование без R (--no-renames) 131ms
+   × createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла 70ms
+     → expected { …(2) } to deeply equal { …(2) }
+   ✓ createRepoReader: чтение реального git во временной папке > RR6: fileSha256, readText, listDir — корректные пути, null при отсутствии, исключение при выходе за корень 30ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime) 245ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR8: исходник scripts/repo_reader.mjs вызывает git только через spawnSync с --no-optional-locks и разрешёнными подкомандами 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_check_extra.test.ts > createRepoReader: доп. проверки верификатора > X10: blobHashes считает по сырым байтам (не UTF-8)
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "crlf": "ccabedd1ad1855612bc49d582534f8f61683fa646540a7a9d55c26c7b8055fe8",
++   "crlf": "751a75a08fbc6611e689b07d8fe35fe1e1501dcb89a10f5a8bb16af0e1585e58",
+    "raw": "8694654a97adba2aaccd4d51c3d9aeab13e327040a04fda91003ad21e256217e",
+  }
+
+ ❯ tests/repo_check_extra.test.ts:263:41
+    261|     const sha = (b: Buffer) => createHash('sha256').update(b).digest('…
+    262|     const crlf = Buffer.from([0xff, 0xfe, 0x00, 0x0d, 0x0a, 0x80, 0x0d…
+    263|     expect(r.blobHashes(head, 'a.bin')).toEqual({ raw: sha(bin), crlf:…
+       |                                         ^
+    264|   });
+    265| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/repo_reader.test.ts > createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла
+AssertionError: expected { …(2) } to deeply equal { …(2) }
+
+- Expected
++ Received
+
+  {
+-   "crlf": "4ad3ef64dfb83f7a8f789bce6f30cc1f8d18491b14db4c875309b150d2a7d213",
++   "crlf": "3ffb413db9eb9c3327c25e0947915c999be386a5e2f026783f71c6c9f665e207",
+    "raw": "2751a3a2f303ad21752038085e2b8c5f98ecff61a2e4ebbd43506a941725be80",
+  }
+
+ ❯ tests/repo_reader.test.ts:174:53
+    172|   it('RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байто…
+    173|     const reader = createRepoReader(repoDir);
+    174|     expect(reader.blobHashes(rootCommit, 'lf.txt')).toEqual({
+       |                                                     ^
+    175|       raw: sha256Hex('line1\nline2\n'),
+    176|       crlf: sha256Hex('line1\r\nline2\r\n'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 17 passed (19)
+   Start at  01:09:49
+   Duration  2.80s (transform 258ms, setup 0ms, collect 386ms, tests 3.04s, environment 0ms, prepare 298ms)
+

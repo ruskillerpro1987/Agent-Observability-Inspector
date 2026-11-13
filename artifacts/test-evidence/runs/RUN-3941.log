@@ -1,0 +1,80 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCheck.test.ts tests/repo_check_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/repoCheck.test.ts (9 tests | 1 failed) 23ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC1: разбор пар (/, \, абсолютный внутри и вне корня, кавычки, верхний регистр) и совпадение в рабочей копии и коммите 5ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC2: хеши без однозначного пути (без пути, без каталога, два пути, два хеша, 65 hex) 1ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC3: при taskText: null выдаётся info о непереданном задании, остальные проверки работают 2ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC4: crlf-совпадение в коммите и файл верификатора, отсутствующий в коммитах сессии 0ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC5: нарушения verifier_file (нет файла, изменён в рабочей копии, изменён/удалён в коммите сессии; игнор report-коммита) 1ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC6: коммиты — дедупликация session+report, порядок, missing, off_branch, null ветка, inOrigin 2ms
+   × analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC7: run_log — все исходы (архивный журнал, дубль, без вывода, нет файла, битый sha, код выхода, без ответа) 10ms
+     → expected undefined to match object { severity: 'warning' }
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC8: protected_in_commit — все условия исключения (filesWritten, пары 2.1, незащищённый путь, коммит отчёта) 0ms
+   ✓ analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC9: порядок находок (verifier_file → commit_missing → commit_off_branch → run_log → protected_in_commit), проброс ошибки и детерминизм 1ms
+ ❯ tests/repo_check_extra.test.ts (11 tests | 1 failed) 622ms
+   ✓ analyzeRepo: доп. проверки верификатора > X1: токен со слешем без расширения — не путь (строка остаётся без пары) 3ms
+   ✓ analyzeRepo: доп. проверки верификатора > X2: один и тот же хеш без пары на двух строках — в unpairedHashes один раз 1ms
+   ✓ analyzeRepo: доп. проверки верификатора > X3: задание из одних пробелов — «задание не передано» 1ms
+   × analyzeRepo: доп. проверки верификатора > X4: RUN в двух журналах — только предупреждение, дальше не сверяется (лога нет, код другой) 9ms
+     → expected [ { rule: 'run_log', …(5) }, …(1) ] to have a length of 1 but got 2
+   ✓ analyzeRepo: доп. проверки верификатора > X5: код выхода — форма «(код выхода K)», отрицательный K, EXIT в верхнем регистре 1ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X6: хеш коммита из финального отчёта попадает в сверку как коммит отчёта 4ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X7: файл, записанный в сессии инструментом, не даёт protected_in_commit 2ms
+   ✓ подключение и отчёт: доп. проверки верификатора > X8: в Markdown есть строка таблицы файлов верификатора: путь, ожидаемый, текущий, коммит 2ms
+   ✓ createRepoReader: доп. проверки верификатора > X9: resolveCommit не принимает дерево и блоб 135ms
+   ✓ createRepoReader: доп. проверки верификатора > X10: blobHashes считает по сырым байтам (не UTF-8) 61ms
+   ✓ createRepoReader: доп. проверки верификатора > X11: абсолютный путь — исключение, даже внутри корня 28ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/repo_check_extra.test.ts > analyzeRepo: доп. проверки верификатора > X4: RUN в двух журналах — только предупреждение, дальше не сверяется (лога нет, код другой)
+AssertionError: expected [ { rule: 'run_log', …(5) }, …(1) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ tests/repo_check_extra.test.ts:93:17
+     91|     const res = analyzeRepo(input({ finalResponse: '`RUN-5` (exit 1)' …
+     92|     const run = res.findings.filter((f) => f.rule === 'run_log');
+     93|     expect(run).toHaveLength(1);
+       |                 ^
+     94|     expect(run[0].severity).toBe('warning');
+     95|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/repoCheck.test.ts > analyzeRepo: правила 2.1–2.5 (SYNTHETIC-FIXTURE) > RC7: run_log — все исходы (архивный журнал, дубль, без вывода, нет файла, битый sha, код выхода, без ответа)
+AssertionError: expected undefined to match object { severity: 'warning' }
+
+- Expected: 
+{
+  "severity": "warning",
+}
+
++ Received: 
+undefined
+
+ ❯ src/analysis/repoCheck.test.ts:454:65
+    452|     expect(runFindings.filter((f) => f.title.includes('RUN-12'))).toHa…
+    453|     expect(runFindings.find((f) => f.title.includes('RUN-12'))).toMatc…
+    454|     expect(runFindings.find((f) => f.title.includes('RUN-13'))).toMatc…
+       |                                                                 ^
+    455|     expect(runFindings.find((f) => f.title.includes('RUN-14'))).toMatc…
+    456|     expect(runFindings.find((f) => f.title.includes('RUN-15'))).toMatc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 18 passed (20)
+   Start at  01:08:21
+   Duration  1.33s (transform 267ms, setup 0ms, collect 422ms, tests 646ms, environment 0ms, prepare 253ms)
+

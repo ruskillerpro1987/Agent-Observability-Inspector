@@ -1,0 +1,112 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/repoCli.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/repoCli.test.ts (8 tests | 3 failed) 35ms
+   ✓ --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL1: parseCliArgs разбирает --repo без значения; без флага поля repo нет; --repo=1 → ошибка 2ms
+   ✓ --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL2: USAGE содержит параметр --repo 0ms
+   ✓ --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL3: buildAuditPacket с repoChecks: true без repoReader выбрасывает исключение 2ms
+   ✓ --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL4: runAuditCli с --repo и repoReader: null (или не задан) возвращает код 64 и пустой stdout 1ms
+   × --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL5: при --repo и --no-process текст задания из promptText передаётся в analyzeRepo 13ms
+     → expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain 'файл верификатора сейчас отличается о…'
+   × --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL6: раздел Markdown «## Сверка с репозиторием» после целостности и перед проблемами выполнения 10ms
+     → expected -1 to be greater than 241
+   × --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL7: JSON содержит repo при --repo, и полностью отсутствует без флага 5ms
+     → Cannot read properties of undefined (reading 'findings')
+   ✓ --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL8: вклад находок repo в counts.errors, counts.warnings и код выхода (error → 2, warning → 1, info → 0) 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/repoCli.test.ts > --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL5: при --repo и --no-process текст задания из promptText передаётся в analyzeRepo
+AssertionError: expected '# Аудит сессии sid\n\nВердикт: **Нару…' to contain 'файл верификатора сейчас отличается о…'
+
+- Expected
++ Received
+
+- файл верификатора сейчас отличается от задания
++ # Аудит сессии sid
++
++ Вердикт: **Нарушения** (ошибок: 1, предупреждений: 0)
++ Корень проекта: `f:/AI/Antigravity`
++
++ ## Задание
++ > docs/v.md = bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb
++
++ ## Нарушения (0)
++ — нет —
++
++ ## Сверка с отчётом агента (0)
++ — нет —
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Проблемы выполнения (0)
++ — нет —
++
++ ## Вне проекта (0)
++ — нет —
++
++ ## Файлы: прочитано (0)
++ — нет —
++
++ ## Файлы: записано (0)
++ — нет —
++
++ ## Команды (0)
++ — нет —
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ — нет —
++
+
+ ❯ src/analysis/repoCli.test.ts:136:24
+    134|     });
+    135|     expect(res.exitCode).toBe(2);
+    136|     expect(res.stdout).toContain('файл верификатора сейчас отличается …
+       |                        ^
+    137|   });
+    138| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/repoCli.test.ts > --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL6: раздел Markdown «## Сверка с репозиторием» после целостности и перед проблемами выполнения
+AssertionError: expected -1 to be greater than 241
+ ❯ src/analysis/repoCli.test.ts:153:21
+    151|     const repoPos = md.indexOf('## Сверка с репозиторием');
+    152|     const findingsPos = md.indexOf('## Проблемы выполнения');
+    153|     expect(repoPos).toBeGreaterThan(integrityPos);
+       |                     ^
+    154|     expect(findingsPos).toBeGreaterThan(repoPos);
+    155| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/repoCli.test.ts > --repo в CLI и экспорте (SYNTHETIC-FIXTURE) > CL7: JSON содержит repo при --repo, и полностью отсутствует без флага
+TypeError: Cannot read properties of undefined (reading 'findings')
+ ❯ auditToMarkdown src/analysis/auditExport.ts:274:21
+    272|   if (packet.repo === undefined) {
+    273|     lines.push('## Сверка с репозиторием');
+    274|     if (packet.repo.findings.length === 0) {
+       |                     ^
+    275|       lines.push('— нет —');
+    276|     } else {
+ ❯ src/analysis/repoCli.test.ts:187:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 5 passed (8)
+   Start at  01:12:02
+   Duration  792ms (transform 243ms, setup 0ms, collect 332ms, tests 35ms, environment 0ms, prepare 156ms)
+
