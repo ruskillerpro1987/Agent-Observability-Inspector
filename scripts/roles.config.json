@@ -44,6 +44,7 @@
         "scripts/aoi_audit.mjs",
         "scripts/repo_reader.mjs",
         "scripts/repo_reader.d.mts",
+        "scripts/aoi_mcp.mjs",
         "docs/**",
         "README.md",
         "package.json",

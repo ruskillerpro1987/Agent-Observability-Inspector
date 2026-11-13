@@ -51,7 +51,8 @@
       "src/**",
       "src-tauri/src/**/*.rs",
       "scripts/aoi_audit.mjs",
-      "scripts/repo_reader.mjs"
+      "scripts/repo_reader.mjs",
+      "scripts/aoi_mcp.mjs"
     ],
     "mutation_exclude": [
       "*.test.*",
