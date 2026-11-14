@@ -1,0 +1,31 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.07s
+     Running tests\summaries_test.rs (src-tauri\target\debug\deps\summaries_test-7e036405316693be.exe)
+
+running 8 tests
+test parse_summary_time_valid_examples ... ok
+test parse_workspace_uris_cases ... ok
+test parse_summary_time_invalid_returns_none ... FAILED
+test read_conversation_summaries_missing_file_returns_ok_none ... ok
+test read_conversation_summaries_real_fixture_copy_unchanged_and_exact ... ok
+test read_conversation_summaries_db_errors_include_original_path ... ok
+test read_conversation_summaries_reads_uncheckpointed_wal_row ... ok
+test read_conversation_summaries_synthetic_with_real_schema_filters_bad_rows ... ok
+
+failures:
+
+---- parse_summary_time_invalid_returns_none stdout ----
+
+thread 'parse_summary_time_invalid_returns_none' (9244) panicked at tests\summaries_test.rs:200:9:
+assertion `left == right` failed: input: "1900-02-29 00:00:00+00:00"
+  left: Some(-2203891200000)
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    parse_summary_time_invalid_returns_none
+
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
+error: test failed, to rerun pass `--test summaries_test`

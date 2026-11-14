@@ -2489,3 +2489,619 @@ test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 TASK DONE
 ```
 
+### RUN-4391 — step 7.1 extra typecheck
+- Время: 2026-11-14T08:11:31.487Z · длительность 4.5s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4391.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-4392 — step 7.1 extra build
+- Время: 2026-11-14T08:11:36.082Z · длительность 6.3s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4392.log` (sha256 ce7451d1e987dbb7)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 86 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-BD-6iuFF.css    5.71 kB │ gzip:   1.51 kB
+dist/assets/index-I5U95hyv.js   414.77 kB │ gzip: 130.14 kB
+✓ built in 1.52s
+```
+
+### RUN-4393 — step 7.1 extra rust fmt
+- Время: 2026-11-14T08:11:42.517Z · длительность 0.3s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4393.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-4394 — step 7.1 extra rust clippy
+- Время: 2026-11-14T08:11:43.038Z · длительность 3.0s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4394.log` (sha256 08de6ac54272e017)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 2.83s
+```
+
+### RUN-4395 — capture UNIT_RESULTS.md
+- Время: 2026-11-14T08:11:51.517Z · длительность 119.3s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4395.log` (sha256 f5bcccba5efa1d48)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  361ms
+ Test Files  131 passed (131)
+      Tests  2536 passed (2536)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  9085ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1292ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  9419ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  6033ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7387ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3932ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4193ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1325ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1049ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4744ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  5150ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4999ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  941ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  1030ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  998ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  1038ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  935ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  972ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  829ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  878ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  473ms
+ Test Files  131 passed (131)
+      Tests  2536 passed (2536)
+   Start at  09:11:52
+   Duration  118.32s (transform 5.28s, setup 0ms, collect 37.44s, tests 317.85s, environment 132.16s, prepare 25.15s)
+```
+
+### RUN-4396 — capture RUST_RESULTS.md
+- Время: 2026-11-14T08:13:50.904Z · длительность 28.7s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4396.log` (sha256 da6808c0e994e384)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
+running 5 tests
+test e1_retries_nonzero_is_read_from_field_14 ... ok
+test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
+test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
+test e5_json_field_names_match_ts_types ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-017 — audit: skip Created At (d0ee630) (начат)
+### RUN-4397 — MUT-017 baseline
+- Время: 2026-11-14T08:14:37.382Z · длительность 1.9s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/exit_codes_rule_g.test.ts tests/exit_codes_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4397.log` (sha256 26219302c6259891)
+
+```text
+ Test Files  2 passed (2)
+      Tests  87 passed (87)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/exit_codes_rule_g.test.ts tests/exit_codes_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 4ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 19ms
+ Test Files  2 passed (2)
+      Tests  87 passed (87)
+   Start at  09:14:38
+   Duration  789ms (transform 266ms, setup 0ms, collect 598ms, tests 23ms, environment 0ms, prepare 292ms)
+```
+
+### RUN-4398 — MUT-017 mutant
+- Время: 2026-11-14T08:14:39.393Z · длительность 1.9s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/exit_codes_rule_g.test.ts tests/exit_codes_extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4398.log` (sha256 032b7b24d7be42bd)
+
+```text
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case header_both 7ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case header_created_only 1ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case header_then_old 1ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case trunc_preview_header 1ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_header_12aeb370_78 0ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_header_12aeb370_94 0ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_header_12aeb370_100 0ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_header_12aeb370_103 0ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_trunc_header_12aeb370_133 1ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_trunc_header_23783704_4 1ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_trunc_header_60ea7012_6 0ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > case real_trunc_header_60ea7012_35 0ms
+   × Правило G: parseExitCodeFromText на всей таблице exit_cases.json > stripAnsi применяется до разбора правила G 1ms
+   × Правило G: buildAuditPacket берёт код выхода из текста с Created At / Completed At > exit_code: null и Created At / Completed At + Command exited with code 1. -> commands[0].exitCode === 1 5ms
+   × Правило G: buildAuditPacket берёт код выхода из текста с Created At / Completed At > exit_code: null и обрезка + Created At / Completed At + Command exited with code 4. -> commands[0].exitCode === 4 1ms
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be 3 // Object.is equality
+AssertionError: expected null to be 9 // Object.is equality
+AssertionError: expected null to be 4 // Object.is equality
+AssertionError: expected null to be +0 // Object.is equality
+AssertionError: expected null to be 2 // Object.is equality
+AssertionError: expected null to be 1 // Object.is equality
+AssertionError: expected null to be 4 // Object.is equality
+ Test Files  1 failed | 1 passed (2)
+      Tests  15 failed | 72 passed (87)
+--- tail ---
+     86|     );
+     87|     expect(packet.commands).toHaveLength(1);
+     88|     expect(packet.commands[0].exitCode).toBe(1);
+       |                                         ^
+     89|   });
+     90| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+ FAIL  tests/exit_codes_rule_g.test.ts > Правило G: buildAuditPacket берёт код выхода из текста с Created At / Completed At > exit_code: null и обрезка + Created At / Completed At + Command exited with code 4. -> commands[0].exitCode === 4
+AssertionError: expected null to be 4 // Object.is equality
+- Expected: 
+4
++ Received: 
+null
+ ❯ tests/exit_codes_rule_g.test.ts:99:41
+     97|     );
+     98|     expect(packet.commands).toHaveLength(1);
+     99|     expect(packet.commands[0].exitCode).toBe(4);
+       |                                         ^
+    100|   });
+    101| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  15 failed | 72 passed (87)
+   Start at  09:14:40
+   Duration  645ms (transform 204ms, setup 0ms, collect 474ms, tests 31ms, environment 0ms, prepare 240ms)
+```
+
+### RUN-4399 — MUT-017 restored
+- Время: 2026-11-14T08:14:41.318Z · длительность 1.9s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/exit_codes_rule_g.test.ts tests/exit_codes_extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4399.log` (sha256 748a929c7e0629a3)
+
+```text
+ Test Files  2 passed (2)
+      Tests  87 passed (87)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/exit_codes_rule_g.test.ts tests/exit_codes_extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 4ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 18ms
+ Test Files  2 passed (2)
+      Tests  87 passed (87)
+   Start at  09:14:42
+   Duration  733ms (transform 219ms, setup 0ms, collect 522ms, tests 21ms, environment 0ms, prepare 262ms)
+```
+
+### MUT-017 — итог: audit: skip Created At (d0ee630)
+- HEAD: `d0ee630`
+- blob: `2b975e7466832689f8a614cd7cd0da99a37a3515`
+- Файл: `src/analysis/audit.ts` (sha256: b4967ed6ae7b98fc9af5b37054509dea93b3d1a41b9babb577933ee5b6c17002 · sha256 до/после: b4967ed6ae7b / b4967ed6ae7b)
+- Мутация: `if (line.startsWith(CREATED_AT_PREFIX) || line.startsWith(COMPLETED_AT_PREFIX)) {` → `if (line.startsWith(COMPLETED_AT_PREFIX)) {`
+- Команда: `npm test -- --run tests/exit_codes_rule_g.test.ts tests/exit_codes_extra.test.ts`
+- Прогоны: baseline RUN-4397 (exit 0) · mutant RUN-4398 (exit 1) · restored RUN-4399 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 15 из 87 failed)**
+
+### MUT-018 — step_decoder: skip Completed At (d0ee630) (начат)
+### RUN-4400 — MUT-018 baseline
+- Время: 2026-11-14T08:14:43.500Z · длительность 0.6s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4400.log` (sha256 df6d836307083f68)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+test decode_steps_reads_thoughts_final_response_and_calls ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_rule_g_new_formats_and_non_run_command ... ok
+test decode_steps_summary_fallback_keeps_strict_structure_errors ... ok
+test decode_steps_tool_result_text_sources ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test parse_run_command_exit_matches_exit_cases_table ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_tool_without_output_text_uses_summary ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### RUN-4401 — MUT-018 mutant
+- Время: 2026-11-14T08:14:44.180Z · длительность 10.2s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4401.log` (sha256 b47ad8cf1bac1a31)
+
+```text
+test decode_steps_rule_g_new_formats_and_non_run_command ... FAILED
+test parse_run_command_exit_matches_exit_cases_table ... FAILED
+thread 'decode_steps_rule_g_new_formats_and_non_run_command' (22744) panicked at tests\step_decoder_steps_test.rs:1207:5:
+thread 'parse_run_command_exit_matches_exit_cases_table' (19008) panicked at tests\step_decoder_steps_test.rs:1163:13:
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+--- tail ---
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test parse_run_command_exit_matches_exit_cases_table ... FAILED
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+failures:
+---- decode_steps_rule_g_new_formats_and_non_run_command stdout ----
+thread 'decode_steps_rule_g_new_formats_and_non_run_command' (22744) panicked at tests\step_decoder_steps_test.rs:1207:5:
+assertion `left == right` failed
+  left: None
+ right: Some(1)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- parse_run_command_exit_matches_exit_cases_table stdout ----
+thread 'parse_run_command_exit_matches_exit_cases_table' (19008) panicked at tests\step_decoder_steps_test.rs:1163:13:
+assertion `left == right` failed: case header_both
+  left: Ok(MissingExitCode)
+ right: Ok(ExitCode(1))
+failures:
+    decode_steps_rule_g_new_formats_and_non_run_command
+    parse_run_command_exit_matches_exit_cases_table
+test result: FAILED. 24 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test step_decoder_steps_test`
+```
+
+### RUN-4402 — MUT-018 restored
+- Время: 2026-11-14T08:14:54.493Z · длительность 9.6s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4402.log` (sha256 ec417fc15faaa612)
+
+```text
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+--- tail ---
+test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
+test decode_steps_final_response_copy_must_match ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
+test decode_steps_returns_one_entry_per_step_in_order ... ok
+test decode_steps_rejects_duplicate_result_fields ... ok
+test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_rule_g_new_formats_and_non_run_command ... ok
+test decode_steps_summary_fallback_keeps_strict_structure_errors ... ok
+test decode_steps_tool_result_text_sources ... ok
+test decode_steps_tool_without_output_text_uses_summary ... ok
+test decode_steps_wraps_wire_errors_in_model_and_result_fields ... ok
+test parse_run_command_exit_cases ... ok
+test decode_steps_root_tool_results_have_exact_exit_codes_and_ranges ... ok
+test decode_steps_root_model_turns_have_exact_thoughts_and_responses ... ok
+test parse_run_command_exit_matches_exit_cases_table ... ok
+test decode_steps_subagent_session_keeps_two_final_responses ... ok
+test parse_view_file_range_cases ... ok
+test parse_view_file_range_rejects_broken_headers ... ok
+test decode_steps_real_counters_across_all_fixtures ... ok
+test decode_steps_matches_golden_for_every_real_fixture ... ok
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+```
+
+### MUT-018 — итог: step_decoder: skip Completed At (d0ee630)
+- HEAD: `d0ee630`
+- blob: `14a02ae5ee4a89953af6fca542e03dab8934835d`
+- Файл: `src-tauri/src/engine/step_decoder.rs` (sha256: bd37e9c1fb5d2f4c87d5389ad4fbd85ddc70ed1551317ed35283aa0e2fc09de0 · sha256 до/после: bd37e9c1fb5d / bd37e9c1fb5d)
+- Мутация: `if line.starts_with(CREATED_AT_PREFIX) || line.starts_with(COMPLETED_AT_PREFIX) {` → `if line.starts_with(CREATED_AT_PREFIX) {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test`
+- Прогоны: baseline RUN-4400 (exit 0) · mutant RUN-4401 (exit 101) · restored RUN-4402 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 26 failed)**
+
+### MUT-019 — summaries: leap year rule (d0ee630) (начат)
+### RUN-4403 — MUT-019 baseline
+- Время: 2026-11-14T08:15:04.368Z · длительность 2.9s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test summaries_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4403.log` (sha256 2af9b2ae01dfc34d)
+
+```text
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.53s
+     Running tests\summaries_test.rs (src-tauri\target\debug\deps\summaries_test-7e036405316693be.exe)
+running 8 tests
+test parse_summary_time_valid_examples ... ok
+test parse_summary_time_invalid_returns_none ... ok
+test parse_workspace_uris_cases ... ok
+test read_conversation_summaries_missing_file_returns_ok_none ... ok
+test read_conversation_summaries_real_fixture_copy_unchanged_and_exact ... ok
+test read_conversation_summaries_db_errors_include_original_path ... ok
+test read_conversation_summaries_reads_uncheckpointed_wal_row ... ok
+test read_conversation_summaries_synthetic_with_real_schema_filters_bad_rows ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### RUN-4404 — MUT-019 mutant
+- Время: 2026-11-14T08:15:07.334Z · длительность 8.4s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test summaries_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4404.log` (sha256 2f03dfe2f2d8f290)
+
+```text
+test parse_summary_time_invalid_returns_none ... FAILED
+thread 'parse_summary_time_invalid_returns_none' (9244) panicked at tests\summaries_test.rs:200:9:
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test summaries_test`
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.07s
+     Running tests\summaries_test.rs (src-tauri\target\debug\deps\summaries_test-7e036405316693be.exe)
+running 8 tests
+test parse_summary_time_valid_examples ... ok
+test parse_workspace_uris_cases ... ok
+test parse_summary_time_invalid_returns_none ... FAILED
+test read_conversation_summaries_missing_file_returns_ok_none ... ok
+test read_conversation_summaries_real_fixture_copy_unchanged_and_exact ... ok
+test read_conversation_summaries_db_errors_include_original_path ... ok
+test read_conversation_summaries_reads_uncheckpointed_wal_row ... ok
+test read_conversation_summaries_synthetic_with_real_schema_filters_bad_rows ... ok
+failures:
+---- parse_summary_time_invalid_returns_none stdout ----
+thread 'parse_summary_time_invalid_returns_none' (9244) panicked at tests\summaries_test.rs:200:9:
+assertion `left == right` failed: input: "1900-02-29 00:00:00+00:00"
+  left: Some(-2203891200000)
+ right: None
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    parse_summary_time_invalid_returns_none
+test result: FAILED. 7 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+error: test failed, to rerun pass `--test summaries_test`
+```
+
+### RUN-4405 — MUT-019 restored
+- Время: 2026-11-14T08:15:15.791Z · длительность 8.6s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test summaries_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4405.log` (sha256 0a062e46b28bfb4f)
+
+```text
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.24s
+     Running tests\summaries_test.rs (src-tauri\target\debug\deps\summaries_test-7e036405316693be.exe)
+running 8 tests
+test parse_summary_time_valid_examples ... ok
+test parse_summary_time_invalid_returns_none ... ok
+test parse_workspace_uris_cases ... ok
+test read_conversation_summaries_missing_file_returns_ok_none ... ok
+test read_conversation_summaries_real_fixture_copy_unchanged_and_exact ... ok
+test read_conversation_summaries_db_errors_include_original_path ... ok
+test read_conversation_summaries_reads_uncheckpointed_wal_row ... ok
+test read_conversation_summaries_synthetic_with_real_schema_filters_bad_rows ... ok
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+```
+
+### MUT-019 — итог: summaries: leap year rule (d0ee630)
+- HEAD: `d0ee630`
+- blob: `b3f2cdc6afd345b7321e6e254fb6c5d5a84e6335`
+- Файл: `src-tauri/src/engine/summaries.rs` (sha256: 21421602d2e26159de8293daa5be5fe740cea8ebaa39e86adb4d9264aadf6899 · sha256 до/после: 21421602d2e2 / 21421602d2e2)
+- Мутация: `(year % 4 == 0 && year % 100 != 0) || (year % 400 == 0)` → `year % 4 == 0`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test summaries_test`
+- Прогоны: baseline RUN-4403 (exit 0) · mutant RUN-4404 (exit 101) · restored RUN-4405 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-020 — session_ipc: first root wins (d0ee630) (начат)
+### RUN-4406 — MUT-020 baseline
+- Время: 2026-11-14T08:15:24.724Z · длительность 3.5s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4406.log` (sha256 63a68ddcd5bfe9ee)
+
+```text
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+--- tail ---
+test list_empty_roots_is_empty_not_error ... ok
+test details_detects_database_identity_mismatch ... ok
+test details_marks_orphan_with_parent_missing ... ok
+test details_of_descriptor_only_session_is_typed_error ... ok
+test list_missing_root_is_typed_error ... ok
+test list_never_opens_databases ... ok
+test list_json_shape_has_all_keys_even_when_null ... ok
+test details_of_every_real_session_match_goldens ... ok
+test list_real_six_sessions_matches_golden ... ok
+test list_descriptor_only_session_has_no_database ... ok
+test list_orphan_is_root_with_parent_missing ... ok
+test list_reports_invalid_descriptor_as_problem_and_keeps_the_rest ... ok
+test list_unknown_subagent_state_keeps_raw_text ... ok
+test list_with_real_summaries_populates_info_for_all_six_sessions ... ok
+test resolve_roots_defaults_to_gemini_antigravity_under_home ... ok
+test resolve_roots_errors_are_typed ... ok
+test resolve_roots_uses_explicit_roots_in_order_and_ignores_home ... ok
+test details_works_across_multiple_roots_and_keeps_unknown_step_types ... ok
+test list_with_bad_summary_row_reports_summary_row_problem_and_keeps_others ... ok
+test list_with_corrupt_summaries_reports_summaries_problem_and_returns_sessions ... ok
+test list_across_two_roots_merges_summaries_first_root_wins ... ok
+test list_without_summaries_file_sets_info_none_and_no_problems ... ok
+test list_is_sorted_by_cascade_id ... ok
+test list_structural_errors_keep_code_and_discovery_text ... ok
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+```
+
+### RUN-4407 — MUT-020 mutant
+- Время: 2026-11-14T08:15:28.320Z · длительность 9.5s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4407.log` (sha256 2ebb6b25977d4c46)
+
+```text
+test list_across_two_roots_merges_summaries_first_root_wins ... FAILED
+thread 'list_across_two_roots_merges_summaries_first_root_wins' (23032) panicked at tests\session_ipc_test.rs:1045:5:
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+error: test failed, to rerun pass `--test session_ipc_test`
+--- tail ---
+test list_orphan_is_root_with_parent_missing ... ok
+test list_reports_invalid_descriptor_as_problem_and_keeps_the_rest ... ok
+test details_works_across_multiple_roots_and_keeps_unknown_step_types ... ok
+test list_unknown_subagent_state_keeps_raw_text ... ok
+test resolve_roots_defaults_to_gemini_antigravity_under_home ... ok
+test resolve_roots_errors_are_typed ... ok
+test resolve_roots_uses_explicit_roots_in_order_and_ignores_home ... ok
+test list_with_real_summaries_populates_info_for_all_six_sessions ... ok
+test list_with_corrupt_summaries_reports_summaries_problem_and_returns_sessions ... ok
+test list_with_bad_summary_row_reports_summary_row_problem_and_keeps_others ... ok
+test list_without_summaries_file_sets_info_none_and_no_problems ... ok
+test list_across_two_roots_merges_summaries_first_root_wins ... FAILED
+test list_is_sorted_by_cascade_id ... ok
+test list_structural_errors_keep_code_and_discovery_text ... ok
+failures:
+---- list_across_two_roots_merges_summaries_first_root_wins stdout ----
+thread 'list_across_two_roots_merges_summaries_first_root_wins' (23032) panicked at tests\session_ipc_test.rs:1045:5:
+assertion `left == right` failed
+  left: "Shared from r2"
+ right: "Shared from r1"
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    list_across_two_roots_merges_summaries_first_root_wins
+test result: FAILED. 31 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+error: test failed, to rerun pass `--test session_ipc_test`
+```
+
+### RUN-4408 — MUT-020 restored
+- Время: 2026-11-14T08:15:37.887Z · длительность 9.3s
+- HEAD: `d0ee630` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4408.log` (sha256 63a74a838c55e2dd)
+
+```text
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+--- tail ---
+test details_detects_database_identity_mismatch ... ok
+test list_empty_roots_is_empty_not_error ... ok
+test details_marks_orphan_with_parent_missing ... ok
+test list_missing_root_is_typed_error ... ok
+test list_never_opens_databases ... ok
+test list_json_shape_has_all_keys_even_when_null ... ok
+test details_reports_step_decoder_errors_with_exact_text ... ok
+test details_of_every_real_session_match_goldens ... ok
+test list_real_six_sessions_matches_golden ... ok
+test list_descriptor_only_session_has_no_database ... ok
+test list_orphan_is_root_with_parent_missing ... ok
+test list_reports_invalid_descriptor_as_problem_and_keeps_the_rest ... ok
+test list_unknown_subagent_state_keeps_raw_text ... ok
+test list_with_real_summaries_populates_info_for_all_six_sessions ... ok
+test resolve_roots_defaults_to_gemini_antigravity_under_home ... ok
+test resolve_roots_errors_are_typed ... ok
+test resolve_roots_uses_explicit_roots_in_order_and_ignores_home ... ok
+test details_works_across_multiple_roots_and_keeps_unknown_step_types ... ok
+test list_with_corrupt_summaries_reports_summaries_problem_and_returns_sessions ... ok
+test list_with_bad_summary_row_reports_summary_row_problem_and_keeps_others ... ok
+test list_across_two_roots_merges_summaries_first_root_wins ... ok
+test list_without_summaries_file_sets_info_none_and_no_problems ... ok
+test list_is_sorted_by_cascade_id ... ok
+test list_structural_errors_keep_code_and_discovery_text ... ok
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+```
+
+### MUT-020 — итог: session_ipc: first root wins (d0ee630)
+- HEAD: `d0ee630`
+- blob: `7e37c3f173cac7af69a7fd4f1cfb40696e5dd95e`
+- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: 6de0a160bd7a81f7e2f148106c819dd80d46974d62baf94639f146349ff62fc1 · sha256 до/после: 6de0a160bd7a / 6de0a160bd7a)
+- Мутация: `summaries_by_id.entry(id).or_insert(info);` → `summaries_by_id.insert(id, info);`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test`
+- Прогоны: baseline RUN-4406 (exit 0) · mutant RUN-4407 (exit 101) · restored RUN-4408 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 32 failed)**
+

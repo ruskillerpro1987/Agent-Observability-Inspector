@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/exit_codes_rule_g.test.ts tests/exit_codes_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 4ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 18ms
+
+ Test Files  2 passed (2)
+      Tests  87 passed (87)
+   Start at  09:14:42
+   Duration  733ms (transform 219ms, setup 0ms, collect 522ms, tests 21ms, environment 0ms, prepare 262ms)
+
