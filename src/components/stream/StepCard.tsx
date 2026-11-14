@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 import React from 'react';
 import type { DecodedStep, StepType } from '../../types/domain';
 import { formatArgument, PRE_MAX_HEIGHT, RESULT_PREVIEW_LIMIT } from './stepFormat';
@@ -51,7 +52,15 @@ const CARD_STYLE: React.CSSProperties = {
   boxSizing: 'border-box',
 };
 
-export function StepCard({ step }: { step: DecodedStep }): React.JSX.Element {
+export interface StepCardProps {
+  step: DecodedStep;
+  onShowFullResult?: () => void;
+}
+
+export function StepCard({
+  step,
+  onShowFullResult: _onShowFullResult,
+}: StepCardProps): React.JSX.Element {
   return (
     <article className="step-card" aria-label={`Шаг ${step.idx}`} style={CARD_STYLE}>
       <header>

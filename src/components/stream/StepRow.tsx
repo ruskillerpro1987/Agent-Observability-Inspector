@@ -1,6 +1,8 @@
+// CONTRACT-STUB
 import React from 'react';
 import type { DecodedStep } from '../../types/domain';
 import { statusLabel, stepTypeLabel } from './StepCard';
+import type { CallIndex } from './stepSummary';
 
 export const ROW_HEIGHT = 56;
 export const ROW_GAP = 8;
@@ -64,12 +66,14 @@ export interface StepRowProps {
   step: DecodedStep;
   selected?: boolean;
   onSelect: (idx: number) => void;
+  calls?: CallIndex;
 }
 
 export function StepRow({
   step,
   selected = false,
   onSelect,
+  calls: _calls,
 }: StepRowProps): React.JSX.Element {
   return (
     <article
