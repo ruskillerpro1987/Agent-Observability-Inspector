@@ -157,7 +157,7 @@ aside {
 
 .step-row {
   cursor: pointer;
-  padding: 6px 10px;
+  padding: 3px 8px;
   border: 1px solid var(--aoi-border);
   border-radius: 4px;
   background: var(--aoi-bg-elevated);
@@ -182,9 +182,38 @@ aside {
   line-height: 20px;
 }
 
+.step-row__idx {
+  flex: 0 0 auto;
+  min-width: 3ch;
+  text-align: right;
+  color: var(--aoi-text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.step-row__type {
+  flex: 0 0 auto;
+  color: var(--aoi-text-muted);
+  font-size: 12px;
+}
+
 .step-row__summary {
+  flex: 1 1 auto;
+  min-width: 0;
   color: var(--aoi-text-muted);
   font-size: 13px;
+}
+
+.step-row__problem {
+  flex: 0 0 auto;
+  font-size: 12px;
+}
+
+.step-row__problem--error {
+  color: var(--aoi-error);
+}
+
+.step-row__problem--cancelled {
+  color: var(--aoi-cancelled);
 }
 
 .step-row:focus-visible {

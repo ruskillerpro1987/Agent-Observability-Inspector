@@ -8,8 +8,8 @@ export const LEFT_DEFAULT = 320;
 export const LEFT_MAX = 600;
 
 export const RIGHT_MIN = 240;
-export const RIGHT_DEFAULT = 360;
-export const RIGHT_MAX = 700;
+export const RIGHT_DEFAULT = 480;
+export const RIGHT_MAX = 1000;
 
 export interface LayoutState {
   theme: ThemePreference;

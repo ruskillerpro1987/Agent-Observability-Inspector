@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 import React from 'react';
 import type { DecodedStep, StepType } from '../../types/domain';
 import { formatArgument, PRE_MAX_HEIGHT, RESULT_PREVIEW_LIMIT } from './stepFormat';
@@ -59,7 +58,7 @@ export interface StepCardProps {
 
 export function StepCard({
   step,
-  onShowFullResult: _onShowFullResult,
+  onShowFullResult,
 }: StepCardProps): React.JSX.Element {
   return (
     <article className="step-card" aria-label={`Шаг ${step.idx}`} style={CARD_STYLE}>
@@ -136,10 +135,17 @@ export function StepCard({
               : step.tool_result.text}
           </pre>
           {step.tool_result.text.length > RESULT_PREVIEW_LIMIT && (
-            <p>
-              Показано {RESULT_PREVIEW_LIMIT} из {step.tool_result.text.length}{' '}
-              символов
-            </p>
+            <>
+              <p>
+                Показано {RESULT_PREVIEW_LIMIT} из {step.tool_result.text.length}{' '}
+                символов
+              </p>
+              {onShowFullResult && (
+                <button type="button" onClick={onShowFullResult}>
+                  Весь вывод
+                </button>
+              )}
+            </>
           )}
         </section>
       )}

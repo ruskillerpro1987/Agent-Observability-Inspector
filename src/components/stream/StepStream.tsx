@@ -1,8 +1,9 @@
-import React, { useRef } from 'react';
+import React, { useMemo, useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { DecodedStep } from '../../types/domain';
 import { useSessionStore } from '../../store/useSessionStore';
-import { ROW_STRIDE, StepRow } from './StepRow';
+import { ROW_GAP, ROW_STRIDE, StepRow } from './StepRow';
+import { buildCallIndex } from './stepSummary';
 
 export const OVERSCAN = 5;
 
@@ -14,6 +15,7 @@ export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
   const parentRef = useRef<HTMLDivElement | null>(null);
   const selectedStepIdx = useSessionStore((s) => s.selectedStepIdx);
   const selectStep = useSessionStore((s) => s.selectStep);
+  const calls = useMemo(() => buildCallIndex(steps), [steps]);
 
   const virtualizer = useVirtualizer({
     count: steps.length,
@@ -56,13 +58,14 @@ export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
                 height: ROW_STRIDE,
                 transform: `translateY(${virtualItem.start}px)`,
                 boxSizing: 'border-box',
-                paddingBottom: 8,
+                paddingBottom: ROW_GAP,
               }}
             >
               <StepRow
                 step={step}
                 selected={step.idx === selectedStepIdx}
                 onSelect={selectStep}
+                calls={calls}
               />
             </div>
           );
