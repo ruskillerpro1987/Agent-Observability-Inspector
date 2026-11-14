@@ -2897,3 +2897,36 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-4503 — step 7.2a verify
+- Время: 2026-11-14T09:44:32.350Z · длительность 0.8s
+- HEAD: `ab4ba3e` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4369504`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4503.log` (sha256 fa40f28c551e0b69)
+
+```text
+Задача 4369504..ab4ba3e · последний коммит с кодом ad6bbbe
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-4416 на 65b1387: exit 1, 2522 passed, 70 failed
+✔ Красный гейт [RUST]: RUN-4417 на 65b1387: exit 101, 295 passed, 12 failed
+✔ Зелёный гейт [UNIT]: RUN-4427 на ad6bbbe: 2592 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-4428 на ad6bbbe: 307 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4423 на ad6bbbe: exit 0
+✔ Обязательная команда «npm run build»: RUN-4424 на ad6bbbe: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-4425 на ad6bbbe: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-4426 на ad6bbbe: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4501 на ad6bbbe: 2592 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-4502 на ad6bbbe: 307 passed, 0 failed
+✔ Мутации [src-tauri/src/engine/step_decoder.rs]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на ad6bbbe: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/analysis/auditConfig.ts]: MUT-017, MUT-018, MUT-019, MUT-020 (4/4 разных KILLED на текущей версии, на ad6bbbe: MUT-017, MUT-018, MUT-019, MUT-020)
+✔ Мутации [src/components/audit/AuditPanel.tsx]: MUT-021, MUT-022, MUT-023, MUT-024 (4/4 разных KILLED на текущей версии, на ad6bbbe: MUT-021, MUT-022, MUT-023, MUT-024)
+✔ Мутации [src/components/sidebar/SessionSidebar.tsx]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на ad6bbbe: MUT-013, MUT-014, MUT-015, MUT-016)
+✔ Мутации [src/components/sidebar/SubagentTree.tsx]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на ad6bbbe: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/components/sidebar/sessionView.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на ad6bbbe: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 87
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK DONE
+```
+
