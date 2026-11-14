@@ -8,6 +8,7 @@ use crate::engine::db_reader::read_session_db;
 use crate::engine::discovery::{
     discover_sessions_with, DiscoveryError, DiscoveryOptions, IdentityMode, SubagentState,
 };
+use crate::engine::extras_decoder::SessionExtras;
 use crate::engine::step_decoder::decode_steps;
 use crate::engine::summaries::{
     read_conversation_summaries, ConversationInfo, SUMMARIES_FILE_NAME,
@@ -64,6 +65,7 @@ pub struct SessionDetailsDto {
     pub step_count: u64,
     pub steps: Vec<DecodedStep>,
     pub telemetry: SessionTelemetry,
+    pub extras: SessionExtras,
 }
 
 pub fn discovery_error_code(e: &DiscoveryError) -> &'static str {
@@ -253,6 +255,7 @@ pub fn load_session_details_from_roots(
         step_count: steps.len() as u64,
         steps,
         telemetry,
+        extras: SessionExtras::default(), // CONTRACT-STUB
     })
 }
 
@@ -290,6 +293,7 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
         step_count: steps.len() as u64,
         steps,
         telemetry,
+        extras: SessionExtras::default(), // CONTRACT-STUB
     })
 }
 
