@@ -1,0 +1,15 @@
+    Blocking waiting for file lock on package cache
+    Blocking waiting for file lock on package cache
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error: unnecessary use of `clone` to create a slice from a reference
+   --> tests\extras_extra_test.rs:148:47
+    |
+148 |     let err = load_session_details_from_roots(&[dir.0.clone()], id).expect_err("roots must fail");
+    |                                               ^^^^^^^^^^^^^^^^ help: try: `std::slice::from_ref(&dir.0)`
+    |
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#cloned_ref_to_slice_refs
+    = note: `-D clippy::cloned-ref-to-slice-refs` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::cloned_ref_to_slice_refs)]`
+
+error: could not compile `antigravity-inspector` (test "extras_extra_test") due to 1 previous error
+warning: build failed, waiting for other jobs to finish...

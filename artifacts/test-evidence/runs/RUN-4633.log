@@ -1,0 +1,255 @@
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:183:
+         Some(content.as_bytes()),
+         &extra,
+     );
+-    msg_101_with_114(
+-        idx,
+-        &[enc_len(3, b"task_notification"), enc_len(4, &f4)],
+-    )
++    msg_101_with_114(idx, &[enc_len(3, b"task_notification"), enc_len(4, &f4)])
+ }
+ 
+ fn assert_wire_err(
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:207:
+                 "{label}"
+             );
+         }
+-        other => panic!("{label}: expected Wire({expected_step_idx}, {expected_context}), got {other:?}"),
++        other => {
++            panic!("{label}: expected Wire({expected_step_idx}, {expected_context}), got {other:?}")
++        }
+     }
+ }
+ 
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:240:
+             101 => {
+                 assert_eq!(extras.messages.len(), 1, "row {name} messages len");
+                 assert!(extras.notices.is_empty(), "row {name} notices empty");
+-                assert!(extras.checkpoints.is_empty(), "row {name} checkpoints empty");
++                assert!(
++                    extras.checkpoints.is_empty(),
++                    "row {name} checkpoints empty"
++                );
+                 assert_eq!(
+                     serde_json::to_value(&extras.messages[0]).unwrap(),
+                     *expect,
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:250:
+             17 => {
+                 assert!(extras.messages.is_empty(), "row {name} messages empty");
+                 assert_eq!(extras.notices.len(), 1, "row {name} notices len");
+-                assert!(extras.checkpoints.is_empty(), "row {name} checkpoints empty");
++                assert!(
++                    extras.checkpoints.is_empty(),
++                    "row {name} checkpoints empty"
++                );
+                 assert_eq!(
+                     serde_json::to_value(&extras.notices[0]).unwrap(),
+                     *expect,
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:464:
+ 
+     // Duplicate .114.4
+     assert_eq!(
+-        decode_extras(&[msg_101_with_114(
+-            22,
+-            &[enc_len(4, &f4), enc_len(4, &f4)],
+-        )]),
++        decode_extras(&[msg_101_with_114(22, &[enc_len(4, &f4), enc_len(4, &f4)],)]),
+         Err(StepDecoderError::DuplicateField {
+             step_idx: 22,
+             context: ".114",
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:548:
+     assert_eq!(
+         decode_extras(&[msg_101_with_114(
+             33,
+-            &[enc_len(4, &msg_114_4(Some(b""), Some(b"s"), Some(b"c"), &[]))],
++            &[enc_len(
++                4,
++                &msg_114_4(Some(b""), Some(b"s"), Some(b"c"), &[])
++            )],
+         )]),
+         Err(StepDecoderError::EmptyStringField {
+             step_idx: 33,
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:561:
+     assert_eq!(
+         decode_extras(&[msg_101_with_114(
+             34,
+-            &[enc_len(4, &msg_114_4(Some(b"r"), Some(b""), Some(b"c"), &[]))],
++            &[enc_len(
++                4,
++                &msg_114_4(Some(b"r"), Some(b""), Some(b"c"), &[])
++            )],
+         )]),
+         Err(StepDecoderError::EmptyStringField {
+             step_idx: 34,
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:601:
+             37,
+             &[enc_len(
+                 4,
+-                &msg_114_4(
+-                    Some(b"r1"),
+-                    Some(b"s"),
+-                    Some(b"c"),
+-                    &[enc_len(2, b"r2")],
+-                ),
++                &msg_114_4(Some(b"r1"), Some(b"s"), Some(b"c"), &[enc_len(2, b"r2")],),
+             )],
+         )]),
+         Err(StepDecoderError::DuplicateField {
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:620:
+             38,
+             &[enc_len(
+                 4,
+-                &msg_114_4(
+-                    Some(b"r"),
+-                    Some(b"s1"),
+-                    Some(b"c"),
+-                    &[enc_len(3, b"s2")],
+-                ),
++                &msg_114_4(Some(b"r"), Some(b"s1"), Some(b"c"), &[enc_len(3, b"s2")],),
+             )],
+         )]),
+         Err(StepDecoderError::DuplicateField {
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:639:
+             39,
+             &[enc_len(
+                 4,
+-                &msg_114_4(
+-                    Some(b"r"),
+-                    Some(b"s"),
+-                    Some(b"c1"),
+-                    &[enc_len(4, b"c2")],
+-                ),
++                &msg_114_4(Some(b"r"), Some(b"s"), Some(b"c1"), &[enc_len(4, b"c2")],),
+             )],
+         )]),
+         Err(StepDecoderError::DuplicateField {
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:825:
+         55,
+         &[
+             enc_len(3, b"custom_notice"),
+-            enc_len(
+-                4,
+-                &msg_114_4(Some(b"rec"), Some(b"s"), Some(b"txt"), &[]),
+-            ),
++            enc_len(4, &msg_114_4(Some(b"rec"), Some(b"s"), Some(b"txt"), &[])),
+         ],
+     )])
+     .unwrap();
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:855:
+ 
+     // 2. .12 present without .1 -> None/None
+     let ex = decode_extras(&[task_notif_step(61, "plain", Some(enc_len(12, &[])), None)]).unwrap();
+-    assert_eq!(
+-        ex.messages[0].task.as_ref().unwrap().call_id,
+-        None
+-    );
+-    assert_eq!(
+-        ex.messages[0].task.as_ref().unwrap().tool_name,
+-        None
+-    );
++    assert_eq!(ex.messages[0].task.as_ref().unwrap().call_id, None);
++    assert_eq!(ex.messages[0].task.as_ref().unwrap().tool_name, None);
+ 
+     // 3. .12.1 present without .3 -> None/None
+     let ex = decode_extras(&[task_notif_step(
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:928:
+         decode_extras(&[task_notif_step(
+             66,
+             "plain",
+-            Some(enc_len(
+-                12,
+-                &enc_len(1, &cat(&[inner_3.clone(), inner_3])),
+-            )),
++            Some(enc_len(12, &enc_len(1, &cat(&[inner_3.clone(), inner_3])),)),
+             None,
+         )]),
+         Err(StepDecoderError::DuplicateField {
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:1093:
+ 
+     // 3. Extra char before/after template or quote inside X -> Unrecognized, task_id: None
+     for (idx, bad_line) in [
+-        (84, " Task id \"x\" finished with result:\nCommand exited with code 1."),
+-        (85, "Task id \"x\" finished with result:!\nCommand exited with code 1."),
+-        (86, "Task id \"a\"b\" finished with result:\nCommand exited with code 1."),
+-        (87, "Task id \"x\" was canceled with result: extra\nCommand exited with code 1."),
++        (
++            84,
++            " Task id \"x\" finished with result:\nCommand exited with code 1.",
++        ),
++        (
++            85,
++            "Task id \"x\" finished with result:!\nCommand exited with code 1.",
++        ),
++        (
++            86,
++            "Task id \"a\"b\" finished with result:\nCommand exited with code 1.",
++        ),
++        (
++            87,
++            "Task id \"x\" was canceled with result: extra\nCommand exited with code 1.",
++        ),
+     ] {
+         let ex = decode_extras(&[task_notif_step(idx, bad_line, run_cmd(), None)]).unwrap();
+         let t = ex.messages[0].task.as_ref().unwrap();
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:1108:
+     // 4. Text without \n: matching template -> Finished/Canceled with exit_code: None; non-matching -> Unrecognized
+     let ex = decode_extras(&[
+         task_notif_step(88, "Task id \"one\" finished with result:", run_cmd(), None),
+-        task_notif_step(89, "Task id \"two\" was canceled with result:", run_cmd(), None),
++        task_notif_step(
++            89,
++            "Task id \"two\" was canceled with result:",
++            run_cmd(),
++            None,
++        ),
+         task_notif_step(90, "No newline timer fired", run_cmd(), None),
+     ])
+     .unwrap();
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:1337:
+ #[test]
+ fn p4_rule_c_type_23_checkpoint_and_errors() {
+     // Happy path
+-    let ok_payload = cat(&[enc_var(1, 23), enc_len(30, &enc_len(5, b"<summary>ok</summary>"))]);
++    let ok_payload = cat(&[
++        enc_var(1, 23),
++        enc_len(30, &enc_len(5, b"<summary>ok</summary>")),
++    ]);
+     let ex = decode_extras(&[step(200, 23, 3, Some(ok_payload))]).unwrap();
+     assert_eq!(
+         ex.checkpoints,
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:1438:
+         // Unknown step type with garbage payload -> not an error, fields not inspected
+         step(1, 777, 3, Some(vec![0xFF, 0x00])),
+         // Known step types 14, 15, 132 -> do not populate messages/notices/checkpoints
+-        step(2, 14, 3, None),               // NULL payload on 14 -> skipped
+-        step(3, 14, 3, Some(vec![0xFF])),   // unparseable top-level on 14 -> skipped
++        step(2, 14, 3, None),             // NULL payload on 14 -> skipped
++        step(3, 14, 3, Some(vec![0xFF])), // unparseable top-level on 14 -> skipped
+         step(
+             4,
+             15,
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:1611:
+                 enc_var(148, 1),
+                 enc_var(93, 1),
+                 enc_var(140, 1),
+-                enc_len(140, &cat(&[enc_var(1, 1), enc_len(2, b"x"), enc_var(55, 1)])),
++                enc_len(
++                    140,
++                    &cat(&[enc_var(1, 1), enc_len(2, b"x"), enc_var(55, 1)]),
++                ),
+             ])),
+         ),
+     ];
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\extras_decoder_test.rs:1750:
+     for id in std::iter::once(PARENT).chain(SUBS.iter().copied()) {
+         let filename = format!("{id}.db");
+         let copy_path = tmp.path().join(&filename);
+-        fs::copy(fixtures_dir().join("antigravity").join(&filename), &copy_path).unwrap();
++        fs::copy(
++            fixtures_dir().join("antigravity").join(&filename),
++            &copy_path,
++        )
++        .unwrap();
+ 
+         let dto = open_session_db_from_path(copy_path.to_str().unwrap())
+             .unwrap_or_else(|e| panic!("open {filename}: {e:?}"));
