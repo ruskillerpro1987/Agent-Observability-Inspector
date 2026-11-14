@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 import {
   AGENT_HOME_READS,
   AGENT_HOME_WRITES,
@@ -104,6 +103,21 @@ export function makeAuditConfig(form: AuditForm): {
   if (form.agentHome) {
     config.allowedOutsideReads = [...AGENT_HOME_READS];
     config.allowedOutsideWrites = [...AGENT_HOME_WRITES];
+  }
+  const flagKeys = [
+    'promptScope',
+    'processChecks',
+    'codeChecks',
+    'behaviorChecks',
+    'integrityChecks',
+  ] as const;
+  for (const key of flagKeys) {
+    if (form[key] === true) {
+      config[key] = true;
+    }
+  }
+  if (form.taskText !== undefined && form.taskText.trim() !== '') {
+    config.taskText = form.taskText;
   }
   return {
     config,

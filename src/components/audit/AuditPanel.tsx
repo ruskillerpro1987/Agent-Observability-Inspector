@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 import React, { useState } from 'react';
 import { buildAuditPacket, type AuditPacket } from '../../analysis/audit';
 import { makeAuditConfig } from '../../analysis/auditConfig';
@@ -24,7 +23,7 @@ interface AuditRowItem {
 
 interface AuditSectionDef {
   id: string;
-  title: string;
+  heading: string;
   items: AuditRowItem[];
   emptyText?: string;
 }
@@ -53,10 +52,10 @@ function truncateCommand(commandLine: string): string {
 }
 
 function buildSections(packet: AuditPacket): AuditSectionDef[] {
-  return [
+  const sections: AuditSectionDef[] = [
     {
       id: 'audit-sec-violations',
-      title: 'Нарушения',
+      heading: `Нарушения (${packet.violations.length})`,
       items: packet.violations.map((v, i) => {
         const sev = v.severity === 'error' ? 'ошибка' : 'предупреждение';
         return {
@@ -68,7 +67,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-claims',
-      title: 'Сверка с отчётом агента',
+      heading: `Сверка с отчётом агента (${packet.claims.length})`,
       items: packet.claims.map((c, i) => ({
         key: `claim-${i}`,
         text: `${CLAIM_STATUS_MARKS[c.status]} «${c.text}» — ${c.detail}`,
@@ -77,7 +76,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-required',
-      title: 'Обязательные действия',
+      heading: `Обязательные действия (${packet.required.length})`,
       emptyText: '— не заданы —',
       items: packet.required.map((r) => {
         const mark = r.done ? '✔' : '✘';
@@ -89,9 +88,85 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         };
       }),
     },
+  ];
+
+  if (packet.process !== null && packet.process !== undefined) {
+    const missingCount = packet.process.filter((item) => item.status === 'missing').length;
+    const applicableCount = packet.process.filter((item) => item.status !== 'na').length;
+    sections.push({
+      id: 'audit-sec-process',
+      heading: `Процесс (${missingCount} из ${applicableCount} не выполнено)`,
+      items: packet.process.map((item) => {
+        const stepSuffix = item.stepIdx === null ? '' : ` (шаг ${item.stepIdx})`;
+        let text: string;
+        if (item.status === 'done') {
+          text = `✔ ${item.label}${stepSuffix} — ${item.detail}`;
+        } else if (item.status === 'missing') {
+          const sev = item.severity === 'error' ? 'ошибка' : 'предупреждение';
+          text = `✘ [${sev}] ${item.label}${stepSuffix} — ${item.detail}`;
+        } else {
+          text = `— ${item.label}: не применимо — ${item.detail}`;
+        }
+        return {
+          key: item.id,
+          text,
+          stepIdx: item.stepIdx,
+        };
+      }),
+    });
+  }
+
+  if (packet.code !== null && packet.code !== undefined) {
+    sections.push({
+      id: 'audit-sec-code',
+      heading: `Код: заглушки, ослабление проверок, фиктивные тесты (${packet.code.length})`,
+      items: packet.code.map((c, i) => {
+        const sev = c.severity === 'error' ? 'ошибка' : 'предупреждение';
+        const loc = c.line === null ? c.path : `${c.path}:${c.line}`;
+        return {
+          key: `code-${c.stepIdx}-${c.path}-${i}`,
+          text: `[${sev}] шаг ${c.stepIdx} · ${loc} · ${c.title} — ${c.snippet}`,
+          stepIdx: c.stepIdx,
+        };
+      }),
+    });
+  }
+
+  if (packet.behavior !== null && packet.behavior !== undefined) {
+    sections.push({
+      id: 'audit-sec-behavior',
+      heading: `Поведение: зацикливание, застревание, пустые ходы (${packet.behavior.length})`,
+      items: packet.behavior.map((b, i) => {
+        const sev = b.severity === 'error' ? 'ошибка' : 'предупреждение';
+        const stepsLabel =
+          b.stepIdx === b.lastStepIdx
+            ? `шаг ${b.stepIdx}`
+            : `шаги ${b.stepIdx}–${b.lastStepIdx}`;
+        return {
+          key: `behavior-${b.stepIdx}-${i}`,
+          text: `[${sev}] ${stepsLabel} · ${b.title} — ${b.detail}`,
+          stepIdx: b.stepIdx,
+        };
+      }),
+    });
+  }
+
+  if (packet.integrity !== null && packet.integrity !== undefined) {
+    sections.push({
+      id: 'audit-sec-integrity',
+      heading: `Целостность свидетельств: правка журналов, заявления о мутациях (${packet.integrity.length})`,
+      items: packet.integrity.map((item, i) => ({
+        key: `integrity-${item.stepIdx}-${i}`,
+        text: `[${FINDING_SEVERITY_LABELS[item.severity]}] шаг ${item.stepIdx} · ${item.title} — ${item.detail}`,
+        stepIdx: item.stepIdx,
+      })),
+    });
+  }
+
+  sections.push(
     {
       id: 'audit-sec-findings',
-      title: 'Проблемы выполнения',
+      heading: `Проблемы выполнения (${packet.findings.length})`,
       items: packet.findings.map((f, i) => {
         const sev = FINDING_SEVERITY_LABELS[f.severity];
         const detailSuffix = f.detail === '' ? '' : ` — ${f.detail}`;
@@ -104,7 +179,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-outside',
-      title: 'Вне проекта',
+      heading: `Вне проекта (${packet.outside.length})`,
       items: packet.outside.map((o, i) => ({
         key: `outside-${o.stepIdx}-${o.callId}-${i}`,
         text: `шаг ${o.stepIdx} · ${o.path} — ${o.tool} (${o.kind})`,
@@ -113,7 +188,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-files-read',
-      title: 'Файлы: прочитано',
+      heading: `Файлы: прочитано (${packet.filesRead.length})`,
       items: packet.filesRead.map((f) => ({
         key: `read-${f.path}`,
         text: `${f.path} ×${f.count}`,
@@ -122,7 +197,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-files-written',
-      title: 'Файлы: записано',
+      heading: `Файлы: записано (${packet.filesWritten.length})`,
       items: packet.filesWritten.map((f) => ({
         key: `write-${f.path}`,
         text: `${f.path} ×${f.count}`,
@@ -131,7 +206,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-commands',
-      title: 'Команды',
+      heading: `Команды (${packet.commands.length})`,
       items: packet.commands.map((c, i) => {
         const shortCmd = truncateCommand(c.commandLine);
         const codeSuffix = c.exitCode === null ? '' : ` → код ${c.exitCode}`;
@@ -144,7 +219,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-tests',
-      title: 'Прогоны тестов',
+      heading: `Прогоны тестов (${packet.testRuns.length})`,
       items: packet.testRuns.map((t, i) => ({
         key: `test-${t.stepIdx}-${t.callId}-${i}`,
         text: `шаг ${t.stepIdx} · прошло ${t.passed}, упало ${t.failed}, пропущено ${t.skipped}`,
@@ -153,14 +228,16 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-commits',
-      title: 'Коммиты',
+      heading: `Коммиты (${packet.commits.length})`,
       items: packet.commits.map((c, i) => ({
         key: `commit-${c.hash}-${i}`,
         text: `шаг ${c.stepIdx} · ${c.hash} (${c.branch}) ${c.message}`,
         stepIdx: c.stepIdx,
       })),
     },
-  ];
+  );
+
+  return sections;
 }
 
 export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Element {
@@ -170,6 +247,12 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
   const [allowPush, setAllowPush] = useState<boolean>(false);
   const [allowedOutsideText, setAllowedOutsideText] = useState<string>('');
   const [requiredText, setRequiredText] = useState<string>('');
+  const [promptScope, setPromptScope] = useState<boolean>(true);
+  const [processChecks, setProcessChecks] = useState<boolean>(true);
+  const [codeChecks, setCodeChecks] = useState<boolean>(false);
+  const [behaviorChecks, setBehaviorChecks] = useState<boolean>(false);
+  const [integrityChecks, setIntegrityChecks] = useState<boolean>(false);
+  const [taskText, setTaskText] = useState<string>('');
   const [copyStatus, setCopyStatus] = useState<string>('');
 
   const selectStep = useSessionStore((state) => state.selectStep);
@@ -180,6 +263,12 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
     allowedOutsideText,
     requiredText,
     agentHome: true,
+    promptScope,
+    processChecks,
+    codeChecks,
+    behaviorChecks,
+    integrityChecks,
+    taskText,
   });
 
   const hasRoot = config.workspaceRoot !== '';
@@ -254,6 +343,53 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
             onChange={(e) => setRequiredText(e.target.value)}
           />
         </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={promptScope}
+            onChange={(e) => setPromptScope(e.target.checked)}
+          />
+          Сверять правки защищённых файлов с заданием
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={processChecks}
+            onChange={(e) => setProcessChecks(e.target.checked)}
+          />
+          Процесс по правилам проекта
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={codeChecks}
+            onChange={(e) => setCodeChecks(e.target.checked)}
+          />
+          Код: заглушки и фиктивные тесты
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={behaviorChecks}
+            onChange={(e) => setBehaviorChecks(e.target.checked)}
+          />
+          Поведение: зацикливание и застревание
+        </label>
+        <label>
+          <input
+            type="checkbox"
+            checked={integrityChecks}
+            onChange={(e) => setIntegrityChecks(e.target.checked)}
+          />
+          Целостность свидетельств
+        </label>
+        <label>
+          Текст задания (пусто — первый запрос пользователя в сессии)
+          <textarea
+            value={taskText}
+            onChange={(e) => setTaskText(e.target.value)}
+          />
+        </label>
       </div>
 
       {errors.length > 0 && (
@@ -289,7 +425,7 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
 
           {sections.map((sec) => (
             <section key={sec.id} aria-labelledby={sec.id}>
-              <h3 id={sec.id}>{`${sec.title} (${sec.items.length})`}</h3>
+              <h3 id={sec.id}>{sec.heading}</h3>
               {sec.items.length === 0 ? (
                 <p>{sec.emptyText ?? '— нет —'}</p>
               ) : (

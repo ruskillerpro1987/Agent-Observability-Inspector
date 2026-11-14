@@ -527,6 +527,7 @@ const TOTAL_BYTES_PREFIX: &str = "Total Bytes: ";
 const SHOWING_LINES_PREFIX: &str = "Showing lines ";
 const RANGE_SEP: &str = " to ";
 const CTX_STEP_PAYLOAD: &str = "step_payload";
+const CTX_19: &str = ".19";
 const CTX_20: &str = ".20";
 const CTX_140: &str = ".140";
 const CTX_140_2: &str = ".140.2";
@@ -724,6 +725,34 @@ pub fn decode_steps(steps: &[RawStepRow]) -> Result<Vec<DecodedStep>, StepDecode
     for step in steps {
         let step_type = StepType::from_code(step.step_type);
         match step_type {
+            StepType::UserPrompt => {
+                let user_prompt = if let Some(payload) = step.step_payload.as_deref() {
+                    let top = parse_top(payload, step.idx)?;
+                    if let Some(field_19) =
+                        optional_unique_field(&top, step.idx, CTX_STEP_PAYLOAD, 19)?
+                    {
+                        let msg_19 = parse_nested(field_19, step.idx, CTX_19)?;
+                        match optional_unique_str(&msg_19, step.idx, CTX_19, 2)? {
+                            Some("") | None => None,
+                            Some(text) => Some(text.to_string()),
+                        }
+                    } else {
+                        None
+                    }
+                } else {
+                    None
+                };
+                out.push(DecodedStep {
+                    idx: step.idx,
+                    step_type,
+                    status: step.status,
+                    user_prompt,
+                    thoughts: None,
+                    final_response: None,
+                    tool_calls: Vec::new(),
+                    tool_result: None,
+                });
+            }
             StepType::ModelTurn => {
                 let payload = require_payload(step)?;
                 let top = parse_top(payload, step.idx)?;

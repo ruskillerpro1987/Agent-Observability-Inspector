@@ -1,8 +1,8 @@
-// CONTRACT-STUB
 import React, { useEffect, useMemo, useState } from 'react';
 import { IpcCommandError, pickSessionDbPath } from '../../services/ipcClient';
 import { type StoreError, useSessionStore } from '../../store/useSessionStore';
 import { SubagentTree } from './SubagentTree';
+import { buildSessionView, type SessionSort } from './sessionView';
 
 export function SessionSidebar(): React.JSX.Element {
   const list = useSessionStore((state) => state.list);
@@ -20,6 +20,9 @@ export function SessionSidebar(): React.JSX.Element {
 
   const [picking, setPicking] = useState(false);
   const [pickError, setPickError] = useState<StoreError | null>(null);
+  const [query, setQuery] = useState('');
+  const [sort, setSort] = useState<SessionSort>('newest');
+  const [project, setProject] = useState('');
 
   useEffect(() => {
     if (listStatus === 'idle') {
@@ -64,9 +67,22 @@ export function SessionSidebar(): React.JSX.Element {
     return undefined;
   }, [selectedId, detailsStatus, details]);
 
+  const view = useMemo(() => {
+    if (list === null) {
+      return null;
+    }
+    return buildSessionView(list, {
+      query,
+      sort,
+      project: project === '' ? null : project,
+    });
+  }, [list, query, sort, project]);
+
   const openedFileName = openedFile
     ? openedFile.path.replace(/^.*[\\/]/, '')
     : null;
+
+  const hasFilter = query.trim() !== '' || project !== '';
 
   return (
     <aside aria-label="Боковая панель сессий">
@@ -153,13 +169,56 @@ export function SessionSidebar(): React.JSX.Element {
         <p>Сессий не найдено</p>
       )}
 
-      {list !== null && list.sessions.length > 0 && (
-        <SubagentTree
-          list={list}
-          selectedId={selectedId}
-          onSelect={handleSelect}
-          stepCounts={stepCounts}
-        />
+      {list !== null && list.sessions.length > 0 && view !== null && (
+        <>
+          <div className="sidebar-controls">
+            <input
+              type="search"
+              aria-label="Поиск сессий"
+              placeholder="Поиск: название, проект, id"
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+            />
+            <select
+              aria-label="Сортировка"
+              value={sort}
+              onChange={(e) => setSort(e.target.value as SessionSort)}
+            >
+              <option value="newest">Сначала новые</option>
+              <option value="oldest">Сначала старые</option>
+              <option value="title">По названию</option>
+            </select>
+            <select
+              aria-label="Проект"
+              value={project}
+              onChange={(e) => setProject(e.target.value)}
+            >
+              <option value="">Все проекты</option>
+              {view.projects.map((p) => (
+                <option key={p} value={p}>
+                  {p}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          {hasFilter && (
+            <p role="status">{`Найдено: ${view.matched} из ${view.total}`}</p>
+          )}
+
+          {view.roots.length === 0 ? (
+            <p>Ничего не найдено</p>
+          ) : (
+            <SubagentTree
+              list={list}
+              nodes={view.roots}
+              forceExpanded={view.expandIds}
+              selectedId={selectedId}
+              onSelect={handleSelect}
+              stepCounts={stepCounts}
+            />
+          )}
+        </>
       )}
 
       {list !== null && list.problems.length > 0 && (
