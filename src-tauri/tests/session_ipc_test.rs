@@ -549,6 +549,7 @@ fn details_json_shape_has_exact_keys() {
         keys(&v),
         vec![
             "cascade_id",
+            "extras",
             "parent_cascade_id",
             "parent_missing",
             "step_count",

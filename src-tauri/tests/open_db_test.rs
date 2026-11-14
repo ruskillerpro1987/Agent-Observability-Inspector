@@ -152,9 +152,12 @@ fn o1_every_real_fixture_opens_directly_and_matches_goldens() {
 
 #[test]
 fn o2_opened_file_has_no_parent_info_even_for_a_subagent() {
+    let parent_dto = open_ok(&s(&fixture_db(PARENT)));
+    assert_eq!(parent_dto.parent_cascade_id, None, "{PARENT}");
+    assert!(!parent_dto.parent_missing, "{PARENT}");
     for id in SUBS {
         let dto = open_ok(&s(&fixture_db(id)));
-        assert_eq!(dto.parent_cascade_id, None, "{id}");
+        assert_eq!(dto.parent_cascade_id.as_deref(), Some(PARENT), "{id}");
         assert!(!dto.parent_missing, "{id}");
     }
 }
@@ -174,6 +177,7 @@ fn o3_result_equals_discovery_based_details_except_parent_fields() {
         assert_eq!(direct.trajectory, via_roots.trajectory);
         assert_eq!(direct.step_count, via_roots.step_count);
         assert_eq!(direct.steps, via_roots.steps);
+        assert_eq!(direct.extras, via_roots.extras);
     }
 }
 
@@ -212,6 +216,7 @@ fn o6_json_shape_has_exact_keys_and_roundtrips() {
         keys(&v),
         vec![
             "cascade_id",
+            "extras",
             "parent_cascade_id",
             "parent_missing",
             "step_count",
@@ -221,7 +226,7 @@ fn o6_json_shape_has_exact_keys_and_roundtrips() {
             "trajectory"
         ]
     );
-    assert_eq!(v["parent_cascade_id"], Value::Null);
+    assert_eq!(v["parent_cascade_id"], Value::String(PARENT.to_string()));
     assert_eq!(v["parent_missing"], Value::Bool(false));
     let back: SessionDetailsDto = serde_json::from_value(v).unwrap();
     assert_eq!(back, dto);
