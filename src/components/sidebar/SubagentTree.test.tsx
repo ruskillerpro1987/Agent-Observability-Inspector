@@ -17,8 +17,8 @@ const idsShort = (ids: string[]) => ids.map((i) => i.slice(0, 8));
 /** Короткие id (первые 8 символов) в порядке показа. */
 function shownShortIds(): string[] {
   return items().map((li) => {
-    const text = within(li).getAllByRole('button').find((b) => b.getAttribute('aria-label') === null)?.textContent ?? '';
-    return text.slice(0, 8);
+    const meta = li.querySelector('.session-meta')?.textContent ?? '';
+    return meta.split(' · ').pop()?.trim() ?? '';
   });
 }
 
@@ -184,7 +184,7 @@ describe('SubagentTree: выбор', () => {
 describe('SubagentTree: подписи и бейджи', () => {
   it('T14: корень показывает первые 8 символов id; подчинённый: роль · тип и состояние словами', () => {
     render(<SubagentTree list={chain()} selectedId={LEAF_B} onSelect={noop} />);
-    const root = screen.getByRole('button', { name: new RegExp(`^${TOP.slice(0, 8)}`) });
+    const root = screen.getByRole('button', { name: new RegExp(TOP.slice(0, 8)) });
     expect(root.textContent).toContain(TOP.slice(0, 8));
     expect(root.textContent).not.toContain(TOP.slice(0, 9));
     expect(screen.getByRole('button', { name: /Theme and UI Developer · DeepCoder активен/ })).toBeTruthy();
@@ -209,7 +209,7 @@ describe('SubagentTree: подписи и бейджи', () => {
       ['aaaaaaaa1', 'bbbbbbbb2', 'cccccccc3', 'dddddddd4'],
     );
     render(<SubagentTree list={list} selectedId={null} onSelect={noop} />);
-    const text = (id: string) => screen.getByRole('button', { name: new RegExp(`^${id.slice(0, 8)}`) }).textContent ?? '';
+    const text = (id: string) => screen.getByRole('button', { name: new RegExp(id.slice(0, 8)) }).textContent ?? '';
     expect(text('aaaaaaaa1')).toContain('608.0 КБ');
     expect(text('aaaaaaaa1')).not.toContain('нет БД');
     expect(text('aaaaaaaa1')).not.toContain('родитель не найден');
@@ -276,7 +276,7 @@ describe('SubagentTree: устойчивость к странным данны�
   it('T25: stepCounts со значением 0 показывает «шагов: 0» (ноль не считается «неизвестно»)', () => {
     render(<SubagentTree list={chain()} selectedId={OTHER} onSelect={noop} stepCounts={new Map([[OTHER, 0]])} />);
     expect(screen.getAllByText(/шагов:/)).toHaveLength(1);
-    expect(screen.getByText('шагов: 0')).toBeTruthy();
+    expect(screen.getByText(/шагов: 0/)).toBeTruthy();
   });
 
   it('T26: циклическая цепочка родителей (A.parent=B, B.parent=A) не зависает при выборе; предок раскрывается', () => {

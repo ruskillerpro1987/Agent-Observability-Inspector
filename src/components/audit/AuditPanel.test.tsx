@@ -64,11 +64,11 @@ describe('AuditPanel: корень и итог', () => {
     expect(rootInput().value).toBe(ROOT);
     expect(panel()).toBeTruthy();
   });
-  it('A2: итог по реальной сессии — «Нарушения», ошибок 1 (заявленный, но не прочитанный task-analysis), предупреждений 3 (папка агента не в счёт)', () => {
+  it('A2: итог по реальной сессии — «Нарушения», ошибок 1 (заявленный, но не прочитанный task-analysis), предупреждений 4 (папка агента не в счёт, процесс без задания)', () => {
     mount();
     expect(verdict().textContent).toBe('Вердикт: Нарушения');
     expect(verdict().getAttribute('data-verdict')).toBe('violations');
-    expect(screen.getByText('Ошибок: 1 · Предупреждений: 3')).toBeTruthy();
+    expect(screen.getByText('Ошибок: 1 · Предупреждений: 4')).toBeTruthy();
   });
   it('A3: корня нет и угадать нечем — подсказка и никаких результатов', () => {
     mount([]);
@@ -96,7 +96,7 @@ describe('AuditPanel: корень и итог', () => {
   it('A6: другой корень меняет результат (всё внутри проекта стало «вне»)', () => {
     mount();
     type(rootInput(), 'd:/other');
-    expect(screen.getByText(/^Ошибок: \d+ · Предупреждений: \d+$/).textContent).not.toBe('Ошибок: 1 · Предупреждений: 3');
+    expect(screen.getByText(/^Ошибок: \d+ · Предупреждений: \d+$/).textContent).not.toBe('Ошибок: 1 · Предупреждений: 4');
     expect(rows('Вне проекта').length).toBeGreaterThan(2);
   });
 });
@@ -108,6 +108,7 @@ describe('AuditPanel: разделы', () => {
       'Нарушения (0)',
       'Сверка с отчётом агента (5)',
       'Обязательные действия (0)',
+      'Процесс (1 из 1 не выполнено)',
       'Проблемы выполнения (11)',
       'Вне проекта (0)',
       'Файлы: прочитано (2)',
@@ -120,7 +121,7 @@ describe('AuditPanel: разделы', () => {
   it('S1b: каждый раздел — область с доступным именем «Название (N)» (aria-labelledby указывает на заголовок)', () => {
     mount();
     const names = screen.getAllByRole('region').map((r) => r.getAttribute('aria-label') ?? r.getAttribute('aria-labelledby'));
-    expect(names).toHaveLength(11);
+    expect(names).toHaveLength(12);
     for (const h of screen.getAllByRole('heading', { level: 3 })) {
       expect(screen.getByRole('region', { name: h.textContent! })).toBe(h.closest('section'));
       expect(h.id).toMatch(/^\S+$/);
@@ -128,7 +129,7 @@ describe('AuditPanel: разделы', () => {
   });
   it('S2: строки разделов совпадают с готовым Markdown-отчётом (без «- »)', () => {
     mount();
-    const md = auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT, ...HOME }), { workspaceRoot: ROOT, sessionId: SID }).split('\n');
+    const md = auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT, promptScope: true, processChecks: true, ...HOME }), { workspaceRoot: ROOT, sessionId: SID }).split('\n');
     const section = (title: string) => {
       const start = md.findIndex((l) => l.startsWith(`## ${title} (`));
       const out: string[] = [];
@@ -165,7 +166,7 @@ describe('AuditPanel: разделы', () => {
   it('S3c: при другом корне агентская папка всё равно не нарушение, а файлы бывшего проекта — нарушения; строки совпадают с отчётом', () => {
     mount();
     type(rootInput(), 'd:/other');
-    const expected = buildAuditPacket(REAL, { workspaceRoot: 'd:/other', ...HOME });
+    const expected = buildAuditPacket(REAL, { workspaceRoot: 'd:/other', promptScope: true, processChecks: true, ...HOME });
     expect(expected.violations.length).toBeGreaterThan(0);
     const got = rows('Нарушения');
     expect(got).toHaveLength(expected.violations.length);
@@ -248,7 +249,7 @@ describe('AuditPanel: настройки меняют результат', () =>
     expect(rows('Нарушения').length).toBeGreaterThan(0);
     type(outsideBox(), 'f:/AI/Antigravity');
     expect(rows('Нарушения')).toEqual([]);
-    expect(screen.getByText('Ошибок: 1 · Предупреждений: 3')).toBeTruthy();
+    expect(screen.getByText('Ошибок: 1 · Предупреждений: 4')).toBeTruthy();
   });
   it('F2: пустые строки и пробелы в списке разрешённых путей ничего не ломают', () => {
     mount();
@@ -324,7 +325,7 @@ describe('AuditPanel: копирование', () => {
       fireEvent.click(screen.getByRole('button', { name: 'Скопировать отчёт' }));
     });
     expect(writeText).toHaveBeenCalledTimes(1);
-    expect(writeText).toHaveBeenCalledWith(auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT, ...HOME }), metaFor(ROOT)));
+    expect(writeText).toHaveBeenCalledWith(auditToMarkdown(buildAuditPacket(REAL, { workspaceRoot: ROOT, promptScope: true, processChecks: true, ...HOME }), metaFor(ROOT)));
     expect(screen.getByText('Отчёт: скопировано').getAttribute('aria-live')).toBe('polite');
   });
   it('C2: «Скопировать JSON» кладёт ровно JSON и показывает «JSON: скопировано»', async () => {
@@ -332,7 +333,7 @@ describe('AuditPanel: копирование', () => {
     await act(async () => {
       fireEvent.click(screen.getByRole('button', { name: 'Скопировать JSON' }));
     });
-    expect(writeText).toHaveBeenCalledWith(auditToJson(buildAuditPacket(REAL, { workspaceRoot: ROOT, ...HOME }), metaFor(ROOT)));
+    expect(writeText).toHaveBeenCalledWith(auditToJson(buildAuditPacket(REAL, { workspaceRoot: ROOT, promptScope: true, processChecks: true, ...HOME }), metaFor(ROOT)));
     expect(JSON.parse(writeText.mock.calls[0][0]).sessionId).toBe(SID);
     expect(screen.getByText('JSON: скопировано')).toBeTruthy();
   });
@@ -351,6 +352,8 @@ describe('AuditPanel: копирование', () => {
         allowedOutside: ['C:\\Users\\Admin\\.gemini\\antigravity\\brain'],
         allow: ['push'],
         requiredActions: [{ id: 'req-1', label: 'Смотрел папку', pattern: 'Get-ChildItem' }],
+        promptScope: true,
+        processChecks: true,
         ...HOME,
       }),
       metaFor('f:\\AI\\Antigravity'),

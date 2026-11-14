@@ -183,11 +183,20 @@ fn decode_steps_matches_golden_for_every_real_fixture() {
 // 2
 #[test]
 fn decode_steps_real_counters_across_all_fixtures() {
-    let (mut thoughts, mut finals, mut calls, mut results, mut exits, mut ranges, mut full) =
-        (0, 0, 0, 0, 0, 0, 0);
+    let (
+        mut prompts,
+        mut thoughts,
+        mut finals,
+        mut calls,
+        mut results,
+        mut exits,
+        mut ranges,
+        mut full,
+    ) = (0, 0, 0, 0, 0, 0, 0, 0);
     let mut exit_values = std::collections::BTreeSet::new();
     for (name, _) in FIXTURES {
         for s in decode_fixture(name) {
+            prompts += usize::from(s.user_prompt.is_some());
             thoughts += usize::from(s.thoughts.is_some());
             finals += usize::from(s.final_response.is_some());
             calls += s.tool_calls.len();
@@ -199,7 +208,11 @@ fn decode_steps_real_counters_across_all_fixtures() {
             if s.step_type != StepType::ToolResult {
                 assert!(s.tool_result.is_none());
             }
-            assert!(s.user_prompt.is_none(), "{name} step {}", s.idx);
+            if s.step_type == StepType::UserPrompt {
+                assert!(s.user_prompt.is_some(), "{name} step {}", s.idx);
+            } else {
+                assert!(s.user_prompt.is_none(), "{name} step {}", s.idx);
+            }
             if let Some(r) = &s.tool_result {
                 results += 1;
                 if let Some(code) = r.exit_code {
@@ -216,8 +229,8 @@ fn decode_steps_real_counters_across_all_fixtures() {
         }
     }
     assert_eq!(
-        (thoughts, finals, calls, results, exits, ranges, full),
-        (25, 8, 82, 82, 16, 13, 12)
+        (prompts, thoughts, finals, calls, results, exits, ranges, full),
+        (2, 25, 8, 82, 82, 16, 13, 12)
     );
     assert_eq!(exit_values.into_iter().collect::<Vec<_>>(), vec![0, 1]);
 }

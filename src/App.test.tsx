@@ -61,7 +61,7 @@ function route(handlers: Record<string, Handler>): void {
 
 const calls = (cmd: string) => invokeMock.mock.calls.filter((c) => c[0] === cmd);
 const pane = () => screen.getByRole('region', { name: 'Выбранная сессия' });
-const mainButton = (id: string) => screen.getByRole('button', { name: new RegExp(`^${id.slice(0, 8)}`) });
+const mainButton = (id: string) => screen.getByRole('button', { name: new RegExp(id.slice(0, 8)) });
 
 beforeEach(() => {
   invokeMock.mockReset();
@@ -185,7 +185,7 @@ describe('App: выбор сессии из списка', () => {
     render(<App />);
     await screen.findByRole('tree');
     fireEvent.click(mainButton(TOP));
-    fireEvent.click(screen.getByRole('button', { name: new RegExp('^aaaaaaaa') }));
+    fireEvent.click(screen.getByRole('button', { name: /aaaaaaaa/ }));
     await act(async () => {
       dOther.resolve(details('aaaaaaaa-0000-4000-8000-000000000001', 5));
       await Promise.resolve();

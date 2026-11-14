@@ -30,7 +30,7 @@ function details(id: string, steps: number): SessionDetails {
 }
 
 const items = () => screen.queryAllByRole('treeitem');
-const mainButton = (id: string) => screen.getByRole('button', { name: new RegExp(`^${id.slice(0, 8)}`) });
+const mainButton = (id: string) => screen.getByRole('button', { name: new RegExp(id.slice(0, 8)) });
 
 beforeEach(() => {
   loadSessions = vi.fn().mockResolvedValue(undefined);
