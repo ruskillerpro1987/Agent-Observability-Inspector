@@ -279,27 +279,75 @@ export function extractFileAccesses(
   return accesses;
 }
 
+const TRUNC_START = "The tool's output was truncated";
+const TRUNC_END = 'truncated:';
+const EXIT_PREFIX_NEW = 'Command exited with code ';
+const EXIT_PREFIX_OLD = 'The command exited with code ';
+const CREATED_AT_PREFIX = 'Created At: ';
+const COMPLETED_AT_PREFIX = 'Completed At: ';
+const I32_MIN = -2147483648;
+const I32_MAX = 2147483647;
+
+function stripTruncationNotice(text: string): string | null {
+  if (!text.startsWith(TRUNC_START)) {
+    return text;
+  }
+  let searchFrom = 0;
+  while (true) {
+    const pos = text.indexOf(TRUNC_END, searchFrom);
+    if (pos === -1) {
+      break;
+    }
+    const after = pos + TRUNC_END.length;
+    if (after === text.length) {
+      return '';
+    }
+    if (text.startsWith('\r\n', after)) {
+      return text.slice(after + 2);
+    }
+    if (text[after] === '\n') {
+      return text.slice(after + 1);
+    }
+    searchFrom = after;
+  }
+  const nl = text.indexOf('\n');
+  if (nl === -1) {
+    return null;
+  }
+  return text.slice(nl + 1);
+}
+
 export function parseExitCodeFromText(text: string): number | null {
   const clean = stripAnsi(text);
-  let rest = clean;
-  const truncMatch =
-    /^\s*The\s+tool's\s+output\s+was\s+truncated(?:[\s\S]*?truncated:|[^\r\n]*)(\r?\n|$)/i.exec(
-      clean,
-    );
-  if (truncMatch) {
-    rest = clean.slice(truncMatch[0].length);
+  const rest = stripTruncationNotice(clean);
+  if (rest === null) {
+    return null;
   }
-  const lines = rest.split(/\r?\n/);
-  for (const line of lines) {
-    if (line.trim() !== '') {
-      const m = /^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+(-?\d+)\./.exec(
-        line,
-      );
-      if (m) {
-        return Number(m[1]);
-      }
+  for (const rawLine of rest.split('\n')) {
+    const line = rawLine.endsWith('\r') ? rawLine.slice(0, -1) : rawLine;
+    if (/^[ \t]*$/.test(line)) {
+      continue;
+    }
+    if (line.startsWith(CREATED_AT_PREFIX) || line.startsWith(COMPLETED_AT_PREFIX)) {
+      continue;
+    }
+    let tail: string | null = null;
+    if (line.startsWith(EXIT_PREFIX_NEW)) {
+      tail = line.slice(EXIT_PREFIX_NEW.length);
+    } else if (line.startsWith(EXIT_PREFIX_OLD)) {
+      tail = line.slice(EXIT_PREFIX_OLD.length);
+    } else {
       return null;
     }
+    const m = /^(-?[0-9]+)\.$/.exec(tail);
+    if (!m) {
+      return null;
+    }
+    const code = Number(m[1]);
+    if (!Number.isSafeInteger(code) || code < I32_MIN || code > I32_MAX) {
+      return null;
+    }
+    return code === 0 ? 0 : code;
   }
   return null;
 }

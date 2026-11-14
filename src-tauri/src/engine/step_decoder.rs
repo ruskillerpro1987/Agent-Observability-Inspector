@@ -515,7 +515,12 @@ fn parse_strict_u64(s: &str) -> Option<u64> {
     s.parse::<u64>().ok()
 }
 
-const EXIT_PREFIX: &str = "\nThe command exited with code ";
+const TRUNC_START: &str = "The tool's output was truncated";
+const TRUNC_END: &str = "truncated:";
+const EXIT_PREFIX_OLD: &str = "The command exited with code ";
+const EXIT_PREFIX_NEW: &str = "Command exited with code ";
+const CREATED_AT_PREFIX: &str = "Created At: ";
+const COMPLETED_AT_PREFIX: &str = "Completed At: ";
 const FILE_PATH_PREFIX: &str = "File Path: ";
 const TOTAL_LINES_PREFIX: &str = "Total Lines: ";
 const TOTAL_BYTES_PREFIX: &str = "Total Bytes: ";
@@ -530,33 +535,71 @@ const CTX_31: &str = ".31";
 const TOOL_RUN_COMMAND: &str = "run_command";
 const TOOL_VIEW_FILE: &str = "view_file";
 
+fn strip_truncation_notice(text: &str) -> Option<&str> {
+    if !text.starts_with(TRUNC_START) {
+        return Some(text);
+    }
+    let mut search_from = 0;
+    while let Some(rel) = text[search_from..].find(TRUNC_END) {
+        let after = search_from + rel + TRUNC_END.len();
+        let tail = &text[after..];
+        if tail.is_empty() {
+            return Some(tail);
+        }
+        if let Some(rest) = tail.strip_prefix("\r\n") {
+            return Some(rest);
+        }
+        if let Some(rest) = tail.strip_prefix('\n') {
+            return Some(rest);
+        }
+        search_from = after;
+    }
+    let (_, rest) = text.split_once('\n')?;
+    Some(rest)
+}
+
 pub fn parse_run_command_exit(
     text: &str,
     step_idx: i64,
     call_id: &str,
 ) -> Result<CommandExitStatus, StepDecoderError> {
-    if !text.starts_with(EXIT_PREFIX) {
+    let Some(rest) = strip_truncation_notice(text) else {
         return Ok(CommandExitStatus::MissingExitCode);
-    }
-    let after_leading_nl = &text[1..];
-    let first_line = after_leading_nl
-        .split('\n')
-        .next()
-        .unwrap_or(after_leading_nl);
-    let after_prefix = &first_line[EXIT_PREFIX.len() - 1..];
-    let bad_exit = || StepDecoderError::InvalidExitCode {
-        step_idx,
-        call_id: call_id.to_string(),
-        raw_line: first_line.to_string(),
     };
-    let Some(num_str) = after_prefix.strip_suffix('.') else {
-        return Err(bad_exit());
-    };
-    if num_str.starts_with('+') {
-        return Err(bad_exit());
+
+    for raw_line in rest.split('\n') {
+        let line = raw_line.strip_suffix('\r').unwrap_or(raw_line);
+        if line.bytes().all(|b| b == b' ' || b == b'\t') {
+            continue;
+        }
+        if line.starts_with(CREATED_AT_PREFIX) || line.starts_with(COMPLETED_AT_PREFIX) {
+            continue;
+        }
+
+        let after_prefix = line
+            .strip_prefix(EXIT_PREFIX_NEW)
+            .or_else(|| line.strip_prefix(EXIT_PREFIX_OLD));
+        let Some(tail) = after_prefix else {
+            return Ok(CommandExitStatus::MissingExitCode);
+        };
+
+        let bad_exit = || StepDecoderError::InvalidExitCode {
+            step_idx,
+            call_id: call_id.to_string(),
+            raw_line: line.to_string(),
+        };
+        let Some(num_str) = tail.strip_suffix('.') else {
+            return Err(bad_exit());
+        };
+        let unsigned = num_str.strip_prefix('-').unwrap_or(num_str);
+        if unsigned.is_empty() || !unsigned.bytes().all(|b| b.is_ascii_digit()) {
+            return Err(bad_exit());
+        }
+        let code = num_str.parse::<i32>().map_err(|_| bad_exit())?;
+        return Ok(CommandExitStatus::ExitCode(code));
     }
-    let code = num_str.parse::<i32>().map_err(|_| bad_exit())?;
-    Ok(CommandExitStatus::ExitCode(code))
+
+    Ok(CommandExitStatus::MissingExitCode)
 }
 
 pub fn parse_view_file_range(

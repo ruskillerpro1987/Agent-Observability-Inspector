@@ -1,4 +1,3 @@
-// CONTRACT-STUB
 pub mod db_reader;
 pub mod discovery;
 pub mod logs_reader;

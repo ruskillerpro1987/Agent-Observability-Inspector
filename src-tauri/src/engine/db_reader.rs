@@ -100,7 +100,7 @@ pub fn retry_with_backoff<T, E>(
 }
 
 #[derive(Debug)]
-enum InternalAttemptError {
+pub(crate) enum InternalAttemptError {
     Transient(#[allow(dead_code)] String),
     Permanent(DbReaderError),
 }
@@ -111,9 +111,9 @@ impl InternalAttemptError {
     }
 }
 
-struct SnapshotDir {
+pub(crate) struct SnapshotDir {
     dir: PathBuf,
-    db_path: PathBuf,
+    pub(crate) db_path: PathBuf,
 }
 
 impl Drop for SnapshotDir {
@@ -199,7 +199,10 @@ fn map_io_err(path: &Path, err: std::io::Error) -> InternalAttemptError {
     }
 }
 
-fn create_snapshot(path: &Path, root: Option<&Path>) -> Result<SnapshotDir, InternalAttemptError> {
+pub(crate) fn create_snapshot(
+    path: &Path,
+    root: Option<&Path>,
+) -> Result<SnapshotDir, InternalAttemptError> {
     let target_root = root.map(PathBuf::from).unwrap_or_else(std::env::temp_dir);
     let id = SNAPSHOT_COUNTER.fetch_add(1, Ordering::SeqCst);
     let pid = std::process::id();

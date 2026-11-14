@@ -1,5 +1,5 @@
-// CONTRACT-STUB
 use serde::{Deserialize, Serialize};
+use std::collections::BTreeMap;
 use std::path::{Path, PathBuf};
 use tauri::Manager;
 
@@ -9,7 +9,9 @@ use crate::engine::discovery::{
     discover_sessions_with, DiscoveryError, DiscoveryOptions, IdentityMode, SubagentState,
 };
 use crate::engine::step_decoder::decode_steps;
-use crate::engine::summaries::ConversationInfo;
+use crate::engine::summaries::{
+    read_conversation_summaries, ConversationInfo, SUMMARIES_FILE_NAME,
+};
 use crate::engine::telemetry::{build_session_telemetry, SessionTelemetry};
 use crate::interfaces::ipc_commands::IpcError;
 use crate::interfaces::timetravel_ipc::{remember_session, LoadedSessionCache};
@@ -118,6 +120,35 @@ pub fn list_sessions_from_roots(roots: &[PathBuf]) -> Result<SessionListDto, Ipc
     )
     .map_err(|e| IpcError::new(discovery_error_code(&e), e.to_string()))?;
 
+    let mut summaries_by_id: BTreeMap<String, ConversationInfo> = BTreeMap::new();
+    let mut summary_problems: Vec<ProblemDto> = Vec::new();
+    for root in roots {
+        let summary_path = root.join(SUMMARIES_FILE_NAME);
+        match read_conversation_summaries(&summary_path) {
+            Ok(None) => {}
+            Ok(Some(summaries)) => {
+                for (id, info) in summaries.by_id {
+                    summaries_by_id.entry(id).or_insert(info);
+                }
+                let path_str = summary_path.display().to_string();
+                for problem in summaries.row_problems {
+                    summary_problems.push(ProblemDto {
+                        path: format!("{path_str}#{}", problem.conversation_id),
+                        code: "summary_row".to_string(),
+                        message: problem.detail,
+                    });
+                }
+            }
+            Err(err) => {
+                summary_problems.push(ProblemDto {
+                    path: summary_path.display().to_string(),
+                    code: "summaries".to_string(),
+                    message: err.to_string(),
+                });
+            }
+        }
+    }
+
     let mut sessions = Vec::with_capacity(graph.sessions.len());
     for (cascade_id, session) in graph.sessions {
         let child_ids = graph.children.get(&cascade_id).cloned().unwrap_or_default();
@@ -137,6 +168,8 @@ pub fn list_sessions_from_roots(roots: &[PathBuf]) -> Result<SessionListDto, Ipc
             }
         });
 
+        let info = summaries_by_id.remove(&session.cascade_id);
+
         sessions.push(SessionSummaryDto {
             cascade_id: session.cascade_id,
             trajectory_id: session.trajectory_id,
@@ -148,11 +181,11 @@ pub fn list_sessions_from_roots(roots: &[PathBuf]) -> Result<SessionListDto, Ipc
             has_brain_dir: session.brain_dir.is_some(),
             subagent,
             child_ids,
-            info: None,
+            info,
         });
     }
 
-    let problems = graph
+    let mut problems: Vec<ProblemDto> = graph
         .problems
         .into_iter()
         .map(|p| ProblemDto {
@@ -161,6 +194,7 @@ pub fn list_sessions_from_roots(roots: &[PathBuf]) -> Result<SessionListDto, Ipc
             message: p.error.to_string(),
         })
         .collect();
+    problems.extend(summary_problems);
 
     Ok(SessionListDto {
         sessions,
