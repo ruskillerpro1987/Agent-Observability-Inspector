@@ -18,18 +18,18 @@ describe('константы', () => {
     const m = await fresh();
     expect(m.LAYOUT_STORAGE_KEY).toBe(KEY);
     expect([m.LEFT_MIN, m.LEFT_DEFAULT, m.LEFT_MAX]).toEqual([200, 320, 600]);
-    expect([m.RIGHT_MIN, m.RIGHT_DEFAULT, m.RIGHT_MAX]).toEqual([240, 360, 700]);
+    expect([m.RIGHT_MIN, m.RIGHT_DEFAULT, m.RIGHT_MAX]).toEqual([240, 480, 1000]);
   });
 });
 
 describe('значения по умолчанию', () => {
   it('пустое хранилище → defaults', async () => {
-    const { useLayoutStore } = await fresh();
+    const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
     const s = useLayoutStore.getState();
     expect({
       theme: s.theme, leftCollapsed: s.leftCollapsed, rightCollapsed: s.rightCollapsed,
       leftWidth: s.leftWidth, rightWidth: s.rightWidth,
-    }).toEqual({ theme: 'system', leftCollapsed: false, rightCollapsed: false, leftWidth: 320, rightWidth: 360 });
+    }).toEqual({ theme: 'system', leftCollapsed: false, rightCollapsed: false, leftWidth: LEFT_DEFAULT, rightWidth: RIGHT_DEFAULT });
   });
   it('импорт модуля ничего не пишет в хранилище', async () => {
     await fresh();
@@ -76,21 +76,21 @@ describe('действия', () => {
     expect(set(-50)).toBe(200);
     expect(set(99999)).toBe(600);
   });
-  it('setRightWidth: границы 240..700 включительно, за границей — зажим', async () => {
-    const { useLayoutStore } = await fresh();
+  it('setRightWidth: границы RIGHT_MIN..RIGHT_MAX включительно, за границей — зажим', async () => {
+    const { useLayoutStore, RIGHT_MIN, RIGHT_MAX } = await fresh();
     const set = (n: number) => { useLayoutStore.getState().setRightWidth(n); return useLayoutStore.getState().rightWidth; };
-    expect(set(240)).toBe(240);
-    expect(set(700)).toBe(700);
-    expect(set(239)).toBe(240);
-    expect(set(701)).toBe(700);
-    expect(set(0)).toBe(240);
-    expect(set(99999)).toBe(700);
+    expect(set(RIGHT_MIN)).toBe(RIGHT_MIN);
+    expect(set(RIGHT_MAX)).toBe(RIGHT_MAX);
+    expect(set(RIGHT_MIN - 1)).toBe(RIGHT_MIN);
+    expect(set(RIGHT_MAX + 1)).toBe(RIGHT_MAX);
+    expect(set(0)).toBe(RIGHT_MIN);
+    expect(set(99999)).toBe(RIGHT_MAX);
     expect(set(450.4)).toBe(450);
   });
   it('ширины левой и правой панелей независимы', async () => {
-    const { useLayoutStore } = await fresh();
+    const { useLayoutStore, RIGHT_DEFAULT } = await fresh();
     useLayoutStore.getState().setLeftWidth(250);
-    expect(useLayoutStore.getState().rightWidth).toBe(360);
+    expect(useLayoutStore.getState().rightWidth).toBe(RIGHT_DEFAULT);
     useLayoutStore.getState().setRightWidth(500);
     expect(useLayoutStore.getState().leftWidth).toBe(250);
   });
@@ -119,25 +119,25 @@ describe('действия', () => {
     expect(useLayoutStore.getState().leftWidth).toBe(430);
   });
   it('reset возвращает defaults и перезаписывает хранилище', async () => {
-    const { useLayoutStore } = await fresh();
+    const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
     const st = useLayoutStore.getState();
     st.setTheme('dark'); st.toggleLeft(); st.toggleRight(); st.setLeftWidth(500); st.setRightWidth(600);
     useLayoutStore.getState().reset();
     const s = useLayoutStore.getState();
     expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s.rightWidth])
-      .toEqual(['system', false, false, 320, 360]);
+      .toEqual(['system', false, false, LEFT_DEFAULT, RIGHT_DEFAULT]);
     expect(JSON.parse(window.localStorage.getItem(KEY) as string)).toEqual({
-      theme: 'system', leftCollapsed: false, rightCollapsed: false, leftWidth: 320, rightWidth: 360,
+      theme: 'system', leftCollapsed: false, rightCollapsed: false, leftWidth: LEFT_DEFAULT, rightWidth: RIGHT_DEFAULT,
     });
   });
 });
 
 describe('сохранение', () => {
   it('каждое действие пишет в localStorage ровно 5 полей', async () => {
-    const { useLayoutStore } = await fresh();
+    const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
     useLayoutStore.getState().setTheme('dark');
     expect(JSON.parse(window.localStorage.getItem(KEY) as string)).toEqual({
-      theme: 'dark', leftCollapsed: false, rightCollapsed: false, leftWidth: 320, rightWidth: 360,
+      theme: 'dark', leftCollapsed: false, rightCollapsed: false, leftWidth: LEFT_DEFAULT, rightWidth: RIGHT_DEFAULT,
     });
     useLayoutStore.getState().toggleLeft();
     useLayoutStore.getState().toggleRight();
@@ -169,7 +169,7 @@ describe('сохранение', () => {
     m = await fresh();
     const s = m.useLayoutStore.getState();
     expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s.rightWidth])
-      .toEqual(['dark', false, true, 280, 360]);
+      .toEqual(['dark', false, true, 280, m.RIGHT_DEFAULT]);
   });
 });
 
@@ -183,10 +183,10 @@ describe('устойчивость к плохим данным', () => {
   it('не объект (null, число, массив, строка) → defaults', async () => {
     for (const raw of ['null', '42', '[1,2]', '"dark"']) {
       window.localStorage.setItem(KEY, raw);
-      const { useLayoutStore } = await fresh();
+      const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
       const s = useLayoutStore.getState();
       expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s.rightWidth], raw)
-        .toEqual(['system', false, false, 320, 360]);
+        .toEqual(['system', false, false, LEFT_DEFAULT, RIGHT_DEFAULT]);
     }
   });
   it('неизвестная тема → system; остальные поля сохраняются', async () => {
@@ -199,26 +199,26 @@ describe('устойчивость к плохим данным', () => {
     window.localStorage.setItem(KEY, JSON.stringify({
       theme: 'dark', leftCollapsed: 'yes', rightCollapsed: 1, leftWidth: '300', rightWidth: null,
     }));
-    const { useLayoutStore } = await fresh();
+    const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
     const s = useLayoutStore.getState();
     expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s.rightWidth])
-      .toEqual(['dark', false, false, 320, 360]);
+      .toEqual(['dark', false, false, LEFT_DEFAULT, RIGHT_DEFAULT]);
   });
   it('ширины вне диапазона зажимаются при загрузке', async () => {
     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 10, rightWidth: 9999 }));
-    const { useLayoutStore } = await fresh();
-    expect(useLayoutStore.getState().leftWidth).toBe(200);
-    expect(useLayoutStore.getState().rightWidth).toBe(700);
+    const { useLayoutStore, LEFT_MIN, LEFT_MAX, RIGHT_MIN, RIGHT_MAX } = await fresh();
+    expect(useLayoutStore.getState().leftWidth).toBe(LEFT_MIN);
+    expect(useLayoutStore.getState().rightWidth).toBe(RIGHT_MAX);
     window.localStorage.setItem(KEY, JSON.stringify({ leftWidth: 9999, rightWidth: 10 }));
     const again = await fresh();
-    expect(again.useLayoutStore.getState().leftWidth).toBe(600);
-    expect(again.useLayoutStore.getState().rightWidth).toBe(240);
+    expect(again.useLayoutStore.getState().leftWidth).toBe(LEFT_MAX);
+    expect(again.useLayoutStore.getState().rightWidth).toBe(RIGHT_MIN);
   });
   it('нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default', async () => {
     window.localStorage.setItem(KEY, '{"leftWidth":1e999,"rightWidth":-1e999}');
-    const { useLayoutStore } = await fresh();
-    expect(useLayoutStore.getState().leftWidth).toBe(320);
-    expect(useLayoutStore.getState().rightWidth).toBe(360);
+    const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
+    expect(useLayoutStore.getState().leftWidth).toBe(LEFT_DEFAULT);
+    expect(useLayoutStore.getState().rightWidth).toBe(RIGHT_DEFAULT);
   });
   it('getItem бросает → defaults, без исключения', async () => {
     vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => { throw new Error('denied'); });

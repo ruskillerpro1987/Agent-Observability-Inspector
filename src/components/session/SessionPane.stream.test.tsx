@@ -49,7 +49,7 @@ describe('SessionPane: лента шагов', () => {
   it('P2: показаны шаги именно этой сессии (реальные шаги 7363ff4a)', () => {
     seed({ detailsStatus: 'success', details: details(A, REAL_STEPS) });
     render(<SessionPane />);
-    expect(within(pane()).getByRole('article', { name: 'Шаг 0' }).textContent).toContain('Промпт пользователя');
+    expect(within(pane()).getByRole('article', { name: 'Шаг 0' }).textContent).toContain('Задание');
     expect(within(pane()).getByRole('article', { name: 'Шаг 1' }).textContent).toContain('view_file');
   });
 

@@ -313,3 +313,45 @@ describe('App.css: страница «Аудит» и переключатель
   });
 });
 
+describe('App.css: однострочная строка ленты шагов (7.2-B)', () => {
+  // Правка верификатора: только правила, у которых список селекторов — ровно sel
+  // (общее правило `.step-row__head, .step-row__summary` сюда не входит).
+  const solo = (sel: string): string[] =>
+    [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)].filter((b) => b[1].trim() === sel).map((b) => b[2]);
+
+  it('.step-row имеет padding: 3px 8px', () => {
+    expect(rule('.step-row')).toMatch(/padding\s*:\s*3px\s+8px\b/);
+  });
+
+  it('.step-row__summary имеет flex: 1 1 auto и min-width: 0 без дублирования отдельного правила', () => {
+    const soloRules = solo('.step-row__summary');
+    expect(soloRules).toHaveLength(1);
+    const r = soloRules[0];
+    expect(r).toMatch(/flex\s*:\s*1\s+1\s+auto/);
+    expect(r).toMatch(/min-width\s*:\s*0/);
+    expect(r).toMatch(/color\s*:\s*var\(--aoi-text-muted\)/);
+    expect(r).toMatch(/font-size\s*:\s*13px/);
+  });
+
+  it('новые классы .step-row__idx, .step-row__type, .step-row__problem и модификаторы ошибок', () => {
+    const idx = rule('.step-row__idx');
+    expect(idx).toMatch(/flex\s*:\s*0\s+0\s+auto/);
+    expect(idx).toMatch(/min-width\s*:\s*3ch/);
+    expect(idx).toMatch(/text-align\s*:\s*right/);
+    expect(idx).toMatch(/color\s*:\s*var\(--aoi-text-muted\)/);
+    expect(idx).toMatch(/font-variant-numeric\s*:\s*tabular-nums/);
+
+    const type = rule('.step-row__type');
+    expect(type).toMatch(/flex\s*:\s*0\s+0\s+auto/);
+    expect(type).toMatch(/color\s*:\s*var\(--aoi-text-muted\)/);
+    expect(type).toMatch(/font-size\s*:\s*12px/);
+
+    const problem = rule('.step-row__problem');
+    expect(problem).toMatch(/flex\s*:\s*0\s+0\s+auto/);
+    expect(problem).toMatch(/font-size\s*:\s*12px/);
+
+    expect(rule('.step-row__problem--error')).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-error\)/);
+    expect(rule('.step-row__problem--cancelled')).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-cancelled\)/);
+  });
+});
+

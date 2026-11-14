@@ -5,8 +5,9 @@
 import '../../../tests/_guard.mjs';
 import { act, cleanup, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
-import { makeSteps, mockLayout, REAL_STEPS, scrollTo } from '../../../tests/_stream_helpers';
-import { StepStream } from './StepStream';
+import { makeSteps, mockLayout, REAL_STEPS, scrollTo, VIEWPORT_HEIGHT } from '../../../tests/_stream_helpers';
+import { ROW_STRIDE } from './StepRow';
+import { OVERSCAN, StepStream } from './StepStream';
 
 let restore: () => void;
 beforeEach(() => {
@@ -39,11 +40,12 @@ describe('StepStream: виртуализация', () => {
     expect(labels()).not.toContain('Шаг 2500');
   });
 
-  it('S3: запас (overscan = 5): видимых 10 карточек (600 / 64 → 9,4 → 10) + 5 запаса = 15, а не 11 (overscan 1) и не 10', () => {
+  it('S3: запас (overscan = 5): число карточек соответствует ceil(VIEWPORT_HEIGHT / ROW_STRIDE) + OVERSCAN', () => {
     render(<StepStream steps={makeSteps(5000)} />);
     const n = screen.queryAllByRole('article').length;
-    expect(n).toBeGreaterThanOrEqual(14);
-    expect(n).toBeLessThanOrEqual(16);
+    const expected = Math.ceil(VIEWPORT_HEIGHT / ROW_STRIDE) + OVERSCAN;
+    expect(n).toBeGreaterThanOrEqual(expected - 1);
+    expect(n).toBeLessThanOrEqual(expected + 1);
   });
 
   it('S4: у ленты роль list и имя «Лента шагов», каждая карточка в listitem с data-index', () => {
@@ -106,13 +108,13 @@ describe('StepStream: виртуализация', () => {
 });
 
 describe('StepStream: содержимое', () => {
-  it('S11: реальные шаги: «Шаг 0» — промпт пользователя, «Шаг 1» — ход модели; подробностей в ленте нет (только краткая строка)', () => {
+  it('S11: реальные шаги: «Шаг 0» — задание, «Шаг 1» — модель с целями вызовов; подробностей в ленте нет (только краткая строка)', () => {
     render(<StepStream steps={REAL_STEPS} />);
     const a0 = screen.getByRole('article', { name: 'Шаг 0' });
-    expect(a0.textContent).toContain('Промпт пользователя');
+    expect(a0.textContent).toContain('Задание');
     const a1 = screen.getByRole('article', { name: 'Шаг 1' });
-    expect(a1.textContent).toContain('Ход модели');
-    expect(a1.textContent).toContain('view_file, view_file');
+    expect(a1.textContent).toContain('Модель');
+    expect(a1.textContent).toContain('view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md');
     expect(within(a1).queryAllByRole('region')).toHaveLength(0);
     expect(a1.querySelectorAll('pre')).toHaveLength(0);
   });

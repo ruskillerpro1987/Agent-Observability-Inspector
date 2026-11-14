@@ -17,14 +17,14 @@ const row = (step: DecodedStep, selected = false, onSelect: (i: number) => void 
 };
 
 describe('StepRow: размеры', () => {
-  it('R1: константы: высота 56, зазор 8, шаг ленты 64', () => {
-    expect(ROW_HEIGHT).toBe(56);
-    expect(ROW_GAP).toBe(8);
-    expect(ROW_STRIDE).toBe(64);
+  it('R1: константы: высота 28, зазор 2, шаг ленты 30', () => {
+    expect(ROW_HEIGHT).toBe(28);
+    expect(ROW_GAP).toBe(2);
+    expect(ROW_STRIDE).toBe(30);
   });
-  it('R2: высота карточки задана жёстко (56px), с учётом рамки, лишнее скрыто — высота не зависит от содержимого', () => {
+  it('R2: высота карточки задана жёстко (ROW_HEIGHT px), с учётом рамки, лишнее скрыто — высота не зависит от содержимого', () => {
     const a = row(base({ idx: 3, final_response: 'x\n'.repeat(500) }));
-    expect(a.style.height).toBe('56px');
+    expect(a.style.height).toBe(`${ROW_HEIGHT}px`);
     expect(a.style.boxSizing).toBe('border-box');
     expect(a.style.overflow).toBe('hidden');
   });
@@ -35,11 +35,11 @@ describe('StepRow: размеры', () => {
 });
 
 describe('StepRow: содержимое', () => {
-  it('R4: заголовок: «Шаг N · Тип · Статус: …», N — это idx шага', () => {
+  it('R4: строка показывает idx шага и сокращённый тип без «Статус:»', () => {
     const a = row(base({ idx: 102, step_type: 'UserPrompt', status: 3 }));
-    expect(a.textContent).toContain('Шаг 102');
-    expect(a.textContent).toContain('Промпт пользователя');
-    expect(a.textContent).toContain('Статус: выполнен');
+    expect(a.querySelector('.step-row__idx')?.textContent).toBe('102');
+    expect(a.querySelector('.step-row__type')?.textContent).toBe('Задание');
+    expect(a.textContent).not.toContain('Статус:');
   });
   it('R5: у карточки роль article и имя «Шаг N»', () => {
     expect(row(base({ idx: 7 })).getAttribute('aria-label')).toBe('Шаг 7');
@@ -89,9 +89,11 @@ describe('summaryOf: краткая строка', () => {
     expect(summaryOf(base({ final_response: 'x'.repeat(201) }))).toBe(`${'x'.repeat(200)}…`);
     expect(summaryOf(base({ final_response: 'x'.repeat(5000) })).length).toBe(201);
   });
-  it('R14: реальные шаги 7363ff4a: вызовы видны по именам, ответ — по первой строке, результат — по имени инструмента', () => {
-    expect(summaryOf(realStep(1))).toBe('view_file, view_file');
-    expect(summaryOf(realStep(12))).toBe('write_to_file, write_to_file, read_url_content, search_web, call_mcp_tool');
+  it('R14: реальные шаги 7363ff4a: вызовы видны с целями, ответ — по первой строке, результат без индекса — по имени инструмента', () => {
+    expect(summaryOf(realStep(1))).toBe('view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md');
+    expect(summaryOf(realStep(12))).toBe(
+      'write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …',
+    );
     expect(summaryOf(realStep(2))).toBe('view_file');
     expect(summaryOf(realStep(47)).startsWith('Загружено: PROJECT_RULES.md')).toBe(true);
   });

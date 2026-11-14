@@ -167,7 +167,7 @@ describe('вкладка «Вызовы»', () => {
     expect(panel().querySelector('dl')).toBeNull();
   });
   it('G16: нет вызовов — «Вызовов нет»', () => {
-    open(REAL_STEPS, 2);
+    open(REAL_STEPS, 0);
     render(<StepInspector />);
     fireEvent.click(tab('Вызовы'));
     expect(within(panel()).getByText('Вызовов нет')).toBeTruthy();
@@ -251,7 +251,7 @@ describe('вкладка «Результат»', () => {
     expect(panel().querySelector('pre')).toBeNull();
   });
   it('G25: нет результата — «Результата нет»', () => {
-    open(REAL_STEPS, 1);
+    open(REAL_STEPS, 0);
     render(<StepInspector />);
     fireEvent.click(tab('Результат'));
     expect(within(panel()).getByText('Результата нет')).toBeTruthy();

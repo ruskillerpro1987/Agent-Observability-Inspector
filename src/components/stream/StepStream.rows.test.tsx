@@ -8,7 +8,7 @@ import { makeSteps, mockLayout, REAL_STEPS, scrollTo } from '../../../tests/_str
 import { useSessionStore } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
 import { StepStream } from './StepStream';
-import { ROW_STRIDE } from './StepRow';
+import { ROW_GAP, ROW_STRIDE } from './StepRow';
 
 let restore: () => void;
 beforeEach(() => {
@@ -47,13 +47,13 @@ describe('StepStream: фиксированная высота карточек',
     render(<StepStream steps={makeSteps(40).map((s) => ({ ...s, final_response: 'x\n'.repeat(500) }))} />);
     expect(inner().style.height).toBe(short);
   });
-  it('F4: элемент ленты i стоит ровно на i × 64 (translateY) и имеет высоту 64 с нижним отступом 8', () => {
+  it('F4: элемент ленты i стоит ровно на i × ROW_STRIDE (translateY) и имеет высоту ROW_STRIDE с нижним отступом ROW_GAP', () => {
     render(<StepStream steps={makeSteps(100)} />);
     const items = screen.getAllByRole('listitem');
     items.forEach((li, i) => {
       expect(li.style.transform).toBe(`translateY(${i * ROW_STRIDE}px)`);
-      expect(li.style.height).toBe('64px');
-      expect(li.style.paddingBottom).toBe('8px');
+      expect(li.style.height).toBe(`${ROW_STRIDE}px`);
+      expect(li.style.paddingBottom).toBe(`${ROW_GAP}px`);
       expect(li.style.boxSizing).toBe('border-box');
     });
   });

@@ -16,7 +16,7 @@ vi.mock('./components/session/SessionPane', () => ({
 
 import App from './App';
 import { THEMES } from './theme/themes';
-import { useLayoutStore } from './store/useLayoutStore';
+import { LEFT_DEFAULT, RIGHT_DEFAULT, RIGHT_MAX, RIGHT_MIN, useLayoutStore } from './store/useLayoutStore';
 import { useSessionStore } from './store/useSessionStore';
 
 const KEY = 'aoi.layout.v1';
@@ -77,10 +77,10 @@ describe('каркас', () => {
     expect(within(insp).getByRole('heading', { level: 2 }).textContent).toBe('Инспектор');
     expect(insp.textContent).toBe('ИнспекторПодробности шага появятся здесь');
   });
-  it('S3: ширины по умолчанию 320 и 360, панели видимы', () => {
+  it('S3: ширины по умолчанию LEFT_DEFAULT и RIGHT_DEFAULT, панели видимы', () => {
     const { container } = render(<App />);
-    expect(left(container).style.width).toBe('320px');
-    expect(right(container).style.width).toBe('360px');
+    expect(left(container).style.width).toBe(`${LEFT_DEFAULT}px`);
+    expect(right(container).style.width).toBe(`${RIGHT_DEFAULT}px`);
     expect(left(container).hidden).toBe(false);
     expect(right(container).hidden).toBe(false);
   });
@@ -159,7 +159,7 @@ describe('ручки изменения ширины', () => {
     const r = hRight() as HTMLElement;
     expect(l.getAttribute('aria-orientation')).toBe('vertical');
     expect([l.getAttribute('aria-valuenow'), l.getAttribute('aria-valuemin'), l.getAttribute('aria-valuemax')]).toEqual(['320', '200', '600']);
-    expect([r.getAttribute('aria-valuenow'), r.getAttribute('aria-valuemin'), r.getAttribute('aria-valuemax')]).toEqual(['360', '240', '700']);
+    expect([r.getAttribute('aria-valuenow'), r.getAttribute('aria-valuemin'), r.getAttribute('aria-valuemax')]).toEqual([String(RIGHT_DEFAULT), String(RIGHT_MIN), String(RIGHT_MAX)]);
     expect(l.tabIndex).toBe(0);
     expect(r.tabIndex).toBe(0);
     fireEvent.click(screen.getByRole('button', { name: 'Свернуть панель сессий' }));
@@ -190,16 +190,16 @@ describe('ручки изменения ширины', () => {
     const { container } = render(<App />);
     const r = hRight() as HTMLElement;
     fireEvent.keyDown(r, { key: 'ArrowLeft' });
-    expect(right(container).style.width).toBe('376px');
+    expect(right(container).style.width).toBe(`${RIGHT_DEFAULT + 16}px`);
     fireEvent.keyDown(r, { key: 'ArrowRight' });
     fireEvent.keyDown(r, { key: 'ArrowRight' });
-    expect(right(container).style.width).toBe('344px');
+    expect(right(container).style.width).toBe(`${RIGHT_DEFAULT - 16}px`);
     fireEvent.keyDown(r, { key: 'ArrowLeft', shiftKey: true });
-    expect(right(container).style.width).toBe('408px');
+    expect(right(container).style.width).toBe(`${RIGHT_DEFAULT - 16 + 64}px`);
     fireEvent.keyDown(r, { key: 'Home' });
-    expect(right(container).style.width).toBe('240px');
+    expect(right(container).style.width).toBe(`${RIGHT_MIN}px`);
     fireEvent.keyDown(r, { key: 'End' });
-    expect(right(container).style.width).toBe('700px');
+    expect(right(container).style.width).toBe(`${RIGHT_MAX}px`);
   });
   it('S14: прочие клавиши ничего не меняют; обработанные стрелки гасят действие по умолчанию', () => {
     const { container } = render(<App />);
@@ -227,12 +227,12 @@ describe('ручки изменения ширины', () => {
     const r = hRight() as HTMLElement;
     fireEvent.mouseDown(r, { clientX: 800, button: 0 });
     fireEvent.mouseMove(window, { clientX: 750 });
-    expect(right(container).style.width).toBe('410px');
+    expect(right(container).style.width).toBe(`${RIGHT_DEFAULT + 50}px`);
     fireEvent.mouseMove(window, { clientX: 830 });
-    expect(right(container).style.width).toBe('330px');
+    expect(right(container).style.width).toBe(`${RIGHT_DEFAULT - 30}px`);
     fireEvent.mouseUp(window);
   });
-  it('S17: границы при перетаскивании: зажим 200..600 и 240..700', () => {
+  it('S17: границы при перетаскивании: зажим 200..600 и RIGHT_MIN..RIGHT_MAX', () => {
     const { container } = render(<App />);
     fireEvent.mouseDown(hLeft() as HTMLElement, { clientX: 0, button: 0 });
     fireEvent.mouseMove(window, { clientX: 10000 });
@@ -242,9 +242,9 @@ describe('ручки изменения ширины', () => {
     fireEvent.mouseUp(window);
     fireEvent.mouseDown(hRight() as HTMLElement, { clientX: 0, button: 0 });
     fireEvent.mouseMove(window, { clientX: -10000 });
-    expect(right(container).style.width).toBe('700px');
+    expect(right(container).style.width).toBe(`${RIGHT_MAX}px`);
     fireEvent.mouseMove(window, { clientX: 10000 });
-    expect(right(container).style.width).toBe('240px');
+    expect(right(container).style.width).toBe(`${RIGHT_MIN}px`);
     fireEvent.mouseUp(window);
   });
   it('S18: только основная кнопка мыши начинает перетаскивание', () => {

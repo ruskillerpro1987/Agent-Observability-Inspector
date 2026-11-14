@@ -6,6 +6,7 @@ import { cleanup, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { makeSteps, mockLayout, realStep } from '../../../tests/_stream_helpers';
 import { StepCard } from './StepCard';
+import { ROW_GAP } from './StepRow';
 import { StepStream } from './StepStream';
 
 let restore: () => void;
@@ -50,12 +51,12 @@ describe('StepCard: стили', () => {
 });
 
 describe('StepStream: зазор и оценка высоты', () => {
-  it('Y4: у каждого элемента ленты нижний отступ 8px (зазор входит в измеряемую высоту, а не в margin)', () => {
+  it('Y4: у каждого элемента ленты нижний отступ ROW_GAP (зазор входит в измеряемую высоту, а не в margin)', () => {
     render(<StepStream steps={makeSteps(50)} />);
     const items = screen.getAllByRole('listitem');
     expect(items.length).toBeGreaterThan(0);
     items.forEach((li) => {
-      expect(li.style.paddingBottom).toBe('8px');
+      expect(li.style.paddingBottom).toBe(`${ROW_GAP}px`);
       expect(li.style.boxSizing).toBe('border-box');
       expect(li.style.marginBottom).toBe('');
     });
