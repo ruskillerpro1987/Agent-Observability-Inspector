@@ -145,6 +145,7 @@ fn x3_extras_error_is_not_swallowed_in_both_paths() {
     let err = open_session_db_from_path(&s(&db)).expect_err("open by path must fail");
     assert_eq!(err.code.as_deref(), Some("step_decode"), "{err:?}");
 
-    let err = load_session_details_from_roots(&[dir.0.clone()], id).expect_err("roots must fail");
+    let err = load_session_details_from_roots(std::slice::from_ref(&dir.0), id)
+        .expect_err("roots must fail");
     assert_eq!(err.code.as_deref(), Some("step_decode"), "{err:?}");
 }
