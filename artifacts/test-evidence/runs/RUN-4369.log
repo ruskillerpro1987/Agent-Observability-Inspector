@@ -1,0 +1,15 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.58s
+     Running tests\summaries_test.rs (src-tauri\target\debug\deps\summaries_test-7e036405316693be.exe)
+
+running 8 tests
+test parse_summary_time_valid_examples ... ok
+test parse_summary_time_invalid_returns_none ... ok
+test parse_workspace_uris_cases ... ok
+test read_conversation_summaries_missing_file_returns_ok_none ... ok
+test read_conversation_summaries_real_fixture_copy_unchanged_and_exact ... ok
+test read_conversation_summaries_db_errors_include_original_path ... ok
+test read_conversation_summaries_reads_uncheckpointed_wal_row ... ok
+test read_conversation_summaries_synthetic_with_real_schema_filters_bad_rows ... ok
+
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+
