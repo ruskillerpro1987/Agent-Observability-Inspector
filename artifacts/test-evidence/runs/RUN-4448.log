@@ -1,0 +1,66 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/sidebar/sessionView.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/sessionView.test.ts (29 tests | 1 failed) 23ms
+   ✓ sessionView: константы > экспортирует SESSION_SORTS и TITLE_MAX = 120 2ms
+   ✓ sessionTitle > берёт обрезанный по краям title, если он непуст 0ms
+   ✓ sessionTitle > при пустом/пробельном title берёт первую непустую строку preview (с trim) 0ms
+   ✓ sessionTitle > возвращает пустую строку без info, с info: null и при пустых title/preview 0ms
+   ✓ sessionTitle > ровно 120 символов не обрезаются, 121 символ обрезается до 120 + «…» 0ms
+   ✓ sessionTime > берёт info.last_modified_unix_ms при наличии info (включая 0) 0ms
+   ✓ sessionTime > без info (undefined или null) берёт db_modified_unix_ms, а если обоих нет — null 0ms
+   ✓ sessionProject > разбирает URI file:///f%3A/AI/Antigravity → Antigravity 0ms
+   ✓ sessionProject > разбирает URI file:///f%3A/AI/Luma/ → Luma 0ms
+   ✓ sessionProject > разбирает URI file:///f%3A/%D0%9F%D1%80%D0%BE%D0%B5%D0%BA%D1%82 → Проект 0ms
+   ✓ sessionProject > разбирает URI file:///f%3A/AI/bad%E0%A4%A → bad%E0%A4%A 0ms
+   ✓ sessionProject > берёт URI из subagent, если у info список пуст или info отсутствует 0ms
+   ✓ sessionProject > возвращает null, когда URI нет или последний сегмент пуст 0ms
+   ✓ formatSessionTime > форматирует (1794605961658, 60) → 13.11.2026 22:39 0ms
+   ✓ formatSessionTime > форматирует (1792278798170, 120) → 18.10.2026 01:13 0ms
+   ✓ formatSessionTime > форматирует (0, 0) → 01.01.1970 00:00 0ms
+   ✓ formatSessionTime > форматирует (1767231000000, -120) → 31.12.2025 23:30 0ms
+   ✓ formatSessionTime > форматирует (-1, 0) → 31.12.1969 23:59 0ms
+   ✓ formatSessionTime > форматирует (1794605961658, 330) → 14.11.2026 03:09 0ms
+   ✓ sessionMatches > пустой запрос и запрос из пробелов всегда совпадают 0ms
+   ✓ sessionMatches > поиск нечувствителен к регистру и поддерживает кириллицу 0ms
+   × sessionMatches > требует совпадения всех слов запроса (и позволяет в разных полях) 6ms
+     → expected true to be false // Object.is equality
+   ✓ sessionMatches > ищет по id, проекту, preview, agent_name, роли и типу субагента 0ms
+   ✓ buildSessionView > сортирует корни в трёх режимах (newest, oldest, title), null и пустые названия в конце, равные — по id 10ms
+   ✓ buildSessionView > дети не сортируются и сохраняют порядок child_ids при любой сортировке корней 0ms
+   ✓ buildSessionView > фильтрует корни по проекту, не отсекая поддеревья с другим проектом 0ms
+   ✓ buildSessionView > поиск, совпавший только у ребёнка: корень остаётся, раскрыт в expandIds, matched = 1 0ms
+   ✓ buildSessionView > поиск, совпавший только у корня: неподходящие дети убраны, expandIds пуст 0ms
+   ✓ buildSessionView > возвращает projects (уникальные проекты корней в порядке ru, без null) и не мутирует входной list 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/sessionView.test.ts > sessionMatches > требует совпадения всех слов запроса (и позволяет в разных полях)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/components/sidebar/sessionView.test.ts:178:63
+    176|   it('требует совпадения всех слов запроса (и позволяет в разных полях…
+    177|     expect(sessionMatches(sample, 'antigravity deadbeef')).toBe(true);
+    178|     expect(sessionMatches(sample, 'antigravity missingword')).toBe(fal…
+       |                                                               ^
+    179|   });
+    180| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+   Start at  10:37:45
+   Duration  490ms (transform 62ms, setup 0ms, collect 67ms, tests 23ms, environment 0ms, prepare 136ms)
+

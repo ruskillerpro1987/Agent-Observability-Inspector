@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/sidebar/SessionSidebar.view.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests | 1 failed) 236ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > по умолчанию сортирует корни «Сначала новые» 136ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > смена сортировки на «Сначала старые» и «По названию» меняет порядок корней 29ms
+   × SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > поиск показывает «Найдено: N из M» и автоматически раскрывает предка совпавшего ребёнка 19ms
+     → expected [ 'Яблоко старое' ] to deeply equal [ 'Яблоко старое', 'Иголка внутри' ]
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > если список не пуст, но ничего не совпало — показывает «Ничего не найдено» и не рисует дерево 11ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > список проектов содержит только уникальные проекты корней (отсортированные по ru), и выбор проекта фильтрует список 23ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > выбранная сессия остаётся выбранной в сторе и после сброса фильтра снова подсвечена 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.view.test.tsx > SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > поиск показывает «Найдено: N из M» и автоматически раскрывает предка совпавшего ребёнка
+AssertionError: expected [ 'Яблоко старое' ] to deeply equal [ 'Яблоко старое', 'Иголка внутри' ]
+
+- Expected
++ Received
+
+  [
+    "Яблоко старое",
+-   "Иголка внутри",
+  ]
+
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx:98:28
+     96| 
+     97|     expect(screen.getByRole('status').textContent).toBe('Найдено: 1 из…
+     98|     expect(titlesInTree()).toEqual(['Яблоко старое', 'Иголка внутри']);
+       |                            ^
+     99| 
+    100|     fireEvent.change(search, { target: { value: '' } });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  10:39:05
+   Duration  2.31s (transform 99ms, setup 0ms, collect 341ms, tests 236ms, environment 1.33s, prepare 114ms)
+

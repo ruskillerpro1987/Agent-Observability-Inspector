@@ -1,0 +1,19 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.46s
+     Running tests\step_72a_prompt_test.rs (src-tauri\target\debug\deps\step_72a_prompt_test-8da8565d2f97deca.exe)
+
+running 12 tests
+test p11_user_prompt_garbage_payload_is_wire_error ... ok
+test p10_user_prompt_field_19_varint_is_wire_error ... ok
+test p1_user_prompt_text_decoded_and_other_step_fields_stay_empty ... ok
+test p2_user_prompt_null_payload_is_none ... ok
+test p5_user_prompt_empty_string_is_none ... ok
+test p4_user_prompt_field_19_without_field_2_is_none ... ok
+test p6_user_prompt_preserves_leading_and_trailing_whitespace ... ok
+test p7_user_prompt_duplicate_field_19_is_error ... ok
+test p3_user_prompt_without_field_19_is_none ... ok
+test p8_user_prompt_duplicate_field_2_inside_19_is_error ... ok
+test p9_user_prompt_invalid_utf8_is_wire_error ... ok
+test p12_real_fixture_7363ff4a_steps_0_and_48_match_golden_and_others_none ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+

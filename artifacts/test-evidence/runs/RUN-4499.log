@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel.72a.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/audit/AuditPanel.72a.test.tsx (8 tests | 1 failed) 533ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > значения новых флажков и поля задания по умолчанию 78ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > promptScope по умолчанию смягчает правку package.json (назван в задании) до предупреждения, а снятие флажка делает её ошибкой 166ms
+   × AuditPanel: флажки и разделы 7.2-A > taskText из поля заменяет задание из шагов 53ms
+     → expected '[предупреждение] шаг 1 · Правка защищ…' to match /^\[ошибка\]/
+   ✓ AuditPanel: флажки и разделы 7.2-A > раздел «Процесс» показан по умолчанию и исчезает при снятии флажка 40ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > разделы кода, поведения и целостности скрыты по умолчанию и появляются при включении флажков 93ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > клик по строке процесса и строке кода с шагом вызывает selectStep с их stepIdx 35ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > порядок заголовков разделов соответствует ТЗ при всех включённых разделах 44ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > «Скопировать отчёт» включает «## Процесс (» при настройках по умолчанию 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/audit/AuditPanel.72a.test.tsx > AuditPanel: флажки и разделы 7.2-A > taskText из поля заменяет задание из шагов
+AssertionError: expected '[предупреждение] шаг 1 · Правка защищ…' to match /^\[ошибка\]/
+
+- Expected: 
+/^\[ошибка\]/
+
++ Received: 
+"[предупреждение] шаг 1 · Правка защищённого файла: package.json — write_to_file (write) · назван в задании (строка 1)"
+
+ ❯ src/components/audit/AuditPanel.72a.test.tsx:195:27
+    193|     fireEvent.change(taskBox(), { target: { value: 'Реализуй модуль sr…
+    194|     const overridden = rows(/^Нарушения \(/);
+    195|     expect(overridden[0]).toMatch(/^\[ошибка\]/);
+       |                           ^
+    196|     expect(overridden[0]).toContain('в задании не упомянут');
+    197|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  10:40:36
+   Duration  2.86s (transform 276ms, setup 0ms, collect 622ms, tests 533ms, environment 1.26s, prepare 120ms)
+

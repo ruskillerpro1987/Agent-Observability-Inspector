@@ -1,0 +1,38 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/sidebar/SubagentTree.view.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/SubagentTree.view.test.tsx (4 tests | 1 failed) 183ms
+   ✓ SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > отображает название, дату (через formatSessionTime), проект, шаги (stepCounts приоритетнее info.step_count), размер и id8 126ms
+   × SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > без названия показывает «Без названия», а в title кнопки — только cascade_id; с названием — полное название без обрезки до 120 + \n + id 16ms
+     → expected 'Пусто' to be 'Без названия' // Object.is equality
+   ✓ SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > свойство nodes рисуется вместо buildSessionTree(list) 5ms
+   ✓ SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > forceExpanded принудительно раскрывает указанные узлы, видимое раскрытие = expandedIds ∪ forceExpanded 35ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SubagentTree.view.test.tsx > SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > без названия показывает «Без названия», а в title кнопки — только cascade_id; с названием — полное название без обрезки до 120 + \n + id
+AssertionError: expected 'Пусто' to be 'Без названия' // Object.is equality
+
+Expected: "Без названия"
+Received: "Пусто"
+
+ ❯ src/components/sidebar/SubagentTree.view.test.tsx:87:69
+     85|     );
+     86|     expect(buttons[0].getAttribute('title')).toBe(`${longTitle}\n${idN…
+     87|     expect(buttons[1].querySelector('.session-title')?.textContent).to…
+       |                                                                     ^
+     88|     expect(buttons[1].getAttribute('title')).toBe(idBare);
+     89|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  10:38:34
+   Duration  2.16s (transform 68ms, setup 0ms, collect 312ms, tests 183ms, environment 1.27s, prepare 115ms)
+

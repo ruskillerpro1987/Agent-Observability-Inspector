@@ -1,0 +1,41 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/sidebar/SubagentTree.view.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/SubagentTree.view.test.tsx (4 tests | 1 failed) 206ms
+   ✓ SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > отображает название, дату (через formatSessionTime), проект, шаги (stepCounts приоритетнее info.step_count), размер и id8 141ms
+   ✓ SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > без названия показывает «Без названия», а в title кнопки — только cascade_id; с названием — полное название без обрезки до 120 + \n + id 12ms
+   × SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > свойство nodes рисуется вместо buildSessionTree(list) 16ms
+     → expected [ …(2) ] to have a length of 1 but got 2
+   ✓ SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > forceExpanded принудительно раскрывает указанные узлы, видимое раскрытие = expandedIds ∪ forceExpanded 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SubagentTree.view.test.tsx > SubagentTree: 7.2-A строка, метаданные, title, nodes, forceExpanded > свойство nodes рисуется вместо buildSessionTree(list)
+AssertionError: expected [ …(2) ] to have a length of 1 but got 2
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/components/sidebar/SubagentTree.view.test.tsx:96:19
+     94|     render(<SubagentTree list={full} nodes={customNodes} selectedId={n…
+     95|     const items = screen.getAllByRole('treeitem');
+     96|     expect(items).toHaveLength(1);
+       |                   ^
+     97|     expect(items[0].querySelector('.session-meta')?.textContent).toCon…
+     98|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  10:38:04
+   Duration  2.25s (transform 74ms, setup 0ms, collect 321ms, tests 206ms, environment 1.31s, prepare 138ms)
+

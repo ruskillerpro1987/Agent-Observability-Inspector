@@ -1,0 +1,206 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/sidebar/SessionSidebar.view.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests | 1 failed) 232ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > по умолчанию сортирует корни «Сначала новые» 132ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > смена сортировки на «Сначала старые» и «По названию» меняет порядок корней 25ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > поиск показывает «Найдено: N из M» и автоматически раскрывает предка совпавшего ребёнка 21ms
+   × SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > если список не пуст, но ничего не совпало — показывает «Ничего не найдено» и не рисует дерево 15ms
+     → Unable to find an element with the text: Ничего не найдено. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+    >
+      <div>
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value="несуществующая строка 999"
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <p
+        role="status"
+      >
+        Найдено: 0 из 4
+      </p>
+      <p>
+        Пусто
+      </p>
+    </aside>
+  </div>
+</body>
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > список проектов содержит только уникальные проекты корней (отсортированные по ru), и выбор проекта фильтрует список 22ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > выбранная сессия остаётся выбранной в сторе и после сброса фильтра снова подсвечена 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.view.test.tsx > SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > если список не пуст, но ничего не совпало — показывает «Ничего не найдено» и не рисует дерево
+TestingLibraryElementError: Unable to find an element with the text: Ничего не найдено. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+    >
+      <div>
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value="несуществующая строка 999"
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <p
+        role="status"
+      >
+        Найдено: 0 из 4
+      </p>
+      <p>
+        Пусто
+      </p>
+    </aside>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx:111:19
+    109|     });
+    110| 
+    111|     expect(screen.getByText('Ничего не найдено')).toBeTruthy();
+       |                   ^
+    112|     expect(screen.getByRole('status').textContent).toBe('Найдено: 0 из…
+    113|     expect(screen.queryByRole('tree')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  10:39:16
+   Duration  2.43s (transform 99ms, setup 0ms, collect 372ms, tests 232ms, environment 1.39s, prepare 104ms)
+
