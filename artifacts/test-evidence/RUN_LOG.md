@@ -1767,3 +1767,34 @@ test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 - Прогоны: baseline RUN-4671 (exit 0) · mutant RUN-4672 (exit 101) · restored RUN-4673 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 1 из 32 failed)**
 
+### RUN-4674 — step 9.1 verify
+- Время: 2026-11-14T22:07:53.212Z · длительность 0.8s
+- HEAD: `dc35787` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base a8a54aa`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4674.log` (sha256 e14425f24b26fb9b)
+
+```text
+Задача a8a54aa..dc35787 · последний коммит с кодом 455f585
+✔ Роли (check_roles): ROLES OK, 6 коммитов
+✘ Красный гейт [UNIT]: нет прогона «npm test» через evidence.mjs на коммите tester 4db1bde с чистым деревом
+✔ Красный гейт [RUST]: RUN-4637 на 4db1bde: exit 101, 305 passed, 20 failed
+✔ Зелёный гейт [UNIT]: RUN-4648 на 455f585: 2661 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-4647 на 455f585: 325 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4645 на 455f585: exit 0
+✔ Обязательная команда «npm run build»: RUN-4646 на 455f585: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-4643 на 455f585: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-4644 на 455f585: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4648 на 455f585: 2661 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-4649 на 455f585: 325 passed, 0 failed
+✔ Мутации [src-tauri/src/engine/extras_decoder.rs]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 455f585: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 455f585: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 44
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ 455f585 «verifier fix: clippy cloned_ref_to_slice_refs»: tester удалил/изменил 1 строк с проверками после реализации — аудитор обязан проверить «было → стало → почему»
+~ мутации для src-tauri/src/engine/mod.rs не требуются по трейлеру Mutation-Exempt: только объявление модуля — аудитор проверяет обоснование
+TASK NOT DONE (1)
+```
+
