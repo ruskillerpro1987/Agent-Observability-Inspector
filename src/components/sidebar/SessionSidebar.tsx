@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 import React, { useEffect, useMemo, useState } from 'react';
 import { IpcCommandError, pickSessionDbPath } from '../../services/ipcClient';
 import { type StoreError, useSessionStore } from '../../store/useSessionStore';

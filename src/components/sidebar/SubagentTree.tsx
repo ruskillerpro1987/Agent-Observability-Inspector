@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 import React, { useEffect, useRef, useState } from 'react';
 import type { SessionList } from '../../types/sessions';
 import { formatBytes } from './formatBytes';
@@ -8,6 +9,8 @@ export interface SubagentTreeProps {
   selectedId: string | null;
   onSelect: (id: string) => void;
   stepCounts?: ReadonlyMap<string, number>;
+  nodes?: SessionTreeNode[];
+  forceExpanded?: ReadonlySet<string>;
 }
 
 function formatSubagentState(state: string): string {

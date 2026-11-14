@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 import React, { useState } from 'react';
 import { buildAuditPacket, type AuditPacket } from '../../analysis/audit';
 import { makeAuditConfig } from '../../analysis/auditConfig';

@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 import {
   AGENT_HOME_READS,
   AGENT_HOME_WRITES,
@@ -17,6 +18,12 @@ export interface AuditForm {
   allowedOutsideText: string;
   requiredText: string;
   agentHome?: boolean;
+  promptScope?: boolean;
+  processChecks?: boolean;
+  codeChecks?: boolean;
+  behaviorChecks?: boolean;
+  integrityChecks?: boolean;
+  taskText?: string;
 }
 
 export type AuditFormValues = AuditForm;
