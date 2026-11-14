@@ -3105,3 +3105,37 @@ test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 - Прогоны: baseline RUN-4406 (exit 0) · mutant RUN-4407 (exit 101) · restored RUN-4408 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 1 из 32 failed)**
 
+### RUN-4409 — step 7.1 verify extra
+- Время: 2026-11-14T08:16:28.756Z · длительность 0.8s
+- HEAD: `5b5ecce` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 02096fe`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4409.log` (sha256 2164646bc37f9105)
+
+```text
+Задача 02096fe..5b5ecce · последний коммит с кодом d0ee630
+✔ Роли (check_roles): ROLES OK, 8 коммитов
+✔ Красный гейт [UNIT]: RUN-4326 на 7cb2fc2: exit 1, 2509 passed, 25 failed
+✔ Красный гейт [RUST]: RUN-4325 на 7cb2fc2: exit 101, 274 passed, 18 failed
+✔ Зелёный гейт [UNIT]: RUN-4395 на d0ee630: 2536 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-4396 на d0ee630: 295 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4391 на d0ee630: exit 0
+✔ Обязательная команда «npm run build»: RUN-4392 на d0ee630: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-4393 на d0ee630: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-4394 на d0ee630: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4395 на d0ee630: 2536 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-4396 на d0ee630: 295 passed, 0 failed
+✔ Мутации [src-tauri/src/engine/step_decoder.rs]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на d0ee630: MUT-018)
+✔ Мутации [src-tauri/src/engine/summaries.rs]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на d0ee630: MUT-019)
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на d0ee630: MUT-020)
+✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на d0ee630: MUT-017)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 84
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ мутации для src-tauri/src/engine/db_reader.rs не требуются по трейлеру Mutation-Exempt: изменена только видимость pub(crate) — аудитор проверяет обоснование
+~ мутации для src-tauri/src/engine/mod.rs не требуются по трейлеру Mutation-Exempt: только объявление модуля summaries — аудитор проверяет обоснование
+~ мутации для src/types/sessions.ts не требуются по трейлеру Mutation-Exempt: только удаление заглушки CONTRACT-STUB и типы ConversationInfo/info — аудитор проверяет обоснование
+TASK DONE
+```
+
