@@ -1,0 +1,38 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepStream.test.tsx src/components/stream/StepStream.rows.test.tsx src/components/stream/StepStream.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/StepStream.72b.test.tsx (2 tests | 1 failed) 259ms
+   × StepStream 7.2-B: индекс вызовов и шаг ленты 30px > строка результата в ленте показывает цель вызова из другого шага 189ms
+     → expected 'view_file' to be 'view_file Antigravity/PROJECT_RULES.md' // Object.is equality
+   ✓ StepStream 7.2-B: индекс вызовов и шаг ленты 30px > высота ленты и элементов использует ROW_STRIDE=30, а paddingBottom равен ROW_GAP=2 69ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 895ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 908ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepStream.72b.test.tsx > StepStream 7.2-B: индекс вызовов и шаг ленты 30px > строка результата в ленте показывает цель вызова из другого шага
+AssertionError: expected 'view_file' to be 'view_file Antigravity/PROJECT_RULES.md' // Object.is equality
+
+Expected: "view_file Antigravity/PROJECT_RULES.md"
+Received: "view_file"
+
+ ❯ src/components/stream/StepStream.72b.test.tsx:22:67
+     20|     render(<StepStream steps={REAL_STEPS} />);
+     21|     const row2 = screen.getByRole('article', { name: 'Шаг 2' });
+     22|     expect(row2.querySelector('.step-row__summary')?.textContent).toBe…
+       |                                                                   ^
+     23|     const row23 = screen.getByRole('article', { name: 'Шаг 23' });
+     24|     expect(row23.querySelector('.step-row__summary')?.textContent).toB…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 28 passed (29)
+   Start at  20:24:01
+   Duration  3.21s (transform 169ms, setup 0ms, collect 1.27s, tests 2.06s, environment 4.31s, prepare 405ms)
+

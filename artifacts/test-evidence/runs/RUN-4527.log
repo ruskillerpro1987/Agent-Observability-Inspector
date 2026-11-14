@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/stepSummary.test.ts tests/step72b_extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/step72b_extra.test.ts (3 tests) 4ms
+ ✓ src/components/stream/stepSummary.test.ts (36 tests) 9ms
+
+ Test Files  2 passed (2)
+      Tests  39 passed (39)
+   Start at  20:23:00
+   Duration  676ms (transform 96ms, setup 0ms, collect 361ms, tests 13ms, environment 0ms, prepare 235ms)
+

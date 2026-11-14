@@ -1,0 +1,38 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepCard.style.test.tsx src/components/stream/StepCard.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/StepCard.72b.test.tsx (3 tests | 1 failed) 160ms
+   × StepCard 7.2-B: кнопка «Весь вывод» > появляется отдельным элементом после абзаца «Показано…» при длинном выводе и заданном onShowFullResult 150ms
+     → expected 'submit' to be 'button' // Object.is equality
+   ✓ StepCard 7.2-B: кнопка «Весь вывод» > отсутствует на границе RESULT_PREVIEW_LIMIT даже при заданном onShowFullResult 5ms
+   ✓ StepCard 7.2-B: кнопка «Весь вывод» > отсутствует при длинном выводе, если onShowFullResult не передан 4ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 261ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepCard.72b.test.tsx > StepCard 7.2-B: кнопка «Весь вывод» > появляется отдельным элементом после абзаца «Показано…» при длинном выводе и заданном onShowFullResult
+AssertionError: expected 'submit' to be 'button' // Object.is equality
+
+Expected: "button"
+Received: "submit"
+
+ ❯ src/components/stream/StepCard.72b.test.tsx:41:38
+     39| 
+     40|     const btn = within(region).getByRole('button', { name: 'Весь вывод…
+     41|     expect(btn.getAttribute('type')).toBe('button');
+       |                                      ^
+     42|     expect(btn.closest('p')).toBeNull();
+     43|     expect(note.nextElementSibling).toBe(btn);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 7 passed (8)
+   Start at  20:25:36
+   Duration  2.37s (transform 132ms, setup 0ms, collect 688ms, tests 421ms, environment 2.67s, prepare 250ms)
+

@@ -1,0 +1,46 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepRow.test.tsx src/components/stream/StepRow.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/StepRow.72b.test.tsx (8 tests | 1 failed) 175ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > константы ROW_HEIGHT=28, ROW_GAP=2, ROW_STRIDE=30 1ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > инлайн-стили однострочной строки соответствуют п.2.1 118ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > порядок и классы четырёх span без step-row__head и «Статус:» 9ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > у успешного шага (вкл. exit_code 0) нет бейджа проблемы, только три span 6ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > классы проблемы --error (status 7) и --cancelled (status 6) 9ms
+   × StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > атрибут title равен summary при непустой строке и отсутствует при пустой 17ms
+     → expected true to be false // Object.is equality
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > использует calls для отображения цели вызова в строке результата 5ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > выбор строки кликом, Enter и пробелом, а также aria-current работают как прежде 8ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 184ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepRow.72b.test.tsx > StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > атрибут title равен summary при непустой строке и отсутствует при пустой
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/components/stream/StepRow.72b.test.tsx:114:63
+    112| 
+    113|     rerender(<StepRow step={makeStep()} onSelect={() => {}} />);
+    114|     expect(screen.getByRole('article').hasAttribute('title')).toBe(fal…
+       |                                                               ^
+    115|   });
+    116| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 29 passed (30)
+   Start at  20:23:26
+   Duration  2.22s (transform 104ms, setup 0ms, collect 589ms, tests 359ms, environment 2.60s, prepare 324ms)
+

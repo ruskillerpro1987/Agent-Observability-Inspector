@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepStream.test.tsx src/components/stream/StepStream.rows.test.tsx src/components/stream/StepStream.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepStream.72b.test.tsx (2 tests) 329ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1077ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1080ms
+
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+   Start at  20:24:22
+   Duration  3.27s (transform 188ms, setup 0ms, collect 1.18s, tests 2.49s, environment 4.18s, prepare 363ms)
+

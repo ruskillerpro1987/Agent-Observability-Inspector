@@ -1,0 +1,94 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/useLayoutStore.test.ts tests/layout_72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/useLayoutStore.test.ts (24 tests | 1 failed) 90ms
+   × константы > ключ хранилища и границы ширин 30ms
+     → expected [ 200, 480, 1000 ] to deeply equal [ 240, 480, 1000 ]
+   ✓ значения по умолчанию > пустое хранилище → defaults 2ms
+   ✓ значения по умолчанию > импорт модуля ничего не пишет в хранилище 2ms
+   ✓ действия > setTheme 2ms
+   ✓ действия > toggleLeft / toggleRight независимы и обратимы 3ms
+   ✓ действия > setLeftWidth: значение в диапазоне сохраняется, округляется до целого 2ms
+   ✓ действия > setLeftWidth: границы 200..600 включительно, за границей — зажим 2ms
+   ✓ действия > setRightWidth: границы RIGHT_MIN..RIGHT_MAX включительно, за границей — зажим 2ms
+   ✓ действия > ширины левой и правой панелей независимы 2ms
+   ✓ действия > NaN и ±Infinity игнорируются (состояние и хранилище не меняются) 2ms
+   ✓ действия > схлопывание не меняет ширину (после разворота ширина прежняя) 2ms
+   ✓ действия > reset возвращает defaults и перезаписывает хранилище 2ms
+   ✓ сохранение > каждое действие пишет в localStorage ровно 5 полей 2ms
+   ✓ сохранение > в хранилище попадает уже зажатое значение 2ms
+   ✓ сохранение > сохранённое состояние восстанавливается после перезагрузки модуля 2ms
+   ✓ сохранение > цикл: действие → «перезапуск» → то же состояние 4ms
+   ✓ устойчивость к плохим данным > битый JSON → defaults, без исключения 2ms
+   ✓ устойчивость к плохим данным > не объект (null, число, массив, строка) → defaults 7ms
+   ✓ устойчивость к плохим данным > неизвестная тема → system; остальные поля сохраняются 2ms
+   ✓ устойчивость к плохим данным > поля неверного типа заменяются на defaults по отдельности 2ms
+   ✓ устойчивость к плохим данным > ширины вне диапазона зажимаются при загрузке 4ms
+   ✓ устойчивость к плохим данным > нечисловая ширина (NaN из JSON невозможен, но Infinity-строка и null) → default 2ms
+   ✓ устойчивость к плохим данным > getItem бросает → defaults, без исключения 3ms
+   ✓ устойчивость к плохим данным > setItem бросает → действия работают, исключения нет 3ms
+ ❯ tests/layout_72b.test.tsx (4 tests | 1 failed) 141ms
+   × ширина инспектора 7.2-B: useLayoutStore и App > новые значения по умолчанию и границы: RIGHT_DEFAULT=480, RIGHT_MAX=1000, RIGHT_MIN=240, левая панель прежняя 9ms
+     → expected [ 200, 480, 1000 ] to deeply equal [ 240, 480, 1000 ]
+   ✓ ширина инспектора 7.2-B: useLayoutStore и App > setRightWidth допускает 1000 и зажимает 1001 до 1000 1ms
+   ✓ ширина инспектора 7.2-B: useLayoutStore и App > загрузка из localStorage допускает 1000 и зажимает 1001 до 1000 5ms
+   ✓ ширина инспектора 7.2-B: useLayoutStore и App > App рендерит правую панель шириной 480px по умолчанию и позволяет дотянуть до 1000px 125ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/layout_72b.test.tsx > ширина инспектора 7.2-B: useLayoutStore и App > новые значения по умолчанию и границы: RIGHT_DEFAULT=480, RIGHT_MAX=1000, RIGHT_MIN=240, левая панель прежняя
+AssertionError: expected [ 200, 480, 1000 ] to deeply equal [ 240, 480, 1000 ]
+
+- Expected
++ Received
+
+  [
+-   240,
++   200,
+    480,
+    1000,
+  ]
+
+ ❯ tests/layout_72b.test.tsx:41:51
+     39|   it('новые значения по умолчанию и границы: RIGHT_DEFAULT=480, RIGHT_…
+     40|     expect([LEFT_MIN, LEFT_DEFAULT, LEFT_MAX]).toEqual([200, 320, 600]…
+     41|     expect([RIGHT_MIN, RIGHT_DEFAULT, RIGHT_MAX]).toEqual([240, 480, 1…
+       |                                                   ^
+     42|     expect(useLayoutStore.getState().rightWidth).toBe(480);
+     43|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/useLayoutStore.test.ts > константы > ключ хранилища и границы ширин
+AssertionError: expected [ 200, 480, 1000 ] to deeply equal [ 240, 480, 1000 ]
+
+- Expected
++ Received
+
+  [
+-   240,
++   200,
+    480,
+    1000,
+  ]
+
+ ❯ tests/useLayoutStore.test.ts:21:57
+     19|     expect(m.LAYOUT_STORAGE_KEY).toBe(KEY);
+     20|     expect([m.LEFT_MIN, m.LEFT_DEFAULT, m.LEFT_MAX]).toEqual([200, 320…
+     21|     expect([m.RIGHT_MIN, m.RIGHT_DEFAULT, m.RIGHT_MAX]).toEqual([240, …
+       |                                                         ^
+     22|   });
+     23| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 26 passed (28)
+   Start at  20:27:15
+   Duration  2.26s (transform 188ms, setup 0ms, collect 508ms, tests 231ms, environment 2.58s, prepare 222ms)
+

@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepRow.test.tsx src/components/stream/StepRow.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/StepRow.72b.test.tsx (8 tests) 187ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 203ms
+
+ Test Files  2 passed (2)
+      Tests  30 passed (30)
+   Start at  20:23:12
+   Duration  2.20s (transform 128ms, setup 0ms, collect 709ms, tests 390ms, environment 2.50s, prepare 273ms)
+

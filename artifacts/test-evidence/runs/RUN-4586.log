@@ -1,0 +1,43 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/inspector/StepInspector.tabs.test.tsx src/components/inspector/StepInspector.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/inspector/StepInspector.72b.test.tsx (8 tests | 1 failed) 289ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > кнопка «Весь вывод» в «Обзоре» открывает вкладку «Результат» и показывает полный вывод (шаг 2) 151ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > реальная фикстура шаг 2 (ToolResult): «Вызовы» показывает вызов из шага 1 и «Шаг вызова: 1» 18ms
+   × StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > реальная фикстура шаг 2 и шаг 23: «Результат» показывает «Вызов (шаг K): <code>...</code>» 21ms
+     → expected 'Вызов (1): view_file f:\AI\Antigravit…' to be 'Вызов (шаг 1): view_file f:\AI\Antigr…' // Object.is equality
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > реальная фикстура шаг 51 (вызова в фикстуре нет): в «Результате» нет «Вызов (шаг …)», в «Вызовах» — «Вызовов нет» 22ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > реальная фикстура шаг 1 (два view_file): «Результат» показывает шаг результата 2 и «view_file: результата нет» 20ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > несколько результатов у шага с вызовами: у каждого своё «Шаг результата», ANSI, тема, предел и безопасные ключи 23ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > шаг без вызовов и без результата (шаг 0): «Вызовов нет» и «Результата нет» 13ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > пустой call_id не связывает чужие вызов и результат 18ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 604ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/inspector/StepInspector.72b.test.tsx > StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > реальная фикстура шаг 2 и шаг 23: «Результат» показывает «Вызов (шаг K): <code>...</code>»
+AssertionError: expected 'Вызов (1): view_file f:\AI\Antigravit…' to be 'Вызов (шаг 1): view_file f:\AI\Antigr…' // Object.is equality
+
+Expected: "Вызов (шаг 1): view_file f:\AI\Antigravity\PROJECT_RULES.md"
+Received: "Вызов (1): view_file f:\AI\Antigravity\PROJECT_RULES.md"
+
+ ❯ src/components/inspector/StepInspector.72b.test.tsx:92:49
+     90|     let h4 = region.querySelector('h4');
+     91|     expect(h4?.nextElementSibling?.tagName).toBe('P');
+     92|     expect(h4?.nextElementSibling?.textContent).toBe('Вызов (шаг 1): v…
+       |                                                 ^
+     93|     expect(h4?.nextElementSibling?.querySelector('code')?.textContent)…
+     94|       'view_file f:\\AI\\Antigravity\\PROJECT_RULES.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 40 passed (41)
+   Start at  20:26:31
+   Duration  2.80s (transform 213ms, setup 0ms, collect 916ms, tests 893ms, environment 2.60s, prepare 242ms)
+

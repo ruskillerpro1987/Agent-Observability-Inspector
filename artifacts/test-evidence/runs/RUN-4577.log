@@ -1,0 +1,186 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepCard.style.test.tsx src/components/stream/StepCard.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/StepCard.72b.test.tsx (3 tests | 1 failed) 173ms
+   × StepCard 7.2-B: кнопка «Весь вывод» > появляется отдельным элементом после абзаца «Показано…» при длинном выводе и заданном onShowFullResult 162ms
+     → Unable to find an accessible element with the role "button" and name "Весь вывод"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "read_file":
+  <h4 />
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  <code />
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------button:
+
+  Name "Полный вывод":
+  <button
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Результат вызова"
+>
+  <h4>
+    read_file
+  </h4>
+  <p>
+    Идентификатор вызова: 
+    <code>
+      c1
+    </code>
+  </p>
+  <p>
+    Статус результата: 
+    выполнен
+  </p>
+  <pre
+    style="white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; margin: 0px;"
+  >
+    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  </pre>
+  <p>
+    Показано 
+    300
+     из 
+    301
+     
+    символов
+  </p>
+  <button
+    type="button"
+  >
+    Полный вывод
+  </button>
+</section>
+   ✓ StepCard 7.2-B: кнопка «Весь вывод» > отсутствует на границе RESULT_PREVIEW_LIMIT даже при заданном onShowFullResult 6ms
+   ✓ StepCard 7.2-B: кнопка «Весь вывод» > отсутствует при длинном выводе, если onShowFullResult не передан 4ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 253ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepCard.72b.test.tsx > StepCard 7.2-B: кнопка «Весь вывод» > появляется отдельным элементом после абзаца «Показано…» при длинном выводе и заданном onShowFullResult
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Весь вывод"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "read_file":
+  <h4 />
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  code:
+
+  Name "":
+  <code />
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------button:
+
+  Name "Полный вывод":
+  <button
+    type="button"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Результат вызова"
+>
+  <h4>
+    read_file
+  </h4>
+  <p>
+    Идентификатор вызова: 
+    <code>
+      c1
+    </code>
+  </p>
+  <p>
+    Статус результата: 
+    выполнен
+  </p>
+  <pre
+    style="white-space: pre-wrap; overflow-wrap: anywhere; max-height: 240px; overflow: auto; margin: 0px;"
+  >
+    xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx
+  </pre>
+  <p>
+    Показано 
+    300
+     из 
+    301
+     
+    символов
+  </p>
+  <button
+    type="button"
+  >
+    Полный вывод
+  </button>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/stream/StepCard.72b.test.tsx:40:32
+     38|     expect(note.tagName).toBe('P');
+     39| 
+     40|     const btn = within(region).getByRole('button', { name: 'Весь вывод…
+       |                                ^
+     41|     expect(btn.getAttribute('type')).toBe('button');
+     42|     expect(btn.closest('p')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 7 passed (8)
+   Start at  20:25:57
+   Duration  2.34s (transform 149ms, setup 0ms, collect 772ms, tests 426ms, environment 2.56s, prepare 220ms)
+

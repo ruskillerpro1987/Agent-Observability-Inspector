@@ -1,0 +1,105 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepRow.test.tsx src/components/stream/StepRow.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/StepRow.72b.test.tsx (8 tests | 2 failed) 171ms
+   × StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > константы ROW_HEIGHT=28, ROW_GAP=2, ROW_STRIDE=30 8ms
+     → expected 56 to be 28 // Object.is equality
+   × StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > инлайн-стили однострочной строки соответствуют п.2.1 115ms
+     → expected '56px' to be '28px' // Object.is equality
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > порядок и классы четырёх span без step-row__head и «Статус:» 9ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > у успешного шага (вкл. exit_code 0) нет бейджа проблемы, только три span 7ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > классы проблемы --error (status 7) и --cancelled (status 6) 9ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > атрибут title равен summary при непустой строке и отсутствует при пустой 9ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > использует calls для отображения цели вызова в строке результата 4ms
+   ✓ StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > выбор строки кликом, Enter и пробелом, а также aria-current работают как прежде 9ms
+ ❯ src/components/stream/StepRow.test.tsx (22 tests | 1 failed) 184ms
+   × StepRow: размеры > R1: константы: высота 28, зазор 2, шаг ленты 30 8ms
+     → expected 56 to be 28 // Object.is equality
+   ✓ StepRow: размеры > R2: высота карточки задана жёстко (ROW_HEIGHT px), с учётом рамки, лишнее скрыто — высота не зависит от содержимого 112ms
+   ✓ StepRow: размеры > R3: в карточке нет блоков <pre>, заголовков и областей (всё это — в инспекторе) 8ms
+   ✓ StepRow: содержимое > R4: строка показывает idx шага и сокращённый тип без «Статус:» 7ms
+   ✓ StepRow: содержимое > R5: у карточки роль article и имя «Шаг N» 4ms
+   ✓ StepRow: содержимое > R6: краткая строка есть отдельным элементом с классом step-row__summary 5ms
+   ✓ summaryOf: краткая строка > R7: промпт пользователя — его первая непустая строка без пробелов по краям 0ms
+   ✓ summaryOf: краткая строка > R8: ответ модели — первая непустая строка 0ms
+   ✓ summaryOf: краткая строка > R9: вызовы инструментов — имена через запятую с пробелом, в порядке вызовов 0ms
+   ✓ summaryOf: краткая строка > R10: результат инструмента — имя инструмента 0ms
+   ✓ summaryOf: краткая строка > R11: приоритет: промпт, затем ответ, затем вызовы, затем результат 0ms
+   ✓ summaryOf: краткая строка > R12: пустой шаг — пустая строка; пустые и пробельные строки пропускаются, а не показываются как «null» 0ms
+   ✓ summaryOf: краткая строка > R12b: в реальных данных промпт и ответ — пустые строки "", а не null: тогда берётся следующий непустой источник 0ms
+   ✓ summaryOf: краткая строка > R13: длинная строка обрезается: 200 символов остаются как есть, 201 → 200 символов и «…» 0ms
+   ✓ summaryOf: краткая строка > R14: реальные шаги 7363ff4a: вызовы видны с целями, ответ — по первой строке, результат без индекса — по имени инструмента 0ms
+   ✓ summaryOf: краткая строка > R15: summaryOf не меняет шаг 1ms
+   ✓ StepRow: выбор > R16: клик вызывает onSelect один раз с idx шага (не с позицией) 9ms
+   ✓ StepRow: выбор > R17: Enter и пробел выбирают шаг, прочие клавиши — нет 6ms
+   ✓ StepRow: выбор > R18: пробел не прокручивает ленту (действие по умолчанию отменено) 5ms
+   ✓ StepRow: выбор > R19: карточка доступна с клавиатуры (tabIndex 0) 4ms
+   ✓ StepRow: выбор > R20: выбранная карточка: aria-current="true" и класс step-row--selected; невыбранная — без них 7ms
+   ✓ StepRow: выбор > R21: внутри карточки нет вложенных интерактивных элементов (кнопок, ссылок) 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepRow.72b.test.tsx > StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > константы ROW_HEIGHT=28, ROW_GAP=2, ROW_STRIDE=30
+AssertionError: expected 56 to be 28 // Object.is equality
+
+- Expected
++ Received
+
+- 28
++ 56
+
+ ❯ src/components/stream/StepRow.72b.test.tsx:27:24
+     25| describe('StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вы…
+     26|   it('константы ROW_HEIGHT=28, ROW_GAP=2, ROW_STRIDE=30', () => {
+     27|     expect(ROW_HEIGHT).toBe(28);
+       |                        ^
+     28|     expect(ROW_GAP).toBe(2);
+     29|     expect(ROW_STRIDE).toBe(30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/stream/StepRow.72b.test.tsx > StepRow 7.2-B: однострочный вид, стили, проблемы и индекс вызовов > инлайн-стили однострочной строки соответствуют п.2.1
+AssertionError: expected '56px' to be '28px' // Object.is equality
+
+Expected: "28px"
+Received: "56px"
+
+ ❯ src/components/stream/StepRow.72b.test.tsx:35:30
+     33|     render(<StepRow step={makeStep({ final_response: 'готово' })} onSe…
+     34|     const row = screen.getByRole('article', { name: 'Шаг 5' });
+     35|     expect(row.style.height).toBe('28px');
+       |                              ^
+     36|     expect(row.style.boxSizing).toBe('border-box');
+     37|     expect(row.style.overflow).toBe('hidden');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/stream/StepRow.test.tsx > StepRow: размеры > R1: константы: высота 28, зазор 2, шаг ленты 30
+AssertionError: expected 56 to be 28 // Object.is equality
+
+- Expected
++ Received
+
+- 28
++ 56
+
+ ❯ src/components/stream/StepRow.test.tsx:21:24
+     19| describe('StepRow: размеры', () => {
+     20|   it('R1: константы: высота 28, зазор 2, шаг ленты 30', () => {
+     21|     expect(ROW_HEIGHT).toBe(28);
+       |                        ^
+     22|     expect(ROW_GAP).toBe(2);
+     23|     expect(ROW_STRIDE).toBe(30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 27 passed (30)
+   Start at  20:23:05
+   Duration  2.10s (transform 107ms, setup 0ms, collect 599ms, tests 355ms, environment 2.52s, prepare 216ms)
+

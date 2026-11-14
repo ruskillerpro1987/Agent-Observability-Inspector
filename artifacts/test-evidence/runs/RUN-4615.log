@@ -1,0 +1,69 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/StepStream.test.tsx src/components/stream/StepStream.rows.test.tsx src/components/stream/StepStream.72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/StepStream.72b.test.tsx (2 tests | 1 failed) 298ms
+   ✓ StepStream 7.2-B: индекс вызовов и шаг ленты 30px > строка результата в ленте показывает цель вызова из другого шага 216ms
+   × StepStream 7.2-B: индекс вызовов и шаг ленты 30px > высота ленты и элементов использует ROW_STRIDE=30, а paddingBottom равен ROW_GAP=2 82ms
+     → expected '8px' to be '2px' // Object.is equality
+ ❯ src/components/stream/StepStream.rows.test.tsx (12 tests | 1 failed) 1041ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых) 210ms
+   ✓ StepStream: фиксированная высота карточек > F2: общая высота = число шагов × 64 для реальных шагов (содержимое не влияет) 25ms
+   ✓ StepStream: фиксированная высота карточек > F3: длинные и короткие шаги дают одну и ту же высоту ленты 79ms
+   × StepStream: фиксированная высота карточек > F4: элемент ленты i стоит ровно на i × ROW_STRIDE (translateY) и имеет высоту ROW_STRIDE с нижним отступом ROW_GAP 80ms
+     → expected '8px' to be '2px' // Object.is equality
+   ✓ StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64 116ms
+   ✓ StepStream: выбор шага > F7: клик по карточке записывает её idx в стор 81ms
+   ✓ StepStream: выбор шага > F8: выбранная карточка помечена aria-current, остальные — нет; выбор переходит на другую 140ms
+   ✓ StepStream: выбор шага > F8b: выбор считается по idx, а не по позиции: при idx 100, 103, 106… помечена именно выбранная карточка 74ms
+   ✓ StepStream: выбор шага > F9: выбор из стора виден сразу (без клика): помечена нужная карточка 36ms
+   ✓ StepStream: выбор шага > F10: Enter на карточке выбирает шаг 44ms
+   ✓ StepStream: выбор шага > F11: выбранная карточка не пропадает из стора при прокрутке (виртуализация не сбрасывает выбор) 131ms
+   ✓ StepStream: выбор шага > F12: в ленте нет подробностей: ни <pre>, ни областей «Вызов инструмента» — даже для выбранной карточки 24ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1033ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/StepStream.72b.test.tsx > StepStream 7.2-B: индекс вызовов и шаг ленты 30px > высота ленты и элементов использует ROW_STRIDE=30, а paddingBottom равен ROW_GAP=2
+AssertionError: expected '8px' to be '2px' // Object.is equality
+
+Expected: "2px"
+Received: "8px"
+
+ ❯ src/components/stream/StepStream.72b.test.tsx:41:38
+     39|       expect(li.style.height).toBe('30px');
+     40|       expect(li.style.transform).toBe(`translateY(${i * 30}px)`);
+     41|       expect(li.style.paddingBottom).toBe('2px');
+       |                                      ^
+     42|     });
+     43|   });
+ ❯ src/components/stream/StepStream.72b.test.tsx:38:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/stream/StepStream.rows.test.tsx > StepStream: фиксированная высота карточек > F4: элемент ленты i стоит ровно на i × ROW_STRIDE (translateY) и имеет высоту ROW_STRIDE с нижним отступом ROW_GAP
+AssertionError: expected '8px' to be '2px' // Object.is equality
+
+Expected: "2px"
+Received: "8px"
+
+ ❯ src/components/stream/StepStream.rows.test.tsx:56:38
+     54|       expect(li.style.transform).toBe(`translateY(${i * ROW_STRIDE}px)…
+     55|       expect(li.style.height).toBe(`${ROW_STRIDE}px`);
+     56|       expect(li.style.paddingBottom).toBe(`${ROW_GAP}px`);
+       |                                      ^
+     57|       expect(li.style.boxSizing).toBe('border-box');
+     58|     });
+ ❯ src/components/stream/StepStream.rows.test.tsx:53:11
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed | 1 passed (3)
+      Tests  2 failed | 27 passed (29)
+   Start at  21:07:21
+   Duration  3.54s (transform 142ms, setup 0ms, collect 1.25s, tests 2.37s, environment 4.65s, prepare 573ms)
+

@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/useLayoutStore.test.ts tests/layout_72b.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/useLayoutStore.test.ts (24 tests) 96ms
+ ✓ tests/layout_72b.test.tsx (4 tests) 134ms
+
+ Test Files  2 passed (2)
+      Tests  28 passed (28)
+   Start at  20:26:51
+   Duration  2.25s (transform 197ms, setup 0ms, collect 531ms, tests 230ms, environment 2.48s, prepare 270ms)
+
