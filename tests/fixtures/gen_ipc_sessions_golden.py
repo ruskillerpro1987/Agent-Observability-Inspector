@@ -22,7 +22,8 @@ for cid in sorted(dg["sessions"]):
                "spawn_step_index": d["spawn_step_index"], "workspace_uris": d["workspace_uris"]}
     sessions.append({"cascade_id": cid, "trajectory_id": None, "parent_cascade_id": s["parent_id"], "parent_missing": False,
                      "has_database": True, "db_size_bytes": os.path.getsize(f), "db_modified_unix_ms": None,
-                     "has_brain_dir": cid in parents_with_brain, "subagent": sub, "child_ids": dg["children"].get(cid, [])})
+                     "has_brain_dir": cid in parents_with_brain, "subagent": sub, "child_ids": dg["children"].get(cid, []),
+                     "info": None})
     details[cid] = {"trajectory": {"trajectory_id": tid, "cascade_id": mcid, "trajectory_type": ttype, "source": src},
                     "parent_cascade_id": s["parent_id"], "step_count": len(steps[cid + ".db"])}
 json.dump({"list": {"sessions": sessions, "root_ids": dg["root_ids"], "problems": []}, "details": details},

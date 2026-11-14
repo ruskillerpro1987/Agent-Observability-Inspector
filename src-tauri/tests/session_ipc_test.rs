@@ -7,6 +7,7 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use antigravity_inspector_lib::engine::db_reader::DbReaderError;
 use antigravity_inspector_lib::engine::discovery::DiscoveryError;
+use antigravity_inspector_lib::engine::summaries::{ConversationInfo, SUMMARIES_FILE_NAME};
 use antigravity_inspector_lib::interfaces::ipc_commands::IpcError;
 use antigravity_inspector_lib::interfaces::session_ipc::{
     default_roots, discovery_error_code, list_sessions_from_roots, load_session_details_from_roots,
@@ -239,6 +240,7 @@ fn list_json_shape_has_all_keys_even_when_null() {
             "db_size_bytes",
             "has_brain_dir",
             "has_database",
+            "info",
             "parent_cascade_id",
             "parent_missing",
             "subagent",
@@ -763,4 +765,283 @@ fn ipc_error_code_is_optional_and_backward_compatible() {
     let back: IpcError =
         serde_json::from_value(json!({"message": "text", "code": "x_code"})).unwrap();
     assert_eq!(back, coded);
+}
+
+// ---------- сводка сессий в списке ----------
+
+fn summary_ddl_from_fixture() -> String {
+    let tmp = TempDir::new("sum_ddl");
+    let copy = tmp.path().join(SUMMARIES_FILE_NAME);
+    fs::copy(
+        fixtures().join("summaries").join(SUMMARIES_FILE_NAME),
+        &copy,
+    )
+    .unwrap();
+    let conn = rusqlite::Connection::open(&copy).unwrap();
+    conn.query_row(
+        "SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'conversation_summaries'",
+        [],
+        |row| row.get(0),
+    )
+    .unwrap()
+}
+
+/// conversation_id, title, preview, step_count, last_modified_time, workspace_uris, agent_name, parent_conversation_id
+type SummaryRow<'a> = (
+    &'a str,
+    &'a str,
+    &'a str,
+    i64,
+    &'a str,
+    &'a str,
+    &'a str,
+    &'a str,
+);
+
+fn write_summaries_db(root: &TempDir, rows: &[SummaryRow<'_>]) -> PathBuf {
+    let ddl = summary_ddl_from_fixture();
+    let db_path = root.path().join(SUMMARIES_FILE_NAME);
+    let conn = rusqlite::Connection::open(&db_path).unwrap();
+    conn.execute_batch(&ddl).unwrap();
+    for (cid, title, preview, step_count, modified, uris, agent, parent) in rows {
+        conn.execute(
+            "INSERT INTO conversation_summaries (conversation_id, title, preview, step_count, last_modified_time, workspace_uris, agent_name, parent_conversation_id, last_user_input_time) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, '')",
+            rusqlite::params![cid, title, preview, step_count, modified, uris, agent, parent],
+        )
+        .unwrap();
+    }
+    db_path
+}
+
+#[test]
+fn list_with_real_summaries_populates_info_for_all_six_sessions() {
+    let root = real_root();
+    fs::copy(
+        fixtures().join("summaries").join(SUMMARIES_FILE_NAME),
+        root.path().join(SUMMARIES_FILE_NAME),
+    )
+    .unwrap();
+
+    let dto = list_ok(&root.roots());
+    assert!(dto.problems.is_empty(), "{:?}", dto.problems);
+    assert_eq!(dto.sessions.len(), 6);
+
+    let by_id: std::collections::BTreeMap<String, Option<ConversationInfo>> = dto
+        .sessions
+        .into_iter()
+        .map(|s| (s.cascade_id, s.info))
+        .collect();
+
+    assert_eq!(
+        by_id.get(PARENT).and_then(|o| o.as_ref()),
+        Some(&ConversationInfo {
+            title: "Comprehensive System Capabilities Test".to_string(),
+            preview: "Comprehensive System Capabilities Test".to_string(),
+            step_count: 103,
+            last_modified_unix_ms: 1792278798170,
+            workspace_uris: vec!["file:///f%3A/AI/Antigravity".to_string()],
+            agent_name: String::new(),
+            parent_conversation_id: None,
+        })
+    );
+    assert_eq!(
+        by_id.get(SUBS[0]).and_then(|o| o.as_ref()),
+        Some(&ConversationInfo {
+            title: String::new(),
+            preview: String::new(),
+            step_count: 6,
+            last_modified_unix_ms: 1792278100791,
+            workspace_uris: vec!["file:///f%3A/AI/Antigravity".to_string()],
+            agent_name: "research".to_string(),
+            parent_conversation_id: Some(PARENT.to_string()),
+        })
+    );
+
+    let expected_times = [
+        (SUBS[0], 1792278100791_i64),
+        (SUBS[1], 1792278674540_i64),
+        (PARENT, 1792278798170_i64),
+        (SUBS[2], 1792278687317_i64),
+        (SUBS[3], 1792278115733_i64),
+        (SUBS[4], 1792278717326_i64),
+    ];
+    for (id, expected_ms) in expected_times {
+        let info = by_id
+            .get(id)
+            .and_then(|o| o.as_ref())
+            .unwrap_or_else(|| panic!("missing info for {id}"));
+        assert_eq!(info.last_modified_unix_ms, expected_ms, "{id}");
+    }
+}
+
+#[test]
+fn list_without_summaries_file_sets_info_none_and_no_problems() {
+    let r = TempDir::new("nosum");
+    add_session(&r, "s1", None);
+    add_session(&r, "s2", None);
+    let dto = list_ok(&r.roots());
+    assert!(dto.problems.is_empty(), "{:?}", dto.problems);
+    assert_eq!(dto.sessions.len(), 2);
+    for s in &dto.sessions {
+        assert_eq!(s.info, None, "{}", s.cascade_id);
+    }
+    let val = serde_json::to_value(&dto).unwrap();
+    for s in val["sessions"].as_array().unwrap() {
+        assert_eq!(s.get("info"), Some(&Value::Null));
+    }
+}
+
+#[test]
+fn list_with_corrupt_summaries_reports_summaries_problem_and_returns_sessions() {
+    let r = TempDir::new("badsum");
+    add_session(&r, "s1", None);
+    add_session(&r, "s2", None);
+    let sum_path = r.path().join(SUMMARIES_FILE_NAME);
+    fs::write(&sum_path, b"not a sqlite file").unwrap();
+
+    let dto = list_ok(&r.roots());
+    assert_eq!(dto.sessions.len(), 2);
+    for s in &dto.sessions {
+        assert_eq!(s.info, None, "{}", s.cascade_id);
+    }
+    assert_eq!(dto.problems.len(), 1);
+    assert_eq!(dto.problems[0].code, "summaries");
+    assert_eq!(dto.problems[0].path, sum_path.display().to_string());
+    assert!(!dto.problems[0].message.is_empty());
+}
+
+#[test]
+fn list_with_bad_summary_row_reports_summary_row_problem_and_keeps_others() {
+    let r = TempDir::new("badrow");
+    add_session(&r, "s1", None);
+    add_session(&r, "s2", None);
+    let sum_path = write_summaries_db(
+        &r,
+        &[
+            (
+                "s1",
+                "Title 1",
+                "Prev 1",
+                10,
+                "2026-10-17 23:13:18.170343+00:00",
+                r#"["file:///w"]"#,
+                "builder",
+                "",
+            ),
+            (
+                "s2",
+                "Title 2",
+                "Prev 2",
+                5,
+                "not-a-time",
+                "[]",
+                "research",
+                "",
+            ),
+            (
+                "orphan_summary_only",
+                "Orphan",
+                "",
+                1,
+                "2026-10-17 23:13:18+00:00",
+                "[]",
+                "",
+                "",
+            ),
+        ],
+    );
+
+    let dto = list_ok(&r.roots());
+    assert_eq!(dto.sessions.len(), 2);
+    let s1 = dto.sessions.iter().find(|s| s.cascade_id == "s1").unwrap();
+    let s2 = dto.sessions.iter().find(|s| s.cascade_id == "s2").unwrap();
+    assert!(s1.info.is_some());
+    assert_eq!(s1.info.as_ref().unwrap().title, "Title 1");
+    assert_eq!(s2.info, None);
+
+    assert_eq!(dto.problems.len(), 1);
+    assert_eq!(dto.problems[0].code, "summary_row");
+    assert_eq!(dto.problems[0].path, format!("{}#s2", sum_path.display()));
+    assert_eq!(
+        dto.problems[0].message,
+        "bad last_modified_time: not-a-time"
+    );
+}
+
+#[test]
+fn list_across_two_roots_merges_summaries_first_root_wins() {
+    let r1 = TempDir::new("sum_r1");
+    let r2 = TempDir::new("sum_r2");
+    add_session(&r1, "a", None);
+    add_session(&r1, "shared", None);
+    add_session(&r2, "c", None);
+
+    write_summaries_db(
+        &r1,
+        &[
+            (
+                "a",
+                "A from r1",
+                "",
+                1,
+                "2026-10-17 23:13:18+00:00",
+                "[]",
+                "",
+                "",
+            ),
+            (
+                "shared",
+                "Shared from r1",
+                "",
+                2,
+                "2026-10-17 23:13:18+00:00",
+                "[]",
+                "first",
+                "",
+            ),
+        ],
+    );
+    write_summaries_db(
+        &r2,
+        &[
+            (
+                "shared",
+                "Shared from r2",
+                "",
+                99,
+                "2026-10-17 23:13:18+00:00",
+                "[]",
+                "second",
+                "",
+            ),
+            (
+                "c",
+                "C from r2",
+                "",
+                3,
+                "2026-10-17 23:13:18+00:00",
+                "[]",
+                "",
+                "",
+            ),
+        ],
+    );
+
+    let dto = list_ok(&[r1.path().to_path_buf(), r2.path().to_path_buf()]);
+    assert!(dto.problems.is_empty(), "{:?}", dto.problems);
+
+    let title_of = |id: &str| {
+        dto.sessions
+            .iter()
+            .find(|s| s.cascade_id == id)
+            .unwrap()
+            .info
+            .as_ref()
+            .unwrap()
+            .title
+            .as_str()
+    };
+    assert_eq!(title_of("a"), "A from r1");
+    assert_eq!(title_of("shared"), "Shared from r1");
+    assert_eq!(title_of("c"), "C from r2");
 }

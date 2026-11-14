@@ -1010,17 +1010,17 @@ fn parse_run_command_exit_cases() {
     );
     assert_eq!(
         p("The command exited with code 0.\n"),
-        Ok(CommandExitStatus::MissingExitCode)
-    ); // нет ведущего \n
+        Ok(CommandExitStatus::ExitCode(0))
+    ); // правило G: ведущий \n не обязателен
     assert_eq!(
         p("x\nThe command exited with code 0.\n"),
         Ok(CommandExitStatus::MissingExitCode)
     ); // не в начале
     assert_eq!(
         p("\n\nThe command exited with code 0.\n"),
-        Ok(CommandExitStatus::MissingExitCode)
-    );
-    // префикс есть, значение битое — ошибка
+        Ok(CommandExitStatus::ExitCode(0))
+    ); // правило G: пустые строки перед кодом пропускаются
+       // префикс есть, значение битое — ошибка
     let bad = |t: &str, raw: &str| {
         assert_eq!(
             p(t),
@@ -1142,6 +1142,104 @@ fn decode_steps_exit_code_only_for_run_command() {
         })
     );
     assert!(decode_pair("other_tool", "{}", "\nThe command exited with code x.\n").is_ok());
+}
+
+// 14a
+#[test]
+fn parse_run_command_exit_matches_exit_cases_table() {
+    let raw = std::fs::read_to_string(tests_dir().join("fixtures/exit_codes/exit_cases.json"))
+        .expect("read exit_cases.json");
+    let table: Value = serde_json::from_str(&raw).expect("parse exit_cases.json");
+    let cases = table["cases"].as_array().expect("cases array");
+    assert!(!cases.is_empty(), "exit_cases.json must not be empty");
+
+    for case in cases {
+        let name = case["name"].as_str().expect("case name");
+        let text = case["text"].as_str().expect("case text");
+        let got = parse_run_command_exit(text, 9, "cid");
+        let exp = &case["expect"];
+        if let Some(n) = exp.as_i64() {
+            let code = i32::try_from(n).unwrap_or_else(|_| panic!("case {name}: out of i32: {n}"));
+            assert_eq!(got, Ok(CommandExitStatus::ExitCode(code)), "case {name}");
+        } else if exp.is_null() {
+            assert_eq!(got, Ok(CommandExitStatus::MissingExitCode), "case {name}");
+        } else if exp.as_str() == Some("invalid") {
+            let raw_line = case["raw_line"]
+                .as_str()
+                .unwrap_or_else(|| panic!("case {name}: missing raw_line"))
+                .to_string();
+            assert_eq!(
+                got,
+                Err(StepDecoderError::InvalidExitCode {
+                    step_idx: 9,
+                    call_id: "cid".into(),
+                    raw_line,
+                }),
+                "case {name}"
+            );
+        } else {
+            panic!("case {name}: unexpected expect value: {exp}");
+        }
+    }
+}
+
+// 14b
+#[test]
+fn decode_steps_rule_g_new_formats_and_non_run_command() {
+    let r_new = decode_pair(
+        "run_command",
+        "{}",
+        "Command exited with code 2.\n\nCommand output:\nfail",
+    )
+    .unwrap()
+    .tool_result
+    .unwrap();
+    assert_eq!(r_new.exit_code, Some(2));
+
+    let r_header = decode_pair(
+        "run_command",
+        "{}",
+        "Created At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\nCommand exited with code 1.\n",
+    )
+    .unwrap()
+    .tool_result
+    .unwrap();
+    assert_eq!(r_header.exit_code, Some(1));
+
+    let r_trunc_header = decode_pair(
+        "run_command",
+        "{}",
+        "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-13T22:33:21+01:00\nCompleted At: 2026-11-13T22:33:23+01:00\nCommand exited with code 4.\n",
+    )
+    .unwrap()
+    .tool_result
+    .unwrap();
+    assert_eq!(r_trunc_header.exit_code, Some(4));
+
+    assert_eq!(
+        decode_pair(
+            "run_command",
+            "{}",
+            "Created At: 2026-11-13T22:14:45+01:00\nCommand exited with code x.\n",
+        ),
+        Err(StepDecoderError::InvalidExitCode {
+            step_idx: 2,
+            call_id: "c1".into(),
+            raw_line: "Command exited with code x.".into(),
+        })
+    );
+
+    let r_view = decode_pair("view_file", "{}", "Command exited with code 1.\n")
+        .unwrap()
+        .tool_result
+        .unwrap();
+    assert_eq!(r_view.exit_code, None);
+
+    let r_other = decode_pair("other_tool", "{}", "Command exited with code 1.\n")
+        .unwrap()
+        .tool_result
+        .unwrap();
+    assert_eq!(r_other.exit_code, None);
 }
 
 // ---------- view_file ----------

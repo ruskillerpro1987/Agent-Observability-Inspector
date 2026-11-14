@@ -1,0 +1,426 @@
+{
+ "_comment": "Таблица кодов выхода run_command для шага 7.1 (docs/tasks/step_7.1_tz.md п.1). Записи real_* — настоящие начала результатов из сессий Antigravity (тело вывода отрезано, путь к файлу обрезки заменён на file:///C:/x/output.txt); остальные выдуманы по ТЗ. expect: число, null (кода нет) или \"invalid\" (строка кода есть, но число битое: Rust — InvalidExitCode с raw_line, TypeScript — null).",
+ "cases": [
+  {
+   "name": "old_ok",
+   "text": "\nThe command exited with code 0.\nOutput:\nx",
+   "expect": 0
+  },
+  {
+   "name": "old_no_leading_nl",
+   "text": "The command exited with code 5.\n",
+   "expect": 5
+  },
+  {
+   "name": "old_two_leading_nl",
+   "text": "\n\nThe command exited with code 4.\n",
+   "expect": 4
+  },
+  {
+   "name": "new_ok",
+   "text": "Command exited with code 2.\n\nCommand output:\nfail",
+   "expect": 2
+  },
+  {
+   "name": "new_only_line",
+   "text": "Command exited with code 7.",
+   "expect": 7
+  },
+  {
+   "name": "new_negative",
+   "text": "Command exited with code -1073741510.\n",
+   "expect": -1073741510
+  },
+  {
+   "name": "new_leading_zeros",
+   "text": "Command exited with code 007.\n",
+   "expect": 7
+  },
+  {
+   "name": "new_i32_max",
+   "text": "Command exited with code 2147483647.\n",
+   "expect": 2147483647
+  },
+  {
+   "name": "new_i32_min",
+   "text": "Command exited with code -2147483648.\n",
+   "expect": -2147483648
+  },
+  {
+   "name": "new_crlf",
+   "text": "Command exited with code 6.\r\nCommand output:\r\nx\r\n",
+   "expect": 6
+  },
+  {
+   "name": "header_both",
+   "text": "Created At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\nCommand exited with code 1.\n\nCommand output:\nx",
+   "expect": 1
+  },
+  {
+   "name": "header_created_only",
+   "text": "Created At: 2026-11-13T22:14:45+01:00\nCommand exited with code 3.\n",
+   "expect": 3
+  },
+  {
+   "name": "header_completed_only",
+   "text": "Completed At: 2026-11-13T22:14:47+01:00\nCommand exited with code 8.\n",
+   "expect": 8
+  },
+  {
+   "name": "header_then_old",
+   "text": "Created At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\nThe command exited with code 9.\n",
+   "expect": 9
+  },
+  {
+   "name": "exit_then_header_text",
+   "text": "Command exited with code 1.\nCreated At: x\n",
+   "expect": 1
+  },
+  {
+   "name": "trunc_preview",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n\nCommand output:\nok",
+   "expect": 0
+  },
+  {
+   "name": "trunc_preview_header",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\nCommand exited with code 4.\n\nCommand output:\nok",
+   "expect": 4
+  },
+  {
+   "name": "trunc_no_preview",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nCommand exited with code 0.\n\nCommand output:\nok",
+   "expect": 0
+  },
+  {
+   "name": "trunc_short_blank_lines",
+   "text": "The tool's output was truncated due to being too long. Here is a preview with the middle of the output truncated:\n\n\nCommand exited with code 3.",
+   "expect": 3
+  },
+  {
+   "name": "trunc_crlf",
+   "text": "The tool's output was truncated due to being too long. Here is a preview with the middle of the output truncated:\r\nCommand exited with code 5.\r\n",
+   "expect": 5
+  },
+  {
+   "name": "blank_spaces_line",
+   "text": "  \r\nCommand exited with code 2.\r\n",
+   "expect": 2
+  },
+  {
+   "name": "blank_tab_line",
+   "text": "\t \n\nThe command exited with code 3.\n",
+   "expect": 3
+  },
+  {
+   "name": "missing_spaces_only",
+   "text": "   \n\t\n",
+   "expect": null
+  },
+  {
+   "name": "trunc_crlf_multiline",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\r\nCommand exited with code 5.\r\n",
+   "expect": 5
+  },
+  {
+   "name": "trunc_skip_inline_marker",
+   "text": "The tool's output was truncated.\nnote truncated: x\nHere is truncated:\nCommand exited with code 6.\n",
+   "expect": 6
+  },
+  {
+   "name": "missing_trunc_marker_at_eof",
+   "text": "The tool's output was truncated\nCommand exited with code 1.\nfoo truncated:",
+   "expect": null
+  },
+  {
+   "name": "missing_formfeed_line",
+   "text": "\f\nCommand exited with code 1.\n",
+   "expect": null
+  },
+  {
+   "name": "missing_empty",
+   "text": "",
+   "expect": null
+  },
+  {
+   "name": "missing_blank",
+   "text": "\n\n",
+   "expect": null
+  },
+  {
+   "name": "missing_step_error",
+   "text": "\nEncountered error in step execution: context canceled\n",
+   "expect": null
+  },
+  {
+   "name": "missing_text_first",
+   "text": "вывод\nCommand exited with code 9.",
+   "expect": null
+  },
+  {
+   "name": "missing_word_before",
+   "text": "foo Command exited with code 9.",
+   "expect": null
+  },
+  {
+   "name": "missing_glued_word",
+   "text": "XCommand exited with code 9.",
+   "expect": null
+  },
+  {
+   "name": "missing_leading_space",
+   "text": " Command exited with code 1.",
+   "expect": null
+  },
+  {
+   "name": "missing_double_space",
+   "text": "Command  exited with code 1.",
+   "expect": null
+  },
+  {
+   "name": "missing_lowercase",
+   "text": "command exited with code 1.",
+   "expect": null
+  },
+  {
+   "name": "missing_header_only",
+   "text": "Created At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\n",
+   "expect": null
+  },
+  {
+   "name": "missing_header_then_text",
+   "text": "Created At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\nCommand output:\nCommand exited with code 0.\n",
+   "expect": null
+  },
+  {
+   "name": "missing_trunc_body",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand output:\nnoise\nCommand exited with code 0.\n",
+   "expect": null
+  },
+  {
+   "name": "missing_trunc_other",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nsome other text\nCommand exited with code 0.\n",
+   "expect": null
+  },
+  {
+   "name": "missing_trunc_not_first",
+   "text": "prefix\nThe tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n",
+   "expect": null
+  },
+  {
+   "name": "missing_trunc_one_line",
+   "text": "The tool's output was truncated due to being too long.",
+   "expect": null
+  },
+  {
+   "name": "invalid_new_abc_",
+   "text": "Command exited with code abc.\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code abc."
+  },
+  {
+   "name": "invalid_new_5",
+   "text": "Command exited with code 5\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 5"
+  },
+  {
+   "name": "invalid_new_5x_",
+   "text": "Command exited with code 5x.\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 5x."
+  },
+  {
+   "name": "invalid_new_5_x",
+   "text": "Command exited with code 5.x\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 5.x"
+  },
+  {
+   "name": "invalid_new__",
+   "text": "Command exited with code .\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code ."
+  },
+  {
+   "name": "invalid_new__5_",
+   "text": "Command exited with code +5.\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code +5."
+  },
+  {
+   "name": "invalid_new___",
+   "text": "Command exited with code -.\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code -."
+  },
+  {
+   "name": "invalid_new_1__",
+   "text": "Command exited with code 1. \nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 1. "
+  },
+  {
+   "name": "invalid_new_2147483648_",
+   "text": "Command exited with code 2147483648.\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 2147483648."
+  },
+  {
+   "name": "invalid_new__2147483649_",
+   "text": "Command exited with code -2147483649.\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code -2147483649."
+  },
+  {
+   "name": "invalid_new_empty",
+   "text": "Command exited with code \nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code "
+  },
+  {
+   "name": "invalid_new_1_0_",
+   "text": "Command exited with code 1.0.\nCommand output:\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 1.0."
+  },
+  {
+   "name": "invalid_old",
+   "text": "\nThe command exited with code abc.\nOutput:\n",
+   "expect": "invalid",
+   "raw_line": "The command exited with code abc."
+  },
+  {
+   "name": "invalid_header",
+   "text": "Created At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\nCommand exited with code x.\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code x."
+  },
+  {
+   "name": "invalid_trunc",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 1 \n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 1 "
+  },
+  {
+   "name": "invalid_crlf_kept_out",
+   "text": "Command exited with code 2x.\r\n",
+   "expect": "invalid",
+   "raw_line": "Command exited with code 2x."
+  },
+  {
+   "name": "real_trunc_0713efb5_8",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_new_0713efb5_17",
+   "text": "Command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_new_0713efb5_61",
+   "text": "Command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_trunc_0713efb5_63",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 1.\n",
+   "expect": 1
+  },
+  {
+   "name": "real_new_0713efb5_67",
+   "text": "Command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_new_0713efb5_75",
+   "text": "Command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_trunc_0713efb5_77",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 1.\n",
+   "expect": 1
+  },
+  {
+   "name": "real_trunc_0713efb5_98",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_other_12aeb370_73",
+   "text": "",
+   "expect": null
+  },
+  {
+   "name": "real_header_12aeb370_78",
+   "text": "Created At: 2026-11-13T22:14:45+01:00\nCompleted At: 2026-11-13T22:14:47+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_header_12aeb370_94",
+   "text": "Created At: 2026-11-13T22:17:35+01:00\nCompleted At: 2026-11-13T22:17:36+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_header_12aeb370_100",
+   "text": "Created At: 2026-11-13T22:27:56+01:00\nCompleted At: 2026-11-13T22:27:58+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_header_12aeb370_103",
+   "text": "Created At: 2026-11-13T22:28:01+01:00\nCompleted At: 2026-11-13T22:28:04+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_trunc_header_12aeb370_133",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-13T22:33:21+01:00\nCompleted At: 2026-11-13T22:33:23+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_old_1641be95_2",
+   "text": "\nThe command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_trunc_header_23783704_4",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-13T22:37:33+01:00\nCompleted At: 2026-11-13T22:37:35+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_trunc_header_60ea7012_6",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-13T22:51:31+01:00\nCompleted At: 2026-11-13T22:51:33+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_trunc_header_60ea7012_35",
+   "text": "The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/x/output.txt.\n\nHere is a preview with the middle of the output truncated:\nCreated At: 2026-11-13T22:52:15+01:00\nCompleted At: 2026-11-13T22:52:18+01:00\nCommand exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_old_7363ff4a_20",
+   "text": "\nThe command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_old_7363ff4a_21",
+   "text": "\nThe command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_old_7363ff4a_22",
+   "text": "\nThe command exited with code 0.\n",
+   "expect": 0
+  },
+  {
+   "name": "real_other_7363ff4a_51",
+   "text": "\nEncountered error in step execution: context canceled\nOutput:\n\r\n� �⠬� � 127.0.0.1 � � 32 �⠬� �:\r\n�⢥� � 127.0.0.1: �᫮ �=",
+   "expect": null
+  },
+  {
+   "name": "real_other_7363ff4a_55",
+   "text": "\nEncountered error in step execution: context canceled\n",
+   "expect": null
+  }
+ ]
+}

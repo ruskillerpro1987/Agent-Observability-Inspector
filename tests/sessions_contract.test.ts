@@ -5,6 +5,7 @@ import { describe, expect, it } from 'vitest';
 import golden from './fixtures/ipc_sessions_golden.json';
 import {
   SUBAGENT_STATE_VARIANTS,
+  type ConversationInfo,
   type SessionDetails,
   type SessionList,
   type SessionProblem,
@@ -27,6 +28,26 @@ const summaryKeys: Record<keyof SessionSummary, true> = {
   has_brain_dir: true,
   subagent: true,
   child_ids: true,
+  info: true,
+};
+const conversationInfoKeys: Record<keyof ConversationInfo, true> = {
+  title: true,
+  preview: true,
+  step_count: true,
+  last_modified_unix_ms: true,
+  workspace_uris: true,
+  agent_name: true,
+  parent_conversation_id: true,
+};
+// Реальная строка 7363ff4a из conversation_summaries.db присваивается ConversationInfo без `as`.
+const realSummaryInfo7363ff4a: ConversationInfo = {
+  title: 'Comprehensive System Capabilities Test',
+  preview: 'Comprehensive System Capabilities Test',
+  step_count: 103,
+  last_modified_unix_ms: 1792278798170,
+  workspace_uris: ['file:///f%3A/AI/Antigravity'],
+  agent_name: '',
+  parent_conversation_id: null,
 };
 const subagentKeys: Record<keyof SubagentInfo, true> = {
   type_name: true,
@@ -99,5 +120,20 @@ describe('sessions contract', () => {
       expect(typeof d.step_count).toBe('number');
       expect(d.parent_cascade_id === null || typeof d.parent_cascade_id === 'string').toBe(true);
     }
+  });
+
+  it('C9: ключи ConversationInfo зафиксированы и реальная строка 7363ff4a совместима без приведений', () => {
+    expect(sorted(conversationInfoKeys)).toEqual([
+      'agent_name',
+      'last_modified_unix_ms',
+      'parent_conversation_id',
+      'preview',
+      'step_count',
+      'title',
+      'workspace_uris',
+    ]);
+    expect(sorted(realSummaryInfo7363ff4a)).toEqual(sorted(conversationInfoKeys));
+    expect(realSummaryInfo7363ff4a.step_count).toBe(103);
+    expect(realSummaryInfo7363ff4a.last_modified_unix_ms).toBe(1792278798170);
   });
 });
