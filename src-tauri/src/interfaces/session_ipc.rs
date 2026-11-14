@@ -4,11 +4,11 @@ use std::path::{Path, PathBuf};
 use tauri::Manager;
 
 use crate::domain::{DecodedStep, TrajectoryMeta};
-use crate::engine::db_reader::read_session_db;
+use crate::engine::db_reader::{read_session_db, read_session_identity};
 use crate::engine::discovery::{
     discover_sessions_with, DiscoveryError, DiscoveryOptions, IdentityMode, SubagentState,
 };
-use crate::engine::extras_decoder::SessionExtras;
+use crate::engine::extras_decoder::{decode_extras, SessionExtras};
 use crate::engine::step_decoder::decode_steps;
 use crate::engine::summaries::{
     read_conversation_summaries, ConversationInfo, SUMMARIES_FILE_NAME,
@@ -246,6 +246,8 @@ pub fn load_session_details_from_roots(
     let steps =
         decode_steps(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
     let telemetry = build_session_telemetry(&raw.gen_metadata, &raw.executor_metadata);
+    let extras =
+        decode_extras(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
 
     Ok(SessionDetailsDto {
         cascade_id: session_id.to_string(),
@@ -255,7 +257,7 @@ pub fn load_session_details_from_roots(
         step_count: steps.len() as u64,
         steps,
         telemetry,
-        extras: SessionExtras::default(), // CONTRACT-STUB
+        extras,
     })
 }
 
@@ -280,20 +282,24 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
     }
 
     let raw = read_session_db(p).map_err(|e| IpcError::new("db", e.to_string()))?;
+    let identity =
+        read_session_identity(p).map_err(|e| IpcError::new("identity", e.to_string()))?;
 
     let steps =
         decode_steps(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
     let telemetry = build_session_telemetry(&raw.gen_metadata, &raw.executor_metadata);
+    let extras =
+        decode_extras(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
 
     Ok(SessionDetailsDto {
         cascade_id: raw.trajectory_meta.cascade_id.clone(),
         trajectory: raw.trajectory_meta,
-        parent_cascade_id: None,
+        parent_cascade_id: identity.parent_cascade_id,
         parent_missing: false,
         step_count: steps.len() as u64,
         steps,
         telemetry,
-        extras: SessionExtras::default(), // CONTRACT-STUB
+        extras,
     })
 }
 
