@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 use serde::{Deserialize, Serialize};
 use std::path::{Path, PathBuf};
 use tauri::Manager;
@@ -8,6 +9,7 @@ use crate::engine::discovery::{
     discover_sessions_with, DiscoveryError, DiscoveryOptions, IdentityMode, SubagentState,
 };
 use crate::engine::step_decoder::decode_steps;
+use crate::engine::summaries::ConversationInfo;
 use crate::engine::telemetry::{build_session_telemetry, SessionTelemetry};
 use crate::interfaces::ipc_commands::IpcError;
 use crate::interfaces::timetravel_ipc::{remember_session, LoadedSessionCache};
@@ -34,6 +36,7 @@ pub struct SessionSummaryDto {
     pub has_brain_dir: bool,
     pub subagent: Option<SubagentDto>,
     pub child_ids: Vec<String>,
+    pub info: Option<ConversationInfo>,
 }
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
@@ -145,6 +148,7 @@ pub fn list_sessions_from_roots(roots: &[PathBuf]) -> Result<SessionListDto, Ipc
             has_brain_dir: session.brain_dir.is_some(),
             subagent,
             child_ids,
+            info: None,
         });
     }
 

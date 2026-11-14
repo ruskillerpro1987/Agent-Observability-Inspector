@@ -1,3 +1,4 @@
+// CONTRACT-STUB
 import type { DecodedStep, TrajectoryMeta } from './domain';
 import type { SessionTelemetry } from './telemetry';
 
@@ -13,6 +14,16 @@ export interface SubagentInfo {
   workspace_uris: string[];
 }
 
+export interface ConversationInfo {
+  title: string;
+  preview: string;
+  step_count: number;
+  last_modified_unix_ms: number;
+  workspace_uris: string[];
+  agent_name: string;
+  parent_conversation_id: string | null;
+}
+
 export interface SessionSummary {
   cascade_id: string;
   trajectory_id: string | null;
@@ -24,6 +35,7 @@ export interface SessionSummary {
   has_brain_dir: boolean;
   subagent: SubagentInfo | null;
   child_ids: string[];
+  info?: ConversationInfo | null;
 }
 
 export interface SessionProblem {
