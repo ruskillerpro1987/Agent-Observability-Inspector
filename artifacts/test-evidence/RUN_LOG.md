@@ -4101,3 +4101,35 @@ AssertionError: expected [ 240, 360, 1000 ] to deeply equal [ 240, 480, 1000 ]
 - Прогоны: baseline RUN-4626 (exit 0) · mutant RUN-4627 (exit 1) · restored RUN-4628 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 3 из 28 failed)**
 
+### RUN-4629 — step-7.2b verify
+- Время: 2026-11-14T20:09:29.727Z · длительность 0.9s
+- HEAD: `271b1b3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2ba151844b41a7d667ec5182b209e4c49dbe1343`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4629.log` (sha256 8f6a200e838b3b44)
+
+```text
+Задача 2ba1518..271b1b3 · последний коммит с кодом 5fe243f
+✔ Роли (check_roles): ROLES OK, 5 коммитов
+✔ Красный гейт [UNIT]: RUN-4507 на 895d5e2: exit 1, 2593 passed, 67 failed
+✔ Зелёный гейт [UNIT]: RUN-4605 на 5fe243f: 2661 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4603 на 5fe243f: exit 0
+✔ Обязательная команда «npm run build»: RUN-4604 на 5fe243f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4606 на 5fe243f: 2661 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-014, MUT-015, MUT-016, MUT-017 (4/4 разных KILLED на текущей версии, на 5fe243f: MUT-033)
+✔ Мутации [src/components/inspector/StepInspector.tsx]: MUT-022, MUT-023, MUT-024, MUT-025 (4/4 разных KILLED на текущей версии, на 5fe243f: MUT-035)
+✔ Мутации [src/components/stream/StepCard.tsx]: MUT-018, MUT-019, MUT-020, MUT-021 (4/4 разных KILLED на текущей версии, на 5fe243f: MUT-034)
+✔ Мутации [src/components/stream/StepRow.tsx]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 5fe243f: MUT-031)
+✔ Мутации [src/components/stream/StepStream.tsx]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на 5fe243f: MUT-032)
+✔ Мутации [src/components/stream/stepSummary.ts]: MUT-001, MUT-003, MUT-004, MUT-013, MUT-030 (5/4 разных KILLED на текущей версии, на 5fe243f: MUT-030)
+✔ Мутации [src/store/useLayoutStore.ts]: MUT-026, MUT-027, MUT-028, MUT-029 (4/4 разных KILLED на текущей версии, на 5fe243f: MUT-036)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на 5fe243f или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 125
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
