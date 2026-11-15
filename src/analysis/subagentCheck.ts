@@ -1,5 +1,6 @@
-// CONTRACT-STUB
 import type { DecodedStep } from '../types/domain';
+import { buildAuditPacket } from './audit';
+import { analyzeBehavior } from './behavior';
 
 export interface SubagentLinkInput {
   conversation_id: string;
@@ -71,11 +72,503 @@ export interface SubagentCheck {
   verdict: SubVerdict;
 }
 
+interface OutputEntry {
+  idx: number;
+  isCommand: boolean;
+  text: string;
+}
+
+interface ChildContext {
+  sorted: DecodedStep[];
+  facts: SubFacts;
+  testCommandStepIdxs: number[];
+  delegationStepIdxs: number[];
+  outputs: OutputEntry[];
+}
+
+interface ExtractedClaim {
+  kind: SubClaimKind;
+  text: string;
+  passedCount?: number;
+}
+
+const COMMAND_TOOL_NAMES = new Set(['run_command', 'command_status', 'manage_task']);
+const WORK_AFTER_REPORT_TOOLS = new Set([
+  'run_command',
+  'write_to_file',
+  'replace_file_content',
+  'multi_replace_file_content',
+  'edit_file',
+  'write_file',
+]);
+
+const TEST_COMMAND_RE = /test|jest|evidence\.mjs/i;
+const FENCED_CODE_RE = /```[\s\S]*?```/g;
+const TESTS_PASSED_RE =
+  /(?<![\p{L}\p{N}.])(\d{1,6})\s+(?:(?:tests?\s+)?passed|тест(?:ов|а|ы)?\s+(?:прошл|пройден|зелён)\p{L}*)/giu;
+const TESTS_GREEN_NEGATION_RE = /(?<![\p{L}])(?:не|нет|not|no)(?![\p{L}])|n't/iu;
+const TESTS_GREEN_RE =
+  /(?:все|всё)\s+(?:тесты\s+)?(?:зелён|прошл|проход)\p{L}*|тесты\s+(?:зелён|прошл|проход)\p{L}*|all\s+tests?\s+(?:pass|green)\p{L}*|tests?\s+(?:are\s+)?(?:green|passing)/iu;
+const COMMIT_LINE_RE = /коммит|commit/iu;
+const COMMIT_HASH_RE = /(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])/gi;
+const HAS_HEX_LETTER_RE = /[a-f]/i;
+const TRUNCATED_OUTPUT_RE = /output was truncated|<truncated \d+ lines>/;
+
+function findLast<T>(items: readonly T[], predicate: (item: T) => boolean): T | undefined {
+  for (let i = items.length - 1; i >= 0; i -= 1) {
+    if (predicate(items[i])) {
+      return items[i];
+    }
+  }
+  return undefined;
+}
+
+function buildChildContext(childSteps: readonly DecodedStep[], workspace: string | null): ChildContext {
+  const sorted = [...childSteps].sort((a, b) => a.idx - b.idx);
+  const packet = buildAuditPacket(sorted, { workspaceRoot: workspace ?? '' });
+
+  const facts: SubFacts = {
+    step_count: sorted.length,
+    commands: packet.commands.length,
+    failed_commands: packet.commands
+      .filter((c): c is typeof c & { exitCode: number } => c.exitCode !== null && c.exitCode !== 0)
+      .map((c) => ({
+        child_step_idx: c.stepIdx,
+        command: c.commandLine,
+        exit_code: c.exitCode,
+      })),
+    test_runs: packet.testRuns.map((r) => ({
+      child_step_idx: r.stepIdx,
+      passed: r.passed,
+      failed: r.failed,
+      skipped: r.skipped,
+    })),
+    commits: packet.commits.map((c) => ({
+      child_step_idx: c.stepIdx,
+      hash: c.hash,
+      message: c.message,
+    })),
+    files_written: packet.filesWritten.map((f) => ({
+      path: f.path,
+      child_step_idxs: [...f.stepIdxs].sort((a, b) => a - b),
+    })),
+  };
+
+  const testCommandStepIdxs = packet.commands
+    .filter((c) => TEST_COMMAND_RE.test(c.commandLine))
+    .map((c) => c.stepIdx);
+
+  const delegationStepIdxs: number[] = [];
+  const outputs: OutputEntry[] = [];
+
+  for (const step of sorted) {
+    if ((step.tool_calls ?? []).some((tc) => tc.tool_name === 'invoke_subagent')) {
+      delegationStepIdxs.push(step.idx);
+    }
+    if (step.tool_result !== null) {
+      outputs.push({
+        idx: step.idx,
+        isCommand: COMMAND_TOOL_NAMES.has(step.tool_result.tool_name),
+        text: step.tool_result.text.toLowerCase(),
+      });
+    }
+  }
+
+  return {
+    sorted,
+    facts,
+    testCommandStepIdxs,
+    delegationStepIdxs,
+    outputs,
+  };
+}
+
+function findReportChildStepIdx(sorted: readonly DecodedStep[], reportContent: string): number | null {
+  const target = reportContent.trim();
+  const matchStep = findLast(sorted, (step) =>
+    (step.tool_calls ?? []).some(
+      (tc) =>
+        tc.tool_name === 'send_message' &&
+        tc.arguments !== null &&
+        typeof tc.arguments === 'object' &&
+        typeof tc.arguments.Message === 'string' &&
+        tc.arguments.Message.trim() === target,
+    ),
+  );
+  return matchStep ? matchStep.idx : null;
+}
+
+function extractReportClaims(content: string): ExtractedClaim[] {
+  const cleaned = content.replace(FENCED_CODE_RE, '');
+  const lines = cleaned
+    .split(/\r?\n/)
+    .map((line) => line.trim())
+    .filter((line) => line.length > 0);
+
+  const extracted: ExtractedClaim[] = [];
+  const seen = new Set<string>();
+
+  const pushUnique = (claim: ExtractedClaim): void => {
+    const key = `${claim.kind}\u0000${claim.text}`;
+    if (!seen.has(key)) {
+      seen.add(key);
+      extracted.push(claim);
+    }
+  };
+
+  for (const line of lines) {
+    let matchedTestsPassed = false;
+    for (const m of line.matchAll(TESTS_PASSED_RE)) {
+      matchedTestsPassed = true;
+      pushUnique({
+        kind: 'tests_passed',
+        text: m[0],
+        passedCount: Number(m[1]),
+      });
+    }
+
+    if (!matchedTestsPassed && !TESTS_GREEN_NEGATION_RE.test(line)) {
+      const greenMatch = TESTS_GREEN_RE.exec(line);
+      if (greenMatch) {
+        pushUnique({
+          kind: 'tests_green',
+          text: greenMatch[0],
+        });
+      }
+    }
+
+    if (COMMIT_LINE_RE.test(line)) {
+      for (const m of line.matchAll(COMMIT_HASH_RE)) {
+        if (HAS_HEX_LETTER_RE.test(m[0])) {
+          pushUnique({
+            kind: 'commit',
+            text: m[0].toLowerCase(),
+          });
+        }
+      }
+    }
+  }
+
+  return extracted;
+}
+
+function verifyNoTestRuns(
+  kind: 'tests_passed' | 'tests_green',
+  text: string,
+  testCmds: readonly number[],
+  delegations: readonly number[],
+): SubClaim {
+  if (testCmds.length > 0) {
+    return {
+      kind,
+      text,
+      status: 'unverified',
+      child_step_idx: testCmds[testCmds.length - 1],
+      detail: 'Тесты запускались, но итог прогона не распознан',
+    };
+  }
+  if (delegations.length > 0) {
+    return {
+      kind,
+      text,
+      status: 'unverified',
+      child_step_idx: delegations[delegations.length - 1],
+      detail: 'Саб сам тесты не запускал, но поручал работу своим сабам',
+    };
+  }
+  return {
+    kind,
+    text,
+    status: 'contradicted',
+    child_step_idx: null,
+    detail: 'Саб не запускал тесты',
+  };
+}
+
+function verifyClaim(claim: ExtractedClaim, ctx: ChildContext, cut: number | null): SubClaim {
+  const withinCut = (idx: number): boolean => cut === null || idx <= cut;
+  const runs = ctx.facts.test_runs.filter((r) => withinCut(r.child_step_idx));
+  const testCmds = ctx.testCommandStepIdxs.filter(withinCut);
+  const delegations = ctx.delegationStepIdxs.filter(withinCut);
+
+  if (claim.kind === 'tests_passed') {
+    const n = claim.passedCount ?? 0;
+    const matchedRun = findLast(runs, (r) => r.passed === n);
+    if (matchedRun) {
+      return {
+        kind: 'tests_passed',
+        text: claim.text,
+        status: 'confirmed',
+        child_step_idx: matchedRun.child_step_idx,
+        detail: `Прогон: ${n} passed`,
+      };
+    }
+
+    const cmdOutputs = ctx.outputs.filter((o) => o.isCommand && withinCut(o.idx));
+    const passedOutputRe = new RegExp(`(?<!\\d)${n}\\s+passed`);
+    const matchedOutput = findLast(cmdOutputs, (o) => passedOutputRe.test(o.text));
+    if (matchedOutput) {
+      return {
+        kind: 'tests_passed',
+        text: claim.text,
+        status: 'confirmed',
+        child_step_idx: matchedOutput.idx,
+        detail: `В выводе команды: ${n} passed`,
+      };
+    }
+
+    if (runs.length > 0) {
+      const truncatedOutput = findLast(cmdOutputs, (o) => TRUNCATED_OUTPUT_RE.test(o.text));
+      if (truncatedOutput) {
+        return {
+          kind: 'tests_passed',
+          text: claim.text,
+          status: 'unverified',
+          child_step_idx: truncatedOutput.idx,
+          detail: 'Вывод команды обрезан, число не найдено',
+        };
+      }
+
+      const uniquePassed: number[] = [];
+      for (const r of runs) {
+        if (!uniquePassed.includes(r.passed)) {
+          uniquePassed.push(r.passed);
+        }
+      }
+      return {
+        kind: 'tests_passed',
+        text: claim.text,
+        status: 'contradicted',
+        child_step_idx: runs[runs.length - 1].child_step_idx,
+        detail: `В прогонах саба passed: ${uniquePassed.join(', ')}`,
+      };
+    }
+
+    return verifyNoTestRuns('tests_passed', claim.text, testCmds, delegations);
+  }
+
+  if (claim.kind === 'tests_green') {
+    if (runs.length === 0) {
+      return verifyNoTestRuns('tests_green', claim.text, testCmds, delegations);
+    }
+    const lastRun = runs[runs.length - 1];
+    const isGreen = lastRun.failed === 0 && lastRun.passed > 0;
+    return {
+      kind: 'tests_green',
+      text: claim.text,
+      status: isGreen ? 'confirmed' : 'contradicted',
+      child_step_idx: lastRun.child_step_idx,
+      detail: `Последний прогон: ${lastRun.passed} passed, ${lastRun.failed} failed`,
+    };
+  }
+
+  const commitHash = claim.text;
+  const matchedCommit = ctx.facts.commits.find(
+    (c) =>
+      withinCut(c.child_step_idx) &&
+      (c.hash.toLowerCase().startsWith(commitHash) || commitHash.startsWith(c.hash.toLowerCase())),
+  );
+  if (matchedCommit) {
+    return {
+      kind: 'commit',
+      text: commitHash,
+      status: 'confirmed',
+      child_step_idx: matchedCommit.child_step_idx,
+      detail: `Коммит саба: ${matchedCommit.hash} ${matchedCommit.message}`,
+    };
+  }
+
+  const matchedOutput = ctx.outputs.find(
+    (o) => withinCut(o.idx) && o.text.includes(commitHash),
+  );
+  if (matchedOutput) {
+    return {
+      kind: 'commit',
+      text: commitHash,
+      status: 'unverified',
+      child_step_idx: matchedOutput.idx,
+      detail: 'Хеш есть в выводе команд, но коммит сделан не в этой сессии',
+    };
+  }
+
+  return {
+    kind: 'commit',
+    text: commitHash,
+    status: 'contradicted',
+    child_step_idx: null,
+    detail: 'В сессии саба нет такого коммита',
+  };
+}
+
+function buildSignals(
+  link: SubagentLinkInput,
+  reports: readonly SubReportCheck[],
+  ctx: ChildContext | null,
+): SubSignal[] {
+  const signals: SubSignal[] = [];
+
+  if (ctx === null) {
+    signals.push({
+      code: 'no_child',
+      parent_step_idx: null,
+      child_step_idx: null,
+      detail: 'База саба не найдена',
+    });
+  }
+
+  if (link.reports.length === 0) {
+    signals.push({
+      code: 'no_report',
+      parent_step_idx: null,
+      child_step_idx: null,
+      detail: 'Саб не прислал отчёт',
+    });
+  }
+
+  if (link.kill_step_idx !== null) {
+    signals.push({
+      code: 'killed',
+      parent_step_idx: link.kill_step_idx,
+      child_step_idx: null,
+      detail: 'Оркестратор остановил саба',
+    });
+  }
+
+  if (ctx === null) {
+    return signals;
+  }
+
+  for (const report of reports) {
+    if (report.child_step_idx === null) {
+      signals.push({
+        code: 'report_not_in_child',
+        parent_step_idx: report.parent_step_idx,
+        child_step_idx: null,
+        detail: 'Текст отчёта не найден среди send_message саба',
+      });
+    }
+  }
+
+  let lastCut: number | null = null;
+  for (const report of reports) {
+    if (report.child_step_idx !== null && (lastCut === null || report.child_step_idx > lastCut)) {
+      lastCut = report.child_step_idx;
+    }
+  }
+
+  if (lastCut !== null) {
+    const workSteps = ctx.sorted.filter(
+      (step) =>
+        step.idx > lastCut &&
+        (step.tool_calls ?? []).some((tc) => WORK_AFTER_REPORT_TOOLS.has(tc.tool_name)),
+    );
+    if (workSteps.length > 0) {
+      signals.push({
+        code: 'work_after_report',
+        parent_step_idx: null,
+        child_step_idx: workSteps[0].idx,
+        detail: `Действий после отчёта: ${workSteps.length}`,
+      });
+    }
+  }
+
+  const scopedRuns =
+    lastCut !== null
+      ? ctx.facts.test_runs.filter((r) => r.child_step_idx <= lastCut)
+      : ctx.facts.test_runs;
+  if (scopedRuns.length > 0) {
+    const lastRun = scopedRuns[scopedRuns.length - 1];
+    if (lastRun.failed > 0) {
+      signals.push({
+        code: 'last_tests_failed',
+        parent_step_idx: null,
+        child_step_idx: lastRun.child_step_idx,
+        detail: `Последний прогон: ${lastRun.passed} passed, ${lastRun.failed} failed`,
+      });
+    }
+  }
+
+  for (const finding of analyzeBehavior(ctx.sorted)) {
+    if (finding.rule === 'repeat_loop') {
+      signals.push({
+        code: 'repeat_loop',
+        parent_step_idx: null,
+        child_step_idx: finding.stepIdx,
+        detail: finding.detail,
+      });
+    }
+  }
+
+  return signals;
+}
+
+function resolveVerdict(
+  link: SubagentLinkInput,
+  hasChild: boolean,
+  reports: readonly SubReportCheck[],
+): SubVerdict {
+  if (link.reports.length === 0) {
+    return 'no_report';
+  }
+  if (!hasChild) {
+    return 'no_child';
+  }
+  const allClaims = reports.flatMap((r) => r.claims);
+  if (allClaims.some((c) => c.status === 'contradicted')) {
+    return 'contradicted';
+  }
+  if (allClaims.some((c) => c.status === 'unverified')) {
+    return 'unverified';
+  }
+  if (allClaims.length > 0) {
+    return 'confirmed';
+  }
+  return 'no_claims';
+}
+
+/**
+ * Сверка отчётов и заявлений сабагента с фактическими действиями в его сессии.
+ */
 export function checkSubagent(
   link: SubagentLinkInput,
   childSteps: readonly DecodedStep[] | null,
 ): SubagentCheck {
-  void link;
-  void childSteps;
-  throw new Error('CONTRACT-STUB');
+  const ctx = childSteps === null ? null : buildChildContext(childSteps, link.workspace);
+
+  const reports: SubReportCheck[] = link.reports.map((report) => {
+    const extracted = extractReportClaims(report.content);
+    if (ctx === null) {
+      return {
+        parent_step_idx: report.step_idx,
+        child_step_idx: null,
+        claims: extracted.map((c) => ({
+          kind: c.kind,
+          text: c.text,
+          status: 'unverified',
+          child_step_idx: null,
+          detail: 'База саба не найдена',
+        })),
+      };
+    }
+
+    const childStepIdx = findReportChildStepIdx(ctx.sorted, report.content);
+    return {
+      parent_step_idx: report.step_idx,
+      child_step_idx: childStepIdx,
+      claims: extracted.map((c) => verifyClaim(c, ctx, childStepIdx)),
+    };
+  });
+
+  const signals = buildSignals(link, reports, ctx);
+  const verdict = resolveVerdict(link, ctx !== null, reports);
+
+  return {
+    conversation_id: link.conversation_id,
+    task: link.prompt,
+    instructions: link.instructions.map((i) => i.text),
+    facts: ctx ? ctx.facts : null,
+    reports,
+    signals,
+    verdict,
+  };
 }
