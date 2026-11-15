@@ -1441,3 +1441,30 @@ AssertionError: expected { jsonrpc: '2.0', id: 1, …(1) } to deeply equal { jso
 - Прогоны: baseline RUN-4992 (exit 0) · mutant RUN-4993 (exit 1) · restored RUN-4994 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 5 из 25 failed)**
 
+### RUN-4995 — step 9.9 verify
+- Время: 2026-11-15T14:06:37.556Z · длительность 0.5s
+- HEAD: `7d578ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 655a20f`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4995.log` (sha256 3212eedecf9a994e)
+
+```text
+Задача 655a20f..7d578ee · последний коммит с кодом 73b7f59
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-4956 на 950776a: exit 1, 2851 passed, 11 failed
+✔ Зелёный гейт [UNIT]: RUN-4968 на 73b7f59: 2862 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4963 на 73b7f59: exit 0
+✔ Обязательная команда «npm run build»: RUN-4964 на 73b7f59: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4969 на 73b7f59: 2862 passed, 0 failed
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 73b7f59: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 73b7f59: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 41
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
