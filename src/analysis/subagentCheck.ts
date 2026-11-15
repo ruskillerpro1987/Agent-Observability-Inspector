@@ -92,6 +92,11 @@ interface ExtractedClaim {
   passedCount?: number;
 }
 
+interface QuoteSpan {
+  start: number;
+  end: number;
+}
+
 const COMMAND_TOOL_NAMES = new Set(['run_command', 'command_status', 'manage_task']);
 const WORK_AFTER_REPORT_TOOLS = new Set([
   'run_command',
@@ -104,6 +109,7 @@ const WORK_AFTER_REPORT_TOOLS = new Set([
 
 const TEST_COMMAND_RE = /test|jest|evidence\.mjs/i;
 const FENCED_CODE_RE = /```[\s\S]*?```/g;
+const QUOTED_SEGMENT_RE = /«[^«»\n]*»|“[^“”\n]*”|"[^"\n]*"/g;
 const TESTS_PASSED_RE =
   /(?<![\p{L}\p{N}.])(\d{1,6})\s+(?:(?:tests?\s+)?passed|тест(?:ов|а|ы)?\s+(?:прошл|пройден|зелён)\p{L}*)/giu;
 const TESTS_GREEN_NEGATION_RE = /(?<![\p{L}])(?:не|нет|not|no)(?![\p{L}])|n't/iu;
@@ -198,6 +204,21 @@ function findReportChildStepIdx(sorted: readonly DecodedStep[], reportContent: s
   return matchStep ? matchStep.idx : null;
 }
 
+function findQuoteSpans(line: string): QuoteSpan[] {
+  const spans: QuoteSpan[] = [];
+  for (const m of line.matchAll(QUOTED_SEGMENT_RE)) {
+    const start = m.index ?? 0;
+    spans.push({ start, end: start + m[0].length });
+  }
+  return spans;
+}
+
+function isQuotedMatch(match: RegExpMatchArray, quotes: readonly QuoteSpan[]): boolean {
+  const start = match.index ?? 0;
+  const end = start + match[0].length;
+  return quotes.some((q) => start > q.start && end < q.end);
+}
+
 function extractReportClaims(content: string): ExtractedClaim[] {
   const cleaned = content.replace(FENCED_CODE_RE, '');
   const lines = cleaned
@@ -217,14 +238,23 @@ function extractReportClaims(content: string): ExtractedClaim[] {
   };
 
   for (const line of lines) {
+    const quotes = findQuoteSpans(line);
+    const hasNegationOutsideQuotes = TESTS_GREEN_NEGATION_RE.test(
+      line.replace(QUOTED_SEGMENT_RE, ' '),
+    );
+    const isQuotedClaim = (m: RegExpMatchArray): boolean =>
+      hasNegationOutsideQuotes && isQuotedMatch(m, quotes);
+
     let matchedTestsPassed = false;
     for (const m of line.matchAll(TESTS_PASSED_RE)) {
       matchedTestsPassed = true;
-      pushUnique({
-        kind: 'tests_passed',
-        text: m[0],
-        passedCount: Number(m[1]),
-      });
+      if (!isQuotedClaim(m)) {
+        pushUnique({
+          kind: 'tests_passed',
+          text: m[0],
+          passedCount: Number(m[1]),
+        });
+      }
     }
 
     if (!matchedTestsPassed && !TESTS_GREEN_NEGATION_RE.test(line)) {
@@ -239,7 +269,7 @@ function extractReportClaims(content: string): ExtractedClaim[] {
 
     if (COMMIT_LINE_RE.test(line)) {
       for (const m of line.matchAll(COMMIT_HASH_RE)) {
-        if (HAS_HEX_LETTER_RE.test(m[0])) {
+        if (HAS_HEX_LETTER_RE.test(m[0]) && !isQuotedClaim(m)) {
           pushUnique({
             kind: 'commit',
             text: m[0].toLowerCase(),

@@ -693,7 +693,7 @@ fn decode_tool_result_text(
     if let Some(text) = extract_field_31_2(top, step_idx)? {
         return Ok(text);
     }
-    if step_status == 6 {
+    if matches!(step_status, 1 | 2 | 6) {
         return Ok(String::new());
     }
     Err(StepDecoderError::MissingToolResultText {
