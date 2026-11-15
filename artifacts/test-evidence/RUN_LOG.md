@@ -1494,3 +1494,31 @@ test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 - Прогоны: baseline RUN-4712 (exit 0) · mutant RUN-4713 (exit 101) · restored RUN-4714 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 4 из 22 failed)**
 
+### RUN-4715 — step 9.2 verify
+- Время: 2026-11-15T05:11:00.475Z · длительность 0.7s
+- HEAD: `5c8bafe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 8d87b10`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4715.log` (sha256 1fca236332d62e77)
+
+```text
+Задача 8d87b10..5c8bafe · последний коммит с кодом 7f1921f
+✔ Роли (check_roles): ROLES OK, 5 коммитов
+✔ Красный гейт [RUST]: RUN-4682 на ccdd592: exit 101, 327 passed, 22 failed
+✔ Зелёный гейт [RUST]: RUN-4688 на 7f1921f: 349 passed, 0 failed
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-4686 на 7f1921f: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-4687 на 7f1921f: exit 0
+✔ Capture [RUST_RESULTS.md]: RUN-4690 на 7f1921f: 349 passed, 0 failed
+✔ Мутации [src-tauri/src/engine/subagent_links.rs]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 7f1921f: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 7f1921f: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 33
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор UNIT не применим: файлы src/**, tests/**, scripts/aoi_audit.mjs, scripts/repo_reader.mjs, scripts/repo_reader.d.mts, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts в задаче не менялись
+~ обязательная команда «npm run typecheck» не применима: файлы src/**, tests/**, scripts/aoi_audit.mjs, scripts/repo_reader.mjs, scripts/repo_reader.d.mts, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts в задаче не менялись
+~ обязательная команда «npm run build» не применима: файлы src/**, tests/**, scripts/aoi_audit.mjs, scripts/repo_reader.mjs, scripts/repo_reader.d.mts, package.json, package-lock.json, tsconfig.json, vite.config.ts, vitest.config.ts в задаче не менялись
+~ мутации для src-tauri/src/engine/mod.rs не требуются по трейлеру Mutation-Exempt: только объявление модуля — аудитор проверяет обоснование
+TASK DONE
+```
+
