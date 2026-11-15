@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.noactions.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 22ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  21:50:14
+   Duration  794ms (transform 238ms, setup 0ms, collect 304ms, tests 22ms, environment 0ms, prepare 137ms)
+
