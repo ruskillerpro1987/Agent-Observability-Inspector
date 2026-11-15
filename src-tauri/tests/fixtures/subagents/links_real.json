@@ -1,0 +1,265 @@
+{
+ "_comment": "SYNTHETIC-FIXTURE не применяется: настоящие шаги сессий, оставлены только шаги с вызовами/результатами invoke_subagent, send_message, manage_subagents (thoughts и final_response обнулены) и сообщения вида AgentMessage. expect — эталон верификатора. Спецификация: docs/tasks/step_9.2_tz.md п.6.",
+ "cases": [
+  {
+   "name": "dc0d1073_no_parent",
+   "source_session": "dc0d1073-66e6-4c76-913f-a775138ba9ee",
+   "own_parent": null,
+   "steps": [
+    {
+     "idx": 15,
+     "step_type": "ModelTurn",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [
+      {
+       "call_id": "call_1745938227793168562",
+       "tool_name": "invoke_subagent",
+       "arguments": {
+        "Prompt": "Ответь одной строкой: AOI-NONCE-7F3K9",
+        "Role": "Nonce Responder",
+        "TypeName": "research"
+       }
+      },
+      {
+       "call_id": "call_1745938227793170005",
+       "tool_name": "run_command",
+       "arguments": {
+        "CommandLine": "1..8 | ForEach-Object {\n  $ts = (Get-Date).ToString(\"HH:mm:ss.fff\")\n  $files = Get-ChildItem -Path \"C:\\Users\\Admin\\.gemini\\antigravity\\conversations\" | Where-Object { $_.LastWriteTime -gt (Get-Date).AddMinutes(-2) } | Select-Object Name, Length, @{N='Creation';E={$_.CreationTime.ToString(\"HH:mm:ss.fff\")}}, @{N='LastWrite';E={$_.LastWriteTime.ToString(\"HH:mm:ss.fff\")}}\n  Write-Output \"=== Snapshot $_ at $ts ===\"\n  $files | Format-Table -AutoSize | Out-String | Write-Output\n  Start-Sleep -Milliseconds 500\n}",
+        "WaitMsBeforeAsync": 8000,
+        "toolSummary": "Observe conversation db file creation and growth"
+       }
+      }
+     ],
+     "tool_result": null
+    },
+    {
+     "idx": 16,
+     "step_type": "ToolResult",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [],
+     "tool_result": {
+      "call_id": "call_1745938227793168562",
+      "tool_name": "invoke_subagent",
+      "status": 3,
+      "text": "Created At: 2026-11-14T21:45:04+01:00\nCompleted At: 2026-11-14T21:45:07+01:00\nCreated the following subagent:\n{\n  \"conversationId\": \"f432d122-cb86-4b70-95c4-604196f01020\",\n  \"logAbsoluteUri\": \"file:///C:/Users/Admin/.gemini/antigravity/brain/f432d122-cb86-4b70-95c4-604196f01020/.system_generated/logs/transcript.jsonl\",\n  \"workspaceUris\": [\n    \"file:///f%3A/AI/Antigravity\"\n  ]\n}\nThe subagent will send you a message when it has completed its task or requires guidance. There is no need to poll for its response.",
+      "exit_code": null,
+      "file_range": null
+     }
+    },
+    {
+     "idx": 18,
+     "step_type": "ModelTurn",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [
+      {
+       "call_id": "call_4651614897822207513",
+       "tool_name": "manage_subagents",
+       "arguments": {
+        "Action": "list"
+       }
+      },
+      {
+       "call_id": "call_4651614897822207946",
+       "tool_name": "run_command",
+       "arguments": {
+        "CommandLine": "$tmp = Join-Path $env:TEMP \"aoi_research_dc0d1073\\snap1\"\nNew-Item -ItemType Directory -Force -Path $tmp | Out-Null\nCopy-Item \"C:\\Users\\Admin\\.gemini\\antigravity\\conversations\\dc0d1073-66e6-4c76-913f-a775138ba9ee.db*\" $tmp -Force\nCopy-Item \"C:\\Users\\Admin\\.gemini\\antigravity\\conversations\\f432d122-cb86-4b70-95c4-604196f01020.db*\" $tmp -Force\nGet-ChildItem $tmp | Select-Object Name, Length, LastWriteTime | Format-Table -AutoSize",
+        "WaitMsBeforeAsync": 5000,
+        "toolSummary": "Copy db files to temp snap1 directory"
+       }
+      }
+     ],
+     "tool_result": null
+    },
+    {
+     "idx": 19,
+     "step_type": "ToolResult",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [],
+     "tool_result": {
+      "call_id": "call_4651614897822207513",
+      "tool_name": "manage_subagents",
+      "status": 3,
+      "text": "Created At: 2026-11-14T21:45:37+01:00\nCompleted At: 2026-11-14T21:45:40+01:00\nYou have 1 active subagent(s):\n[{\"role\":\"Nonce Responder\",\"type\":\"research\",\"conversationId\":\"f432d122-cb86-4b70-95c4-604196f01020\",\"transcript\":\"file:///C:/Users/Admin/.gemini/antigravity/brain/f432d122-cb86-4b70-95c4-604196f01020/.system_generated/logs/transcript.jsonl\",\"state\":\"idle\",\"lastStepTime\":\"2026-11-14T20:45:18Z\"}]",
+      "exit_code": null,
+      "file_range": null
+     }
+    }
+   ],
+   "messages": [
+    {
+     "step_idx": 21,
+     "kind": "AgentMessage",
+     "sender": "f432d122-cb86-4b70-95c4-604196f01020",
+     "recipient": "dc0d1073-66e6-4c76-913f-a775138ba9ee",
+     "title": "Message from Nonce Responder (research)",
+     "content": "AOI-NONCE-7F3K9",
+     "task": null
+    }
+   ],
+   "expect": {
+    "subagents": [
+     {
+      "conversation_id": "f432d122-cb86-4b70-95c4-604196f01020",
+      "call_step_idx": 15,
+      "result_step_idx": 16,
+      "call_id": "call_1745938227793168562",
+      "batch_index": 0,
+      "prompt": "Ответь одной строкой: AOI-NONCE-7F3K9",
+      "role": "Nonce Responder",
+      "type_name": "research",
+      "model_requested": null,
+      "workspace": null,
+      "instructions": [],
+      "reports": [
+       {
+        "step_idx": 21,
+        "title": "Message from Nonce Responder (research)",
+        "content": "AOI-NONCE-7F3K9"
+       }
+      ],
+      "kill_step_idx": null,
+      "child": null
+     }
+    ],
+    "problems": [],
+    "unlinked_reports": []
+   }
+  },
+  {
+   "name": "f432d122_own_parent",
+   "source_session": "f432d122-cb86-4b70-95c4-604196f01020",
+   "own_parent": "dc0d1073-66e6-4c76-913f-a775138ba9ee",
+   "steps": [
+    {
+     "idx": 1,
+     "step_type": "ModelTurn",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [
+      {
+       "call_id": "call_7418165880210396994",
+       "tool_name": "send_message",
+       "arguments": {
+        "Message": "AOI-NONCE-7F3K9",
+        "Recipient": "dc0d1073-66e6-4c76-913f-a775138ba9ee"
+       }
+      }
+     ],
+     "tool_result": null
+    },
+    {
+     "idx": 2,
+     "step_type": "ToolResult",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [],
+     "tool_result": {
+      "call_id": "call_7418165880210396994",
+      "tool_name": "send_message",
+      "status": 3,
+      "text": "Created At: 2026-11-14T21:45:16+01:00\nCompleted At: 2026-11-14T21:45:18+01:00\nMessage sent to \"dc0d1073-66e6-4c76-913f-a775138ba9ee\".",
+      "exit_code": null,
+      "file_range": null
+     }
+    }
+   ],
+   "messages": [
+    {
+     "step_idx": 0,
+     "kind": "AgentMessage",
+     "sender": "dc0d1073-66e6-4c76-913f-a775138ba9ee",
+     "recipient": "f432d122-cb86-4b70-95c4-604196f01020",
+     "title": "Message from Parent Agent",
+     "content": "Ответь одной строкой: AOI-NONCE-7F3K9",
+     "task": null
+    }
+   ],
+   "expect": {
+    "subagents": [],
+    "problems": [],
+    "unlinked_reports": []
+   }
+  },
+  {
+   "name": "f432d122_no_parent",
+   "source_session": "f432d122-cb86-4b70-95c4-604196f01020",
+   "own_parent": null,
+   "steps": [
+    {
+     "idx": 1,
+     "step_type": "ModelTurn",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [
+      {
+       "call_id": "call_7418165880210396994",
+       "tool_name": "send_message",
+       "arguments": {
+        "Message": "AOI-NONCE-7F3K9",
+        "Recipient": "dc0d1073-66e6-4c76-913f-a775138ba9ee"
+       }
+      }
+     ],
+     "tool_result": null
+    },
+    {
+     "idx": 2,
+     "step_type": "ToolResult",
+     "status": 3,
+     "user_prompt": null,
+     "thoughts": null,
+     "final_response": null,
+     "tool_calls": [],
+     "tool_result": {
+      "call_id": "call_7418165880210396994",
+      "tool_name": "send_message",
+      "status": 3,
+      "text": "Created At: 2026-11-14T21:45:16+01:00\nCompleted At: 2026-11-14T21:45:18+01:00\nMessage sent to \"dc0d1073-66e6-4c76-913f-a775138ba9ee\".",
+      "exit_code": null,
+      "file_range": null
+     }
+    }
+   ],
+   "messages": [
+    {
+     "step_idx": 0,
+     "kind": "AgentMessage",
+     "sender": "dc0d1073-66e6-4c76-913f-a775138ba9ee",
+     "recipient": "f432d122-cb86-4b70-95c4-604196f01020",
+     "title": "Message from Parent Agent",
+     "content": "Ответь одной строкой: AOI-NONCE-7F3K9",
+     "task": null
+    }
+   ],
+   "expect": {
+    "subagents": [],
+    "problems": [],
+    "unlinked_reports": [
+     {
+      "step_idx": 0,
+      "sender": "dc0d1073-66e6-4c76-913f-a775138ba9ee",
+      "title": "Message from Parent Agent"
+     }
+    ]
+   }
+  }
+ ]
+}

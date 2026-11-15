@@ -554,6 +554,7 @@ fn details_json_shape_has_exact_keys() {
             "parent_missing",
             "step_count",
             "steps",
+            "subagents",
             // Шаг 5.2-A (верификатор): добавлено поле telemetry.
             "telemetry",
             "trajectory"

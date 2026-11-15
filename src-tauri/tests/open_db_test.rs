@@ -178,6 +178,7 @@ fn o3_result_equals_discovery_based_details_except_parent_fields() {
         assert_eq!(direct.step_count, via_roots.step_count);
         assert_eq!(direct.steps, via_roots.steps);
         assert_eq!(direct.extras, via_roots.extras);
+        assert_eq!(direct.subagents, via_roots.subagents);
     }
 }
 
@@ -221,6 +222,7 @@ fn o6_json_shape_has_exact_keys_and_roundtrips() {
             "parent_missing",
             "step_count",
             "steps",
+            "subagents",
             // Шаг 5.2-A (верификатор): добавлено поле telemetry.
             "telemetry",
             "trajectory"
