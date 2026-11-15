@@ -129,10 +129,11 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
     const summary = res.payload.summary as {
       total: number;
       by_verdict: Record<string, number>;
+      with_signals: number;
       by_signal: Record<string, number>;
       errors: number;
     };
-    expect(Object.keys(summary)).toEqual(['total', 'by_verdict', 'by_signal', 'errors']);
+    expect(Object.keys(summary)).toEqual(['total', 'by_verdict', 'with_signals', 'by_signal', 'errors']);
     expect(Object.keys(summary.by_signal)).toEqual([
       'no_child',
       'no_report',
@@ -153,6 +154,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         no_report: 0,
         no_child: 0,
       },
+      with_signals: 0,
       by_signal: {
         no_child: 0,
         no_report: 0,
@@ -222,6 +224,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         no_report: 0,
         no_child: 0,
       },
+      with_signals: 1,
       by_signal: {
         no_child: 0,
         no_report: 0,
@@ -336,6 +339,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         no_report: 0,
         no_child: 0,
       },
+      with_signals: 1,
       by_signal: {
         no_child: 0,
         no_report: 0,
@@ -430,6 +434,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
     const summary = res.payload.summary as {
       total: number;
       by_verdict: Record<string, number>;
+      with_signals: number;
       by_signal: Record<string, number>;
       errors: number;
     };
@@ -453,6 +458,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         no_report: 1,
         no_child: 0,
       },
+      with_signals: 3,
       by_signal: expectedBySignal,
       errors: 0,
     });
@@ -492,6 +498,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         no_report: 1,
         no_child: 0,
       },
+      with_signals: 1,
       by_signal: {
         no_child: 1,
         no_report: 1,

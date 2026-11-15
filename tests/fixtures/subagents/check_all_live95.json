@@ -1,5 +1,5 @@
 {
- "note": "Сессии живой приёмки 9.5 (повтор c8463206): вывод aoi_dump по копиям баз; у оркестратора steps заменены на [] (для check_all_subagents нужны только subagents и parent_cascade_id). expect — ответ check_all_subagents при dir = \"C:/fixture/conversations\" без max_chars. Шаг 9.10: в summary добавлен by_signal (пересчёт верификатором по эталону).",
+ "note": "Сессии живой приёмки 9.5 (повтор c8463206): вывод aoi_dump по копиям баз; у оркестратора steps заменены на [] (для check_all_subagents нужны только subagents и parent_cascade_id). expect — ответ check_all_subagents при dir = \"C:/fixture/conversations\" без max_chars. Шаг 9.10: в summary добавлен by_signal (пересчёт верификатором по эталону). Шаг 9.11: в summary добавлен with_signals (пересчёт верификатором по эталону).",
  "parent_session": "c8463206-735d-471c-856b-2efb8a32938d",
  "dir": "C:/fixture/conversations",
  "sessions": {
@@ -1954,6 +1954,7 @@
     "no_report": 0,
     "no_child": 0
    },
+   "with_signals": 2,
    "by_signal": {
     "no_child": 0,
     "no_report": 0,

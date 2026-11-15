@@ -237,6 +237,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         no_report: 1,
         no_child: 1,
       },
+      with_signals: 2,
       by_signal: {
         no_child: 2,
         no_report: 1,
@@ -329,6 +330,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         no_report: 0,
         no_child: 0,
       },
+      with_signals: 0,
       by_signal: {
         no_child: 0,
         no_report: 0,
@@ -376,6 +378,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
             no_report: 0,
             no_child: 0,
           },
+          with_signals: 0,
           by_signal: {
             no_child: 0,
             no_report: 0,
