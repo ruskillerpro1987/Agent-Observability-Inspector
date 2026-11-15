@@ -1,0 +1,38 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.commands.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.commands.test.ts [ src/analysis/subagentCheck.commands.test.ts ]
+Error: Transform failed with 1 error:
+F:/AI/Antigravity/src/analysis/subagentCheck.ts:143:42: ERROR: Unterminated string literal
+  Plugin: vite:esbuild
+  File: F:/AI/Antigravity/src/analysis/subagentCheck.ts:143:42
+  
+  Unterminated string literal
+  141|  
+  142|  function formatCommandStart(commandLine: string): string {
+  143|    const codePoints = commandLine.split(");
+     |                                            ^
+  144|    if (codePoints.length <= COMMAND_PREVIEW_LIMIT) {
+  145|      return commandLine;
+  
+ ❯ failureErrorWithLog node_modules/esbuild/lib/main.js:1467:15
+ ❯ node_modules/esbuild/lib/main.js:736:50
+ ❯ responseCallbacks.<computed> node_modules/esbuild/lib/main.js:603:9
+ ❯ handleIncomingPacket node_modules/esbuild/lib/main.js:658:12
+ ❯ Socket.readFromStdout node_modules/esbuild/lib/main.js:581:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  13:46:14
+   Duration  364ms (transform 39ms, setup 0ms, collect 0ms, tests 0ms, environment 0ms, prepare 88ms)
+
