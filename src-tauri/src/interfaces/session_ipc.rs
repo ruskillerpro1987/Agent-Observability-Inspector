@@ -10,7 +10,9 @@ use crate::engine::discovery::{
 };
 use crate::engine::extras_decoder::{decode_extras, SessionExtras};
 use crate::engine::step_decoder::decode_steps;
-use crate::engine::subagent_links::SubagentLinks;
+use crate::engine::subagent_links::{
+    link_subagents, missing_child_summary, summarize_child_db, SubagentLinks,
+};
 use crate::engine::summaries::{
     read_conversation_summaries, ConversationInfo, SUMMARIES_FILE_NAME,
 };
@@ -245,11 +247,22 @@ pub fn load_session_details_from_roots(
         ));
     }
 
+    let identity =
+        read_session_identity(db_path).map_err(|e| IpcError::new("identity", e.to_string()))?;
+
     let steps =
         decode_steps(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
     let telemetry = build_session_telemetry(&raw.gen_metadata, &raw.executor_metadata);
     let extras =
         decode_extras(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
+    let mut subagents = link_subagents(
+        &steps,
+        &extras.messages,
+        identity.parent_cascade_id.as_deref(),
+    );
+    populate_child_summaries(&mut subagents, |id| {
+        graph.sessions.get(id).and_then(|s| s.db_path.clone())
+    });
 
     Ok(SessionDetailsDto {
         cascade_id: session_id.to_string(),
@@ -260,8 +273,21 @@ pub fn load_session_details_from_roots(
         steps,
         telemetry,
         extras,
-        subagents: SubagentLinks::default(), // CONTRACT-STUB
+        subagents,
     })
+}
+
+fn populate_child_summaries(
+    subagents: &mut SubagentLinks,
+    resolve_db: impl Fn(&str) -> Option<PathBuf>,
+) {
+    for link in &mut subagents.subagents {
+        let summary = match resolve_db(&link.conversation_id) {
+            Some(child_db) => summarize_child_db(&child_db),
+            None => missing_child_summary(),
+        };
+        link.child = Some(summary);
+    }
 }
 
 pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcError> {
@@ -293,6 +319,16 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
     let telemetry = build_session_telemetry(&raw.gen_metadata, &raw.executor_metadata);
     let extras =
         decode_extras(&raw.steps).map_err(|e| IpcError::new("step_decode", e.to_string()))?;
+    let mut subagents = link_subagents(
+        &steps,
+        &extras.messages,
+        identity.parent_cascade_id.as_deref(),
+    );
+    let parent_dir = p.parent();
+    populate_child_summaries(&mut subagents, |id| {
+        let candidate = parent_dir?.join(format!("{id}.db"));
+        candidate.is_file().then_some(candidate)
+    });
 
     Ok(SessionDetailsDto {
         cascade_id: raw.trajectory_meta.cascade_id.clone(),
@@ -303,7 +339,7 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
         steps,
         telemetry,
         extras,
-        subagents: SubagentLinks::default(), // CONTRACT-STUB
+        subagents,
     })
 }
 
