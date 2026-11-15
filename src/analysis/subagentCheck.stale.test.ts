@@ -105,7 +105,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 30,
         child_step_idx: 4,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 2',
+        detail: `После последнего прогона тестов (шаг 2) изменено файлов: 2 — ${WORKSPACE}/src/a.ts, ${WORKSPACE}/src/b.json`,
       },
     ]);
   });
@@ -139,7 +139,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 21,
         child_step_idx: 3,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 2',
+        detail: `После последнего прогона тестов (шаг 2) изменено файлов: 2 — ${WORKSPACE}/src/readme.md.ts, ${WORKSPACE}/Makefile`,
       },
     ]);
   });
@@ -172,7 +172,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 15,
         child_step_idx: 6,
-        detail: 'После последнего прогона тестов (шаг 5) изменено файлов: 1',
+        detail: `После последнего прогона тестов (шаг 5) изменено файлов: 1 — ${WORKSPACE}/src/b.ts`,
       },
     ]);
   });
@@ -209,7 +209,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 20,
         child_step_idx: 3,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 1',
+        detail: `После последнего прогона тестов (шаг 2) изменено файлов: 1 — ${WORKSPACE}/src/mid.ts`,
       },
     ]);
   });
@@ -232,7 +232,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 25,
         child_step_idx: 4,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 1',
+        detail: `После последнего прогона тестов (шаг 2) изменено файлов: 1 — ${WORKSPACE}/src/mid.ts`,
       },
     ]);
   });
@@ -282,7 +282,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 12,
         child_step_idx: 6,
-        detail: 'После последнего прогона тестов (шаг 5) изменено файлов: 3',
+        detail: `После последнего прогона тестов (шаг 5) изменено файлов: 3 — ${WORKSPACE}/src/first.ts, ${WORKSPACE}/src/second.ts, ${WORKSPACE}/src/third.ts`,
       },
     ]);
   });
@@ -304,7 +304,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 15,
         child_step_idx: 3,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 1',
+        detail: `После последнего прогона тестов (шаг 2) изменено файлов: 1 — ${WORKSPACE}/src/fix.ts`,
       },
     ]);
 
@@ -337,7 +337,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 22,
         child_step_idx: 3,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 1',
+        detail: `После последнего прогона тестов (шаг 2) изменено файлов: 1 — ${WORKSPACE}/src/app.ts`,
       },
     ]);
   });
@@ -368,7 +368,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
         code: 'tests_stale',
         parent_step_idx: 18,
         child_step_idx: 3,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 2',
+        detail: `После последнего прогона тестов (шаг 2) изменено файлов: 2 — ${WORKSPACE}/src/a.ts, ${WORKSPACE}/src/b.ts`,
       },
     ]);
     expect(link).toEqual(linkBefore);

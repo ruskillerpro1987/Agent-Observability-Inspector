@@ -144,7 +144,7 @@ describe('mcpSubagents: сигнал tests_stale в checkSubagentTool и check_a
         code: 'tests_stale',
         parent_step_idx: 20,
         child_step_idx: 3,
-        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 1',
+        detail: 'После последнего прогона тестов (шаг 2) изменено файлов: 1 — f:/repo/src/index.ts',
       },
     ];
 

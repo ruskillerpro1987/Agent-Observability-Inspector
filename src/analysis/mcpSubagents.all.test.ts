@@ -237,6 +237,16 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         no_report: 1,
         no_child: 1,
       },
+      by_signal: {
+        no_child: 2,
+        no_report: 1,
+        killed: 0,
+        report_not_in_child: 0,
+        work_after_report: 0,
+        last_tests_failed: 0,
+        tests_stale: 0,
+        repeat_loop: 0,
+      },
       errors: 0,
     });
     const subs = res.payload.subagents as Array<{
@@ -319,6 +329,16 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         no_report: 0,
         no_child: 0,
       },
+      by_signal: {
+        no_child: 0,
+        no_report: 0,
+        killed: 0,
+        report_not_in_child: 0,
+        work_after_report: 0,
+        last_tests_failed: 0,
+        tests_stale: 0,
+        repeat_loop: 0,
+      },
       errors: 3,
     });
 
@@ -355,6 +375,16 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
             no_claims: 0,
             no_report: 0,
             no_child: 0,
+          },
+          by_signal: {
+            no_child: 0,
+            no_report: 0,
+            killed: 0,
+            report_not_in_child: 0,
+            work_after_report: 0,
+            last_tests_failed: 0,
+            tests_stale: 0,
+            repeat_loop: 0,
           },
           errors: 0,
         },

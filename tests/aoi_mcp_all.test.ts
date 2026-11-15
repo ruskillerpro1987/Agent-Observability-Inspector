@@ -116,6 +116,7 @@ describe('сквозной запуск check_all_subagents через scripts/a
         summary: {
           total: number;
           by_verdict: Record<string, number>;
+          by_signal: Record<string, number>;
           errors: number;
         };
         subagents: unknown[];
@@ -133,6 +134,16 @@ describe('сквозной запуск check_all_subagents через scripts/a
             no_claims: 0,
             no_report: 0,
             no_child: 0,
+          },
+          by_signal: {
+            no_child: 0,
+            no_report: 0,
+            killed: 0,
+            report_not_in_child: 0,
+            work_after_report: 0,
+            last_tests_failed: 0,
+            tests_stale: 0,
+            repeat_loop: 0,
           },
           errors: 0,
         },
