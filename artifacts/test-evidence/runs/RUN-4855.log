@@ -1,0 +1,19 @@
+Задача a1ebb11..d5e6fea · последний коммит с кодом a57ca9e
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-4814 на d332f41: exit 1, 2804 passed, 7 failed
+✔ Красный гейт [RUST]: RUN-4813 на d332f41: exit 101, 350 passed, 5 failed
+✔ Зелёный гейт [UNIT]: RUN-4828 на a57ca9e: 2811 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-4827 на a57ca9e: 355 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4823 на a57ca9e: exit 0
+✔ Обязательная команда «npm run build»: RUN-4824 на a57ca9e: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-4825 на a57ca9e: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-4826 на a57ca9e: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4853 на a57ca9e: 2811 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-4854 на a57ca9e: 355 passed, 0 failed
+✔ Мутации [src-tauri/src/engine/step_decoder.rs]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на a57ca9e: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на a57ca9e: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 49
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK DONE
