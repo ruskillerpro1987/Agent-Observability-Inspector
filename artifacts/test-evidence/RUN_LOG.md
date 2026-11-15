@@ -1464,3 +1464,31 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-4756 — step 9.3 verify
+- Время: 2026-11-15T06:46:03.121Z · длительность 0.7s
+- HEAD: `72e9ca0` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base c513812`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4756.log` (sha256 a7c14ac46f227073)
+
+```text
+Задача c513812..72e9ca0 · последний коммит с кодом ff1716e
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-4721 на ef1368f: exit 1, 2661 passed, 82 failed
+✘ Красный гейт [RUST]: на ef1368f нет годного красного прогона: RUN-4722: зелёный
+✔ Зелёный гейт [UNIT]: RUN-4732 на ff1716e: 2743 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-4730 на ff1716e: 350 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4726 на ff1716e: exit 0
+✔ Обязательная команда «npm run build»: RUN-4727 на ff1716e: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-4728 на ff1716e: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-4729 на ff1716e: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4754 на ff1716e: 2743 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-4755 на ff1716e: 350 passed, 0 failed
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на ff1716e: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 40
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK NOT DONE (1)
+```
+
