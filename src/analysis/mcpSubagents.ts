@@ -44,6 +44,13 @@ const DEFAULT_STEPS_WINDOW = 19;
 const MAX_STEPS_RANGE = 50;
 const ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
 
+const ATTENTION_VERDICTS: ReadonlySet<SubVerdict> = new Set([
+  'contradicted',
+  'unverified',
+  'no_report',
+  'no_child',
+]);
+
 const BASE_ALLOWED_KEYS = new Set(['id', 'dir', 'max_chars']);
 const STEPS_ALLOWED_KEYS = new Set(['id', 'dir', 'max_chars', 'from', 'to']);
 
@@ -420,6 +427,7 @@ export async function checkAllSubagentsTool(
     tests_stale: 0,
     repeat_loop: 0,
   };
+  let needsAttention = 0;
   let withSignals = 0;
   let errors = 0;
   const subagents: Array<{
@@ -438,6 +446,7 @@ export async function checkAllSubagentsTool(
 
     if (childLoaded.status === 'error') {
       errors += 1;
+      needsAttention += 1;
       subagents.push({
         subagent,
         check: null,
@@ -452,6 +461,9 @@ export async function checkAllSubagentsTool(
     byVerdict[check.verdict] += 1;
     if (check.signals.length > 0) {
       withSignals += 1;
+    }
+    if (ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0) {
+      needsAttention += 1;
     }
     const seenSignals = new Set<SubSignalCode>();
     for (const signal of check.signals) {
@@ -471,6 +483,7 @@ export async function checkAllSubagentsTool(
     session_id: id,
     summary: {
       total: subagents.length,
+      needs_attention: needsAttention,
       by_verdict: byVerdict,
       with_signals: withSignals,
       by_signal: bySignal,
