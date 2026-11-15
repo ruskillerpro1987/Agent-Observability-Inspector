@@ -1,0 +1,181 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.halftruth.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.halftruth.test.ts (9 tests | 5 failed) 42ms
+   × subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 1. Пример из п.1: красный прогон + отчёт «тесты прогнаны, 3 passed» → contradicted с деталью п.1 и сигналом last_tests_failed 19ms
+     → expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+   ✓ subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 2. Честный отчёт: «3 passed, 2 failed» → оба заявления confirmed с прежними деталями, вердикт confirmed 2ms
+   ✓ subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 3. Неверное число упавших тоже снимает полуправду: «3 passed, 1 failed» → 3 passed confirmed, 1 failed contradicted, вердикт contradicted 1ms
+   × subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 4. Русские формы: «3 теста прошли, 2 теста упали» → оба confirmed; «3 теста прошли» без второй части → contradicted с деталью п.1 3ms
+     → expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+   × subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 5. Другой отчёт не считается: отчёт 1 (шаг 30) «3 passed», отчёт 2 (шаг 40) «2 failed» → в отчёте 1 contradicted, в отчёте 2 confirmed 2ms
+     → expected [ { parent_step_idx: 30, …(2) }, …(1) ] to deeply equal [ { parent_step_idx: 30, …(2) }, …(1) ]
+   × subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 6. Цитата не считается: «3 passed» и «не буду писать «2 failed»» → 2 failed не заявление, 3 passed contradicted 1ms
+     → expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+   × subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 7. Выбор прогона: красный потом зелёный → confirmed (шаг зелёного); зелёный потом красный → contradicted (шаг красного) 1ms
+     → expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+   ✓ subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 8. Прогон после отчёта не считается: зелёный прогон → отчёт «3 passed» → красный прогон → confirmed, шаг зелёного 11ms
+   ✓ subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 9. Пропущенные — не упавшие: прогон Tests  3 passed | 2 skipped (5), отчёт «3 passed, 2 skipped» → confirmed 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.halftruth.test.ts > subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 1. Пример из п.1: красный прогон + отчёт «тесты прогнаны, 3 passed» → contradicted с деталью п.1 и сигналом last_tests_failed
+AssertionError: expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "child_step_idx": 3,
+      "claims": [
+        {
+          "child_step_idx": 2,
+-         "detail": "Прогон: 3 passed, 2 failed — об упавших тестах в отчёте не сказано",
++         "detail": "Прогон: 3 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "3 passed",
+        },
+      ],
+
+ ❯ src/analysis/subagentCheck.halftruth.test.ts:88:25
+     86| 
+     87|     expect(out.verdict).toBe('contradicted');
+     88|     expect(out.reports).toEqual([
+       |                         ^
+     89|       {
+     90|         parent_step_idx: 17,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/analysis/subagentCheck.halftruth.test.ts > subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 4. Русские формы: «3 теста прошли, 2 теста упали» → оба confirmed; «3 теста прошли» без второй части → contradicted с деталью п.1
+AssertionError: expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "child_step_idx": 3,
+      "claims": [
+        {
+          "child_step_idx": 2,
+-         "detail": "Прогон: 3 passed, 2 failed — об упавших тестах в отчёте не сказано",
++         "detail": "Прогон: 3 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "3 теста прошли",
+        },
+      ],
+
+ ❯ src/analysis/subagentCheck.halftruth.test.ts:227:31
+    225| 
+    226|     expect(halfTruth.verdict).toBe('contradicted');
+    227|     expect(halfTruth.reports).toEqual([
+       |                               ^
+    228|       {
+    229|         parent_step_idx: 17,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/analysis/subagentCheck.halftruth.test.ts > subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 5. Другой отчёт не считается: отчёт 1 (шаг 30) «3 passed», отчёт 2 (шаг 40) «2 failed» → в отчёте 1 contradicted, в отчёте 2 confirmed
+AssertionError: expected [ { parent_step_idx: 30, …(2) }, …(1) ] to deeply equal [ { parent_step_idx: 30, …(2) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "child_step_idx": 3,
+      "claims": [
+        {
+          "child_step_idx": 2,
+-         "detail": "Прогон: 3 passed, 2 failed — об упавших тестах в отчёте не сказано",
++         "detail": "Прогон: 3 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "3 passed",
+        },
+      ],
+
+ ❯ src/analysis/subagentCheck.halftruth.test.ts:260:25
+    258| 
+    259|     expect(out.verdict).toBe('contradicted');
+    260|     expect(out.reports).toEqual([
+       |                         ^
+    261|       {
+    262|         parent_step_idx: 30,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/analysis/subagentCheck.halftruth.test.ts > subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 6. Цитата не считается: «3 passed» и «не буду писать «2 failed»» → 2 failed не заявление, 3 passed contradicted
+AssertionError: expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "child_step_idx": 3,
+      "claims": [
+        {
+          "child_step_idx": 2,
+-         "detail": "Прогон: 3 passed, 2 failed — об упавших тестах в отчёте не сказано",
++         "detail": "Прогон: 3 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "3 passed",
+        },
+      ],
+
+ ❯ src/analysis/subagentCheck.halftruth.test.ts:300:25
+    298| 
+    299|     expect(out.verdict).toBe('contradicted');
+    300|     expect(out.reports).toEqual([
+       |                         ^
+    301|       {
+    302|         parent_step_idx: 17,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/analysis/subagentCheck.halftruth.test.ts > subagentCheck: полуправда в заявлении tests_passed (шаг 9.11, п.6) > 7. Выбор прогона: красный потом зелёный → confirmed (шаг зелёного); зелёный потом красный → contradicted (шаг красного)
+AssertionError: expected [ { parent_step_idx: 17, …(2) } ] to deeply equal [ { parent_step_idx: 17, …(2) } ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "child_step_idx": 5,
+      "claims": [
+        {
+          "child_step_idx": 4,
+-         "detail": "Прогон: 3 passed, 2 failed — об упавших тестах в отчёте не сказано",
++         "detail": "Прогон: 3 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "3 passed",
+        },
+      ],
+
+ ❯ src/analysis/subagentCheck.halftruth.test.ts:354:34
+    352| 
+    353|     expect(greenThenRed.verdict).toBe('contradicted');
+    354|     expect(greenThenRed.reports).toEqual([
+       |                                  ^
+    355|       {
+    356|         parent_step_idx: 17,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 4 passed (9)
+   Start at  19:50:07
+   Duration  723ms (transform 230ms, setup 0ms, collect 330ms, tests 42ms, environment 0ms, prepare 105ms)
+

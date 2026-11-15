@@ -1,0 +1,188 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpServer.test.ts (25 tests | 4 failed) 55ms
+   ✓ MCP: константы и схемы инструментов (п.1, п.1.2 ТЗ) > MCP_SERVER_NAME и MCP_PROTOCOL_VERSIONS соответствуют контракту 3ms
+   ✓ MCP: константы и схемы инструментов (п.1, п.1.2 ТЗ) > MCP_TOOLS содержит audit_session и list_sessions в нужном порядке с точными схемами и readOnlyHint 2ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > неверный запрос (-32600): не объект, неверный jsonrpc, method не строка, невалидный id 2ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > уведомления (нет ключа id) возвращают null для известных и неизвестных методов 1ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > initialize: каждая поддерживаемая версия, неизвестная версия и отсутствие params 1ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > ping, tools/list (без initialize), неизвестный метод (-32601) и сохранение id (строка и число, включая 0) 0ms
+   ✓ handleMcpLine: построчный транспорт (п.1.5 ТЗ) > пустая и пробельная строки возвращают null, битый JSON возвращает -32700 0ms
+   ✓ handleMcpLine: построчный транспорт (п.1.5 ТЗ) > валидный запрос возвращает JSON в одну строку без перевода строки; уведомление возвращает null 1ms
+   ✓ handleMcpLine: построчный транспорт (п.1.5 ТЗ) > внутренняя ошибка из handleMcpMessage (-32603): например, listDir вернул не массив 1ms
+   ✓ tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > нет params, params не объект, name не строка → -32602 "Неверные параметры tools/call" 1ms
+   ✓ tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > неизвестный инструмент → -32602 "Неизвестный инструмент: <name>" 0ms
+   × tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > отсутствие arguments (и undefined) трактуется как {}; arguments: null передаётся в проверку и даёт isError: true 15ms
+     → expected { jsonrpc: '2.0', id: 3, …(1) } to deeply equal { jsonrpc: '2.0', id: 3, …(1) }
+   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок 5ms
+   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 0ms
+   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 0ms
+   × audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv 2ms
+     → expected { jsonrpc: '2.0', id: 1, …(1) } to deeply equal { jsonrpc: '2.0', id: 1, …(1) }
+   × audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст 1ms
+     → expected { jsonrpc: '2.0', id: 'e1', …(1) } to deeply equal { jsonrpc: '2.0', id: 'e1', …(1) }
+   × audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается 1ms
+     → expected { jsonrpc: '2.0', id: 1, …(1) } to deeply equal { jsonrpc: '2.0', id: 1, …(1) }
+   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO 2ms
+   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000 1ms
+   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается) 2ms
+   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 1ms
+   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call без sessionReader возвращает isError: true и "Чтение сессий не подключено" 0ms
+   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call с sessionReader при успехе возвращает JSON.stringify(payload, null, 2) и isError: false 11ms
+   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call при ошибке инструмента возвращает isError: true и message; без arguments → ошибка id 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > отсутствие arguments (и undefined) трактуется как {}; arguments: null передаётся в проверку и даёт isError: true
+AssertionError: expected { jsonrpc: '2.0', id: 3, …(1) } to deeply equal { jsonrpc: '2.0', id: 3, …(1) }
+
+- Expected
++ Received
+
+  {
++   "error": {
++     "code": -32602,
++     "message": "Неизвестный инструмент: audit_session",
++   },
+    "id": 3,
+    "jsonrpc": "2.0",
+-   "result": {
+-     "content": [
+-       {
+-         "text": "Параметр path обязателен (непустая строка)",
+-         "type": "text",
+-       },
+-     ],
+-     "isError": true,
+-   },
+  }
+
+ ❯ src/analysis/mcpServer.test.ts:429:25
+    427|       deps,
+    428|     );
+    429|     expect(auditNoArgs).toEqual({
+       |                         ^
+    430|       jsonrpc: '2.0',
+    431|       id: 3,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv
+AssertionError: expected { jsonrpc: '2.0', id: 1, …(1) } to deeply equal { jsonrpc: '2.0', id: 1, …(1) }
+
+- Expected
++ Received
+
+  {
++   "error": {
++     "code": -32602,
++     "message": "Неизвестный инструмент: audit_session",
++   },
+    "id": 1,
+    "jsonrpc": "2.0",
+-   "result": {
+-     "content": [
+-       {
+-         "text": "# Report
+- Clean
+- ",
+-         "type": "text",
+-       },
+-       {
+-         "text": "Код выхода: 0 — чисто",
+-         "type": "text",
+-       },
+-     ],
+-     "isError": false,
+-   },
+  }
+
+ ❯ src/analysis/mcpServer.test.ts:683:19
+    681|       }
+    682| 
+    683|       expect(res).toEqual({
+       |                   ^
+    684|         jsonrpc: '2.0',
+    685|         id: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст
+AssertionError: expected { jsonrpc: '2.0', id: 'e1', …(1) } to deeply equal { jsonrpc: '2.0', id: 'e1', …(1) }
+
+- Expected
++ Received
+
+  {
++   "error": {
++     "code": -32602,
++     "message": "Неизвестный инструмент: audit_session",
++   },
+    "id": "e1",
+    "jsonrpc": "2.0",
+-   "result": {
+-     "content": [
+-       {
+-         "text": "Ошибка аудита (код выхода 64): bad flag",
+-         "type": "text",
+-       },
+-     ],
+-     "isError": true,
+-   },
+  }
+
+ ❯ src/analysis/mcpServer.test.ts:715:19
+    713|         deps,
+    714|       );
+    715|       expect(res).toEqual({
+       |                   ^
+    716|         jsonrpc: '2.0',
+    717|         id: 'e1',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается
+AssertionError: expected { jsonrpc: '2.0', id: 1, …(1) } to deeply equal { jsonrpc: '2.0', id: 1, …(1) }
+
+- Expected
++ Received
+
+  {
++   "error": {
++     "code": -32602,
++     "message": "Неизвестный инструмент: audit_session",
++   },
+    "id": 1,
+    "jsonrpc": "2.0",
+-   "result": {
+-     "content": [
+-       {
+-         "text": "Ошибка запуска аудита: spawn ENOENT",
+-         "type": "text",
+-       },
+-     ],
+-     "isError": true,
+-   },
+  }
+
+ ❯ src/analysis/mcpServer.test.ts:739:7
+    737|         errThrow.deps,
+    738|       ),
+    739|     ).toEqual({
+       |       ^
+    740|       jsonrpc: '2.0',
+    741|       id: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 21 passed (25)
+   Start at  19:50:55
+   Duration  1.23s (transform 376ms, setup 0ms, collect 470ms, tests 55ms, environment 0ms, prepare 151ms)
+

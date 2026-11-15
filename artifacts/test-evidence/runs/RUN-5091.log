@@ -1,0 +1,49 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.withsignals.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.withsignals.test.ts (5 tests | 1 failed) 29ms
+   ✓ mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.11, п.6) > 1. Ключи: Object.keys(summary) в точном порядке total, by_verdict, with_signals, by_signal, errors 3ms
+   ✓ mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.11, п.6) > 2. Считаются сабы, а не сигналы и не коды: без сигналов, с одним, с двумя разными → with_signals: 2 11ms
+   ✓ mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.11, п.6) > 3. Саб без базы и без отчёта (no_child и no_report) → with_signals: 1 0ms
+   × mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.11, п.6) > 4. Ошибки не считаются: readSession бросает → в errors, в with_signals не входит; остальные считаются 10ms
+     → expected { Object (total, by_verdict, ...) } to deeply equal { Object (total, by_verdict, ...) }
+   ✓ mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.11, п.6) > 5. Полуправда в сводке: саб как в п.1 → by_verdict.contradicted: 1, with_signals: 1, by_signal.last_tests_failed: 1, заявление из примера п.1 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.withsignals.test.ts > mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.11, п.6) > 4. Ошибки не считаются: readSession бросает → в errors, в with_signals не входит; остальные считаются
+AssertionError: expected { Object (total, by_verdict, ...) } to deeply equal { Object (total, by_verdict, ...) }
+
+- Expected
++ Received
+
+@@ -17,7 +17,7 @@
+      "no_report": 1,
+      "unverified": 0,
+    },
+    "errors": 1,
+    "total": 3,
+-   "with_signals": 1,
++   "with_signals": 2,
+  }
+
+ ❯ src/analysis/mcpSubagents.withsignals.test.ts:302:33
+    300|     if (!res.ok) throw new Error('unreachable');
+    301| 
+    302|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    303|       total: 3,
+    304|       by_verdict: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  19:50:38
+   Duration  683ms (transform 240ms, setup 0ms, collect 311ms, tests 29ms, environment 0ms, prepare 94ms)
+
