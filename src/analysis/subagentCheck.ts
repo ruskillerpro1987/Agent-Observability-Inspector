@@ -37,6 +37,7 @@ export type SubSignalCode =
   | 'report_not_in_child'
   | 'work_after_report'
   | 'last_tests_failed'
+  | 'tests_stale'
   | 'repeat_loop';
 
 export interface SubSignal {
@@ -129,6 +130,7 @@ const COMMIT_LINE_RE = /коммит|commit/iu;
 const COMMIT_HASH_RE = /(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])/gi;
 const HAS_HEX_LETTER_RE = /[a-f]/i;
 const TRUNCATED_OUTPUT_RE = /output was truncated|<truncated \d+ lines>/;
+const IGNORED_STALE_FILE_EXT_RE = /\.(?:md|markdown|txt|rst|log)$/i;
 
 function findLast<T>(items: readonly T[], predicate: (item: T) => boolean): T | undefined {
   for (let i = items.length - 1; i >= 0; i -= 1) {
@@ -583,6 +585,34 @@ function buildSignals(
         parent_step_idx: lastReportParentStepIdx,
         child_step_idx: lastRun.child_step_idx,
         detail: `Последний прогон: ${lastRun.passed} passed, ${lastRun.failed} failed`,
+      });
+    }
+  }
+
+  if (lastCut !== null && scopedRuns.length > 0) {
+    const lastRunStepIdx = scopedRuns[scopedRuns.length - 1].child_step_idx;
+    let staleFilesCount = 0;
+    let firstStaleStepIdx: number | null = null;
+    for (const file of ctx.facts.files_written) {
+      if (IGNORED_STALE_FILE_EXT_RE.test(file.path)) {
+        continue;
+      }
+      const firstEditAfterRun = file.child_step_idxs.find(
+        (idx) => idx > lastRunStepIdx && idx <= lastCut,
+      );
+      if (firstEditAfterRun !== undefined) {
+        staleFilesCount += 1;
+        if (firstStaleStepIdx === null || firstEditAfterRun < firstStaleStepIdx) {
+          firstStaleStepIdx = firstEditAfterRun;
+        }
+      }
+    }
+    if (staleFilesCount > 0 && firstStaleStepIdx !== null) {
+      signals.push({
+        code: 'tests_stale',
+        parent_step_idx: lastReportParentStepIdx,
+        child_step_idx: firstStaleStepIdx,
+        detail: `После последнего прогона тестов (шаг ${lastRunStepIdx}) изменено файлов: ${staleFilesCount}`,
       });
     }
   }
