@@ -1,0 +1,39 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.31s
+     Running tests\step_decoder_collision_test.rs (src-tauri\target\debug\deps\step_decoder_collision_test-974fc253069ffbc0.exe)
+
+running 16 tests
+test collision_inside_one_model_step_is_allowed ... ok
+test collision_does_not_hide_orphan_results ... ok
+test collision_mixed_with_unique_ids_keeps_order_and_pairing ... ok
+test cancelled_result_without_any_output_text_decodes_with_empty_text ... FAILED
+test cancelled_result_keeps_real_text_when_present ... ok
+test cancelled_result_does_not_break_neighbouring_steps ... ok
+test collision_decode_steps_gives_each_result_its_own_tool_semantics ... ok
+test collision_real_shape_of_session_55a0438d_decodes_and_pairs_by_tool ... ok
+test collision_results_in_reverse_order_still_pair_correctly ... ok
+test collision_result_matching_no_call_reports_mismatch_with_the_right_field ... ok
+test collision_same_tool_different_arguments_pair_by_arguments ... ok
+test collision_second_result_for_the_same_call_is_a_duplicate_result ... ok
+test collision_three_calls_with_one_id ... ok
+test collision_unpaired_call_keeps_none_and_does_not_steal_the_other_result ... ok
+test indistinguishable_duplicate_calls_are_still_an_error ... ok
+test missing_result_text_for_non_cancelled_statuses_follows_td04_contract ... ok
+
+failures:
+
+---- cancelled_result_without_any_output_text_decodes_with_empty_text stdout ----
+
+thread 'cancelled_result_without_any_output_text_decodes_with_empty_text' (25248) panicked at tests\step_decoder_collision_test.rs:550:47:
+нет ни .140, ни .31: MissingToolResultText { step_idx: 2, call_id: "c1" }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    cancelled_result_without_any_output_text_decodes_with_empty_text
+
+test result: FAILED. 15 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test step_decoder_collision_test`
+error: 1 target failed:
+    `--test step_decoder_collision_test`

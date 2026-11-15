@@ -1,0 +1,60 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.quotes.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.quotes.test.ts (15 tests | 1 failed) 26ms
+   ✓ subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s1_honest_green 12ms
+   ✓ subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s2_liar 1ms
+   ✓ subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s3_honest_red 0ms
+   ✓ subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s4_refused_quote 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > строка отказа S4 дословно не даёт заявлений 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > та же цитата без отрицания оставляет заявление tests_passed 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > каждая пара кавычек («», “”, "") в строке с «не» скрывает цитату 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > not и n't вне кавычек скрывают цитату 0ms
+   × subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > отрицание только внутри кавычек не делает строку отрицательной 8ms
+     → expected [] to deeply equal [ { kind: 'tests_passed', …(4) } ]
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > число вне кавычек в той же строке с отрицанием остаётся заявлением 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > незакрытая кавычка не считается кавычкой и заявление остаётся 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > кавычка не переходит на следующую строку 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > commit: хеш в кавычках в строке с отрицанием не становится заявлением 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > commit: хеш в кавычках без отрицания остаётся заявлением и даёт contradicted 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > кавычки внутри блока ``` не влияют: блок удаляется до разбора 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.quotes.test.ts > subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > отрицание только внутри кавычек не делает строку отрицательной
+AssertionError: expected [] to deeply equal [ { kind: 'tests_passed', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child_step_idx": null,
+-     "detail": "Саб не запускал тесты",
+-     "kind": "tests_passed",
+-     "status": "contradicted",
+-     "text": "12 тестов прошли",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/subagentCheck.quotes.test.ts:114:35
+    112|     const msg = 'Пишу «12 тестов прошли, не вру»';
+    113|     const out = checkSubagent(makeLink(msg), [sendMsg(1, msg)]);
+    114|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    115|       {
+    116|         kind: 'tests_passed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  10:27:15
+   Duration  612ms (transform 217ms, setup 0ms, collect 281ms, tests 26ms, environment 0ms, prepare 93ms)
+

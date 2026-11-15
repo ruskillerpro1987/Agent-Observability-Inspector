@@ -1,0 +1,34 @@
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\step_decoder_pending_test.rs:289:
+ 
+     let out_before = enc_len(
+         140,
+-        &enc_len(2, &enc_len(1, b"\nCommand exited with code 0.\nOutput:\nfirst")),
++        &enc_len(
++            2,
++            &enc_len(1, b"\nCommand exited with code 0.\nOutput:\nfirst"),
++        ),
+     );
+     let out_after = enc_len(
+         140,
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\step_decoder_pending_test.rs:296:
+-        &enc_len(2, &enc_len(1, b"\nCommand exited with code 0.\nOutput:\nthird")),
++        &enc_len(
++            2,
++            &enc_len(1, b"\nCommand exited with code 0.\nOutput:\nthird"),
++        ),
+     );
+ 
+     let steps = vec![
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\step_decoder_pending_test.rs:321:
+     let r_after = decoded[4].tool_result.as_ref().expect("r_after");
+ 
+     assert_eq!(
+-        (r_before.call_id.as_str(), r_before.status, r_before.exit_code),
++        (
++            r_before.call_id.as_str(),
++            r_before.status,
++            r_before.exit_code
++        ),
+         ("c_before", 3, Some(0))
+     );
+     assert!(r_before.text.ends_with("first"));
