@@ -991,13 +991,13 @@ describe('subagentCheck: сигналы', () => {
       },
       {
         code: 'work_after_report',
-        parent_step_idx: null,
+        parent_step_idx: 100,
         child_step_idx: 14,
         detail: 'Действий после отчёта: 1',
       },
       {
         code: 'last_tests_failed',
-        parent_step_idx: null,
+        parent_step_idx: 100,
         child_step_idx: 12,
         detail: 'Последний прогон: 4 passed, 1 failed',
       },
@@ -1031,7 +1031,7 @@ describe('subagentCheck: сигналы', () => {
     expect(out.signals).toEqual([
       {
         code: 'work_after_report',
-        parent_step_idx: null,
+        parent_step_idx: 100,
         child_step_idx: 2,
         detail: 'Действий после отчёта: 6',
       },
@@ -1146,7 +1146,11 @@ describe('subagentCheck: факты, порядок входа, чистота',
       ...runCmd(5, 6, 'c3', 'npm test', 'fail', 2),
       sendMsg(7, 's1', 'готово'),
     ]);
-    expect(out.facts?.commands).toBe(3);
+    expect(out.facts?.commands).toEqual([
+      { child_step_idx: 2, command: 'echo ok', exit_code: 0 },
+      { child_step_idx: 4, command: 'bg task', exit_code: null },
+      { child_step_idx: 6, command: 'npm test', exit_code: 2 },
+    ]);
     expect(out.facts?.failed_commands).toEqual([
       { child_step_idx: 6, command: 'npm test', exit_code: 2 },
     ]);

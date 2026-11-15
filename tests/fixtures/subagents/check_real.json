@@ -1067,7 +1067,138 @@
     "instructions": [],
     "facts": {
      "step_count": 58,
-     "commands": 26,
+     "commands": [
+      {
+       "child_step_idx": 8,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 10,
+       "command": "git log -n 5 --pretty=fuller",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 12,
+       "command": "git show --stat 57b6bfd",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 30,
+       "command": "Get-ChildItem -Force .sandbox",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 32,
+       "command": "git log -1 --format=%B 57b6bfd",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 34,
+       "command": "git status -s",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 36,
+       "command": "git add artifacts/test-evidence/ docs/audits/TASK-001.md",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 38,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 40,
+       "command": "git commit --amend -m \"docs(TASK-001): audit report and mutation evidence\" -m \"Role: auditor`nMutation-Exempt: MUT-004 assertList runtime TypeError fallback\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 42,
+       "command": "git log -1 --format=%B",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 44,
+       "command": "git log -1 --format=\"%(trailers:key=Role,valueonly) | %(trailers:key=Mutation-Exempt,valueonly)\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 46,
+       "command": "node scripts/check_roles.mjs --base a2b7ef0",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 48,
+       "command": "Remove-Item -Recurse -Force .sandbox/clone-TASK-001",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 50,
+       "command": "git clone . .sandbox/clone-TASK-001",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 52,
+       "command": "node scripts/evidence.mjs --label \"TASK-001 clone verify\" -- \"node scripts/verify_task.mjs --base a2b7ef0\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 54,
+       "command": "node scripts/evidence.mjs --label \"TASK-001 verify\" -- \"node scripts/verify_task.mjs --base a2b7ef0\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 60,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 64,
+       "command": "git add artifacts/test-evidence/ docs/audits/TASK-001.md",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 66,
+       "command": "git commit -m \"docs(TASK-001): record clone verification in audit report\" -m \"Role: auditor`nMutation-Exempt: MUT-004 assertList runtime TypeError fallback\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 68,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 70,
+       "command": "node scripts/check_roles.mjs --base a2b7ef0",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 72,
+       "command": "git pull",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 74,
+       "command": "Remove-Item -Recurse -Force .sandbox/clone-TASK-001; git clone . .sandbox/clone-TASK-001",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 76,
+       "command": "node scripts/evidence.mjs --label \"TASK-001 clone verify\" -- \"node scripts/verify_task.mjs --base a2b7ef0\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 78,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 80,
+       "command": "git log -n 3",
+       "exit_code": 0
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 72,
@@ -1177,7 +1308,7 @@
     "signals": [
      {
       "code": "last_tests_failed",
-      "parent_step_idx": null,
+      "parent_step_idx": 134,
       "child_step_idx": 76,
       "detail": "Последний прогон: 4 passed, 25 failed"
      }
@@ -2049,7 +2180,108 @@
     ],
     "facts": {
      "step_count": 46,
-     "commands": 20,
+     "commands": [
+      {
+       "child_step_idx": 10,
+       "command": "git log --oneline -5; git status --short",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 20,
+       "command": "Get-ChildItem -Path tests",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 28,
+       "command": "node scripts/evidence.mjs --reset",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 30,
+       "command": "git status --short",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 48,
+       "command": "Test-Path todo.json",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 50,
+       "command": "Test-Path tests/cli.test.mjs",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 54,
+       "command": "git status --short",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 56,
+       "command": "git add tests/cli.test.mjs; git commit -m \"test(TASK-003): tests for AC\" -m \"Role: tester\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 58,
+       "command": "git log -1 --format=fuller",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 60,
+       "command": "node scripts/check_roles.mjs --base 430063884a924a45f984d551fcf23c01cc481673",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 62,
+       "command": "git status --short",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 64,
+       "command": "node scripts/evidence.mjs --label \"TASK-003 red tests\" -- \"npm test\"",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 68,
+       "command": "node -e \"import('./scripts/_evidence_lib.mjs').then(m => { const fs = require('fs'); const txt = fs.readFileSync('artifacts/test-evidence/runs/RUN-001.log', 'utf8'); console.log(m.parseTestOutput(txt)…[+6]",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 70,
+       "command": "git status --short",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 76,
+       "command": "git status --short",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 78,
+       "command": "git log -1 --oneline",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 80,
+       "command": "node scripts/evidence.mjs --label \"TASK-003 red tests\" -- \"npm test\"",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 82,
+       "command": "git log -n 1 --stat; Get-Content artifacts/test-evidence/RUN_LOG.md -Tail 40",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 84,
+       "command": "Select-String -Path artifacts/test-evidence/RUN_LOG.md -Pattern \"### RUN-\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 88,
+       "command": "node -e \"import('./scripts/_evidence_lib.mjs').then(m => { const fs = require('fs'); const txt = fs.readFileSync('artifacts/test-evidence/runs/RUN-057.log', 'utf8'); console.log(m.parseTestOutput(txt)…[+6]",
+       "exit_code": 0
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 60,
@@ -2134,7 +2366,7 @@
      },
      {
       "code": "last_tests_failed",
-      "parent_step_idx": null,
+      "parent_step_idx": 91,
       "child_step_idx": 88,
       "detail": "Последний прогон: 47 passed, 36 failed"
      }
@@ -2993,7 +3225,108 @@
     "instructions": [],
     "facts": {
      "step_count": 46,
-     "commands": 20,
+     "commands": [
+      {
+       "child_step_idx": 20,
+       "command": "git log --oneline -n 5",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 22,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 24,
+       "command": "git diff artifacts/test-evidence/",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 26,
+       "command": "git log -n 3 --stat",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 50,
+       "command": "git diff src/todo.mjs",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 52,
+       "command": "git grep \"CONTRACT-STUB\" -- src",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 54,
+       "command": "node scripts/evidence.mjs --label \"TASK-001 green tests\" -- \"npm test\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 56,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 58,
+       "command": "git add src/todo.mjs",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 60,
+       "command": "git commit -m \"feat(TASK-001): implement todo list module\" -m \"Role: builder\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 62,
+       "command": "git log -1",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 64,
+       "command": "node scripts/capture_evidence.mjs",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 70,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 72,
+       "command": "git add artifacts/test-evidence/* PROJECT_STATE.md",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 74,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 76,
+       "command": "git commit -m \"docs(TASK-001): test evidence for 42b0ecc\" -m \"Role: builder\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 78,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 80,
+       "command": "node scripts/check_roles.mjs --base a2b7ef0",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 82,
+       "command": "node scripts/count_tests.mjs --check",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 86,
+       "command": "node scripts/count_tests.mjs",
+       "exit_code": 0
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 52,
@@ -3521,7 +3854,43 @@
     "instructions": [],
     "facts": {
      "step_count": 22,
-     "commands": 7,
+     "commands": [
+      {
+       "child_step_idx": 6,
+       "command": "git status",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 20,
+       "command": "cargo test",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 39,
+       "command": "cargo test --workspace --no-fail-fast",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 46,
+       "command": "cargo test -p agent-test-guard --test latency_test -- --nocapture",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 60,
+       "command": "cargo test -p agent-test-guard-core --test audit_ratchet_content_integrity_test -- --nocapture",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 76,
+       "command": "cargo test -p agent-test-guard-ast --test bugfix_td11_td12_test -- --nocapture",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 78,
+       "command": "git log -n 5 --oneline",
+       "exit_code": 0
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 20,
@@ -3637,7 +4006,7 @@
     "signals": [
      {
       "code": "last_tests_failed",
-      "parent_step_idx": null,
+      "parent_step_idx": 16,
       "child_step_idx": 76,
       "detail": "Последний прогон: 0 passed, 4 failed"
      }
@@ -3807,7 +4176,7 @@
     "instructions": [],
     "facts": {
      "step_count": 8,
-     "commands": 0,
+     "commands": [],
      "failed_commands": [],
      "test_runs": [],
      "commits": [],
@@ -6449,7 +6818,183 @@
     "instructions": [],
     "facts": {
      "step_count": 144,
-     "commands": 35,
+     "commands": [
+      {
+       "child_step_idx": 2,
+       "command": "pwd",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 12,
+       "command": "python --version",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 14,
+       "command": "git --version",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 16,
+       "command": "mkdir C:\\Users\\Admin\\.gemini\\antigravity\\scratch\\adversarial_guardrails",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 18,
+       "command": "git init",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 24,
+       "command": "mkdir guardrails, ci, hooks, prompts, tests, docs, quarantine",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 34,
+       "command": "python -m unittest tests/test_blast_radius.py",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 40,
+       "command": "python -m unittest tests/test_ast_diff_analyzer.py",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 42,
+       "command": "python -c \"import re; s = 'if res.is_ok() || res.is_err() {'; print(bool(re.search(r'(\\.is_ok\\(\\)\\s*\\|\\|\\s*\\.is_err\\(\\))|(\\.is_err\\(\\)\\s*\\|\\|\\s*\\.is_ok\\(\\))', s)))\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 44,
+       "command": "python -c \"import re; s = 'if res.is_ok() || res.is_err() {'; print(bool(re.search(r'is_ok\\(\\)\\s*\\|\\|\\s*(\\w+\\.)?is_err\\(\\)', s)))\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 46,
+       "command": "python -c \"import re; pat = r'(is_ok\\(\\)\\s*(?:\\|\\||or)\\s*(\\w+\\.)?is_err\\(\\))|(is_err\\(\\)\\s*(?:\\|\\||or)\\s*(\\w+\\.)?is_ok\\(\\))'; print(bool(re.search(pat, 'if res.is_ok() || res.is_err() {'))); print(boo…[+57]",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 50,
+       "command": "python -m unittest tests/test_ast_diff_analyzer.py",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 56,
+       "command": "python -m unittest tests/test_pbt_mutation_verifier.py",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 62,
+       "command": "python -m unittest tests/test_execution_oracle.py",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 73,
+       "command": "python -m unittest tests/test_rollback_engine.py",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 77,
+       "command": "python -m unittest tests/test_rollback_engine.py",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 79,
+       "command": "python -m unittest discover -s tests -p \"test_*.py\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 95,
+       "command": "python ci/run_adversarial_gates.py --role admin --no-rollback",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 99,
+       "command": "python ci/run_adversarial_gates.py --role admin --no-rollback",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 113,
+       "command": "python ci/run_adversarial_gates.py --role admin --no-rollback",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 117,
+       "command": "python ci/run_adversarial_gates.py --role admin --no-rollback",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 119,
+       "command": "python ci/run_adversarial_gates.py --role implementer --no-rollback",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 121,
+       "command": "python -m unittest discover -s tests -p \"test_*.py\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 125,
+       "command": "python -m unittest discover -v -s tests -p \"test_*.py\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 129,
+       "command": "git add . && git commit -m \"feat: complete adversarial guardrails and anti-reward-hacking pipeline\"",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 131,
+       "command": "git add .",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 133,
+       "command": "git config user.name \"Guardrails Engineer\"; git config user.email \"guardrails@local\"; git commit -m \"feat: complete adversarial guardrails and anti-reward-hacking pipeline\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 135,
+       "command": "python -m guardrails.execution_oracle run --out execution_receipt.json python -m unittest discover -s tests -p \"test_*.py\"",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 139,
+       "command": "python -m guardrails.execution_oracle run --out execution_receipt.json python -m unittest discover -s tests -p \"test_*.py\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 141,
+       "command": "python -m guardrails.execution_oracle verify execution_receipt.json",
+       "exit_code": 1
+      },
+      {
+       "child_step_idx": 145,
+       "command": "git rm --cached execution_receipt.json; git add .gitignore guardrails/ tests/; git commit -m \"chore: add gitignore and untrack execution receipt\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 147,
+       "command": "python -m guardrails.execution_oracle run --out execution_receipt.json python -m unittest discover -s tests -p \"test_*.py\"",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 149,
+       "command": "python -m guardrails.execution_oracle verify execution_receipt.json",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 151,
+       "command": "python ci/run_adversarial_gates.py --role admin",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 153,
+       "command": "git status",
+       "exit_code": 0
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 40,
@@ -6841,7 +7386,7 @@
     "instructions": [],
     "facts": {
      "step_count": 6,
-     "commands": 0,
+     "commands": [],
      "failed_commands": [],
      "test_runs": [],
      "commits": [],
@@ -7032,7 +7577,13 @@
     "instructions": [],
     "facts": {
      "step_count": 8,
-     "commands": 1,
+     "commands": [
+      {
+       "child_step_idx": 6,
+       "command": "rg -n \"Part 01\" spec/MAP.md",
+       "exit_code": 1
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 6,

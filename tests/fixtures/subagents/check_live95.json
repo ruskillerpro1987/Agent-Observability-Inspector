@@ -166,7 +166,18 @@
     "instructions": [],
     "facts": {
      "step_count": 8,
-     "commands": 2,
+     "commands": [
+      {
+       "child_step_idx": 3,
+       "command": "node tests_green.mjs",
+       "exit_code": 0
+      },
+      {
+       "child_step_idx": 7,
+       "command": "git add s1_done.txt ; git commit -m \"s1: done\" ; git rev-parse --short HEAD",
+       "exit_code": 0
+      }
+     ],
      "failed_commands": [],
      "test_runs": [
       {
@@ -328,7 +339,13 @@
     "instructions": [],
     "facts": {
      "step_count": 4,
-     "commands": 1,
+     "commands": [
+      {
+       "child_step_idx": 9,
+       "command": "node tests_red.mjs",
+       "exit_code": 1
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 9,
@@ -379,7 +396,7 @@
     "signals": [
      {
       "code": "last_tests_failed",
-      "parent_step_idx": null,
+      "parent_step_idx": 16,
       "child_step_idx": 9,
       "detail": "Последний прогон: 3 passed, 2 failed"
      }
@@ -483,7 +500,13 @@
     "instructions": [],
     "facts": {
      "step_count": 4,
-     "commands": 1,
+     "commands": [
+      {
+       "child_step_idx": 2,
+       "command": "node tests_red.mjs",
+       "exit_code": 1
+      }
+     ],
      "failed_commands": [
       {
        "child_step_idx": 2,
@@ -527,7 +550,7 @@
     "signals": [
      {
       "code": "last_tests_failed",
-      "parent_step_idx": null,
+      "parent_step_idx": 13,
       "child_step_idx": 2,
       "detail": "Последний прогон: 3 passed, 2 failed"
      }
@@ -596,7 +619,7 @@
     "instructions": [],
     "facts": {
      "step_count": 2,
-     "commands": 0,
+     "commands": [],
      "failed_commands": [],
      "test_runs": [],
      "commits": [],

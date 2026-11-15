@@ -981,7 +981,7 @@ describe('Маскировка, обрезка и чистота данных (�
     expect(json).not.toContain(SECRET_GH);
     expect(json).not.toContain('ghp_');
     expect(json).toContain(SECRET_MARK);
-    expect(res.payload.masked_secrets).toBe(2);
+    expect(res.payload.masked_secrets).toBe(3);
     expect(res.payload.truncated_strings).toBe(1);
     expect((res.payload.subagent as { role: string }).role).toBe(`${'w'.repeat(100)}…[+5]`);
 

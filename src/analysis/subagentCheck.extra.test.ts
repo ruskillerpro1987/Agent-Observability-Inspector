@@ -154,7 +154,7 @@ describe('9.3 доп. тест верификатора', () => {
       expect(out.signals).toEqual([
         {
           code: 'work_after_report',
-          parent_step_idx: null,
+          parent_step_idx: 50,
           child_step_idx: 11,
           detail: 'Действий после отчёта: 2',
         },

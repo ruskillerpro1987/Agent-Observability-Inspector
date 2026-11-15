@@ -17,6 +17,8 @@ describe('docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 Т
       'check_subagent',
       'check_all_subagents',
       'get_steps',
+      'facts.commands',
+      'parent_step_idx',
       'AOI_DUMP_BIN',
     ]) {
       expect(GUIDE, token).toContain(token);
