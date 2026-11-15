@@ -1,0 +1,27 @@
+Diff in \\?\F:\AI\Antigravity\src-tauri\src\engine\subagent_links.rs:204:
+ 
+             let Some(res_step) = steps.iter().find(|candidate| {
+                 candidate.idx > step.idx
+-                    && candidate
+-                        .tool_result
+-                        .as_ref()
+-                        .is_some_and(|tr| tr.call_id == call.call_id && tr.tool_name == "invoke_subagent")
++                    && candidate.tool_result.as_ref().is_some_and(|tr| {
++                        tr.call_id == call.call_id && tr.tool_name == "invoke_subagent"
++                    })
+             }) else {
+                 push_problem(&mut problems, step.idx, "no_result");
+                 continue;
+Diff in \\?\F:\AI\Antigravity\src-tauri\src\engine\subagent_links.rs:279:
+                     };
+                     match action {
+                         "kill" => {
+-                            let Some(ids) =
+-                                call.arguments.get("ConversationIds").and_then(parse_string_array)
++                            let Some(ids) = call
++                                .arguments
++                                .get("ConversationIds")
++                                .and_then(parse_string_array)
+                             else {
+                                 push_problem(&mut problems, step.idx, "bad_arguments");
+                                 continue;

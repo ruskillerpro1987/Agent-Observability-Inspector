@@ -1,0 +1,21 @@
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error: explicit call to `.into_iter()` in function argument accepting `IntoIterator`
+   --> src\engine\subagent_links.rs:230:63
+    |
+230 |             for (batch_idx, (id, rec)) in ids.into_iter().zip(records.into_iter()).enumerate() {
+    |                                                               ^^^^^^^^^^^^^^^^^^^
+    |
+note: this parameter accepts any `IntoIterator`, so you don't need to call `.into_iter()`
+   --> /rustc/8bab26f4f68e0e26f0bb7960be334d5b520ea452/library\core\src\iter\traits\iterator.rs:632:11
+    = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.97.0/index.html#useless_conversion
+    = note: `-D clippy::useless-conversion` implied by `-D warnings`
+    = help: to override `-D warnings` add `#[allow(clippy::useless_conversion)]`
+help: consider removing the `.into_iter()`
+    |
+230 -             for (batch_idx, (id, rec)) in ids.into_iter().zip(records.into_iter()).enumerate() {
+230 +             for (batch_idx, (id, rec)) in ids.into_iter().zip(records).enumerate() {
+    |
+
+error: could not compile `antigravity-inspector` (lib) due to 1 previous error
+warning: build failed, waiting for other jobs to finish...
+error: could not compile `antigravity-inspector` (lib test) due to 1 previous error

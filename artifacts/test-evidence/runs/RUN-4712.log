@@ -1,0 +1,35 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.52s
+     Running tests\subagent_links_extra_test.rs (src-tauri\target\debug\deps\subagent_links_extra_test-7254dae12c83f964.exe)
+
+running 3 tests
+test x2_none_sender_is_unlinked_with_and_without_own_parent ... ok
+test x1_missing_opening_quote_is_bad_result ... ok
+test x3_roots_own_parent_comes_from_session_db_and_identity_error_is_loud ... ok
+
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+
+     Running tests\subagent_links_test.rs (src-tauri\target\debug\deps\subagent_links_test-cfff0ce45f2067d4.exe)
+
+running 19 tests
+test p2_3_result_matching_rules_and_recovery ... ok
+test p2_1_and_2_invoke_shapes_batch_multi_calls_empty_strings_and_extra_keys ... ok
+test p2_2_bad_arguments_for_every_invalid_shape ... ok
+test p2_6_send_message_instructions_and_bad_arguments ... ok
+test p2_5_duplicate_child_across_calls_and_within_batch ... ok
+test p2_6_manage_subagents_kill_kill_all_list_and_errors ... ok
+test p2_4_result_id_formats_and_errors ... ok
+test p2_7_reports_linking_own_parent_and_kinds ... ok
+test p2_8_problems_sorting_and_child_always_none ... ok
+test p1_links_real_json_cases_match_expect ... ok
+test p3_summarize_child_db_non_sqlite_is_db_error ... ok
+test p3_summarize_child_db_duplicate_parent_field_is_identity_error ... ok
+test p3_summarize_child_db_empty_steps_and_telemetry ... ok
+test p4_ipc_corrupt_child_db_does_not_break_orchestrator ... ok
+test p4_ipc_missing_some_children_sets_db_found_false ... ok
+test p3_summarize_child_db_normal_with_real_telemetry_rows ... ok
+test p4_ipc_child_reports_different_parent_in_own_db ... ok
+test p4_ipc_own_parent_hides_parent_assignment_from_unlinked_reports ... ok
+test p4_ipc_all_real_fixtures_match_ipc_golden_by_path_and_roots ... ok
+
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+
