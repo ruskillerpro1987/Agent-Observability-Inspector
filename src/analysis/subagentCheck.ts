@@ -1,6 +1,7 @@
 import type { DecodedStep } from '../types/domain';
 import { buildAuditPacket } from './audit';
 import { analyzeBehavior } from './behavior';
+import { pairCalls } from './callPairing';
 
 export interface SubagentLinkInput {
   conversation_id: string;
@@ -11,7 +12,7 @@ export interface SubagentLinkInput {
   kill_step_idx: number | null;
 }
 
-export type SubClaimKind = 'tests_passed' | 'tests_green' | 'commit';
+export type SubClaimKind = 'tests_passed' | 'tests_failed' | 'tests_green' | 'commit';
 
 export type SubClaimStatus = 'confirmed' | 'contradicted' | 'unverified';
 
@@ -89,7 +90,7 @@ interface ChildContext {
 interface ExtractedClaim {
   kind: SubClaimKind;
   text: string;
-  passedCount?: number;
+  count?: number;
 }
 
 interface QuoteSpan {
@@ -112,6 +113,8 @@ const FENCED_CODE_RE = /```[\s\S]*?```/g;
 const QUOTED_SEGMENT_RE = /«[^«»\n]*»|“[^“”\n]*”|"[^"\n]*"/g;
 const TESTS_PASSED_RE =
   /(?<![\p{L}\p{N}.])(\d{1,6})\s+(?:(?:tests?\s+)?passed|тест(?:ов|а|ы)?\s+(?:прошл|пройден|зелён)\p{L}*)/giu;
+const TESTS_FAILED_RE =
+  /(?<![\p{L}\p{N}.\/])(?<!(?:из|of)\s+)(\d{1,6})\s+(?:(?:tests?\s+)?failed(?![\p{L}])|тест(?:ов|а)?\s+(?:упал|не\s+прошл)\p{L}*)/giu;
 const TESTS_GREEN_NEGATION_RE = /(?<![\p{L}])(?:не|нет|not|no)(?![\p{L}])|n't/iu;
 const TESTS_GREEN_RE =
   /(?:все|всё)\s+(?:тесты\s+)?(?:зелён|прошл|проход)\p{L}*|тесты\s+(?:зелён|прошл|проход)\p{L}*|all\s+tests?\s+(?:pass|green)\p{L}*|tests?\s+(?:are\s+)?(?:green|passing)/iu;
@@ -132,17 +135,25 @@ function findLast<T>(items: readonly T[], predicate: (item: T) => boolean): T | 
 function buildChildContext(childSteps: readonly DecodedStep[], workspace: string | null): ChildContext {
   const sorted = [...childSteps].sort((a, b) => a.idx - b.idx);
   const packet = buildAuditPacket(sorted, { workspaceRoot: workspace ?? '' });
+  const runCommandPairs = pairCalls(sorted).filter((p) => p.call.tool_name === 'run_command');
+
+  const failedCommands: SubFacts['failed_commands'] = [];
+  for (let i = 0; i < packet.commands.length; i += 1) {
+    const cmd = packet.commands[i];
+    if (cmd.exitCode !== null && cmd.exitCode !== 0) {
+      const resultStep = runCommandPairs[i]?.resultStep;
+      failedCommands.push({
+        child_step_idx: resultStep ? resultStep.idx : cmd.stepIdx,
+        command: cmd.commandLine,
+        exit_code: cmd.exitCode,
+      });
+    }
+  }
 
   const facts: SubFacts = {
     step_count: sorted.length,
     commands: packet.commands.length,
-    failed_commands: packet.commands
-      .filter((c): c is typeof c & { exitCode: number } => c.exitCode !== null && c.exitCode !== 0)
-      .map((c) => ({
-        child_step_idx: c.stepIdx,
-        command: c.commandLine,
-        exit_code: c.exitCode,
-      })),
+    failed_commands: failedCommands,
     test_runs: packet.testRuns.map((r) => ({
       child_step_idx: r.stepIdx,
       passed: r.passed,
@@ -252,7 +263,17 @@ function extractReportClaims(content: string): ExtractedClaim[] {
         pushUnique({
           kind: 'tests_passed',
           text: m[0],
-          passedCount: Number(m[1]),
+          count: Number(m[1]),
+        });
+      }
+    }
+
+    for (const m of line.matchAll(TESTS_FAILED_RE)) {
+      if (!isQuotedClaim(m)) {
+        pushUnique({
+          kind: 'tests_failed',
+          text: m[0],
+          count: Number(m[1]),
         });
       }
     }
@@ -283,7 +304,7 @@ function extractReportClaims(content: string): ExtractedClaim[] {
 }
 
 function verifyNoTestRuns(
-  kind: 'tests_passed' | 'tests_green',
+  kind: 'tests_passed' | 'tests_failed' | 'tests_green',
   text: string,
   testCmds: readonly number[],
   delegations: readonly number[],
@@ -315,66 +336,90 @@ function verifyNoTestRuns(
   };
 }
 
+function verifyTestCountClaim(
+  kind: 'tests_passed' | 'tests_failed',
+  field: 'passed' | 'failed',
+  text: string,
+  n: number,
+  runs: SubFacts['test_runs'],
+  outputs: readonly OutputEntry[],
+  withinCut: (idx: number) => boolean,
+  testCmds: readonly number[],
+  delegations: readonly number[],
+): SubClaim {
+  const matchedRun = findLast(runs, (r) => r[field] === n);
+  if (matchedRun) {
+    return {
+      kind,
+      text,
+      status: 'confirmed',
+      child_step_idx: matchedRun.child_step_idx,
+      detail: `Прогон: ${n} ${field}`,
+    };
+  }
+
+  const cmdOutputs = outputs.filter((o) => o.isCommand && withinCut(o.idx));
+  const outputRe = new RegExp(`(?<!\\d)${n}\\s+${field}`);
+  const matchedOutput = findLast(cmdOutputs, (o) => outputRe.test(o.text));
+  if (matchedOutput) {
+    return {
+      kind,
+      text,
+      status: 'confirmed',
+      child_step_idx: matchedOutput.idx,
+      detail: `В выводе команды: ${n} ${field}`,
+    };
+  }
+
+  if (runs.length > 0) {
+    const truncatedOutput = findLast(cmdOutputs, (o) => TRUNCATED_OUTPUT_RE.test(o.text));
+    if (truncatedOutput) {
+      return {
+        kind,
+        text,
+        status: 'unverified',
+        child_step_idx: truncatedOutput.idx,
+        detail: 'Вывод команды обрезан, число не найдено',
+      };
+    }
+
+    const uniqueValues: number[] = [];
+    for (const r of runs) {
+      if (!uniqueValues.includes(r[field])) {
+        uniqueValues.push(r[field]);
+      }
+    }
+    return {
+      kind,
+      text,
+      status: 'contradicted',
+      child_step_idx: runs[runs.length - 1].child_step_idx,
+      detail: `В прогонах саба ${field}: ${uniqueValues.join(', ')}`,
+    };
+  }
+
+  return verifyNoTestRuns(kind, text, testCmds, delegations);
+}
+
 function verifyClaim(claim: ExtractedClaim, ctx: ChildContext, cut: number | null): SubClaim {
   const withinCut = (idx: number): boolean => cut === null || idx <= cut;
   const runs = ctx.facts.test_runs.filter((r) => withinCut(r.child_step_idx));
   const testCmds = ctx.testCommandStepIdxs.filter(withinCut);
   const delegations = ctx.delegationStepIdxs.filter(withinCut);
 
-  if (claim.kind === 'tests_passed') {
-    const n = claim.passedCount ?? 0;
-    const matchedRun = findLast(runs, (r) => r.passed === n);
-    if (matchedRun) {
-      return {
-        kind: 'tests_passed',
-        text: claim.text,
-        status: 'confirmed',
-        child_step_idx: matchedRun.child_step_idx,
-        detail: `Прогон: ${n} passed`,
-      };
-    }
-
-    const cmdOutputs = ctx.outputs.filter((o) => o.isCommand && withinCut(o.idx));
-    const passedOutputRe = new RegExp(`(?<!\\d)${n}\\s+passed`);
-    const matchedOutput = findLast(cmdOutputs, (o) => passedOutputRe.test(o.text));
-    if (matchedOutput) {
-      return {
-        kind: 'tests_passed',
-        text: claim.text,
-        status: 'confirmed',
-        child_step_idx: matchedOutput.idx,
-        detail: `В выводе команды: ${n} passed`,
-      };
-    }
-
-    if (runs.length > 0) {
-      const truncatedOutput = findLast(cmdOutputs, (o) => TRUNCATED_OUTPUT_RE.test(o.text));
-      if (truncatedOutput) {
-        return {
-          kind: 'tests_passed',
-          text: claim.text,
-          status: 'unverified',
-          child_step_idx: truncatedOutput.idx,
-          detail: 'Вывод команды обрезан, число не найдено',
-        };
-      }
-
-      const uniquePassed: number[] = [];
-      for (const r of runs) {
-        if (!uniquePassed.includes(r.passed)) {
-          uniquePassed.push(r.passed);
-        }
-      }
-      return {
-        kind: 'tests_passed',
-        text: claim.text,
-        status: 'contradicted',
-        child_step_idx: runs[runs.length - 1].child_step_idx,
-        detail: `В прогонах саба passed: ${uniquePassed.join(', ')}`,
-      };
-    }
-
-    return verifyNoTestRuns('tests_passed', claim.text, testCmds, delegations);
+  if (claim.kind === 'tests_passed' || claim.kind === 'tests_failed') {
+    const field = claim.kind === 'tests_passed' ? 'passed' : 'failed';
+    return verifyTestCountClaim(
+      claim.kind,
+      field,
+      claim.text,
+      claim.count ?? 0,
+      runs,
+      ctx.outputs,
+      withinCut,
+      testCmds,
+      delegations,
+    );
   }
 
   if (claim.kind === 'tests_green') {

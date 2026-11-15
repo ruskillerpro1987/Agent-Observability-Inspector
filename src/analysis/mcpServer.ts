@@ -1,4 +1,5 @@
 import {
+  checkAllSubagentsTool,
   checkSubagentTool,
   getSteps,
   listSubagents,
@@ -84,7 +85,23 @@ export const MCP_TOOLS: readonly McpTool[] = [
   {
     name: 'check_subagent',
     description:
-      'Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps (только чтение, секреты скрываются)',
+      'Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps (только чтение, секреты скрываются)',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        dir: { type: 'string' },
+        max_chars: { type: 'integer', minimum: 100, maximum: 20000 },
+      },
+      required: ['id'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'check_all_subagents',
+    description:
+      'Проверить всех саб-агентов сессии оркестратора одним вызовом по id оркестратора: для каждого саба то же, что check_subagent (subagent, check), плюс summary — число сабов по вердиктам. Саб без базы получает вердикт no_child, ошибка чтения базы саба — в поле error этого саба (только чтение, секреты скрываются)',
     inputSchema: {
       type: 'object',
       properties: {
@@ -437,6 +454,7 @@ const SUBAGENT_TOOL_HANDLERS: Readonly<
 > = {
   list_subagents: listSubagents,
   check_subagent: checkSubagentTool,
+  check_all_subagents: checkAllSubagentsTool,
   get_steps: getSteps,
 };
 

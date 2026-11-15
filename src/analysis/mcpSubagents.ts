@@ -1,6 +1,6 @@
 import type { DecodedStep } from '../types/domain';
 import { maskDeep } from './secretMask';
-import { checkSubagent, type SubagentLinkInput } from './subagentCheck';
+import { checkSubagent, type SubagentLinkInput, type SubVerdict } from './subagentCheck';
 
 export interface SessionReader {
   fileExists(path: string): Promise<boolean>;
@@ -190,36 +190,53 @@ function isValidSessionShape(data: unknown): data is ParsedSession {
   return sub.subagents.every((item) => isPlainObject(item));
 }
 
-async function loadSession(
+type LoadSessionDetailedResult =
+  | { status: 'ok'; session: ParsedSession }
+  | { status: 'not_found'; message: string }
+  | { status: 'error'; message: string };
+
+async function loadSessionDetailed(
   id: string,
   dir: string,
   reader: SessionReader,
-): Promise<{ ok: true; session: ParsedSession } | { ok: false; message: string }> {
+): Promise<LoadSessionDetailedResult> {
   const path = sessionPath(dir, id);
 
   let exists: boolean;
   try {
     exists = await reader.fileExists(path);
   } catch (err) {
-    return { ok: false, message: `Не удалось прочитать сессию ${id}: ${errorMessage(err)}` };
+    return { status: 'error', message: `Не удалось прочитать сессию ${id}: ${errorMessage(err)}` };
   }
 
   if (!exists) {
-    return { ok: false, message: `Сессия ${id} не найдена: ${path}` };
+    return { status: 'not_found', message: `Сессия ${id} не найдена: ${path}` };
   }
 
   let data: unknown;
   try {
     data = await reader.readSession(path);
   } catch (err) {
-    return { ok: false, message: `Не удалось прочитать сессию ${id}: ${errorMessage(err)}` };
+    return { status: 'error', message: `Не удалось прочитать сессию ${id}: ${errorMessage(err)}` };
   }
 
   if (!isValidSessionShape(data)) {
-    return { ok: false, message: `Неожиданный формат данных сессии ${id}` };
+    return { status: 'error', message: `Неожиданный формат данных сессии ${id}` };
   }
 
-  return { ok: true, session: data };
+  return { status: 'ok', session: data };
+}
+
+async function loadSession(
+  id: string,
+  dir: string,
+  reader: SessionReader,
+): Promise<{ ok: true; session: ParsedSession } | { ok: false; message: string }> {
+  const loaded = await loadSessionDetailed(id, dir, reader);
+  if (loaded.status === 'ok') {
+    return { ok: true, session: loaded.session };
+  }
+  return { ok: false, message: loaded.message };
 }
 
 function finalizePayload(
@@ -291,6 +308,31 @@ export async function listSubagents(
   return { ok: true, payload: finalizePayload(payload, maxChars) };
 }
 
+function buildSubagentMeta(
+  link: Record<string, unknown>,
+  conversationId: string,
+  parentId: string,
+): Record<string, unknown> {
+  const childSummary = isPlainObject(link.child) ? link.child : null;
+  const models = childSummary && Array.isArray(childSummary.models) ? childSummary.models : [];
+  const lastTermination =
+    childSummary && childSummary.last_termination !== undefined
+      ? childSummary.last_termination
+      : null;
+
+  return {
+    conversation_id: conversationId,
+    parent_id: parentId,
+    role: link.role,
+    type_name: link.type_name,
+    model_requested: link.model_requested,
+    models,
+    last_termination: lastTermination,
+    call_step_idx: link.call_step_idx,
+    kill_step_idx: link.kill_step_idx,
+  };
+}
+
 /** Проверяет отчёты и заявления саб-агента по его id, автоматически находя родителя. */
 export async function checkSubagentTool(
   args: unknown,
@@ -330,26 +372,83 @@ export async function checkSubagentTool(
     childLoaded.session.steps as DecodedStep[],
   );
 
-  const childSummary = isPlainObject(link.child) ? link.child : null;
-  const models = childSummary && Array.isArray(childSummary.models) ? childSummary.models : [];
-  const lastTermination =
-    childSummary && childSummary.last_termination !== undefined
-      ? childSummary.last_termination
-      : null;
+  const payload = {
+    subagent: buildSubagentMeta(link, id, parentId),
+    check,
+  };
+
+  return { ok: true, payload: finalizePayload(payload, maxChars) };
+}
+
+/** Проверяет всех саб-агентов сессии оркестратора одним вызовом по его id. */
+export async function checkAllSubagentsTool(
+  args: unknown,
+  defaultDir: string,
+  reader: SessionReader,
+): Promise<ToolOutcome> {
+  const parsedArgs = validateBaseArgs(args, defaultDir, BASE_ALLOWED_KEYS);
+  if (!parsedArgs.ok) {
+    return parsedArgs;
+  }
+
+  const { id, dir, maxChars } = parsedArgs.value;
+  const parentLoaded = await loadSession(id, dir, reader);
+  if (!parentLoaded.ok) {
+    return parentLoaded;
+  }
+
+  const byVerdict: Record<SubVerdict, number> = {
+    confirmed: 0,
+    contradicted: 0,
+    unverified: 0,
+    no_claims: 0,
+    no_report: 0,
+    no_child: 0,
+  };
+  let errors = 0;
+  const subagents: Array<{
+    subagent: Record<string, unknown>;
+    check: ReturnType<typeof checkSubagent> | null;
+    error: string | null;
+  }> = [];
+
+  for (const link of parentLoaded.session.subagents.subagents) {
+    const childId =
+      typeof link.conversation_id === 'string'
+        ? link.conversation_id
+        : String(link.conversation_id ?? '');
+    const subagent = buildSubagentMeta(link, childId, id);
+    const childLoaded = await loadSessionDetailed(childId, dir, reader);
+
+    if (childLoaded.status === 'error') {
+      errors += 1;
+      subagents.push({
+        subagent,
+        check: null,
+        error: childLoaded.message,
+      });
+      continue;
+    }
+
+    const childSteps =
+      childLoaded.status === 'ok' ? (childLoaded.session.steps as DecodedStep[]) : null;
+    const check = checkSubagent(link as unknown as SubagentLinkInput, childSteps);
+    byVerdict[check.verdict] += 1;
+    subagents.push({
+      subagent,
+      check,
+      error: null,
+    });
+  }
 
   const payload = {
-    subagent: {
-      conversation_id: id,
-      parent_id: parentId,
-      role: link.role,
-      type_name: link.type_name,
-      model_requested: link.model_requested,
-      models,
-      last_termination: lastTermination,
-      call_step_idx: link.call_step_idx,
-      kill_step_idx: link.kill_step_idx,
+    session_id: id,
+    summary: {
+      total: subagents.length,
+      by_verdict: byVerdict,
+      errors,
     },
-    check,
+    subagents,
   };
 
   return { ok: true, payload: finalizePayload(payload, maxChars) };
