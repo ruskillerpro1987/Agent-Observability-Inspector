@@ -1,0 +1,110 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/aoi_mcp_cli.test.ts tests/aoi_mcp_extra3.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/aoi_mcp_extra3.test.ts (3 tests | 3 failed) 638ms
+   × 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена» 342ms
+     → expected { isError: true, …(1) } to deeply equal { isError: true, …(1) }
+   × 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr 147ms
+     → expected false to be true // Object.is equality
+   × 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target 146ms
+     → expected true to be false // Object.is equality
+ ❯ tests/aoi_mcp_cli.test.ts (6 tests | 1 failed) 1467ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0 165ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  306ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  472ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66" 252ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать 129ms
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db 140ms
+     → expected true to be false // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/aoi_mcp_cli.test.ts > сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/aoi_mcp_cli.test.ts:371:43
+    369| 
+    370|       // 1. list_subagents
+    371|       expect(responses[0].result.isError).toBe(false);
+       |                                           ^
+    372|       const listPayload = JSON.parse(responses[0].result.content[0].te…
+    373|         parent_id: string | null;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/aoi_mcp_extra3.test.ts > 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»
+AssertionError: expected { isError: true, …(1) } to deeply equal { isError: true, …(1) }
+
+- Expected
++ Received
+
+  {
+    "isError": true,
+-   "text": "Сессия folder не найдена: C:\\Users\\Admin\\AppData\\Local\\Temp\\aoi-mcp-extra3-qb1RVL\\y1-Fmtdhb/folder.db",
++   "text": "Не удалось прочитать сессию folder: not a file: C:\\Users\\Admin\\AppData\\Local\\Temp\\aoi-mcp-extra3-qb1RVL\\y1-Fmtdhb/folder.db",
+  }
+
+ ❯ tests/aoi_mcp_extra3.test.ts:57:86
+     55|       text: `Сессия gone не найдена: ${dir}/gone.db`,
+     56|     });
+     57|     expect(await callTool('get_steps', { id: 'folder', dir, from: 0 },…
+       |                                                                                      ^
+     58|       isError: true,
+     59|       text: `Сессия folder не найдена: ${dir}/folder.db`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/aoi_mcp_extra3.test.ts > 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/aoi_mcp_extra3.test.ts:68:70
+     66|     const res = await callTool('get_steps', { id: 'bad', dir, from: 0 …
+     67|     expect(res.isError).toBe(true);
+     68|     expect(res.text.startsWith('Не удалось прочитать сессию bad: ')).t…
+       |                                                                      ^
+     69|     expect(res.text).toContain('file is not a database');
+     70|   }, 120_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/aoi_mcp_extra3.test.ts > 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/aoi_mcp_extra3.test.ts:76:24
+     74|     copyFileSync(resolve(process.cwd(), `tests/fixtures/antigravity/${…
+     75|     const ok = await callTool('get_steps', { id: REAL_ID, dir, from: 0…
+     76|     expect(ok.isError).toBe(false);
+       |                        ^
+     77|     // node вместо aoi_dump: «база» не является JavaScript → процесс п…
+     78|     const res = await callTool('get_steps', { id: REAL_ID, dir, from: …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 5 passed (9)
+   Start at  08:51:28
+   Duration  1.81s (transform 78ms, setup 0ms, collect 107ms, tests 2.11s, environment 0ms, prepare 190ms)
+

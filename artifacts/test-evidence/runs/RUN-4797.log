@@ -1,0 +1,46 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/aoi_mcp_cli.test.ts tests/aoi_mcp_extra3.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/aoi_mcp_extra3.test.ts (3 tests | 1 failed) 693ms
+   × 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена» 156ms
+     → expected { isError: true, …(1) } to deeply equal { isError: true, …(1) }
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr 160ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  375ms
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 1648ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  467ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  357ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/aoi_mcp_extra3.test.ts > 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»
+AssertionError: expected { isError: true, …(1) } to deeply equal { isError: true, …(1) }
+
+- Expected
++ Received
+
+  {
+    "isError": true,
+-   "text": "Сессия gone не найдена: C:\\Users\\Admin\\AppData\\Local\\Temp\\aoi-mcp-extra3-m2oM3r\\y1-jUc28Q/gone.db",
++   "text": "Не удалось прочитать сессию gone: ENOENT: no such file or directory, stat 'C:\\Users\\Admin\\AppData\\Local\\Temp\\aoi-mcp-extra3-m2oM3r\\y1-jUc28Q\\gone.db'",
+  }
+
+ ❯ tests/aoi_mcp_extra3.test.ts:53:80
+     51|     const dir = mkdtempSync(join(tmp, 'y1-'));
+     52|     mkdirSync(join(dir, 'folder.db'));
+     53|     expect(await callTool('check_subagent', { id: 'gone', dir }, proce…
+       |                                                                                ^
+     54|       isError: true,
+     55|       text: `Сессия gone не найдена: ${dir}/gone.db`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 8 passed (9)
+   Start at  08:51:37
+   Duration  2.01s (transform 67ms, setup 0ms, collect 97ms, tests 2.34s, environment 0ms, prepare 189ms)
+

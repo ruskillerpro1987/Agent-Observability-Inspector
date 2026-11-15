@@ -1,0 +1,19 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/aoi_mcp_cli.test.ts tests/aoi_mcp_extra3.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 897ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  430ms
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 1792ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  316ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  576ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  357ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  08:51:43
+   Duration  2.15s (transform 75ms, setup 0ms, collect 108ms, tests 2.69s, environment 0ms, prepare 184ms)
+
