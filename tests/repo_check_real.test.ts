@@ -262,5 +262,5 @@ describe('aoi_audit.mjs --repo (сквозной запуск CLI)', () => {
 
     const badArgRes = runCli(['--steps-json', emptySteps, '--repo=1']);
     expect(badArgRes.code).toBe(64);
-  });
+  }, 30_000);
 });

@@ -12,6 +12,7 @@ import {
   type DirEntry,
   type McpDeps,
 } from './mcpServer';
+import type { SessionReader } from './mcpSubagents';
 
 interface RecordedDeps {
   deps: McpDeps;
@@ -67,7 +68,13 @@ describe('MCP: константы и схемы инструментов (п.1, 
   });
 
   it('MCP_TOOLS содержит audit_session и list_sessions в нужном порядке с точными схемами и readOnlyHint', () => {
-    expect(MCP_TOOLS.map((t) => t.name)).toEqual(['audit_session', 'list_sessions']);
+    expect(MCP_TOOLS.map((t) => t.name)).toEqual([
+      'audit_session',
+      'list_sessions',
+      'list_subagents',
+      'check_subagent',
+      'get_steps',
+    ]);
     for (const tool of MCP_TOOLS) {
       expect(tool.annotations).toEqual({ readOnlyHint: true });
       expect(typeof tool.description).toBe('string');
@@ -973,6 +980,279 @@ describe('list_sessions через handleMcpMessage (п.1.3 ТЗ)', () => {
         result: { content: [{ type: 'text', text: message }], isError: true },
       });
       expect(listDirCalls).toEqual([]);
+    }
+  });
+});
+
+describe('MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4)', () => {
+  function withSessionReader(base: McpDeps, sessionReader: SessionReader): McpDeps {
+    return { ...base, sessionReader } as McpDeps;
+  }
+
+  function makeMemorySessionReader(entries: Record<string, unknown>): SessionReader {
+    return {
+      async fileExists(path: string): Promise<boolean> {
+        return Object.prototype.hasOwnProperty.call(entries, path);
+      },
+      async readSession(path: string): Promise<unknown> {
+        return entries[path];
+      },
+    };
+  }
+
+  it('точные схемы, описания и readOnlyHint для list_subagents, check_subagent, get_steps', () => {
+    const byName = new Map(MCP_TOOLS.map((t) => [t.name, t]));
+    const listSub = byName.get('list_subagents');
+    const checkSub = byName.get('check_subagent');
+    const getSt = byName.get('get_steps');
+
+    expect(listSub).toBeDefined();
+    expect(checkSub).toBeDefined();
+    expect(getSt).toBeDefined();
+
+    expect(listSub!.annotations).toEqual({ readOnlyHint: true });
+    expect(checkSub!.annotations).toEqual({ readOnlyHint: true });
+    expect(getSt!.annotations).toEqual({ readOnlyHint: true });
+
+    expect(listSub!.description).toBe(
+      'Саб-агенты сессии оркестратора по её id: роль, задание, запрошенная и настоящая модель, число отчётов, остановлен ли, сводка базы саба (только чтение, секреты скрываются)',
+    );
+    expect(checkSub!.description).toBe(
+      'Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps (только чтение, секреты скрываются)',
+    );
+    expect(getSt!.description).toBe(
+      'Шаги сессии по номерам from..to (не больше 50 за раз, по умолчанию 20); длинные строки обрезаются до max_chars (только чтение, секреты скрываются)',
+    );
+
+    const expectedIdSchema = {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        dir: { type: 'string' },
+        max_chars: { type: 'integer', minimum: 100, maximum: 20000 },
+      },
+      required: ['id'],
+      additionalProperties: false,
+    };
+    expect(listSub!.inputSchema).toEqual(expectedIdSchema);
+    expect(checkSub!.inputSchema).toEqual(expectedIdSchema);
+    expect(getSt!.inputSchema).toEqual({
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        dir: { type: 'string' },
+        from: { type: 'integer', minimum: 0 },
+        to: { type: 'integer', minimum: 0 },
+        max_chars: { type: 'integer', minimum: 100, maximum: 20000 },
+      },
+      required: ['id', 'from'],
+      additionalProperties: false,
+    });
+  });
+
+  it('tools/call без sessionReader возвращает isError: true и "Чтение сессий не подключено"', async () => {
+    const { deps } = makeFakeDeps();
+    for (const toolName of ['list_subagents', 'check_subagent', 'get_steps']) {
+      const res = await handleMcpMessage(
+        {
+          jsonrpc: '2.0',
+          id: `no-sr-${toolName}`,
+          method: 'tools/call',
+          params: {
+            name: toolName,
+            arguments: toolName === 'get_steps' ? { id: 's1', from: 0 } : { id: 's1' },
+          },
+        },
+        deps,
+      );
+      expect(res).toEqual({
+        jsonrpc: '2.0',
+        id: `no-sr-${toolName}`,
+        result: {
+          content: [{ type: 'text', text: 'Чтение сессий не подключено' }],
+          isError: true,
+        },
+      });
+    }
+  });
+
+  it('tools/call с sessionReader при успехе возвращает JSON.stringify(payload, null, 2) и isError: false', async () => {
+    const reader = makeMemorySessionReader({
+      '/default/sessions/parent-1.db': {
+        steps: [],
+        parent_cascade_id: null,
+        subagents: {
+          subagents: [
+            {
+              conversation_id: 'sub-1',
+              call_step_idx: 2,
+              prompt: 'Task',
+              role: 'Tester',
+              type_name: 'self',
+              model_requested: 'inherit',
+              instructions: [],
+              reports: [],
+              kill_step_idx: null,
+              child: {
+                db_found: true,
+                parent_cascade_id: 'parent-1',
+                models: ['m1'],
+                last_termination: 'STOP',
+              },
+            },
+          ],
+          problems: [],
+          unlinked_reports: [],
+        },
+      },
+      '/default/sessions/sub-1.db': {
+        steps: [
+          {
+            idx: 0,
+            step_type: 'ModelTurn',
+            status: 3,
+            user_prompt: null,
+            thoughts: null,
+            final_response: 'ok',
+            tool_calls: [],
+            tool_result: null,
+          },
+        ],
+        parent_cascade_id: 'parent-1',
+        subagents: { subagents: [], problems: [], unlinked_reports: [] },
+      },
+    });
+    const { deps: base } = makeFakeDeps({ defaultSessionsDir: '/default/sessions' });
+    const deps = withSessionReader(base, reader);
+
+    const listRes = (await handleMcpMessage(
+      {
+        jsonrpc: '2.0',
+        id: 1,
+        method: 'tools/call',
+        params: { name: 'list_subagents', arguments: { id: 'parent-1' } },
+      },
+      deps,
+    )) as { result: { isError: boolean; content: Array<{ type: string; text: string }> } };
+    expect(listRes.result.isError).toBe(false);
+    expect(listRes.result.content).toHaveLength(1);
+    const listParsed = JSON.parse(listRes.result.content[0].text) as Record<string, unknown>;
+    expect(listRes.result.content[0].text).toBe(JSON.stringify(listParsed, null, 2));
+    expect(listParsed.session_id).toBe('parent-1');
+
+    const checkRes = (await handleMcpMessage(
+      {
+        jsonrpc: '2.0',
+        id: 2,
+        method: 'tools/call',
+        params: { name: 'check_subagent', arguments: { id: 'sub-1' } },
+      },
+      deps,
+    )) as { result: { isError: boolean; content: Array<{ type: string; text: string }> } };
+    expect(checkRes.result.isError).toBe(false);
+    expect(checkRes.result.content).toHaveLength(1);
+    const checkParsed = JSON.parse(checkRes.result.content[0].text) as Record<string, unknown>;
+    expect(checkRes.result.content[0].text).toBe(JSON.stringify(checkParsed, null, 2));
+    expect((checkParsed.subagent as Record<string, unknown>).parent_id).toBe('parent-1');
+
+    const stepsRes = (await handleMcpMessage(
+      {
+        jsonrpc: '2.0',
+        id: 3,
+        method: 'tools/call',
+        params: { name: 'get_steps', arguments: { id: 'sub-1', from: 0 } },
+      },
+      deps,
+    )) as { result: { isError: boolean; content: Array<{ type: string; text: string }> } };
+    expect(stepsRes.result.isError).toBe(false);
+    expect(stepsRes.result.content).toHaveLength(1);
+    const stepsParsed = JSON.parse(stepsRes.result.content[0].text) as Record<string, unknown>;
+    expect(stepsRes.result.content[0].text).toBe(JSON.stringify(stepsParsed, null, 2));
+    expect(stepsParsed.total_steps).toBe(1);
+  });
+
+  it('tools/call при ошибке инструмента возвращает isError: true и message; без arguments → ошибка id', async () => {
+    const reader = makeMemorySessionReader({});
+    const { deps: base } = makeFakeDeps({ defaultSessionsDir: '/default/sessions' });
+    const deps = withSessionReader(base, reader);
+
+    expect(
+      await handleMcpMessage(
+        {
+          jsonrpc: '2.0',
+          id: 10,
+          method: 'tools/call',
+          params: { name: 'list_subagents', arguments: { id: 'missing' } },
+        },
+        deps,
+      ),
+    ).toEqual({
+      jsonrpc: '2.0',
+      id: 10,
+      result: {
+        content: [{ type: 'text', text: 'Сессия missing не найдена: /default/sessions/missing.db' }],
+        isError: true,
+      },
+    });
+
+    expect(
+      await handleMcpMessage(
+        {
+          jsonrpc: '2.0',
+          id: 11,
+          method: 'tools/call',
+          params: { name: 'check_subagent', arguments: { id: 'missing' } },
+        },
+        deps,
+      ),
+    ).toEqual({
+      jsonrpc: '2.0',
+      id: 11,
+      result: {
+        content: [{ type: 'text', text: 'Сессия missing не найдена: /default/sessions/missing.db' }],
+        isError: true,
+      },
+    });
+
+    expect(
+      await handleMcpMessage(
+        {
+          jsonrpc: '2.0',
+          id: 12,
+          method: 'tools/call',
+          params: { name: 'get_steps', arguments: { id: 's1', from: 0, to: 100 } },
+        },
+        deps,
+      ),
+    ).toEqual({
+      jsonrpc: '2.0',
+      id: 12,
+      result: {
+        content: [{ type: 'text', text: 'Диапазон from..to — не больше 50 шагов' }],
+        isError: true,
+      },
+    });
+
+    const idErr = 'Параметр id обязателен: строка из латинских букв, цифр, «-» и «_», до 100 символов';
+    for (const toolName of ['list_subagents', 'check_subagent', 'get_steps']) {
+      expect(
+        await handleMcpMessage(
+          {
+            jsonrpc: '2.0',
+            id: `no-args-${toolName}`,
+            method: 'tools/call',
+            params: { name: toolName },
+          },
+          deps,
+        ),
+      ).toEqual({
+        jsonrpc: '2.0',
+        id: `no-args-${toolName}`,
+        result: {
+          content: [{ type: 'text', text: idErr }],
+          isError: true,
+        },
+      });
     }
   });
 });

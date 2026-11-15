@@ -8,7 +8,16 @@ const GUIDE = readFileSync(resolve(process.cwd(), 'docs/VERIFIER_GUIDE.md'), 'ut
 
 describe('docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 ТЗ)', () => {
   it('содержит заголовок раздела и ключевые команды/инструменты/переменную окружения', () => {
-    for (const token of ['## MCP-сервер', 'aoi_mcp.mjs', 'audit_session', 'list_sessions', 'AOI_DUMP_BIN']) {
+    for (const token of [
+      '## MCP-сервер',
+      'aoi_mcp.mjs',
+      'audit_session',
+      'list_sessions',
+      'list_subagents',
+      'check_subagent',
+      'get_steps',
+      'AOI_DUMP_BIN',
+    ]) {
       expect(GUIDE, token).toContain(token);
     }
   });

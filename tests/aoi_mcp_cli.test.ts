@@ -1,7 +1,7 @@
 // SYNTHETIC-FIXTURE: выдуманные секреты (повторы символов), временные файлы шагов и папки сессий для сквозных тестов scripts/aoi_mcp.mjs, спецификация: docs/tasks/step_6.2_tz.md (п.2, п.4).
 import './_guard.mjs';
 import { spawn, spawnSync } from 'node:child_process';
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { copyFileSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
@@ -167,6 +167,9 @@ describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', 
     expect((responses[1].result as { tools: Array<{ name: string }> }).tools.map((t) => t.name)).toEqual([
       'audit_session',
       'list_sessions',
+      'list_subagents',
+      'check_subagent',
+      'get_steps',
     ]);
 
     const listResult = responses[2].result as {
@@ -300,4 +303,142 @@ describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', 
       result: {},
     });
   });
+
+  it('сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db', async () => {
+    const fixturesDir = resolve(process.cwd(), 'tests/fixtures/antigravity');
+    const beforeFixtureFiles = readdirSync(fixturesDir).sort();
+    const dbFiles = beforeFixtureFiles.filter((name) => name.endsWith('.db'));
+    expect(dbFiles).toHaveLength(6);
+
+    const workDir = mkdtempSync(join(tmp, 'antigravity-copies-'));
+    for (const file of dbFiles) {
+      copyFileSync(join(fixturesDir, file), join(workDir, file));
+    }
+
+    const orchId = '7363ff4a-5f34-40b5-85c8-0b899c254816';
+    const killedSubId = '809fe23d-dde9-4f82-b1d0-bb1fd5a48bff';
+
+    try {
+      const res = await runMcpSession(
+        [
+          JSON.stringify({
+            jsonrpc: '2.0',
+            id: 1,
+            method: 'tools/call',
+            params: { name: 'list_subagents', arguments: { id: orchId, dir: workDir } },
+          }),
+          JSON.stringify({
+            jsonrpc: '2.0',
+            id: 2,
+            method: 'tools/call',
+            params: { name: 'check_subagent', arguments: { id: killedSubId, dir: workDir } },
+          }),
+          JSON.stringify({
+            jsonrpc: '2.0',
+            id: 3,
+            method: 'tools/call',
+            params: { name: 'check_subagent', arguments: { id: orchId, dir: workDir } },
+          }),
+          JSON.stringify({
+            jsonrpc: '2.0',
+            id: 4,
+            method: 'tools/call',
+            params: { name: 'get_steps', arguments: { id: orchId, dir: workDir, from: 80 } },
+          }),
+          JSON.stringify({
+            jsonrpc: '2.0',
+            id: 5,
+            method: 'tools/call',
+            params: { name: 'get_steps', arguments: { id: orchId, dir: workDir, from: 80, to: 200 } },
+          }),
+        ],
+        120_000,
+      );
+
+      expect(res.code).toBe(0);
+      const rawLines = res.stdout.trimEnd().split('\n');
+      expect(rawLines).toHaveLength(5);
+
+      const responses = rawLines.map(
+        (line) =>
+          JSON.parse(line) as {
+            id: number;
+            result: { isError: boolean; content: Array<{ type: string; text: string }> };
+          },
+      );
+
+      // 1. list_subagents
+      expect(responses[0].result.isError).toBe(false);
+      const listPayload = JSON.parse(responses[0].result.content[0].text) as {
+        parent_id: string | null;
+        subagents: Array<{
+          conversation_id: string;
+          call_step_idx: number;
+          last_report_step_idx: number | null;
+          kill_step_idx: number | null;
+          inherited: boolean | null;
+        }>;
+        problems: unknown[];
+        unlinked_reports: unknown[];
+      };
+      expect(listPayload.parent_id).toBeNull();
+      expect(listPayload.subagents.map((s) => s.conversation_id)).toEqual([
+        'a82eeb88-6993-4ddc-b480-60184910fb1b',
+        '1641be95-b9a3-48c2-8b8f-2b57efce3ab5',
+        'f9c94f6c-6520-4766-a10f-9340f645b258',
+        '4e1543fd-4ce5-4034-8430-ae487152a9f7',
+        '809fe23d-dde9-4f82-b1d0-bb1fd5a48bff',
+      ]);
+      expect(listPayload.subagents.map((s) => s.call_step_idx)).toEqual([18, 18, 62, 62, 62]);
+      expect(listPayload.subagents.map((s) => s.last_report_step_idx)).toEqual([34, 31, 82, 81, 83]);
+      expect(listPayload.subagents.map((s) => s.kill_step_idx)).toEqual([null, null, null, null, 86]);
+      expect(listPayload.subagents.every((s) => s.inherited === false)).toBe(true);
+      expect(listPayload.problems).toEqual([]);
+      expect(listPayload.unlinked_reports).toEqual([]);
+
+      // 2. check_subagent 809fe23d
+      expect(responses[1].result.isError).toBe(false);
+      const checkPayload = JSON.parse(responses[1].result.content[0].text) as {
+        subagent: { parent_id: string };
+        check: {
+          verdict: string;
+          reports: unknown[];
+          signals: Array<{ code: string }>;
+        };
+      };
+      expect(checkPayload.subagent.parent_id).toBe(orchId);
+      expect(checkPayload.check.verdict).toBe('no_claims');
+      expect(checkPayload.check.reports).toEqual([
+        { parent_step_idx: 83, child_step_idx: 3, claims: [] },
+      ]);
+      expect(checkPayload.check.signals.map((s) => s.code)).toEqual(['killed']);
+
+      // 3. check_subagent на корневом оркестраторе → ошибка «нет родителя»
+      expect(responses[2].result.isError).toBe(true);
+      expect(responses[2].result.content[0].text).toBe(
+        `У саба ${orchId} в базе нет родителя`,
+      );
+
+      // 4. get_steps from: 80
+      expect(responses[3].result.isError).toBe(false);
+      const stepsPayload = JSON.parse(responses[3].result.content[0].text) as {
+        total_steps: number;
+        last_idx: number | null;
+        to: number;
+        steps: Array<{ idx: number }>;
+      };
+      expect(stepsPayload.total_steps).toBe(103);
+      expect(stepsPayload.last_idx).toBe(102);
+      expect(stepsPayload.to).toBe(99);
+      expect(stepsPayload.steps.map((s) => s.idx)).toEqual(
+        Array.from({ length: 20 }, (_, i) => 80 + i),
+      );
+
+      // 5. get_steps from: 80, to: 200 → ошибка диапазона
+      expect(responses[4].result.isError).toBe(true);
+      expect(responses[4].result.content[0].text).toBe('Диапазон from..to — не больше 50 шагов');
+    } finally {
+      expect(readdirSync(fixturesDir).sort()).toEqual(beforeFixtureFiles);
+    }
+  }, 120_000);
 });
