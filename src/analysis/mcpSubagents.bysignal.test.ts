@@ -133,7 +133,14 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
       by_signal: Record<string, number>;
       errors: number;
     };
-    expect(Object.keys(summary)).toEqual(['total', 'by_verdict', 'with_signals', 'by_signal', 'errors']);
+    expect(Object.keys(summary)).toEqual([
+      'total',
+      'needs_attention',
+      'by_verdict',
+      'with_signals',
+      'by_signal',
+      'errors',
+    ]);
     expect(Object.keys(summary.by_signal)).toEqual([
       'no_child',
       'no_report',
@@ -146,6 +153,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
     ]);
     expect(summary).toEqual({
       total: 0,
+      needs_attention: 0,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -216,6 +224,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
     ]);
     expect(res.payload.summary).toEqual({
       total: 1,
+      needs_attention: 1,
       by_verdict: {
         confirmed: 1,
         contradicted: 0,
@@ -331,6 +340,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
     ]);
     expect(res.payload.summary).toEqual({
       total: 1,
+      needs_attention: 1,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -450,6 +460,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
     };
     expect(summary).toEqual({
       total: 3,
+      needs_attention: 3,
       by_verdict: {
         confirmed: 0,
         contradicted: 1,
@@ -490,6 +501,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
 
     expect(res.payload.summary).toEqual({
       total: 2,
+      needs_attention: 2,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,

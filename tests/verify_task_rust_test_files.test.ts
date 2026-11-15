@@ -4,12 +4,18 @@ import './_guard.mjs';
 // Повод: шаг 4.1 (timetravel_tests.rs, timetravel_extra_tests.rs приходилось освобождать трейлером).
 // Каждый тест собирает временный git-репозиторий с копией scripts/ (вместе с настоящим evidence.config.json)
 // и поддельными тест-командами, вердикт читается из verify_task --json (как verify_task_rust.test.ts).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Временные репозитории тестов удаляются после файла, чтобы не копились в %TEMP%.
+const tempDirs: string[] = [];
+afterAll(() => {
+  for (const dir of tempDirs) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+});
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T = 180_000;
@@ -41,6 +47,7 @@ interface Verdict { done: boolean; checks: { ok: boolean; title: string; detail:
 /** Репозиторий, где задача меняет только файл `rel`; все доказательства, кроме мутаций, есть. */
 async function verifyTaskChanging(rel: string, text: string): Promise<Verdict> {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vt-rtests-'));
+  tempDirs.push(dir);
   const write = (p: string, t: string) => {
     fs.mkdirSync(path.dirname(path.join(dir, p)), { recursive: true });
     fs.writeFileSync(path.join(dir, p), t);

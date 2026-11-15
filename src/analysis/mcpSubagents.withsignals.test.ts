@@ -139,7 +139,7 @@ function makeMemoryReader(
 }
 
 describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.11, п.6)', () => {
-  it('1. Ключи: Object.keys(summary) в точном порядке total, by_verdict, with_signals, by_signal, errors', async () => {
+  it('1. Ключи: Object.keys(summary) в точном порядке total, needs_attention, by_verdict, with_signals, by_signal, errors', async () => {
     const reader = makeMemoryReader({
       [`${DIR}/orch-1.db`]: makeSession(null, [], []),
     });
@@ -151,6 +151,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
     const summary = res.payload.summary as Record<string, unknown>;
     expect(Object.keys(summary)).toEqual([
       'total',
+      'needs_attention',
       'by_verdict',
       'with_signals',
       'by_signal',
@@ -158,6 +159,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
     ]);
     expect(summary).toEqual({
       total: 0,
+      needs_attention: 0,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -214,6 +216,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
 
     expect(res.payload.summary).toEqual({
       total: 3,
+      needs_attention: 2,
       by_verdict: {
         confirmed: 3,
         contradicted: 0,
@@ -253,6 +256,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
 
     expect(res.payload.summary).toEqual({
       total: 1,
+      needs_attention: 1,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -301,6 +305,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
 
     expect(res.payload.summary).toEqual({
       total: 3,
+      needs_attention: 2,
       by_verdict: {
         confirmed: 1,
         contradicted: 0,
@@ -345,6 +350,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
 
     expect(res.payload.summary).toEqual({
       total: 1,
+      needs_attention: 1,
       by_verdict: {
         confirmed: 0,
         contradicted: 1,

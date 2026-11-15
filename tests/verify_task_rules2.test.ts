@@ -4,12 +4,18 @@ import './_guard.mjs';
 // в проверке «Мутации [файл]», обязательные typecheck/build для TS, мутации продуктовых скриптов, чистое дерево,
 // роли с продуктовыми скриптами и docs, заготовки CONTRACT-STUB в scripts, .gitignore для приватных .db.
 // Каждый тест собирает временный git-репозиторий с копией scripts/ и поддельными командами (как verify_task_rust.test.ts).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Временные репозитории тестов удаляются после файла, чтобы не копились в %TEMP%.
+const tempDirs: string[] = [];
+afterAll(() => {
+  for (const dir of tempDirs) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+});
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T = 180_000;
@@ -63,6 +69,7 @@ const slug = (cmd: string) => (/typecheck/.test(cmd) ? 'typecheck' : /run build/
 
 function makeRepo(tweak?: (cfg: any) => void) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vt-rules2-'));
+  tempDirs.push(dir);
   const write = (rel: string, text: string) => {
     fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
     fs.writeFileSync(path.join(dir, rel), text);

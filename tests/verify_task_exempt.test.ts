@@ -4,12 +4,18 @@ import './_guard.mjs';
 // Role: auditor и две последние строки, потому что разделитель значений трейлера (%x1E) совпадал с
 // разделителем коммитов в выводе git log. Каждый тест собирает временный git-репозиторий с копией
 // scripts/ и поддельными тест-командами и читает вердикт из verify_task --json (как verify_task_rust.test.ts).
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Временные репозитории тестов удаляются после файла, чтобы не копились в %TEMP%.
+const tempDirs: string[] = [];
+afterAll(() => {
+  for (const dir of tempDirs) fs.rmSync(dir, { recursive: true, force: true, maxRetries: 5, retryDelay: 200 });
+});
 
 const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const T = 180_000;
@@ -50,6 +56,7 @@ const REEXP = 'src-tauri/src/m/reexports.rs';
  *  все доказательства на нём (cargo test, fmt, clippy, KILLED-мутация lib.rs, capture). */
 async function taskWithNonLogicFiles() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'vt-exempt-'));
+  tempDirs.push(dir);
   const write = (rel: string, text: string) => {
     fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true });
     fs.writeFileSync(path.join(dir, rel), text);

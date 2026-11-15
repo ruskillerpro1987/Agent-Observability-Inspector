@@ -128,6 +128,7 @@ describe('сквозной запуск check_all_subagents через scripts/a
         session_id: LIVE_DB_ID,
         summary: {
           total: 0,
+          needs_attention: 0,
           by_verdict: {
             confirmed: 0,
             contradicted: 0,

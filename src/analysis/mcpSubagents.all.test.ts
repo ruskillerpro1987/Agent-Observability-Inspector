@@ -229,6 +229,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
 
     expect(res.payload.summary).toEqual({
       total: 2,
+      needs_attention: 2,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -322,6 +323,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
 
     expect(res.payload.summary).toEqual({
       total: 4,
+      needs_attention: 3,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -370,6 +372,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         session_id: 'empty-orch',
         summary: {
           total: 0,
+          needs_attention: 0,
           by_verdict: {
             confirmed: 0,
             contradicted: 0,
