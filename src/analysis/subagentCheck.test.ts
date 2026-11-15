@@ -290,11 +290,19 @@ describe('subagentCheck: tests_passed', () => {
     expect(out.verdict).toBe('no_claims');
   });
 
-  it('не заявление: 349 failed', () => {
+  it('заявление: 349 failed → tests_failed (без прогонов → contradicted)', () => {
     const report = '349 failed';
     const out = checkSubagent(makeLink(report), [sendMsg(1, 's1', report)]);
-    expect(out.reports[0].claims).toEqual([]);
-    expect(out.verdict).toBe('no_claims');
+    expect(out.reports[0].claims).toEqual([
+      {
+        kind: 'tests_failed',
+        text: '349 failed',
+        status: 'contradicted',
+        child_step_idx: null,
+        detail: 'Саб не запускал тесты',
+      },
+    ]);
+    expect(out.verdict).toBe('contradicted');
   });
 
   it('не заявление: число внутри блока ```', () => {
@@ -1140,7 +1148,7 @@ describe('subagentCheck: факты, порядок входа, чистота',
     ]);
     expect(out.facts?.commands).toBe(3);
     expect(out.facts?.failed_commands).toEqual([
-      { child_step_idx: 5, command: 'npm test', exit_code: 2 },
+      { child_step_idx: 6, command: 'npm test', exit_code: 2 },
     ]);
   });
 

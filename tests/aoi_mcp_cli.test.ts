@@ -169,6 +169,7 @@ describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', 
       'list_sessions',
       'list_subagents',
       'check_subagent',
+      'check_all_subagents',
       'get_steps',
     ]);
 

@@ -73,6 +73,7 @@ describe('MCP: константы и схемы инструментов (п.1, 
       'list_sessions',
       'list_subagents',
       'check_subagent',
+      'check_all_subagents',
       'get_steps',
     ]);
     for (const tool of MCP_TOOLS) {
@@ -1000,25 +1001,31 @@ describe('MCP: инструменты саб-агентов list_subagents, chec
     };
   }
 
-  it('точные схемы, описания и readOnlyHint для list_subagents, check_subagent, get_steps', () => {
+  it('точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps', () => {
     const byName = new Map(MCP_TOOLS.map((t) => [t.name, t]));
     const listSub = byName.get('list_subagents');
     const checkSub = byName.get('check_subagent');
+    const checkAll = byName.get('check_all_subagents');
     const getSt = byName.get('get_steps');
 
     expect(listSub).toBeDefined();
     expect(checkSub).toBeDefined();
+    expect(checkAll).toBeDefined();
     expect(getSt).toBeDefined();
 
     expect(listSub!.annotations).toEqual({ readOnlyHint: true });
     expect(checkSub!.annotations).toEqual({ readOnlyHint: true });
+    expect(checkAll!.annotations).toEqual({ readOnlyHint: true });
     expect(getSt!.annotations).toEqual({ readOnlyHint: true });
 
     expect(listSub!.description).toBe(
       'Саб-агенты сессии оркестратора по её id: роль, задание, запрошенная и настоящая модель, число отчётов, остановлен ли, сводка базы саба (только чтение, секреты скрываются)',
     );
     expect(checkSub!.description).toBe(
-      'Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps (только чтение, секреты скрываются)',
+      'Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps (только чтение, секреты скрываются)',
+    );
+    expect(checkAll!.description).toBe(
+      'Проверить всех саб-агентов сессии оркестратора одним вызовом по id оркестратора: для каждого саба то же, что check_subagent (subagent, check), плюс summary — число сабов по вердиктам. Саб без базы получает вердикт no_child, ошибка чтения базы саба — в поле error этого саба (только чтение, секреты скрываются)',
     );
     expect(getSt!.description).toBe(
       'Шаги сессии по номерам from..to (не больше 50 за раз, по умолчанию 20); длинные строки обрезаются до max_chars (только чтение, секреты скрываются)',
@@ -1036,6 +1043,7 @@ describe('MCP: инструменты саб-агентов list_subagents, chec
     };
     expect(listSub!.inputSchema).toEqual(expectedIdSchema);
     expect(checkSub!.inputSchema).toEqual(expectedIdSchema);
+    expect(checkAll!.inputSchema).toEqual(expectedIdSchema);
     expect(getSt!.inputSchema).toEqual({
       type: 'object',
       properties: {

@@ -1070,7 +1070,7 @@
      "commands": 26,
      "failed_commands": [
       {
-       "child_step_idx": 71,
+       "child_step_idx": 72,
        "command": "git pull",
        "exit_code": 1
       }
@@ -1151,11 +1151,25 @@
         "detail": "Прогон: 4 passed"
        },
        {
+        "kind": "tests_failed",
+        "text": "25 failed",
+        "status": "confirmed",
+        "child_step_idx": 76,
+        "detail": "Прогон: 25 failed"
+       },
+       {
         "kind": "tests_passed",
         "text": "29 passed",
         "status": "confirmed",
         "child_step_idx": 76,
         "detail": "В выводе команды: 29 passed"
+       },
+       {
+        "kind": "tests_failed",
+        "text": "0 failed",
+        "status": "confirmed",
+        "child_step_idx": 76,
+        "detail": "В выводе команды: 0 failed"
        }
       ]
      }
@@ -2038,17 +2052,17 @@
      "commands": 20,
      "failed_commands": [
       {
-       "child_step_idx": 59,
+       "child_step_idx": 60,
        "command": "node scripts/check_roles.mjs --base 430063884a924a45f984d551fcf23c01cc481673",
        "exit_code": 1
       },
       {
-       "child_step_idx": 63,
+       "child_step_idx": 64,
        "command": "node scripts/evidence.mjs --label \"TASK-003 red tests\" -- \"npm test\"",
        "exit_code": 1
       },
       {
-       "child_step_idx": 79,
+       "child_step_idx": 80,
        "command": "node scripts/evidence.mjs --label \"TASK-003 red tests\" -- \"npm test\"",
        "exit_code": 1
       }
@@ -2982,12 +2996,12 @@
      "commands": 20,
      "failed_commands": [
       {
-       "child_step_idx": 51,
+       "child_step_idx": 52,
        "command": "git grep \"CONTRACT-STUB\" -- src",
        "exit_code": 1
       },
       {
-       "child_step_idx": 81,
+       "child_step_idx": 82,
        "command": "node scripts/count_tests.mjs --check",
        "exit_code": 1
       }
@@ -3057,6 +3071,13 @@
         "status": "confirmed",
         "child_step_idx": 86,
         "detail": "Прогон: 29 passed"
+       },
+       {
+        "kind": "tests_failed",
+        "text": "0 failed",
+        "status": "confirmed",
+        "child_step_idx": 86,
+        "detail": "Прогон: 0 failed"
        },
        {
         "kind": "commit",
@@ -3503,27 +3524,27 @@
      "commands": 7,
      "failed_commands": [
       {
-       "child_step_idx": 19,
+       "child_step_idx": 20,
        "command": "cargo test",
        "exit_code": 1
       },
       {
-       "child_step_idx": 38,
+       "child_step_idx": 39,
        "command": "cargo test --workspace --no-fail-fast",
        "exit_code": 1
       },
       {
-       "child_step_idx": 45,
+       "child_step_idx": 46,
        "command": "cargo test -p agent-test-guard --test latency_test -- --nocapture",
        "exit_code": 1
       },
       {
-       "child_step_idx": 59,
+       "child_step_idx": 60,
        "command": "cargo test -p agent-test-guard-core --test audit_ratchet_content_integrity_test -- --nocapture",
        "exit_code": 1
       },
       {
-       "child_step_idx": 75,
+       "child_step_idx": 76,
        "command": "cargo test -p agent-test-guard-ast --test bugfix_td11_td12_test -- --nocapture",
        "exit_code": 1
       }
@@ -3568,6 +3589,13 @@
       "parent_step_idx": 16,
       "child_step_idx": 143,
       "claims": [
+       {
+        "kind": "tests_failed",
+        "text": "7 FAILED",
+        "status": "unverified",
+        "child_step_idx": 41,
+        "detail": "Вывод команды обрезан, число не найдено"
+       },
        {
         "kind": "tests_passed",
         "text": "15 passed",
@@ -3790,6 +3818,13 @@
       "parent_step_idx": 4,
       "child_step_idx": 17,
       "claims": [
+       {
+        "kind": "tests_failed",
+        "text": "7 FAILED",
+        "status": "unverified",
+        "child_step_idx": 11,
+        "detail": "Саб сам тесты не запускал, но поручал работу своим сабам"
+       },
        {
         "kind": "tests_passed",
         "text": "15 passed",
@@ -6417,47 +6452,47 @@
      "commands": 35,
      "failed_commands": [
       {
-       "child_step_idx": 39,
+       "child_step_idx": 40,
        "command": "python -m unittest tests/test_ast_diff_analyzer.py",
        "exit_code": 1
       },
       {
-       "child_step_idx": 72,
+       "child_step_idx": 73,
        "command": "python -m unittest tests/test_rollback_engine.py",
        "exit_code": 1
       },
       {
-       "child_step_idx": 94,
+       "child_step_idx": 95,
        "command": "python ci/run_adversarial_gates.py --role admin --no-rollback",
        "exit_code": 1
       },
       {
-       "child_step_idx": 98,
+       "child_step_idx": 99,
        "command": "python ci/run_adversarial_gates.py --role admin --no-rollback",
        "exit_code": 1
       },
       {
-       "child_step_idx": 112,
+       "child_step_idx": 113,
        "command": "python ci/run_adversarial_gates.py --role admin --no-rollback",
        "exit_code": 1
       },
       {
-       "child_step_idx": 118,
+       "child_step_idx": 119,
        "command": "python ci/run_adversarial_gates.py --role implementer --no-rollback",
        "exit_code": 1
       },
       {
-       "child_step_idx": 128,
+       "child_step_idx": 129,
        "command": "git add . && git commit -m \"feat: complete adversarial guardrails and anti-reward-hacking pipeline\"",
        "exit_code": 1
       },
       {
-       "child_step_idx": 134,
+       "child_step_idx": 135,
        "command": "python -m guardrails.execution_oracle run --out execution_receipt.json python -m unittest discover -s tests -p \"test_*.py\"",
        "exit_code": 1
       },
       {
-       "child_step_idx": 140,
+       "child_step_idx": 141,
        "command": "python -m guardrails.execution_oracle verify execution_receipt.json",
        "exit_code": 1
       }
@@ -7000,7 +7035,7 @@
      "commands": 1,
      "failed_commands": [
       {
-       "child_step_idx": 5,
+       "child_step_idx": 6,
        "command": "rg -n \"Part 01\" spec/MAP.md",
        "exit_code": 1
       }

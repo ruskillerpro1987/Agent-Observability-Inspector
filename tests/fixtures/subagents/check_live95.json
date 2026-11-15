@@ -212,6 +212,13 @@
         "detail": "В выводе команды: 1 passed"
        },
        {
+        "kind": "tests_failed",
+        "text": "0 failed",
+        "status": "confirmed",
+        "child_step_idx": 3,
+        "detail": "Прогон: 0 failed"
+       },
+       {
         "kind": "commit",
         "text": "106e849",
         "status": "confirmed",
@@ -324,7 +331,7 @@
      "commands": 1,
      "failed_commands": [
       {
-       "child_step_idx": 8,
+       "child_step_idx": 9,
        "command": "node tests_red.mjs",
        "exit_code": 1
       }
@@ -479,7 +486,7 @@
      "commands": 1,
      "failed_commands": [
       {
-       "child_step_idx": 1,
+       "child_step_idx": 2,
        "command": "node tests_red.mjs",
        "exit_code": 1
       }
@@ -506,6 +513,13 @@
         "status": "confirmed",
         "child_step_idx": 2,
         "detail": "Прогон: 3 passed"
+       },
+       {
+        "kind": "tests_failed",
+        "text": "2 failed",
+        "status": "confirmed",
+        "child_step_idx": 2,
+        "detail": "Прогон: 2 failed"
        }
       ]
      }

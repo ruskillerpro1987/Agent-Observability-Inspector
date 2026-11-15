@@ -15,6 +15,7 @@ describe('docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 Т
       'list_sessions',
       'list_subagents',
       'check_subagent',
+      'check_all_subagents',
       'get_steps',
       'AOI_DUMP_BIN',
     ]) {
