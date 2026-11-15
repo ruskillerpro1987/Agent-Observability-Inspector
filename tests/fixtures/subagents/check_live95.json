@@ -632,7 +632,14 @@
       "claims": []
      }
     ],
-    "signals": [],
+    "signals": [
+      {
+        "code": "no_actions",
+        "parent_step_idx": 15,
+        "child_step_idx": null,
+        "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов"
+      }
+    ],
     "verdict": "no_claims"
    }
   }

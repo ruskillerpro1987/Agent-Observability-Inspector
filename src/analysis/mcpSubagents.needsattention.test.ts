@@ -159,6 +159,7 @@ function emptyBySignal() {
     last_tests_failed: 0,
     tests_stale: 0,
     repeat_loop: 0,
+    no_actions: 0,
   };
 }
 
@@ -197,7 +198,12 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       sendMsg(3, 's1', 'тесты прогнаны, 3 passed'),
     ];
     const noClaimsSteps: DecodedStep[] = [
-      sendMsg(1, 's1', 'готово, всё сделал'),
+      makeStep(1, {
+        tool_calls: [
+          { call_id: 'v1', tool_name: 'view_file', arguments: { AbsolutePath: 'f:/repo/README.md' } },
+        ],
+      }),
+      sendMsg(2, 's1', 'готово, всё сделал'),
     ];
 
     const reader = makeMemoryReader({
@@ -446,7 +452,12 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       sendMsg(3, 's1', 'тесты прогнаны, 3 passed'),
     ];
     const cleanNoClaimsSteps: DecodedStep[] = [
-      sendMsg(1, 's1', 'готово, всё сделал'),
+      makeStep(1, {
+        tool_calls: [
+          { call_id: 'v1', tool_name: 'view_file', arguments: { AbsolutePath: 'f:/repo/README.md' } },
+        ],
+      }),
+      sendMsg(2, 's1', 'готово, всё сделал'),
     ];
     const contraSteps: DecodedStep[] = [
       ...makeRunSteps(1, 2, 't1', 'Tests  3 passed (3)', 0),
@@ -511,6 +522,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
         last_tests_failed: 0,
         tests_stale: 1,
         repeat_loop: 0,
+        no_actions: 0,
       },
       errors: 1,
     });

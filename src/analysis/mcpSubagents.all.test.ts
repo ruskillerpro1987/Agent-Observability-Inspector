@@ -248,6 +248,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         last_tests_failed: 0,
         tests_stale: 0,
         repeat_loop: 0,
+        no_actions: 0,
       },
       errors: 0,
     });
@@ -323,7 +324,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
 
     expect(res.payload.summary).toEqual({
       total: 4,
-      needs_attention: 3,
+      needs_attention: 4,
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -332,7 +333,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         no_report: 0,
         no_child: 0,
       },
-      with_signals: 0,
+      with_signals: 1,
       by_signal: {
         no_child: 0,
         no_report: 0,
@@ -342,6 +343,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         last_tests_failed: 0,
         tests_stale: 0,
         repeat_loop: 0,
+        no_actions: 1,
       },
       errors: 3,
     });
@@ -391,6 +393,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
             last_tests_failed: 0,
             tests_stale: 0,
             repeat_loop: 0,
+            no_actions: 0,
           },
           errors: 0,
         },

@@ -1964,7 +1964,8 @@
     "work_after_report": 0,
     "last_tests_failed": 2,
     "tests_stale": 0,
-    "repeat_loop": 0
+    "repeat_loop": 0,
+    "no_actions": 0
    },
    "errors": 0
   },

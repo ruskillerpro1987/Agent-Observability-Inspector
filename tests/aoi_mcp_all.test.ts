@@ -147,6 +147,7 @@ describe('сквозной запуск check_all_subagents через scripts/a
             last_tests_failed: 0,
             tests_stale: 0,
             repeat_loop: 0,
+            no_actions: 0,
           },
           errors: 0,
         },
