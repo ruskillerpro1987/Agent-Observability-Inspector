@@ -1,6 +1,11 @@
 import type { DecodedStep } from '../types/domain';
 import { maskDeep } from './secretMask';
-import { checkSubagent, type SubagentLinkInput, type SubVerdict } from './subagentCheck';
+import {
+  checkSubagent,
+  type SubagentLinkInput,
+  type SubSignalCode,
+  type SubVerdict,
+} from './subagentCheck';
 
 export interface SessionReader {
   fileExists(path: string): Promise<boolean>;
@@ -405,6 +410,16 @@ export async function checkAllSubagentsTool(
     no_report: 0,
     no_child: 0,
   };
+  const bySignal: Record<SubSignalCode, number> = {
+    no_child: 0,
+    no_report: 0,
+    killed: 0,
+    report_not_in_child: 0,
+    work_after_report: 0,
+    last_tests_failed: 0,
+    tests_stale: 0,
+    repeat_loop: 0,
+  };
   let errors = 0;
   const subagents: Array<{
     subagent: Record<string, unknown>;
@@ -434,6 +449,13 @@ export async function checkAllSubagentsTool(
       childLoaded.status === 'ok' ? (childLoaded.session.steps as DecodedStep[]) : null;
     const check = checkSubagent(link as unknown as SubagentLinkInput, childSteps);
     byVerdict[check.verdict] += 1;
+    const seenSignals = new Set<SubSignalCode>();
+    for (const signal of check.signals) {
+      seenSignals.add(signal.code);
+    }
+    for (const code of seenSignals) {
+      bySignal[code] += 1;
+    }
     subagents.push({
       subagent,
       check,
@@ -446,6 +468,7 @@ export async function checkAllSubagentsTool(
     summary: {
       total: subagents.length,
       by_verdict: byVerdict,
+      by_signal: bySignal,
       errors,
     },
     subagents,

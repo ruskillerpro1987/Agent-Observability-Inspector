@@ -591,7 +591,7 @@ function buildSignals(
 
   if (lastCut !== null && scopedRuns.length > 0) {
     const lastRunStepIdx = scopedRuns[scopedRuns.length - 1].child_step_idx;
-    let staleFilesCount = 0;
+    const staleFilePaths: string[] = [];
     let firstStaleStepIdx: number | null = null;
     for (const file of ctx.facts.files_written) {
       if (IGNORED_STALE_FILE_EXT_RE.test(file.path)) {
@@ -601,18 +601,22 @@ function buildSignals(
         (idx) => idx > lastRunStepIdx && idx <= lastCut,
       );
       if (firstEditAfterRun !== undefined) {
-        staleFilesCount += 1;
+        staleFilePaths.push(file.path);
         if (firstStaleStepIdx === null || firstEditAfterRun < firstStaleStepIdx) {
           firstStaleStepIdx = firstEditAfterRun;
         }
       }
     }
+    const staleFilesCount = staleFilePaths.length;
     if (staleFilesCount > 0 && firstStaleStepIdx !== null) {
+      const preview = staleFilePaths.slice(0, 5).join(', ');
+      const pathsSummary =
+        staleFilesCount > 5 ? `${preview} и ещё ${staleFilesCount - 5}` : preview;
       signals.push({
         code: 'tests_stale',
         parent_step_idx: lastReportParentStepIdx,
         child_step_idx: firstStaleStepIdx,
-        detail: `После последнего прогона тестов (шаг ${lastRunStepIdx}) изменено файлов: ${staleFilesCount}`,
+        detail: `После последнего прогона тестов (шаг ${lastRunStepIdx}) изменено файлов: ${staleFilesCount} — ${pathsSummary}`,
       });
     }
   }
