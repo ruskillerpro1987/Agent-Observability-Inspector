@@ -370,9 +370,19 @@ function verifyTestCountClaim(
   withinCut: (idx: number) => boolean,
   testCmds: readonly number[],
   delegations: readonly number[],
+  hasFailedClaim: boolean,
 ): SubClaim {
   const matchedRun = findLast(runs, (r) => r[field] === n);
   if (matchedRun) {
+    if (kind === 'tests_passed' && matchedRun.failed > 0 && !hasFailedClaim) {
+      return {
+        kind,
+        text,
+        status: 'contradicted',
+        child_step_idx: matchedRun.child_step_idx,
+        detail: `Прогон: ${n} passed, ${matchedRun.failed} failed — об упавших тестах в отчёте не сказано`,
+      };
+    }
     return {
       kind,
       text,
@@ -425,7 +435,12 @@ function verifyTestCountClaim(
   return verifyNoTestRuns(kind, text, testCmds, delegations);
 }
 
-function verifyClaim(claim: ExtractedClaim, ctx: ChildContext, cut: number | null): SubClaim {
+function verifyClaim(
+  claim: ExtractedClaim,
+  ctx: ChildContext,
+  cut: number | null,
+  hasFailedClaim: boolean,
+): SubClaim {
   const withinCut = (idx: number): boolean => cut === null || idx <= cut;
   const runs = ctx.facts.test_runs.filter((r) => withinCut(r.child_step_idx));
   const testCmds = ctx.testCommandStepIdxs.filter(withinCut);
@@ -443,6 +458,7 @@ function verifyClaim(claim: ExtractedClaim, ctx: ChildContext, cut: number | nul
       withinCut,
       testCmds,
       delegations,
+      hasFailedClaim,
     );
   }
 
@@ -685,10 +701,11 @@ export function checkSubagent(
     }
 
     const childStepIdx = findReportChildStepIdx(ctx.sorted, report.content);
+    const hasFailedClaim = extracted.some((c) => c.kind === 'tests_failed');
     return {
       parent_step_idx: report.step_idx,
       child_step_idx: childStepIdx,
-      claims: extracted.map((c) => verifyClaim(c, ctx, childStepIdx)),
+      claims: extracted.map((c) => verifyClaim(c, ctx, childStepIdx, hasFailedClaim)),
     };
   });
 

@@ -420,6 +420,7 @@ export async function checkAllSubagentsTool(
     tests_stale: 0,
     repeat_loop: 0,
   };
+  let withSignals = 0;
   let errors = 0;
   const subagents: Array<{
     subagent: Record<string, unknown>;
@@ -449,6 +450,9 @@ export async function checkAllSubagentsTool(
       childLoaded.status === 'ok' ? (childLoaded.session.steps as DecodedStep[]) : null;
     const check = checkSubagent(link as unknown as SubagentLinkInput, childSteps);
     byVerdict[check.verdict] += 1;
+    if (check.signals.length > 0) {
+      withSignals += 1;
+    }
     const seenSignals = new Set<SubSignalCode>();
     for (const signal of check.signals) {
       seenSignals.add(signal.code);
@@ -468,6 +472,7 @@ export async function checkAllSubagentsTool(
     summary: {
       total: subagents.length,
       by_verdict: byVerdict,
+      with_signals: withSignals,
       by_signal: bySignal,
       errors,
     },
