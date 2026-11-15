@@ -1,0 +1,134 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.stale.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.stale.test.ts (9 tests | 4 failed) 36ms
+   × subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 1. Пример из п.1: прогон → a.ts, NOTES.MD, снова a.ts, b.json → отчёт (шаг 30) → K=2, child_step_idx=4 21ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+   × subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 2. Документы: .md/.MD/.markdown/.txt/.rst/.log не считаются; readme.md.ts и файл без расширения считаются 5ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+   ✓ subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 3. Граница прогона: до прогона — нет; между двумя прогонами до отчёта — нет; после последнего прогона — есть 1ms
+   ✓ subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 4. Граница отчёта: правка после отчёта → work_after_report без tests_stale; прогон1 → правка → отчёт → прогон2 → tests_stale с R=прогон1 и work_after_report 1ms
+   ✓ subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 5. Несколько отчётов: срез — последний отчёт по шагу саба, правка между первым и последним после прогона → parent_step_idx последнего отчёта 1ms
+   ✓ subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 6. Нет условий: без прогонов → нет сигнала; отчёт не найден в сабе → report_not_in_child без tests_stale 1ms
+   × subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 7. Счёт: три файла, один правился дважды, правки идут не по порядку files_written → K=3, child_step_idx наименьший 2ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+   ✓ subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 8. Порядок и вердикт: красный последний прогон + правка → last_tests_failed, затем tests_stale; заявление «все тесты зелёные» при зелёном прогоне и правке → confirmed + tests_stale 1ms
+   × subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 9. Чистота: вход не меняется, перемешанный порядок шагов даёт тот же результат 1ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.stale.test.ts > subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 1. Пример из п.1: прогон → a.ts, NOTES.MD, снова a.ts, b.json → отчёт (шаг 30) → K=2, child_step_idx=4
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 4,
++     "child_step_idx": 7,
+      "code": "tests_stale",
+      "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 2",
+      "parent_step_idx": 30,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stale.test.ts:103:25
+    101| 
+    102|     const out = checkSubagent(makeLink([{ step_idx: 30, content: 'гото…
+    103|     expect(out.signals).toEqual([
+       |                         ^
+    104|       {
+    105|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/analysis/subagentCheck.stale.test.ts > subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 2. Документы: .md/.MD/.markdown/.txt/.rst/.log не считаются; readme.md.ts и файл без расширения считаются
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 3,
++     "child_step_idx": 4,
+      "code": "tests_stale",
+      "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 2",
+      "parent_step_idx": 21,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stale.test.ts:137:37
+    135|       codeAndNoExtSteps,
+    136|     );
+    137|     expect(codeAndNoExtOut.signals).toEqual([
+       |                                     ^
+    138|       {
+    139|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/analysis/subagentCheck.stale.test.ts > subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 7. Счёт: три файла, один правился дважды, правки идут не по порядку files_written → K=3, child_step_idx наименьший
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 6,
++     "child_step_idx": 8,
+      "code": "tests_stale",
+      "detail": "После последнего прогона тестов (шаг 5) изменено файлов: 3",
+      "parent_step_idx": 12,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stale.test.ts:280:25
+    278|       `${WORKSPACE}/src/third.ts`,
+    279|     ]);
+    280|     expect(out.signals).toEqual([
+       |                         ^
+    281|       {
+    282|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/analysis/subagentCheck.stale.test.ts > subagentCheck: сигнал tests_stale (шаг 9.9, п.5) > 9. Чистота: вход не меняется, перемешанный порядок шагов даёт тот же результат
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 3,
++     "child_step_idx": 5,
+      "code": "tests_stale",
+      "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 2",
+      "parent_step_idx": 18,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stale.test.ts:366:32
+    364| 
+    365|     expect(resShuffled).toEqual(resOrdered);
+    366|     expect(resOrdered.signals).toEqual([
+       |                                ^
+    367|       {
+    368|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 5 passed (9)
+   Start at  15:05:23
+   Duration  572ms (transform 179ms, setup 0ms, collect 227ms, tests 36ms, environment 0ms, prepare 110ms)
+
