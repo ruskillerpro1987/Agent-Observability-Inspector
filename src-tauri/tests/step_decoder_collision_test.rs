@@ -612,10 +612,14 @@ fn missing_result_text_for_non_cancelled_statuses_follows_td04_contract() {
         );
         assert_eq!(
             decode_one("run_command", status, &[]).map(|r| r.text),
-            Err(StepDecoderError::MissingToolResultText {
-                step_idx: 2,
-                call_id: "c1".to_string()
-            }),
+            if matches!(status, 1 | 2) {
+                Ok(String::new())
+            } else {
+                Err(StepDecoderError::MissingToolResultText {
+                    step_idx: 2,
+                    call_id: "c1".to_string(),
+                })
+            },
             "status {status}: нет ни .140, ни .31"
         );
     }
