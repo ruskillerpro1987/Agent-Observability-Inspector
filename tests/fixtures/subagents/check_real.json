@@ -1246,7 +1246,8 @@
         57
        ]
       }
-     ]
+     ],
+     "files_read": []
     },
     "reports": [
      {
@@ -2327,7 +2328,8 @@
         51
        ]
       }
-     ]
+     ],
+     "files_read": []
     },
     "reports": [
      {
@@ -3384,7 +3386,8 @@
         67
        ]
       }
-     ]
+     ],
+     "files_read": []
     },
     "reports": [
      {
@@ -3951,7 +3954,8 @@
       }
      ],
      "commits": [],
-     "files_written": []
+     "files_written": [],
+     "files_read": []
     },
     "reports": [
      {
@@ -4180,7 +4184,8 @@
      "failed_commands": [],
      "test_runs": [],
      "commits": [],
-     "files_written": []
+     "files_written": [],
+     "files_read": []
     },
     "reports": [
      {
@@ -7196,7 +7201,8 @@
         142
        ]
       }
-     ]
+     ],
+     "files_read": []
     },
     "reports": [
      {
@@ -7390,7 +7396,8 @@
      "failed_commands": [],
      "test_runs": [],
      "commits": [],
-     "files_written": []
+     "files_written": [],
+     "files_read": []
     },
     "reports": [],
     "signals": [
@@ -7606,7 +7613,8 @@
         98
        ]
       }
-     ]
+     ],
+     "files_read": []
     },
     "reports": [
      {

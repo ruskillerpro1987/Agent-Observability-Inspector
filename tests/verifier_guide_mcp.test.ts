@@ -24,6 +24,7 @@ describe('docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 Т
       'with_signals',
       'needs_attention',
       'no_actions',
+      'files_read',
       'AOI_DUMP_BIN',
     ]) {
       expect(GUIDE, token).toContain(token);

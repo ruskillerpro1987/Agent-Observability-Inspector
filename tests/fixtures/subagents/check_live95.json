@@ -201,7 +201,8 @@
         4
        ]
       }
-     ]
+     ],
+     "files_read": []
     },
     "reports": [
      {
@@ -362,7 +363,8 @@
       }
      ],
      "commits": [],
-     "files_written": []
+     "files_written": [],
+     "files_read": []
     },
     "reports": [
      {
@@ -523,7 +525,8 @@
       }
      ],
      "commits": [],
-     "files_written": []
+     "files_written": [],
+     "files_read": []
     },
     "reports": [
      {
@@ -623,7 +626,8 @@
      "failed_commands": [],
      "test_runs": [],
      "commits": [],
-     "files_written": []
+     "files_written": [],
+     "files_read": []
     },
     "reports": [
      {
@@ -633,12 +637,12 @@
      }
     ],
     "signals": [
-      {
-        "code": "no_actions",
-        "parent_step_idx": 15,
-        "child_step_idx": null,
-        "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов"
-      }
+     {
+      "code": "no_actions",
+      "parent_step_idx": 15,
+      "child_step_idx": 7,
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов"
+     }
     ],
     "verdict": "no_claims"
    }

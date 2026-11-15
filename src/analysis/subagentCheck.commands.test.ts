@@ -1,4 +1,5 @@
 // Написан tester по ТЗ 9.8 (п.5)
+// Правка верификатора 9.14: в ожиданиях facts добавлен files_read
 // SYNTHETIC-FIXTURE: собранные вручную DecodedStep для тестов facts.commands и parent_step_idx сигналов; спецификация: docs/tasks/step_9.8_tz.md п.1 и п.5
 import '../../tests/_guard.mjs';
 import { describe, expect, it } from 'vitest';
@@ -121,6 +122,7 @@ describe('subagentCheck: facts.commands и parent_step_idx сигналов (ш�
       test_runs: [{ child_step_idx: 8, passed: 1, failed: 1, skipped: 0 }],
       commits: [],
       files_written: [],
+      files_read: [{ path: 'f:/repo/a.ts', child_step_idxs: [3] }],
     });
   });
 
@@ -192,6 +194,7 @@ describe('subagentCheck: facts.commands и parent_step_idx сигналов (ш�
       test_runs: [],
       commits: [],
       files_written: [],
+      files_read: [],
     });
 
     const noChild = checkSubagent(makeLink([{ step_idx: 100, content: 'готово' }]), null);

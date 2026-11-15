@@ -1,4 +1,5 @@
 // Написан tester по ТЗ 9.13 (п.6)
+// Правка верификатора 9.14: child_step_idx у no_actions — шаг send_message последнего отчёта, найденного в сессии саба
 // SYNTHETIC-FIXTURE: поддельные объекты сессий и SessionReader в памяти для проверки сигнала no_actions в checkAllSubagentsTool; спецификация: docs/tasks/step_9.13_tz.md п.2 и п.6
 import '../../tests/_guard.mjs';
 import { describe, expect, it } from 'vitest';
@@ -217,7 +218,7 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
       {
         code: 'no_actions',
         parent_step_idx: 20,
-        child_step_idx: null,
+        child_step_idx: 1,
         detail: 'Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов',
       },
     ]);

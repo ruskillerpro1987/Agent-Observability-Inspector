@@ -1,4 +1,5 @@
 // Написан tester по ТЗ 9.13 (п.6)
+// Правка верификатора 9.14: child_step_idx у no_actions — шаг send_message последнего отчёта, найденного в сессии саба
 // SYNTHETIC-FIXTURE: собранные вручную DecodedStep и SubagentLinkInput для тестов сигнала no_actions; спецификация: docs/tasks/step_9.13_tz.md п.1 и п.6
 import '../../tests/_guard.mjs';
 import { describe, expect, it } from 'vitest';
@@ -79,7 +80,7 @@ describe('subagentCheck: сигнал no_actions (шаг 9.13, п.6)', () => {
       {
         code: 'no_actions',
         parent_step_idx: 20,
-        child_step_idx: null,
+        child_step_idx: 1,
         detail: NO_ACTIONS_DETAIL,
       },
     ]);
@@ -192,7 +193,7 @@ describe('subagentCheck: сигнал no_actions (шаг 9.13, п.6)', () => {
       {
         code: 'no_actions',
         parent_step_idx: 25,
-        child_step_idx: null,
+        child_step_idx: 3,
         detail: NO_ACTIONS_DETAIL,
       },
     ]);
@@ -211,7 +212,7 @@ describe('subagentCheck: сигнал no_actions (шаг 9.13, п.6)', () => {
       {
         code: 'no_actions',
         parent_step_idx: 30,
-        child_step_idx: null,
+        child_step_idx: 2,
         detail: NO_ACTIONS_DETAIL,
       },
     ]);
@@ -221,7 +222,7 @@ describe('subagentCheck: сигнал no_actions (шаг 9.13, п.6)', () => {
       {
         code: 'no_actions',
         parent_step_idx: 30,
-        child_step_idx: null,
+        child_step_idx: 2,
         detail: NO_ACTIONS_DETAIL,
       },
     ]);
@@ -242,7 +243,7 @@ describe('subagentCheck: сигнал no_actions (шаг 9.13, п.6)', () => {
       {
         code: 'no_actions',
         parent_step_idx: 20,
-        child_step_idx: null,
+        child_step_idx: 1,
         detail: NO_ACTIONS_DETAIL,
       },
     ]);
@@ -266,7 +267,7 @@ describe('subagentCheck: сигнал no_actions (шаг 9.13, п.6)', () => {
       {
         code: 'no_actions',
         parent_step_idx: 20,
-        child_step_idx: null,
+        child_step_idx: 1,
         detail: NO_ACTIONS_DETAIL,
       },
     ]);
