@@ -1671,3 +1671,31 @@ AssertionError: expected true to be false // Object.is equality
 - Прогоны: baseline RUN-4802 (exit 0) · mutant RUN-4803 (exit 1) · restored RUN-4804 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 3 из 9 failed)**
 
+### RUN-4805 — step 9.4 verify_task
+- Время: 2026-11-15T07:53:23.798Z · длительность 0.6s
+- HEAD: `8f88af4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 345a25d`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-4805.log` (sha256 8b2fe333f5d51b09)
+
+```text
+Задача 345a25d..8f88af4 · последний коммит с кодом 36ec5d0
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-4761 на cdf56e5: exit 1, 2741 passed, 51 failed
+✔ Зелёный гейт [UNIT]: RUN-4767 на 36ec5d0: 2792 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-4765 на 36ec5d0: exit 0
+✔ Обязательная команда «npm run build»: RUN-4766 на 36ec5d0: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-4767 на 36ec5d0: 2792 passed, 0 failed
+✔ Мутации [scripts/aoi_mcp.mjs]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на 36ec5d0: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 36ec5d0: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 36ec5d0: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 48
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
