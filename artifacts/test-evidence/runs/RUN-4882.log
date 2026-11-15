@@ -1,0 +1,53 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.all.test.ts (8 tests | 1 failed) 52ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 25ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > равенство с check_subagent: для каждого из 4 сабов subagent и check равны checkSubagentTool (и при max_chars: 20000) 13ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > саб без базы с отчётом → no_child, саб без базы без отчёта → no_report 1ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict 8ms
+     → expected { Object (total, by_verdict, ...) } to deeply equal { Object (total, by_verdict, ...) }
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > сабов нет → total: 0, шесть нулей в by_verdict, errors: 0, subagents: [] 0ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > секрет маскируется (masked_secrets > 0), длинная строка обрезается по max_chars (truncated_strings > 0), входные данные не мутируются 2ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки аргументов и оркестратора совпадают с check_subagent 0ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict
+AssertionError: expected { Object (total, by_verdict, ...) } to deeply equal { Object (total, by_verdict, ...) }
+
+- Expected
++ Received
+
+  {
+    "by_verdict": {
+      "confirmed": 0,
+      "contradicted": 0,
+-     "no_child": 0,
++     "no_child": 3,
+      "no_claims": 1,
+      "no_report": 0,
+      "unverified": 0,
+    },
+-   "errors": 3,
++   "errors": 0,
+    "total": 4,
+  }
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:312:33
+    310|     if (!res.ok) throw new Error('unreachable');
+    311| 
+    312|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    313|       total: 4,
+    314|       by_verdict: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:00:41
+   Duration  572ms (transform 179ms, setup 0ms, collect 234ms, tests 52ms, environment 0ms, prepare 96ms)
+

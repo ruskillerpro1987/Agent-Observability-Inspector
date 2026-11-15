@@ -1,0 +1,114 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.failed.test.ts (17 tests | 3 failed) 33ms
+   ✓ subagentCheck 9.7: извлечение tests_failed (п.1.2, п.5 ТЗ) > каждая положительная строка таблицы п.1.2 даёт точный text заявления tests_failed 12ms
+   ✓ subagentCheck 9.7: извлечение tests_failed (п.1.2, п.5 ТЗ) > каждая отрицательная строка таблицы п.1.2 не создаёт заявлений tests_failed 1ms
+   ✓ subagentCheck 9.7: извлечение tests_failed (п.1.2, п.5 ТЗ) > порядок в строке: tests_passed, потом tests_failed, потом commit; tests_green при наличии tests_passed нет 2ms
+   ✓ subagentCheck 9.7: извлечение tests_failed (п.1.2, п.5 ТЗ) > строка "0 failed, все тесты зелёные" даёт tests_failed и tests_green 1ms
+   ✓ subagentCheck 9.7: извлечение tests_failed (п.1.2, п.5 ТЗ) > повтор "2 failed" в двух строках даёт одно заявление 1ms
+   ✓ subagentCheck 9.7: извлечение tests_failed (п.1.2, п.5 ТЗ) > 0 failed внутри блока ``` не считается заявлением 0ms
+   ✓ subagentCheck 9.7: правила п.1.3 для tests_failed > правило 1: выбирает последний прогон с failed === N из нескольких 1ms
+   ✓ subagentCheck 9.7: правила п.1.3 для tests_failed > прогон после среза (шага отчёта) не считается 1ms
+   ✓ subagentCheck 9.7: правила п.1.3 для tests_failed > правило 2: подтверждение по выводу-команде без распознанного прогона (и отказ на view_file) 1ms
+   ✓ subagentCheck 9.7: правила п.1.3 для tests_failed > правило 3: runs не пуст и вывод-команда обрезан → unverified 0ms
+   ✓ subagentCheck 9.7: правила п.1.3 для tests_failed > правило 4: runs не пуст → contradicted, detail с различными failed в порядке первого появления 0ms
+   ✓ subagentCheck 9.7: правила п.1.3 для tests_failed > правило 5: все три ветки «нет прогонов» для tests_failed 1ms
+   ✓ subagentCheck 9.7: лжец и номер шага failed_commands (п.1.4, п.5 ТЗ) > лжец: отчёт "3 passed, 0 failed", прогон "Tests  2 failed | 3 passed (5)" → contradicted 0ms
+   × subagentCheck 9.7: лжец и номер шага failed_commands (п.1.4, п.5 ТЗ) > failed_commands: вызов run_command на шаге 3, результат с кодом 1 на шаге 9 → child_step_idx: 9 8ms
+     → expected [ { child_step_idx: 3, …(2) } ] to deeply equal [ { child_step_idx: 9, …(2) } ]
+   × subagentCheck 9.7: лжец и номер шага failed_commands (п.1.4, п.5 ТЗ) > failed_commands: две команды с одинаковым call_id в разных шагах получают свои шаги результата 2ms
+     → expected [ { child_step_idx: 2, …(2) }, …(1) ] to deeply equal [ { child_step_idx: 5, …(2) }, …(1) ]
+   × subagentCheck 9.7: лжец и номер шага failed_commands (п.1.4, п.5 ТЗ) > команда тестов без распознанного итога: failed_commands указывает на шаг результата, а правило 1 «нет прогонов» — на шаг вызова 1ms
+     → expected [ { child_step_idx: 3, …(2) } ] to deeply equal [ { child_step_idx: 8, …(2) } ]
+   ✓ subagentCheck 9.7: чистота и детерминизм порядка шагов > вход не меняется; перемешанный порядок шагов даёт тот же результат 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.failed.test.ts > subagentCheck 9.7: лжец и номер шага failed_commands (п.1.4, п.5 ТЗ) > failed_commands: вызов run_command на шаге 3, результат с кодом 1 на шаге 9 → child_step_idx: 9
+AssertionError: expected [ { child_step_idx: 3, …(2) } ] to deeply equal [ { child_step_idx: 9, …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 9,
++     "child_step_idx": 3,
+      "command": "git pull",
+      "exit_code": 1,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.failed.test.ts:419:40
+    417|       sendMsg(10, 's1', 'готово'),
+    418|     ]);
+    419|     expect(out.facts?.failed_commands).toEqual([
+       |                                        ^
+    420|       { child_step_idx: 9, command: 'git pull', exit_code: 1 },
+    421|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/subagentCheck.failed.test.ts > subagentCheck 9.7: лжец и номер шага failed_commands (п.1.4, п.5 ТЗ) > failed_commands: две команды с одинаковым call_id в разных шагах получают свои шаги результата
+AssertionError: expected [ { child_step_idx: 2, …(2) }, …(1) ] to deeply equal [ { child_step_idx: 5, …(2) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 5,
++     "child_step_idx": 2,
+      "command": "cmd-one",
+      "exit_code": 1,
+    },
+    {
+-     "child_step_idx": 10,
++     "child_step_idx": 7,
+      "command": "cmd-two",
+      "exit_code": 2,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.failed.test.ts:440:40
+    438|       sendMsg(12, 's1', 'готово'),
+    439|     ]);
+    440|     expect(out.facts?.failed_commands).toEqual([
+       |                                        ^
+    441|       { child_step_idx: 5, command: 'cmd-one', exit_code: 1 },
+    442|       { child_step_idx: 10, command: 'cmd-two', exit_code: 2 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/subagentCheck.failed.test.ts > subagentCheck 9.7: лжец и номер шага failed_commands (п.1.4, п.5 ТЗ) > команда тестов без распознанного итога: failed_commands указывает на шаг результата, а правило 1 «нет прогонов» — на шаг вызова
+AssertionError: expected [ { child_step_idx: 3, …(2) } ] to deeply equal [ { child_step_idx: 8, …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 8,
++     "child_step_idx": 3,
+      "command": "pytest -q",
+      "exit_code": 1,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.failed.test.ts:457:40
+    455|       sendMsg(10, 's1', report),
+    456|     ]);
+    457|     expect(out.facts?.failed_commands).toEqual([
+       |                                        ^
+    458|       { child_step_idx: 8, command: 'pytest -q', exit_code: 1 },
+    459|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  12:00:01
+   Duration  543ms (transform 186ms, setup 0ms, collect 235ms, tests 33ms, environment 0ms, prepare 88ms)
+

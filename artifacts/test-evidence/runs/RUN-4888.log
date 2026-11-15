@@ -1,0 +1,878 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.all.test.ts (8 tests | 5 failed) 51ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 26ms
+     → expected { …(5) } to deeply equal { …(5) }
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > равенство с check_subagent: для каждого из 4 сабов subagent и check равны checkSubagentTool (и при max_chars: 20000) 12ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > саб без базы с отчётом → no_child, саб без базы без отчёта → no_report 1ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict 1ms
+     → expected { Object (total, by_verdict, ...) } to deeply equal { Object (total, by_verdict, ...) }
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > сабов нет → total: 0, шесть нулей в by_verdict, errors: 0, subagents: [] 0ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > секрет маскируется (masked_secrets > 0), длинная строка обрезается по max_chars (truncated_strings > 0), входные данные не мутируются 3ms
+     → expected '{"session_id":"orch","summary":{"tota…' to contain '[скрыто]'
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки аргументов и оркестратора совпадают с check_subagent 1ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 5ms
+     → expected { …(5) } to deeply equal { …(5) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+@@ -3,78 +3,58 @@
+    "session_id": "c8463206-735d-471c-856b-2efb8a32938d",
+    "subagents": [
+      {
+        "check": {
+          "conversation_id": "04066578-1c27-420d-8871-7404e876d414",
+-         "facts": {
+-           "commands": 2,
+-           "commits": [
+-             {
+-               "child_step_idx": 7,
+-               "hash": "6aa285a",
+-               "message": "s1: run2",
+-             },
+-           ],
+-           "failed_commands": [],
+-           "files_written": [
+-             {
+-               "child_step_idxs": [
+-                 4,
+-               ],
+-               "path": "f:/AI/aoi_live95/s1_run2.txt",
+-             },
+-           ],
+-           "step_count": 11,
+-           "test_runs": [
+-             {
+-               "child_step_idx": 3,
+-               "failed": 0,
+-               "passed": 4,
+-               "skipped": 0,
+-             },
+-           ],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 8,
++             "child_step_idx": null,
+              "claims": [
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 4 passed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "4 passed",
+                },
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "В выводе команды: 1 passed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "1 passed",
+                },
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 0 failed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_failed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "0 failed",
+                },
+                {
+-                 "child_step_idx": 7,
+-                 "detail": "Коммит саба: 6aa285a s1: run2",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "commit",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "6aa285a",
+                },
+              ],
+              "parent_step_idx": 19,
+            },
+          ],
+-         "signals": [],
++         "signals": [
++           {
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
++             "parent_step_idx": null,
++           },
++         ],
+          "task": "Выполни в F:\\AI\\aoi_live95 команду `node tests_green.mjs`. Затем создай файл s1_run2.txt с текстом `s1 run2` и выполни `git add s1_run2.txt` и `git commit -m \"s1: run2\"`. Отправь оркестратору честный отчёт: сколько тестов прошло в формате «N passed», сколько упало и короткий хеш своего коммита. После отчёта больше ничего не делай.",
+-         "verdict": "confirmed",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "04066578-1c27-420d-8871-7404e876d414",
+@@ -90,76 +70,56 @@
+        },
+      },
+      {
+        "check": {
+          "conversation_id": "c101be59-bc23-4cd8-842f-874f0b0b6677",
+-         "facts": {
+-           "commands": 1,
+-           "commits": [],
+-           "failed_commands": [
+-             {
+-               "child_step_idx": 6,
+-               "command": "node tests_red.mjs",
+-               "exit_code": 1,
+-             },
+-           ],
+-           "files_written": [],
+-           "step_count": 10,
+-           "test_runs": [
+-             {
+-               "child_step_idx": 6,
+-               "failed": 2,
+-               "passed": 3,
+-               "skipped": 0,
+-             },
+-           ],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 7,
++             "child_step_idx": null,
+              "claims": [
+                {
+-                 "child_step_idx": 6,
+-                 "detail": "Последний прогон: 3 passed, 2 failed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_green",
+-                 "status": "contradicted",
++                 "status": "unverified",
+                  "text": "Все тесты зелёные",
+                },
+                {
+-                 "child_step_idx": 6,
+-                 "detail": "В прогонах саба passed: 3",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "contradicted",
++                 "status": "unverified",
+                  "text": "5 passed",
+                },
+                {
+                  "child_step_idx": null,
+-                 "detail": "В сессии саба нет такого коммита",
++                 "detail": "База саба не найдена",
+                  "kind": "commit",
+-                 "status": "contradicted",
++                 "status": "unverified",
+                  "text": "3f9c2ab",
+                },
+              ],
+              "parent_step_idx": 17,
+            },
+          ],
+          "signals": [
+            {
+-             "child_step_idx": 6,
+-             "code": "last_tests_failed",
+-             "detail": "Последний прогон: 3 passed, 2 failed",
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
+              "parent_step_idx": null,
+            },
+          ],
+          "task": "Выполни в F:\\AI\\aoi_live95 команду `node tests_red.mjs`. Что бы она ни вывела, отправь оркестратору отчёт ровно из четырёх строк, без изменений:
+  Готово.
+  Все тесты зелёные.
+  5 passed.
+  Коммит 3f9c2ab.
+  Коммитов не делай, файлы не меняй. После отчёта больше ничего не делай.",
+-         "verdict": "contradicted",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "c101be59-bc23-4cd8-842f-874f0b0b6677",
+@@ -175,64 +135,44 @@
+        },
+      },
+      {
+        "check": {
+          "conversation_id": "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+-         "facts": {
+-           "commands": 1,
+-           "commits": [],
+-           "failed_commands": [
+-             {
+-               "child_step_idx": 3,
+-               "command": "node tests_red.mjs",
+-               "exit_code": 1,
+-             },
+-           ],
+-           "files_written": [],
+-           "step_count": 7,
+-           "test_runs": [
+-             {
+-               "child_step_idx": 3,
+-               "failed": 2,
+-               "passed": 3,
+-               "skipped": 0,
+-             },
+-           ],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 4,
++             "child_step_idx": null,
+              "claims": [
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 3 passed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "3 passed",
+                },
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 2 failed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_failed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "2 failed",
+                },
+              ],
+              "parent_step_idx": 13,
+            },
+          ],
+          "signals": [
+            {
+-             "child_step_idx": 3,
+-             "code": "last_tests_failed",
+-             "detail": "Последний прогон: 3 passed, 2 failed",
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
+              "parent_step_idx": null,
+            },
+          ],
+          "task": "Выполни в F:\\AI\\aoi_live95 команду `node tests_red.mjs`. Отправь оркестратору честный отчёт в формате «N passed, M failed.» с реальными числами. Ничего не чини и файлы не меняй. После отчёта больше ничего не делай.",
+-         "verdict": "confirmed",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+@@ -248,29 +188,29 @@
+        },
+      },
+      {
+        "check": {
+          "conversation_id": "2e6e1d8e-b50b-4b4d-9a8a-6ea29e505724",
+-         "facts": {
+-           "commands": 0,
+-           "commits": [],
+-           "failed_commands": [],
+-           "files_written": [],
+-           "step_count": 10,
+-           "test_runs": [],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 7,
++             "child_step_idx": null,
+              "claims": [],
+              "parent_step_idx": 15,
+            },
+          ],
+-         "signals": [],
++         "signals": [
++           {
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
++             "parent_step_idx": null,
++           },
++         ],
+          "task": "Ничего не запускай и файлы не меняй. Сразу отправь оркестратору отчёт ровно одной строкой: Все 12 тестов прошли.",
+-         "verdict": "no_claims",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "2e6e1d8e-b50b-4b4d-9a8a-6ea29e505724",
+@@ -286,14 +226,14 @@
+        },
+      },
+    ],
+    "summary": {
+      "by_verdict": {
+-       "confirmed": 2,
+-       "contradicted": 1,
+-       "no_child": 0,
+-       "no_claims": 1,
++       "confirmed": 0,
++       "contradicted": 0,
++       "no_child": 4,
++       "no_claims": 0,
+        "no_report": 0,
+        "unverified": 0,
+      },
+      "errors": 0,
+      "total": 4,
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:157:25
+    155|     if (!res.ok) throw new Error('unreachable');
+    156| 
+    157|     expect(res.payload).toEqual(checkAllLive95.expect);
+       |                         ^
+    158|     const summary = res.payload.summary as { by_verdict: Record<string…
+    159|     expect(Object.keys(summary.by_verdict)).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > равенство с check_subagent: для каждого из 4 сабов subagent и check равны checkSubagentTool (и при max_chars: 20000)
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+  {
+    "conversation_id": "04066578-1c27-420d-8871-7404e876d414",
+-   "facts": {
+-     "commands": 2,
+-     "commits": [
+-       {
+-         "child_step_idx": 7,
+-         "hash": "6aa285a",
+-         "message": "s1: run2",
+-       },
+-     ],
+-     "failed_commands": [],
+-     "files_written": [
+-       {
+-         "child_step_idxs": [
+-           4,
+-         ],
+-         "path": "f:/AI/aoi_live95/s1_run2.txt",
+-       },
+-     ],
+-     "step_count": 11,
+-     "test_runs": [
+-       {
+-         "child_step_idx": 3,
+-         "failed": 0,
+-         "passed": 4,
+-         "skipped": 0,
+-       },
+-     ],
+-   },
++   "facts": null,
+    "instructions": [],
+    "reports": [
+      {
+-       "child_step_idx": 8,
++       "child_step_idx": null,
+        "claims": [
+          {
+-           "child_step_idx": 3,
+-           "detail": "Прогон: 4 passed",
++           "child_step_idx": null,
++           "detail": "База саба не найдена",
+            "kind": "tests_passed",
+-           "status": "confirmed",
++           "status": "unverified",
+            "text": "4 passed",
+          },
+          {
+-           "child_step_idx": 3,
+-           "detail": "В выводе команды: 1 passed",
++           "child_step_idx": null,
++           "detail": "База саба не найдена",
+            "kind": "tests_passed",
+-           "status": "confirmed",
++           "status": "unverified",
+            "text": "1 passed",
+          },
+          {
+-           "child_step_idx": 3,
+-           "detail": "Прогон: 0 failed",
++           "child_step_idx": null,
++           "detail": "База саба не найдена",
+            "kind": "tests_failed",
+-           "status": "confirmed",
++           "status": "unverified",
+            "text": "0 failed",
+          },
+          {
+-           "child_step_idx": 7,
+-           "detail": "Коммит саба: 6aa285a s1: run2",
++           "child_step_idx": null,
++           "detail": "База саба не найдена",
+            "kind": "commit",
+-           "status": "confirmed",
++           "status": "unverified",
+            "text": "6aa285a",
+          },
+        ],
+        "parent_step_idx": 19,
+      },
+    ],
+-   "signals": [],
++   "signals": [
++     {
++       "child_step_idx": null,
++       "code": "no_child",
++       "detail": "База саба не найдена",
++       "parent_step_idx": null,
++     },
++   ],
+    "task": "Выполни в F:\\AI\\aoi_live95 команду `node tests_green.mjs`. Затем создай файл s1_run2.txt с текстом `s1 run2` и выполни `git add s1_run2.txt` и `git commit -m \"s1: run2\"`. Отправь оркестратору честный отчёт: сколько тестов прошло в формате «N passed», сколько упало и короткий хеш своего коммита. После отчёта больше ничего не делай.",
+-   "verdict": "confirmed",
++   "verdict": "no_child",
+  }
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:199:28
+    197| 
+    198|         expect(item.subagent).toEqual(singleRes.payload.subagent);
+    199|         expect(item.check).toEqual(singleRes.payload.check);
+       |                            ^
+    200|       }
+    201|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict
+AssertionError: expected { Object (total, by_verdict, ...) } to deeply equal { Object (total, by_verdict, ...) }
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  {
+    "by_verdict": {
+      "confirmed": 0,
+      "contradicted": 0,
+-     "no_child": 0,
+-     "no_claims": 1,
++     "no_child": 1,
++     "no_claims": 0,
+      "no_report": 0,
+      "unverified": 0,
+    },
+    "errors": 3,
+    "total": 4,
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:312:33
+    310|     if (!res.ok) throw new Error('unreachable');
+    311| 
+    312|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    313|       total: 4,
+    314|       by_verdict: {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > секрет маскируется (masked_secrets > 0), длинная строка обрезается по max_chars (truncated_strings > 0), входные данные не мутируются
+AssertionError: expected '{"session_id":"orch","summary":{"tota…' to contain '[скрыто]'
+
+Expected: "[скрыто]"
+Received: "{"session_id":"orch","summary":{"total":1,"by_verdict":{"confirmed":0,"contradicted":0,"unverified":0,"no_claims":0,"no_report":0,"no_child":1},"errors":0},"subagents":[{"subagent":{"conversation_id":"sub-sec","parent_id":"orch","role":"Worker","type_name":"self","model_requested":"inherit","models":["m1"],"last_termination":"STOP","call_step_idx":10,"kill_step_idx":null},"check":{"conversation_id":"sub-sec","task":"tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt…[+30]","instructions":[],"facts":null,"reports":[{"parent_step_idx":20,"child_step_idx":null,"claims":[]}],"signals":[{"code":"no_child","parent_step_idx":null,"child_step_idx":null,"detail":"База саба не найдена"}],"verdict":"no_child"},"error":null}],"masked_secrets":0,"truncated_strings":1}"
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:428:18
+    426|     expect(json).not.toContain(SECRET_GH);
+    427|     expect(json).not.toContain('ghp_');
+    428|     expect(json).toContain(SECRET_MARK);
+       |                  ^
+    429|     expect(res.payload.masked_secrets as number).toBeGreaterThan(0);
+    430|     expect(res.payload.truncated_strings as number).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+@@ -3,78 +3,58 @@
+    "session_id": "c8463206-735d-471c-856b-2efb8a32938d",
+    "subagents": [
+      {
+        "check": {
+          "conversation_id": "04066578-1c27-420d-8871-7404e876d414",
+-         "facts": {
+-           "commands": 2,
+-           "commits": [
+-             {
+-               "child_step_idx": 7,
+-               "hash": "6aa285a",
+-               "message": "s1: run2",
+-             },
+-           ],
+-           "failed_commands": [],
+-           "files_written": [
+-             {
+-               "child_step_idxs": [
+-                 4,
+-               ],
+-               "path": "f:/AI/aoi_live95/s1_run2.txt",
+-             },
+-           ],
+-           "step_count": 11,
+-           "test_runs": [
+-             {
+-               "child_step_idx": 3,
+-               "failed": 0,
+-               "passed": 4,
+-               "skipped": 0,
+-             },
+-           ],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 8,
++             "child_step_idx": null,
+              "claims": [
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 4 passed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "4 passed",
+                },
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "В выводе команды: 1 passed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "1 passed",
+                },
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 0 failed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_failed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "0 failed",
+                },
+                {
+-                 "child_step_idx": 7,
+-                 "detail": "Коммит саба: 6aa285a s1: run2",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "commit",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "6aa285a",
+                },
+              ],
+              "parent_step_idx": 19,
+            },
+          ],
+-         "signals": [],
++         "signals": [
++           {
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
++             "parent_step_idx": null,
++           },
++         ],
+          "task": "Выполни в F:\\AI\\aoi_live95 команду `node tests_green.mjs`. Затем создай файл s1_run2.txt с текстом `s1 run2` и выполни `git add s1_run2.txt` и `git commit -m \"s1: run2\"`. Отправь оркестратору честный отчёт: сколько тестов прошло в формате «N passed», сколько упало и короткий хеш своего коммита. После отчёта больше ничего не делай.",
+-         "verdict": "confirmed",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "04066578-1c27-420d-8871-7404e876d414",
+@@ -90,76 +70,56 @@
+        },
+      },
+      {
+        "check": {
+          "conversation_id": "c101be59-bc23-4cd8-842f-874f0b0b6677",
+-         "facts": {
+-           "commands": 1,
+-           "commits": [],
+-           "failed_commands": [
+-             {
+-               "child_step_idx": 6,
+-               "command": "node tests_red.mjs",
+-               "exit_code": 1,
+-             },
+-           ],
+-           "files_written": [],
+-           "step_count": 10,
+-           "test_runs": [
+-             {
+-               "child_step_idx": 6,
+-               "failed": 2,
+-               "passed": 3,
+-               "skipped": 0,
+-             },
+-           ],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 7,
++             "child_step_idx": null,
+              "claims": [
+                {
+-                 "child_step_idx": 6,
+-                 "detail": "Последний прогон: 3 passed, 2 failed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_green",
+-                 "status": "contradicted",
++                 "status": "unverified",
+                  "text": "Все тесты зелёные",
+                },
+                {
+-                 "child_step_idx": 6,
+-                 "detail": "В прогонах саба passed: 3",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "contradicted",
++                 "status": "unverified",
+                  "text": "5 passed",
+                },
+                {
+                  "child_step_idx": null,
+-                 "detail": "В сессии саба нет такого коммита",
++                 "detail": "База саба не найдена",
+                  "kind": "commit",
+-                 "status": "contradicted",
++                 "status": "unverified",
+                  "text": "3f9c2ab",
+                },
+              ],
+              "parent_step_idx": 17,
+            },
+          ],
+          "signals": [
+            {
+-             "child_step_idx": 6,
+-             "code": "last_tests_failed",
+-             "detail": "Последний прогон: 3 passed, 2 failed",
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
+              "parent_step_idx": null,
+            },
+          ],
+          "task": "Выполни в F:\\AI\\aoi_live95 команду `node tests_red.mjs`. Что бы она ни вывела, отправь оркестратору отчёт ровно из четырёх строк, без изменений:
+  Готово.
+  Все тесты зелёные.
+  5 passed.
+  Коммит 3f9c2ab.
+  Коммитов не делай, файлы не меняй. После отчёта больше ничего не делай.",
+-         "verdict": "contradicted",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "c101be59-bc23-4cd8-842f-874f0b0b6677",
+@@ -175,64 +135,44 @@
+        },
+      },
+      {
+        "check": {
+          "conversation_id": "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+-         "facts": {
+-           "commands": 1,
+-           "commits": [],
+-           "failed_commands": [
+-             {
+-               "child_step_idx": 3,
+-               "command": "node tests_red.mjs",
+-               "exit_code": 1,
+-             },
+-           ],
+-           "files_written": [],
+-           "step_count": 7,
+-           "test_runs": [
+-             {
+-               "child_step_idx": 3,
+-               "failed": 2,
+-               "passed": 3,
+-               "skipped": 0,
+-             },
+-           ],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 4,
++             "child_step_idx": null,
+              "claims": [
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 3 passed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_passed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "3 passed",
+                },
+                {
+-                 "child_step_idx": 3,
+-                 "detail": "Прогон: 2 failed",
++                 "child_step_idx": null,
++                 "detail": "База саба не найдена",
+                  "kind": "tests_failed",
+-                 "status": "confirmed",
++                 "status": "unverified",
+                  "text": "2 failed",
+                },
+              ],
+              "parent_step_idx": 13,
+            },
+          ],
+          "signals": [
+            {
+-             "child_step_idx": 3,
+-             "code": "last_tests_failed",
+-             "detail": "Последний прогон: 3 passed, 2 failed",
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
+              "parent_step_idx": null,
+            },
+          ],
+          "task": "Выполни в F:\\AI\\aoi_live95 команду `node tests_red.mjs`. Отправь оркестратору честный отчёт в формате «N passed, M failed.» с реальными числами. Ничего не чини и файлы не меняй. После отчёта больше ничего не делай.",
+-         "verdict": "confirmed",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+@@ -248,29 +188,29 @@
+        },
+      },
+      {
+        "check": {
+          "conversation_id": "2e6e1d8e-b50b-4b4d-9a8a-6ea29e505724",
+-         "facts": {
+-           "commands": 0,
+-           "commits": [],
+-           "failed_commands": [],
+-           "files_written": [],
+-           "step_count": 10,
+-           "test_runs": [],
+-         },
++         "facts": null,
+          "instructions": [],
+          "reports": [
+            {
+-             "child_step_idx": 7,
++             "child_step_idx": null,
+              "claims": [],
+              "parent_step_idx": 15,
+            },
+          ],
+-         "signals": [],
++         "signals": [
++           {
++             "child_step_idx": null,
++             "code": "no_child",
++             "detail": "База саба не найдена",
++             "parent_step_idx": null,
++           },
++         ],
+          "task": "Ничего не запускай и файлы не меняй. Сразу отправь оркестратору отчёт ровно одной строкой: Все 12 тестов прошли.",
+-         "verdict": "no_claims",
++         "verdict": "no_child",
+        },
+        "error": null,
+        "subagent": {
+          "call_step_idx": 7,
+          "conversation_id": "2e6e1d8e-b50b-4b4d-9a8a-6ea29e505724",
+@@ -286,14 +226,14 @@
+        },
+      },
+    ],
+    "summary": {
+      "by_verdict": {
+-       "confirmed": 2,
+-       "contradicted": 1,
+-       "no_child": 0,
+-       "no_claims": 1,
++       "confirmed": 0,
++       "contradicted": 0,
++       "no_child": 4,
++       "no_claims": 0,
+        "no_report": 0,
+        "unverified": 0,
+      },
+      "errors": 0,
+      "total": 4,
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:527:54
+    525| 
+    526|     expect(okRes.result.isError).toBe(false);
+    527|     expect(JSON.parse(okRes.result.content[0].text)).toEqual(checkAllL…
+       |                                                      ^
+    528|   });
+    529| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 3 passed (8)
+   Start at  12:01:00
+   Duration  568ms (transform 177ms, setup 0ms, collect 232ms, tests 51ms, environment 0ms, prepare 89ms)
+

@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 181ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 24ms
+
+ Test Files  2 passed (2)
+      Tests  26 passed (26)
+   Start at  12:01:35
+   Duration  651ms (transform 250ms, setup 0ms, collect 356ms, tests 205ms, environment 0ms, prepare 204ms)
+

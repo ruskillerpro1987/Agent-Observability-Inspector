@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 23ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  12:00:19
+   Duration  523ms (transform 169ms, setup 0ms, collect 215ms, tests 23ms, environment 0ms, prepare 85ms)
+

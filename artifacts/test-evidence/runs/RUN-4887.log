@@ -1,0 +1,10 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 51ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:00:58
+   Duration  598ms (transform 185ms, setup 0ms, collect 240ms, tests 51ms, environment 0ms, prepare 89ms)
+

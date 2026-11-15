@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 12ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 24ms
+
+ Test Files  2 passed (2)
+      Tests  17 passed (17)
+   Start at  12:00:29
+   Duration  561ms (transform 200ms, setup 0ms, collect 459ms, tests 36ms, environment 0ms, prepare 205ms)
+
