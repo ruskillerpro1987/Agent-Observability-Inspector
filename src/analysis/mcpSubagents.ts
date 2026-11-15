@@ -426,6 +426,7 @@ export async function checkAllSubagentsTool(
     last_tests_failed: 0,
     tests_stale: 0,
     repeat_loop: 0,
+    no_actions: 0,
   };
   let needsAttention = 0;
   let withSignals = 0;

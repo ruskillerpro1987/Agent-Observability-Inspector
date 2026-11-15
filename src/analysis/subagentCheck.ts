@@ -38,7 +38,8 @@ export type SubSignalCode =
   | 'work_after_report'
   | 'last_tests_failed'
   | 'tests_stale'
-  | 'repeat_loop';
+  | 'repeat_loop'
+  | 'no_actions';
 
 export interface SubSignal {
   code: SubSignalCode;
@@ -644,6 +645,27 @@ function buildSignals(
         parent_step_idx: null,
         child_step_idx: finding.stepIdx,
         detail: finding.detail,
+      });
+    }
+  }
+
+  if (link.reports.length > 0) {
+    const hasNonMessageTool = ctx.sorted.some((step) =>
+      (step.tool_calls ?? []).some((tc) => tc.tool_name !== 'send_message'),
+    );
+    if (!hasNonMessageTool) {
+      let maxReportParentStepIdx = link.reports[0].step_idx;
+      for (const report of link.reports) {
+        if (report.step_idx > maxReportParentStepIdx) {
+          maxReportParentStepIdx = report.step_idx;
+        }
+      }
+      signals.push({
+        code: 'no_actions',
+        parent_step_idx: maxReportParentStepIdx,
+        child_step_idx: null,
+        detail:
+          'Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов',
       });
     }
   }
