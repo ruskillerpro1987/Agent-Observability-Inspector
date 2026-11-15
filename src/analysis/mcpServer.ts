@@ -1,3 +1,11 @@
+import {
+  checkSubagentTool,
+  getSteps,
+  listSubagents,
+  type SessionReader,
+  type ToolOutcome,
+} from './mcpSubagents';
+
 export const MCP_SERVER_NAME = 'aoi';
 
 export const MCP_PROTOCOL_VERSIONS = [
@@ -57,6 +65,56 @@ export const MCP_TOOLS: readonly McpTool[] = [
     },
     annotations: { readOnlyHint: true },
   },
+  {
+    name: 'list_subagents',
+    description:
+      'Саб-агенты сессии оркестратора по её id: роль, задание, запрошенная и настоящая модель, число отчётов, остановлен ли, сводка базы саба (только чтение, секреты скрываются)',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        dir: { type: 'string' },
+        max_chars: { type: 'integer', minimum: 100, maximum: 20000 },
+      },
+      required: ['id'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'check_subagent',
+    description:
+      'Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps (только чтение, секреты скрываются)',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        dir: { type: 'string' },
+        max_chars: { type: 'integer', minimum: 100, maximum: 20000 },
+      },
+      required: ['id'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
+  {
+    name: 'get_steps',
+    description:
+      'Шаги сессии по номерам from..to (не больше 50 за раз, по умолчанию 20); длинные строки обрезаются до max_chars (только чтение, секреты скрываются)',
+    inputSchema: {
+      type: 'object',
+      properties: {
+        id: { type: 'string' },
+        dir: { type: 'string' },
+        from: { type: 'integer', minimum: 0 },
+        to: { type: 'integer', minimum: 0 },
+        max_chars: { type: 'integer', minimum: 100, maximum: 20000 },
+      },
+      required: ['id', 'from'],
+      additionalProperties: false,
+    },
+    annotations: { readOnlyHint: true },
+  },
 ];
 
 export interface AuditRunResult {
@@ -78,6 +136,7 @@ export interface McpDeps {
   defaultSessionsDir: string;
   runAudit(argv: string[]): Promise<AuditRunResult>;
   listDir(dir: string): Promise<DirEntry[]>;
+  sessionReader?: SessionReader;
 }
 
 export type BuildArgvResult = { ok: true; argv: string[] } | { ok: false; message: string };
@@ -370,6 +429,36 @@ async function callListSessions(id: JsonRpcId, toolArgs: unknown, deps: McpDeps)
   return toolResult(id, [{ type: 'text', text: JSON.stringify(payload, null, 2) }], false);
 }
 
+const SUBAGENT_TOOL_HANDLERS: Readonly<
+  Record<
+    string,
+    (args: unknown, defaultDir: string, reader: SessionReader) => Promise<ToolOutcome>
+  >
+> = {
+  list_subagents: listSubagents,
+  check_subagent: checkSubagentTool,
+  get_steps: getSteps,
+};
+
+async function callSubagentTool(
+  id: JsonRpcId,
+  toolName: string,
+  toolArgs: unknown,
+  deps: McpDeps,
+): Promise<object> {
+  if (!deps.sessionReader) {
+    return toolError(id, 'Чтение сессий не подключено');
+  }
+
+  const handler = SUBAGENT_TOOL_HANDLERS[toolName];
+  const outcome = await handler(toolArgs, deps.defaultSessionsDir, deps.sessionReader);
+  if (!outcome.ok) {
+    return toolError(id, outcome.message);
+  }
+
+  return toolResult(id, [{ type: 'text', text: JSON.stringify(outcome.payload, null, 2) }], false);
+}
+
 /** Обрабатывает разобранное JSON-RPC 2.0 сообщение MCP-сервера. */
 export async function handleMcpMessage(msg: unknown, deps: McpDeps): Promise<object | null> {
   if (!isPlainObject(msg)) {
@@ -427,6 +516,9 @@ export async function handleMcpMessage(msg: unknown, deps: McpDeps): Promise<obj
       }
       if (toolName === 'list_sessions') {
         return callListSessions(id, toolArgs, deps);
+      }
+      if (Object.prototype.hasOwnProperty.call(SUBAGENT_TOOL_HANDLERS, toolName)) {
+        return callSubagentTool(id, toolName, toolArgs, deps);
       }
       return rpcError(id, -32602, `Неизвестный инструмент: ${toolName}`);
     }

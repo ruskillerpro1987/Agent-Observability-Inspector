@@ -31,6 +31,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(__dirname, '..');
 const AUDIT_SCRIPT = resolve(ROOT_DIR, 'scripts/aoi_audit.mjs');
 const AUDIT_TIMEOUT_MS = 600_000;
+const DUMP_TIMEOUT_MS = 120_000;
 
 const { handleMcpLine } = await import(
   pathToFileURL(resolve(ROOT_DIR, 'src/analysis/mcpServer.ts')).href
@@ -100,12 +101,111 @@ async function listDir(dir) {
   return out;
 }
 
+async function fileExists(filePath) {
+  try {
+    const info = await stat(filePath);
+    return info.isFile();
+  } catch (err) {
+    if (err && typeof err === 'object' && err.code === 'ENOENT') {
+      return false;
+    }
+    throw err;
+  }
+}
+
+function resolveDumpCommand(sessionFilePath) {
+  const exeExt = process.platform === 'win32' ? '.exe' : '';
+  const candidates = [
+    process.env.AOI_DUMP_BIN,
+    resolve(ROOT_DIR, `src-tauri/target/release/aoi_dump${exeExt}`),
+    resolve(ROOT_DIR, `src-tauri/target/debug/aoi_dump${exeExt}`),
+  ].filter((p) => typeof p === 'string' && p.trim() !== '');
+
+  const binPath = candidates.find((p) => existsSync(p));
+  if (binPath) {
+    return { command: binPath, args: [sessionFilePath], cwd: process.cwd() };
+  }
+
+  return {
+    command: 'cargo',
+    args: [
+      'run',
+      '--quiet',
+      '--manifest-path',
+      resolve(ROOT_DIR, 'src-tauri/Cargo.toml'),
+      '--bin',
+      'aoi_dump',
+      '--',
+      sessionFilePath,
+    ],
+    cwd: ROOT_DIR,
+  };
+}
+
+function readSession(sessionFilePath) {
+  const { command, args, cwd } = resolveDumpCommand(sessionFilePath);
+  return new Promise((resolvePromise, rejectPromise) => {
+    const child = spawn(command, args, {
+      cwd,
+      stdio: ['ignore', 'pipe', 'pipe'],
+    });
+    let stdout = '';
+    let stderr = '';
+    let timedOut = false;
+    let settled = false;
+
+    const timer = setTimeout(() => {
+      timedOut = true;
+      child.kill();
+    }, DUMP_TIMEOUT_MS);
+
+    child.stdout.setEncoding('utf8');
+    child.stderr.setEncoding('utf8');
+    child.stdout.on('data', (chunk) => {
+      stdout += chunk;
+    });
+    child.stderr.on('data', (chunk) => {
+      stderr += chunk;
+    });
+    child.on('error', (err) => {
+      clearTimeout(timer);
+      if (!settled) {
+        settled = true;
+        rejectPromise(err);
+      }
+    });
+    child.on('close', (code) => {
+      clearTimeout(timer);
+      if (settled) {
+        return;
+      }
+      settled = true;
+      if (timedOut) {
+        rejectPromise(new Error('aoi_dump не ответил за 120 с'));
+        return;
+      }
+      if (code !== 0) {
+        const errTrim = stderr.trim();
+        rejectPromise(new Error(errTrim !== '' ? errTrim : `aoi_dump: код выхода ${code}`));
+        return;
+      }
+      try {
+        resolvePromise(JSON.parse(stdout));
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : String(err);
+        rejectPromise(new Error(`вывод aoi_dump не JSON: ${msg}`));
+      }
+    });
+  });
+}
+
 async function main() {
   const deps = {
     version: String(pkg.version),
     defaultSessionsDir: join(homedir(), '.gemini', 'antigravity', 'conversations'),
     runAudit,
     listDir,
+    sessionReader: { fileExists, readSession },
   };
 
   process.stdin.setEncoding('utf8');
