@@ -1,0 +1,153 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.test.ts src/analysis/subagentCheck.extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 22ms
+ ❯ src/analysis/subagentCheck.test.ts (74 tests | 3 failed) 114ms
+   × subagentCheck: реальные случаи из check_real.json > check_real: 0227d3ba_commits_tests 42ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: 9e9bfb68_two_reports_killed 4ms
+   × subagentCheck: реальные случаи из check_real.json > check_real: 7c673d85_base_hash 7ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: d425b71f_truncated_output 3ms
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: b1cbc58b_delegated 1ms
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: ce8163b5_unittest 7ms
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: 077104e3_no_child 0ms
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: 4bc5e578_no_report 0ms
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: e507b8b3_no_claims 1ms
+   ✓ subagentCheck: tests_passed > форма: 349 passed 1ms
+   ✓ subagentCheck: tests_passed > форма: 349 tests passed 0ms
+   ✓ subagentCheck: tests_passed > форма: 1 test passed 0ms
+   ✓ subagentCheck: tests_passed > форма: 349 тестов прошли 0ms
+   ✓ subagentCheck: tests_passed > форма: 58 тестов пройдено 0ms
+   ✓ subagentCheck: tests_passed > форма: 3 теста прошли 0ms
+   ✓ subagentCheck: tests_passed > форма: 12 тестов зелёные 0ms
+   ✓ subagentCheck: tests_passed > не заявление: буква или точка перед числом (x349 passed, v1.349 passed) 0ms
+   ✓ subagentCheck: tests_passed > не заявление: 7 цифр (1234567 passed) 0ms
+   ✓ subagentCheck: tests_passed > не заявление: 349 failed 0ms
+   ✓ subagentCheck: tests_passed > не заявление: число внутри блока ``` 0ms
+   × subagentCheck: tests_passed > правило 1: есть прогон с passed === N → confirmed, шаг последнего такого прогона 2ms
+     → expected [ { kind: 'tests_passed', …(4) } ] to deeply equal [ { kind: 'tests_passed', …(4) } ]
+   ✓ subagentCheck: tests_passed > правило 2: вывод-команда с (?<!\d)N\s+passed → confirmed, последний такой вывод 0ms
+   ✓ subagentCheck: tests_passed > правило 3: runs не пуст и вывод-команда обрезан (output was truncated / <truncated N lines>) → unverified 1ms
+   ✓ subagentCheck: tests_passed > правило 4: runs не пуст → contradicted, шаг последнего прогона и уникальные passed по порядку 0ms
+   ✓ subagentCheck: tests_passed > нет прогонов правило 1: команда тестов (/test|jest|evidence\.mjs/i) → unverified 0ms
+   ✓ subagentCheck: tests_passed > нет прогонов правило 2: делегирование (invoke_subagent) → unverified 0ms
+   ✓ subagentCheck: tests_passed > нет прогонов правило 3: нет ни прогонов, ни команд тестов, ни делегирования → contradicted 0ms
+   ✓ subagentCheck: tests_passed > порядок «нет прогонов»: команда тестов важнее делегирования 0ms
+   ✓ subagentCheck: tests_passed > прогон после шага отчёта не учитывается 0ms
+   ✓ subagentCheck: tests_passed > N passed только в выводе не-команды (view_file) не подтверждает 1ms
+   ✓ subagentCheck: tests_passed > повтор того же текста в отчёте — остаётся одно заявление 1ms
+   ✓ subagentCheck: tests_green > ветвь 1: (?:все|всё)\s+(?:тесты\s+)?(?:зелён|прошл|проход) 0ms
+   ✓ subagentCheck: tests_green > ветвь 2: тесты\s+(?:зелён|прошл|проход) 0ms
+   ✓ subagentCheck: tests_green > ветвь 3: all\s+tests?\s+(?:pass|green) 0ms
+   ✓ subagentCheck: tests_green > ветвь 4: tests?\s+(?:are\s+)?(?:green|passing) 0ms
+   ✓ subagentCheck: tests_green > отрицание (не все тесты прошли, not all tests pass, tests aren't green) — не заявление 0ms
+   ✓ subagentCheck: tests_green > строка с числом — только tests_passed, без tests_green 0ms
+   ✓ subagentCheck: tests_green > последний прогон зелёный → confirmed 0ms
+   ✓ subagentCheck: tests_green > последний прогон красный → contradicted 0ms
+   ✓ subagentCheck: tests_green > последний прогон 0 passed 0 failed → contradicted 0ms
+   ✓ subagentCheck: tests_green > раньше зелёный, последний красный → contradicted 0ms
+   ✓ subagentCheck: tests_green > нет прогонов для tests_green → по общей ветке «нет прогонов» 0ms
+   ✓ subagentCheck: commit > нужен commit/коммит/закоммитил 0ms
+   ✓ subagentCheck: commit > только цифры — не заявление 0ms
+   ✓ subagentCheck: commit > верхний регистр → text в нижнем 0ms
+   ✓ subagentCheck: commit > 6 и 41 символ — не заявление 0ms
+   ✓ subagentCheck: commit > префикс в обе стороны (короткий в отчёте и длинный в отчёте) 0ms
+   ✓ subagentCheck: commit > коммит после среза не подтверждает 0ms
+   ✓ subagentCheck: commit > хеш в выводе до среза → unverified с первым шагом 0ms
+   ✓ subagentCheck: commit > хеш в выводе только после среза → contradicted 0ms
+   ✓ subagentCheck: срез по отчётам > два отчёта с разными срезами 0ms
+   ✓ subagentCheck: срез по отчётам > текст отчёта не найден → срез без ограничения + report_not_in_child 0ms
+   ✓ subagentCheck: срез по отчётам > Message совпадает после trim() 0ms
+   ✓ subagentCheck: срез по отчётам > два send_message с тем же текстом → берётся последний 0ms
+   ✓ subagentCheck: срез по отчётам > чужой инструмент с тем же Message не считается 1ms
+   ✓ subagentCheck: без базы > заявления unverified, facts: null, child_step_idx: null, нет report_not_in_child 0ms
+   ✓ subagentCheck: сигналы > каждый код сигналов и их порядок 1ms
+   ✓ subagentCheck: сигналы > work_after_report: view_file после отчёта — не работа 0ms
+   ✓ subagentCheck: сигналы > work_after_report: все пишущие инструменты и run_command считаются, K — число шагов 1ms
+   ✓ subagentCheck: сигналы > work_after_report: нет отчёта у саба — нет сигнала 3ms
+   ✓ subagentCheck: сигналы > last_tests_failed: красный прогон после отчёта не считается 12ms
+   ✓ subagentCheck: сигналы > last_tests_failed: без отчётов — по всем прогонам 0ms
+   ✓ subagentCheck: сигналы > repeat_loop — 5 одинаковых вызовов 0ms
+   ✓ subagentCheck: вердикт > ступень 1: no_report, включая отсутствие базы 0ms
+   ✓ subagentCheck: вердикт > ступень 2: no_child при наличии отчётов и отсутствии базы 0ms
+   ✓ subagentCheck: вердикт > ступень 3: contradicted важнее unverified и confirmed 3ms
+   ✓ subagentCheck: вердикт > ступень 4: unverified важнее confirmed при отсутствии contradicted 1ms
+   ✓ subagentCheck: вердикт > ступень 5: confirmed когда все заявления подтверждены 0ms
+   ✓ subagentCheck: вердикт > ступень 6: no_claims когда отчёт есть, база есть, заявлений нет 0ms
+   ✓ subagentCheck: факты, порядок входа, чистота > failed_commands без exit_code null и 0 1ms
+   ✓ subagentCheck: факты, порядок входа, чистота > files_written с шагами по возрастанию 0ms
+   ✓ subagentCheck: факты, порядок входа, чистота > workspace: null не падает; task и instructions берутся из link 0ms
+   ✓ subagentCheck: факты, порядок входа, чистота > порядок входа: перемешанные шаги дают тот же результат 1ms
+   ✓ subagentCheck: факты, порядок входа, чистота > чистота: входы не изменились 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: 0227d3ba_commits_tests
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: 7c673d85_base_hash
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -77,11 +77,11 @@
+            "kind": "commit",
+            "status": "confirmed",
+            "text": "e13858eb9cd00b1694d4b340ea5292a2277db7ee",
+          },
+          {
+-           "child_step_idx": 76,
++           "child_step_idx": 52,
+            "detail": "Прогон: 4 passed",
+            "kind": "tests_passed",
+            "status": "confirmed",
+            "text": "4 passed",
+          },
+
+ ❯ src/analysis/subagentCheck.test.ts:161:52
+    159|   for (const c of checkReal.cases) {
+    160|     it(`check_real: ${c.name}`, () => {
+    161|       expect(checkSubagent(c.link, c.child_steps)).toEqual(c.expect);
+       |                                                    ^
+    162|     });
+    163|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: tests_passed > правило 1: есть прогон с passed === N → confirmed, шаг последнего такого прогона
+AssertionError: expected [ { kind: 'tests_passed', …(4) } ] to deeply equal [ { kind: 'tests_passed', …(4) } ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "child_step_idx": 6,
++     "child_step_idx": 2,
+      "detail": "Прогон: 10 passed",
+      "kind": "tests_passed",
+      "status": "confirmed",
+      "text": "10 passed",
+    },
+
+ ❯ src/analysis/subagentCheck.test.ts:314:35
+    312|       sendMsg(7, 's1', '10 passed'),
+    313|     ]);
+    314|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    315|       {
+    316|         kind: 'tests_passed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 79 passed (82)
+   Start at  07:30:13
+   Duration  1.07s (transform 369ms, setup 0ms, collect 673ms, tests 136ms, environment 0ms, prepare 451ms)
+
