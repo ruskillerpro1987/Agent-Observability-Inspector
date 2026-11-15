@@ -10,6 +10,7 @@ use crate::engine::discovery::{
 };
 use crate::engine::extras_decoder::{decode_extras, SessionExtras};
 use crate::engine::step_decoder::decode_steps;
+use crate::engine::subagent_links::SubagentLinks;
 use crate::engine::summaries::{
     read_conversation_summaries, ConversationInfo, SUMMARIES_FILE_NAME,
 };
@@ -66,6 +67,7 @@ pub struct SessionDetailsDto {
     pub steps: Vec<DecodedStep>,
     pub telemetry: SessionTelemetry,
     pub extras: SessionExtras,
+    pub subagents: SubagentLinks,
 }
 
 pub fn discovery_error_code(e: &DiscoveryError) -> &'static str {
@@ -258,6 +260,7 @@ pub fn load_session_details_from_roots(
         steps,
         telemetry,
         extras,
+        subagents: SubagentLinks::default(), // CONTRACT-STUB
     })
 }
 
@@ -300,6 +303,7 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
         steps,
         telemetry,
         extras,
+        subagents: SubagentLinks::default(), // CONTRACT-STUB
     })
 }
 
