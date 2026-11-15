@@ -1,0 +1,187 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.stalepaths.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.stalepaths.test.ts (6 tests | 6 failed) 34ms
+   × subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 1. Пример из п.1: прогон (шаг 2) → a.ts, NOTES.MD, снова a.ts, b.json → отчёт (шаг 30) → точный сигнал 23ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+   × subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 2. Ровно 5 файлов → все 5 путей, без «и ещё» 4ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+   × subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 3. 6 и 7 файлов → первые 5 и « и ещё 1» / « и ещё 2» (пример 7 файлов из п.1) 1ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+   × subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 4. Порядок files_written, а не шагов правки: a до прогона, b после прогона, снова a после прогона → a, b и child_step_idx шага b 1ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+   × subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 5. Что не попадает в список: .md, .log и файлы только до прогона или только после отчёта не в списке и не в K 1ms
+     → expected [ { …(4) }, …(1) ] to deeply equal [ { …(4) }, …(1) ]
+   × subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 6. Путь — как в files_written: F:/Repo/My Dir/X.TS → f:/Repo/My Dir/X.TS в detail и в facts.files_written 1ms
+     → expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.stalepaths.test.ts > subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 1. Пример из п.1: прогон (шаг 2) → a.ts, NOTES.MD, снова a.ts, b.json → отчёт (шаг 30) → точный сигнал
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 4,
+      "code": "tests_stale",
+-     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 2 — f:/repo/src/a.ts, f:/repo/src/b.json",
++     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 2 — F:/REPO/SRC/A.TS, F:/REPO/SRC/B.JSON",
+      "parent_step_idx": 30,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stalepaths.test.ts:103:25
+    101| 
+    102|     const out = checkSubagent(makeLink([{ step_idx: 30, content: 'гото…
+    103|     expect(out.signals).toEqual([
+       |                         ^
+    104|       {
+    105|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/analysis/subagentCheck.stalepaths.test.ts > subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 2. Ровно 5 файлов → все 5 путей, без «и ещё»
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 3,
+      "code": "tests_stale",
+-     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 5 — f:/r/1.ts, f:/r/2.ts, f:/r/3.ts, f:/r/4.ts, f:/r/5.ts",
++     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 5 — F:/R/1.TS, F:/R/2.TS, F:/R/3.TS, F:/R/4.TS, F:/R/5.TS",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stalepaths.test.ts:125:25
+    123| 
+    124|     const out = checkSubagent(makeLink([{ step_idx: 20, content: 'гото…
+    125|     expect(out.signals).toEqual([
+       |                         ^
+    126|       {
+    127|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/analysis/subagentCheck.stalepaths.test.ts > subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 3. 6 и 7 файлов → первые 5 и « и ещё 1» / « и ещё 2» (пример 7 файлов из п.1)
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 3,
+      "code": "tests_stale",
+-     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 6 — f:/r/1.ts, f:/r/2.ts, f:/r/3.ts, f:/r/4.ts, f:/r/5.ts и ещё 1",
++     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 6 — F:/R/1.TS, F:/R/2.TS, F:/R/3.TS, F:/R/4.TS, F:/R/5.TS и ещё 1",
+      "parent_step_idx": 21,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stalepaths.test.ts:147:28
+    145|     ];
+    146|     const sixOut = checkSubagent(makeLink([{ step_idx: 21, content: 'г…
+    147|     expect(sixOut.signals).toEqual([
+       |                            ^
+    148|       {
+    149|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/analysis/subagentCheck.stalepaths.test.ts > subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 4. Порядок files_written, а не шагов правки: a до прогона, b после прогона, снова a после прогона → a, b и child_step_idx шага b
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 4,
+      "code": "tests_stale",
+-     "detail": "После последнего прогона тестов (шаг 3) изменено файлов: 2 — f:/repo/src/a.ts, f:/repo/src/b.ts",
++     "detail": "После последнего прогона тестов (шаг 3) изменено файлов: 2 — F:/REPO/SRC/A.TS, F:/REPO/SRC/B.TS",
+      "parent_step_idx": 30,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stalepaths.test.ts:192:25
+    190|       'f:/repo/src/b.ts',
+    191|     ]);
+    192|     expect(out.signals).toEqual([
+       |                         ^
+    193|       {
+    194|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/analysis/subagentCheck.stalepaths.test.ts > subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 5. Что не попадает в список: .md, .log и файлы только до прогона или только после отчёта не в списке и не в K
+AssertionError: expected [ { …(4) }, …(1) ] to deeply equal [ { …(4) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -6,9 +6,9 @@
+      "parent_step_idx": 40,
+    },
+    {
+      "child_step_idx": 6,
+      "code": "tests_stale",
+-     "detail": "После последнего прогона тестов (шаг 3) изменено файлов: 1 — f:/repo/src/stale.ts",
++     "detail": "После последнего прогона тестов (шаг 3) изменено файлов: 1 — F:/REPO/SRC/STALE.TS",
+      "parent_step_idx": 40,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stalepaths.test.ts:214:37
+    212| 
+    213|     const outWithOneStale = checkSubagent(makeLink([{ step_idx: 40, co…
+    214|     expect(outWithOneStale.signals).toEqual([
+       |                                     ^
+    215|       {
+    216|         code: 'work_after_report',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/analysis/subagentCheck.stalepaths.test.ts > subagentCheck: пути файлов в detail сигнала tests_stale (шаг 9.10, п.6) > 6. Путь — как в files_written: F:/Repo/My Dir/X.TS → f:/Repo/My Dir/X.TS в detail и в facts.files_written
+AssertionError: expected [ { code: 'tests_stale', …(3) } ] to deeply equal [ { code: 'tests_stale', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 3,
+      "code": "tests_stale",
+-     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 1 — f:/Repo/My Dir/X.TS",
++     "detail": "После последнего прогона тестов (шаг 2) изменено файлов: 1 — F:/REPO/MY DIR/X.TS",
+      "parent_step_idx": 25,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.stalepaths.test.ts:260:25
+    258|       { path: 'f:/Repo/My Dir/X.TS', child_step_idxs: [3] },
+    259|     ]);
+    260|     expect(out.signals).toEqual([
+       |                         ^
+    261|       {
+    262|         code: 'tests_stale',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  16:21:42
+   Duration  756ms (transform 223ms, setup 0ms, collect 291ms, tests 34ms, environment 0ms, prepare 141ms)
+
