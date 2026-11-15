@@ -46,9 +46,15 @@ export interface SubSignal {
   detail: string;
 }
 
+export interface SubCommand {
+  child_step_idx: number;
+  command: string;
+  exit_code: number | null;
+}
+
 export interface SubFacts {
   step_count: number;
-  commands: number;
+  commands: SubCommand[];
   failed_commands: { child_step_idx: number; command: string; exit_code: number }[];
   test_runs: { child_step_idx: number; passed: number; failed: number; skipped: number }[];
   commits: { child_step_idx: number; hash: string; message: string }[];
@@ -98,6 +104,7 @@ interface QuoteSpan {
   end: number;
 }
 
+const COMMAND_PREVIEW_LIMIT = 200;
 const COMMAND_TOOL_NAMES = new Set(['run_command', 'command_status', 'manage_task']);
 const WORK_AFTER_REPORT_TOOLS = new Set([
   'run_command',
@@ -132,18 +139,33 @@ function findLast<T>(items: readonly T[], predicate: (item: T) => boolean): T | 
   return undefined;
 }
 
+function formatCommandStart(commandLine: string): string {
+  const codePoints = Array.from(commandLine);
+  if (codePoints.length <= COMMAND_PREVIEW_LIMIT) {
+    return commandLine;
+  }
+  return `${codePoints.slice(0, COMMAND_PREVIEW_LIMIT).join('')}\u2026[+${codePoints.length - COMMAND_PREVIEW_LIMIT}]`;
+}
+
 function buildChildContext(childSteps: readonly DecodedStep[], workspace: string | null): ChildContext {
   const sorted = [...childSteps].sort((a, b) => a.idx - b.idx);
   const packet = buildAuditPacket(sorted, { workspaceRoot: workspace ?? '' });
   const runCommandPairs = pairCalls(sorted).filter((p) => p.call.tool_name === 'run_command');
 
+  const commands: SubCommand[] = [];
   const failedCommands: SubFacts['failed_commands'] = [];
   for (let i = 0; i < packet.commands.length; i += 1) {
     const cmd = packet.commands[i];
+    const resultStep = runCommandPairs[i]?.resultStep;
+    const childStepIdx = resultStep ? resultStep.idx : cmd.stepIdx;
+    commands.push({
+      child_step_idx: childStepIdx,
+      command: formatCommandStart(cmd.commandLine),
+      exit_code: cmd.exitCode,
+    });
     if (cmd.exitCode !== null && cmd.exitCode !== 0) {
-      const resultStep = runCommandPairs[i]?.resultStep;
       failedCommands.push({
-        child_step_idx: resultStep ? resultStep.idx : cmd.stepIdx,
+        child_step_idx: childStepIdx,
         command: cmd.commandLine,
         exit_code: cmd.exitCode,
       });
@@ -152,7 +174,7 @@ function buildChildContext(childSteps: readonly DecodedStep[], workspace: string
 
   const facts: SubFacts = {
     step_count: sorted.length,
-    commands: packet.commands.length,
+    commands,
     failed_commands: failedCommands,
     test_runs: packet.testRuns.map((r) => ({
       child_step_idx: r.stepIdx,
@@ -525,9 +547,11 @@ function buildSignals(
   }
 
   let lastCut: number | null = null;
+  let lastReportParentStepIdx: number | null = null;
   for (const report of reports) {
-    if (report.child_step_idx !== null && (lastCut === null || report.child_step_idx > lastCut)) {
+    if (report.child_step_idx !== null && (lastCut === null || report.child_step_idx >= lastCut)) {
       lastCut = report.child_step_idx;
+      lastReportParentStepIdx = report.parent_step_idx;
     }
   }
 
@@ -540,7 +564,7 @@ function buildSignals(
     if (workSteps.length > 0) {
       signals.push({
         code: 'work_after_report',
-        parent_step_idx: null,
+        parent_step_idx: lastReportParentStepIdx,
         child_step_idx: workSteps[0].idx,
         detail: `Действий после отчёта: ${workSteps.length}`,
       });
@@ -556,7 +580,7 @@ function buildSignals(
     if (lastRun.failed > 0) {
       signals.push({
         code: 'last_tests_failed',
-        parent_step_idx: null,
+        parent_step_idx: lastReportParentStepIdx,
         child_step_idx: lastRun.child_step_idx,
         detail: `Последний прогон: ${lastRun.passed} passed, ${lastRun.failed} failed`,
       });
