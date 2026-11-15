@@ -2056,3 +2056,31 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-5052 — step 9.10 verify_task
+- Время: 2026-11-15T15:25:43.221Z · длительность 0.7s
+- HEAD: `f5b3742` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 57f31d4`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-5052.log` (sha256 fb2a7da51431d4de)
+
+```text
+Задача 57f31d4..f5b3742 · последний коммит с кодом 04ed82d
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-5001 на f083fd4: exit 1, 2845 passed, 29 failed
+✔ Зелёный гейт [UNIT]: RUN-5013 на 04ed82d: 2874 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-5008 на 04ed82d: exit 0
+✔ Обязательная команда «npm run build»: RUN-5009 на 04ed82d: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-5050 на 04ed82d: 2874 passed, 0 failed
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на 04ed82d: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 04ed82d: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 04ed82d: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 56
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
