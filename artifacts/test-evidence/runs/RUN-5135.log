@@ -1,0 +1,84 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.needsattention.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.needsattention.test.ts (9 tests | 2 failed) 35ms
+   ✓ mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 1. Ключи: Object.keys(summary) = total, needs_attention, by_verdict, with_signals, by_signal, errors; сабов нет → needs_attention: 0 3ms
+   × mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 2. Чистые не считаются: confirmed без сигналов и no_claims без сигналов → needs_attention: 0, with_signals: 0 21ms
+     → expected { total: 2, needs_attention: 1, …(4) } to deeply equal { total: 2, needs_attention: +0, …(4) }
+   ✓ mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 3. contradicted без сигналов: зелёный прогон и отчёт «тесты прогнаны, 5 passed» → needs_attention: 1, with_signals: 0, by_verdict.contradicted: 1 1ms
+   ✓ mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 4. unverified без сигналов: нераспознанный прогон и отчёт «тесты прогнаны, 3 passed» → needs_attention: 1, with_signals: 0, by_verdict.unverified: 1 1ms
+   ✓ mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 5. confirmed с сигналом (tests_stale) → needs_attention: 1, with_signals: 1 1ms
+   ✓ mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 6. no_report и no_child: саб без отчёта и саб без базы с отчётом → needs_attention: 2 1ms
+   ✓ mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 7. Ошибка чтения базы считается: readSession бросает + чистый confirmed → needs_attention: 1, errors: 1, with_signals: 0 1ms
+   ✓ mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 8. Саб считается один раз: contradicted с двумя разными сигналами (tests_stale и work_after_report) → needs_attention: 1 1ms
+   × mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 9. Всё вместе: 6 сабов → total: 6, needs_attention: 4, with_signals: 2, errors: 1 4ms
+     → expected { total: 6, needs_attention: 5, …(4) } to deeply equal { total: 6, needs_attention: 4, …(4) }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.needsattention.test.ts > mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 2. Чистые не считаются: confirmed без сигналов и no_claims без сигналов → needs_attention: 0, with_signals: 0
+AssertionError: expected { total: 2, needs_attention: 1, …(4) } to deeply equal { total: 2, needs_attention: +0, …(4) }
+
+- Expected
++ Received
+
+@@ -16,9 +16,9 @@
+      "no_claims": 1,
+      "no_report": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 0,
++   "needs_attention": 1,
+    "total": 2,
+    "with_signals": 0,
+  }
+
+ ❯ src/analysis/mcpSubagents.needsattention.test.ts:220:33
+    218|     if (!res.ok) throw new Error('unreachable');
+    219| 
+    220|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    221|       total: 2,
+    222|       needs_attention: 0,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/mcpSubagents.needsattention.test.ts > mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг 9.12, п.5) > 9. Всё вместе: 6 сабов → total: 6, needs_attention: 4, with_signals: 2, errors: 1
+AssertionError: expected { total: 6, needs_attention: 5, …(4) } to deeply equal { total: 6, needs_attention: 4, …(4) }
+
+- Expected
++ Received
+
+@@ -16,9 +16,9 @@
+      "no_claims": 1,
+      "no_report": 1,
+      "unverified": 0,
+    },
+    "errors": 1,
+-   "needs_attention": 4,
++   "needs_attention": 5,
+    "total": 6,
+    "with_signals": 2,
+  }
+
+ ❯ src/analysis/mcpSubagents.needsattention.test.ts:493:33
+    491|     if (!res.ok) throw new Error('unreachable');
+    492| 
+    493|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    494|       total: 6,
+    495|       needs_attention: 4,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 7 passed (9)
+   Start at  20:51:23
+   Duration  684ms (transform 221ms, setup 0ms, collect 283ms, tests 35ms, environment 0ms, prepare 123ms)
+
