@@ -1,0 +1,25 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.filesread.test.ts src/analysis/subagentCheck.noactions.child.test.ts src/analysis/mcpSubagents.filesread.test.ts src/analysis/mcpServer.test.ts tests/verifier_guide_mcp.test.ts src/analysis/subagentCheck.commands.test.ts src/analysis/subagentCheck.noactions.test.ts src/analysis/mcpSubagents.noactions.test.ts src/analysis/subagentCheck.test.ts src/analysis/subagentCheck.quotes.test.ts src/analysis/mcpSubagents.all.test.ts tests/aoi_mcp_all.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 26ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 27ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 33ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 39ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 51ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 88ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 115ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 11ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 21ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 26ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 25ms
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 198ms
+
+ Test Files  12 passed (12)
+      Tests  163 passed (163)
+   Start at  06:08:14
+   Duration  1.54s (transform 631ms, setup 0ms, collect 2.39s, tests 660ms, environment 3ms, prepare 2.36s)
+

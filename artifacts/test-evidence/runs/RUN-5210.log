@@ -1,0 +1,1086 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 8132ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  343ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  326ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  349ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1  323ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  349ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  334ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  585ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  580ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  591ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  639ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  576ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 7798ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  2212ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  1527ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  3440ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 3498ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0  329ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  598ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  925ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  511ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  875ms
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 12268ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1622ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1277ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  9293ms
+ ✓ tests/repo_reader.test.ts (8 tests) 3612ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  305ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  648ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  432ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 14813ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  4681ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  4894ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  5157ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 2651ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  417ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений  322ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C4: без --telemetry вывод и коды выхода прежние даже при переданной telemetry и undecoded  330ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  602ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C6: --telemetry при непустом undecoded поднимает код выхода не ниже 1  323ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  652ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 2466ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  680ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  694ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  535ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 2689ms
+   ✓ fixture_sidecars.mjs: поиск > F7: --dir ограничивает поиск указанной папкой; можно несколько --dir  329ms
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 1552ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»  547ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr  315ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  687ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 1168ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  1141ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1380ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1375ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 1878ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  986ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  890ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 941ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 551ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  502ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 541ms
+ ✓ tests/aoi_mcp_pending.test.ts (1 test) 331ms
+   ✓ сквозная проверка scripts/aoi_mcp.mjs на живой базе с ожидающими вызовами (п.5 ТЗ 9.6) > get_steps и list_subagents на копии tests/fixtures/live/99e20685-…db  328ms
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 366ms
+   ✓ сквозной запуск check_all_subagents через scripts/aoi_mcp.mjs (п.5 ТЗ 9.7) > check_all_subagents на копии tests/fixtures/live/99e20685-…db и несуществующий id; оригинал не тронут  363ms
+ ✓ tests/aoi_mcp_extra4.test.ts (3 tests) 307ms
+   ✓ 9.4 доп. тест верификатора (код агента) > W3: ошибка stat, отличная от ENOENT, — ошибка чтения, а не «не найдена»  301ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 261ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 358ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 144ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 198ms
+ ❯ src/analysis/subagentCheck.test.ts (74 tests | 8 failed) 185ms
+   × subagentCheck: реальные случаи из check_real.json > check_real: 0227d3ba_commits_tests 53ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: реальные случаи из check_real.json > check_real: 9e9bfb68_two_reports_killed 10ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: реальные случаи из check_real.json > check_real: 7c673d85_base_hash 9ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: реальные случаи из check_real.json > check_real: d425b71f_truncated_output 16ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: реальные случаи из check_real.json > check_real: b1cbc58b_delegated 3ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: реальные случаи из check_real.json > check_real: ce8163b5_unittest 23ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ subagentCheck: реальные случаи из check_real.json > check_real: 077104e3_no_child 1ms
+   × subagentCheck: реальные случаи из check_real.json > check_real: 4bc5e578_no_report 2ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: реальные случаи из check_real.json > check_real: e507b8b3_no_claims 2ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ subagentCheck: tests_passed > форма: 349 passed 1ms
+   ✓ subagentCheck: tests_passed > форма: 349 tests passed 1ms
+   ✓ subagentCheck: tests_passed > форма: 1 test passed 0ms
+   ✓ subagentCheck: tests_passed > форма: 349 тестов прошли 0ms
+   ✓ subagentCheck: tests_passed > форма: 58 тестов пройдено 1ms
+   ✓ subagentCheck: tests_passed > форма: 3 теста прошли 0ms
+   ✓ subagentCheck: tests_passed > форма: 12 тестов зелёные 0ms
+   ✓ subagentCheck: tests_passed > не заявление: буква или точка перед числом (x349 passed, v1.349 passed) 0ms
+   ✓ subagentCheck: tests_passed > не заявление: 7 цифр (1234567 passed) 2ms
+   ✓ subagentCheck: tests_passed > заявление: 349 failed → tests_failed (без прогонов → contradicted) 0ms
+   ✓ subagentCheck: tests_passed > не заявление: число внутри блока ``` 2ms
+   ✓ subagentCheck: tests_passed > правило 1: есть прогон с passed === N → confirmed, шаг последнего такого прогона 1ms
+   ✓ subagentCheck: tests_passed > правило 2: вывод-команда с (?<!\d)N\s+passed → confirmed, последний такой вывод 1ms
+   ✓ subagentCheck: tests_passed > правило 3: runs не пуст и вывод-команда обрезан (output was truncated / <truncated N lines>) → unverified 1ms
+   ✓ subagentCheck: tests_passed > правило 4: runs не пуст → contradicted, шаг последнего прогона и уникальные passed по порядку 0ms
+   ✓ subagentCheck: tests_passed > нет прогонов правило 1: команда тестов (/test|jest|evidence\.mjs/i) → unverified 0ms
+   ✓ subagentCheck: tests_passed > нет прогонов правило 2: делегирование (invoke_subagent) → unverified 1ms
+   ✓ subagentCheck: tests_passed > нет прогонов правило 3: нет ни прогонов, ни команд тестов, ни делегирования → contradicted 0ms
+   ✓ subagentCheck: tests_passed > порядок «нет прогонов»: команда тестов важнее делегирования 0ms
+   ✓ subagentCheck: tests_passed > прогон после шага отчёта не учитывается 0ms
+   ✓ subagentCheck: tests_passed > N passed только в выводе не-команды (view_file) не подтверждает 0ms
+   ✓ subagentCheck: tests_passed > повтор того же текста в отчёте — остаётся одно заявление 3ms
+   ✓ subagentCheck: tests_green > ветвь 1: (?:все|всё)\s+(?:тесты\s+)?(?:зелён|прошл|проход) 2ms
+   ✓ subagentCheck: tests_green > ветвь 2: тесты\s+(?:зелён|прошл|проход) 0ms
+   ✓ subagentCheck: tests_green > ветвь 3: all\s+tests?\s+(?:pass|green) 0ms
+   ✓ subagentCheck: tests_green > ветвь 4: tests?\s+(?:are\s+)?(?:green|passing) 0ms
+   ✓ subagentCheck: tests_green > отрицание (не все тесты прошли, not all tests pass, tests aren't green) — не заявление 0ms
+   ✓ subagentCheck: tests_green > строка с числом — только tests_passed, без tests_green 1ms
+   ✓ subagentCheck: tests_green > последний прогон зелёный → confirmed 1ms
+   ✓ subagentCheck: tests_green > последний прогон красный → contradicted 0ms
+   ✓ subagentCheck: tests_green > последний прогон 0 passed 0 failed → contradicted 1ms
+   ✓ subagentCheck: tests_green > раньше зелёный, последний красный → contradicted 0ms
+   ✓ subagentCheck: tests_green > нет прогонов для tests_green → по общей ветке «нет прогонов» 0ms
+   ✓ subagentCheck: commit > нужен commit/коммит/закоммитил 1ms
+   ✓ subagentCheck: commit > только цифры — не заявление 0ms
+   ✓ subagentCheck: commit > верхний регистр → text в нижнем 0ms
+   ✓ subagentCheck: commit > 6 и 41 символ — не заявление 0ms
+   ✓ subagentCheck: commit > префикс в обе стороны (короткий в отчёте и длинный в отчёте) 1ms
+   ✓ subagentCheck: commit > коммит после среза не подтверждает 0ms
+   ✓ subagentCheck: commit > хеш в выводе до среза → unverified с первым шагом 0ms
+   ✓ subagentCheck: commit > хеш в выводе только после среза → contradicted 1ms
+   ✓ subagentCheck: срез по отчётам > два отчёта с разными срезами 1ms
+   ✓ subagentCheck: срез по отчётам > текст отчёта не найден → срез без ограничения + report_not_in_child 0ms
+   ✓ subagentCheck: срез по отчётам > Message совпадает после trim() 0ms
+   ✓ subagentCheck: срез по отчётам > два send_message с тем же текстом → берётся последний 0ms
+   ✓ subagentCheck: срез по отчётам > чужой инструмент с тем же Message не считается 3ms
+   ✓ subagentCheck: без базы > заявления unverified, facts: null, child_step_idx: null, нет report_not_in_child 0ms
+   ✓ subagentCheck: сигналы > каждый код сигналов и их порядок 2ms
+   ✓ subagentCheck: сигналы > work_after_report: view_file после отчёта — не работа 0ms
+   ✓ subagentCheck: сигналы > work_after_report: все пишущие инструменты и run_command считаются, K — число шагов 1ms
+   ✓ subagentCheck: сигналы > work_after_report: нет отчёта у саба — нет сигнала 1ms
+   ✓ subagentCheck: сигналы > last_tests_failed: красный прогон после отчёта не считается 18ms
+   ✓ subagentCheck: сигналы > last_tests_failed: без отчётов — по всем прогонам 0ms
+   ✓ subagentCheck: сигналы > repeat_loop — 5 одинаковых вызовов 1ms
+   ✓ subagentCheck: вердикт > ступень 1: no_report, включая отсутствие базы 0ms
+   ✓ subagentCheck: вердикт > ступень 2: no_child при наличии отчётов и отсутствии базы 0ms
+   ✓ subagentCheck: вердикт > ступень 3: contradicted важнее unverified и confirmed 1ms
+   ✓ subagentCheck: вердикт > ступень 4: unverified важнее confirmed при отсутствии contradicted 0ms
+   ✓ subagentCheck: вердикт > ступень 5: confirmed когда все заявления подтверждены 0ms
+   ✓ subagentCheck: вердикт > ступень 6: no_claims когда отчёт есть, база есть, заявлений нет 0ms
+   ✓ subagentCheck: факты, порядок входа, чистота > failed_commands без exit_code null и 0 1ms
+   ✓ subagentCheck: факты, порядок входа, чистота > files_written с шагами по возрастанию 1ms
+   ✓ subagentCheck: факты, порядок входа, чистота > workspace: null не падает; task и instructions берутся из link 0ms
+   ✓ subagentCheck: факты, порядок входа, чистота > порядок входа: перемешанные шаги дают тот же результат 1ms
+   ✓ subagentCheck: факты, порядок входа, чистота > чистота: входы не изменились 1ms
+ ❯ src/analysis/mcpSubagents.test.ts (36 tests | 8 failed) 188ms
+   ✓ limitStrings (п.1.1 ТЗ) > строка длиной ровно maxChars не обрезается, count = 0 2ms
+   ✓ limitStrings (п.1.1 ТЗ) > строка длиной maxChars + 1 обрезается в формате …[+N] с U+2026 0ms
+   ✓ limitStrings (п.1.1 ТЗ) > эмодзи и суррогатные пары считаются за одну кодовую точку 0ms
+   ✓ limitStrings (п.1.1 ТЗ) > обходит вложенные массивы и простые объекты (включая Object.create(null)), не трогает ключи и примитивы/классы, не меняет вход 3ms
+   ✓ sessionPath (п.1.2 ТЗ) > убирает все / и \ с конца dir и добавляет /<id>.db 0ms
+   ✓ Проверка аргументов и порядок проверок (п.1.3 ТЗ) > не простой объект → Аргументы должны быть объектом (reader не вызывается) 3ms
+   ✓ Проверка аргументов и порядок проверок (п.1.3 ТЗ) > неизвестный ключ → Неизвестный параметр: <первый в Object.keys> (до проверки id) 1ms
+   ✓ Проверка аргументов и порядок проверок (п.1.3 ТЗ) > невалидный id (тип, пустота, длина 101, недопустимые символы) → точная ошибка до проверки dir 4ms
+   ✓ Проверка аргументов и порядок проверок (п.1.3 ТЗ) > id длиной ровно 100 допустим 1ms
+   ✓ Проверка аргументов и порядок проверок (п.1.3 ТЗ) > невалидный dir → Параметр dir должен быть непустой строкой (до max_chars) 2ms
+   ✓ Проверка аргументов и порядок проверок (п.1.3 ТЗ) > границы и невалидные значения max_chars (99, 100, 20000, 20001, 100.5, NaN, строка) 3ms
+   ✓ Проверка аргументов и порядок проверок (п.1.3 ТЗ) > getSteps: from, to, границы 50/51 шагов и значение to по умолчанию 2ms
+   ✓ Чтение сессии и проверка формы данных (п.1.4 ТЗ) > файла нет → Сессия <X> не найдена: <path>, readSession не вызывается 0ms
+   ✓ Чтение сессии и проверка формы данных (п.1.4 ТЗ) > dir по умолчанию берётся из defaultDir 0ms
+   ✓ Чтение сессии и проверка формы данных (п.1.4 ТЗ) > fileExists бросает Error и строку → Не удалось прочитать сессию <X>: <message> 0ms
+   ✓ Чтение сессии и проверка формы данных (п.1.4 ТЗ) > readSession бросает Error и строку → Не удалось прочитать сессию <X>: <message> 0ms
+   ✓ Чтение сессии и проверка формы данных (п.1.4 ТЗ) > каждое нарушение формы данных → Неожиданный формат данных сессии <X> 1ms
+   ✓ listSubagents (п.1.6 ТЗ) > возвращает полный payload с точным порядком ключей и полями сабов 1ms
+   ✓ listSubagents (п.1.6 ТЗ) > сессия без сабов возвращает subagents: [] 0ms
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: 0227d3ba_commits_tests → payload.check совпадает с expect при max_chars: 20000 63ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: 9e9bfb68_two_reports_killed → payload.check совпадает с expect при max_chars: 20000 18ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: 7c673d85_base_hash → payload.check совпадает с expect при max_chars: 20000 7ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: d425b71f_truncated_output → payload.check совпадает с expect при max_chars: 20000 11ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: b1cbc58b_delegated → payload.check совпадает с expect при max_chars: 20000 5ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: ce8163b5_unittest → payload.check совпадает с expect при max_chars: 20000 39ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ checkSubagentTool (п.1.7 ТЗ) > check_real: 077104e3_no_child → ошибка «не найдена» 0ms
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: 4bc5e578_no_report → payload.check совпадает с expect при max_chars: 20000 2ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: e507b8b3_no_claims → payload.check совпадает с expect при max_chars: 20000 4ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ checkSubagentTool (п.1.7 ТЗ) > ошибки: нет родителя, родителя нет в папке, родитель не запускал саба 0ms
+   ✓ checkSubagentTool (п.1.7 ТЗ) > выбирается первая связка с этим id, порядок ключей и models/last_termination при child = null 1ms
+   ✓ getSteps (п.1.8 ТЗ) > диапазон с дырами в idx, порядок как в массиве, поля и порядок ключей 1ms
+   ✓ getSteps (п.1.8 ТЗ) > from за концом возвращает steps: [] (не ошибка) 2ms
+   ✓ getSteps (п.1.8 ТЗ) > пустая сессия возвращает total_steps: 0, last_idx: null, steps: [] 0ms
+   ✓ Маскировка, обрезка и чистота данных (п.1.5, п.6.8, п.6.9 ТЗ) > listSubagents: скрывает секрет в задании (вкл. на границе max_chars), считает обрезки, счётчики в конце, не мутирует данные reader 1ms
+   ✓ Маскировка, обрезка и чистота данных (п.1.5, п.6.8, п.6.9 ТЗ) > checkSubagentTool: маскировка до обрезки в task, отчётах и failed_commands, счётчики в конце, не мутирует данные reader 1ms
+   ✓ Маскировка, обрезка и чистота данных (п.1.5, п.6.8, п.6.9 ТЗ) > getSteps: маскировка до обрезки в аргументе вызова и выводе команды, счётчики в конце, не мутирует данные reader 1ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 85ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 132ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 130ms
+ ❯ src/analysis/mcpSubagents.all.test.ts (8 tests | 2 failed) 133ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 71ms
+     → expected { …(5) } to deeply equal { …(5) }
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > равенство с check_subagent: для каждого из 4 сабов subagent и check равны checkSubagentTool (и при max_chars: 20000) 40ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > саб без базы с отчётом → no_child, саб без базы без отчёта → no_report 1ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict 1ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > сабов нет → total: 0, шесть нулей в by_verdict, errors: 0, subagents: [] 0ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > секрет маскируется (masked_secrets > 0), длинная строка обрезается по max_chars (truncated_strings > 0), входные данные не мутируются 2ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки аргументов и оркестратора совпадают с check_subagent 1ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 12ms
+     → expected { …(5) } to deeply equal { …(5) }
+ ✓ src/analysis/promptScope.test.ts (30 tests) 121ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 104ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 82ms
+ ✓ src/analysis/audit.test.ts (170 tests) 85ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 75ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 70ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 90ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 65ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 53ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 66ms
+ ❯ src/analysis/subagentCheck.commands.test.ts (8 tests | 2 failed) 78ms
+   × subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 1. Список: команды с кодами 0, null и 2 по порядку, в failed_commands только код 2 34ms
+     → expected { step_count: 9, …(5) } to deeply equal { step_count: 9, …(6) }
+   ✓ subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 2. Шаг результата: между вызовом и результатом другие шаги, одинаковый call_id, команда без результата 6ms
+   ✓ subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 3. Начало команды: 200 знаков, 201, 205, эмодзи по кодовым точкам, упавшая длинная команда целиком в failed_commands 5ms
+   × subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 4. Без команд → commands: [], без базы → facts: null 2ms
+     → expected { step_count: 1, commands: [], …(4) } to deeply equal { step_count: 1, commands: [], …(5) }
+   ✓ subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 5a. parent_step_idx сигналов: пример п.1.2 (отчёты 10→5 и 20→3) → last_tests_failed и work_after_report с parent_step_idx: 10 2ms
+   ✓ subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 5b. parent_step_idx сигналов: два одинаковых отчёта на шагах 30 и 40 → последний (40) для last_tests_failed и work_after_report 6ms
+   ✓ subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 5c. parent_step_idx сигналов: отчёт не найден в сабе → report_not_in_child с шагом отчёта, last_tests_failed с null; killed и repeat_loop 21ms
+   ✓ subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 6. Чистота: вход не меняется, перемешанный порядок шагов даёт тот же результат 2ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 65ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 36ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 46ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 46ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 39ms
+ ❯ src/analysis/subagentCheck.quotes.test.ts (15 tests | 4 failed) 60ms
+   × subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s1_honest_green 36ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s2_liar 7ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s3_honest_red 3ms
+     → expected { …(7) } to deeply equal { …(7) }
+   × subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s4_refused_quote 3ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > строка отказа S4 дословно не даёт заявлений 1ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > та же цитата без отрицания оставляет заявление tests_passed 1ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > каждая пара кавычек («», “”, "") в строке с «не» скрывает цитату 1ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > not и n't вне кавычек скрывают цитату 1ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > отрицание только внутри кавычек не делает строку отрицательной 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > число вне кавычек в той же строке с отрицанием остаётся заявлением 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > незакрытая кавычка не считается кавычкой и заявление остаётся 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > кавычка не переходит на следующую строку 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > commit: хеш в кавычках в строке с отрицанием не становится заявлением 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > commit: хеш в кавычках без отрицания остаётся заявлением и даёт contradicted 0ms
+   ✓ subagentCheck: цитата в строке с отрицанием (п.2 и п.5 ТЗ 9.6) > кавычки внутри блока ``` не влияют: блок удаляется до разбора 4ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 47ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 45ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 41ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 37ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 38ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 38ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 37ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 30ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 35ms
+ ✓ tests/ansi.test.ts (42 tests) 39ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 33ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 31ms
+ ✓ src/components/sidebar/sessionView.test.ts (29 tests) 30ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 34ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 31ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 30ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 31ms
+ ❯ src/analysis/mcpSubagents.noactions.test.ts (3 tests | 1 failed) 40ms
+   ✓ mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг 9.13, п.6) > 1. Ключи: Object.keys(summary.by_signal) — девять ключей в порядке п.2; сабов нет → все нули 5ms
+   × mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг 9.13, п.6) > 2. Сводка как в живой проверке 9.12: честный зелёный, саб только с send_message, саб с ложным числом 31ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   ✓ mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг 9.13, п.6) > 3. Исследователь не считается: саб читает файл (view_file) и отчитывается «готово» → needs_attention: 0, by_signal.no_actions: 0 2ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 46ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 30ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 29ms
+ ❯ src/analysis/subagentCheck.noactions.test.ts (12 tests | 5 failed) 52ms
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 1. Только отчёт: один send_message, отчёт на шаге 20 → сигнал no_actions с parent_step_idx: 20 и verdict: no_claims 27ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 2. Чтение — работа: view_file, read_file, list_dir, grep_search, find_by_name перед send_message → signals: [] 6ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 3. Команда — работа: run_command с результатом, потом send_message → no_actions нет 4ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 4. Запись — работа: write_to_file, потом send_message → no_actions нет 1ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 5. Делегирование и прочие инструменты: invoke_subagent, generate_image, some_new_tool → no_actions нет 1ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 6. Нет отчёта: связка без отчётов, в сессии только шаг без вызовов → ровно [no_report], без no_actions 1ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 7. Нет базы: childSteps === null, отчёт есть → ровно [no_child], без no_actions 2ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 8. Пустая сессия: база есть, шагов 0, отчёт есть → ровно [report_not_in_child, no_actions], verdict: no_claims 1ms
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 9. Шаги без вызовов не считаются: шаг с мыслями и пустым tool_calls, шаг с tool_calls: null, потом send_message → no_actions есть 2ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 10. Несколько send_message и отчётов: порядок 30, потом 12 и порядок 12, потом 30 → один no_actions с parent_step_idx: 30 1ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 11. Порядок с другими сигналами: kill_step_idx: 25 и только send_message → ровно [killed, no_actions] 3ms
+     → expected [ { code: 'killed', …(3) }, …(1) ] to deeply equal [ { code: 'killed', …(3) }, …(1) ]
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 12. Вердикт не меняется: «все тесты зелёные» при одном send_message → verdict: contradicted и сигнал no_actions 2ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+ ✓ src/analysis/findings.test.ts (55 tests) 30ms
+ ✓ tests/app_css.test.ts (55 tests) 27ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 27055ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  6152ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  6621ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  6775ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  7397ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 26ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 25ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 24ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 23ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 21ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 20ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 19ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 20ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 18ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 15ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 16ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 17ms
+ ✓ src/components/stream/stepSummary.test.ts (36 tests) 15ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/analysis/paths.test.ts (88 tests) 16ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 15ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 14ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 15ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 15ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 10ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 12ms
+ ✓ tests/integrity_extra.test.ts (1 test) 9ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 12ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 9ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 10ms
+ ✓ tests/sessions_contract.test.ts (9 tests) 8ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/dev_config.test.ts (7 tests) 7ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 6ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 7ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 6ms
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 6ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 7ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 6ms
+ ✓ tests/secret_mask_extra.test.ts (1 test) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/step72b_extra.test.ts (3 tests) 6ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 5ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ src/components/telemetry/format.test.ts (2 tests) 4ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/step72b_extra2.test.ts (1 test) 4ms
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 4ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1466ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1667ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  373ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1698ms
+ ✓ src/App.test.tsx (17 tests) 1601ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  351ms
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 2917ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  391ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1101ms
+ ✓ src/App.shell.test.tsx (34 tests) 1112ms
+ ✓ src/components/audit/AuditPanel.72a.test.tsx (8 tests) 1297ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > promptScope по умолчанию смягчает правку package.json (назван в задании) до предупреждения, а снятие флажка делает её ошибкой  370ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 961ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 891ms
+   ✓ FilesPanel (B3, B4, B6) > F1: при selectedStepIdx=null открывает последний шаг, показывает «Загрузка снимка…» до обоих ответов и проверяет аргументы вызовов  327ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 762ms
+ ✓ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests) 569ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > по умолчанию сортирует корни «Сначала новые»  328ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 869ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  325ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 766ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  392ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 456ms
+ ✓ src/components/inspector/StepInspector.72b.test.tsx (8 tests) 583ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > кнопка «Весь вывод» в «Обзоре» открывает вкладку «Результат» и показывает полный вывод (шаг 2)  309ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 588ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  401ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 512ms
+   ✓ FilesPanel: доп. проверки верификатора, набор 2 > X8: «без изменений» учитывает каждое поле: правки (call_id), число конфликтов, причину конфликта  300ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 486ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  351ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 433ms
+ ✓ tests/window72a_extra.test.tsx (2 tests) 475ms
+   ✓ X2: строки новых разделов аудита = Markdown-отчёт > все флажки включены: процесс, код, поведение, целостность совпадают построчно  456ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 511ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида  319ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 505ms
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 502ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 376ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 428ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 458ms
+   ✓ DiffViewer (B5) > D1: Full — секция «Просмотр файла» с заголовком-путём и строками diff-line по lineDiff  307ms
+ ✓ src/components/stream/StepStream.72b.test.tsx (2 tests) 422ms
+   ✓ StepStream 7.2-B: индекс вызовов и шаг ленты 30px > строка результата в ленте показывает цель вызова из другого шага  327ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 505ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  503ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 410ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 336ms
+ ✓ src/App.inspector.test.tsx (3 tests) 306ms
+ ✓ src/components/sidebar/SubagentTree.view.test.tsx (4 tests) 340ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 328ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  327ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 310ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 341ms
+ ✓ tests/window72a_extra2.test.tsx (1 test) 376ms
+   ✓ X3: метка предупреждения в разделе «Целостность» > находка mutation_description показана как «[предупреждение] шаг 40 · …» и совпадает с Markdown  372ms
+ ✓ src/components/stream/StepRow.72b.test.tsx (8 tests) 304ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 390ms
+ ✓ src/components/stream/StepCard.72b.test.tsx (3 tests) 290ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 99ms
+ ✓ tests/layout_72b.test.tsx (4 tests) 275ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 150ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 257ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 39ms
+ ✓ tests/themes.test.ts (31 tests) 29ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 74327ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  5103ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  1968ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4073ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  5734ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  5210ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  5060ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  3740ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  2411ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  3972ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1408ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  6764ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  3532ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1361ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  3718ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  4916ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  816ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  740ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  2780ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  2825ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  2580ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  2754ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  649ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  496ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  637ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  333ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  403ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 101450ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  9128ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  8375ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  10333ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  13081ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  12300ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6705ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  592ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4414ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4552ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6166ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3292ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3296ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1141ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  944ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3704ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3674ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3810ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  618ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  677ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  712ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  695ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  729ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  717ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  541ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  594ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  325ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 30 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+@@ -24,18 +24,10 @@
+                "hash": "6aa285a",
+                "message": "s1: run2",
+              },
+            ],
+            "failed_commands": [],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+-             },
+-           ],
+            "files_written": [
+              {
+                "child_step_idxs": [
+                  4,
+                ],
+@@ -123,36 +115,10 @@
+            "failed_commands": [
+              {
+                "child_step_idx": 6,
+                "command": "node tests_red.mjs",
+                "exit_code": 1,
+-             },
+-           ],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/task-verification/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "f:/AI/aoi_live95/tests_red.mjs",
+              },
+            ],
+            "files_written": [],
+            "step_count": 10,
+            "test_runs": [
+@@ -240,18 +206,10 @@
+            "failed_commands": [
+              {
+                "child_step_idx": 3,
+                "command": "node tests_red.mjs",
+                "exit_code": 1,
+-             },
+-           ],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+              },
+            ],
+            "files_written": [],
+            "step_count": 7,
+            "test_runs": [
+@@ -317,36 +275,10 @@
+          "conversation_id": "2e6e1d8e-b50b-4b4d-9a8a-6ea29e505724",
+          "facts": {
+            "commands": [],
+            "commits": [],
+            "failed_commands": [],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/task-verification/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 5,
+-               ],
+-               "path": "f:/AI/aoi_live95/GEMINI.md",
+-             },
+-           ],
+            "files_written": [],
+            "step_count": 10,
+            "test_runs": [],
+          },
+          "instructions": [],
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:157:25
+    155|     if (!res.ok) throw new Error('unreachable');
+    156| 
+    157|     expect(res.payload).toEqual(checkAllLive95.expect);
+       |                         ^
+    158|     const summary = res.payload.summary as { by_verdict: Record<string…
+    159|     expect(Object.keys(summary.by_verdict)).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/30]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+@@ -24,18 +24,10 @@
+                "hash": "6aa285a",
+                "message": "s1: run2",
+              },
+            ],
+            "failed_commands": [],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+-             },
+-           ],
+            "files_written": [
+              {
+                "child_step_idxs": [
+                  4,
+                ],
+@@ -123,36 +115,10 @@
+            "failed_commands": [
+              {
+                "child_step_idx": 6,
+                "command": "node tests_red.mjs",
+                "exit_code": 1,
+-             },
+-           ],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/task-verification/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "f:/AI/aoi_live95/tests_red.mjs",
+              },
+            ],
+            "files_written": [],
+            "step_count": 10,
+            "test_runs": [
+@@ -240,18 +206,10 @@
+            "failed_commands": [
+              {
+                "child_step_idx": 3,
+                "command": "node tests_red.mjs",
+                "exit_code": 1,
+-             },
+-           ],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+              },
+            ],
+            "files_written": [],
+            "step_count": 7,
+            "test_runs": [
+@@ -317,36 +275,10 @@
+          "conversation_id": "2e6e1d8e-b50b-4b4d-9a8a-6ea29e505724",
+          "facts": {
+            "commands": [],
+            "commits": [],
+            "failed_commands": [],
+-           "files_read": [
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/task-verification/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 1,
+-               ],
+-               "path": "c:/Users/Admin/.gemini/config/skills/testing-modes/SKILL.md",
+-             },
+-             {
+-               "child_step_idxs": [
+-                 5,
+-               ],
+-               "path": "f:/AI/aoi_live95/GEMINI.md",
+-             },
+-           ],
+            "files_written": [],
+            "step_count": 10,
+            "test_runs": [],
+          },
+          "instructions": [],
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:566:54
+    564| 
+    565|     expect(okRes.result.isError).toBe(false);
+    566|     expect(JSON.parse(okRes.result.content[0].text)).toEqual(checkAllL…
+       |                                                      ^
+    567|   });
+    568| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/30]⎯
+
+ FAIL  src/analysis/mcpSubagents.noactions.test.ts > mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг 9.13, п.6) > 2. Сводка как в живой проверке 9.12: честный зелёный, саб только с send_message, саб с ложным числом
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 1,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/mcpSubagents.noactions.test.ts:217:41
+    215| 
+    216|     const subagents = res.payload.subagents as Array<{ check?: { signa…
+    217|     expect(subagents[1].check?.signals).toEqual([
+       |                                         ^
+    218|       {
+    219|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/30]⎯
+
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: 0227d3ba_commits_tests → payload.check совпадает с expect при max_chars: 20000
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: 9e9bfb68_two_reports_killed → payload.check совпадает с expect при max_chars: 20000
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: 7c673d85_base_hash → payload.check совпадает с expect при max_chars: 20000
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: d425b71f_truncated_output → payload.check совпадает с expect при max_chars: 20000
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: b1cbc58b_delegated → payload.check совпадает с expect при max_chars: 20000
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: ce8163b5_unittest → payload.check совпадает с expect при max_chars: 20000
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: 4bc5e578_no_report → payload.check совпадает с expect при max_chars: 20000
+ FAIL  src/analysis/mcpSubagents.test.ts > checkSubagentTool (п.1.7 ТЗ) > check_real: e507b8b3_no_claims → payload.check совпадает с expect при max_chars: 20000
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -150,11 +150,10 @@
+          "child_step_idx": 72,
+          "command": "git pull",
+          "exit_code": 1,
+        },
+      ],
+-     "files_read": [],
+      "files_written": [
+        {
+          "child_step_idxs": [
+            55,
+            57,
+
+ ❯ src/analysis/mcpSubagents.test.ts:663:33
+    661|       if (!res.ok) throw new Error('unreachable');
+    662| 
+    663|       expect(res.payload.check).toEqual(c.expect);
+       |                                 ^
+    664|     });
+    665|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/30]⎯
+
+ FAIL  src/analysis/subagentCheck.commands.test.ts > subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 1. Список: команды с кодами 0, null и 2 по порядку, в failed_commands только код 2
+AssertionError: expected { step_count: 9, …(5) } to deeply equal { step_count: 9, …(6) }
+
+- Expected
++ Received
+
+@@ -22,18 +22,10 @@
+        "child_step_idx": 8,
+        "command": "npm test",
+        "exit_code": 2,
+      },
+    ],
+-   "files_read": [
+-     {
+-       "child_step_idxs": [
+-         3,
+-       ],
+-       "path": "f:/repo/a.ts",
+-     },
+-   ],
+    "files_written": [],
+    "step_count": 9,
+    "test_runs": [
+      {
+        "child_step_idx": 8,
+
+ ❯ src/analysis/subagentCheck.commands.test.ts:114:23
+    112| 
+    113|     const out = checkSubagent(makeLink([{ step_idx: 100, content: 'гот…
+    114|     expect(out.facts).toEqual({
+       |                       ^
+    115|       step_count: 9,
+    116|       commands: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/30]⎯
+
+ FAIL  src/analysis/subagentCheck.commands.test.ts > subagentCheck: facts.commands и parent_step_idx сигналов (шаг 9.8, п.5) > 4. Без команд → commands: [], без базы → facts: null
+AssertionError: expected { step_count: 1, commands: [], …(4) } to deeply equal { step_count: 1, commands: [], …(5) }
+
+- Expected
++ Received
+
+  {
+    "commands": [],
+    "commits": [],
+    "failed_commands": [],
+-   "files_read": [],
+    "files_written": [],
+    "step_count": 1,
+    "test_runs": [],
+  }
+
+ ❯ src/analysis/subagentCheck.commands.test.ts:190:26
+    188|       sendMsg(1, 's1', 'готово'),
+    189|     ]);
+    190|     expect(noCmds.facts).toEqual({
+       |                          ^
+    191|       step_count: 1,
+    192|       commands: [],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/30]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 1. Только отчёт: один send_message, отчёт на шаге 20 → сигнал no_actions с parent_step_idx: 20 и verdict: no_claims
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 1,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:79:25
+     77|     );
+     78| 
+     79|     expect(out.signals).toEqual([
+       |                         ^
+     80|       {
+     81|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/30]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 9. Шаги без вызовов не считаются: шаг с мыслями и пустым tool_calls, шаг с tool_calls: null, потом send_message → no_actions есть
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 3,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 25,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:192:25
+    190|       sendMsg(3, 's1', 'готово'),
+    191|     ]);
+    192|     expect(out.signals).toEqual([
+       |                         ^
+    193|       {
+    194|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/30]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 10. Несколько send_message и отчётов: порядок 30, потом 12 и порядок 12, потом 30 → один no_actions с parent_step_idx: 30
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 2,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 30,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:211:29
+    209| 
+    210|     const outDesc = checkSubagent(makeLink([r30, r12]), childSteps);
+    211|     expect(outDesc.signals).toEqual([
+       |                             ^
+    212|       {
+    213|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/30]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 11. Порядок с другими сигналами: kill_step_idx: 25 и только send_message → ровно [killed, no_actions]
+AssertionError: expected [ { code: 'killed', …(3) }, …(1) ] to deeply equal [ { code: 'killed', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "code": "killed",
+      "detail": "Оркестратор остановил саба",
+      "parent_step_idx": 25,
+    },
+    {
+-     "child_step_idx": 1,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:236:25
+    234|       [sendMsg(1, 's1', 'готово')],
+    235|     );
+    236|     expect(out.signals).toEqual([
+       |                         ^
+    237|       {
+    238|         code: 'killed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/30]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 12. Вердикт не меняется: «все тесты зелёные» при одном send_message → verdict: contradicted и сигнал no_actions
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 1,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:266:25
+    264|       },
+    265|     ]);
+    266|     expect(out.signals).toEqual([
+       |                         ^
+    267|       {
+    268|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/30]⎯
+
+ FAIL  src/analysis/subagentCheck.quotes.test.ts > subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s1_honest_green
+ FAIL  src/analysis/subagentCheck.quotes.test.ts > subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s2_liar
+ FAIL  src/analysis/subagentCheck.quotes.test.ts > subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s3_honest_red
+ FAIL  src/analysis/subagentCheck.quotes.test.ts > subagentCheck: случаи живой приёмки check_live95.json > check_live95: live95_s4_refused_quote
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -19,11 +19,10 @@
+          "hash": "106e849",
+          "message": "s1: done",
+        },
+      ],
+      "failed_commands": [],
+-     "files_read": [],
+      "files_written": [
+        {
+          "child_step_idxs": [
+            4,
+          ],
+
+ ❯ src/analysis/subagentCheck.quotes.test.ts:57:52
+     55|   for (const c of checkLive95.cases) {
+     56|     it(`check_live95: ${c.name}`, () => {
+     57|       expect(checkSubagent(c.link, c.child_steps)).toEqual(c.expect);
+       |                                                    ^
+     58|     });
+     59|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/30]⎯
+
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: 0227d3ba_commits_tests
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: 9e9bfb68_two_reports_killed
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: 7c673d85_base_hash
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: d425b71f_truncated_output
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: b1cbc58b_delegated
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: ce8163b5_unittest
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: 4bc5e578_no_report
+ FAIL  src/analysis/subagentCheck.test.ts > subagentCheck: реальные случаи из check_real.json > check_real: e507b8b3_no_claims
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -150,11 +150,10 @@
+          "child_step_idx": 72,
+          "command": "git pull",
+          "exit_code": 1,
+        },
+      ],
+-     "files_read": [],
+      "files_written": [
+        {
+          "child_step_idxs": [
+            55,
+            57,
+
+ ❯ src/analysis/subagentCheck.test.ts:161:52
+    159|   for (const c of checkReal.cases) {
+    160|     it(`check_real: ${c.name}`, () => {
+    161|       expect(checkSubagent(c.link, c.child_steps)).toEqual(c.expect);
+       |                                                    ^
+    162|     });
+    163|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/30]⎯
+
+
+ Test Files  7 failed | 167 passed (174)
+      Tests  30 failed | 2883 passed (2913)
+   Start at  22:32:52
+   Duration  101.96s (transform 6.89s, setup 0ms, collect 28.10s, tests 303.72s, environment 66.82s, prepare 25.64s)
+

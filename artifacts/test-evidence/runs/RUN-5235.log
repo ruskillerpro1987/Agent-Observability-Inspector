@@ -1,0 +1,17 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.filesread.test.ts src/analysis/subagentCheck.noactions.child.test.ts src/analysis/subagentCheck.noactions.test.ts src/analysis/subagentCheck.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 18ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 19ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 21ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 76ms
+
+ Test Files  4 passed (4)
+      Tests  100 passed (100)
+   Start at  06:12:47
+   Duration  681ms (transform 310ms, setup 0ms, collect 1.02s, tests 134ms, environment 1ms, prepare 485ms)
+

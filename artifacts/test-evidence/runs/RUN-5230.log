@@ -1,0 +1,214 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.filesread.test.ts src/analysis/subagentCheck.noactions.child.test.ts src/analysis/subagentCheck.noactions.test.ts src/analysis/subagentCheck.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 16ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 25ms
+ ❯ src/analysis/subagentCheck.filesread.test.ts (10 tests | 6 failed) 36ms
+   × subagentCheck: facts.files_read (шаг 9.14, п.5) > 1. Одно чтение: view_file f:/repo/src/a.ts на шаге 3 → files_read ровно с шагом 3 и signals: [] 21ms
+     → expected [] to deeply equal [ { path: 'f:/repo/src/a.ts', …(1) } ]
+   × subagentCheck: facts.files_read (шаг 9.14, п.5) > 2. Три инструмента чтения: read_file (Path), view_file (AbsolutePath), view_file_outline (AbsolutePath) → три записи в этом порядке 5ms
+     → expected [] to deeply equal [ { …(2) }, …(2) ]
+   × subagentCheck: facts.files_read (шаг 9.14, п.5) > 3. Повторное чтение: a.ts на 2, b.ts на 4, a.ts на 5 и read_file a.ts на 9 → порядок первого чтения и шаги по возрастанию 1ms
+     → expected [] to deeply equal [ …(2) ]
+   ✓ subagentCheck: facts.files_read (шаг 9.14, п.5) > 4. Не чтение файла: list_dir, grep_search, find_by_name и run_command type f:\repo\a.ts → files_read: [] 2ms
+   × subagentCheck: facts.files_read (шаг 9.14, п.5) > 5. Чтение и запись одного файла: view_file на 1 и write_to_file на 2 → разделены в files_read и files_written 3ms
+     → expected [] to deeply equal [ { path: 'f:/repo/src/a.ts', …(1) } ]
+   × subagentCheck: facts.files_read (шаг 9.14, п.5) > 6. Одно имя в разной записи: F:\repo\src\A.ts на 2 и f:/repo/src/a.ts на 4 → одна запись с первым именем 1ms
+     → expected [] to deeply equal [ { path: 'f:/repo/src/A.ts', …(1) } ]
+   ✓ subagentCheck: facts.files_read (шаг 9.14, п.5) > 7. Пустой путь не считается: пустая строка, отсутствие аргументов, пробелы → files_read: [] 0ms
+   ✓ subagentCheck: facts.files_read (шаг 9.14, п.5) > 8. Без чтений и без базы: только send_message → files_read: []; childSteps === null → facts: null 0ms
+   ✓ subagentCheck: facts.files_read (шаг 9.14, п.5) > 9. Порядок ключей: Object.keys(facts) в точном порядке п.1.1 ТЗ 1ms
+   × subagentCheck: facts.files_read (шаг 9.14, п.5) > 10. Шаги не по порядку: вход 10 (send_message), 7 и 3 (view_file) → child_step_idxs: [3, 7] 1ms
+     → expected [] to deeply equal [ { path: 'f:/repo/src/a.ts', …(1) } ]
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 100ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.filesread.test.ts > subagentCheck: facts.files_read (шаг 9.14, п.5) > 1. Одно чтение: view_file f:/repo/src/a.ts на шаге 3 → files_read ровно с шагом 3 и signals: []
+AssertionError: expected [] to deeply equal [ { path: 'f:/repo/src/a.ts', …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child_step_idxs": [
+-       3,
+-     ],
+-     "path": "f:/repo/src/a.ts",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/subagentCheck.filesread.test.ts:55:35
+     53|     ]);
+     54| 
+     55|     expect(out.facts?.files_read).toEqual([{ path: 'f:/repo/src/a.ts',…
+       |                                   ^
+     56|     expect(out.signals).toEqual([]);
+     57|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/analysis/subagentCheck.filesread.test.ts > subagentCheck: facts.files_read (шаг 9.14, п.5) > 2. Три инструмента чтения: read_file (Path), view_file (AbsolutePath), view_file_outline (AbsolutePath) → три записи в этом порядке
+AssertionError: expected [] to deeply equal [ { …(2) }, …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child_step_idxs": [
+-       1,
+-     ],
+-     "path": "f:/repo/README.md",
+-   },
+-   {
+-     "child_step_idxs": [
+-       2,
+-     ],
+-     "path": "f:/repo/src/a.ts",
+-   },
+-   {
+-     "child_step_idxs": [
+-       3,
+-     ],
+-     "path": "f:/repo/src/b.ts",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/subagentCheck.filesread.test.ts:67:35
+     65|     ]);
+     66| 
+     67|     expect(out.facts?.files_read).toEqual([
+       |                                   ^
+     68|       { path: 'f:/repo/README.md', child_step_idxs: [1] },
+     69|       { path: 'f:/repo/src/a.ts', child_step_idxs: [2] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/analysis/subagentCheck.filesread.test.ts > subagentCheck: facts.files_read (шаг 9.14, п.5) > 3. Повторное чтение: a.ts на 2, b.ts на 4, a.ts на 5 и read_file a.ts на 9 → порядок первого чтения и шаги по возрастанию
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child_step_idxs": [
+-       2,
+-       5,
+-       9,
+-     ],
+-     "path": "f:/repo/src/a.ts",
+-   },
+-   {
+-     "child_step_idxs": [
+-       4,
+-     ],
+-     "path": "f:/repo/src/b.ts",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/subagentCheck.filesread.test.ts:83:35
+     81|     ]);
+     82| 
+     83|     expect(out.facts?.files_read).toEqual([
+       |                                   ^
+     84|       { path: 'f:/repo/src/a.ts', child_step_idxs: [2, 5, 9] },
+     85|       { path: 'f:/repo/src/b.ts', child_step_idxs: [4] },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/analysis/subagentCheck.filesread.test.ts > subagentCheck: facts.files_read (шаг 9.14, п.5) > 5. Чтение и запись одного файла: view_file на 1 и write_to_file на 2 → разделены в files_read и files_written
+AssertionError: expected [] to deeply equal [ { path: 'f:/repo/src/a.ts', …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child_step_idxs": [
+-       1,
+-     ],
+-     "path": "f:/repo/src/a.ts",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/subagentCheck.filesread.test.ts:122:35
+    120|     ]);
+    121| 
+    122|     expect(out.facts?.files_read).toEqual([{ path: 'f:/repo/src/a.ts',…
+       |                                   ^
+    123|     expect(out.facts?.files_written).toEqual([{ path: 'f:/repo/src/a.t…
+    124|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/analysis/subagentCheck.filesread.test.ts > subagentCheck: facts.files_read (шаг 9.14, п.5) > 6. Одно имя в разной записи: F:\repo\src\A.ts на 2 и f:/repo/src/a.ts на 4 → одна запись с первым именем
+AssertionError: expected [] to deeply equal [ { path: 'f:/repo/src/A.ts', …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child_step_idxs": [
+-       2,
+-       4,
+-     ],
+-     "path": "f:/repo/src/A.ts",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/subagentCheck.filesread.test.ts:133:35
+    131|     ]);
+    132| 
+    133|     expect(out.facts?.files_read).toEqual([{ path: 'f:/repo/src/A.ts',…
+       |                                   ^
+    134|   });
+    135| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/analysis/subagentCheck.filesread.test.ts > subagentCheck: facts.files_read (шаг 9.14, п.5) > 10. Шаги не по порядку: вход 10 (send_message), 7 и 3 (view_file) → child_step_idxs: [3, 7]
+AssertionError: expected [] to deeply equal [ { path: 'f:/repo/src/a.ts', …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "child_step_idxs": [
+-       3,
+-       7,
+-     ],
+-     "path": "f:/repo/src/a.ts",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/subagentCheck.filesread.test.ts:180:35
+    178|     ]);
+    179| 
+    180|     expect(out.facts?.files_read).toEqual([{ path: 'f:/repo/src/a.ts',…
+       |                                   ^
+    181|     expect(out.signals).toEqual([]);
+    182|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  6 failed | 94 passed (100)
+   Start at  06:12:36
+   Duration  683ms (transform 338ms, setup 0ms, collect 1.04s, tests 177ms, environment 1ms, prepare 434ms)
+

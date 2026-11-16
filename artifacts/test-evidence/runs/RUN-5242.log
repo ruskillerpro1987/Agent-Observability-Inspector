@@ -1,0 +1,260 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.filesread.test.ts src/analysis/subagentCheck.noactions.child.test.ts src/analysis/subagentCheck.noactions.test.ts src/analysis/subagentCheck.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 23ms
+ ❯ src/analysis/subagentCheck.noactions.child.test.ts (4 tests | 3 failed) 28ms
+   × subagentCheck: child_step_idx у сигнала no_actions (шаг 9.14, п.5) > 11. Шаг отчёта: шаг 1 с мыслями без вызовов, шаг 4 send_message «готово», отчёт на шаге 20 → child_step_idx: 4 21ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   × subagentCheck: child_step_idx у сигнала no_actions (шаг 9.14, п.5) > 12. Два найденных отчёта: «первый» на 2→12 и «второй» на 5→30 в обоих порядках отчётов → parent_step_idx: 30, child_step_idx: 5 3ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   × subagentCheck: child_step_idx у сигнала no_actions (шаг 9.14, п.5) > 13. Последний отчёт не найден: в сабе только «первый» на 2, в связке 12 «первый» и 30 «второй» → report_not_in_child (30) и no_actions (30, 2) 1ms
+     → expected [ { …(4) }, …(1) ] to deeply equal [ { …(4) }, …(1) ]
+   ✓ subagentCheck: child_step_idx у сигнала no_actions (шаг 9.14, п.5) > 14. Ни один отчёт не найден: в сабе «другой текст» на 3, отчёт 20 «готово» → report_not_in_child (20) и no_actions (20, null) 1ms
+ ❯ src/analysis/subagentCheck.noactions.test.ts (12 tests | 5 failed) 33ms
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 1. Только отчёт: один send_message, отчёт на шаге 20 → сигнал no_actions с parent_step_idx: 20 и verdict: no_claims 18ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 2. Чтение — работа: view_file, read_file, list_dir, grep_search, find_by_name перед send_message → signals: [] 5ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 3. Команда — работа: run_command с результатом, потом send_message → no_actions нет 2ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 4. Запись — работа: write_to_file, потом send_message → no_actions нет 1ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 5. Делегирование и прочие инструменты: invoke_subagent, generate_image, some_new_tool → no_actions нет 1ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 6. Нет отчёта: связка без отчётов, в сессии только шаг без вызовов → ровно [no_report], без no_actions 1ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 7. Нет базы: childSteps === null, отчёт есть → ровно [no_child], без no_actions 0ms
+   ✓ subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 8. Пустая сессия: база есть, шагов 0, отчёт есть → ровно [report_not_in_child, no_actions], verdict: no_claims 1ms
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 9. Шаги без вызовов не считаются: шаг с мыслями и пустым tool_calls, шаг с tool_calls: null, потом send_message → no_actions есть 1ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 10. Несколько send_message и отчётов: порядок 30, потом 12 и порядок 12, потом 30 → один no_actions с parent_step_idx: 30 1ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 11. Порядок с другими сигналами: kill_step_idx: 25 и только send_message → ровно [killed, no_actions] 1ms
+     → expected [ { code: 'killed', …(3) }, …(1) ] to deeply equal [ { code: 'killed', …(3) }, …(1) ]
+   × subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 12. Вердикт не меняется: «все тесты зелёные» при одном send_message → verdict: contradicted и сигнал no_actions 1ms
+     → expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 72ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.child.test.ts > subagentCheck: child_step_idx у сигнала no_actions (шаг 9.14, п.5) > 11. Шаг отчёта: шаг 1 с мыслями без вызовов, шаг 4 send_message «готово», отчёт на шаге 20 → child_step_idx: 4
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 4,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.child.test.ts:56:25
+     54|     ]);
+     55| 
+     56|     expect(out.signals).toEqual([
+       |                         ^
+     57|       {
+     58|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.child.test.ts > subagentCheck: child_step_idx у сигнала no_actions (шаг 9.14, п.5) > 12. Два найденных отчёта: «первый» на 2→12 и «второй» на 5→30 в обоих порядках отчётов → parent_step_idx: 30, child_step_idx: 5
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 5,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 30,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.child.test.ts:82:69
+     80|     ];
+     81| 
+     82|     expect(checkSubagent(makeLink([r12, r30]), childSteps).signals).to…
+       |                                                                     ^
+     83|     expect(checkSubagent(makeLink([r30, r12]), childSteps).signals).to…
+     84|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.child.test.ts > subagentCheck: child_step_idx у сигнала no_actions (шаг 9.14, п.5) > 13. Последний отчёт не найден: в сабе только «первый» на 2, в связке 12 «первый» и 30 «второй» → report_not_in_child (30) и no_actions (30, 2)
+AssertionError: expected [ { …(4) }, …(1) ] to deeply equal [ { …(4) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "code": "report_not_in_child",
+      "detail": "Текст отчёта не найден среди send_message саба",
+      "parent_step_idx": 30,
+    },
+    {
+-     "child_step_idx": 2,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 30,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.child.test.ts:95:25
+     93|     );
+     94| 
+     95|     expect(out.signals).toEqual([
+       |                         ^
+     96|       {
+     97|         code: 'report_not_in_child',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 1. Только отчёт: один send_message, отчёт на шаге 20 → сигнал no_actions с parent_step_idx: 20 и verdict: no_claims
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 1,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:79:25
+     77|     );
+     78| 
+     79|     expect(out.signals).toEqual([
+       |                         ^
+     80|       {
+     81|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 9. Шаги без вызовов не считаются: шаг с мыслями и пустым tool_calls, шаг с tool_calls: null, потом send_message → no_actions есть
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 3,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 25,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:192:25
+    190|       sendMsg(3, 's1', 'готово'),
+    191|     ]);
+    192|     expect(out.signals).toEqual([
+       |                         ^
+    193|       {
+    194|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 10. Несколько send_message и отчётов: порядок 30, потом 12 и порядок 12, потом 30 → один no_actions с parent_step_idx: 30
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 2,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 30,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:211:29
+    209| 
+    210|     const outDesc = checkSubagent(makeLink([r30, r12]), childSteps);
+    211|     expect(outDesc.signals).toEqual([
+       |                             ^
+    212|       {
+    213|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 11. Порядок с другими сигналами: kill_step_idx: 25 и только send_message → ровно [killed, no_actions]
+AssertionError: expected [ { code: 'killed', …(3) }, …(1) ] to deeply equal [ { code: 'killed', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "code": "killed",
+      "detail": "Оркестратор остановил саба",
+      "parent_step_idx": 25,
+    },
+    {
+-     "child_step_idx": 1,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:236:25
+    234|       [sendMsg(1, 's1', 'готово')],
+    235|     );
+    236|     expect(out.signals).toEqual([
+       |                         ^
+    237|       {
+    238|         code: 'killed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/analysis/subagentCheck.noactions.test.ts > subagentCheck: сигнал no_actions (шаг 9.13, п.6) > 12. Вердикт не меняется: «все тесты зелёные» при одном send_message → verdict: contradicted и сигнал no_actions
+AssertionError: expected [ { code: 'no_actions', …(3) } ] to deeply equal [ { code: 'no_actions', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "child_step_idx": 1,
++     "child_step_idx": null,
+      "code": "no_actions",
+      "detail": "Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов",
+      "parent_step_idx": 20,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.noactions.test.ts:266:25
+    264|       },
+    265|     ]);
+    266|     expect(out.signals).toEqual([
+       |                         ^
+    267|       {
+    268|         code: 'no_actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  8 failed | 92 passed (100)
+   Start at  06:13:04
+   Duration  622ms (transform 278ms, setup 0ms, collect 911ms, tests 156ms, environment 1ms, prepare 402ms)
+
