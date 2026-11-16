@@ -192,6 +192,7 @@ describe('mcpSubagents: facts.files_read в check_subagent и check_all_subagent
     expect(res.payload.summary).toEqual({
       total: 3,
       needs_attention: 1,
+      attention_ids: ['sub-empty'],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,

@@ -177,6 +177,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(Object.keys(summary)).toEqual([
       'total',
       'needs_attention',
+      'attention_ids',
       'by_verdict',
       'with_signals',
       'by_signal',
@@ -185,6 +186,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(summary).toEqual({
       total: 0,
       needs_attention: 0,
+      attention_ids: [],
       by_verdict: emptyByVerdict(),
       with_signals: 0,
       by_signal: emptyBySignal(),
@@ -226,6 +228,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 2,
       needs_attention: 0,
+      attention_ids: [],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -259,6 +262,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 1,
       needs_attention: 1,
+      attention_ids: ['sub-contra'],
       by_verdict: {
         ...emptyByVerdict(),
         contradicted: 1,
@@ -291,6 +295,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 1,
       needs_attention: 1,
+      attention_ids: ['sub-unver'],
       by_verdict: {
         ...emptyByVerdict(),
         unverified: 1,
@@ -324,6 +329,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 1,
       needs_attention: 1,
+      attention_ids: ['sub-stale'],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -356,6 +362,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 2,
       needs_attention: 2,
+      attention_ids: ['sub-noreport', 'sub-nochild'],
       by_verdict: {
         ...emptyByVerdict(),
         no_report: 1,
@@ -398,6 +405,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 2,
       needs_attention: 1,
+      attention_ids: ['sub-err'],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -432,6 +440,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 1,
       needs_attention: 1,
+      attention_ids: ['sub-multi'],
       by_verdict: {
         ...emptyByVerdict(),
         contradicted: 1,
@@ -504,6 +513,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 6,
       needs_attention: 4,
+      attention_ids: ['sub-contra', 'sub-stale', 'sub-noreport', 'sub-err'],
       by_verdict: {
         confirmed: 2,
         contradicted: 1,

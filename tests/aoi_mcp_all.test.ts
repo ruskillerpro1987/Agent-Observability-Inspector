@@ -129,6 +129,7 @@ describe('сквозной запуск check_all_subagents через scripts/a
         summary: {
           total: 0,
           needs_attention: 0,
+          attention_ids: [],
           by_verdict: {
             confirmed: 0,
             contradicted: 0,

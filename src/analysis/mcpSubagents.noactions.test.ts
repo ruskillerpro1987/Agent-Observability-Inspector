@@ -163,6 +163,7 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
     expect(summary).toEqual({
       total: 0,
       needs_attention: 0,
+      attention_ids: [],
       by_verdict: emptyByVerdict(),
       with_signals: 0,
       by_signal: emptyBySignal(),
@@ -199,6 +200,7 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 3,
       needs_attention: 2,
+      attention_ids: ['sub-2', 'sub-3'],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -252,6 +254,7 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
     expect(res.payload.summary).toEqual({
       total: 1,
       needs_attention: 0,
+      attention_ids: [],
       by_verdict: {
         ...emptyByVerdict(),
         no_claims: 1,

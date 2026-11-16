@@ -230,6 +230,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
     expect(res.payload.summary).toEqual({
       total: 2,
       needs_attention: 2,
+      attention_ids: ['sub-no-child-with-report', 'sub-no-child-no-report'],
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -325,6 +326,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
     expect(res.payload.summary).toEqual({
       total: 4,
       needs_attention: 4,
+      attention_ids: ['sub-read-throws', 'sub-bad-shape', 'sub-stat-throws', 'sub-ok'],
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -375,6 +377,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         summary: {
           total: 0,
           needs_attention: 0,
+          attention_ids: [],
           by_verdict: {
             confirmed: 0,
             contradicted: 0,
