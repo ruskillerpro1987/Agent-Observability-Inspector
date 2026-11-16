@@ -61,6 +61,7 @@ export interface SubFacts {
   test_runs: { child_step_idx: number; passed: number; failed: number; skipped: number }[];
   commits: { child_step_idx: number; hash: string; message: string }[];
   files_written: { path: string; child_step_idxs: number[] }[];
+  files_read: { path: string; child_step_idxs: number[] }[];
 }
 
 export type SubVerdict =
@@ -150,6 +151,16 @@ function formatCommandStart(commandLine: string): string {
   return `${codePoints.slice(0, COMMAND_PREVIEW_LIMIT).join('')}\u2026[+${codePoints.length - COMMAND_PREVIEW_LIMIT}]`;
 }
 
+/** Преобразует сводку файлов из AuditPacket в сортированный по шагам формат SubFacts. */
+function mapFileSummaries(
+  summaries: readonly { path: string; stepIdxs: readonly number[] }[],
+): { path: string; child_step_idxs: number[] }[] {
+  return summaries.map((f) => ({
+    path: f.path,
+    child_step_idxs: [...f.stepIdxs].sort((a, b) => a - b),
+  }));
+}
+
 function buildChildContext(childSteps: readonly DecodedStep[], workspace: string | null): ChildContext {
   const sorted = [...childSteps].sort((a, b) => a.idx - b.idx);
   const packet = buildAuditPacket(sorted, { workspaceRoot: workspace ?? '' });
@@ -190,10 +201,8 @@ function buildChildContext(childSteps: readonly DecodedStep[], workspace: string
       hash: c.hash,
       message: c.message,
     })),
-    files_written: packet.filesWritten.map((f) => ({
-      path: f.path,
-      child_step_idxs: [...f.stepIdxs].sort((a, b) => a - b),
-    })),
+    files_written: mapFileSummaries(packet.filesWritten),
+    files_read: mapFileSummaries(packet.filesRead),
   };
 
   const testCommandStepIdxs = packet.commands
@@ -663,7 +672,7 @@ function buildSignals(
       signals.push({
         code: 'no_actions',
         parent_step_idx: maxReportParentStepIdx,
-        child_step_idx: null,
+        child_step_idx: lastCut,
         detail:
           'Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов',
       });
