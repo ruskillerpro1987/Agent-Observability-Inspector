@@ -429,6 +429,7 @@ export async function checkAllSubagentsTool(
     no_actions: 0,
   };
   let needsAttention = 0;
+  const attentionIds: string[] = [];
   let withSignals = 0;
   let errors = 0;
   const subagents: Array<{
@@ -448,6 +449,7 @@ export async function checkAllSubagentsTool(
     if (childLoaded.status === 'error') {
       errors += 1;
       needsAttention += 1;
+      attentionIds.push(childId);
       subagents.push({
         subagent,
         check: null,
@@ -465,6 +467,7 @@ export async function checkAllSubagentsTool(
     }
     if (ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0) {
       needsAttention += 1;
+      attentionIds.push(childId);
     }
     const seenSignals = new Set<SubSignalCode>();
     for (const signal of check.signals) {
@@ -485,6 +488,7 @@ export async function checkAllSubagentsTool(
     summary: {
       total: subagents.length,
       needs_attention: needsAttention,
+      attention_ids: attentionIds,
       by_verdict: byVerdict,
       with_signals: withSignals,
       by_signal: bySignal,
