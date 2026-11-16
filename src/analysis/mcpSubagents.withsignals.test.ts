@@ -153,6 +153,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
       'total',
       'needs_attention',
       'attention_ids',
+      'attention',
       'by_verdict',
       'with_signals',
       'by_signal',
@@ -162,6 +163,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
       total: 0,
       needs_attention: 0,
       attention_ids: [],
+      attention: [],
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -221,6 +223,22 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
       total: 3,
       needs_attention: 2,
       attention_ids: ['sub-one', 'sub-two'],
+      attention: [
+        {
+          id: 'sub-one',
+          role: 'Worker',
+          verdict: 'confirmed',
+          signals: ['tests_stale'],
+          error: false,
+        },
+        {
+          id: 'sub-two',
+          role: 'Worker',
+          verdict: 'confirmed',
+          signals: ['last_tests_failed', 'tests_stale'],
+          error: false,
+        },
+      ],
       by_verdict: {
         confirmed: 3,
         contradicted: 0,
@@ -263,6 +281,15 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
       total: 1,
       needs_attention: 1,
       attention_ids: ['sub-missing'],
+      attention: [
+        {
+          id: 'sub-missing',
+          role: 'Worker',
+          verdict: 'no_report',
+          signals: ['no_child', 'no_report'],
+          error: false,
+        },
+      ],
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -314,6 +341,22 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
       total: 3,
       needs_attention: 2,
       attention_ids: ['sub-err', 'sub-sig'],
+      attention: [
+        {
+          id: 'sub-err',
+          role: 'Worker',
+          verdict: null,
+          signals: [],
+          error: true,
+        },
+        {
+          id: 'sub-sig',
+          role: 'Worker',
+          verdict: 'no_report',
+          signals: ['no_report'],
+          error: false,
+        },
+      ],
       by_verdict: {
         confirmed: 1,
         contradicted: 0,
@@ -361,6 +404,15 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
       total: 1,
       needs_attention: 1,
       attention_ids: ['sub-ht'],
+      attention: [
+        {
+          id: 'sub-ht',
+          role: 'Worker',
+          verdict: 'contradicted',
+          signals: ['last_tests_failed'],
+          error: false,
+        },
+      ],
       by_verdict: {
         confirmed: 0,
         contradicted: 1,

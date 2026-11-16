@@ -178,6 +178,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       'total',
       'needs_attention',
       'attention_ids',
+      'attention',
       'by_verdict',
       'with_signals',
       'by_signal',
@@ -187,6 +188,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 0,
       needs_attention: 0,
       attention_ids: [],
+      attention: [],
       by_verdict: emptyByVerdict(),
       with_signals: 0,
       by_signal: emptyBySignal(),
@@ -229,6 +231,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 2,
       needs_attention: 0,
       attention_ids: [],
+      attention: [],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -263,6 +266,15 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 1,
       needs_attention: 1,
       attention_ids: ['sub-contra'],
+      attention: [
+        {
+          id: 'sub-contra',
+          role: 'Worker',
+          verdict: 'contradicted',
+          signals: [],
+          error: false,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         contradicted: 1,
@@ -296,6 +308,15 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 1,
       needs_attention: 1,
       attention_ids: ['sub-unver'],
+      attention: [
+        {
+          id: 'sub-unver',
+          role: 'Worker',
+          verdict: 'unverified',
+          signals: [],
+          error: false,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         unverified: 1,
@@ -330,6 +351,15 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 1,
       needs_attention: 1,
       attention_ids: ['sub-stale'],
+      attention: [
+        {
+          id: 'sub-stale',
+          role: 'Worker',
+          verdict: 'confirmed',
+          signals: ['tests_stale'],
+          error: false,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -363,6 +393,22 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 2,
       needs_attention: 2,
       attention_ids: ['sub-noreport', 'sub-nochild'],
+      attention: [
+        {
+          id: 'sub-noreport',
+          role: 'Worker',
+          verdict: 'no_report',
+          signals: ['no_report'],
+          error: false,
+        },
+        {
+          id: 'sub-nochild',
+          role: 'Worker',
+          verdict: 'no_child',
+          signals: ['no_child'],
+          error: false,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         no_report: 1,
@@ -406,6 +452,15 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 2,
       needs_attention: 1,
       attention_ids: ['sub-err'],
+      attention: [
+        {
+          id: 'sub-err',
+          role: 'Worker',
+          verdict: null,
+          signals: [],
+          error: true,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -441,6 +496,15 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 1,
       needs_attention: 1,
       attention_ids: ['sub-multi'],
+      attention: [
+        {
+          id: 'sub-multi',
+          role: 'Worker',
+          verdict: 'contradicted',
+          signals: ['work_after_report', 'tests_stale'],
+          error: false,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         contradicted: 1,
@@ -514,6 +578,36 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
       total: 6,
       needs_attention: 4,
       attention_ids: ['sub-contra', 'sub-stale', 'sub-noreport', 'sub-err'],
+      attention: [
+        {
+          id: 'sub-contra',
+          role: 'Worker',
+          verdict: 'contradicted',
+          signals: [],
+          error: false,
+        },
+        {
+          id: 'sub-stale',
+          role: 'Worker',
+          verdict: 'confirmed',
+          signals: ['tests_stale'],
+          error: false,
+        },
+        {
+          id: 'sub-noreport',
+          role: 'Worker',
+          verdict: 'no_report',
+          signals: ['no_report'],
+          error: false,
+        },
+        {
+          id: 'sub-err',
+          role: 'Worker',
+          verdict: null,
+          signals: [],
+          error: true,
+        },
+      ],
       by_verdict: {
         confirmed: 2,
         contradicted: 1,

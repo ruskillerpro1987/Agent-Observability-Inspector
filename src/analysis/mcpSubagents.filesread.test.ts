@@ -193,6 +193,15 @@ describe('mcpSubagents: facts.files_read в check_subagent и check_all_subagent
       total: 3,
       needs_attention: 1,
       attention_ids: ['sub-empty'],
+      attention: [
+        {
+          id: 'sub-empty',
+          role: 'Worker',
+          verdict: 'no_claims',
+          signals: ['no_actions'],
+          error: false,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,

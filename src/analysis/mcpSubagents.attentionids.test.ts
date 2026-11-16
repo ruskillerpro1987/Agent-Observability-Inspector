@@ -179,6 +179,7 @@ describe('mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9
       'total',
       'needs_attention',
       'attention_ids',
+      'attention',
       'by_verdict',
       'with_signals',
       'by_signal',

@@ -164,6 +164,7 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
       total: 0,
       needs_attention: 0,
       attention_ids: [],
+      attention: [],
       by_verdict: emptyByVerdict(),
       with_signals: 0,
       by_signal: emptyBySignal(),
@@ -201,6 +202,22 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
       total: 3,
       needs_attention: 2,
       attention_ids: ['sub-2', 'sub-3'],
+      attention: [
+        {
+          id: 'sub-2',
+          role: 'Worker',
+          verdict: 'no_claims',
+          signals: ['no_actions'],
+          error: false,
+        },
+        {
+          id: 'sub-3',
+          role: 'Worker',
+          verdict: 'contradicted',
+          signals: [],
+          error: false,
+        },
+      ],
       by_verdict: {
         ...emptyByVerdict(),
         confirmed: 1,
@@ -255,6 +272,7 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
       total: 1,
       needs_attention: 0,
       attention_ids: [],
+      attention: [],
       by_verdict: {
         ...emptyByVerdict(),
         no_claims: 1,

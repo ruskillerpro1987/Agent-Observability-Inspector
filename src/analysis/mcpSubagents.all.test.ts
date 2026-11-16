@@ -231,6 +231,22 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
       total: 2,
       needs_attention: 2,
       attention_ids: ['sub-no-child-with-report', 'sub-no-child-no-report'],
+      attention: [
+        {
+          id: 'sub-no-child-with-report',
+          role: 'Worker',
+          verdict: 'no_child',
+          signals: ['no_child'],
+          error: false,
+        },
+        {
+          id: 'sub-no-child-no-report',
+          role: 'Worker',
+          verdict: 'no_report',
+          signals: ['no_child', 'no_report'],
+          error: false,
+        },
+      ],
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -327,6 +343,36 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
       total: 4,
       needs_attention: 4,
       attention_ids: ['sub-read-throws', 'sub-bad-shape', 'sub-stat-throws', 'sub-ok'],
+      attention: [
+        {
+          id: 'sub-read-throws',
+          role: 'Worker',
+          verdict: null,
+          signals: [],
+          error: true,
+        },
+        {
+          id: 'sub-bad-shape',
+          role: 'Worker',
+          verdict: null,
+          signals: [],
+          error: true,
+        },
+        {
+          id: 'sub-stat-throws',
+          role: 'Worker',
+          verdict: null,
+          signals: [],
+          error: true,
+        },
+        {
+          id: 'sub-ok',
+          role: 'Worker',
+          verdict: 'no_claims',
+          signals: ['no_actions'],
+          error: false,
+        },
+      ],
       by_verdict: {
         confirmed: 0,
         contradicted: 0,
@@ -378,6 +424,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
           total: 0,
           needs_attention: 0,
           attention_ids: [],
+          attention: [],
           by_verdict: {
             confirmed: 0,
             contradicted: 0,
