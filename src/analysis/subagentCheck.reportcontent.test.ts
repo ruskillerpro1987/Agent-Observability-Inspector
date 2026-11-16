@@ -93,7 +93,7 @@ describe('subagentCheck: reports[].content (шаг 9.15, п.5)', () => {
     ]);
   });
 
-  it('2. Без базы: тот же отчёт при childSteps === null → content с пробелами, child_step_idx: null, заявление unverified', () => {
+  it('2. Без базы: тот же отчёт при childSteps === null → content с пробелами, child_step_idx: null, заявление unverified, вердикт no_child', () => {
     const reportText = '  готово\n3 passed  \n';
     const out = checkSubagent(makeLink([{ step_idx: 20, content: reportText }]), null);
 
@@ -113,7 +113,7 @@ describe('subagentCheck: reports[].content (шаг 9.15, п.5)', () => {
         ],
       },
     ]);
-    expect(out.verdict).toBe('unverified');
+    expect(out.verdict).toBe('no_child');
   });
 
   it('3. Без базы и без заявлений: отчёт «готово, задание выполнено» при childSteps === null', () => {
