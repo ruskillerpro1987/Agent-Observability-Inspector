@@ -394,6 +394,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: 'тесты прогнаны, 3 passed',
         claims: [
           {
             kind: 'tests_passed',

@@ -410,7 +410,14 @@ describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', 
       expect(checkPayload.subagent.parent_id).toBe(orchId);
       expect(checkPayload.check.verdict).toBe('no_claims');
       expect(checkPayload.check.reports).toEqual([
-        { parent_step_idx: 83, child_step_idx: 3, claims: [] },
+        {
+          parent_step_idx: 83,
+          child_step_idx: 3,
+          content: expect.stringMatching(
+            /^Image generation completed:\n[\s\S]*ready to be scaled down to 32x32 for UI icon usage\.$/,
+          ),
+          claims: [],
+        },
       ]);
       expect(checkPayload.check.signals.map((s) => s.code)).toEqual(['killed']);
 

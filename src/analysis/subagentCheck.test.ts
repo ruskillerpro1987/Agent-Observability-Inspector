@@ -807,6 +807,7 @@ describe('subagentCheck: срез по отчётам', () => {
       {
         parent_step_idx: 100,
         child_step_idx: 3,
+        content: '5 passed',
         claims: [
           {
             kind: 'tests_passed',
@@ -820,6 +821,7 @@ describe('subagentCheck: срез по отчётам', () => {
       {
         parent_step_idx: 110,
         child_step_idx: 6,
+        content: '10 passed',
         claims: [
           {
             kind: 'tests_passed',
@@ -840,6 +842,7 @@ describe('subagentCheck: срез по отчётам', () => {
     expect(out.reports[0]).toEqual({
       parent_step_idx: 100,
       child_step_idx: null,
+      content: '10 passed',
       claims: [
         {
           kind: 'tests_passed',
@@ -910,6 +913,7 @@ describe('subagentCheck: без базы', () => {
       {
         parent_step_idx: 100,
         child_step_idx: null,
+        content: '10 passed\nкоммит a1b2c3d',
         claims: [
           {
             kind: 'tests_passed',

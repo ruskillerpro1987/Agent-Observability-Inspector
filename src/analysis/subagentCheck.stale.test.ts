@@ -321,6 +321,7 @@ describe('subagentCheck: сигнал tests_stale (шаг 9.9, п.5)', () => {
       {
         parent_step_idx: 22,
         child_step_idx: 4,
+        content: 'все тесты зелёные',
         claims: [
           {
             kind: 'tests_green',

@@ -89,6 +89,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: 'тесты прогнаны, 3 passed',
         claims: [
           {
             kind: 'tests_passed',
@@ -126,6 +127,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: '3 passed, 2 failed',
         claims: [
           {
             kind: 'tests_passed',
@@ -162,6 +164,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: '3 passed, 1 failed',
         claims: [
           {
             kind: 'tests_passed',
@@ -196,6 +199,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: '3 теста прошли, 2 теста упали',
         claims: [
           {
             kind: 'tests_passed',
@@ -228,6 +232,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: '3 теста прошли',
         claims: [
           {
             kind: 'tests_passed',
@@ -261,6 +266,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 30,
         child_step_idx: 3,
+        content: '3 passed',
         claims: [
           {
             kind: 'tests_passed',
@@ -274,6 +280,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 40,
         child_step_idx: 4,
+        content: '2 failed',
         claims: [
           {
             kind: 'tests_failed',
@@ -301,6 +308,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content,
         claims: [
           {
             kind: 'tests_passed',
@@ -329,6 +337,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 5,
+        content: '3 passed',
         claims: [
           {
             kind: 'tests_passed',
@@ -355,6 +364,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 5,
+        content: '3 passed',
         claims: [
           {
             kind: 'tests_passed',
@@ -382,6 +392,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: '3 passed',
         claims: [
           {
             kind: 'tests_passed',
@@ -411,6 +422,7 @@ describe('subagentCheck: полуправда в заявлении tests_passed
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: '3 passed, 2 skipped',
         claims: [
           {
             kind: 'tests_passed',

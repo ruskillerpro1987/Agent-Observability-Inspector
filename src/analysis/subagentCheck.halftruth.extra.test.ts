@@ -55,6 +55,7 @@ describe('9.11 доп. тест верификатора: другие заяв�
       {
         parent_step_idx: 17,
         child_step_idx: 3,
+        content: REPORT,
         claims: [
           {
             kind: 'tests_passed',

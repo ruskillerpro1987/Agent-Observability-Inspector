@@ -660,7 +660,15 @@ describe('checkSubagentTool (п.1.7 ТЗ)', () => {
       expect(res.ok).toBe(true);
       if (!res.ok) throw new Error('unreachable');
 
-      expect(res.payload.check).toEqual(c.expect);
+      // Отчёты длиннее 20000 символов (d425b71f, b1cbc58b) обрезаются по max_chars, как любая строка ответа
+      const expected = structuredClone(c.expect);
+      for (const r of expected.reports) {
+        const cp = Array.from(r.content);
+        if (cp.length > 20000) {
+          r.content = `${cp.slice(0, 20000).join('')}…[+${cp.length - 20000}]`;
+        }
+      }
+      expect(res.payload.check).toEqual(expected);
     });
   }
 
@@ -981,12 +989,16 @@ describe('Маскировка, обрезка и чистота данных (�
     expect(json).not.toContain(SECRET_GH);
     expect(json).not.toContain('ghp_');
     expect(json).toContain(SECRET_MARK);
-    expect(res.payload.masked_secrets).toBe(3);
-    expect(res.payload.truncated_strings).toBe(1);
+    expect(res.payload.masked_secrets).toBe(4);
+    expect(res.payload.truncated_strings).toBe(2);
     expect((res.payload.subagent as { role: string }).role).toBe(`${'w'.repeat(100)}…[+5]`);
 
-    const checkObj = res.payload.check as { task: string };
+    const checkObj = res.payload.check as { task: string; reports: { content: string }[] };
     expect(checkObj.task).toBe(`${prefix90}${SECRET_MARK}`);
+    const maskedReport = Array.from(`Отчёт ${SECRET_MARK} ${'a'.repeat(110)}`);
+    expect(checkObj.reports[0].content).toBe(
+      `${maskedReport.slice(0, 100).join('')}…[+${maskedReport.length - 100}]`,
+    );
     expect(parentSession).toEqual(parentSnapshot);
     expect(childSession).toEqual(childSnapshot);
   });
