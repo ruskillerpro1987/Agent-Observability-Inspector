@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.attentionids.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 26ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  18:02:36
+   Duration  709ms (transform 203ms, setup 0ms, collect 274ms, tests 26ms, environment 0ms, prepare 96ms)
+

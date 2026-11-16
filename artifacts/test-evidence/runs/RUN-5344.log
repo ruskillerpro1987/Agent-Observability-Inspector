@@ -1,0 +1,71 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.attentionids.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.attentionids.test.ts (8 tests | 2 failed) 37ms
+   ✓ mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 1. Ключи и пустой список: сабов нет → Object.keys(summary) с attention_ids после needs_attention и attention_ids: [] 4ms
+   ✓ mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 2. Чистые не попадают: confirmed без сигналов и no_claims без сигналов → attention_ids: [] (не null) 15ms
+   × mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 3. Порядок связок, без сортировки: sub-zeta, sub-alpha, sub-mid → ["sub-zeta", "sub-mid"] и совпадает с правилом фильтрации 11ms
+     → expected [ 'sub-mid', 'sub-zeta' ] to deeply equal [ 'sub-zeta', 'sub-mid' ]
+   × mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 4. Только вердикт и только сигнал: sub-unver (unverified без сигналов) и sub-quiet (no_claims с no_actions) → ["sub-unver", "sub-quiet"] 3ms
+     → expected [ 'sub-quiet', 'sub-unver' ] to deeply equal [ 'sub-unver', 'sub-quiet' ]
+   ✓ mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 5. Без базы и без отчёта: sub-nochild (no_child) и sub-noreport (no_report) → ["sub-nochild", "sub-noreport"] 1ms
+   ✓ mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 6. Ошибка чтения базы: sub-ok (confirmed без сигналов) и sub-err (readSession бросает) → ["sub-err"], errors: 1, check: null, error !== null 1ms
+   ✓ mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 7. Один саб в двух связках: sub-dup (contradicted), sub-clean (confirmed), sub-dup (contradicted) → needs_attention: 2, ["sub-dup", "sub-dup"] 1ms
+   ✓ mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 8. id саба, не оркестратора: orch-main с сабом sub-x (no_child) → ["sub-x"], без orch-main 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.attentionids.test.ts > mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 3. Порядок связок, без сортировки: sub-zeta, sub-alpha, sub-mid → ["sub-zeta", "sub-mid"] и совпадает с правилом фильтрации
+AssertionError: expected [ 'sub-mid', 'sub-zeta' ] to deeply equal [ 'sub-zeta', 'sub-mid' ]
+
+- Expected
++ Received
+
+  [
+-   "sub-zeta",
+    "sub-mid",
++   "sub-zeta",
+  ]
+
+ ❯ src/analysis/mcpSubagents.attentionids.test.ts:274:35
+    272|     expect(subagents[2].check?.signals.map((s) => s.code)).toEqual(['t…
+    273| 
+    274|     expect(summary.attention_ids).toEqual(['sub-zeta', 'sub-mid']);
+       |                                   ^
+    275|     expect(summary.attention_ids).toHaveLength(summary.needs_attention…
+    276| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/mcpSubagents.attentionids.test.ts > mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5) > 4. Только вердикт и только сигнал: sub-unver (unverified без сигналов) и sub-quiet (no_claims с no_actions) → ["sub-unver", "sub-quiet"]
+AssertionError: expected [ 'sub-quiet', 'sub-unver' ] to deeply equal [ 'sub-unver', 'sub-quiet' ]
+
+- Expected
++ Received
+
+  [
+-   "sub-unver",
+    "sub-quiet",
++   "sub-unver",
+  ]
+
+ ❯ src/analysis/mcpSubagents.attentionids.test.ts:318:35
+    316|     expect(subagents[1].check?.verdict).toBe('no_claims');
+    317|     expect(subagents[1].check?.signals.map((s) => s.code)).toEqual(['n…
+    318|     expect(summary.attention_ids).toEqual(['sub-unver', 'sub-quiet']);
+       |                                   ^
+    319|     expect(summary.attention_ids).toHaveLength(summary.needs_attention…
+    320|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  18:02:04
+   Duration  721ms (transform 232ms, setup 0ms, collect 307ms, tests 37ms, environment 0ms, prepare 118ms)
+

@@ -1,0 +1,54 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpServer.test.ts (25 tests | 1 failed) 37ms
+   ✓ MCP: константы и схемы инструментов (п.1, п.1.2 ТЗ) > MCP_SERVER_NAME и MCP_PROTOCOL_VERSIONS соответствуют контракту 2ms
+   ✓ MCP: константы и схемы инструментов (п.1, п.1.2 ТЗ) > MCP_TOOLS содержит audit_session и list_sessions в нужном порядке с точными схемами и readOnlyHint 2ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > неверный запрос (-32600): не объект, неверный jsonrpc, method не строка, невалидный id 1ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > уведомления (нет ключа id) возвращают null для известных и неизвестных методов 0ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > initialize: каждая поддерживаемая версия, неизвестная версия и отсутствие params 0ms
+   ✓ handleMcpMessage: протокол JSON-RPC 2.0 (п.1.1 ТЗ) > ping, tools/list (без initialize), неизвестный метод (-32601) и сохранение id (строка и число, включая 0) 0ms
+   ✓ handleMcpLine: построчный транспорт (п.1.5 ТЗ) > пустая и пробельная строки возвращают null, битый JSON возвращает -32700 0ms
+   ✓ handleMcpLine: построчный транспорт (п.1.5 ТЗ) > валидный запрос возвращает JSON в одну строку без перевода строки; уведомление возвращает null 0ms
+   ✓ handleMcpLine: построчный транспорт (п.1.5 ТЗ) > внутренняя ошибка из handleMcpMessage (-32603): например, listDir вернул не массив 1ms
+   ✓ tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > нет params, params не объект, name не строка → -32602 "Неверные параметры tools/call" 0ms
+   ✓ tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > неизвестный инструмент → -32602 "Неизвестный инструмент: <name>" 0ms
+   ✓ tools/call: проверка params, имени инструмента и arguments (п.1.3 ТЗ) > отсутствие arguments (и undefined) трактуется как {}; arguments: null передаётся в проверку и даёт isError: true 1ms
+   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок 3ms
+   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 0ms
+   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 0ms
+   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv 0ms
+   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст 0ms
+   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается 0ms
+   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO 1ms
+   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000 0ms
+   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается) 1ms
+   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 10ms
+     → expected 'Проверить всех саб-агентов сессии орк…' to be 'Проверить всех саб-агентов сессии орк…' // Object.is equality
+   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call без sessionReader возвращает isError: true и "Чтение сессий не подключено" 0ms
+   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call с sessionReader при успехе возвращает JSON.stringify(payload, null, 2) и isError: false 7ms
+   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call при ошибке инструмента возвращает isError: true и message; без arguments → ошибка id 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpServer.test.ts > MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps
+AssertionError: expected 'Проверить всех саб-агентов сессии орк…' to be 'Проверить всех саб-агентов сессии орк…' // Object.is equality
+
+Expected: "Проверить всех саб-агентов сессии оркестратора одним вызовом по id оркестратора: для каждого саба то же, что check_subagent (subagent, check), плюс summary: needs_attention — число сабов, которые требуют внимания (вердикт contradicted, unverified, no_report или no_child, есть сигнал или ошибка чтения базы; confirmed и no_claims без сигналов внимания не требуют), attention_ids — id этих сабов в порядке subagents (по ним можно сразу вызвать check_subagent), by_verdict — число сабов по вердиктам, with_signals — число сабов, у которых есть хотя бы один сигнал, by_signal — число сабов, у которых есть сигнал с этим кодом (вердикт confirmed не значит, что сигналов нет). Саб без базы получает вердикт no_child, ошибка чтения базы саба — в поле error этого саба (только чтение, секреты скрываются)"
+Received: "Проверить всех саб-агентов сессии оркестратора одним вызовом по id оркестратора: для каждого саба то же, что check_subagent (subagent, check), плюс summary: needs_attention — число сабов, которые требуют внимания (вердикт contradicted, unverified, no_report или no_child, есть сигнал или ошибка чтения базы; confirmed и no_claims без сигналов внимания не требуют), attention_ids — id этих сабов в порядке убывания (по ним можно сразу вызвать check_subagent), by_verdict — число сабов по вердиктам, with_signals — число сабов, у которых есть хотя бы один сигнал, by_signal — число сабов, у которых есть сигнал с этим кодом (вердикт confirmed не значит, что сигналов нет). Саб без базы получает вердикт no_child, ошибка чтения базы саба — в поле error этого саба (только чтение, секреты скрываются)"
+
+ ❯ src/analysis/mcpServer.test.ts:1027:35
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 24 passed (25)
+   Start at  18:03:34
+   Duration  778ms (transform 228ms, setup 0ms, collect 301ms, tests 37ms, environment 0ms, prepare 105ms)
+
