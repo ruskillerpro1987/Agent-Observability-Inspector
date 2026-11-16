@@ -27,6 +27,7 @@ export interface SubClaim {
 export interface SubReportCheck {
   parent_step_idx: number;
   child_step_idx: number | null;
+  content: string;
   claims: SubClaim[];
 }
 
@@ -721,6 +722,7 @@ export function checkSubagent(
       return {
         parent_step_idx: report.step_idx,
         child_step_idx: null,
+        content: report.content,
         claims: extracted.map((c) => ({
           kind: c.kind,
           text: c.text,
@@ -736,6 +738,7 @@ export function checkSubagent(
     return {
       parent_step_idx: report.step_idx,
       child_step_idx: childStepIdx,
+      content: report.content,
       claims: extracted.map((c) => verifyClaim(c, ctx, childStepIdx, hasFailedClaim)),
     };
   });
