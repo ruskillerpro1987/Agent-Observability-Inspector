@@ -1,0 +1,55 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.attention.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.attention.test.ts (6 tests | 1 failed) 40ms
+   ✓ mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17, п.5) > 1. Ключи и пустой список: сабов нет → Object.keys(summary) в точном порядке и attention: [] 3ms
+   ✓ mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17, п.5) > 2. Записи, порядок связок, чистые не попадают: sub-zeta, sub-alpha, sub-mid → точные записи и ключи каждой записи 12ms
+   ✓ mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17, п.5) > 3. Роль из связки: sub-tester (role: "Tester") и sub-norole (role: null, no_child) → роли сохраняются 2ms
+   × mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17, п.5) > 4. Коды без повторов, в порядке check.signals: sub-loop (2 repeat_loop), sub-multi (work_after_report, tests_stale), sub-gone (no_child, no_report) 19ms
+     → expected [ { id: 'sub-loop', …(4) }, …(2) ] to deeply equal [ { id: 'sub-loop', …(4) }, …(2) ]
+   ✓ mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17, п.5) > 5. Ошибка чтения базы: sub-ok (confirmed) и sub-err (readSession бросает) → errors: 1 и verdict: null, signals: [], error: true 1ms
+   ✓ mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17, п.5) > 6. Сходится с subagents, повторы сохраняются: sub-dup, sub-clean, sub-quiet (Reviewer), sub-err, sub-dup 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.attention.test.ts > mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17, п.5) > 4. Коды без повторов, в порядке check.signals: sub-loop (2 repeat_loop), sub-multi (work_after_report, tests_stale), sub-gone (no_child, no_report)
+AssertionError: expected [ { id: 'sub-loop', …(4) }, …(2) ] to deeply equal [ { id: 'sub-loop', …(4) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -11,12 +11,12 @@
+    {
+      "error": false,
+      "id": "sub-multi",
+      "role": "Worker",
+      "signals": [
+-       "work_after_report",
+        "tests_stale",
++       "work_after_report",
+      ],
+      "verdict": "contradicted",
+    },
+    {
+      "error": false,
+
+ ❯ src/analysis/mcpSubagents.attention.test.ts:346:31
+    344|     ]);
+    345| 
+    346|     expect(summary.attention).toEqual([
+       |                               ^
+    347|       { id: 'sub-loop', role: 'Worker', verdict: 'no_claims', signals:…
+    348|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:14:36
+   Duration  558ms (transform 177ms, setup 0ms, collect 227ms, tests 40ms, environment 0ms, prepare 82ms)
+
