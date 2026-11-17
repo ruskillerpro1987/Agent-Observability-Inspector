@@ -430,6 +430,13 @@ export async function checkAllSubagentsTool(
   };
   let needsAttention = 0;
   const attentionIds: string[] = [];
+  const attention: Array<{
+    id: string;
+    role: unknown;
+    verdict: SubVerdict | null;
+    signals: SubSignalCode[];
+    error: boolean;
+  }> = [];
   let withSignals = 0;
   let errors = 0;
   const subagents: Array<{
@@ -450,6 +457,13 @@ export async function checkAllSubagentsTool(
       errors += 1;
       needsAttention += 1;
       attentionIds.push(childId);
+      attention.push({
+        id: childId,
+        role: subagent.role,
+        verdict: null,
+        signals: [],
+        error: true,
+      });
       subagents.push({
         subagent,
         check: null,
@@ -465,16 +479,23 @@ export async function checkAllSubagentsTool(
     if (check.signals.length > 0) {
       withSignals += 1;
     }
-    if (ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0) {
-      needsAttention += 1;
-      attentionIds.push(childId);
-    }
     const seenSignals = new Set<SubSignalCode>();
     for (const signal of check.signals) {
       seenSignals.add(signal.code);
     }
     for (const code of seenSignals) {
       bySignal[code] += 1;
+    }
+    if (ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0) {
+      needsAttention += 1;
+      attentionIds.push(childId);
+      attention.push({
+        id: childId,
+        role: subagent.role,
+        verdict: check.verdict,
+        signals: [...seenSignals],
+        error: false,
+      });
     }
     subagents.push({
       subagent,
@@ -489,6 +510,7 @@ export async function checkAllSubagentsTool(
       total: subagents.length,
       needs_attention: needsAttention,
       attention_ids: attentionIds,
+      attention,
       by_verdict: byVerdict,
       with_signals: withSignals,
       by_signal: bySignal,
