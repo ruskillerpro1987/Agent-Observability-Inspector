@@ -1,0 +1,17 @@
+Задача 27418ba..af2d67e · последний коммит с кодом d68112f
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-5443 на c3a7bc5: exit 1, 2927 passed, 34 failed
+✔ Зелёный гейт [UNIT]: RUN-5456 на d68112f: 2961 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-5451 на d68112f: exit 0
+✔ Обязательная команда «npm run build»: RUN-5452 на d68112f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-5496 на d68112f: 2961 passed, 0 failed
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на d68112f: MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-001, MUT-003, MUT-004, MUT-005, MUT-006 (5/4 разных KILLED на текущей версии, на d68112f: MUT-001, MUT-003, MUT-004, MUT-005, MUT-006)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 59
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
