@@ -3,6 +3,8 @@ import { maskDeep } from './secretMask';
 import {
   checkSubagent,
   type SubagentLinkInput,
+  type SubClaimKind,
+  type SubClaimStatus,
   type SubSignalCode,
   type SubVerdict,
 } from './subagentCheck';
@@ -434,6 +436,12 @@ export async function checkAllSubagentsTool(
     id: string;
     role: unknown;
     verdict: SubVerdict | null;
+    problem_claims: Array<{
+      kind: SubClaimKind;
+      text: string;
+      status: SubClaimStatus;
+      detail: string;
+    }>;
     signals: SubSignalCode[];
     error: boolean;
   }> = [];
@@ -461,6 +469,7 @@ export async function checkAllSubagentsTool(
         id: childId,
         role: subagent.role,
         verdict: null,
+        problem_claims: [],
         signals: [],
         error: true,
       });
@@ -489,10 +498,21 @@ export async function checkAllSubagentsTool(
     if (ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0) {
       needsAttention += 1;
       attentionIds.push(childId);
+      const problemClaims = check.reports.flatMap((report) =>
+        report.claims
+          .filter((claim) => claim.status !== 'confirmed')
+          .map((claim) => ({
+            kind: claim.kind,
+            text: claim.text,
+            status: claim.status,
+            detail: claim.detail,
+          })),
+      );
       attention.push({
         id: childId,
         role: subagent.role,
         verdict: check.verdict,
+        problem_claims: problemClaims,
         signals: [...seenSignals],
         error: false,
       });
