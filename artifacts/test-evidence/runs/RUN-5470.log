@@ -1,0 +1,205 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.problemclaims.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests | 4 failed) 36ms
+   ✓ mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 1. Подтверждённые заявления — не проблема, ключи записи 15ms
+   × mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 2. Только неподтверждённые, порядок внутри отчёта 11ms
+     → expected [ { id: 'sub-mix', …(5) } ] to deeply equal [ { id: 'sub-mix', …(5) } ]
+   × mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 3. Непроверенные 3ms
+     → expected [ { id: 'sub-unparsed', …(5) }, …(1) ] to deeply equal [ { id: 'sub-unparsed', …(5) }, …(1) ]
+   × mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 4. Несколько отчётов: по порядку, без удаления повторов 3ms
+     → expected [ { id: 'sub-two', …(5) } ] to deeply equal [ { id: 'sub-two', …(5) } ]
+   ✓ mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 5. Пустой список 1ms
+   × mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 6. Сходится с subagents, повторы связок 3ms
+     → expected [ …(4) ] to deeply equal [ …(4) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.problemclaims.test.ts > mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 2. Только неподтверждённые, порядок внутри отчёта
+AssertionError: expected [ { id: 'sub-mix', …(5) } ] to deeply equal [ { id: 'sub-mix', …(5) } ]
+
+- Expected
++ Received
+
+@@ -2,17 +2,17 @@
+    {
+      "error": false,
+      "id": "sub-mix",
+      "problem_claims": [
+        {
+-         "detail": "В прогонах саба passed: 3",
++         "detail": "5 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "5 passed",
+        },
+        {
+-         "detail": "В сессии саба нет такого коммита",
++         "detail": "3f9c2ab",
+          "kind": "commit",
+          "status": "contradicted",
+          "text": "3f9c2ab",
+        },
+      ],
+
+ ❯ src/analysis/mcpSubagents.problemclaims.test.ts:261:31
+    259|       { kind: 'commit', text: '3f9c2ab', status: 'contradicted' },
+    260|     ]);
+    261|     expect(summary.attention).toEqual([
+       |                               ^
+    262|       {
+    263|         id: 'sub-mix',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/analysis/mcpSubagents.problemclaims.test.ts > mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 3. Непроверенные
+AssertionError: expected [ { id: 'sub-unparsed', …(5) }, …(1) ] to deeply equal [ { id: 'sub-unparsed', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "error": false,
+      "id": "sub-unparsed",
+      "problem_claims": [
+        {
+-         "detail": "Тесты запускались, но итог прогона не распознан",
++         "detail": "5 passed",
+          "kind": "tests_passed",
+          "status": "unverified",
+          "text": "5 passed",
+        },
+      ],
+@@ -17,11 +17,11 @@
+    {
+      "error": false,
+      "id": "sub-nochild",
+      "problem_claims": [
+        {
+-         "detail": "База саба не найдена",
++         "detail": "5 passed",
+          "kind": "tests_passed",
+          "status": "unverified",
+          "text": "5 passed",
+        },
+      ],
+
+ ❯ src/analysis/mcpSubagents.problemclaims.test.ts:315:31
+    313| 
+    314|     const summary = res.payload.summary as SummaryShape;
+    315|     expect(summary.attention).toEqual([
+       |                               ^
+    316|       {
+    317|         id: 'sub-unparsed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/analysis/mcpSubagents.problemclaims.test.ts > mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 4. Несколько отчётов: по порядку, без удаления повторов
+AssertionError: expected [ { id: 'sub-two', …(5) } ] to deeply equal [ { id: 'sub-two', …(5) } ]
+
+- Expected
++ Received
+
+@@ -2,23 +2,23 @@
+    {
+      "error": false,
+      "id": "sub-two",
+      "problem_claims": [
+        {
+-         "detail": "В прогонах саба passed: 3",
++         "detail": "5 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "5 passed",
+        },
+        {
+-         "detail": "В прогонах саба passed: 3",
++         "detail": "5 passed",
+          "kind": "tests_passed",
+          "status": "contradicted",
+          "text": "5 passed",
+        },
+        {
+-         "detail": "В сессии саба нет такого коммита",
++         "detail": "3f9c2ab",
+          "kind": "commit",
+          "status": "contradicted",
+          "text": "3f9c2ab",
+        },
+      ],
+
+ ❯ src/analysis/mcpSubagents.problemclaims.test.ts:380:31
+    378| 
+    379|     const summary = res.payload.summary as SummaryShape;
+    380|     expect(summary.attention).toEqual([
+       |                               ^
+    381|       {
+    382|         id: 'sub-two',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/analysis/mcpSubagents.problemclaims.test.ts > mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5) > 6. Сходится с subagents, повторы связок
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -1,32 +1,32 @@
+  [
+    [
+      {
+-       "detail": "В прогонах саба passed: 3",
++       "detail": "5 passed",
+        "kind": "tests_passed",
+        "status": "contradicted",
+        "text": "5 passed",
+      },
+    ],
+    [
+      {
+-       "detail": "Саб не запускал тесты",
++       "detail": "4 passed",
+        "kind": "tests_passed",
+        "status": "contradicted",
+        "text": "4 passed",
+      },
+    ],
+    [],
+    [
+      {
+-       "detail": "В прогонах саба passed: 3",
++       "detail": "7 passed",
+        "kind": "tests_passed",
+        "status": "contradicted",
+        "text": "7 passed",
+      },
+      {
+-       "detail": "В сессии саба нет такого коммита",
++       "detail": "3f9c2ab",
+        "kind": "commit",
+        "status": "contradicted",
+        "text": "3f9c2ab",
+      },
+    ],
+
+ ❯ src/analysis/mcpSubagents.problemclaims.test.ts:536:60
+    534|       );
+    535| 
+    536|     expect(summary.attention.map((e) => e.problem_claims)).toEqual(exp…
+       |                                                            ^
+    537|     expect(summary.attention.map((e) => e.id)).toEqual([
+    538|       'sub-dup',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 2 passed (6)
+   Start at  23:26:11
+   Duration  541ms (transform 171ms, setup 0ms, collect 220ms, tests 36ms, environment 0ms, prepare 86ms)
+
