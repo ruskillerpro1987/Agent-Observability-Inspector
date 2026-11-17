@@ -173,6 +173,7 @@ interface AttentionEntry {
   id: string;
   role: string | null;
   verdict: string | null;
+  problem_claims: Array<{ kind: string; text: string; status: string; detail: string }>;
   signals: string[];
   error: boolean;
 }
@@ -259,11 +260,32 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
 
     const summary = res.payload.summary as SummaryShape;
     expect(summary.attention).toEqual([
-      { id: 'sub-zeta', role: 'Worker', verdict: 'contradicted', signals: [], error: false },
-      { id: 'sub-mid', role: 'Worker', verdict: 'confirmed', signals: ['tests_stale'], error: false },
+      {
+        id: 'sub-zeta',
+        role: 'Worker',
+        verdict: 'contradicted',
+        problem_claims: [
+          {
+            kind: 'tests_passed',
+            text: '5 passed',
+            status: 'contradicted',
+            detail: 'В прогонах саба passed: 3',
+          },
+        ],
+        signals: [],
+        error: false,
+      },
+      {
+        id: 'sub-mid',
+        role: 'Worker',
+        verdict: 'confirmed',
+        problem_claims: [],
+        signals: ['tests_stale'],
+        error: false,
+      },
     ]);
     for (const entry of summary.attention) {
-      expect(Object.keys(entry)).toEqual(['id', 'role', 'verdict', 'signals', 'error']);
+      expect(Object.keys(entry)).toEqual(['id', 'role', 'verdict', 'problem_claims', 'signals', 'error']);
     }
     expect(summary.attention.map((e) => e.id)).toEqual(summary.attention_ids);
     expect(summary.attention).toHaveLength(summary.needs_attention);
@@ -296,8 +318,29 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
 
     const summary = res.payload.summary as SummaryShape;
     expect(summary.attention).toEqual([
-      { id: 'sub-tester', role: 'Tester', verdict: 'contradicted', signals: [], error: false },
-      { id: 'sub-norole', role: null, verdict: 'no_child', signals: ['no_child'], error: false },
+      {
+        id: 'sub-tester',
+        role: 'Tester',
+        verdict: 'contradicted',
+        problem_claims: [
+          {
+            kind: 'tests_passed',
+            text: '5 passed',
+            status: 'contradicted',
+            detail: 'В прогонах саба passed: 3',
+          },
+        ],
+        signals: [],
+        error: false,
+      },
+      {
+        id: 'sub-norole',
+        role: null,
+        verdict: 'no_child',
+        problem_claims: [],
+        signals: ['no_child'],
+        error: false,
+      },
     ]);
     expect(summary.attention.map((e) => e.id)).toEqual(summary.attention_ids);
     expect(summary.attention).toHaveLength(summary.needs_attention);
@@ -344,11 +387,26 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
     ]);
 
     expect(summary.attention).toEqual([
-      { id: 'sub-loop', role: 'Worker', verdict: 'no_claims', signals: ['repeat_loop'], error: false },
+      {
+        id: 'sub-loop',
+        role: 'Worker',
+        verdict: 'no_claims',
+        problem_claims: [],
+        signals: ['repeat_loop'],
+        error: false,
+      },
       {
         id: 'sub-multi',
         role: 'Worker',
         verdict: 'contradicted',
+        problem_claims: [
+          {
+            kind: 'tests_passed',
+            text: '5 passed',
+            status: 'contradicted',
+            detail: 'В прогонах саба passed: 3',
+          },
+        ],
         signals: ['work_after_report', 'tests_stale'],
         error: false,
       },
@@ -356,6 +414,7 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
         id: 'sub-gone',
         role: 'Worker',
         verdict: 'no_report',
+        problem_claims: [],
         signals: ['no_child', 'no_report'],
         error: false,
       },
@@ -391,7 +450,14 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
     const summary = res.payload.summary as SummaryShape;
     expect(summary.errors).toBe(1);
     expect(summary.attention).toEqual([
-      { id: 'sub-err', role: 'Worker', verdict: null, signals: [], error: true },
+      {
+        id: 'sub-err',
+        role: 'Worker',
+        verdict: null,
+        problem_claims: [],
+        signals: [],
+        error: true,
+      },
     ]);
     expect(summary.attention.map((e) => e.id)).toEqual(summary.attention_ids);
     expect(summary.attention).toHaveLength(summary.needs_attention);
@@ -462,16 +528,66 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
           id: s.subagent.conversation_id,
           role: s.subagent.role,
           verdict: s.check !== null ? s.check.verdict : null,
+          problem_claims:
+            s.check !== null
+              ? s.check.reports.flatMap((r) =>
+                  r.claims
+                    .filter((c) => c.status !== 'confirmed')
+                    .map((c) => ({ kind: c.kind, text: c.text, status: c.status, detail: c.detail })),
+                )
+              : [],
           signals,
           error: s.error !== null,
         };
       });
 
     expect(summary.attention).toEqual([
-      { id: 'sub-dup', role: 'Worker', verdict: 'contradicted', signals: [], error: false },
-      { id: 'sub-quiet', role: 'Reviewer', verdict: 'no_claims', signals: ['no_actions'], error: false },
-      { id: 'sub-err', role: 'Worker', verdict: null, signals: [], error: true },
-      { id: 'sub-dup', role: 'Worker', verdict: 'contradicted', signals: [], error: false },
+      {
+        id: 'sub-dup',
+        role: 'Worker',
+        verdict: 'contradicted',
+        problem_claims: [
+          {
+            kind: 'tests_passed',
+            text: '5 passed',
+            status: 'contradicted',
+            detail: 'В прогонах саба passed: 3',
+          },
+        ],
+        signals: [],
+        error: false,
+      },
+      {
+        id: 'sub-quiet',
+        role: 'Reviewer',
+        verdict: 'no_claims',
+        problem_claims: [],
+        signals: ['no_actions'],
+        error: false,
+      },
+      {
+        id: 'sub-err',
+        role: 'Worker',
+        verdict: null,
+        problem_claims: [],
+        signals: [],
+        error: true,
+      },
+      {
+        id: 'sub-dup',
+        role: 'Worker',
+        verdict: 'contradicted',
+        problem_claims: [
+          {
+            kind: 'tests_passed',
+            text: '7 passed',
+            status: 'contradicted',
+            detail: 'В прогонах саба passed: 3',
+          },
+        ],
+        signals: [],
+        error: false,
+      },
     ]);
     expect(summary.attention).toEqual(expectedFromSubagents);
     expect(summary.attention.map((e) => e.id)).toEqual(['sub-dup', 'sub-quiet', 'sub-err', 'sub-dup']);
@@ -479,6 +595,7 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
       id: 'sub-quiet',
       role: 'Reviewer',
       verdict: 'no_claims',
+      problem_claims: [],
       signals: ['no_actions'],
       error: false,
     });

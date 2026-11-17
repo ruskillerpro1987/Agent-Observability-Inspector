@@ -207,6 +207,7 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
           id: 'sub-2',
           role: 'Worker',
           verdict: 'no_claims',
+          problem_claims: [],
           signals: ['no_actions'],
           error: false,
         },
@@ -214,6 +215,14 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
           id: 'sub-3',
           role: 'Worker',
           verdict: 'contradicted',
+          problem_claims: [
+            {
+              kind: 'tests_passed',
+              text: '7 passed',
+              status: 'contradicted',
+              detail: 'В прогонах саба passed: 3',
+            },
+          ],
           signals: [],
           error: false,
         },

@@ -198,6 +198,7 @@ describe('mcpSubagents: facts.files_read в check_subagent и check_all_subagent
           id: 'sub-empty',
           role: 'Worker',
           verdict: 'no_claims',
+          problem_claims: [],
           signals: ['no_actions'],
           error: false,
         },
