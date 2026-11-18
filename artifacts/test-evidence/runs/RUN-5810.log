@@ -1,0 +1,13 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_audit_autorules.test.ts (2 tests) 305ms
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 4025ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  307ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  301ms
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  18:57:50
+   Duration  4.38s (transform 67ms, setup 0ms, collect 99ms, tests 4.33s, environment 0ms, prepare 203ms)
+

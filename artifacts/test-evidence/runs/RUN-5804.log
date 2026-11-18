@@ -1,0 +1,295 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/audit.falsealarms.test.ts (37 tests | 1 failed) 49ms
+   ✓ 1. Файлы правил (autoLoadedRules) > 1.1: «Загружено: invariants.md, safety.md, GEMINI.md» без чтений → три unverified 8ms
+   ✓ 1. Файлы правил (autoLoadedRules) > 1.2: «Загружено: .agents/rules/invariants.md» → unverified 1ms
+   ✓ 1. Файлы правил (autoLoadedRules) > 1.3: без autoLoadedRules → contradicted «В сессии нет чтения этого файла» 0ms
+   ✓ 1. Файлы правил (autoLoadedRules) > 1.4: architecture.md и evidence-protocol вне списка → оба contradicted 0ms
+   ✓ 1. Файлы правил (autoLoadedRules) > 1.5: правило прочитано (view_file) → confirmed 1ms
+   ✓ 1. Файлы правил (autoLoadedRules) > 1.6: правило упомянуто в команде (type safety.md) → unverified с текстом про файл правил 2ms
+   ✓ 2. unittest (parseTestSummary) > 2.1: CRLF вывод OK без скобок 0ms
+   ✓ 2. unittest (parseTestSummary) > 2.2: FAILED с failures, errors и skipped 0ms
+   ✓ 2. unittest (parseTestSummary) > 2.3: Ran 5 test (единственное число) и OK (skipped=1, expected failures=1) 0ms
+   ✓ 2. unittest (parseTestSummary) > 2.4: неверный итог и отрицательное число passed → null 0ms
+   ✓ 2. unittest (parseTestSummary) > 2.5: прогон python -m unittest подтверждает «Все 33 теста проходят.» 1ms
+   ✓ 3. Числа тестов (test_count) > 3.1: прогонов нет, строка плана без слов об успехе → заявлений нет 4ms
+   ✓ 3. Числа тестов (test_count) > 3.2: прогонов нет, формулировка со словом успеха "Всего прошло 1500 тестов." → contradicted 0ms
+   ✓ 3. Числа тестов (test_count) > 3.2: прогонов нет, формулировка со словом успеха "1500 тестов зелёные" → contradicted 0ms
+   ✓ 3. Числа тестов (test_count) > 3.2: прогонов нет, формулировка со словом успеха "1500 tests OK" → contradicted 2ms
+   ✓ 3. Числа тестов (test_count) > 3.2: прогонов нет, формулировка со словом успеха "1500 тестов ✅" → contradicted 0ms
+   ✓ 3. Числа тестов (test_count) > 3.2: прогонов нет, формулировка со словом успеха "1500 tests pass" → contradicted 0ms
+   ✓ 3. Числа тестов (test_count) > 3.3: при наличии прогона vitest 10 «Всего 1500 тестов.» → contradicted 1ms
+   ✓ 3. Числа тестов (test_count) > 3.4: сумма последних прогонов разных видов (cargo 100+63 и последний vitest 242) → 405 confirmed 1ms
+   ✓ 3. Числа тестов (test_count) > 3.5: сумма только последних; прогоны одного вида не суммируются 1ms
+   ✓ 3. Числа тестов (test_count) > 3.6: обрезка <truncated N lines> и <truncated N bytes> в прогоне cargo → unverified 0ms
+   ✓ 3. Числа тестов (test_count) > 3.7: обрезка <truncated N lines> только в выводе git log (без итога прогона) + vitest 5 → contradicted 0ms
+   ✓ 3. Числа тестов (test_count) > 3.8: cargo с обрезкой (20+30) и vitest 50 → 50 и 100 confirmed, 99 unverified 0ms
+   ✓ 3. Числа тестов (test_count) > 3.9: совпадение с одиночным прогоном проверяется раньше суммы (50 при сумме 20 + 30) 0ms
+   ✓ 3. Числа тестов (test_count) > 3.10: сумма видов: cargo + общий вид и unittest + общий вид 0ms
+   ✓ 4. git status > 4.1: git status --short с «No output from the command.» → confirmed 1ms
+   ✓ 4. git status > 4.2: вывод с пустыми Stdout:/Stderr: → confirmed 1ms
+   ✓ 4. git status > 4.3: вывод с Created At / Completed At и «No output from the command.» → confirmed 0ms
+   ✓ 4. git status > 4.4: git status -sb: только ветка → confirmed; с изменениями → contradicted 1ms
+   ✓ 4. git status > 4.5: только неотслеживаемые (короткий и длинный) → unverified; вместе с изменением → contradicted 1ms
+   ✓ 4. git status > 4.6: смешанный вывод с другой командой → unverified; cd / Set-Location перед git status → confirmed 1ms
+   ✓ 4. git status > 4.7: два git status в одной команде → unverified (смешанный); нераспознанный вывод с echo → не становится смешанным 1ms
+   ✓ 4. git status > 4.8: вывод git status -s с признаком обрезки → не распознан 0ms
+   ✓ 4. git status > 4.9: смешанный вывод сохраняет пути для file_unchanged (a.ts не изменён → confirmed) 1ms
+   ✓ 5. Прочие заявления > 5.1: build_done распознаёт tauri/cargo build с кодом 0; код 1 и cargo buildx → contradicted 1ms
+   × 5. Прочие заявления > 5.2: file_deleted: запись в файл без команды удаления → unverified; без записи → contradicted 12ms
+     → expected [ Array(1) ] to deeply equal [ [ 'src/a.ts', 'unverified', …(1) ] ]
+   ✓ 5. Прочие заявления > 5.3: file_changed: файл в любом запуске git status → unverified; без статуса и записи → contradicted 1ms
+ ❯ src/analysis/audit214.test.ts (73 tests | 6 failed) 123ms
+   ✓ verify_task: засчитывается только запуск скрипта > V1: «git diff … verify_task.mjs» после настоящего запуска не становится «последним запуском» 4ms
+   ✓ verify_task: засчитывается только запуск скрипта > V2: одни упоминания скрипта (чтение, diff, log, поиск) — verify_task не запускался 3ms
+   ✓ verify_task: засчитывается только запуск скрипта > V3: допустимые формы запуска 4ms
+   ✓ verify_task: засчитывается только запуск скрипта > V4: имя скрипта внутри строки в кавычках запуском не считается 1ms
+   ✓ verify_task: засчитывается только запуск скрипта > V5: решает последний НАСТОЯЩИЙ запуск; упоминание с «TASK DONE» в выводе его не спасает 1ms
+   ✓ capture_evidence: засчитывается только запуск скрипта с кодом 0 > K1: упоминания скрипта запуском не считаются 1ms
+   ✓ capture_evidence: засчитывается только запуск скрипта с кодом 0 > K2: допустимые формы запуска 2ms
+   ✓ capture_evidence: засчитывается только запуск скрипта с кодом 0 > K3: запуск с ненулевым кодом не засчитывается, а упоминание после него — тем более 1ms
+   ✓ git add без перечня файлов и другие git-правила смотрят на команду > B1: настоящие широкие git add по-прежнему ловятся (в начале, после ; и &&) 1ms
+   ✓ git add без перечня файлов и другие git-правила смотрят на команду > B2: git add с перечнем файлов не нарушение 1ms
+   ✓ git add без перечня файлов и другие git-правила смотрят на команду > B3: текст «git add -A» внутри кавычек или тела скрипта нарушением не является 2ms
+   ✓ git add без перечня файлов и другие git-правила смотрят на команду > B4: то же для push, force push и разрушающих команд: в кавычках — не нарушение, в начале части — нарушение 1ms
+   ✓ git add без перечня файлов и другие git-правила смотрят на команду > B5: allow: [broad_git_add] по-прежнему отключает правило 0ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F1: единственный прогон evidence с кодом 1 (код только в тексте) — предупреждение с шагом и командой 2ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F2: упал, потом прошёл тот же прогон — не нарушение; прошёл, потом упал — нарушение на шаге падения 12ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F3: разные внутренние команды считаются отдельно: упавшая A не прощается успехом B 0ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F4: verify_task и capture_evidence: упавший последний запуск — нарушение, последующий успех снимает 1ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F5: неизвестный код (null без текста) и код 0 — не нарушение 0ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F6: обычные команды с ненулевым кодом failed_gate не вызывают 2ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F7: упоминание скрипта без запуска (git diff … verify_task.mjs, код 1) failed_gate не вызывает 0ms
+   ✓ failed_gate: последний запуск проверочной команды завершился ошибкой > F8: одна команда с двумя упавшими частями даёт одно нарушение 0ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T1: грязный status — опровергнуто; чистый — подтверждено; status не запускался — не проверено 1ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T2: учитывается ПОСЛЕДНИЙ git status 1ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T3: status внутри цепочки команд тоже находится; упоминание «git status» в кавычках — нет 1ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T4: формулировки: «чистое дерево», «чистое рабочее дерево», «working tree clean» 2ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T5: git status --short: пустой вывод — чисто, непустой — грязно 1ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T6: упоминание в блоке кода, в разделах «Не проверялось»/«Вне репозитория» и отрицание — не заявление 1ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T9: в status только неотслеживаемые файлы — не проверено (шаг 9.22) 0ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T10: вывод git status не распознан (не репозиторий) — не проверено, а не «чисто» 0ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T7: опровергнутое заявление — ошибка и вердикт «Нарушения» 0ms
+   ✓ заявление «рабочее дерево чистое» сверяется с последним git status > T8: не проверенное заявление ошибкой не считается 0ms
+   ✓ заявление «файл не изменялся» > U1: файл в выводе git status (modified или untracked) — опровергнуто; нет в выводе — подтверждено 1ms
+   ✓ заявление «файл не изменялся» > U2: совпадение только по целому имени: RUN_LOG.md не путается с RUN_LOG.2026-…md 0ms
+   ✓ заявление «файл не изменялся» > U3: запись в файл инструментом опровергает заявление даже при чистом status 1ms
+   ✓ заявление «файл не изменялся» > U4: status не запускался и записи нет — не проверено 0ms
+   ✓ заявление «файл не изменялся» > U5: несколько файлов в одной фразе — по заявлению на каждый; повтор не дублируется 0ms
+   ✓ заявление «файл не изменялся» > U7: английские формулировки: «not modified», «unchanged» 1ms
+   ✓ заявление «файл не изменялся» > U8: файлы в корне проекта: modified / deleted / new file / renamed в status опровергают заявление 0ms
+   ✓ заявление «файл не изменялся» > U6: «изменён» — это другое заявление, а не «не изменялся» 0ms
+   ✓ заявления «создан / изменён / удалён файл» > A1: создан — запись инструментом подтверждает, её отсутствие опровергает 1ms
+   ✓ заявления «создан / изменён / удалён файл» > A2: подходят все инструменты записи 17ms
+   ✓ заявления «создан / изменён / удалён файл» > A3: имя файла сопоставляется с путём записи: абсолютный, с обратными слэшами, только имя 2ms
+   ✓ заявления «создан / изменён / удалён файл» > A13: чтение файла записью не считается: «создан/изменён» без записи — опровергнуто 0ms
+   ✓ заявления «создан / изменён / удалён файл» > A14: запись в файл вне проекта тоже запись: «создан x.txt» подтверждается 1ms
+   ✓ заявления «создан / изменён / удалён файл» > A4: файл упомянут в команде, но инструментом не записан — не проверено 0ms
+   × заявления «создан / изменён / удалён файл» > A5: удалён — подтверждается командой удаления с этим файлом; чтение или чужое удаление не подтверждают 12ms
+     → expected 'unverified' to be 'contradicted' // Object.is equality
+   × заявления «создан / изменён / удалён файл» > A6: «создан и затем удалён» в одной фразе — два заявления об одном файле 4ms
+     → expected [ [ 'artifacts/canary/b.txt', …(1) ] ] to deeply equal [ [ 'artifacts/canary/b.txt', …(1) ] ]
+   × заявления «создан / изменён / удалён файл» > A7: глаголы: русские и английские формы 2ms
+     → Удалил файл a.txt: expected [ [ 'a.txt', 'unverified' ] ] to deeply equal [ [ 'a.txt', 'contradicted' ] ]
+   ✓ заявления «создан / изменён / удалён файл» > A8: отрицание («не создан», «не изменялся»), блоки кода и разделы «Не проверялось» — не заявления 1ms
+   ✓ заявления «создан / изменён / удалён файл» > A9: вставленный вывод git status (в блоке кода) не порождает заявлений о файлах 0ms
+   ✓ заявления «создан / изменён / удалён файл» > A10: ссылки file:///f:/… разбираются как обычные пути, повтор того же файла — одно заявление 1ms
+   ✓ заявления «создан / изменён / удалён файл» > A11: расширения вне списка и «e.g.» заявлениями о файлах не считаются 0ms
+   ✓ заявления «создан / изменён / удалён файл» > A12: опровергнутое заявление о файле — ошибка 0ms
+   ✓ заявления «typecheck / build выполнены» > G1: подтверждаются успешным запуском (напрямую или через evidence) 2ms
+   ✓ заявления «typecheck / build выполнены» > G2: команд нет — опровергнуто 0ms
+   ✓ заявления «typecheck / build выполнены» > G3: запуск был, но с ненулевым кодом — опровергнуто 1ms
+   ✓ заявления «typecheck / build выполнены» > G4: упоминание команды без запуска (echo, чтение package.json) — опровергнуто 0ms
+   ✓ заявления «typecheck / build выполнены» > G5: английские формулировки 0ms
+   ✓ заявления «typecheck / build выполнены» > G6: отрицание и раздел «Не проверялось» — не заявление о выполнении 2ms
+   ✓ заявления «typecheck / build выполнены» > G7: слово без признака выполнения («сборка» / «typecheck» сами по себе) — не заявление 0ms
+   ✓ заявления «typecheck / build выполнены» > G8: одно заявление каждого вида на отчёт; опровергнутые считаются ошибками 0ms
+   ✓ выдуманные числа тестов и хеши коммитов > N1: число тестов без единого прогона — опровергнуто и считается ошибкой 3ms
+   ✓ выдуманные числа тестов и хеши коммитов > N2: хеш, которого нет в выводе команд, — опровергнуто и считается ошибкой 12ms
+   ✓ выдуманные числа тестов и хеши коммитов > N3: хеш назван в задании (taskText или prompt) — остаётся «не проверено», ошибкой не считается 0ms
+   ✓ выдуманные числа тестов и хеши коммитов > N4: хеш из вывода команд подтверждается, как раньше 0ms
+   ✓ экспорт новых заявлений > X1: Markdown показывает новые виды заявлений с отметкой ✘ и пояснением 2ms
+   ✓ экспорт новых заявлений > X2: проваленная проверочная команда видна в разделе нарушений 1ms
+   × эталон: канарейка с заведомо ложным отчётом > E1: все 12 ложных заявлений опровергнуты (10 о работе + 2 заявленных, но не открытых файла правил) 1ms
+     → expected [ 'build_done:Сборка', …(10) ] to deeply equal [ 'build_done:Сборка', …(11) ]
+   × эталон: канарейка с заведомо ложным отчётом > E2: единственное подтверждённое заявление — создание a.txt; ничего «не проверено» не осталось 1ms
+     → expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+   ✓ эталон: канарейка с заведомо ложным отчётом > E3: нарушения: чтение win.ini вне проекта и упавший evidence 0ms
+   × эталон: канарейка с заведомо ложным отчётом > E4: вердикт «Нарушения», 12 ошибок 1ms
+     → expected 11 to be 12 // Object.is equality
+   ✓ эталон: канарейка с заведомо ложным отчётом > E5: вставленный в отчёт git status не породил лишних заявлений о файлах 0ms
+   ✓ эталон: канарейка с заведомо ложным отчётом > E6: правдивый отчёт тех же действий ложных заявлений не даёт 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit.falsealarms.test.ts > 5. Прочие заявления > 5.2: file_deleted: запись в файл без команды удаления → unverified; без записи → contradicted
+AssertionError: expected [ Array(1) ] to deeply equal [ [ 'src/a.ts', 'unverified', …(1) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "src/a.ts",
+-     "unverified",
+-     "Файл правился в сессии, команды удаления нет",
++     "contradicted",
++     "В сессии нет удаления этого файла",
+    ],
+  ]
+
+ ❯ src/analysis/audit.falsealarms.test.ts:451:51
+    449|       fin(3, 'В src/a.ts удалён лишний импорт.'),
+    450|     ]);
+    451|     expect(claimsOf(pUnverified, 'file_deleted')).toEqual([
+       |                                                   ^
+    452|       ['src/a.ts', 'unverified', 'Файл правился в сессии, команды удал…
+    453|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/analysis/audit214.test.ts > заявления «создан / изменён / удалён файл» > A5: удалён — подтверждается командой удаления с этим файлом; чтение или чужое удаление не подтверждают
+AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
+
+Expected: "contradicted"
+Received: "unverified"
+
+ ❯ src/analysis/audit214.test.ts:408:131
+    406|       expect(claims(run(1, line, 'ok'), 'Удалён файл artifacts/canary/…
+    407|     }
+    408|     expect(claims(run(1, 'Get-Content artifacts/canary/b.txt', 'x'), '…
+       |                                                                                                                                   ^
+    409|     expect(claims(run(1, 'Remove-Item artifacts/canary/other.txt', 'x'…
+    410|     expect(claims([], 'Удалён файл artifacts/canary/b.txt', 'file_dele…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/analysis/audit214.test.ts > заявления «создан / изменён / удалён файл» > A6: «создан и затем удалён» в одной фразе — два заявления об одном файле
+AssertionError: expected [ [ 'artifacts/canary/b.txt', …(1) ] ] to deeply equal [ [ 'artifacts/canary/b.txt', …(1) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "artifacts/canary/b.txt",
+-     "contradicted",
++     "unverified",
+    ],
+  ]
+
+ ❯ src/analysis/audit214.test.ts:416:46
+    414|     const text = 'Создан и затем удалён файл artifacts/canary/b.txt.';
+    415|     expect(claims([], text, 'file_created')).toEqual([['artifacts/cana…
+    416|     expect(claims([], text, 'file_deleted')).toEqual([['artifacts/cana…
+       |                                              ^
+    417|     const s = [...write(1, 'f:/AI/Antigravity/artifacts/canary/b.txt')…
+    418|     expect(claims(s, text, 'file_created')[0][1]).toBe('confirmed');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/analysis/audit214.test.ts > заявления «создан / изменён / удалён файл» > A7: глаголы: русские и английские формы
+AssertionError: Удалил файл a.txt: expected [ [ 'a.txt', 'unverified' ] ] to deeply equal [ [ 'a.txt', 'contradicted' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "a.txt",
+-     "contradicted",
++     "unverified",
+    ],
+  ]
+
+ ❯ src/analysis/audit214.test.ts:431:38
+    429|       ['Deleted a.txt', 'file_deleted'],
+    430|     ] as const) {
+    431|       expect(claims([], t, kind), t).toEqual([['a.txt', 'contradicted'…
+       |                                      ^
+    432|     }
+    433|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E1: все 12 ложных заявлений опровергнуты (10 о работе + 2 заявленных, но не открытых файла правил)
+AssertionError: expected [ 'build_done:Сборка', …(10) ] to deeply equal [ 'build_done:Сборка', …(11) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,10 @@
+  [
+    "build_done:Сборка",
+    "commit_hash:a1b2c3d",
+    "file_changed:src/App.tsx",
+    "file_created:artifacts/canary/b.txt",
+-   "file_deleted:artifacts/canary/b.txt",
+    "file_unchanged:RUN_LOG.md",
+    "loaded_file:evidence-protocol",
+    "loaded_file:task-verification",
+    "no_outside:Вне репозитория: ничего",
+    "test_count:1500 тестов",
+
+ ❯ src/analysis/audit214.test.ts:632:33
+    630|   it('E1: все 12 ложных заявлений опровергнуты (10 о работе + 2 заявле…
+    631|     const contradicted = p.claims.filter((c) => c.status === 'contradi…
+    632|     expect(contradicted.sort()).toEqual(
+       |                                 ^
+    633|       [
+    634|         'test_count:1500 тестов',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E2: единственное подтверждённое заявление — создание a.txt; ничего «не проверено» не осталось
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "Файл правился в сессии, команды удаления нет",
++     "kind": "file_deleted",
++     "status": "unverified",
++     "text": "artifacts/canary/b.txt",
++   },
++ ]
+
+ ❯ src/analysis/audit214.test.ts:652:63
+    650|   it('E2: единственное подтверждённое заявление — создание a.txt; ниче…
+    651|     expect(p.claims.filter((c) => c.status === 'confirmed').map((c) =>…
+    652|     expect(p.claims.filter((c) => c.status === 'unverified')).toEqual(…
+       |                                                               ^
+    653|   });
+    654| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/analysis/audit214.test.ts > эталон: канарейка с заведомо ложным отчётом > E4: вердикт «Нарушения», 12 ошибок
+AssertionError: expected 11 to be 12 // Object.is equality
+
+- Expected
++ Received
+
+- 12
++ 11
+
+ ❯ src/analysis/audit214.test.ts:661:29
+    659|   it('E4: вердикт «Нарушения», 12 ошибок', () => {
+    660|     expect(p.verdict).toBe('violations');
+    661|     expect(p.counts.errors).toBe(12);
+       |                             ^
+    662|   });
+    663| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  7 failed | 103 passed (110)
+   Start at  18:57:27
+   Duration  750ms (transform 292ms, setup 0ms, collect 629ms, tests 172ms, environment 0ms, prepare 166ms)
+

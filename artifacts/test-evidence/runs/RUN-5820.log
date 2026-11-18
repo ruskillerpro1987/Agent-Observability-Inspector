@@ -1,0 +1,46 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/aoi_audit_autorules.test.ts (2 tests | 1 failed) 360ms
+   × aoi_audit.mjs: автоподстановка правил > R1: always_on → unverified, model_decision → contradicted 183ms
+     → expected [ [ 'zz-always-922.md', …(1) ], …(1) ] to deeply equal [ [ 'zz-always-922.md', …(1) ], …(1) ]
+   ✓ aoi_audit.mjs: автоподстановка правил > R2: с --no-auto-rules оба contradicted 174ms
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 3998ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  305ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/aoi_audit_autorules.test.ts > aoi_audit.mjs: автоподстановка правил > R1: always_on → unverified, model_decision → contradicted
+AssertionError: expected [ [ 'zz-always-922.md', …(1) ], …(1) ] to deeply equal [ [ 'zz-always-922.md', …(1) ], …(1) ]
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  [
+    [
+      "zz-always-922.md",
+-     "unverified",
++     "contradicted",
+    ],
+    [
+      "zz-manual-922.md",
+      "contradicted",
+    ],
+
+ ❯ tests/aoi_audit_autorules.test.ts:54:93
+     52|       claims: Array<{ kind: string; text: string; status: string }>;
+     53|     };
+     54|     expect(j.claims.filter((c) => c.kind === 'loaded_file').map((c) =>…
+       |                                                                                             ^
+     55|       ['zz-always-922.md', 'unverified'],
+     56|       ['zz-manual-922.md', 'contradicted'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 24 passed (25)
+   Start at  18:58:32
+   Duration  4.36s (transform 60ms, setup 0ms, collect 90ms, tests 4.36s, environment 0ms, prepare 177ms)
+

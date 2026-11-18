@@ -1,0 +1,11 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/autoRules.test.ts (15 tests) 27ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 119ms
+
+ Test Files  2 passed (2)
+      Tests  62 passed (62)
+   Start at  18:59:05
+   Duration  731ms (transform 266ms, setup 0ms, collect 563ms, tests 146ms, environment 0ms, prepare 191ms)
+

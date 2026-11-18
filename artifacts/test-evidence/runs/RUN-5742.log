@@ -1,0 +1,188 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/autoRules.test.ts (15 tests | 7 failed) 24ms
+   × autoRules > 1. isAlwaysOnRule: простой заголовок always_on → ---
+trigger: always_on
+---
+ 7ms
+     → expected false to be true // Object.is equality
+   × autoRules > 1. isAlwaysOnRule: заголовок с \r\n и другими полями → ---
+description: test
+trigger: always_on
+glob: *
+---
+# text 1ms
+     → expected false to be true // Object.is equality
+   × autoRules > 1. isAlwaysOnRule: BOM и пробелы после двоеточия и в конце строки → ﻿---
+trigger:   always_on  
+---
+ 1ms
+     → expected false to be true // Object.is equality
+   ✓ autoRules > 1. isAlwaysOnRule: trigger: model_decision → ---
+trigger: model_decision
+---
+ 0ms
+   ✓ autoRules > 1. isAlwaysOnRule: trigger: always_on_x → ---
+trigger: always_on_x
+---
+ 0ms
+   ✓ autoRules > 1. isAlwaysOnRule: текст до заголовка → intro
+---
+trigger: always_on
+---
+ 0ms
+   ✓ autoRules > 1. isAlwaysOnRule: trigger: always_on после заголовка → ---
+description: x
+---
+trigger: always_on
+ 0ms
+   ✓ autoRules > 1. isAlwaysOnRule: без заголовка → trigger: always_on
+ 0ms
+   ✓ autoRules > 1. isAlwaysOnRule: пустая строка →  0ms
+   × autoRules > 2. autoLoadedRulePaths: порядок папок, Array.prototype.sort, регистр .MD, игнор .txt и model_decision, GEMINI.md без заголовка 2ms
+     → expected [ 'C:/Users/u/.gemini/GEMINI.md' ] to deeply equal [ …(6) ]
+   × autoRules > 3. Концевые \ корня и домашней папки убираются 1ms
+     → expected [ 'C:\Users\u/.gemini/GEMINI.md' ] to deeply equal [ 'f:\p/.agents/rules/a.md', …(2) ]
+   × autoRules > 4. Корень из пробелов — только глобальные; homeDir null или пробелы — только проектные 1ms
+     → expected [ 'C:/Users/u/.gemini/GEMINI.md' ] to deeply equal [ …(2) ]
+   ✓ autoRules > 5. Ничего нет → [] 0ms
+   ✓ autoRules > 6. CLI: parseCliArgs для --no-auto-rules и строка USAGE 1ms
+   × autoRules > 7. runAuditCli: ruleReader включает автоправила, --no-auto-rules и null/отсутствие отключают; первый вызов listDir 9ms
+     → expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/autoRules.test.ts > autoRules > 1. isAlwaysOnRule: простой заголовок always_on → ---
+trigger: always_on
+---
+
+ FAIL  src/analysis/autoRules.test.ts > autoRules > 1. isAlwaysOnRule: заголовок с \r\n и другими полями → ---
+description: test
+trigger: always_on
+glob: *
+---
+# text
+ FAIL  src/analysis/autoRules.test.ts > autoRules > 1. isAlwaysOnRule: BOM и пробелы после двоеточия и в конце строки → ﻿---
+trigger:   always_on  
+---
+
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/analysis/autoRules.test.ts:72:34
+     70|     ['пустая строка', '', false],
+     71|   ])('1. isAlwaysOnRule: %s → %s', (_label, text, expected) => {
+     72|     expect(isAlwaysOnRule(text)).toBe(expected);
+       |                                  ^
+     73|   });
+     74| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/analysis/autoRules.test.ts > autoRules > 2. autoLoadedRulePaths: порядок папок, Array.prototype.sort, регистр .MD, игнор .txt и model_decision, GEMINI.md без заголовка
+AssertionError: expected [ 'C:/Users/u/.gemini/GEMINI.md' ] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "f:/p/.agents/rules/Invariants.MD",
+-   "f:/p/.agents/rules/workflow.md",
+-   "f:/p/.agent/rules/old.md",
+-   "C:/Users/u/.gemini/config/rules/Memory.md",
+-   "C:/Users/u/.gemini/config/rules/safety.md",
+    "C:/Users/u/.gemini/GEMINI.md",
+  ]
+
+ ❯ src/analysis/autoRules.test.ts:91:49
+     89|     );
+     90| 
+     91|     expect(autoLoadedRulePaths('f:/p', reader)).toEqual([
+       |                                                 ^
+     92|       'f:/p/.agents/rules/Invariants.MD',
+     93|       'f:/p/.agents/rules/workflow.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/analysis/autoRules.test.ts > autoRules > 3. Концевые \ корня и домашней папки убираются
+AssertionError: expected [ 'C:\Users\u/.gemini/GEMINI.md' ] to deeply equal [ 'f:\p/.agents/rules/a.md', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "f:\\p/.agents/rules/a.md",
+-   "C:\\Users\\u/.gemini/config/rules/b.md",
+    "C:\\Users\\u/.gemini/GEMINI.md",
+  ]
+
+ ❯ src/analysis/autoRules.test.ts:111:52
+    109|     );
+    110| 
+    111|     expect(autoLoadedRulePaths('f:\\p\\', reader)).toEqual([
+       |                                                    ^
+    112|       'f:\\p/.agents/rules/a.md',
+    113|       'C:\\Users\\u/.gemini/config/rules/b.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/analysis/autoRules.test.ts > autoRules > 4. Корень из пробелов — только глобальные; homeDir null или пробелы — только проектные
+AssertionError: expected [ 'C:/Users/u/.gemini/GEMINI.md' ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+-   "C:/Users/u/.gemini/config/rules/g.md",
+    "C:/Users/u/.gemini/GEMINI.md",
+  ]
+
+ ❯ src/analysis/autoRules.test.ts:127:59
+    125| 
+    126|     const wsBlank = makeReader(files, 'C:/Users/u');
+    127|     expect(autoLoadedRulePaths('   \t ', wsBlank.reader)).toEqual([
+       |                                                           ^
+    128|       'C:/Users/u/.gemini/config/rules/g.md',
+    129|       'C:/Users/u/.gemini/GEMINI.md',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/analysis/autoRules.test.ts > autoRules > 7. runAuditCli: ruleReader включает автоправила, --no-auto-rules и null/отсутствие отключают; первый вызов listDir
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "invariants.md",
+    },
+  ]
+
+ ❯ src/analysis/autoRules.test.ts:200:71
+    198|       claims: Array<{ kind: string; text: string; status: string; deta…
+    199|     };
+    200|     expect(jsonActive.claims.filter((c) => c.kind === 'loaded_file')).…
+       |                                                                       ^
+    201|       {
+    202|         kind: 'loaded_file',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 8 passed (15)
+   Start at  18:54:16
+   Duration  524ms (transform 174ms, setup 0ms, collect 237ms, tests 24ms, environment 0ms, prepare 89ms)
+

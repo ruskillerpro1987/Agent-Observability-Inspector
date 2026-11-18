@@ -1,0 +1,14 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_audit_autorules.test.ts (2 tests) 366ms
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 4172ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  322ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  312ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  307ms
+
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+   Start at  18:58:20
+   Duration  4.52s (transform 62ms, setup 0ms, collect 97ms, tests 4.54s, environment 0ms, prepare 204ms)
+
