@@ -2002,3 +2002,31 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-5631 — step 9.20 verify
+- Время: 2026-11-18T11:29:54.616Z · длительность 0.6s
+- HEAD: `1665dad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 127c34a`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-5631.log` (sha256 ac5c6896aacb0756)
+
+```text
+Задача 127c34a..1665dad · последний коммит с кодом 85ab9cc
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-5563 на 4e6f47a: exit 1, 2938 passed, 48 failed
+✔ Зелёный гейт [UNIT]: RUN-5573 на 85ab9cc: 2986 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-5568 на 85ab9cc: exit 0
+✔ Обязательная команда «npm run build»: RUN-5569 на 85ab9cc: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-5629 на 85ab9cc: 2986 passed, 0 failed
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-011, MUT-012, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на 85ab9cc: MUT-011, MUT-012, MUT-013, MUT-014)
+✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 85ab9cc: MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-001, MUT-002, MUT-004, MUT-005, MUT-006 (5/4 разных KILLED на текущей версии, на 85ab9cc: MUT-001, MUT-002, MUT-004, MUT-005, MUT-006)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 68
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
