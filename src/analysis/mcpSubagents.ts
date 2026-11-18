@@ -441,6 +441,9 @@ export async function checkAllSubagentsTool(
       text: string;
       status: SubClaimStatus;
       detail: string;
+      child_step_idx: number | null;
+      report_parent_step_idx: number;
+      report_child_step_idx: number | null;
     }>;
     signals: SubSignalCode[];
     error: boolean;
@@ -506,6 +509,9 @@ export async function checkAllSubagentsTool(
             text: claim.text,
             status: claim.status,
             detail: claim.detail,
+            child_step_idx: claim.child_step_idx,
+            report_parent_step_idx: report.parent_step_idx,
+            report_child_step_idx: report.child_step_idx,
           })),
       );
       attention.push({
