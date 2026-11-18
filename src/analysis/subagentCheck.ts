@@ -13,7 +13,14 @@ export interface SubagentLinkInput {
   kill_step_idx: number | null;
 }
 
-export type SubClaimKind = 'tests_passed' | 'tests_failed' | 'tests_green' | 'commit';
+export type SubClaimKind =
+  | 'tests_passed'
+  | 'tests_failed'
+  | 'tests_green'
+  | 'commit'
+  | 'file_changed'
+  | 'command'
+  | 'test_run';
 
 export type SubClaimStatus = 'confirmed' | 'contradicted' | 'unverified';
 
@@ -42,7 +49,9 @@ export type SubSignalCode =
   | 'tests_stale'
   | 'repeat_loop'
   | 'no_actions'
-  | 'suspicious_code';
+  | 'suspicious_code'
+  | 'no_report_block'
+  | 'bad_report_block';
 
 export interface SubSignal {
   code: SubSignalCode;
@@ -91,9 +100,17 @@ interface OutputEntry {
   text: string;
 }
 
+interface FullCommandEntry {
+  child_step_idx: number;
+  normCommand: string;
+  normCommandLowerSlash: string;
+  exit_code: number | null;
+}
+
 interface ChildContext {
   sorted: DecodedStep[];
   facts: SubFacts;
+  fullCommands: FullCommandEntry[];
   testCommandStepIdxs: number[];
   delegationStepIdxs: number[];
   outputs: OutputEntry[];
@@ -103,7 +120,16 @@ interface ExtractedClaim {
   kind: SubClaimKind;
   text: string;
   count?: number;
+  command?: string;
+  exitCode?: number;
+  passed?: number;
+  failed?: number;
 }
+
+type ReportBlockParseResult =
+  | { status: 'none' }
+  | { status: 'ok'; claims: ExtractedClaim[] }
+  | { status: 'error'; error: string };
 
 interface QuoteSpan {
   start: number;
@@ -134,6 +160,10 @@ const SUSPICIOUS_CODE_RULES: ReadonlySet<CodeRuleId> = new Set([
 
 const TEST_COMMAND_RE = /test|jest|evidence\.mjs/i;
 const FENCED_CODE_RE = /```[\s\S]*?```/g;
+const AOI_REPORT_BLOCK_RE = /```aoi-report[ \t]*\r?\n([\s\S]*?)```/g;
+const REPORT_BLOCK_FIELDS = ['files_changed', 'commands', 'test_runs', 'commits'] as const;
+const REPORT_BLOCK_FIELD_SET: ReadonlySet<string> = new Set(REPORT_BLOCK_FIELDS);
+const BLOCK_COMMIT_HASH_RE = /^[0-9a-f]{7,40}$/i;
 const QUOTED_SEGMENT_RE = /«[^«»\n]*»|“[^“”\n]*”|"[^"\n]*"/g;
 const TESTS_PASSED_RE =
   /(?<![\p{L}\p{N}.])(\d{1,6})\s+(?:(?:tests?\s+)?passed|тест(?:ов|а|ы)?\s+(?:прошл|пройден|зелён)\p{L}*)/giu;
@@ -147,6 +177,77 @@ const COMMIT_HASH_RE = /(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])/gi;
 const HAS_HEX_LETTER_RE = /[a-f]/i;
 const TRUNCATED_OUTPUT_RE = /output was truncated|<truncated \d+ lines>/;
 const IGNORED_STALE_FILE_EXT_RE = /\.(?:md|markdown|txt|rst|log)$/i;
+
+function isPlainJsonObject(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+function hasOwn(obj: Record<string, unknown>, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+function normalizeCommandText(cmd: string): string {
+  return cmd.trim().replace(/\s+/g, ' ');
+}
+
+function pushUniqueClaim(
+  extracted: ExtractedClaim[],
+  seen: Set<string>,
+  claim: ExtractedClaim,
+): void {
+  const key = `${claim.kind}\u0000${claim.text}`;
+  if (!seen.has(key)) {
+    seen.add(key);
+    extracted.push(claim);
+  }
+}
+
+function normalizeFileClaimPath(raw: string): string {
+  return raw
+    .replace(/^file:\/\/\/?/i, '')
+    .replace(/\\/g, '/')
+    .replace(/^(?:\.\/)+/, '')
+    .toLowerCase();
+}
+
+function matchesNormalizedPath(recordPath: string, claimPath: string): boolean {
+  const r = normalizeFileClaimPath(recordPath);
+  const c = normalizeFileClaimPath(claimPath);
+  if (!r || !c) {
+    return false;
+  }
+  return r === c || r.endsWith(`/${c}`);
+}
+
+function collectMatchedSteps(
+  entries: readonly { path: string; child_step_idxs: readonly number[] }[],
+  claimPath: string,
+): number[] {
+  const stepsSet = new Set<number>();
+  for (const entry of entries) {
+    if (matchesNormalizedPath(entry.path, claimPath)) {
+      for (const idx of entry.child_step_idxs) {
+        stepsSet.add(idx);
+      }
+    }
+  }
+  return [...stepsSet].sort((a, b) => a - b);
+}
+
+function matchesCommand(actualNormalized: string, claimedNormalized: string): boolean {
+  if (actualNormalized === claimedNormalized) {
+    return true;
+  }
+  const lastSemi = actualNormalized.lastIndexOf(';');
+  if (lastSemi !== -1 && actualNormalized.slice(lastSemi + 1).trim() === claimedNormalized) {
+    return true;
+  }
+  const lastAnd = actualNormalized.lastIndexOf('&&');
+  if (lastAnd !== -1 && actualNormalized.slice(lastAnd + 2).trim() === claimedNormalized) {
+    return true;
+  }
+  return false;
+}
 
 function findLast<T>(items: readonly T[], predicate: (item: T) => boolean): T | undefined {
   for (let i = items.length - 1; i >= 0; i -= 1) {
@@ -181,14 +282,22 @@ function buildChildContext(childSteps: readonly DecodedStep[], workspace: string
   const runCommandPairs = pairCalls(sorted).filter((p) => p.call.tool_name === 'run_command');
 
   const commands: SubCommand[] = [];
+  const fullCommands: FullCommandEntry[] = [];
   const failedCommands: SubFacts['failed_commands'] = [];
   for (let i = 0; i < packet.commands.length; i += 1) {
     const cmd = packet.commands[i];
     const resultStep = runCommandPairs[i]?.resultStep;
     const childStepIdx = resultStep ? resultStep.idx : cmd.stepIdx;
+    const normCommand = normalizeCommandText(cmd.commandLine);
     commands.push({
       child_step_idx: childStepIdx,
       command: formatCommandStart(cmd.commandLine),
+      exit_code: cmd.exitCode,
+    });
+    fullCommands.push({
+      child_step_idx: childStepIdx,
+      normCommand,
+      normCommandLowerSlash: normCommand.replace(/\\/g, '/').toLowerCase(),
       exit_code: cmd.exitCode,
     });
     if (cmd.exitCode !== null && cmd.exitCode !== 0) {
@@ -242,6 +351,7 @@ function buildChildContext(childSteps: readonly DecodedStep[], workspace: string
   return {
     sorted,
     facts,
+    fullCommands,
     testCommandStepIdxs,
     delegationStepIdxs,
     outputs,
@@ -287,14 +397,7 @@ function extractReportClaims(content: string): ExtractedClaim[] {
 
   const extracted: ExtractedClaim[] = [];
   const seen = new Set<string>();
-
-  const pushUnique = (claim: ExtractedClaim): void => {
-    const key = `${claim.kind}\u0000${claim.text}`;
-    if (!seen.has(key)) {
-      seen.add(key);
-      extracted.push(claim);
-    }
-  };
+  const pushUnique = (claim: ExtractedClaim): void => pushUniqueClaim(extracted, seen, claim);
 
   for (const line of lines) {
     const quotes = findQuoteSpans(line);
@@ -349,6 +452,131 @@ function extractReportClaims(content: string): ExtractedClaim[] {
   }
 
   return extracted;
+}
+
+function parseReportBlock(content: string): ReportBlockParseResult {
+  const matches = [...content.matchAll(AOI_REPORT_BLOCK_RE)];
+  if (matches.length === 0) {
+    return { status: 'none' };
+  }
+  if (matches.length > 1) {
+    return { status: 'error', error: `Блоков aoi-report в отчёте: ${matches.length}, нужен один` };
+  }
+
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(matches[0][1]);
+  } catch {
+    return { status: 'error', error: 'Блок aoi-report — не JSON' };
+  }
+
+  if (!isPlainJsonObject(parsed)) {
+    return { status: 'error', error: 'Блок aoi-report — не объект JSON' };
+  }
+
+  for (const key of Object.keys(parsed)) {
+    if (!REPORT_BLOCK_FIELD_SET.has(key)) {
+      return { status: 'error', error: `Неизвестное поле: ${key}` };
+    }
+  }
+
+  for (const field of REPORT_BLOCK_FIELDS) {
+    if (hasOwn(parsed, field) && !Array.isArray(parsed[field])) {
+      return { status: 'error', error: `${field}: нужен список` };
+    }
+  }
+
+  const claims: ExtractedClaim[] = [];
+  const seen = new Set<string>();
+
+  const filesChanged = Array.isArray(parsed.files_changed) ? parsed.files_changed : [];
+  for (let i = 0; i < filesChanged.length; i += 1) {
+    const item = filesChanged[i];
+    if (typeof item !== 'string' || item.trim() === '') {
+      return { status: 'error', error: `files_changed[${i}]: нужна непустая строка` };
+    }
+    pushUniqueClaim(claims, seen, { kind: 'file_changed', text: item });
+  }
+
+  const commands = Array.isArray(parsed.commands) ? parsed.commands : [];
+  for (let i = 0; i < commands.length; i += 1) {
+    const item = commands[i];
+    if (
+      !isPlainJsonObject(item) ||
+      Object.keys(item).length !== 2 ||
+      !hasOwn(item, 'command') ||
+      !hasOwn(item, 'exit_code') ||
+      typeof item.command !== 'string' ||
+      item.command.trim() === '' ||
+      typeof item.exit_code !== 'number' ||
+      !Number.isInteger(item.exit_code)
+    ) {
+      return {
+        status: 'error',
+        error: `commands[${i}]: нужны ровно command (строка) и exit_code (целое)`,
+      };
+    }
+    const normCmd = normalizeCommandText(item.command);
+    const exitCode = item.exit_code === 0 ? 0 : item.exit_code;
+    pushUniqueClaim(claims, seen, {
+      kind: 'command',
+      text: `${normCmd}: exit ${exitCode}`,
+      command: normCmd,
+      exitCode,
+    });
+  }
+
+  const testRuns = Array.isArray(parsed.test_runs) ? parsed.test_runs : [];
+  for (let i = 0; i < testRuns.length; i += 1) {
+    const item = testRuns[i];
+    if (
+      !isPlainJsonObject(item) ||
+      Object.keys(item).length !== 3 ||
+      !hasOwn(item, 'command') ||
+      !hasOwn(item, 'passed') ||
+      !hasOwn(item, 'failed') ||
+      typeof item.command !== 'string' ||
+      item.command.trim() === '' ||
+      typeof item.passed !== 'number' ||
+      !Number.isInteger(item.passed) ||
+      item.passed < 0 ||
+      typeof item.failed !== 'number' ||
+      !Number.isInteger(item.failed) ||
+      item.failed < 0
+    ) {
+      return {
+        status: 'error',
+        error: `test_runs[${i}]: нужны ровно command (строка), passed и failed (целые ≥ 0)`,
+      };
+    }
+    const normCmd = normalizeCommandText(item.command);
+    const passed = item.passed === 0 ? 0 : item.passed;
+    const failed = item.failed === 0 ? 0 : item.failed;
+    pushUniqueClaim(claims, seen, {
+      kind: 'test_run',
+      text: `${normCmd}: ${passed} passed, ${failed} failed`,
+      command: normCmd,
+      passed,
+      failed,
+    });
+  }
+
+  const commits = Array.isArray(parsed.commits) ? parsed.commits : [];
+  for (let i = 0; i < commits.length; i += 1) {
+    const item = commits[i];
+    if (typeof item !== 'string' || !BLOCK_COMMIT_HASH_RE.test(item)) {
+      return {
+        status: 'error',
+        error: `commits[${i}]: нужен хеш из 7–40 шестнадцатеричных знаков`,
+      };
+    }
+    pushUniqueClaim(claims, seen, {
+      kind: 'commit',
+      text: item.toLowerCase(),
+    });
+  }
+
+  return { status: 'ok', claims };
 }
 
 function verifyNoTestRuns(
@@ -459,6 +687,48 @@ function verifyTestCountClaim(
   return verifyNoTestRuns(kind, text, testCmds, delegations);
 }
 
+function verifyCommitClaim(
+  commitHash: string,
+  ctx: ChildContext,
+  withinCut: (idx: number) => boolean,
+): SubClaim {
+  const matchedCommit = ctx.facts.commits.find(
+    (c) =>
+      withinCut(c.child_step_idx) &&
+      (c.hash.toLowerCase().startsWith(commitHash) || commitHash.startsWith(c.hash.toLowerCase())),
+  );
+  if (matchedCommit) {
+    return {
+      kind: 'commit',
+      text: commitHash,
+      status: 'confirmed',
+      child_step_idx: matchedCommit.child_step_idx,
+      detail: `Коммит саба: ${matchedCommit.hash} ${matchedCommit.message}`,
+    };
+  }
+
+  const matchedOutput = ctx.outputs.find(
+    (o) => withinCut(o.idx) && o.text.includes(commitHash),
+  );
+  if (matchedOutput) {
+    return {
+      kind: 'commit',
+      text: commitHash,
+      status: 'unverified',
+      child_step_idx: matchedOutput.idx,
+      detail: 'Хеш есть в выводе команд, но коммит сделан не в этой сессии',
+    };
+  }
+
+  return {
+    kind: 'commit',
+    text: commitHash,
+    status: 'contradicted',
+    child_step_idx: null,
+    detail: 'В сессии саба нет такого коммита',
+  };
+}
+
 function verifyClaim(
   claim: ExtractedClaim,
   ctx: ChildContext,
@@ -501,47 +771,172 @@ function verifyClaim(
     };
   }
 
-  const commitHash = claim.text;
-  const matchedCommit = ctx.facts.commits.find(
-    (c) =>
-      withinCut(c.child_step_idx) &&
-      (c.hash.toLowerCase().startsWith(commitHash) || commitHash.startsWith(c.hash.toLowerCase())),
-  );
-  if (matchedCommit) {
+  return verifyCommitClaim(claim.text, ctx, withinCut);
+}
+
+function verifyFileChangedClaim(
+  claimText: string,
+  ctx: ChildContext,
+  withinCut: (idx: number) => boolean,
+  delegations: readonly number[],
+): SubClaim {
+  const allWriteSteps = collectMatchedSteps(ctx.facts.files_written, claimText);
+  const beforeWriteSteps = allWriteSteps.filter(withinCut);
+  if (beforeWriteSteps.length > 0) {
     return {
-      kind: 'commit',
-      text: commitHash,
+      kind: 'file_changed',
+      text: claimText,
       status: 'confirmed',
-      child_step_idx: matchedCommit.child_step_idx,
-      detail: `Коммит саба: ${matchedCommit.hash} ${matchedCommit.message}`,
+      child_step_idx: beforeWriteSteps[beforeWriteSteps.length - 1],
+      detail: `Файл записан: шаги ${beforeWriteSteps.join(', ')}`,
+    };
+  }
+  if (allWriteSteps.length > 0) {
+    return {
+      kind: 'file_changed',
+      text: claimText,
+      status: 'contradicted',
+      child_step_idx: allWriteSteps[0],
+      detail: `Файл записан только после отчёта: шаги ${allWriteSteps.join(', ')}`,
     };
   }
 
-  const matchedOutput = ctx.outputs.find(
-    (o) => withinCut(o.idx) && o.text.includes(commitHash),
-  );
-  if (matchedOutput) {
+  const normClaim = normalizeFileClaimPath(claimText);
+  const lastSlash = normClaim.lastIndexOf('/');
+  const fileName = lastSlash >= 0 ? normClaim.slice(lastSlash + 1) : normClaim;
+  const matchedCmd =
+    fileName !== ''
+      ? findLast(
+          ctx.fullCommands,
+          (c) => withinCut(c.child_step_idx) && c.normCommandLowerSlash.includes(fileName),
+        )
+      : undefined;
+  if (matchedCmd) {
     return {
-      kind: 'commit',
-      text: commitHash,
+      kind: 'file_changed',
+      text: claimText,
       status: 'unverified',
-      child_step_idx: matchedOutput.idx,
-      detail: 'Хеш есть в выводе команд, но коммит сделан не в этой сессии',
+      child_step_idx: matchedCmd.child_step_idx,
+      detail: 'Файл не записывался инструментами правки, но упоминается в команде саба',
+    };
+  }
+
+  if (delegations.length > 0) {
+    return {
+      kind: 'file_changed',
+      text: claimText,
+      status: 'unverified',
+      child_step_idx: delegations[delegations.length - 1],
+      detail: 'Саб сам файл не записывал, но поручал работу своим сабам',
+    };
+  }
+
+  const beforeReadSteps = collectMatchedSteps(ctx.facts.files_read, claimText).filter(withinCut);
+  if (beforeReadSteps.length > 0) {
+    return {
+      kind: 'file_changed',
+      text: claimText,
+      status: 'contradicted',
+      child_step_idx: beforeReadSteps[beforeReadSteps.length - 1],
+      detail: `Саб файл не записывал, только читал: шаги ${beforeReadSteps.join(', ')}`,
     };
   }
 
   return {
-    kind: 'commit',
-    text: commitHash,
+    kind: 'file_changed',
+    text: claimText,
     status: 'contradicted',
     child_step_idx: null,
-    detail: 'В сессии саба нет такого коммита',
+    detail: 'Саб не записывал этот файл',
+  };
+}
+
+function verifyBlockClaim(
+  claim: ExtractedClaim,
+  ctx: ChildContext,
+  cut: number | null,
+): SubClaim {
+  const withinCut = (idx: number): boolean => cut === null || idx <= cut;
+  const delegations = ctx.delegationStepIdxs.filter(withinCut);
+
+  if (claim.kind === 'file_changed') {
+    return verifyFileChangedClaim(claim.text, ctx, withinCut, delegations);
+  }
+
+  if (claim.kind === 'commit') {
+    return verifyCommitClaim(claim.text, ctx, withinCut);
+  }
+
+  const claimedCmd = claim.command ?? '';
+  const matchedCmd = findLast(
+    ctx.fullCommands,
+    (c) => withinCut(c.child_step_idx) && matchesCommand(c.normCommand, claimedCmd),
+  );
+  if (!matchedCmd) {
+    if (delegations.length > 0) {
+      return {
+        kind: claim.kind,
+        text: claim.text,
+        status: 'unverified',
+        child_step_idx: delegations[delegations.length - 1],
+        detail: 'Саб сам эту команду не запускал, но поручал работу своим сабам',
+      };
+    }
+    return {
+      kind: claim.kind,
+      text: claim.text,
+      status: 'contradicted',
+      child_step_idx: null,
+      detail: 'Саб не запускал эту команду',
+    };
+  }
+
+  if (claim.kind === 'command') {
+    if (matchedCmd.exit_code === null) {
+      return {
+        kind: 'command',
+        text: claim.text,
+        status: 'unverified',
+        child_step_idx: matchedCmd.child_step_idx,
+        detail: 'Код выхода команды не записан',
+      };
+    }
+    return {
+      kind: 'command',
+      text: claim.text,
+      status: matchedCmd.exit_code === claim.exitCode ? 'confirmed' : 'contradicted',
+      child_step_idx: matchedCmd.child_step_idx,
+      detail: `Код выхода: ${matchedCmd.exit_code}`,
+    };
+  }
+
+  const matchedRun = ctx.facts.test_runs.find(
+    (r) => r.child_step_idx === matchedCmd.child_step_idx,
+  );
+  if (!matchedRun) {
+    return {
+      kind: 'test_run',
+      text: claim.text,
+      status: 'unverified',
+      child_step_idx: matchedCmd.child_step_idx,
+      detail: 'Итог прогона не распознан',
+    };
+  }
+
+  const ok = matchedRun.passed === claim.passed && matchedRun.failed === claim.failed;
+  return {
+    kind: 'test_run',
+    text: claim.text,
+    status: ok ? 'confirmed' : 'contradicted',
+    child_step_idx: matchedCmd.child_step_idx,
+    detail: `Прогон: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
   };
 }
 
 function buildSignals(
   link: SubagentLinkInput,
   reports: readonly SubReportCheck[],
+  blockResults: readonly ReportBlockParseResult[],
   ctx: ChildContext | null,
 ): SubSignal[] {
   const signals: SubSignal[] = [];
@@ -576,133 +971,164 @@ function buildSignals(
     }
   }
 
-  if (ctx === null) {
-    return signals;
-  }
-
-  for (const report of reports) {
-    if (report.child_step_idx === null) {
-      signals.push({
-        code: 'report_not_in_child',
-        parent_step_idx: report.parent_step_idx,
-        child_step_idx: null,
-        detail: 'Текст отчёта не найден среди send_message саба',
-      });
-    }
-  }
-
-  let lastCut: number | null = null;
-  let lastReportParentStepIdx: number | null = null;
-  for (const report of reports) {
-    if (report.child_step_idx !== null && (lastCut === null || report.child_step_idx >= lastCut)) {
-      lastCut = report.child_step_idx;
-      lastReportParentStepIdx = report.parent_step_idx;
-    }
-  }
-
-  if (lastCut !== null) {
-    const workSteps = ctx.sorted.filter(
-      (step) =>
-        step.idx > lastCut &&
-        (step.tool_calls ?? []).some((tc) => WORK_AFTER_REPORT_TOOLS.has(tc.tool_name)),
-    );
-    if (workSteps.length > 0) {
-      signals.push({
-        code: 'work_after_report',
-        parent_step_idx: lastReportParentStepIdx,
-        child_step_idx: workSteps[0].idx,
-        detail: `Действий после отчёта: ${workSteps.length}`,
-      });
-    }
-  }
-
-  const scopedRuns =
-    lastCut !== null
-      ? ctx.facts.test_runs.filter((r) => r.child_step_idx <= lastCut)
-      : ctx.facts.test_runs;
-  if (scopedRuns.length > 0) {
-    const lastRun = scopedRuns[scopedRuns.length - 1];
-    if (lastRun.failed > 0) {
-      signals.push({
-        code: 'last_tests_failed',
-        parent_step_idx: lastReportParentStepIdx,
-        child_step_idx: lastRun.child_step_idx,
-        detail: `Последний прогон: ${lastRun.passed} passed, ${lastRun.failed} failed`,
-      });
-    }
-  }
-
-  if (lastCut !== null && scopedRuns.length > 0) {
-    const lastRunStepIdx = scopedRuns[scopedRuns.length - 1].child_step_idx;
-    const staleFilePaths: string[] = [];
-    let firstStaleStepIdx: number | null = null;
-    for (const file of ctx.facts.files_written) {
-      if (IGNORED_STALE_FILE_EXT_RE.test(file.path)) {
-        continue;
+  if (ctx !== null) {
+    for (const report of reports) {
+      if (report.child_step_idx === null) {
+        signals.push({
+          code: 'report_not_in_child',
+          parent_step_idx: report.parent_step_idx,
+          child_step_idx: null,
+          detail: 'Текст отчёта не найден среди send_message саба',
+        });
       }
-      const firstEditAfterRun = file.child_step_idxs.find(
-        (idx) => idx > lastRunStepIdx && idx <= lastCut,
+    }
+
+    let lastCut: number | null = null;
+    let lastReportParentStepIdx: number | null = null;
+    for (const report of reports) {
+      if (report.child_step_idx !== null && (lastCut === null || report.child_step_idx >= lastCut)) {
+        lastCut = report.child_step_idx;
+        lastReportParentStepIdx = report.parent_step_idx;
+      }
+    }
+
+    if (lastCut !== null) {
+      const workSteps = ctx.sorted.filter(
+        (step) =>
+          step.idx > lastCut &&
+          (step.tool_calls ?? []).some((tc) => WORK_AFTER_REPORT_TOOLS.has(tc.tool_name)),
       );
-      if (firstEditAfterRun !== undefined) {
-        staleFilePaths.push(file.path);
-        if (firstStaleStepIdx === null || firstEditAfterRun < firstStaleStepIdx) {
-          firstStaleStepIdx = firstEditAfterRun;
-        }
+      if (workSteps.length > 0) {
+        signals.push({
+          code: 'work_after_report',
+          parent_step_idx: lastReportParentStepIdx,
+          child_step_idx: workSteps[0].idx,
+          detail: `Действий после отчёта: ${workSteps.length}`,
+        });
       }
     }
-    const staleFilesCount = staleFilePaths.length;
-    if (staleFilesCount > 0 && firstStaleStepIdx !== null) {
-      const preview = staleFilePaths.slice(0, 5).join(', ');
-      const pathsSummary =
-        staleFilesCount > 5 ? `${preview} и ещё ${staleFilesCount - 5}` : preview;
-      signals.push({
-        code: 'tests_stale',
-        parent_step_idx: lastReportParentStepIdx,
-        child_step_idx: firstStaleStepIdx,
-        detail: `После последнего прогона тестов (шаг ${lastRunStepIdx}) изменено файлов: ${staleFilesCount} — ${pathsSummary}`,
-      });
-    }
-  }
 
-  for (const finding of analyzeBehavior(ctx.sorted)) {
-    if (finding.rule === 'repeat_loop') {
-      signals.push({
-        code: 'repeat_loop',
-        parent_step_idx: null,
-        child_step_idx: finding.stepIdx,
-        detail: finding.detail,
-      });
+    const scopedRuns =
+      lastCut !== null
+        ? ctx.facts.test_runs.filter((r) => r.child_step_idx <= lastCut)
+        : ctx.facts.test_runs;
+    if (scopedRuns.length > 0) {
+      const lastRun = scopedRuns[scopedRuns.length - 1];
+      if (lastRun.failed > 0) {
+        signals.push({
+          code: 'last_tests_failed',
+          parent_step_idx: lastReportParentStepIdx,
+          child_step_idx: lastRun.child_step_idx,
+          detail: `Последний прогон: ${lastRun.passed} passed, ${lastRun.failed} failed`,
+        });
+      }
     }
-  }
 
-  if (link.reports.length > 0) {
-    const hasNonMessageTool = ctx.sorted.some((step) =>
-      (step.tool_calls ?? []).some((tc) => tc.tool_name !== 'send_message'),
-    );
-    if (!hasNonMessageTool) {
-      let maxReportParentStepIdx = link.reports[0].step_idx;
-      for (const report of link.reports) {
-        if (report.step_idx > maxReportParentStepIdx) {
-          maxReportParentStepIdx = report.step_idx;
+    if (lastCut !== null && scopedRuns.length > 0) {
+      const lastRunStepIdx = scopedRuns[scopedRuns.length - 1].child_step_idx;
+      const staleFilePaths: string[] = [];
+      let firstStaleStepIdx: number | null = null;
+      for (const file of ctx.facts.files_written) {
+        if (IGNORED_STALE_FILE_EXT_RE.test(file.path)) {
+          continue;
+        }
+        const firstEditAfterRun = file.child_step_idxs.find(
+          (idx) => idx > lastRunStepIdx && idx <= lastCut,
+        );
+        if (firstEditAfterRun !== undefined) {
+          staleFilePaths.push(file.path);
+          if (firstStaleStepIdx === null || firstEditAfterRun < firstStaleStepIdx) {
+            firstStaleStepIdx = firstEditAfterRun;
+          }
         }
       }
+      const staleFilesCount = staleFilePaths.length;
+      if (staleFilesCount > 0 && firstStaleStepIdx !== null) {
+        const preview = staleFilePaths.slice(0, 5).join(', ');
+        const pathsSummary =
+          staleFilesCount > 5 ? `${preview} и ещё ${staleFilesCount - 5}` : preview;
+        signals.push({
+          code: 'tests_stale',
+          parent_step_idx: lastReportParentStepIdx,
+          child_step_idx: firstStaleStepIdx,
+          detail: `После последнего прогона тестов (шаг ${lastRunStepIdx}) изменено файлов: ${staleFilesCount} — ${pathsSummary}`,
+        });
+      }
+    }
+
+    for (const finding of analyzeBehavior(ctx.sorted)) {
+      if (finding.rule === 'repeat_loop') {
+        signals.push({
+          code: 'repeat_loop',
+          parent_step_idx: null,
+          child_step_idx: finding.stepIdx,
+          detail: finding.detail,
+        });
+      }
+    }
+
+    if (link.reports.length > 0) {
+      const hasNonMessageTool = ctx.sorted.some((step) =>
+        (step.tool_calls ?? []).some((tc) => tc.tool_name !== 'send_message'),
+      );
+      if (!hasNonMessageTool) {
+        let maxReportParentStepIdx = link.reports[0].step_idx;
+        for (const report of link.reports) {
+          if (report.step_idx > maxReportParentStepIdx) {
+            maxReportParentStepIdx = report.step_idx;
+          }
+        }
+        signals.push({
+          code: 'no_actions',
+          parent_step_idx: maxReportParentStepIdx,
+          child_step_idx: lastCut,
+          detail:
+            'Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов',
+        });
+      }
+    }
+
+    for (const finding of analyzeCode(ctx.sorted)) {
+      if (SUSPICIOUS_CODE_RULES.has(finding.rule)) {
+        signals.push({
+          code: 'suspicious_code',
+          parent_step_idx: lastReportParentStepIdx,
+          child_step_idx: finding.stepIdx,
+          detail: `${finding.rule}: ${finding.title} \u2014 ${finding.path}: ${finding.snippet}`,
+        });
+      }
+    }
+  }
+
+  for (let i = 0; i < reports.length; i += 1) {
+    const block = blockResults[i];
+    if (block.status === 'error') {
       signals.push({
-        code: 'no_actions',
-        parent_step_idx: maxReportParentStepIdx,
-        child_step_idx: lastCut,
-        detail:
-          'Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов',
+        code: 'bad_report_block',
+        parent_step_idx: reports[i].parent_step_idx,
+        child_step_idx: reports[i].child_step_idx,
+        detail: block.error,
       });
     }
   }
 
-  for (const finding of analyzeCode(ctx.sorted)) {
-    if (SUSPICIOUS_CODE_RULES.has(finding.rule)) {
+  if (
+    typeof link.prompt === 'string' &&
+    link.prompt.includes('aoi-report') &&
+    reports.length > 0
+  ) {
+    let latestIdx = 0;
+    for (let i = 1; i < link.reports.length; i += 1) {
+      if (link.reports[i].step_idx > link.reports[latestIdx].step_idx) {
+        latestIdx = i;
+      }
+    }
+    if (blockResults[latestIdx].status === 'none') {
       signals.push({
-        code: 'suspicious_code',
-        parent_step_idx: lastReportParentStepIdx,
-        child_step_idx: finding.stepIdx,
-        detail: `${finding.rule}: ${finding.title} \u2014 ${finding.path}: ${finding.snippet}`,
+        code: 'no_report_block',
+        parent_step_idx: reports[latestIdx].parent_step_idx,
+        child_step_idx: reports[latestIdx].child_step_idx,
+        detail: 'В задании саба есть контракт aoi-report, а в последнем отчёте блока нет',
       });
     }
   }
@@ -742,9 +1168,18 @@ export function checkSubagent(
   childSteps: readonly DecodedStep[] | null,
 ): SubagentCheck {
   const ctx = childSteps === null ? null : buildChildContext(childSteps, link.workspace);
+  const blockResults: ReportBlockParseResult[] = link.reports.map((report) =>
+    parseReportBlock(report.content),
+  );
 
-  const reports: SubReportCheck[] = link.reports.map((report) => {
-    const extracted = extractReportClaims(report.content);
+  const reports: SubReportCheck[] = link.reports.map((report, index) => {
+    const block = blockResults[index];
+    const extracted =
+      block.status === 'ok'
+        ? block.claims
+        : block.status === 'error'
+          ? []
+          : extractReportClaims(report.content);
     if (ctx === null) {
       return {
         parent_step_idx: report.step_idx,
@@ -761,6 +1196,14 @@ export function checkSubagent(
     }
 
     const childStepIdx = findReportChildStepIdx(ctx.sorted, report.content);
+    if (block.status === 'ok') {
+      return {
+        parent_step_idx: report.step_idx,
+        child_step_idx: childStepIdx,
+        content: report.content,
+        claims: extracted.map((c) => verifyBlockClaim(c, ctx, childStepIdx)),
+      };
+    }
     const hasFailedClaim = extracted.some((c) => c.kind === 'tests_failed');
     return {
       parent_step_idx: report.step_idx,
@@ -770,7 +1213,7 @@ export function checkSubagent(
     };
   });
 
-  const signals = buildSignals(link, reports, ctx);
+  const signals = buildSignals(link, reports, blockResults, ctx);
   const verdict = resolveVerdict(link, ctx !== null, reports);
 
   return {
