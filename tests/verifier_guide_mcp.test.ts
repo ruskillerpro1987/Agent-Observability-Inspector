@@ -36,6 +36,7 @@ describe('docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 Т
       '`report_parent_step_idx`',
       'AOI_DUMP_BIN',
       'not_accepted',
+      'ранний запуск',
     ]) {
       expect(GUIDE, token).toContain(token);
     }
