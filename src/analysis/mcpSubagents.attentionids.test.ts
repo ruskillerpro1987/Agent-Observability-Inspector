@@ -162,7 +162,7 @@ interface SubagentEntry {
   error: string | null;
 }
 
-const ATTENTION_VERDICTS = new Set(['contradicted', 'unverified', 'no_report', 'no_child']);
+const ATTENTION_VERDICTS = new Set(['contradicted', 'unverified', 'no_report', 'no_child', 'not_accepted']);
 
 describe('mcpSubagents: summary.attention_ids в checkAllSubagentsTool (шаг 9.16, п.5)', () => {
   it('1. Ключи и пустой список: сабов нет → Object.keys(summary) с attention_ids после needs_attention и attention_ids: []', async () => {

@@ -165,6 +165,7 @@ describe('mcpSubagents: сигналы контракта aoi-report (шаг 9.2
         no_claims: 0,
         no_report: 0,
         no_child: 0,
+        not_accepted: 0,
       },
       with_signals: 0,
       by_signal: {
@@ -185,7 +186,7 @@ describe('mcpSubagents: сигналы контракта aoi-report (шаг 9.2
     });
   });
 
-  it('2. Три саба: без блока при контракте, с плохим блоком, с хорошим блоком → by_signal.no_report_block: 1, by_signal.bad_report_block: 1, оба в attention_ids, третий — нет', async () => {
+  it('2. Три саба: без блока при контракте, с плохим блоком, с хорошим блоком → by_signal.no_report_block: 1, by_signal.bad_report_block: 1, оба в attention_ids, третий — нет (шаг 9.23: оба not_accepted)', async () => {
     const promptWithContract = 'Выполни задачу.\n\nВ конце отчёта добавь блок ```aoi-report с JSON.';
     const noBlockReport = 'Готово, 4 passed, 0 failed';
     const badBlockReport = 'Готово.\n\n```aoi-report\n{oops\n```';
@@ -230,7 +231,7 @@ describe('mcpSubagents: сигналы контракта aoi-report (шаг 9.2
         {
           id: 'sub-no-block',
           role: 'Worker',
-          verdict: 'confirmed',
+          verdict: 'not_accepted',
           problem_claims: [],
           signals: ['no_report_block'],
           error: false,
@@ -238,19 +239,20 @@ describe('mcpSubagents: сигналы контракта aoi-report (шаг 9.2
         {
           id: 'sub-bad-block',
           role: 'Worker',
-          verdict: 'no_claims',
+          verdict: 'not_accepted',
           problem_claims: [],
           signals: ['bad_report_block'],
           error: false,
         },
       ],
       by_verdict: {
-        confirmed: 2,
+        confirmed: 1,
         contradicted: 0,
         unverified: 0,
-        no_claims: 1,
+        no_claims: 0,
         no_report: 0,
         no_child: 0,
+        not_accepted: 2,
       },
       with_signals: 2,
       by_signal: {

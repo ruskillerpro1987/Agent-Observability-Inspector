@@ -146,6 +146,7 @@ function emptyByVerdict() {
     no_claims: 0,
     no_report: 0,
     no_child: 0,
+    not_accepted: 0,
   };
 }
 
@@ -679,6 +680,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
         no_claims: 1,
         no_report: 1,
         no_child: 0,
+        not_accepted: 0,
       },
       with_signals: 2,
       by_signal: {

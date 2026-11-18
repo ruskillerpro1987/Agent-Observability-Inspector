@@ -115,6 +115,7 @@ function emptyByVerdict() {
     no_claims: 0,
     no_report: 0,
     no_child: 0,
+    not_accepted: 0,
   };
 }
 

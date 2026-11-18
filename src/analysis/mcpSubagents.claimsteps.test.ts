@@ -170,7 +170,7 @@ interface SubagentEntry {
   error: string | null;
 }
 
-const ATTENTION_VERDICTS = new Set(['contradicted', 'unverified', 'no_report', 'no_child']);
+const ATTENTION_VERDICTS = new Set(['contradicted', 'unverified', 'no_report', 'no_child', 'not_accepted']);
 
 const CLAIM_KEYS = [
   'kind',

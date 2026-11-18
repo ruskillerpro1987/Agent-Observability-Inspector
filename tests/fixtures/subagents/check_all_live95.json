@@ -2007,7 +2007,8 @@
     "unverified": 0,
     "no_claims": 1,
     "no_report": 0,
-    "no_child": 0
+    "no_child": 0,
+    "not_accepted": 0
    },
    "with_signals": 2,
    "by_signal": {

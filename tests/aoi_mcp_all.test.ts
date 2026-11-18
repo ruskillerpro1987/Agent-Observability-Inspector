@@ -138,6 +138,7 @@ describe('сквозной запуск check_all_subagents через scripts/a
             no_claims: 0,
             no_report: 0,
             no_child: 0,
+            not_accepted: 0,
           },
           with_signals: 0,
           by_signal: {

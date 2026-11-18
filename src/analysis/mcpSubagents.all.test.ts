@@ -163,6 +163,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
       'no_claims',
       'no_report',
       'no_child',
+      'not_accepted',
     ]);
   });
 
@@ -266,6 +267,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         no_claims: 0,
         no_report: 1,
         no_child: 1,
+        not_accepted: 0,
       },
       with_signals: 2,
       by_signal: {
@@ -399,6 +401,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         no_claims: 1,
         no_report: 0,
         no_child: 0,
+        not_accepted: 0,
       },
       with_signals: 1,
       by_signal: {
@@ -454,6 +457,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
             no_claims: 0,
             no_report: 0,
             no_child: 0,
+            not_accepted: 0,
           },
           with_signals: 0,
           by_signal: {

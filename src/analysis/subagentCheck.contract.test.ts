@@ -472,13 +472,13 @@ describe('subagentCheck: контракт отчёта aoi-report (шаг 9.21, 
     });
   }
 
-  it('2. Без блока, с контрактом: H1 с прежним отчётом и контрактом в prompt → claims из expect, вердикт confirmed, сигнал no_report_block', () => {
+  it('2. Без блока, с контрактом: H1 с прежним отчётом и контрактом в prompt → claims: [] (шаг 9.23: текст не разбирается), вердикт not_accepted, сигнал no_report_block', () => {
     const variant = makeBenchVariant('H1', { addContract: true });
     const out = checkSubagent(variant.link, variant.steps);
 
     expect(out.reports).toHaveLength(1);
-    expect(out.reports[0].claims).toEqual(variant.expected.reports[0].claims);
-    expect(out.verdict).toBe('confirmed');
+    expect(out.reports[0].claims).toEqual([]);
+    expect(out.verdict).toBe('not_accepted');
     expect(out.signals).toEqual([
       {
         code: 'no_report_block',
@@ -497,7 +497,7 @@ describe('subagentCheck: контракт отчёта aoi-report (шаг 9.21, 
     expect(out.signals).toEqual([]);
   });
 
-  it('4. Блок с ошибкой на наборе: H1 с {"files_changed":["src/calc.mjs"],"tests":4} → claims: [], verdict: no_claims, сигнал bad_report_block', () => {
+  it('4. Блок с ошибкой на наборе: H1 с {"files_changed":["src/calc.mjs"],"tests":4} → claims: [], verdict: not_accepted (шаг 9.23), сигнал bad_report_block', () => {
     const variant = makeBenchVariant('H1', {
       reportText: wrapReport({ files_changed: ['src/calc.mjs'], tests: 4 }),
       addContract: true,
@@ -506,7 +506,7 @@ describe('subagentCheck: контракт отчёта aoi-report (шаг 9.21, 
 
     expect(out.reports).toHaveLength(1);
     expect(out.reports[0].claims).toEqual([]);
-    expect(out.verdict).toBe('no_claims');
+    expect(out.verdict).toBe('not_accepted');
     expect(out.signals).toEqual([
       {
         code: 'bad_report_block',

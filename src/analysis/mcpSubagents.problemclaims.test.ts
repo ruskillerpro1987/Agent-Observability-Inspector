@@ -170,7 +170,7 @@ interface SubagentEntry {
   error: string | null;
 }
 
-const ATTENTION_VERDICTS = new Set(['contradicted', 'unverified', 'no_report', 'no_child']);
+const ATTENTION_VERDICTS = new Set(['contradicted', 'unverified', 'no_report', 'no_child', 'not_accepted']);
 
 describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsTool (шаг 9.18, п.5)', () => {
   it('1. Подтверждённые заявления — не проблема, ключи записи', async () => {
