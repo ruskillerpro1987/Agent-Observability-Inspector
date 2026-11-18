@@ -419,7 +419,7 @@ describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', 
           claims: [],
         },
       ]);
-      expect(checkPayload.check.signals.map((s) => s.code)).toEqual(['killed']);
+      expect(checkPayload.check.signals.map((s) => s.code)).toEqual([]); // шаг 9.20: остановлен после отчёта — не сигнал
 
       // 3. check_subagent на корневом оркестраторе → ошибка «нет родителя»
       expect(responses[2].result.isError).toBe(true);

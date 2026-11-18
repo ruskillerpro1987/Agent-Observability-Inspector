@@ -129,6 +129,7 @@ function emptyBySignal() {
     tests_stale: 0,
     repeat_loop: 0,
     no_actions: 0,
+    suspicious_code: 0,
   };
 }
 

@@ -2364,12 +2364,6 @@
     ],
     "signals": [
      {
-      "code": "killed",
-      "parent_step_idx": 94,
-      "child_step_idx": null,
-      "detail": "Оркестратор остановил саба"
-     },
-     {
       "code": "last_tests_failed",
       "parent_step_idx": 91,
       "child_step_idx": 88,

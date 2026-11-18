@@ -267,14 +267,14 @@ describe('subagentCheck: facts.commands и parent_step_idx сигналов (ш�
       ...runCmd(11, 12, 't1', 'npm test', 'Tests  3 failed | 1 passed (4)', 1),
     ];
     const link = makeLink([{ step_idx: 77, content: 'отсутствующий отчёт' }], {
-      kill_step_idx: 88,
+      kill_step_idx: 70,
     });
 
     const out = checkSubagent(link, childSteps);
     expect(out.signals).toEqual([
       {
         code: 'killed',
-        parent_step_idx: 88,
+        parent_step_idx: 70,
         child_step_idx: null,
         detail: 'Оркестратор остановил саба',
       },

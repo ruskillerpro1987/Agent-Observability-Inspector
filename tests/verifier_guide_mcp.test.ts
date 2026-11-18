@@ -24,6 +24,7 @@ describe('docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 Т
       'with_signals',
       'needs_attention',
       'no_actions',
+      'suspicious_code',
       'files_read',
       'reports[].content',
       'attention_ids',

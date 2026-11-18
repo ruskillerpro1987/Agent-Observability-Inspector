@@ -183,6 +183,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });
@@ -260,6 +261,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
         tests_stale: 2,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });
@@ -312,6 +314,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });
@@ -381,6 +384,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 1,
     });
@@ -448,6 +452,7 @@ describe('mcpSubagents: summary.with_signals в checkAllSubagentsTool (шаг 9.
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });

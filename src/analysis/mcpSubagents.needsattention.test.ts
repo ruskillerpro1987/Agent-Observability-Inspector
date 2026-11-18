@@ -160,6 +160,7 @@ function emptyBySignal() {
     tests_stale: 0,
     repeat_loop: 0,
     no_actions: 0,
+    suspicious_code: 0,
   };
 }
 
@@ -688,6 +689,7 @@ describe('mcpSubagents: summary.needs_attention в checkAllSubagentsTool (шаг
         tests_stale: 1,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 1,
     });

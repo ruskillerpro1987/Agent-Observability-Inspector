@@ -228,15 +228,15 @@ describe('subagentCheck: сигнал no_actions (шаг 9.13, п.6)', () => {
     ]);
   });
 
-  it('11. Порядок с другими сигналами: kill_step_idx: 25 и только send_message → ровно [killed, no_actions]', () => {
+  it('11. Порядок с другими сигналами: kill_step_idx: 15 (до отчёта, шаг 9.20) и только send_message → ровно [killed, no_actions]', () => {
     const out = checkSubagent(
-      makeLink([{ step_idx: 20, content: 'готово' }], { kill_step_idx: 25 }),
+      makeLink([{ step_idx: 20, content: 'готово' }], { kill_step_idx: 15 }),
       [sendMsg(1, 's1', 'готово')],
     );
     expect(out.signals).toEqual([
       {
         code: 'killed',
-        parent_step_idx: 25,
+        parent_step_idx: 15,
         child_step_idx: null,
         detail: 'Оркестратор остановил саба',
       },

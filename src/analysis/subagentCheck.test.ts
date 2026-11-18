@@ -972,7 +972,7 @@ describe('subagentCheck: сигналы', () => {
       runCmd(1 + i * 2, 2 + i * 2, `r${i}`, 'git status --short', 'M a.ts'),
     ).flat();
     const withBase = checkSubagent(
-      makeLink(['отчёт 1', 'отчёт 2'], { kill_step_idx: 200 }),
+      makeLink(['отчёт 1', 'отчёт 2'], { kill_step_idx: 50 }),
       [
         ...repeatedCalls,
         ...runCmd(11, 12, 't1', 'npm test', 'Tests  1 failed | 4 passed (5)', 1),
@@ -983,7 +983,7 @@ describe('subagentCheck: сигналы', () => {
     expect(withBase.signals).toEqual([
       {
         code: 'killed',
-        parent_step_idx: 200,
+        parent_step_idx: 50,
         child_step_idx: null,
         detail: 'Оркестратор остановил саба',
       },

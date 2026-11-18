@@ -278,6 +278,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });
@@ -408,6 +409,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 1,
+        suspicious_code: 0,
       },
       errors: 3,
     });
@@ -460,6 +462,7 @@ describe('checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7)', () => {
             tests_stale: 0,
             repeat_loop: 0,
             no_actions: 0,
+            suspicious_code: 0,
           },
           errors: 0,
         },

@@ -153,6 +153,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
       'tests_stale',
       'repeat_loop',
       'no_actions',
+      'suspicious_code',
     ]);
     expect(summary).toEqual({
       total: 0,
@@ -178,6 +179,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });
@@ -261,6 +263,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         tests_stale: 1,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });
@@ -389,6 +392,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         tests_stale: 0,
         repeat_loop: 1,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 0,
     });
@@ -457,7 +461,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         }),
         makeRawLink('sub-2', {
           reports: [{ step_idx: 20, content: '3 passed' }],
-          kill_step_idx: 25,
+          kill_step_idx: 15, // шаг 9.20: остановка до отчёта — сигнал killed
         }),
         makeRawLink('sub-3', {
           reports: [{ step_idx: 30, content: 'готово' }],
@@ -488,6 +492,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
       tests_stale: 1,
       repeat_loop: 1,
       no_actions: 0,
+      suspicious_code: 0,
     };
     expect(summary).toEqual({
       total: 3,
@@ -608,6 +613,7 @@ describe('mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10,
         tests_stale: 0,
         repeat_loop: 0,
         no_actions: 0,
+        suspicious_code: 0,
       },
       errors: 1,
     });
