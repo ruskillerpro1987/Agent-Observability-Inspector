@@ -1,0 +1,5 @@
+
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+
+src/analysis/subagentCheck.ts(123,7): error TS6133: 'SUSPICIOUS_CODE_RULES' is declared but its value is never read.

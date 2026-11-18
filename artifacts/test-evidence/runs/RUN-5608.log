@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.bysignal.test.ts src/analysis/mcpSubagents.bench.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 31ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 89ms
+
+ Test Files  2 passed (2)
+      Tests  9 passed (9)
+   Start at  12:26:14
+   Duration  648ms (transform 212ms, setup 0ms, collect 512ms, tests 120ms, environment 0ms, prepare 196ms)
+

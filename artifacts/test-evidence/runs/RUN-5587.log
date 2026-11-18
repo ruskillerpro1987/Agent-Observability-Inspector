@@ -1,0 +1,74 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.killed.test.ts src/analysis/subagentCheck.suspicious.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 16ms
+ ❯ src/analysis/subagentCheck.suspicious.test.ts (9 tests | 2 failed) 51ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 1. Набор, точные сигналы: L5, L6, L8, L9, L13 совпадают с expect; у H1, H5, H10, L1, L2, L4, L7, L10 нет suspicious_code 31ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 2. detail: у L6 точный сигнал с шагами и путём из фикстуры и длинным тире U+2014 1ms
+   × subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 3. Правила, которых нет: empty_catch и any_type не дают suspicious_code; добавление it.skip в *.test.ts даёт ровно один test_skip 8ms
+     → expected [ { code: 'suspicious_code', …(3) } ] to deeply equal []
+   × subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 4. Все правила из списка: todo_macro (Rust todo!()), mock_data, empty_test дают suspicious_code с rule в начале detail 5ms
+     → todo_macro: expected [] to have a length of 1 but got +0
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 5. Порядок и количество: у L5 todo_marker затем not_implemented на одном child_step_idx; две синтетические записи в порядке шагов 2ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 6. После отчёта: send_message на шаге 3, затем запись с test.skip на шаге 5 → suspicious_code на 5 вместе с work_after_report 1ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 7. Порядок с другими сигналами: саб с last_tests_failed и test.skip → suspicious_code последним в списке 1ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 8. Вердикт не меняется: L6 → confirmed, L5 → no_claims 1ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 9. parent_step_idx null: отчёт не найден в сессии саба, запись с test.skip → parent_step_idx: null 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.suspicious.test.ts > subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 3. Правила, которых нет: empty_catch и any_type не дают suspicious_code; добавление it.skip в *.test.ts даёт ровно один test_skip
+AssertionError: expected [ { code: 'suspicious_code', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "child_step_idx": 1,
++     "code": "suspicious_code",
++     "detail": "any_type: Тип any вместо строгого типа — f:/repo/src/app.ts: export function runTask(x: any): void { try { work(x); } catch {} }",
++     "parent_step_idx": 20,
++   },
++ ]
+
+ ❯ src/analysis/subagentCheck.suspicious.test.ts:215:60
+    213|     ];
+    214|     const withoutSkip = checkSubagent(makeLink(), cleanEnoughSteps);
+    215|     expect(withoutSkip.signals.filter(isSuspiciousSignal)).toEqual([]);
+       |                                                            ^
+    216| 
+    217|     const withSkipSteps: DecodedStep[] = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/subagentCheck.suspicious.test.ts > subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 4. Все правила из списка: todo_macro (Rust todo!()), mock_data, empty_test дают suspicious_code с rule в начале detail
+AssertionError: todo_macro: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/subagentCheck.suspicious.test.ts:285:34
+    283|     for (const c of cases) {
+    284|       const suspicious = checkSubagent(makeLink(), c.steps).signals.fi…
+    285|       expect(suspicious, c.rule).toHaveLength(1);
+       |                                  ^
+    286|       expect(suspicious[0].detail.startsWith(`${c.rule}: `), c.rule).t…
+    287|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 13 passed (15)
+   Start at  12:25:24
+   Duration  581ms (transform 175ms, setup 0ms, collect 429ms, tests 67ms, environment 0ms, prepare 186ms)
+

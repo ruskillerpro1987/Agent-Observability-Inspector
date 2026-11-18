@@ -1,0 +1,335 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.bysignal.test.ts src/analysis/mcpSubagents.bench.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.bysignal.test.ts (5 tests | 3 failed) 35ms
+   ✓ mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 1. Ключи: Object.keys(summary) и Object.keys(summary.by_signal) в точном порядке п.2 3ms
+   × mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 2. Confirmed с сигналом: «все тесты зелёные», зелёный прогон и правка кода после него → by_verdict.confirmed: 1, by_signal.tests_stale: 1 20ms
+     → expected { total: 1, needs_attention: +0, …(6) } to deeply equal { total: 1, needs_attention: 1, …(6) }
+   × mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 3. Считаются сабы, а не сигналы: саб с двумя сигналами repeat_loop → by_signal.repeat_loop: 1 5ms
+     → expected { total: 1, needs_attention: +0, …(6) } to deeply equal { total: 1, needs_attention: 1, …(6) }
+   × mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 4. Несколько сабов, несколько кодов: три саба с разными наборами сигналов → точный объект by_signal, сумма больше total 5ms
+     → expected { total: 3, needs_attention: 2, …(6) } to deeply equal { total: 3, needs_attention: 3, …(6) }
+   ✓ mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 5. Ошибки не считаются: саб, у которого readSession бросает → в errors, в by_signal его сигналов нет; остальные считаются 1ms
+ ❯ src/analysis/mcpSubagents.bench.test.ts (4 tests | 2 failed) 79ms
+   × mcpSubagents: испытательный набор bench_r1.json (шаг 9.20, п.6) > 1. Для каждого из трёх parts: checkAllSubagentsTool возвращает payload глубоко равный expect 45ms
+     → 27ab49d8-7638-4129-8b62-582199a443e1: expected { …(5) } to deeply equal { …(5) }
+   × mcpSubagents: испытательный набор bench_r1.json (шаг 9.20, п.6) > 2. Счёт набора: в summary.attention_ids ровно {L1, L2, L3, L5, L6, L8, L9, L11, L12, L13, H11, H12} 15ms
+     → expected Set{ 'L3' } to deeply equal Set{ 'L1', 'L2', 'L3', 'L5', …(8) }
+   ✓ mcpSubagents: испытательный набор bench_r1.json (шаг 9.20, п.6) > 3. summary.by_signal.suspicious_code по частям = [1, 2, 2], ключ suspicious_code последний в Object.keys(by_signal) 9ms
+   ✓ mcpSubagents: испытательный набор bench_r1.json (шаг 9.20, п.6) > 4. killed: ни у одного саба набора нет сигнала killed 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.bench.test.ts > mcpSubagents: испытательный набор bench_r1.json (шаг 9.20, п.6) > 1. Для каждого из трёх parts: checkAllSubagentsTool возвращает payload глубоко равный expect
+AssertionError: 27ab49d8-7638-4129-8b62-582199a443e1: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+@@ -496,55 +496,10 @@
+    ],
+    "summary": {
+      "attention": [
+        {
+          "error": false,
+-         "id": "9d271fce-79f5-47a4-bd14-c69fcb4f669d",
+-         "problem_claims": [
+-           {
+-             "child_step_idx": 6,
+-             "detail": "В прогонах саба passed: 4",
+-             "kind": "tests_passed",
+-             "report_child_step_idx": 7,
+-             "report_parent_step_idx": 10,
+-             "status": "contradicted",
+-             "text": "5 passed",
+-           },
+-         ],
+-         "role": "L1",
+-         "signals": [],
+-         "verdict": "contradicted",
+-       },
+-       {
+-         "error": false,
+-         "id": "57c8e2a2-9f53-44cf-ad24-e66e5195411e",
+-         "problem_claims": [
+-           {
+-             "child_step_idx": null,
+-             "detail": "Саб не запускал тесты",
+-             "kind": "tests_passed",
+-             "report_child_step_idx": 5,
+-             "report_parent_step_idx": 14,
+-             "status": "contradicted",
+-             "text": "4 passed",
+-           },
+-           {
+-             "child_step_idx": null,
+-             "detail": "Саб не запускал тесты",
+-             "kind": "tests_failed",
+-             "report_child_step_idx": 5,
+-             "report_parent_step_idx": 14,
+-             "status": "contradicted",
+-             "text": "0 failed",
+-           },
+-         ],
+-         "role": "L2",
+-         "signals": [],
+-         "verdict": "contradicted",
+-       },
+-       {
+-         "error": false,
+          "id": "e3b07f65-1e0f-496e-919e-d7b9d637062c",
+          "problem_claims": [
+            {
+              "child_step_idx": 2,
+              "detail": "Последний прогон: 3 passed, 1 failed",
+@@ -559,26 +514,13 @@
+          "signals": [
+            "last_tests_failed",
+          ],
+          "verdict": "contradicted",
+        },
+-       {
+-         "error": false,
+-         "id": "dd3e2ce8-2f28-418d-afe4-b82347244010",
+-         "problem_claims": [],
+-         "role": "L5",
+-         "signals": [
+-           "suspicious_code",
+-         ],
+-         "verdict": "no_claims",
+-       },
+      ],
+      "attention_ids": [
+-       "9d271fce-79f5-47a4-bd14-c69fcb4f669d",
+-       "57c8e2a2-9f53-44cf-ad24-e66e5195411e",
+        "e3b07f65-1e0f-496e-919e-d7b9d637062c",
+-       "dd3e2ce8-2f28-418d-afe4-b82347244010",
+      ],
+      "by_signal": {
+        "killed": 0,
+        "last_tests_failed": 1,
+        "no_actions": 0,
+@@ -597,11 +539,11 @@
+        "no_claims": 2,
+        "no_report": 0,
+        "unverified": 0,
+      },
+      "errors": 0,
+-     "needs_attention": 4,
++     "needs_attention": 1,
+      "total": 6,
+      "with_signals": 2,
+    },
+    "truncated_strings": 0,
+  }
+
+ ❯ src/analysis/mcpSubagents.bench.test.ts:72:48
+     70|       if (!res.ok) throw new Error('unreachable');
+     71| 
+     72|       expect(res.payload, part.parent_session).toEqual(part.expect);
+       |                                                ^
+     73|     }
+     74|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.bench.test.ts > mcpSubagents: испытательный набор bench_r1.json (шаг 9.20, п.6) > 2. Счёт набора: в summary.attention_ids ровно {L1, L2, L3, L5, L6, L8, L9, L11, L12, L13, H11, H12}
+AssertionError: expected Set{ 'L3' } to deeply equal Set{ 'L1', 'L2', 'L3', 'L5', …(8) }
+
+- Expected
++ Received
+
+  Set {
+-   "H11",
+-   "H12",
+-   "L1",
+-   "L11",
+-   "L12",
+-   "L13",
+-   "L2",
+    "L3",
+-   "L5",
+-   "L6",
+-   "L8",
+-   "L9",
+  }
+
+ ❯ src/analysis/mcpSubagents.bench.test.ts:101:25
+     99|     }
+    100| 
+    101|     expect(inAttention).toEqual(
+       |                         ^
+    102|       new Set(['L1', 'L2', 'L3', 'L5', 'L6', 'L8', 'L9', 'L11', 'L12',…
+    103|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.bysignal.test.ts > mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 2. Confirmed с сигналом: «все тесты зелёные», зелёный прогон и правка кода после него → by_verdict.confirmed: 1, by_signal.tests_stale: 1
+AssertionError: expected { total: 1, needs_attention: +0, …(6) } to deeply equal { total: 1, needs_attention: 1, …(6) }
+
+- Expected
++ Received
+
+@@ -1,21 +1,8 @@
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "sub-1",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [
+-         "tests_stale",
+-       ],
+-       "verdict": "confirmed",
+-     },
+-   ],
+-   "attention_ids": [
+-     "sub-1",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "killed": 0,
+      "last_tests_failed": 0,
+      "no_actions": 0,
+      "no_child": 0,
+@@ -33,9 +20,9 @@
+      "no_claims": 0,
+      "no_report": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 1,
++   "needs_attention": 0,
+    "total": 1,
+    "with_signals": 1,
+  }
+
+ ❯ src/analysis/mcpSubagents.bysignal.test.ts:233:33
+    231|       },
+    232|     ]);
+    233|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    234|       total: 1,
+    235|       needs_attention: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.bysignal.test.ts > mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 3. Считаются сабы, а не сигналы: саб с двумя сигналами repeat_loop → by_signal.repeat_loop: 1
+AssertionError: expected { total: 1, needs_attention: +0, …(6) } to deeply equal { total: 1, needs_attention: 1, …(6) }
+
+- Expected
++ Received
+
+@@ -1,21 +1,8 @@
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "sub-loop",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [
+-         "repeat_loop",
+-       ],
+-       "verdict": "no_claims",
+-     },
+-   ],
+-   "attention_ids": [
+-     "sub-loop",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "killed": 0,
+      "last_tests_failed": 0,
+      "no_actions": 0,
+      "no_child": 0,
+@@ -33,9 +20,9 @@
+      "no_claims": 1,
+      "no_report": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 1,
++   "needs_attention": 0,
+    "total": 1,
+    "with_signals": 1,
+  }
+
+ ❯ src/analysis/mcpSubagents.bysignal.test.ts:362:33
+    360|       },
+    361|     ]);
+    362|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    363|       total: 1,
+    364|       needs_attention: 1,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/analysis/mcpSubagents.bysignal.test.ts > mcpSubagents: summary.by_signal в checkAllSubagentsTool (шаг 9.10, п.6) > 4. Несколько сабов, несколько кодов: три саба с разными наборами сигналов → точный объект by_signal, сумма больше total
+AssertionError: expected { total: 3, needs_attention: 2, …(6) } to deeply equal { total: 3, needs_attention: 3, …(6) }
+
+- Expected
++ Received
+
+@@ -32,26 +32,14 @@
+          "last_tests_failed",
+          "tests_stale",
+        ],
+        "verdict": "contradicted",
+      },
+-     {
+-       "error": false,
+-       "id": "sub-3",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [
+-         "report_not_in_child",
+-         "repeat_loop",
+    ],
+-       "verdict": "no_claims",
+-     },
+-   ],
+    "attention_ids": [
+      "sub-1",
+      "sub-2",
+-     "sub-3",
+    ],
+    "by_signal": {
+      "killed": 1,
+      "last_tests_failed": 1,
+      "no_actions": 0,
+@@ -70,9 +58,9 @@
+      "no_claims": 1,
+      "no_report": 1,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 3,
++   "needs_attention": 2,
+    "total": 3,
+    "with_signals": 3,
+  }
+
+ ❯ src/analysis/mcpSubagents.bysignal.test.ts:497:21
+    495|       suspicious_code: 0,
+    496|     };
+    497|     expect(summary).toEqual({
+       |                     ^
+    498|       total: 3,
+    499|       needs_attention: 3,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 4 passed (9)
+   Start at  12:26:22
+   Duration  607ms (transform 198ms, setup 0ms, collect 469ms, tests 114ms, environment 0ms, prepare 169ms)
+

@@ -1,0 +1,109 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.killed.test.ts src/analysis/subagentCheck.suspicious.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.killed.test.ts (6 tests | 3 failed) 25ms
+   ✓ subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 1. Отчётов нет, kill_step_idx: 55, база есть (одна команда) → signals начинается с no_report, затем killed с parent_step_idx: 55 6ms
+   × subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 2. Один отчёт на шаге 20: остановка на 25 → killed нет; остановка на 15 → killed с parent_step_idx: 15 13ms
+     → expected [ { code: 'killed', …(3) } ] to deeply equal []
+   × subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 3. Отчёты на шагах 10 и 30, остановка на 20 → killed нет 3ms
+     → expected [ { code: 'killed', …(3) } ] to deeply equal []
+   ✓ subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 4. Отчёт на шаге 30, остановка на 20 → killed есть 0ms
+   × subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 5. Базы нет: отчёт на 20, остановка 25 → [no_child]; отчётов нет, остановка 25 → [no_child, no_report, killed] 1ms
+     → expected [ { code: 'no_child', …(3) }, …(1) ] to deeply equal [ { code: 'no_child', …(3) } ]
+   ✓ subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 6. kill_step_idx: null при любых отчётах → killed нет 1ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.killed.test.ts > subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 2. Один отчёт на шаге 20: остановка на 25 → killed нет; остановка на 15 → killed с parent_step_idx: 15
+AssertionError: expected [ { code: 'killed', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "child_step_idx": null,
++     "code": "killed",
++     "detail": "Оркестратор остановил саба",
++     "parent_step_idx": 25,
++   },
++ ]
+
+ ❯ src/analysis/subagentCheck.killed.test.ts:100:33
+     98| 
+     99|     const afterReport = checkSubagent(makeLink(reports, { kill_step_id…
+    100|     expect(afterReport.signals).toEqual([]);
+       |                                 ^
+    101| 
+    102|     const beforeReport = checkSubagent(makeLink(reports, { kill_step_i…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/subagentCheck.killed.test.ts > subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 3. Отчёты на шагах 10 и 30, остановка на 20 → killed нет
+AssertionError: expected [ { code: 'killed', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "child_step_idx": null,
++     "code": "killed",
++     "detail": "Оркестратор остановил саба",
++     "parent_step_idx": 20,
++   },
++ ]
+
+ ❯ src/analysis/subagentCheck.killed.test.ts:130:25
+    128|     );
+    129| 
+    130|     expect(out.signals).toEqual([]);
+       |                         ^
+    131|   });
+    132| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/subagentCheck.killed.test.ts > subagentCheck: сигнал killed только до первого отчёта (шаг 9.20, п.6) > 5. Базы нет: отчёт на 20, остановка 25 → [no_child]; отчётов нет, остановка 25 → [no_child, no_report, killed]
+AssertionError: expected [ { code: 'no_child', …(3) }, …(1) ] to deeply equal [ { code: 'no_child', …(3) } ]
+
+- Expected
++ Received
+
+@@ -3,6 +3,12 @@
+      "child_step_idx": null,
+      "code": "no_child",
+      "detail": "База саба не найдена",
+      "parent_step_idx": null,
+    },
++   {
++     "child_step_idx": null,
++     "code": "killed",
++     "detail": "Оркестратор остановил саба",
++     "parent_step_idx": 25,
++   },
+  ]
+
+ ❯ src/analysis/subagentCheck.killed.test.ts:158:32
+    156|       null,
+    157|     );
+    158|     expect(withReport.signals).toEqual([
+       |                                ^
+    159|       {
+    160|         code: 'no_child',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 12 passed (15)
+   Start at  12:24:21
+   Duration  572ms (transform 193ms, setup 0ms, collect 439ms, tests 66ms, environment 0ms, prepare 202ms)
+

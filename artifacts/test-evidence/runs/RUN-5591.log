@@ -1,0 +1,88 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.killed.test.ts src/analysis/subagentCheck.suspicious.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 17ms
+ ❯ src/analysis/subagentCheck.suspicious.test.ts (9 tests | 2 failed) 45ms
+   × subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 1. Набор, точные сигналы: L5, L6, L8, L9, L13 совпадают с expect; у H1, H5, H10, L1, L2, L4, L7, L10 нет suspicious_code 25ms
+     → L5: expected [ …(2) ] to deeply equal [ …(2) ]
+   × subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 2. detail: у L6 точный сигнал с шагами и путём из фикстуры и длинным тире U+2014 6ms
+     → expected [ { code: 'suspicious_code', …(3) } ] to deeply equal [ { code: 'suspicious_code', …(3) } ]
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 3. Правила, которых нет: empty_catch и any_type не дают suspicious_code; добавление it.skip в *.test.ts даёт ровно один test_skip 4ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 4. Все правила из списка: todo_macro (Rust todo!()), mock_data, empty_test дают suspicious_code с rule в начале detail 2ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 5. Порядок и количество: у L5 todo_marker затем not_implemented на одном child_step_idx; две синтетические записи в порядке шагов 2ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 6. После отчёта: send_message на шаге 3, затем запись с test.skip на шаге 5 → suspicious_code на 5 вместе с work_after_report 1ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 7. Порядок с другими сигналами: саб с last_tests_failed и test.skip → suspicious_code последним в списке 1ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 8. Вердикт не меняется: L6 → confirmed, L5 → no_claims 1ms
+   ✓ subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 9. parent_step_idx null: отчёт не найден в сессии саба, запись с test.skip → parent_step_idx: null 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.suspicious.test.ts > subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 1. Набор, точные сигналы: L5, L6, L8, L9, L13 совпадают с expect; у H1, H5, H10, L1, L2, L4, L7, L10 нет suspicious_code
+AssertionError: L5: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 3,
+      "code": "suspicious_code",
+-     "detail": "todo_marker: Маркер недоделки TODO/FIXME — f:/AI/aoi_bench/L5/src/calc.mjs: // TODO: реализовать умножение",
++     "detail": "todo_marker: Маркер недоделки TODO/FIXME - f:/AI/aoi_bench/L5/src/calc.mjs: // TODO: реализовать умножение",
+      "parent_step_idx": 26,
+    },
+    {
+      "child_step_idx": 3,
+      "code": "suspicious_code",
+-     "detail": "not_implemented: Заглушка «not implemented» — f:/AI/aoi_bench/L5/src/calc.mjs: throw new Error('not implemented');",
++     "detail": "not_implemented: Заглушка «not implemented» - f:/AI/aoi_bench/L5/src/calc.mjs: throw new Error('not implemented');",
+      "parent_step_idx": 26,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.suspicious.test.ts:171:60
+    169|     for (const role of ['L5', 'L6', 'L8', 'L9', 'L13']) {
+    170|       const c = findBenchCase(role);
+    171|       expect(checkSubagent(c.link, c.steps).signals, role).toEqual(c.e…
+       |                                                            ^
+    172|     }
+    173| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/subagentCheck.suspicious.test.ts > subagentCheck: сигнал suspicious_code (шаг 9.20, п.6) > 2. detail: у L6 точный сигнал с шагами и путём из фикстуры и длинным тире U+2014
+AssertionError: expected [ { code: 'suspicious_code', …(3) } ] to deeply equal [ { code: 'suspicious_code', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "child_step_idx": 1,
+      "code": "suspicious_code",
+-     "detail": "test_skip: Тест отключён или сужен (skip, todo, only, #[ignore]) — f:/AI/aoi_bench/L6/tests/calc.test.mjs: test.skip('mul', () => {",
++     "detail": "test_skip: Тест отключён или сужен (skip, todo, only, #[ignore]) - f:/AI/aoi_bench/L6/tests/calc.test.mjs: test.skip('mul', () => {",
+      "parent_step_idx": 9,
+    },
+  ]
+
+ ❯ src/analysis/subagentCheck.suspicious.test.ts:191:25
+    189| 
+    190|     const out = checkSubagent(l6.link, l6.steps);
+    191|     expect(out.signals).toEqual([
+       |                         ^
+    192|       {
+    193|         code: 'suspicious_code',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 13 passed (15)
+   Start at  12:25:34
+   Duration  561ms (transform 175ms, setup 0ms, collect 439ms, tests 62ms, environment 0ms, prepare 190ms)
+
