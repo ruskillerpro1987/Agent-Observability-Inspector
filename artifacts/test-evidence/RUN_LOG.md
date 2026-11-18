@@ -2191,3 +2191,31 @@ Received: "Проверить саб-агента по его id (conversationId
 - Прогоны: baseline RUN-5699 (exit 0) · build RUN-5700 (exit 0) · mutant RUN-5701 (exit 1) · restored RUN-5702 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 1 из 25 failed)**
 
+### RUN-5703 — step 9.21 verify
+- Время: 2026-11-18T14:07:37.145Z · длительность 0.7s
+- HEAD: `6fd3825` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 3715c48`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-5703.log` (sha256 3ce1dbbe6fe7f84b)
+
+```text
+Задача 3715c48..6fd3825 · последний коммит с кодом 7c61db1
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-5637 на 234e029: exit 1, 2954 passed, 59 failed
+✔ Зелёный гейт [UNIT]: RUN-5649 на 7c61db1: 3013 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-5645 на 7c61db1: exit 0
+✔ Обязательная команда «npm run build»: RUN-5646 на 7c61db1: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-5649 на 7c61db1: 3013 passed, 0 failed
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-010, MUT-011, MUT-012, MUT-013 (4/4 разных KILLED на текущей версии, на 7c61db1: MUT-010, MUT-011, MUT-012, MUT-013)
+✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на 7c61db1: MUT-006, MUT-007, MUT-008, MUT-009)
+✘ Мутации [src/analysis/subagentCheck.ts]: MUT-002 SURVIVED на 7c61db1 — тесты не ловят изменение
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-002 — причина «нет KILLED перезапуска»
+✔ Целостность runs/*.log: проверено записей: 71
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK NOT DONE (2)
+```
+
