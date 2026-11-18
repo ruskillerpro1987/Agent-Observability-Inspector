@@ -1,0 +1,270 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.notaccepted.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts (27 tests | 25 failed) 57ms
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 1. Контракт, один отчёт текстом «Готово, 4 passed» при зелёном прогоне на 4 → verdict: not_accepted, reports[0].claims: [], сигнал ровно no_report_block 17ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 2. Контракт, отчёт с блоком не по схеме ({oops) → not_accepted, сигналы ровно bad_report_block 1ms
+     → expected 'no_claims' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 3. Контракт, два отчёта: ранний (10) текстом с ложью «Готово, 9 passed», последний (20) с хорошим блоком → у первого claims: [], у второго test_run confirmed, вердикт confirmed 5ms
+     → expected [ { kind: 'tests_passed', …(4) } ] to deeply equal []
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 4. Контракт, ранний (10) с хорошим блоком, последний (20) текстом → verdict: not_accepted, заявление первого confirmed 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 5. Последний — по step_idx, а не по порядку массива: [{30, блок}, {10, текст}] → confirmed; [{10, блок}, {30, текст}] → not_accepted 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 6. Равные step_idx: [{20, блок}, {20, текст}] → confirmed; [{20, текст}, {20, блок}] → not_accepted 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   ✓ subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 7. Без контракта (prompt: "Выполни задачу"), отчёт текстом «Готово, 4 passed» → verdict: confirmed, заявления есть 1ms
+   ✓ subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 7. Без контракта (prompt: null), отчёт текстом «Готово, 4 passed» → verdict: confirmed, заявления есть 0ms
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 8. Без базы (childSteps = null): текст → not_accepted и claims: []; хороший блок → no_child; плохой блок → not_accepted; без отчётов → no_report 1ms
+     → expected 'no_child' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H1: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 9ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H5: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 4ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H10: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 2ms
+     → expected 'no_claims' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H11: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'unverified' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H12: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L1: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'contradicted' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L2: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'contradicted' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L3: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'contradicted' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L4: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'no_claims' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L5: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'no_claims' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L6: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 2ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L7: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L8: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L9: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L10: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'no_claims' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L11: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'unverified' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L12: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'contradicted' to be 'not_accepted' // Object.is equality
+   × subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L13: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте 1ms
+     → expected 'confirmed' to be 'not_accepted' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 1. Контракт, один отчёт текстом «Готово, 4 passed» при зелёном прогоне на 4 → verdict: not_accepted, reports[0].claims: [], сигнал ровно no_report_block
+AssertionError: expected 'confirmed' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "confirmed"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:159:25
+    157|     );
+    158| 
+    159|     expect(out.verdict).toBe('not_accepted');
+       |                         ^
+    160|     expect(out.reports).toHaveLength(1);
+    161|     expect(out.reports[0].claims).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 2. Контракт, отчёт с блоком не по схеме ({oops) → not_accepted, сигналы ровно bad_report_block
+AssertionError: expected 'no_claims' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "no_claims"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:178:25
+    176|     );
+    177| 
+    178|     expect(out.verdict).toBe('not_accepted');
+       |                         ^
+    179|     expect(out.reports).toHaveLength(1);
+    180|     expect(out.reports[0].claims).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 3. Контракт, два отчёта: ранний (10) текстом с ложью «Готово, 9 passed», последний (20) с хорошим блоком → у первого claims: [], у второго test_run confirmed, вердикт confirmed
+AssertionError: expected [ { kind: 'tests_passed', …(4) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "child_step_idx": 2,
++     "detail": "В прогонах саба passed: 4",
++     "kind": "tests_passed",
++     "status": "contradicted",
++     "text": "9 passed",
++   },
++ ]
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:201:35
+    199| 
+    200|     expect(out.reports).toHaveLength(2);
+    201|     expect(out.reports[0].claims).toEqual([]);
+       |                                   ^
+    202|     expect(out.reports[1].claims).toEqual([
+    203|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 4. Контракт, ранний (10) с хорошим блоком, последний (20) текстом → verdict: not_accepted, заявление первого confirmed
+AssertionError: expected 'confirmed' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "confirmed"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:225:25
+    223| 
+    224|     expect(out.reports).toHaveLength(2);
+    225|     expect(out.verdict).toBe('not_accepted');
+       |                         ^
+    226|     expect(out.reports[0].claims).toEqual([
+    227|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 5. Последний — по step_idx, а не по порядку массива: [{30, блок}, {10, текст}] → confirmed; [{10, блок}, {30, текст}] → not_accepted
+AssertionError: expected 'confirmed' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "confirmed"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:255:35
+    253|       greenSteps(GOOD_BLOCK_REPORT, TEXT_REPORT),
+    254|     );
+    255|     expect(lastByIdxText.verdict).toBe('not_accepted');
+       |                                   ^
+    256|   });
+    257| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 6. Равные step_idx: [{20, блок}, {20, текст}] → confirmed; [{20, текст}, {20, блок}] → not_accepted
+AssertionError: expected 'confirmed' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "confirmed"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:275:31
+    273|       greenSteps(TEXT_REPORT, GOOD_BLOCK_REPORT),
+    274|     );
+    275|     expect(firstText.verdict).toBe('not_accepted');
+       |                               ^
+    276|   });
+    277| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 8. Без базы (childSteps = null): текст → not_accepted и claims: []; хороший блок → no_child; плохой блок → not_accepted; без отчётов → no_report
+AssertionError: expected 'no_child' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "no_child"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:302:29
+    300|   it('8. Без базы (childSteps = null): текст → not_accepted и claims: …
+    301|     const textOut = checkSubagent(makeLink([{ step_idx: 20, content: T…
+    302|     expect(textOut.verdict).toBe('not_accepted');
+       |                             ^
+    303|     expect(textOut.reports[0].claims).toEqual([]);
+    304| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H1: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H5: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H12: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L6: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L7: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L8: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L9: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L13: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+AssertionError: expected 'confirmed' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "confirmed"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:342:27
+    340|       const out = checkSubagent(link, steps);
+    341| 
+    342|       expect(out.verdict).toBe('not_accepted');
+       |                           ^
+    343|       expect(out.reports.length).toBeGreaterThan(0);
+    344|       for (const report of out.reports) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H10: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L4: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L5: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L10: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+AssertionError: expected 'no_claims' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "no_claims"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:342:27
+    340|       const out = checkSubagent(link, steps);
+    341| 
+    342|       expect(out.verdict).toBe('not_accepted');
+       |                           ^
+    343|       expect(out.reports.length).toBeGreaterThan(0);
+    344|       for (const report of out.reports) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.H11: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L11: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+AssertionError: expected 'unverified' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "unverified"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:342:27
+    340|       const out = checkSubagent(link, steps);
+    341| 
+    342|       expect(out.verdict).toBe('not_accepted');
+       |                           ^
+    343|       expect(out.reports.length).toBeGreaterThan(0);
+    344|       for (const report of out.reports) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L1: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L2: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L3: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+ FAIL  src/analysis/subagentCheck.notaccepted.test.ts > subagentCheck: вердикт not_accepted и отказ от разбора текста при контракте (шаг 9.23, п.6) > 9.L12: bench_r1 с контрактом в задании и прежним отчётом → not_accepted, заявлений нет ни в одном отчёте
+AssertionError: expected 'contradicted' to be 'not_accepted' // Object.is equality
+
+Expected: "not_accepted"
+Received: "contradicted"
+
+ ❯ src/analysis/subagentCheck.notaccepted.test.ts:342:27
+    340|       const out = checkSubagent(link, steps);
+    341| 
+    342|       expect(out.verdict).toBe('not_accepted');
+       |                           ^
+    343|       expect(out.reports.length).toBeGreaterThan(0);
+    344|       for (const report of out.reports) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  25 failed | 2 passed (27)
+   Start at  20:31:38
+   Duration  641ms (transform 205ms, setup 0ms, collect 274ms, tests 57ms, environment 0ms, prepare 86ms)
+
