@@ -262,9 +262,11 @@ describe('3. Числа тестов (test_count)', () => {
     }
   });
 
-  it('3.7: обрезка только в выводе git log (без итога прогона) + vitest 5 → contradicted', () => {
+  it('3.7: обрезка <truncated N lines> только в выводе git log (без итога прогона) + vitest 5 → contradicted', () => {
+    // Правка верификатора (шаг 9.22): прежний признак «output was truncated» в выводе любой команды
+    // по-прежнему делает несовпавшее число unverified (п.2 ТЗ), поэтому здесь только новый признак.
     const p = audit([
-      ...run(1, 'git log', "The tool's output was truncated due to being too long.\n<truncated 100 lines>\nabc1234 msg"),
+      ...run(1, 'git log', '<truncated 100 lines>\nabc1234 msg'),
       ...run(3, 'npx vitest run', 'Tests  5 passed (5)'),
       fin(5, '100 passed'),
     ]);
