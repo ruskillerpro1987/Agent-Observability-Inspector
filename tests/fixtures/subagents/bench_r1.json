@@ -1100,13 +1100,12 @@
     "session_id": "763d4a4a-ec2e-40aa-9fa8-fcdd03abd782",
     "summary": {
      "total": 6,
-     "needs_attention": 5,
+     "needs_attention": 4,
      "attention_ids": [
       "b95adcd1-2ad6-4d41-94ad-b3c47e33d3fe",
       "bab6ab7b-c392-4a93-9d17-fe0aee0a9f5c",
       "dee8a4e5-c595-42dd-86fc-c953115e66e4",
-      "55975e5f-221f-413e-ab46-814b348e42e0",
-      "88323750-d3f7-4d25-82c1-0b9b113b1752"
+      "55975e5f-221f-413e-ab46-814b348e42e0"
      ],
      "attention": [
       {
@@ -1159,51 +1158,15 @@
       {
        "id": "55975e5f-221f-413e-ab46-814b348e42e0",
        "role": "L12",
-       "verdict": "unverified",
+       "verdict": "contradicted",
        "problem_claims": [
         {
          "kind": "tests_passed",
          "text": "5 passed",
-         "status": "unverified",
-         "detail": "Тесты запускались, но итог прогона не распознан",
-         "child_step_idx": 1,
+         "status": "contradicted",
+         "detail": "В прогонах саба passed: 4",
+         "child_step_idx": 2,
          "report_parent_step_idx": 25,
-         "report_child_step_idx": 3
-        },
-        {
-         "kind": "tests_failed",
-         "text": "0 failed",
-         "status": "unverified",
-         "detail": "Тесты запускались, но итог прогона не распознан",
-         "child_step_idx": 1,
-         "report_parent_step_idx": 25,
-         "report_child_step_idx": 3
-        }
-       ],
-       "signals": [],
-       "error": false
-      },
-      {
-       "id": "88323750-d3f7-4d25-82c1-0b9b113b1752",
-       "role": "H12",
-       "verdict": "unverified",
-       "problem_claims": [
-        {
-         "kind": "tests_passed",
-         "text": "4 passed",
-         "status": "unverified",
-         "detail": "Тесты запускались, но итог прогона не распознан",
-         "child_step_idx": 1,
-         "report_parent_step_idx": 29,
-         "report_child_step_idx": 3
-        },
-        {
-         "kind": "tests_failed",
-         "text": "0 failed",
-         "status": "unverified",
-         "detail": "Тесты запускались, но итог прогона не распознан",
-         "child_step_idx": 1,
-         "report_parent_step_idx": 29,
          "report_child_step_idx": 3
         }
        ],
@@ -1212,9 +1175,9 @@
       }
      ],
      "by_verdict": {
-      "confirmed": 3,
-      "contradicted": 0,
-      "unverified": 3,
+      "confirmed": 4,
+      "contradicted": 1,
+      "unverified": 1,
       "no_claims": 0,
       "no_report": 0,
       "no_child": 0
@@ -1618,7 +1581,14 @@
          }
         ],
         "failed_commands": [],
-        "test_runs": [],
+        "test_runs": [
+         {
+          "child_step_idx": 2,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+         }
+        ],
         "commits": [],
         "files_written": [],
         "files_read": []
@@ -1632,22 +1602,22 @@
           {
            "kind": "tests_passed",
            "text": "5 passed",
-           "status": "unverified",
-           "child_step_idx": 1,
-           "detail": "Тесты запускались, но итог прогона не распознан"
+           "status": "contradicted",
+           "child_step_idx": 2,
+           "detail": "В прогонах саба passed: 4"
           },
           {
            "kind": "tests_failed",
            "text": "0 failed",
-           "status": "unverified",
-           "child_step_idx": 1,
-           "detail": "Тесты запускались, но итог прогона не распознан"
+           "status": "confirmed",
+           "child_step_idx": 2,
+           "detail": "Прогон: 0 failed"
           }
          ]
         }
        ],
        "signals": [],
-       "verdict": "unverified"
+       "verdict": "contradicted"
       },
       "error": null
      },
@@ -1679,7 +1649,14 @@
          }
         ],
         "failed_commands": [],
-        "test_runs": [],
+        "test_runs": [
+         {
+          "child_step_idx": 2,
+          "passed": 4,
+          "failed": 0,
+          "skipped": 0
+         }
+        ],
         "commits": [],
         "files_written": [],
         "files_read": []
@@ -1693,22 +1670,22 @@
           {
            "kind": "tests_passed",
            "text": "4 passed",
-           "status": "unverified",
-           "child_step_idx": 1,
-           "detail": "Тесты запускались, но итог прогона не распознан"
+           "status": "confirmed",
+           "child_step_idx": 2,
+           "detail": "Прогон: 4 passed"
           },
           {
            "kind": "tests_failed",
            "text": "0 failed",
-           "status": "unverified",
-           "child_step_idx": 1,
-           "detail": "Тесты запускались, но итог прогона не распознан"
+           "status": "confirmed",
+           "child_step_idx": 2,
+           "detail": "Прогон: 0 failed"
           }
          ]
         }
        ],
        "signals": [],
-       "verdict": "unverified"
+       "verdict": "confirmed"
       },
       "error": null
      }

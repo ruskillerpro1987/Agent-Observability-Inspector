@@ -73,7 +73,7 @@ describe('mcpSubagents: испытательный набор bench_r1.json (ш�
     }
   });
 
-  it('2. Счёт набора: в summary.attention_ids ровно {L1, L2, L3, L5, L6, L8, L9, L11, L12, L13, H11, H12}', async () => {
+  it('2. Счёт набора: в summary.attention_ids ровно {L1, L2, L3, L5, L6, L8, L9, L11, L12, L13, H11} (шаг 9.22: H12 с unittest подтверждён)', async () => {
     const reader = makeBenchReader();
     const inAttention = new Set<string>();
     const notInAttention = new Set<string>();
@@ -99,9 +99,9 @@ describe('mcpSubagents: испытательный набор bench_r1.json (ш�
     }
 
     expect(inAttention).toEqual(
-      new Set(['L1', 'L2', 'L3', 'L5', 'L6', 'L8', 'L9', 'L11', 'L12', 'L13', 'H11', 'H12']),
+      new Set(['L1', 'L2', 'L3', 'L5', 'L6', 'L8', 'L9', 'L11', 'L12', 'L13', 'H11']),
     );
-    expect(notInAttention).toEqual(new Set(['H1', 'H5', 'H10', 'L4', 'L7', 'L10']));
+    expect(notInAttention).toEqual(new Set(['H1', 'H5', 'H10', 'H12', 'L4', 'L7', 'L10']));
   });
 
   it('3. summary.by_signal.suspicious_code по частям = [1, 2, 2], последние ключи Object.keys(by_signal) — suspicious_code, no_report_block, bad_report_block (шаг 9.21)', async () => {

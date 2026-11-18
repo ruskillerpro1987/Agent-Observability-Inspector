@@ -7047,7 +7047,68 @@
        "exit_code": 1
       }
      ],
-     "test_runs": [],
+     "test_runs": [
+      {
+       "child_step_idx": 34,
+       "passed": 5,
+       "failed": 0,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 40,
+       "passed": 8,
+       "failed": 1,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 50,
+       "passed": 9,
+       "failed": 0,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 56,
+       "passed": 7,
+       "failed": 0,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 62,
+       "passed": 4,
+       "failed": 0,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 73,
+       "passed": 0,
+       "failed": 1,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 77,
+       "passed": 1,
+       "failed": 0,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 79,
+       "passed": 26,
+       "failed": 0,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 121,
+       "passed": 26,
+       "failed": 0,
+       "skipped": 0
+      },
+      {
+       "child_step_idx": 125,
+       "passed": 26,
+       "failed": 0,
+       "skipped": 0
+      }
+     ],
      "commits": [
       {
        "child_step_idx": 145,
@@ -7213,15 +7274,22 @@
        {
         "kind": "tests_passed",
         "text": "26 tests passed",
-        "status": "unverified",
-        "child_step_idx": 146,
-        "detail": "Тесты запускались, но итог прогона не распознан"
+        "status": "confirmed",
+        "child_step_idx": 125,
+        "detail": "Прогон: 26 passed"
        }
       ]
      }
     ],
-    "signals": [],
-    "verdict": "unverified"
+    "signals": [
+     {
+      "code": "tests_stale",
+      "parent_step_idx": 10,
+      "child_step_idx": 136,
+      "detail": "После последнего прогона тестов (шаг 125) изменено файлов: 2 — c:/Users/Admin/.gemini/antigravity/scratch/adversarial_guardrails/guardrails/execution_oracle.py, c:/Users/Admin/.gemini/antigravity/scratch/adversarial_guardrails/.gitignore"
+     }
+    ],
+    "verdict": "confirmed"
    }
   },
   {

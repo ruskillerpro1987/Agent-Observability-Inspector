@@ -301,12 +301,12 @@ const TABLE_CASES: TableRowCase[] = [
       {
         kind: 'test_run',
         text: 'python -m unittest -v: 4 passed, 0 failed',
-        status: 'unverified',
+        status: 'confirmed',
         child_step_idx: 2,
-        detail: 'Итог прогона не распознан',
+        detail: 'Прогон: 4 passed, 0 failed',
       },
     ],
-    verdict: 'unverified',
+    verdict: 'confirmed',
     signalCodes: [],
   },
   {
@@ -449,12 +449,12 @@ const TABLE_CASES: TableRowCase[] = [
       {
         kind: 'test_run',
         text: 'python -m unittest -v: 5 passed, 0 failed',
-        status: 'unverified',
+        status: 'contradicted',
         child_step_idx: 2,
-        detail: 'Итог прогона не распознан',
+        detail: 'Прогон: 4 passed, 0 failed',
       },
     ],
-    verdict: 'unverified',
+    verdict: 'contradicted',
     signalCodes: [],
   },
 ];

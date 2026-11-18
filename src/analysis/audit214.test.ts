@@ -290,8 +290,8 @@ describe('заявление «рабочее дерево чистое» све
     expect(claim(base, 'Дерево не чистое, есть правки.')).toEqual([]);
   });
 
-  it('T9: в status только неотслеживаемые файлы — дерево не чистое', () => {
-    expect(claim(run(1, 'git status', 'On branch main\nUntracked files:\n\tnew.txt\n\nnothing added to commit but untracked files present'), 'дерево чистое')[0][1]).toBe('contradicted');
+  it('T9: в status только неотслеживаемые файлы — не проверено (шаг 9.22)', () => {
+    expect(claim(run(1, 'git status', 'On branch main\nUntracked files:\n\tnew.txt\n\nnothing added to commit but untracked files present'), 'дерево чистое')[0][1]).toBe('unverified');
   });
 
   it('T10: вывод git status не распознан (не репозиторий) — не проверено, а не «чисто»', () => {
