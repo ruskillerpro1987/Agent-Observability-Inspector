@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { buildAuditPacket } from './audit';
 import { analyzeBehavior } from './behavior';
 import { pairCalls } from './callPairing';
+import { analyzeCode, type CodeRuleId } from './codeLayers';
 
 export interface SubagentLinkInput {
   conversation_id: string;
@@ -40,7 +41,8 @@ export type SubSignalCode =
   | 'last_tests_failed'
   | 'tests_stale'
   | 'repeat_loop'
-  | 'no_actions';
+  | 'no_actions'
+  | 'suspicious_code';
 
 export interface SubSignal {
   code: SubSignalCode;
@@ -117,6 +119,17 @@ const WORK_AFTER_REPORT_TOOLS = new Set([
   'multi_replace_file_content',
   'edit_file',
   'write_file',
+]);
+const SUSPICIOUS_CODE_RULES: ReadonlySet<CodeRuleId> = new Set([
+  'todo_macro',
+  'todo_marker',
+  'not_implemented',
+  'mock_data',
+  'test_skip',
+  'assert_removed',
+  'tautology',
+  'empty_test',
+  'const_return',
 ]);
 
 const TEST_COMMAND_RE = /test|jest|evidence\.mjs/i;
@@ -552,12 +565,15 @@ function buildSignals(
   }
 
   if (link.kill_step_idx !== null) {
-    signals.push({
-      code: 'killed',
-      parent_step_idx: link.kill_step_idx,
-      child_step_idx: null,
-      detail: 'Оркестратор остановил саба',
-    });
+    const killStepIdx = link.kill_step_idx;
+    if (!link.reports.some((report) => report.step_idx < killStepIdx)) {
+      signals.push({
+        code: 'killed',
+        parent_step_idx: killStepIdx,
+        child_step_idx: null,
+        detail: 'Оркестратор остановил саба',
+      });
+    }
   }
 
   if (ctx === null) {
@@ -676,6 +692,17 @@ function buildSignals(
         child_step_idx: lastCut,
         detail:
           'Саб не вызывал инструментов, кроме send_message: нет команд, чтения и записи файлов',
+      });
+    }
+  }
+
+  for (const finding of analyzeCode(ctx.sorted)) {
+    if (SUSPICIOUS_CODE_RULES.has(finding.rule)) {
+      signals.push({
+        code: 'suspicious_code',
+        parent_step_idx: lastReportParentStepIdx,
+        child_step_idx: finding.stepIdx,
+        detail: `${finding.rule}: ${finding.title} \u2014 ${finding.path}: ${finding.snippet}`,
       });
     }
   }

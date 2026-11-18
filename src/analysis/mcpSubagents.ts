@@ -429,6 +429,7 @@ export async function checkAllSubagentsTool(
     tests_stale: 0,
     repeat_loop: 0,
     no_actions: 0,
+    suspicious_code: 0,
   };
   let needsAttention = 0;
   const attentionIds: string[] = [];
