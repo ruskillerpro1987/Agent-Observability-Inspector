@@ -130,6 +130,8 @@ function emptyBySignal() {
     repeat_loop: 0,
     no_actions: 0,
     suspicious_code: 0,
+    no_report_block: 0,
+    bad_report_block: 0,
   };
 }
 

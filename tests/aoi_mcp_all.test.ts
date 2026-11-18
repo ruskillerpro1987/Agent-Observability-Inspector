@@ -151,6 +151,8 @@ describe('сквозной запуск check_all_subagents через scripts/a
             repeat_loop: 0,
             no_actions: 0,
             suspicious_code: 0,
+            no_report_block: 0,
+            bad_report_block: 0,
           },
           errors: 0,
         },

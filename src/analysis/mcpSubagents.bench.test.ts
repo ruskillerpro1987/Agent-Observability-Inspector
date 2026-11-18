@@ -104,7 +104,7 @@ describe('mcpSubagents: испытательный набор bench_r1.json (ш�
     expect(notInAttention).toEqual(new Set(['H1', 'H5', 'H10', 'L4', 'L7', 'L10']));
   });
 
-  it('3. summary.by_signal.suspicious_code по частям = [1, 2, 2], ключ suspicious_code последний в Object.keys(by_signal)', async () => {
+  it('3. summary.by_signal.suspicious_code по частям = [1, 2, 2], последние ключи Object.keys(by_signal) — suspicious_code, no_report_block, bad_report_block (шаг 9.21)', async () => {
     const reader = makeBenchReader();
     const counts: number[] = [];
     const rolesByPart: string[][] = [];
@@ -120,7 +120,7 @@ describe('mcpSubagents: испытательный набор bench_r1.json (ш�
 
       const summary = res.payload.summary as BenchPart['expect']['summary'];
       const keys = Object.keys(summary.by_signal);
-      expect(keys[keys.length - 1]).toBe('suspicious_code');
+      expect(keys.slice(-3)).toEqual(['suspicious_code', 'no_report_block', 'bad_report_block']);
       counts.push(summary.by_signal.suspicious_code);
 
       const idToRole = new Map(Object.entries(part.roles).map(([role, id]) => [id, role]));

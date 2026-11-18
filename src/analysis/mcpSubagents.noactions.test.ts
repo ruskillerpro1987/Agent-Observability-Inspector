@@ -136,11 +136,13 @@ function emptyBySignal() {
     repeat_loop: 0,
     no_actions: 0,
     suspicious_code: 0,
+    no_report_block: 0,
+    bad_report_block: 0,
   };
 }
 
 describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг 9.13, п.6)', () => {
-  it('1. Ключи: Object.keys(summary.by_signal) — десять ключей (шаг 9.20: + suspicious_code) в порядке п.2; сабов нет → все нули', async () => {
+  it('1. Ключи: Object.keys(summary.by_signal) — двенадцать ключей (шаг 9.20: + suspicious_code; шаг 9.21: + no_report_block, bad_report_block) в порядке п.2; сабов нет → все нули', async () => {
     const reader = makeMemoryReader({
       [`${DIR}/orch-1.db`]: makeSession(null, [], []),
     });
@@ -161,6 +163,8 @@ describe('mcpSubagents: сигнал no_actions в checkAllSubagentsTool (шаг
       'repeat_loop',
       'no_actions',
       'suspicious_code',
+      'no_report_block',
+      'bad_report_block',
     ]);
     expect(summary).toEqual({
       total: 0,
