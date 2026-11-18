@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 23ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  15:47:36
+   Duration  577ms (transform 189ms, setup 0ms, collect 249ms, tests 23ms, environment 0ms, prepare 88ms)
+
