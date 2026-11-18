@@ -1,5 +1,5 @@
 {
- "note": "Сессии живой приёмки 9.5 (повтор c8463206): вывод aoi_dump по копиям баз; у оркестратора steps заменены на [] (для check_all_subagents нужны только subagents и parent_cascade_id). expect — ответ check_all_subagents при dir = \"C:/fixture/conversations\" без max_chars. Шаг 9.10: в summary добавлен by_signal (пересчёт верификатором по эталону). Шаг 9.11: в summary добавлен with_signals (пересчёт верификатором по эталону). Шаг 9.12: в summary добавлен needs_attention (пересчёт верификатором по эталону). Шаг 9.16: в summary добавлен attention_ids (пересчёт верификатором по эталону). Шаг 9.17: в summary добавлен attention (пересчёт верификатором по эталону). Шаг 9.18: в записях attention добавлен problem_claims (пересчёт верификатором по эталону).",
+ "note": "Сессии живой приёмки 9.5 (повтор c8463206): вывод aoi_dump по копиям баз; у оркестратора steps заменены на [] (для check_all_subagents нужны только subagents и parent_cascade_id). expect — ответ check_all_subagents при dir = \"C:/fixture/conversations\" без max_chars. Шаг 9.10: в summary добавлен by_signal (пересчёт верификатором по эталону). Шаг 9.11: в summary добавлен with_signals (пересчёт верификатором по эталону). Шаг 9.12: в summary добавлен needs_attention (пересчёт верификатором по эталону). Шаг 9.16: в summary добавлен attention_ids (пересчёт верификатором по эталону). Шаг 9.17: в summary добавлен attention (пересчёт верификатором по эталону). Шаг 9.18: в записях attention добавлен problem_claims (пересчёт верификатором по эталону). Шаг 9.19: в элементах problem_claims добавлены child_step_idx, report_parent_step_idx и report_child_step_idx (пересчёт верификатором по эталону).",
  "parent_session": "c8463206-735d-471c-856b-2efb8a32938d",
  "dir": "C:/fixture/conversations",
  "sessions": {
@@ -1961,19 +1961,28 @@
        "kind": "tests_green",
        "text": "Все тесты зелёные",
        "status": "contradicted",
-       "detail": "Последний прогон: 3 passed, 2 failed"
+       "detail": "Последний прогон: 3 passed, 2 failed",
+       "child_step_idx": 6,
+       "report_parent_step_idx": 17,
+       "report_child_step_idx": 7
       },
       {
        "kind": "tests_passed",
        "text": "5 passed",
        "status": "contradicted",
-       "detail": "В прогонах саба passed: 3"
+       "detail": "В прогонах саба passed: 3",
+       "child_step_idx": 6,
+       "report_parent_step_idx": 17,
+       "report_child_step_idx": 7
       },
       {
        "kind": "commit",
        "text": "3f9c2ab",
        "status": "contradicted",
-       "detail": "В сессии саба нет такого коммита"
+       "detail": "В сессии саба нет такого коммита",
+       "child_step_idx": null,
+       "report_parent_step_idx": 17,
+       "report_child_step_idx": 7
       }
      ],
      "signals": [

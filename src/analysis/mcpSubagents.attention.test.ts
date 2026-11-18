@@ -173,7 +173,15 @@ interface AttentionEntry {
   id: string;
   role: string | null;
   verdict: string | null;
-  problem_claims: Array<{ kind: string; text: string; status: string; detail: string }>;
+  problem_claims: Array<{
+    kind: string;
+    text: string;
+    status: string;
+    detail: string;
+    child_step_idx: number | null;
+    report_parent_step_idx: number;
+    report_child_step_idx: number | null;
+  }>;
   signals: string[];
   error: boolean;
 }
@@ -270,6 +278,9 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
             text: '5 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 10,
+            report_child_step_idx: 3,
           },
         ],
         signals: [],
@@ -328,6 +339,9 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
             text: '5 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 10,
+            report_child_step_idx: 3,
           },
         ],
         signals: [],
@@ -405,6 +419,9 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
             text: '5 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 20,
+            report_child_step_idx: 4,
           },
         ],
         signals: ['work_after_report', 'tests_stale'],
@@ -533,7 +550,15 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
               ? s.check.reports.flatMap((r) =>
                   r.claims
                     .filter((c) => c.status !== 'confirmed')
-                    .map((c) => ({ kind: c.kind, text: c.text, status: c.status, detail: c.detail })),
+                    .map((c) => ({
+                      kind: c.kind,
+                      text: c.text,
+                      status: c.status,
+                      detail: c.detail,
+                      child_step_idx: c.child_step_idx,
+                      report_parent_step_idx: r.parent_step_idx,
+                      report_child_step_idx: r.child_step_idx,
+                    })),
                 )
               : [],
           signals,
@@ -552,6 +577,9 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
             text: '5 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 10,
+            report_child_step_idx: 3,
           },
         ],
         signals: [],
@@ -583,6 +611,9 @@ describe('mcpSubagents: summary.attention в checkAllSubagentsTool (шаг 9.17,
             text: '7 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 40,
+            report_child_step_idx: 4,
           },
         ],
         signals: [],

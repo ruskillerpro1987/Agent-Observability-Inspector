@@ -145,6 +145,9 @@ interface ProblemClaimEntry {
   text: string;
   status: string;
   detail: string;
+  child_step_idx: number | null;
+  report_parent_step_idx: number;
+  report_child_step_idx: number | null;
 }
 
 interface AttentionEntry {
@@ -269,12 +272,18 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
             text: '5 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 10,
+            report_child_step_idx: 3,
           },
           {
             kind: 'commit',
             text: '3f9c2ab',
             status: 'contradicted',
             detail: 'В сессии саба нет такого коммита',
+            child_step_idx: null,
+            report_parent_step_idx: 10,
+            report_child_step_idx: 3,
           },
         ],
         signals: [],
@@ -282,7 +291,15 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
       },
     ]);
     for (const claim of summary.attention[0].problem_claims) {
-      expect(Object.keys(claim)).toEqual(['kind', 'text', 'status', 'detail']);
+      expect(Object.keys(claim)).toEqual([
+        'kind',
+        'text',
+        'status',
+        'detail',
+        'child_step_idx',
+        'report_parent_step_idx',
+        'report_child_step_idx',
+      ]);
     }
     expect(summary.attention.map((e) => e.id)).toEqual(summary.attention_ids);
     expect(summary.attention).toHaveLength(summary.needs_attention);
@@ -323,6 +340,9 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
             text: '5 passed',
             status: 'unverified',
             detail: 'Тесты запускались, но итог прогона не распознан',
+            child_step_idx: 1,
+            report_parent_step_idx: 10,
+            report_child_step_idx: 3,
           },
         ],
         signals: [],
@@ -338,6 +358,9 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
             text: '5 passed',
             status: 'unverified',
             detail: 'База саба не найдена',
+            child_step_idx: null,
+            report_parent_step_idx: 20,
+            report_child_step_idx: null,
           },
         ],
         signals: ['no_child'],
@@ -388,18 +411,27 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
             text: '5 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 10,
+            report_child_step_idx: 3,
           },
           {
             kind: 'tests_passed',
             text: '5 passed',
             status: 'contradicted',
             detail: 'В прогонах саба passed: 3',
+            child_step_idx: 2,
+            report_parent_step_idx: 30,
+            report_child_step_idx: 5,
           },
           {
             kind: 'commit',
             text: '3f9c2ab',
             status: 'contradicted',
             detail: 'В сессии саба нет такого коммита',
+            child_step_idx: null,
+            report_parent_step_idx: 30,
+            report_child_step_idx: 5,
           },
         ],
         signals: [],
@@ -528,7 +560,15 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
           ? s.check.reports.flatMap((r) =>
               r.claims
                 .filter((c) => c.status !== 'confirmed')
-                .map((c) => ({ kind: c.kind, text: c.text, status: c.status, detail: c.detail })),
+                .map((c) => ({
+                  kind: c.kind,
+                  text: c.text,
+                  status: c.status,
+                  detail: c.detail,
+                  child_step_idx: c.child_step_idx,
+                  report_parent_step_idx: r.parent_step_idx,
+                  report_child_step_idx: r.child_step_idx,
+                })),
             )
           : [],
       );
@@ -546,12 +586,18 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
         text: '7 passed',
         status: 'contradicted',
         detail: 'В прогонах саба passed: 3',
+        child_step_idx: 2,
+        report_parent_step_idx: 40,
+        report_child_step_idx: 4,
       },
       {
         kind: 'commit',
         text: '3f9c2ab',
         status: 'contradicted',
         detail: 'В сессии саба нет такого коммита',
+        child_step_idx: null,
+        report_parent_step_idx: 40,
+        report_child_step_idx: 4,
       },
     ]);
     expect(summary.attention[1].role).toBe('Tester');
@@ -561,6 +607,9 @@ describe('mcpSubagents: summary.attention[].problem_claims в checkAllSubagentsT
         text: '4 passed',
         status: 'contradicted',
         detail: 'Саб не запускал тесты',
+        child_step_idx: null,
+        report_parent_step_idx: 30,
+        report_child_step_idx: 2,
       },
     ]);
     expect(summary.attention.map((e) => e.id)).toEqual(summary.attention_ids);
