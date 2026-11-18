@@ -1746,3 +1746,30 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-5967 — step 9.24 verify_task
+- Время: 2026-11-18T21:55:22.298Z · длительность 0.4s
+- HEAD: `b9b0b2d` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 9abd2bf`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-5967.log` (sha256 6da702b16fda7b1b)
+
+```text
+Задача 9abd2bf..b9b0b2d · последний коммит с кодом 84f3878
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-5914 на fc10f0b: exit 1, 3116 passed, 8 failed
+✔ Зелёный гейт [UNIT]: RUN-5928 на 84f3878: 3124 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-5923 на 84f3878: exit 0
+✔ Обязательная команда «npm run build»: RUN-5924 на 84f3878: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-5965 на 84f3878: 3124 passed, 0 failed
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на 84f3878: MUT-006, MUT-007, MUT-008, MUT-009)
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 84f3878: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 59
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
