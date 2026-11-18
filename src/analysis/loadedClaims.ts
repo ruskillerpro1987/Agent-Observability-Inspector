@@ -300,6 +300,7 @@ export function extractLoadedClaims(
   finalResponse: string | null | undefined,
   steps: readonly DecodedStep[],
   commands: readonly CommandRecord[],
+  autoLoadedRules: readonly string[] = [],
 ): Claim[] {
   if (!finalResponse || typeof finalResponse !== 'string' || finalResponse.trim() === '') {
     return [];
@@ -347,6 +348,9 @@ export function extractLoadedClaims(
   }
 
   const allReadFiles = Array.from(readsByFile.values());
+  const normAutoRules = autoLoadedRules
+    .map((p) => normalizePathForMatching(p))
+    .filter((p) => p !== '');
   const claims: Claim[] = [];
 
   for (const item of items) {
@@ -391,7 +395,14 @@ export function extractLoadedClaims(
         });
       }
     } else {
-      if (isMentionedInCommands(item.text, commands)) {
+      if (normAutoRules.some((rulePath) => matchFile(item.text, rulePath))) {
+        claims.push({
+          kind: 'loaded_file',
+          text: item.text,
+          status: 'unverified',
+          detail: 'Файл правил подставляется в контекст автоматически',
+        });
+      } else if (isMentionedInCommands(item.text, commands)) {
         claims.push({
           kind: 'loaded_file',
           text: item.text,

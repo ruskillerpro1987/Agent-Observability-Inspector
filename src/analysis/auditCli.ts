@@ -1,10 +1,9 @@
-// CONTRACT-STUB
 import type { DecodedStep } from '../types/domain';
 import type { SessionTelemetry } from '../types/telemetry';
 import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
-import type { RuleReader } from './autoRules';
+import { autoLoadedRulePaths, type RuleReader } from './autoRules';
 import type { RepoReader } from './repoCheck';
 import { maskDeep } from './secretMask';
 import { formatTelemetryMarkdown } from './telemetryReport';
@@ -38,6 +37,7 @@ export const USAGE = [
   '  --repo                   Сверять коммиты, файлы верификатора и логи прогонов с git-репозиторием',
   '  --telemetry              Добавить раздел телеметрии модели (токены, контекст, запуски)',
   '  --no-mask                Не скрывать секреты в отчёте (по умолчанию скрываются)',
+  '  --no-auto-rules          Не учитывать файлы правил, которые Antigravity подставляет сам',
   '  --format <md|json>       Формат отчёта: md (по умолчанию) или json',
   '  --out <путь>             Записать отчёт в файл вместо stdout',
   '  -h, --help               Показать эту справку',
@@ -99,6 +99,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
   let repoFlag = false;
   let telemetryFlag = false;
   let noMaskFlag = false;
+  let noAutoRulesFlag = false;
   const allowOutside: string[] = [];
   const require: string[] = [];
   let requireFile: string | null = null;
@@ -206,6 +207,14 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       continue;
     }
 
+    if (name === '--no-auto-rules') {
+      if (eqIdx !== -1) {
+        return { kind: 'error', message: 'Параметр --no-auto-rules не принимает значение' };
+      }
+      noAutoRulesFlag = true;
+      continue;
+    }
+
     if (!VALUE_OPTIONS.has(name)) {
       return { kind: 'error', message: `Неизвестный параметр: ${name}` };
     }
@@ -283,6 +292,7 @@ export function parseCliArgs(argv: readonly string[]): ParseCliResult {
       ...(repoFlag ? { repo: true } : {}),
       ...(telemetryFlag ? { telemetry: true } : {}),
       ...(noMaskFlag ? { noMask: true } : {}),
+      ...(noAutoRulesFlag ? { noAutoRules: true } : {}),
       allowOutside,
       require,
       requireFile,
@@ -336,6 +346,7 @@ export function runAuditCli({
   promptText,
   repoReader = null,
   telemetry = null,
+  ruleReader = null,
 }: RunAuditCliInput): RunAuditCliResult {
   if (args.telemetry && !telemetry) {
     return {
@@ -419,6 +430,10 @@ export function runAuditCli({
   if (args.allowAgentHome) {
     config.allowedOutsideReads = [...AGENT_HOME_READS];
     config.allowedOutsideWrites = [...AGENT_HOME_WRITES];
+  }
+
+  if (ruleReader !== null && !args.noAutoRules) {
+    config.autoLoadedRules = autoLoadedRulePaths(workspaceRoot, ruleReader);
   }
 
   const packet = buildAuditPacket(steps, config);

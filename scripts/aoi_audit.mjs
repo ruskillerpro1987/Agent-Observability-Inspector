@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 import { spawnSync } from 'node:child_process';
-import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { registerHooks } from 'node:module';
+import { homedir } from 'node:os';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 
@@ -183,6 +184,22 @@ async function main() {
     }
   }
 
+  const ruleReader = {
+    homeDir: homedir(),
+    listDir(p) {
+      if (!existsSync(p) || !statSync(p).isDirectory()) {
+        return null;
+      }
+      return readdirSync(p);
+    },
+    readText(p) {
+      if (!existsSync(p) || !statSync(p).isFile()) {
+        return null;
+      }
+      return readFileSync(p, 'utf8');
+    },
+  };
+
   let result;
   try {
     result = runAuditCli({
@@ -193,6 +210,7 @@ async function main() {
       promptText,
       repoReader,
       telemetry,
+      ruleReader,
     });
   } catch (e) {
     const prefix = args.repo

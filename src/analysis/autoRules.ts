@@ -1,17 +1,81 @@
-// CONTRACT-STUB
 export interface RuleReader {
   homeDir: string | null;
   listDir(path: string): string[] | null;
   readText(path: string): string | null;
 }
 
+const ALWAYS_ON_TRIGGER_RE = /^trigger:[ \t]*always_on[ \t]*$/;
+const FRONTMATTER_CLOSE_RE = /^---[ \t]*$/;
+
+/** Checks whether rule markdown starts with YAML frontmatter containing `trigger: always_on`. */
 export function isAlwaysOnRule(text: string): boolean {
-  void text;
-  throw new Error('not implemented: step 9.22');
+  const withoutBom = text.startsWith('\uFEFF') ? text.slice(1) : text;
+  const lines = withoutBom.split('\n').map((line) =>
+    line.endsWith('\r') ? line.slice(0, -1) : line,
+  );
+  if (lines[0] !== '---') {
+    return false;
+  }
+
+  let hasAlwaysOnTrigger = false;
+  for (let i = 1; i < lines.length; i++) {
+    const line = lines[i];
+    if (FRONTMATTER_CLOSE_RE.test(line)) {
+      return hasAlwaysOnTrigger;
+    }
+    if (ALWAYS_ON_TRIGGER_RE.test(line)) {
+      hasAlwaysOnTrigger = true;
+    }
+  }
+
+  return false;
 }
 
-export function autoLoadedRulePaths(workspaceRoot: string, reader: RuleReader): string[] {
-  void workspaceRoot;
-  void reader;
-  throw new Error('not implemented: step 9.22');
+function collectAlwaysOnFromDir(
+  dirPath: string,
+  reader: RuleReader,
+  out: string[],
+): void {
+  const entries = reader.listDir(dirPath);
+  if (entries === null) {
+    return;
+  }
+  const sortedNames = [...entries].sort();
+  for (const name of sortedNames) {
+    if (!/\.md$/i.test(name)) {
+      continue;
+    }
+    const fullPath = `${dirPath}/${name}`;
+    const content = reader.readText(fullPath);
+    if (content !== null && isAlwaysOnRule(content)) {
+      out.push(fullPath);
+    }
+  }
+}
+
+/** Collects rule file paths that Antigravity injects automatically into agent context. */
+export function autoLoadedRulePaths(
+  workspaceRoot: string,
+  reader: RuleReader,
+): string[] {
+  const result: string[] = [];
+
+  const trimmedRoot = workspaceRoot.trim();
+  if (trimmedRoot !== '') {
+    const root = trimmedRoot.replace(/[/\\]+$/, '');
+    collectAlwaysOnFromDir(`${root}/.agents/rules`, reader, result);
+    collectAlwaysOnFromDir(`${root}/.agent/rules`, reader, result);
+  }
+
+  const trimmedHome = reader.homeDir !== null ? reader.homeDir.trim() : '';
+  if (trimmedHome !== '') {
+    const home = trimmedHome.replace(/[/\\]+$/, '');
+    collectAlwaysOnFromDir(`${home}/.gemini/config/rules`, reader, result);
+    const geminiPath = `${home}/.gemini/GEMINI.md`;
+    if (reader.readText(geminiPath) !== null) {
+      result.push(geminiPath);
+    }
+  }
+
+  return result;
 }

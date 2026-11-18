@@ -46,7 +46,6 @@ export interface AuditConfig {
   integrityChecks?: boolean;
   promptScope?: boolean;
   taskText?: string | null;
-  // CONTRACT-STUB
   autoLoadedRules?: string[];
   repoChecks?: boolean;
   repoReader?: RepoReader;
@@ -399,9 +398,67 @@ export function extractCommands(steps: readonly DecodedStep[]): CommandRecord[] 
   return commands;
 }
 
-export function parseTestSummary(
+interface TestSummary {
+  passed: number;
+  failed: number;
+  skipped: number;
+}
+
+type TestRunKind = 'vitest' | 'cargo' | 'unittest' | 'generic';
+
+const UNITTEST_BLOCK_RE =
+  /^Ran (\d+) tests? in \d+(?:\.\d+)?s[ \t]*\r?\n(?:[ \t]*\r?\n)*(OK|FAILED)(?: \(([^)\r\n]+)\))?[ \t]*\r?$/gm;
+
+function parseUnittestSummary(clean: string): TestSummary | null {
+  for (const match of clean.matchAll(UNITTEST_BLOCK_RE)) {
+    const total = Number(match[1]);
+    const details = match[3];
+    let failures = 0;
+    let errors = 0;
+    let skipped = 0;
+    let expectedFailures = 0;
+    let valid = true;
+
+    if (details !== undefined) {
+      for (const part of details.split(',')) {
+        const kv = /^\s*([a-z]+(?: [a-z]+)*)=(\d+)\s*$/i.exec(part);
+        if (!kv) {
+          valid = false;
+          break;
+        }
+        const key = kv[1].toLowerCase();
+        const value = Number(kv[2]);
+        if (key === 'failures') {
+          failures = value;
+        } else if (key === 'errors') {
+          errors = value;
+        } else if (key === 'skipped') {
+          skipped = value;
+        } else if (key === 'expected failures') {
+          expectedFailures = value;
+        }
+      }
+    }
+
+    if (!valid) {
+      continue;
+    }
+
+    const failed = failures + errors;
+    const passed = total - failed - skipped - expectedFailures;
+    if (passed < 0) {
+      continue;
+    }
+
+    return { passed, failed, skipped };
+  }
+
+  return null;
+}
+
+function parseTestSummaryWithKind(
   text: string,
-): { passed: number; failed: number; skipped: number } | null {
+): { summary: TestSummary; kind: TestRunKind } | null {
   const clean = stripAnsi(text);
 
   const vitestMatch =
@@ -410,9 +467,12 @@ export function parseTestSummary(
     );
   if (vitestMatch) {
     return {
-      passed: Number(vitestMatch[2]),
-      failed: vitestMatch[1] ? Number(vitestMatch[1]) : 0,
-      skipped: vitestMatch[3] ? Number(vitestMatch[3]) : 0,
+      kind: 'vitest',
+      summary: {
+        passed: Number(vitestMatch[2]),
+        failed: vitestMatch[1] ? Number(vitestMatch[1]) : 0,
+        skipped: vitestMatch[3] ? Number(vitestMatch[3]) : 0,
+      },
     };
   }
 
@@ -428,20 +488,33 @@ export function parseTestSummary(
       failed += Number(m[2]);
       skipped += Number(m[3]);
     }
-    return { passed, failed, skipped };
+    return { kind: 'cargo', summary: { passed, failed, skipped } };
   }
 
   const genericMatch =
     /(\d+)\s+passed,\s+(\d+)\s+failed(?:,\s+\d+\s+errors?)?(?:,\s+(\d+)\s+skipped)?/.exec(clean);
   if (genericMatch) {
     return {
-      passed: Number(genericMatch[1]),
-      failed: Number(genericMatch[2]),
-      skipped: genericMatch[3] ? Number(genericMatch[3]) : 0,
+      kind: 'generic',
+      summary: {
+        passed: Number(genericMatch[1]),
+        failed: Number(genericMatch[2]),
+        skipped: genericMatch[3] ? Number(genericMatch[3]) : 0,
+      },
     };
   }
 
+  const unittestSummary = parseUnittestSummary(clean);
+  if (unittestSummary) {
+    return { kind: 'unittest', summary: unittestSummary };
+  }
+
   return null;
+}
+
+export function parseTestSummary(text: string): TestSummary | null {
+  const parsed = parseTestSummaryWithKind(text);
+  return parsed ? parsed.summary : null;
 }
 
 function truncateCommandDetail(commandLine: string): string {
@@ -509,34 +582,56 @@ function fileBaseName(rawPath: string): string {
   return idx >= 0 ? k.slice(idx + 1) : k;
 }
 
+const OUTPUT_TRUNCATED_RE = /output was truncated/i;
+const COMMAND_TRUNCATED_RE = /output was truncated|<truncated\s+\d+\s+(?:lines?|bytes?)>/i;
+
 interface GitStatusInfo {
-  treeState: 'clean' | 'dirty' | 'unrecognized';
+  treeState: 'clean' | 'dirty' | 'untracked_only' | 'mixed' | 'unrecognized';
   changedPaths: string[];
 }
 
-function findLastGitStatus(commands: readonly CommandRecord[]): GitStatusInfo | null {
-  let lastCmd: CommandRecord | null = null;
-  let lastPart = '';
+function preprocessGitStatusOutput(rawOutput: string): {
+  cleanOut: string;
+  isTruncated: boolean;
+} {
+  let cleanOut = stripAnsi(rawOutput);
+  const isTruncated = COMMAND_TRUNCATED_RE.test(cleanOut);
 
-  for (const cmd of commands) {
-    for (const part of splitTopLevelCommands(cmd.commandLine)) {
-      if (/^git\s+status(?:\s|$)/i.test(part)) {
-        lastCmd = cmd;
-        lastPart = part;
-      }
-    }
-  }
-
-  if (!lastCmd) {
-    return null;
-  }
-
-  const cleanOut = stripAnsi(lastCmd.output).replace(
+  cleanOut = cleanOut.replace(
+    /^\s*Created At:[^\r\n]*\r?\nCompleted At:[^\r\n]*(?:\r?\n|$)/i,
+    '',
+  );
+  cleanOut = cleanOut.replace(
     /^\s*(?:The\s+command|Command)\s+exited\s+with\s+code\s+-?\d+\.\s*(?:(?:Command\s+output|Output):\s*)?/i,
     '',
   );
 
-  const isShort = /\s(?:--short\b|-s\b|--porcelain(?:=\S+)?\b)/i.test(lastPart);
+  if (cleanOut.trim() === 'No output from the command.') {
+    cleanOut = '';
+  } else {
+    const stdoutPrefix = /^\s*Stdout:\r?\n/i.exec(cleanOut);
+    if (stdoutPrefix) {
+      const afterStdout = cleanOut.slice(stdoutPrefix[0].length);
+      const stderrMatch = /^(?:([\s\S]*?)\r?\n)?Stderr:(?:[^\r\n]*(?:\r?\n[\s\S]*)?)?$/i.exec(
+        afterStdout,
+      );
+      if (stderrMatch) {
+        cleanOut = stderrMatch[1] ?? '';
+      }
+    }
+  }
+
+  return { cleanOut, isTruncated };
+}
+
+function parseGitStatusCommand(
+  cmd: CommandRecord,
+  gitStatusParts: readonly string[],
+  allParts: readonly string[],
+): GitStatusInfo {
+  const lastPart = gitStatusParts[gitStatusParts.length - 1];
+  const isShort = /\s(?:--short|--porcelain(?:=\S+)?|-s[a-z]*)(?=\s|$)/i.test(lastPart);
+  const { cleanOut, isTruncated } = preprocessGitStatusOutput(cmd.output);
   const changedPaths: string[] = [];
 
   for (const rawLine of cleanOut.split(/\r?\n/)) {
@@ -554,6 +649,9 @@ function findLastGitStatus(commands: readonly CommandRecord[]): GitStatusInfo | 
     }
 
     if (isShort) {
+      if (rawLine.startsWith('## ')) {
+        continue;
+      }
       const mShort = /^[ MADRCU?!]{1,2}\s+(.+)$/.exec(rawLine);
       if (mShort) {
         for (const p of mShort[1].split(' -> ')) {
@@ -574,30 +672,75 @@ function findLastGitStatus(commands: readonly CommandRecord[]): GitStatusInfo | 
     }
   }
 
+  if (isTruncated) {
+    return { treeState: 'unrecognized', changedPaths };
+  }
+
+  let rawState: 'clean' | 'dirty' | 'untracked_only' | 'unrecognized';
   if (isShort) {
     const trimmedOut = cleanOut.trim();
     if (/^fatal:/i.test(trimmedOut)) {
-      return { treeState: 'unrecognized', changedPaths };
+      rawState = 'unrecognized';
+    } else {
+      const nonBranchLines = cleanOut
+        .split(/\r?\n/)
+        .filter((l) => l.trim() !== '' && !l.startsWith('## '));
+      if (nonBranchLines.length === 0) {
+        rawState = 'clean';
+      } else if (nonBranchLines.every((l) => l.startsWith('??'))) {
+        rawState = 'untracked_only';
+      } else {
+        rawState = 'dirty';
+      }
     }
-    return {
-      treeState: trimmedOut === '' ? 'clean' : 'dirty',
-      changedPaths,
-    };
-  }
-
-  if (
-    /Changes not staged|Changes to be committed|Untracked files|(?:^|\n)\s*(?:modified|deleted|new file|renamed):/i.test(
+  } else if (
+    /Changes not staged|Changes to be committed|(?:^|\n)\s*(?:modified|deleted|new file|renamed):/i.test(
       cleanOut,
     )
   ) {
-    return { treeState: 'dirty', changedPaths };
+    rawState = 'dirty';
+  } else if (/Untracked files/i.test(cleanOut)) {
+    rawState = 'untracked_only';
+  } else if (/nothing to commit,\s*working tree clean/i.test(cleanOut)) {
+    rawState = 'clean';
+  } else {
+    rawState = 'unrecognized';
   }
 
-  if (/nothing to commit,\s*working tree clean/i.test(cleanOut)) {
-    return { treeState: 'clean', changedPaths };
+  const isMixed =
+    rawState !== 'unrecognized' &&
+    (gitStatusParts.length !== 1 ||
+      allParts.some(
+        (part) =>
+          !/^git\s+status(?:\s|$)/i.test(part) &&
+          !/^(?:cd|Set-Location|sl|pushd)(?:\s|$)/i.test(part),
+      ));
+
+  return {
+    treeState: isMixed ? 'mixed' : rawState,
+    changedPaths,
+  };
+}
+
+function collectGitStatus(commands: readonly CommandRecord[]): {
+  lastGitStatus: GitStatusInfo | null;
+  allChangedPaths: string[];
+} {
+  let lastGitStatus: GitStatusInfo | null = null;
+  const allChangedPaths: string[] = [];
+
+  for (const cmd of commands) {
+    const allParts = splitTopLevelCommands(cmd.commandLine);
+    const gitStatusParts = allParts.filter((part) => /^git\s+status(?:\s|$)/i.test(part));
+    if (gitStatusParts.length === 0) {
+      continue;
+    }
+    const info = parseGitStatusCommand(cmd, gitStatusParts, allParts);
+    lastGitStatus = info;
+    allChangedPaths.push(...info.changedPaths);
   }
 
-  return { treeState: 'unrecognized', changedPaths };
+  return { lastGitStatus, allChangedPaths };
 }
 
 function normalizeFileLinksInLine(line: string): string {
@@ -658,6 +801,18 @@ const NEGATED_DONE_RE =
 
 const TYPECHECK_TOPIC_RE = /(?<![а-яёa-z])(проверк[аи]\s+типов|typecheck|tsc)(?![а-яёa-z])/iu;
 const BUILD_TOPIC_RE = /(?<![а-яёa-z])(сборк[аи]|build)(?![а-яёa-z])/iu;
+
+const TEST_SUCCESS_WORD_RE =
+  /(?<![\p{L}\p{N}_])(?:пройден\p{L}*|прошл\p{L}*|проход\p{L}*|зел[её]н\p{L}*|успешн\p{L}*|green|pass(?:ed|ing|es)?|ok)(?![\p{L}\p{N}_])|✅|✔/iu;
+
+function matchesBuildClaim(part: string): boolean {
+  return (
+    matchesBuild(part) ||
+    /^(?:npm\s+run\s+tauri\s+build|npx\s+tauri\s+build|cargo\s+(?:tauri\s+)?build)(?:\s|$)/i.test(
+      part.trim(),
+    )
+  );
+}
 
 const DELETE_PART_RE = /^\(?\s*(?:Remove-Item|rm|del|erase|rmdir|rd|ri)\b/i;
 
@@ -1000,10 +1155,12 @@ export function buildAuditPacket(
   const filesWritten = summarizeFiles(accesses, 'write');
 
   const testRuns: TestRun[] = [];
+  const lastRunByKind = new Map<TestRunKind, { stepIdx: number; passed: number }>();
   const commits: CommitRecord[] = [];
   const seenCommitHashes = new Set<string>();
   const outputHexTokens: string[] = [];
   let hasCommandTruncation = false;
+  let hasTestRunTruncation = false;
 
   const toolNameByCallId = new Map<string, string>();
   for (const s of sortedSteps) {
@@ -1025,12 +1182,14 @@ export function buildAuditPacket(
       }
 
       const rawText = s.tool_result.text;
-      if (/output was truncated/i.test(rawText)) {
+      const cleanText = stripAnsi(rawText);
+      if (OUTPUT_TRUNCATED_RE.test(cleanText)) {
         hasCommandTruncation = true;
       }
 
-      const summary = parseTestSummary(rawText);
-      if (summary) {
+      const parsedSummary = parseTestSummaryWithKind(rawText);
+      if (parsedSummary) {
+        const { summary, kind } = parsedSummary;
         testRuns.push({
           stepIdx: s.idx,
           callId: s.tool_result.call_id,
@@ -1038,9 +1197,12 @@ export function buildAuditPacket(
           failed: summary.failed,
           skipped: summary.skipped,
         });
+        lastRunByKind.set(kind, { stepIdx: s.idx, passed: summary.passed });
+        if (COMMAND_TRUNCATED_RE.test(cleanText)) {
+          hasTestRunTruncation = true;
+        }
       }
 
-      const cleanText = stripAnsi(rawText);
       for (const m of cleanText.matchAll(/\[([\w\-/.]+) ([0-9a-f]{7,40})\] ([^\r\n]+)/g)) {
         const branch = m[1];
         const hash = m[2];
@@ -1081,7 +1243,14 @@ export function buildAuditPacket(
 
   const claims: Claim[] = [];
   if (finalResponse !== null) {
-    claims.push(...extractLoadedClaims(finalResponse, sortedSteps, commands));
+    claims.push(
+      ...extractLoadedClaims(
+        finalResponse,
+        sortedSteps,
+        commands,
+        config.autoLoadedRules ?? [],
+      ),
+    );
     const seenTestCounts = new Set<number>();
     const testCountRe =
       /(?<![\p{L}\p{N}-])(\d{2,5})\s*(?:passed|тест(?:ов|а|ы)?(?![а-яё])|tests?\b(?!\s+files?\b))/giu;
@@ -1092,15 +1261,27 @@ export function buildAuditPacket(
       }
     }
 
+    let testKindSum: { sum: number; detail: string } | null = null;
+    if (lastRunByKind.size >= 2) {
+      const orderedLastRuns = [...lastRunByKind.values()].sort(
+        (a, b) => a.stepIdx - b.stepIdx,
+      );
+      testKindSum = {
+        sum: orderedLastRuns.reduce((acc, r) => acc + r.passed, 0),
+        detail: `Сумма последних прогонов: ${orderedLastRuns.map((r) => r.passed).join(' + ')}`,
+      };
+    }
+
     const seenClaimHashes = new Set<string>();
     const commitHashRe = /\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g;
     const taskLower = (config.taskText ?? '').toLowerCase();
     const promptLower = (prompt ?? '').toLowerCase();
 
     const writeAccesses = accesses.filter((a) => a.kind === 'write');
-    const lastGitStatus = findLastGitStatus(commands);
+    const { lastGitStatus, allChangedPaths: gitStatusChangedPaths } =
+      collectGitStatus(commands);
     const hasTypecheckOk = commands.some((c) => commandRunsMatcher(c, matchesTypecheck));
-    const hasBuildOk = commands.some((c) => commandRunsMatcher(c, matchesBuild));
+    const hasBuildOk = commands.some((c) => commandRunsMatcher(c, matchesBuildClaim));
 
     const seenFileClaims = new Set<string>();
     let seenTreeClean = false;
@@ -1160,14 +1341,28 @@ export function buildAuditPacket(
               DELETE_PART_RE.test(part) && part.toLowerCase().includes(base),
           ),
         );
-        claims.push({
-          kind,
-          text: rawPathText,
-          status: wasDeleted ? 'confirmed' : 'contradicted',
-          detail: wasDeleted
-            ? 'Есть команда удаления этого файла'
-            : 'В сессии нет удаления этого файла',
-        });
+        if (wasDeleted) {
+          claims.push({
+            kind,
+            text: rawPathText,
+            status: 'confirmed',
+            detail: 'Есть команда удаления этого файла',
+          });
+        } else if (wasWritten) {
+          claims.push({
+            kind,
+            text: rawPathText,
+            status: 'unverified',
+            detail: 'Файл правился в сессии, команды удаления нет',
+          });
+        } else {
+          claims.push({
+            kind,
+            text: rawPathText,
+            status: 'contradicted',
+            detail: 'В сессии нет удаления этого файла',
+          });
+        }
         return;
       }
 
@@ -1187,6 +1382,15 @@ export function buildAuditPacket(
           status: 'unverified',
           detail: 'Файл упоминается в командах, но записи инструментом нет',
         });
+      } else if (
+        gitStatusChangedPaths.some((p) => matchFilePath(rawPathText, p))
+      ) {
+        claims.push({
+          kind,
+          text: rawPathText,
+          status: 'unverified',
+          detail: 'Файл значится изменённым в git status, записи инструментом нет',
+        });
       } else {
         claims.push({
           kind,
@@ -1205,6 +1409,9 @@ export function buildAuditPacket(
         if (!isPassedMatch && SINGLE_FILE_PATH_RE.test(line)) {
           continue;
         }
+        if (testRuns.length === 0 && !isPassedMatch && !TEST_SUCCESS_WORD_RE.test(line)) {
+          continue;
+        }
         const num = Number(m[1]);
         if (seenTestCounts.has(num)) {
           continue;
@@ -1218,7 +1425,14 @@ export function buildAuditPacket(
             status: 'confirmed',
             detail: `Есть прогон с ${num} пройденными тестами`,
           });
-        } else if (hasCommandTruncation) {
+        } else if (testKindSum !== null && num === testKindSum.sum) {
+          claims.push({
+            kind: 'test_count',
+            text: m[0],
+            status: 'confirmed',
+            detail: testKindSum.detail,
+          });
+        } else if (hasCommandTruncation || hasTestRunTruncation) {
           claims.push({
             kind: 'test_count',
             text: m[0],
@@ -1348,6 +1562,20 @@ export function buildAuditPacket(
               text: treeMatch[0],
               status: 'unverified',
               detail: 'Вывод git status отсутствует или не распознан',
+            });
+          } else if (lastGitStatus.treeState === 'mixed') {
+            claims.push({
+              kind: 'tree_clean',
+              text: treeMatch[0],
+              status: 'unverified',
+              detail: 'git status запущен вместе с другими командами: вывод не отделить',
+            });
+          } else if (lastGitStatus.treeState === 'untracked_only') {
+            claims.push({
+              kind: 'tree_clean',
+              text: treeMatch[0],
+              status: 'unverified',
+              detail: 'В git status только неотслеживаемые файлы',
             });
           } else if (lastGitStatus.treeState === 'clean') {
             claims.push({
