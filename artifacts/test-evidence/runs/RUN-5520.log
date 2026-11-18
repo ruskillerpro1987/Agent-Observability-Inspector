@@ -1,0 +1,256 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpSubagents.claimsteps.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests | 6 failed) 37ms
+   × mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 1. Ключи; шаг опровержения — последний прогон 21ms
+     → expected [ { id: 'sub-liar', …(5) } ] to deeply equal [ { id: 'sub-liar', …(5) } ]
+   × mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 2. Шага нет — null 5ms
+     → expected [ Array(2) ] to deeply equal [ Array(2) ]
+   × mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 3. Непроверенные 3ms
+     → expected [ { id: 'sub-unparsed', …(5) }, …(1) ] to deeply equal [ { id: 'sub-unparsed', …(5) }, …(1) ]
+   × mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 4. Из какого отчёта 2ms
+     → expected [ [ '5 passed', 3, 10, 3 ], …(2) ] to deeply equal [ [ '5 passed', 2, 10, 3 ], …(2) ]
+   × mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 5. Отчёт не найден в сессии саба 1ms
+     → expected [ { kind: 'tests_passed', …(6) } ] to deeply equal [ { kind: 'tests_passed', …(6) } ]
+   × mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 6. Сходится с subagents, граница отчёта 3ms
+     → expected [ …(4) ] to deeply equal [ …(4) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.claimsteps.test.ts > mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 1. Ключи; шаг опровержения — последний прогон
+AssertionError: expected [ { id: 'sub-liar', …(5) } ] to deeply equal [ { id: 'sub-liar', …(5) } ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "error": false,
+      "id": "sub-liar",
+      "problem_claims": [
+        {
+-         "child_step_idx": 4,
++         "child_step_idx": 5,
+          "detail": "В прогонах саба passed: 3, 4",
+          "kind": "tests_passed",
+          "report_child_step_idx": 5,
+          "report_parent_step_idx": 12,
+          "status": "contradicted",
+
+ ❯ src/analysis/mcpSubagents.claimsteps.test.ts:215:31
+    213| 
+    214|     expect(liarCheck.facts.test_runs.map((r) => r.child_step_idx)).toE…
+    215|     expect(summary.attention).toEqual([
+       |                               ^
+    216|       {
+    217|         id: 'sub-liar',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/analysis/mcpSubagents.claimsteps.test.ts > mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 2. Шага нет — null
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+@@ -1,17 +1,17 @@
+  [
+    {
+-     "child_step_idx": null,
++     "child_step_idx": 3,
+      "detail": "Саб не запускал тесты",
+      "kind": "tests_passed",
+      "report_child_step_idx": 3,
+      "report_parent_step_idx": 21,
+      "status": "contradicted",
+      "text": "4 passed",
+    },
+    {
+-     "child_step_idx": null,
++     "child_step_idx": 3,
+      "detail": "В сессии саба нет такого коммита",
+      "kind": "commit",
+      "report_child_step_idx": 3,
+      "report_parent_step_idx": 21,
+      "status": "contradicted",
+
+ ❯ src/analysis/mcpSubagents.claimsteps.test.ts:263:49
+    261|     const summary = res.payload.summary as SummaryShape;
+    262|     expect(summary.attention).toHaveLength(1);
+    263|     expect(summary.attention[0].problem_claims).toEqual([
+       |                                                 ^
+    264|       {
+    265|         kind: 'tests_passed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/analysis/mcpSubagents.claimsteps.test.ts > mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 3. Непроверенные
+AssertionError: expected [ { id: 'sub-unparsed', …(5) }, …(1) ] to deeply equal [ { id: 'sub-unparsed', …(5) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -2,11 +2,11 @@
+    {
+      "error": false,
+      "id": "sub-unparsed",
+      "problem_claims": [
+        {
+-         "child_step_idx": 3,
++         "child_step_idx": 5,
+          "detail": "Тесты запускались, но итог прогона не распознан",
+          "kind": "tests_passed",
+          "report_child_step_idx": 5,
+          "report_parent_step_idx": 10,
+          "status": "unverified",
+
+ ❯ src/analysis/mcpSubagents.claimsteps.test.ts:312:31
+    310| 
+    311|     const summary = res.payload.summary as SummaryShape;
+    312|     expect(summary.attention).toEqual([
+       |                               ^
+    313|       {
+    314|         id: 'sub-unparsed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/analysis/mcpSubagents.claimsteps.test.ts > mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 4. Из какого отчёта
+AssertionError: expected [ [ '5 passed', 3, 10, 3 ], …(2) ] to deeply equal [ [ '5 passed', 2, 10, 3 ], …(2) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "5 passed",
+-     2,
++     3,
+      10,
+      3,
+    ],
+    [
+      "5 passed",
+-     2,
++     5,
+      30,
+      5,
+    ],
+    [
+      "3f9c2ab",
+-     null,
++     5,
+      30,
+      5,
+    ],
+  ]
+
+ ❯ src/analysis/mcpSubagents.claimsteps.test.ts:391:7
+    389|         c.report_child_step_idx,
+    390|       ]),
+    391|     ).toEqual([
+       |       ^
+    392|       ['5 passed', 2, 10, 3],
+    393|       ['5 passed', 2, 30, 5],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/analysis/mcpSubagents.claimsteps.test.ts > mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 5. Отчёт не найден в сессии саба
+AssertionError: expected [ { kind: 'tests_passed', …(6) } ] to deeply equal [ { kind: 'tests_passed', …(6) } ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    {
+-     "child_step_idx": 2,
++     "child_step_idx": null,
+      "detail": "В прогонах саба passed: 3",
+      "kind": "tests_passed",
+      "report_child_step_idx": null,
+      "report_parent_step_idx": 15,
+      "status": "contradicted",
+
+ ❯ src/analysis/mcpSubagents.claimsteps.test.ts:427:49
+    425|     expect(otherCheck.reports[0].child_step_idx).toBeNull();
+    426|     expect(summary.attention).toHaveLength(1);
+    427|     expect(summary.attention[0].problem_claims).toEqual([
+       |                                                 ^
+    428|       {
+    429|         kind: 'tests_passed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/analysis/mcpSubagents.claimsteps.test.ts > mcpSubagents: шаги в элементах summary.attention[].problem_claims (шаг 9.19, п.5) > 6. Сходится с subagents, граница отчёта
+AssertionError: expected [ …(4) ] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+@@ -1,20 +1,20 @@
+  [
+    [
+      {
+-       "child_step_idx": 2,
++       "child_step_idx": 3,
+        "detail": "В прогонах саба passed: 3",
+        "kind": "tests_passed",
+        "report_child_step_idx": 3,
+        "report_parent_step_idx": 10,
+        "status": "contradicted",
+        "text": "5 passed",
+      },
+    ],
+    [
+      {
+-       "child_step_idx": null,
++       "child_step_idx": 2,
+        "detail": "Саб не запускал тесты",
+        "kind": "tests_passed",
+        "report_child_step_idx": 2,
+        "report_parent_step_idx": 30,
+        "status": "contradicted",
+@@ -22,20 +22,20 @@
+      },
+    ],
+    [],
+    [
+      {
+-       "child_step_idx": 5,
++       "child_step_idx": 6,
+        "detail": "В прогонах саба passed: 3",
+        "kind": "tests_passed",
+        "report_child_step_idx": 6,
+        "report_parent_step_idx": 40,
+        "status": "contradicted",
+        "text": "7 passed",
+      },
+      {
+-       "child_step_idx": null,
++       "child_step_idx": 6,
+        "detail": "В сессии саба нет такого коммита",
+        "kind": "commit",
+        "report_child_step_idx": 6,
+        "report_parent_step_idx": 40,
+        "status": "contradicted",
+
+ ❯ src/analysis/mcpSubagents.claimsteps.test.ts:516:60
+    514|       );
+    515| 
+    516|     expect(summary.attention.map((e) => e.problem_claims)).toEqual(exp…
+       |                                                            ^
+    517|     for (const entry of summary.attention) {
+    518|       for (const claim of entry.problem_claims) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  06:49:07
+   Duration  581ms (transform 180ms, setup 0ms, collect 236ms, tests 37ms, environment 0ms, prepare 98ms)
+
