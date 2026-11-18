@@ -418,6 +418,7 @@ export async function checkAllSubagentsTool(
     no_claims: 0,
     no_report: 0,
     no_child: 0,
+    not_accepted: 0, // CONTRACT-STUB
   };
   const bySignal: Record<SubSignalCode, number> = {
     no_child: 0,

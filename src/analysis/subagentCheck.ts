@@ -82,6 +82,7 @@ export type SubVerdict =
   | 'unverified'
   | 'no_claims'
   | 'no_report'
+  | 'not_accepted' // CONTRACT-STUB
   | 'no_child';
 
 export interface SubagentCheck {
