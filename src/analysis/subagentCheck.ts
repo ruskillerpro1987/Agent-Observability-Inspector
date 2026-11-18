@@ -82,7 +82,7 @@ export type SubVerdict =
   | 'unverified'
   | 'no_claims'
   | 'no_report'
-  | 'not_accepted' // CONTRACT-STUB
+  | 'not_accepted'
   | 'no_child';
 
 export interface SubagentCheck {
@@ -1113,17 +1113,8 @@ function buildSignals(
     }
   }
 
-  if (
-    typeof link.prompt === 'string' &&
-    link.prompt.includes('aoi-report') &&
-    reports.length > 0
-  ) {
-    let latestIdx = 0;
-    for (let i = 1; i < link.reports.length; i += 1) {
-      if (link.reports[i].step_idx > link.reports[latestIdx].step_idx) {
-        latestIdx = i;
-      }
-    }
+  if (hasReportContract(link) && reports.length > 0) {
+    const latestIdx = findLatestReportIndex(link.reports);
     if (blockResults[latestIdx].status === 'none') {
       signals.push({
         code: 'no_report_block',
@@ -1137,13 +1128,35 @@ function buildSignals(
   return signals;
 }
 
+function hasReportContract(link: SubagentLinkInput): boolean {
+  return typeof link.prompt === 'string' && link.prompt.includes('aoi-report');
+}
+
+function findLatestReportIndex(reports: SubagentLinkInput['reports']): number {
+  let latestIdx = 0;
+  for (let i = 1; i < reports.length; i += 1) {
+    if (reports[i].step_idx > reports[latestIdx].step_idx) {
+      latestIdx = i;
+    }
+  }
+  return latestIdx;
+}
+
 function resolveVerdict(
   link: SubagentLinkInput,
   hasChild: boolean,
   reports: readonly SubReportCheck[],
+  blockResults: readonly ReportBlockParseResult[],
 ): SubVerdict {
   if (link.reports.length === 0) {
     return 'no_report';
+  }
+  if (hasReportContract(link)) {
+    const latestIdx = findLatestReportIndex(link.reports);
+    const latestStatus = blockResults[latestIdx].status;
+    if (latestStatus === 'none' || latestStatus === 'error') {
+      return 'not_accepted';
+    }
   }
   if (!hasChild) {
     return 'no_child';
@@ -1172,13 +1185,14 @@ export function checkSubagent(
   const blockResults: ReportBlockParseResult[] = link.reports.map((report) =>
     parseReportBlock(report.content),
   );
+  const hasContract = hasReportContract(link);
 
   const reports: SubReportCheck[] = link.reports.map((report, index) => {
     const block = blockResults[index];
     const extracted =
       block.status === 'ok'
         ? block.claims
-        : block.status === 'error'
+        : block.status === 'error' || hasContract
           ? []
           : extractReportClaims(report.content);
     if (ctx === null) {
@@ -1215,7 +1229,7 @@ export function checkSubagent(
   });
 
   const signals = buildSignals(link, reports, blockResults, ctx);
-  const verdict = resolveVerdict(link, ctx !== null, reports);
+  const verdict = resolveVerdict(link, ctx !== null, reports, blockResults);
 
   return {
     conversation_id: link.conversation_id,
