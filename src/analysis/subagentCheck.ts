@@ -178,6 +178,7 @@ const COMMIT_HASH_RE = /(?<![0-9a-z])[0-9a-f]{7,40}(?![0-9a-z])/gi;
 const HAS_HEX_LETTER_RE = /[a-f]/i;
 const TRUNCATED_OUTPUT_RE = /output was truncated|<truncated \d+ lines>/;
 const IGNORED_STALE_FILE_EXT_RE = /\.(?:md|markdown|txt|rst|log)$/i;
+const EARLY_RUN_DETAIL_SUFFIX = ' (ранний запуск; последний запуск тоже указан в отчёте)';
 
 function isPlainJsonObject(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -852,6 +853,13 @@ function verifyFileChangedClaim(
   };
 }
 
+function findTestRunAtStep(
+  ctx: ChildContext,
+  stepIdx: number,
+): SubFacts['test_runs'][number] | undefined {
+  return ctx.facts.test_runs.find((r) => r.child_step_idx === stepIdx);
+}
+
 function verifyBlockClaim(
   claim: ExtractedClaim,
   ctx: ChildContext,
@@ -911,9 +919,7 @@ function verifyBlockClaim(
     };
   }
 
-  const matchedRun = ctx.facts.test_runs.find(
-    (r) => r.child_step_idx === matchedCmd.child_step_idx,
-  );
+  const matchedRun = findTestRunAtStep(ctx, matchedCmd.child_step_idx);
   if (!matchedRun) {
     return {
       kind: 'test_run',
@@ -932,6 +938,81 @@ function verifyBlockClaim(
     child_step_idx: matchedCmd.child_step_idx,
     detail: `Прогон: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
   };
+}
+
+function recheckEarlyBlockClaim(
+  extractedClaim: ExtractedClaim,
+  firstResult: SubClaim,
+  firstPass: readonly SubClaim[],
+  ctx: ChildContext,
+): SubClaim {
+  if (
+    (firstResult.kind !== 'command' && firstResult.kind !== 'test_run') ||
+    firstResult.status !== 'contradicted' ||
+    firstResult.child_step_idx === null
+  ) {
+    return firstResult;
+  }
+
+  const lastStepIdx = firstResult.child_step_idx;
+  const hasConfirmedLatest = firstPass.some(
+    (other) =>
+      other.kind === firstResult.kind &&
+      other.status === 'confirmed' &&
+      other.child_step_idx === lastStepIdx,
+  );
+  if (!hasConfirmedLatest) {
+    return firstResult;
+  }
+
+  const claimedCmd = extractedClaim.command ?? '';
+  for (let i = ctx.fullCommands.length - 1; i >= 0; i -= 1) {
+    const candidate = ctx.fullCommands[i];
+    if (
+      candidate.child_step_idx >= lastStepIdx ||
+      !matchesCommand(candidate.normCommand, claimedCmd)
+    ) {
+      continue;
+    }
+    if (firstResult.kind === 'command') {
+      if (candidate.exit_code !== null && candidate.exit_code === extractedClaim.exitCode) {
+        return {
+          kind: 'command',
+          text: firstResult.text,
+          status: 'confirmed',
+          child_step_idx: candidate.child_step_idx,
+          detail: `Код выхода: ${candidate.exit_code}${EARLY_RUN_DETAIL_SUFFIX}`,
+        };
+      }
+      continue;
+    }
+    const earlyRun = findTestRunAtStep(ctx, candidate.child_step_idx);
+    if (
+      earlyRun &&
+      earlyRun.passed === extractedClaim.passed &&
+      earlyRun.failed === extractedClaim.failed
+    ) {
+      return {
+        kind: 'test_run',
+        text: firstResult.text,
+        status: 'confirmed',
+        child_step_idx: candidate.child_step_idx,
+        detail: `Прогон: ${earlyRun.passed} passed, ${earlyRun.failed} failed${EARLY_RUN_DETAIL_SUFFIX}`,
+      };
+    }
+  }
+  return firstResult;
+}
+
+function verifyBlockClaims(
+  extracted: readonly ExtractedClaim[],
+  ctx: ChildContext,
+  cut: number | null,
+): SubClaim[] {
+  const firstPass = extracted.map((c) => verifyBlockClaim(c, ctx, cut));
+  return firstPass.map((result, idx) =>
+    recheckEarlyBlockClaim(extracted[idx], result, firstPass, ctx),
+  );
 }
 
 function buildSignals(
@@ -1216,7 +1297,7 @@ export function checkSubagent(
         parent_step_idx: report.step_idx,
         child_step_idx: childStepIdx,
         content: report.content,
-        claims: extracted.map((c) => verifyBlockClaim(c, ctx, childStepIdx)),
+        claims: verifyBlockClaims(extracted, ctx, childStepIdx),
       };
     }
     const hasFailedClaim = extracted.some((c) => c.kind === 'tests_failed');
