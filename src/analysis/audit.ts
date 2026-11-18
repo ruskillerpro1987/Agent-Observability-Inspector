@@ -46,6 +46,8 @@ export interface AuditConfig {
   integrityChecks?: boolean;
   promptScope?: boolean;
   taskText?: string | null;
+  // CONTRACT-STUB
+  autoLoadedRules?: string[];
   repoChecks?: boolean;
   repoReader?: RepoReader;
 }
