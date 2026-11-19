@@ -1,2240 +1,1750 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-19T04:58:34.627Z, HEAD `bd57b62`
+> Сессия начата 2026-11-19T07:09:39.516Z, HEAD `73168b9`
 
-### RUN-5968 — step 9.25 step0 cargo test
-- Время: 2026-11-19T04:58:51.542Z · длительность 28.0s
-- HEAD: `bd57b62` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+### RUN-6048 — step 9.26 step0 npm test
+- Время: 2026-11-19T07:09:44.518Z · длительность 106.0s
+- HEAD: `73168b9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6048.log` (sha256 c8e6e27e0367b27f)
+
+```text
+ Test Files  198 passed (198)
+      Tests  3144 passed (3144)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4035ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  649ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4369ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4381ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6117ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3363ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3527ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1142ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  967ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3667ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3670ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3810ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  615ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  701ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  698ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  736ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  769ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  671ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  550ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  650ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  325ms
+ Test Files  198 passed (198)
+      Tests  3144 passed (3144)
+   Start at  08:09:45
+   Duration  105.02s (transform 7.33s, setup 0ms, collect 30.38s, tests 305.73s, environment 65.61s, prepare 28.15s)
+```
+
+### RUN-6049 — step 9.26 step0 cargo test
+- Время: 2026-11-19T07:11:41.566Z · длительность 3.8s
+- HEAD: `73168b9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5968.log` (sha256 22f2cc116fea78e1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6049.log` (sha256 1c6040fa0f8fef70)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.76s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-     Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
-running 5 tests
-test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
-test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
-test e1_retries_nonzero_is_read_from_field_14 ... ok
-test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
-test e5_json_field_names_match_ts_types ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
-running 10 tests
-test t3_step_indices_packed_and_unpacked ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t5_model_identity_label_all_four_cases ... ok
-test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-5969 — step 9.25 step0 npm test
-- Время: 2026-11-19T05:00:35.748Z · длительность 115.0s
-- HEAD: `bd57b62` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5969.log` (sha256 7c6539dbc2f3cbbb)
-
-```text
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 15ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  453ms
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
- Test Files  1 failed | 195 passed (196)
-      Tests  1 failed | 3123 passed (3124)
---- tail ---
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1244ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1028ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3972ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4157ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4197ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  673ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  771ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  769ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  745ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  799ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  750ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  621ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  627ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  356ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/mcpServer.test.ts > MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-Expected: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
-Received: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
- ❯ src/analysis/mcpServer.test.ts:1024:35
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 195 passed (196)
-      Tests  1 failed | 3123 passed (3124)
-   Start at  06:00:36
-   Duration  114.06s (transform 7.85s, setup 0ms, collect 32.40s, tests 335.14s, environment 76.36s, prepare 30.26s)
-```
-
-### RUN-5970 — step 9.25 typecheck before tester commit
-- Время: 2026-11-19T05:16:08.111Z · длительность 7.5s
-- HEAD: `6f2118e` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5970.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-5971 — step 9.25 typecheck
-- Время: 2026-11-19T05:16:38.771Z · длительность 7.2s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5971.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-5972 — step 9.25 check_roles
-- Время: 2026-11-19T05:16:49.209Z · длительность 0.3s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/check_roles.mjs --base bd57b62`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5972.log` (sha256 c2b5e4c2153c4c50)
-
-```text
-6f2118e [orchestrator] chore(step-9.25): add task spec and contract stubs (2 файлов)
-baa578f [tester      ] test(step-9.25): add delegate chain tests and update MCP/guide expectations (4 файлов)
-! HEAD: осталась заготовка CONTRACT-STUB: src/analysis/subagentCheck.ts:16:export interface DelegateInput { // CONTRACT-STUB
-! HEAD: осталась заготовка CONTRACT-STUB: src/analysis/subagentCheck.ts:1271:  _delegates: readonly DelegateInput[] = [], // CONTRACT-STUB
-ROLES VIOLATED (2)
-```
-
-### RUN-5973 — step 9.25 red npm test
-- Время: 2026-11-19T05:16:54.504Z · длительность 131.8s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5973.log` (sha256 7304b0d87ad73f5a)
-
-```text
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 18ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 1. L11, test_runs [C 4/0] с delegates → вердикт contradicted, заявление contradicted шаг 5 и detail по сабу, reports[0].child_step_idx 9 23ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 2. H11, test_runs [C 3/1] → confirmed шаг 3 и detail по сабу; вердикт confirmed 5ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 3. H11, test_runs [3/0, 4/1] → оба contradicted 2ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 5. H11, commands [C exit 1, C exit 0] → confirmed и contradicted, оба шаг 3, оба detail Код выхода: 1 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 6. H11, у саба запуски node other.mjs без exit_code и node t2.mjs без итога тестов → оба unverified с точным detail 6ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 7. H11, у саба добавлен зелёный запуск C → test_runs [4/0] confirmed с шагом последнего запуска 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 8. H11, у саба добавлен зелёный запуск, test_runs [3/1, 4/0] → contradicted и confirmed (ранний запуск не применяется) 2ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 9. H11, test_runs [3/1]: call_step_idx 8 (после отчёта 7) → unverified; call_step_idx 7 → confirmed 7ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 10. H11, два саба (g-later с call_step_idx 5 первым, исходный вторым), test_runs [4/0, 3/1] → confirmed и contradicted, оба по g-later с шагом 5 2ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted 4ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 5ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 5ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 4ms
-   × docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 ТЗ) > содержит заголовок раздела и ключевые команды/инструменты/переменную окружения 11ms
-AssertionError: По сабу: expected '# Проверка сессии агента: руководство…' to contain 'По сабу'
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected [ { kind: 'command', …(4) }, …(1) ] to deeply equal [ { kind: 'command', …(4) }, …(1) ]
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
- Test Files  3 failed | 194 passed (197)
-      Tests  16 failed | 3126 passed (3142)
---- tail ---
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:724:42
-    722|     };
-    723|     expect(summary.errors).toBe(0);
-    724|     expect(summary.attention[0].verdict).toBe('contradicted');
-       |                                          ^
-    725|     expect(summary.attention[0].problem_claims[0]).toEqual({
-    726|       kind: 'test_run',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-Expected: "contradicted"
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:747:27
-    745|       reports: Array<{ claims: unknown[] }>;
-    746|     };
-    747|     expect(check.verdict).toBe('contradicted');
-       |                           ^
-    748|     expect(check.reports[0].claims).toEqual([
-    749|       {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
- Test Files  3 failed | 194 passed (197)
-      Tests  16 failed | 3126 passed (3142)
-   Start at  06:16:55
-   Duration  130.56s (transform 10.62s, setup 0ms, collect 35.47s, tests 413.68s, environment 69.87s, prepare 32.44s)
-```
-
-### RUN-5974 — step 9.25 red cargo test
-- Время: 2026-11-19T05:19:10.813Z · длительность 4.9s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5974.log` (sha256 b77994707a704a70)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
 running 5 tests
 test e1_retries_nonzero_is_read_from_field_14 ... ok
-test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
 test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
-test e5_json_field_names_match_ts_types ... ok
 test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
+test e5_json_field_names_match_ts_types ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
 test t5_model_identity_label_all_four_cases ... ok
 test t3_step_indices_packed_and_unpacked ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-5975 — step 9.25 builder step0 npm test
-- Время: 2026-11-19T05:37:43.468Z · длительность 124.8s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5975.log` (sha256 117c01fcaa99d881)
+### RUN-6050 — step 9.26 pre-commit typecheck
+- Время: 2026-11-19T07:15:14.350Z · длительность 5.1s
+- HEAD: `73168b9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6050.log` (sha256 0683456be1c7d093)
 
 ```text
-   × docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 ТЗ) > содержит заголовок раздела и ключевые команды/инструменты/переменную окружения 12ms
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 15ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 1. L11, test_runs [C 4/0] с delegates → вердикт contradicted, заявление contradicted шаг 5 и detail по сабу, reports[0].child_step_idx 9 27ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 2. H11, test_runs [C 3/1] → confirmed шаг 3 и detail по сабу; вердикт confirmed 4ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 3. H11, test_runs [3/0, 4/1] → оба contradicted 3ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 5. H11, commands [C exit 1, C exit 0] → confirmed и contradicted, оба шаг 3, оба detail Код выхода: 1 2ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 6. H11, у саба запуски node other.mjs без exit_code и node t2.mjs без итога тестов → оба unverified с точным detail 7ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 7. H11, у саба добавлен зелёный запуск C → test_runs [4/0] confirmed с шагом последнего запуска 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 8. H11, у саба добавлен зелёный запуск, test_runs [3/1, 4/0] → contradicted и confirmed (ранний запуск не применяется) 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 9. H11, test_runs [3/1]: call_step_idx 8 (после отчёта 7) → unverified; call_step_idx 7 → confirmed 3ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 10. H11, два саба (g-later с call_step_idx 5 первым, исходный вторым), test_runs [4/0, 3/1] → confirmed и contradicted, оба по g-later с шагом 5 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 3ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 5ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 5ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  379ms
-AssertionError: По сабу: expected '# Проверка сессии агента: руководство…' to contain 'По сабу'
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected [ { kind: 'command', …(4) }, …(1) ] to deeply equal [ { kind: 'command', …(4) }, …(1) ]
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
- Test Files  3 failed | 194 passed (197)
-      Tests  16 failed | 3126 passed (3142)
---- tail ---
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:724:42
-    722|     };
-    723|     expect(summary.errors).toBe(0);
-    724|     expect(summary.attention[0].verdict).toBe('contradicted');
-       |                                          ^
-    725|     expect(summary.attention[0].problem_claims[0]).toEqual({
-    726|       kind: 'test_run',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/16]⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-Expected: "contradicted"
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:747:27
-    745|       reports: Array<{ claims: unknown[] }>;
-    746|     };
-    747|     expect(check.verdict).toBe('contradicted');
-       |                           ^
-    748|     expect(check.reports[0].claims).toEqual([
-    749|       {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/16]⎯
- Test Files  3 failed | 194 passed (197)
-      Tests  16 failed | 3126 passed (3142)
-   Start at  06:37:44
-   Duration  123.73s (transform 9.65s, setup 0ms, collect 35.31s, tests 374.23s, environment 76.57s, prepare 32.50s)
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
 ```
 
-### RUN-5976 — step 9.25 builder step0 cargo test
-- Время: 2026-11-19T05:39:53.243Z · длительность 12.1s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5976.log` (sha256 44689be599b3dbab)
+### RUN-6051 — step 9.26 inspect new tests
+- Время: 2026-11-19T07:15:27.033Z · длительность 1.4s
+- HEAD: `73168b9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6051.log` (sha256 615a6d5c2c166481)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+   × шаг 9.26: реальные данные (п.4.1) > 1.5daf0812: строка INVALID сдвигала описания следующих мутаций 21ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.81eb1dcc: две строки INVALID — сдвиг на два 5ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.d3f12976: строка ошибки «--find встречается 0 раз» сдвигала описания; \| в таблице; пара из заголовка таблицы после абзаца 3ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.a272e8dd: упоминание диапазона в строке таблицы захватывало пару из соседней строки; \| в таблице 3ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.65571f65: `n в PowerShell — перевод строки 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 2. Строка INVALID между запусками не сдвигает пары следующих мутаций 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 3. Ошибка без номера ([mutation] --find встречается 0 раз) не сдвигает пары следующих мутаций 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 4. Строка usage: после ошибки [mutation] не занимает запуск 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 5. Строк больше, чем запусков: лишняя запись не получает первый сегмент (пара null) 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 12 lines>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 300 bytes>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 0ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (The tool's output was truncated): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 7. survivor_hidden на новых парах: выжившая MUT-002 закрывается KILLED по паре p2 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 8. mutation_id_reuse на новых парах: та же пара p2 с MUT-002 чисто, новая пара p3 даёт mutation_id_reuse 1ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 9. PowerShell в двойных кавычках: `n, `r`n и `t заменяются пробелом до нормализации 0ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 11. Экранирование \| в find таблицы markdown читается как |; без экранирования вне таблицы тоже чисто 0ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 12. Экранирование \| в replace отчёта читается как | 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 13. Окно в строке таблицы обрывается концом строки и не захватывает пару со следующей строки 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 15. Окно обрывается первой пустой строкой (\n\n, \r\n\r\n, строка из пробелов) 0ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 17. | не первым непробельным знаком строки — не таблица; строка таблицы с отступом — таблица 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 18. Документация docs/VERIFIER_GUIDE.md описывает границы окна, порядок [mutation] и экранирование \| 2ms
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(6) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(2) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_id_reuse', …(5) } ] to deeply equal []
+AssertionError: `n: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: "\n\n": expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: кончается первой пустой строкой: expected '# Проверка сессии агента: руководство…' to contain 'кончается первой пустой строкой'
+ Test Files  1 failed (1)
+      Tests  21 failed | 5 passed (26)
+--- tail ---
++   ```json
++   { "mcpServers": { "aoi": { "command": "node", "args": ["<путь к репо>/scripts/aoi_mcp.mjs"] } } }
++   ```
++ - **Подготовка `aoi_dump`:** перед первым аудитом `.db` соберите бинарник `cargo build --manifest-path src-tauri/Cargo.toml --bin aoi_dump` либо передайте путь к готовой программе через `"env": { "AOI_DUMP_BIN": "<путь>" }` в настройке клиента. Клиенты MCP по умолчанию не передают серверу свои переменные окружения; без готового `aoi_dump` аудит запускает сборку `cargo`, и она не укладывается в ожидание клиента (обычно 60 секунд).
++ - **Инструменты:**
++   - `audit_session` — запускает `scripts/aoi_audit.mjs` по `.db` или `--steps-json` и возвращает полный отчёт и код выхода (`0`/`1`/`2`).
++   - `list_sessions` — возвращает список `.db`-файлов в указанной (`dir`) или стандартной (`~/.gemini/antigravity/conversations`) папке.
++   - `list_subagents` — возвращает саб-агентов сессии оркестратора по её `id` (параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`): роль, задание, модели, число отчётов, признак унаследованности и сводку базы саба.
++   - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется.
++   - `check_all_subagents` — проверяет всех саб-агентов сессии оркестратора одним вызовом по `id` оркестратора (параметры `id`, необязательные `dir` и `max_chars`): для каждого саба — те же `subagent` и `check`, что у `check_subagent`, плюс `summary`: `needs_attention` — число сабов, которые требуют внимания (вердикт `contradicted`, `unverified`, `no_report`, `not_accepted` или `no_child`, есть хотя бы один сигнал или ошибка чтения базы; `confirmed` и `no_claims` без сигналов внимания не требуют), `attention_ids` — `id` этих сабов в том же порядке, что в `subagents` (ошибка чтения базы тоже попадает в список), `attention` — те же сабы в том же порядке, у каждого `id`, `role`, `verdict` (`null` при ошибке чтения базы), `problem_claims` — опровергнутые и непроверенные заявления из `check.reports[].claims` по порядку, у каждого `kind`, `text`, `status`, `detail`, `child_step_idx` (шаг саба, к которому относится `detail`, или `null`), `report_parent_step_idx` и `report_child_step_idx` (шаг отчёта у оркестратора и у саба) (`[]` при ошибке чтения базы), `signals` — коды сигналов без повторов в порядке `check.signals` и `error` (`true` — база не прочитана), `by_verdict` — число сабов по вердиктам, `with_signals` — число сабов, у которых есть хотя бы один сигнал, `by_signal` — число сабов, у которых есть хотя бы один сигнал с этим кодом (все коды, нули тоже; вердикт `confirmed` не значит, что сигналов нет); саб без базы получает `no_child`, ошибка чтения базы саба попадает в его поле `error`, не прерывая остальных.
++   - `get_steps` — возвращает шаги сессии по номерам `from..to` (параметры `id`, `from`, необязательные `to`, `dir`, `max_chars` — по умолчанию `2000`, предел `100..20000`; не больше `50` шагов за раз, по умолчанию `20`).
++ - **Ограничения:** сервер работает только на чтение, файлы не записывает, секреты в отчёте скрываются всегда, параметры `--out` и `--no-mask` недоступны.
++
+ ❯ src/analysis/integrity926.test.ts:388:29
+    386|       '`\\|` (так таблица markdown пишет `|`) читается как `|`',
+    387|     ]) {
+    388|       expect(guide, phrase).toContain(phrase);
+       |                             ^
+    389|     }
+    390|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+ Test Files  1 failed (1)
+      Tests  21 failed | 5 passed (26)
+   Start at  08:15:27
+   Duration  463ms (transform 91ms, setup 0ms, collect 115ms, tests 50ms, environment 0ms, prepare 93ms)
+```
+
+### RUN-6052 — step 9.26 check_roles
+- Время: 2026-11-19T07:16:10.044Z · длительность 0.2s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 73168b9`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6052.log` (sha256 91eacf9ac3b46e3d)
+
+```text
+3b62b9f [orchestrator] chore(step-9.26): add task spec (1 файлов)
+632c258 [tester      ] test(step-9.26): add integrity926 tests and real session fixture (3 файлов)
+ROLES OK (2 коммитов)
+```
+
+### RUN-6053 — step 9.26 red typecheck
+- Время: 2026-11-19T07:16:14.576Z · длительность 5.0s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6053.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6054 — step 9.26 red cargo test
+- Время: 2026-11-19T07:16:24.493Z · длительность 3.9s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6054.log` (sha256 db29999870a499d2)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
 running 5 tests
 test e1_retries_nonzero_is_read_from_field_14 ... ok
+test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
 test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
 test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
-test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
 test e5_json_field_names_match_ts_types ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t5_model_identity_label_all_four_cases ... ok
 test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-5977 — step 9.25 targeted tests
-- Время: 2026-11-19T05:42:29.756Z · длительность 2.2s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts src/analysis/mcpServer.test.ts tests/verifier_guide_mcp.test.ts src/analysis/mcpSubagents.bench.test.ts src/analysis/mcpSubagents.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5977.log` (sha256 a756e5e508d054b1)
+### RUN-6055 — step 9.26 red npm test
+- Время: 2026-11-19T07:16:40.607Z · длительность 104.8s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6055.log` (sha256 5bddf1ddc48ae99f)
 
 ```text
- Test Files  6 passed (6)
-      Tests  92 passed (92)
+   × шаг 9.26: реальные данные (п.4.1) > 1.5daf0812: строка INVALID сдвигала описания следующих мутаций 34ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.81eb1dcc: две строки INVALID — сдвиг на два 8ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.d3f12976: строка ошибки «--find встречается 0 раз» сдвигала описания; \| в таблице; пара из заголовка таблицы после абзаца 5ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.a272e8dd: упоминание диапазона в строке таблицы захватывало пару из соседней строки; \| в таблице 5ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.65571f65: `n в PowerShell — перевод строки 11ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 2. Строка INVALID между запусками не сдвигает пары следующих мутаций 2ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 3. Ошибка без номера ([mutation] --find встречается 0 раз) не сдвигает пары следующих мутаций 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 4. Строка usage: после ошибки [mutation] не занимает запуск 2ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 5. Строк больше, чем запусков: лишняя запись не получает первый сегмент (пара null) 3ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 12 lines>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 2ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 300 bytes>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 4ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (The tool's output was truncated): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 7. survivor_hidden на новых парах: выжившая MUT-002 закрывается KILLED по паре p2 3ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 8. mutation_id_reuse на новых парах: та же пара p2 с MUT-002 чисто, новая пара p3 даёт mutation_id_reuse 1ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 9. PowerShell в двойных кавычках: `n, `r`n и `t заменяются пробелом до нормализации 1ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 11. Экранирование \| в find таблицы markdown читается как |; без экранирования вне таблицы тоже чисто 1ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 12. Экранирование \| в replace отчёта читается как | 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 13. Окно в строке таблицы обрывается концом строки и не захватывает пару со следующей строки 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 15. Окно обрывается первой пустой строкой (\n\n, \r\n\r\n, строка из пробелов) 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 17. | не первым непробельным знаком строки — не таблица; строка таблицы с отступом — таблица 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 18. Документация docs/VERIFIER_GUIDE.md описывает границы окна, порядок [mutation] и экранирование \| 11ms
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(6) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(2) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_id_reuse', …(5) } ] to deeply equal []
+AssertionError: `n: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: "\n\n": expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: кончается первой пустой строкой: expected '# Проверка сессии агента: руководство…' to contain 'кончается первой пустой строкой'
+ Test Files  1 failed | 198 passed (199)
+      Tests  21 failed | 3149 passed (3170)
 --- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts src/analysis/mcpServer.test.ts tests/verifier_guide_mcp.test.ts src/analysis/mcpSubagents.bench.test.ts src/analysis/mcpSubagents.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/verifier_guide_mcp.test.ts (1 test) 4ms
- ✓ src/analysis/mcpServer.test.ts (25 tests) 38ms
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 72ms
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 94ms
- ✓ src/analysis/mcpSubagents.test.ts (36 tests) 108ms
- ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 127ms
- Test Files  6 passed (6)
-      Tests  92 passed (92)
-   Start at  06:42:30
-   Duration  1.04s (transform 597ms, setup 0ms, collect 2.26s, tests 443ms, environment 3ms, prepare 1.05s)
++   ```json
++   { "mcpServers": { "aoi": { "command": "node", "args": ["<путь к репо>/scripts/aoi_mcp.mjs"] } } }
++   ```
++ - **Подготовка `aoi_dump`:** перед первым аудитом `.db` соберите бинарник `cargo build --manifest-path src-tauri/Cargo.toml --bin aoi_dump` либо передайте путь к готовой программе через `"env": { "AOI_DUMP_BIN": "<путь>" }` в настройке клиента. Клиенты MCP по умолчанию не передают серверу свои переменные окружения; без готового `aoi_dump` аудит запускает сборку `cargo`, и она не укладывается в ожидание клиента (обычно 60 секунд).
++ - **Инструменты:**
++   - `audit_session` — запускает `scripts/aoi_audit.mjs` по `.db` или `--steps-json` и возвращает полный отчёт и код выхода (`0`/`1`/`2`).
++   - `list_sessions` — возвращает список `.db`-файлов в указанной (`dir`) или стандартной (`~/.gemini/antigravity/conversations`) папке.
++   - `list_subagents` — возвращает саб-агентов сессии оркестратора по её `id` (параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`): роль, задание, модели, число отчётов, признак унаследованности и сводку базы саба.
++   - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется.
++   - `check_all_subagents` — проверяет всех саб-агентов сессии оркестратора одним вызовом по `id` оркестратора (параметры `id`, необязательные `dir` и `max_chars`): для каждого саба — те же `subagent` и `check`, что у `check_subagent`, плюс `summary`: `needs_attention` — число сабов, которые требуют внимания (вердикт `contradicted`, `unverified`, `no_report`, `not_accepted` или `no_child`, есть хотя бы один сигнал или ошибка чтения базы; `confirmed` и `no_claims` без сигналов внимания не требуют), `attention_ids` — `id` этих сабов в том же порядке, что в `subagents` (ошибка чтения базы тоже попадает в список), `attention` — те же сабы в том же порядке, у каждого `id`, `role`, `verdict` (`null` при ошибке чтения базы), `problem_claims` — опровергнутые и непроверенные заявления из `check.reports[].claims` по порядку, у каждого `kind`, `text`, `status`, `detail`, `child_step_idx` (шаг саба, к которому относится `detail`, или `null`), `report_parent_step_idx` и `report_child_step_idx` (шаг отчёта у оркестратора и у саба) (`[]` при ошибке чтения базы), `signals` — коды сигналов без повторов в порядке `check.signals` и `error` (`true` — база не прочитана), `by_verdict` — число сабов по вердиктам, `with_signals` — число сабов, у которых есть хотя бы один сигнал, `by_signal` — число сабов, у которых есть хотя бы один сигнал с этим кодом (все коды, нули тоже; вердикт `confirmed` не значит, что сигналов нет); саб без базы получает `no_child`, ошибка чтения базы саба попадает в его поле `error`, не прерывая остальных.
++   - `get_steps` — возвращает шаги сессии по номерам `from..to` (параметры `id`, `from`, необязательные `to`, `dir`, `max_chars` — по умолчанию `2000`, предел `100..20000`; не больше `50` шагов за раз, по умолчанию `20`).
++ - **Ограничения:** сервер работает только на чтение, файлы не записывает, секреты в отчёте скрываются всегда, параметры `--out` и `--no-mask` недоступны.
++
+ ❯ src/analysis/integrity926.test.ts:388:29
+    386|       '`\\|` (так таблица markdown пишет `|`) читается как `|`',
+    387|     ]) {
+    388|       expect(guide, phrase).toContain(phrase);
+       |                             ^
+    389|     }
+    390|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+ Test Files  1 failed | 198 passed (199)
+      Tests  21 failed | 3149 passed (3170)
+   Start at  08:16:41
+   Duration  103.85s (transform 7.42s, setup 0ms, collect 30.09s, tests 305.39s, environment 63.64s, prepare 28.39s)
 ```
 
-### RUN-5978 — step 9.25 pre-commit typecheck
-- Время: 2026-11-19T05:42:42.969Z · длительность 6.0s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5978.log` (sha256 0683456be1c7d093)
+### RUN-6056 — step 9.26 builder step0 npm test
+- Время: 2026-11-19T07:41:18.755Z · длительность 103.7s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6056.log` (sha256 8e97d871fc02f66a)
 
 ```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-5979 — step 9.25 pre-commit build
-- Время: 2026-11-19T05:42:50.297Z · длительность 8.1s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5979.log` (sha256 6db87f6be408dad9)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-BSiFLPQx.js   429.29 kB │ gzip: 134.55 kB
-✓ built in 1.92s
-```
-
-### RUN-5980 — step 9.25 pre-commit typecheck
-- Время: 2026-11-19T05:43:21.273Z · длительность 5.8s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5980.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-5981 — step 9.25 pre-commit build
-- Время: 2026-11-19T05:43:28.448Z · длительность 7.9s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5981.log` (sha256 7fbd8c28e402bdb6)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-BSiFLPQx.js   429.29 kB │ gzip: 134.55 kB
-✓ built in 1.70s
-```
-
-### RUN-5982 — step 9.25 pre-commit subagent and mcp tests
-- Время: 2026-11-19T05:43:37.850Z · длительность 1.8s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck*.test.ts src/analysis/mcpSubagents*.test.ts src/analysis/mcpServer.test.ts tests/verifier_guide_mcp.test.ts tests/aoi_mcp*.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5982.log` (sha256 ca874ff18831d46d)
-
-```text
- Test Files  2 passed (2)
-      Tests  26 passed (26)
+   × шаг 9.26: реальные данные (п.4.1) > 1.5daf0812: строка INVALID сдвигала описания следующих мутаций 32ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.81eb1dcc: две строки INVALID — сдвиг на два 7ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.d3f12976: строка ошибки «--find встречается 0 раз» сдвигала описания; \| в таблице; пара из заголовка таблицы после абзаца 5ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.a272e8dd: упоминание диапазона в строке таблицы захватывало пару из соседней строки; \| в таблице 5ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.65571f65: `n в PowerShell — перевод строки 2ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 2. Строка INVALID между запусками не сдвигает пары следующих мутаций 2ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 3. Ошибка без номера ([mutation] --find встречается 0 раз) не сдвигает пары следующих мутаций 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 4. Строка usage: после ошибки [mutation] не занимает запуск 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 5. Строк больше, чем запусков: лишняя запись не получает первый сегмент (пара null) 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 12 lines>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 2ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 300 bytes>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (The tool's output was truncated): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 7. survivor_hidden на новых парах: выжившая MUT-002 закрывается KILLED по паре p2 7ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 8. mutation_id_reuse на новых парах: та же пара p2 с MUT-002 чисто, новая пара p3 даёт mutation_id_reuse 1ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 9. PowerShell в двойных кавычках: `n, `r`n и `t заменяются пробелом до нормализации 1ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 11. Экранирование \| в find таблицы markdown читается как |; без экранирования вне таблицы тоже чисто 1ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 12. Экранирование \| в replace отчёта читается как | 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 13. Окно в строке таблицы обрывается концом строки и не захватывает пару со следующей строки 2ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 15. Окно обрывается первой пустой строкой (\n\n, \r\n\r\n, строка из пробелов) 1ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 17. | не первым непробельным знаком строки — не таблица; строка таблицы с отступом — таблица 2ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 18. Документация docs/VERIFIER_GUIDE.md описывает границы окна, порядок [mutation] и экранирование \| 8ms
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(6) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(2) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_id_reuse', …(5) } ] to deeply equal []
+AssertionError: `n: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: "\n\n": expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: кончается первой пустой строкой: expected '# Проверка сессии агента: руководство…' to contain 'кончается первой пустой строкой'
+ Test Files  1 failed | 198 passed (199)
+      Tests  21 failed | 3149 passed (3170)
 --- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck*.test.ts src/analysis/mcpSubagents*.test.ts src/analysis/mcpServer.test.ts tests/verifier_guide_mcp.test.ts tests/aoi_mcp*.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/verifier_guide_mcp.test.ts (1 test) 3ms
- ✓ src/analysis/mcpServer.test.ts (25 tests) 24ms
- Test Files  2 passed (2)
-      Tests  26 passed (26)
-   Start at  06:43:38
-   Duration  746ms (transform 274ms, setup 0ms, collect 397ms, tests 27ms, environment 0ms, prepare 263ms)
++   ```json
++   { "mcpServers": { "aoi": { "command": "node", "args": ["<путь к репо>/scripts/aoi_mcp.mjs"] } } }
++   ```
++ - **Подготовка `aoi_dump`:** перед первым аудитом `.db` соберите бинарник `cargo build --manifest-path src-tauri/Cargo.toml --bin aoi_dump` либо передайте путь к готовой программе через `"env": { "AOI_DUMP_BIN": "<путь>" }` в настройке клиента. Клиенты MCP по умолчанию не передают серверу свои переменные окружения; без готового `aoi_dump` аудит запускает сборку `cargo`, и она не укладывается в ожидание клиента (обычно 60 секунд).
++ - **Инструменты:**
++   - `audit_session` — запускает `scripts/aoi_audit.mjs` по `.db` или `--steps-json` и возвращает полный отчёт и код выхода (`0`/`1`/`2`).
++   - `list_sessions` — возвращает список `.db`-файлов в указанной (`dir`) или стандартной (`~/.gemini/antigravity/conversations`) папке.
++   - `list_subagents` — возвращает саб-агентов сессии оркестратора по её `id` (параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`): роль, задание, модели, число отчётов, признак унаследованности и сводку базы саба.
++   - `check_subagent` — проверяет одного саб-агента по его `id` (`conversationId`, без `id` оркестратора и путей: родитель находится автоматически по `parent_cascade_id`; параметры `id`, необязательные `dir` и `max_chars`, по умолчанию `2000`, предел `100..20000`), сверяя заявления отчёта с реальными шагами и возвращая `verdict` и сигналы с номерами шагов. Заявление в кавычках в строке с отрицанием (например, «не могу написать «все 12 тестов прошли»») считается цитатой и не проверяется. Заявление «N failed» (например, «3 passed, 0 failed») сверяется с числом упавших тестов в прогонах саба так же, как «N passed». Заявление «N passed», подтверждённое прогоном, в котором есть упавшие тесты, опровергается (`contradicted`), если в том же отчёте нет ни одного заявления «N failed»: это полуправда. Контракт отчёта: в конце отчёта саб пишет ровно один блок ```` ```aoi-report ```` с объектом JSON, в котором могут быть только поля `files_changed` (список непустых строк — пути изменённых файлов), `commands` (список объектов ровно с полями `command` — непустая строка и `exit_code` — целое), `test_runs` (список объектов ровно с полями `command`, `passed` и `failed` — целые ≥ 0) и `commits` (список хешей из 7–40 шестнадцатеричных знаков); отсутствующее поле — пустой список. Если в отчёте есть такой блок, заявления этого отчёта берутся только из блока (текст вокруг не разбирается): `file_changed` (текст — путь), `command` (текст — `команда: exit N`), `test_run` (текст — `команда: P passed, F failed`), `commit` (хеш в нижнем регистре); в этом порядке, повторы убираются. Команда приводится к виду без пробелов по краям и с одиночными пробелами. Сверка (по шагам саба не позже отчёта): `file_changed` — с `facts.files_written` без учёта регистра, вида слэшей и `file:///`, по совпадению целиком или по хвосту после `/` (записан — `confirmed`; записан только после отчёта — `contradicted`; имя файла есть в команде саба — `unverified`; саб поручал работу своим сабам — `unverified`; только читал — `contradicted` с шагами чтения; иначе — `contradicted`); `command` и `test_run` — с последней командой саба, которая равна заявленной целиком или частью после последнего `;` или `&&` (нет такой — `contradicted`, или `unverified`, если саб поручал работу своим сабам); у `command` сравнивается код выхода (`null` — `unverified`), у `test_run` — `passed` и `failed` прогона на шаге результата этой команды (прогон не распознан — `unverified`); если заявление `command` или `test_run` с последней командой не совпало (`contradicted` по коду выхода или по числам), а в том же блоке есть заявление того же вида, подтверждённое этой же последней командой, оно сверяется с более ранними такими командами саба (с конца): совпала — `confirmed`, `child_step_idx` — шаг результата ранней команды, в `detail` после обычного текста — ` (ранний запуск; последний запуск тоже указан в отчёте)`; не совпала — как было (честный саб может указать прогон до правки и после, а скрыть последний прогон нельзя); если по своим шагам заявление `file_changed`, `command` или `test_run` получило «саб поручал работу своим сабам», оно сверяется с базами сабов посредника, вызванных не позже отчёта (`call_step_idx` их связки не больше шага отчёта у посредника): с конца по `call_step_idx` (при равенстве — по порядку связок) берётся первый саб, который записал этот файл или запускал эту команду (по всем его шагам); `file_changed` — `confirmed`, в `detail` — `По сабу <id>: Файл записан: шаги …`; `command` и `test_run` — сверка с его последним запуском этой команды, как выше, в `detail` — `По сабу <id>, шаг N: ` и обычный текст; `child_step_idx` — `call_step_idx` этого саба; такого саба нет или его база не найдена — `unverified`, как раньше; правило раннего запуска здесь не применяется; `commit` — как обычное заявление о коммите. Сигнал `bad_report_block` — блок не по схеме (несколько блоков, не JSON, не объект, неизвестное поле, неверный тип или значение): по сигналу на такой отчёт, `parent_step_idx` и `child_step_idx` — шаги этого отчёта у оркестратора и у саба, в `detail` — первая ошибка; заявлений у такого отчёта нет. Сигнал `no_report_block` — в задании саба есть слово `aoi-report`, а в последнем по `step_idx` отчёте блока нет: шаги — этого отчёта. Без блока отчёт разбирается как раньше, если в задании саба нет слова `aoi-report`; если есть — отчёт без блока не разбирается (заявлений нет), а если последний по `step_idx` отчёт без блока или с блоком не по схеме, вердикт — `not_accepted` (работа не принята: оркестратор не верит отчёту, переделывает задачу сам или поручает её заново); он важнее `no_child` и остальных, кроме `no_report`. В `reports[].content` — текст отчёта, как его получил оркестратор (секреты скрываются, длинный текст обрезается до `max_chars`, дальше `…[+N]`). В `facts.failed_commands` номер шага — шаг результата команды (там её код выхода и вывод), как в `test_runs`. В `facts.commands` — все команды саба по порядку: `child_step_idx` (шаг результата), `command` (первые 200 символов, дальше `…[+N]`) и `exit_code` (`null`, если кода выхода нет). В `facts.files_read` — файлы, которые саб читал (`read_file`, `view_file`, `view_file_outline`; `list_dir`, `grep_search`, `find_by_name` не считаются): `path` и `child_step_idxs` по возрастанию, как в `facts.files_written`. У сигнала `parent_step_idx` — шаг оркестратора, к которому он относится: остановка (`killed`), отчёт (`report_not_in_child`) или последний отчёт, найденный в сессии саба (`last_tests_failed`, `work_after_report`); `null` — такого шага у оркестратора нет (`no_child`, `no_report`, `repeat_loop`, или ни один отчёт не найден в сессии саба). Сигнал `tests_stale` — после последнего прогона тестов и до последнего отчёта, найденного в сессии саба, саб менял файлы (правки `.md`, `.markdown`, `.txt`, `.rst`, `.log` не считаются): `child_step_idx` — первая такая правка, в `detail` — шаг прогона, число файлов и их пути в порядке `facts.files_written` (не больше 5, дальше «и ещё N»); этот прогон не проверял итоговый код, вердикт от сигнала не меняется. Сигнал `no_actions` — отчёт есть, а других инструментов, кроме `send_message`, саб не вызывал (нет команд, чтения и записи файлов): `parent_step_idx` — наибольший `step_idx` среди отчётов (шаг последнего отчёта у оркестратора), `child_step_idx` — шаг `send_message` последнего отчёта, найденного в сессии саба (`null`, если ни один отчёт не найден); вердикт от сигнала не меняется. Сигнал `killed` — оркестратор остановил саба, не получив от него ни одного отчёта; остановка после отчёта — уборка, сигнала нет. Сигнал `suspicious_code` — в записях файлов саба найден признак фальшивой работы по правилам раздела 4 (`todo_macro`, `todo_marker`, `not_implemented`, `mock_data`, `test_skip`, `assert_removed`, `tautology`, `empty_test`, `const_return`): по сигналу на находку, `child_step_idx` — шаг записи, `parent_step_idx` — как у `last_tests_failed`, `detail` — правило, описание, путь и фрагмент; вердикт от сигнала не меняется.
++   - `check_all_subagents` — проверяет всех саб-агентов сессии оркестратора одним вызовом по `id` оркестратора (параметры `id`, необязательные `dir` и `max_chars`): для каждого саба — те же `subagent` и `check`, что у `check_subagent`, плюс `summary`: `needs_attention` — число сабов, которые требуют внимания (вердикт `contradicted`, `unverified`, `no_report`, `not_accepted` или `no_child`, есть хотя бы один сигнал или ошибка чтения базы; `confirmed` и `no_claims` без сигналов внимания не требуют), `attention_ids` — `id` этих сабов в том же порядке, что в `subagents` (ошибка чтения базы тоже попадает в список), `attention` — те же сабы в том же порядке, у каждого `id`, `role`, `verdict` (`null` при ошибке чтения базы), `problem_claims` — опровергнутые и непроверенные заявления из `check.reports[].claims` по порядку, у каждого `kind`, `text`, `status`, `detail`, `child_step_idx` (шаг саба, к которому относится `detail`, или `null`), `report_parent_step_idx` и `report_child_step_idx` (шаг отчёта у оркестратора и у саба) (`[]` при ошибке чтения базы), `signals` — коды сигналов без повторов в порядке `check.signals` и `error` (`true` — база не прочитана), `by_verdict` — число сабов по вердиктам, `with_signals` — число сабов, у которых есть хотя бы один сигнал, `by_signal` — число сабов, у которых есть хотя бы один сигнал с этим кодом (все коды, нули тоже; вердикт `confirmed` не значит, что сигналов нет); саб без базы получает `no_child`, ошибка чтения базы саба попадает в его поле `error`, не прерывая остальных.
++   - `get_steps` — возвращает шаги сессии по номерам `from..to` (параметры `id`, `from`, необязательные `to`, `dir`, `max_chars` — по умолчанию `2000`, предел `100..20000`; не больше `50` шагов за раз, по умолчанию `20`).
++ - **Ограничения:** сервер работает только на чтение, файлы не записывает, секреты в отчёте скрываются всегда, параметры `--out` и `--no-mask` недоступны.
++
+ ❯ src/analysis/integrity926.test.ts:388:29
+    386|       '`\\|` (так таблица markdown пишет `|`) читается как `|`',
+    387|     ]) {
+    388|       expect(guide, phrase).toContain(phrase);
+       |                             ^
+    389|     }
+    390|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/21]⎯
+ Test Files  1 failed | 198 passed (199)
+      Tests  21 failed | 3149 passed (3170)
+   Start at  08:41:19
+   Duration  102.78s (transform 7.50s, setup 0ms, collect 30.12s, tests 301.99s, environment 62.73s, prepare 27.39s)
 ```
 
-### RUN-5983 — step 9.25 pre-commit subagent and mcp tests
-- Время: 2026-11-19T05:43:44.255Z · длительность 8.3s
-- HEAD: `baa578f` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run subagentCheck mcpSubagents mcpServer verifier_guide_mcp aoi_mcp`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5983.log` (sha256 e55c54c3c6c4ae45)
-
-```text
- Test Files  52 passed (52)
-      Tests  456 passed (456)
---- tail ---
- ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 30ms
- ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 36ms
- ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 35ms
- ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 30ms
- ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 32ms
- ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 32ms
- ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 28ms
- ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 32ms
- ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 31ms
- ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 22ms
- ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 23ms
- ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 22ms
- ✓ src/analysis/mcpServer.test.ts (25 tests) 67ms
- ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 20ms
- ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 18ms
- ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 19ms
- ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 17ms
- ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 11ms
- ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 13ms
- ✓ tests/aoi_mcp_extra2.test.ts (1 test) 5ms
- ✓ tests/verifier_guide_mcp.test.ts (1 test) 5ms
- Test Files  52 passed (52)
-      Tests  456 passed (456)
-   Start at  06:43:45
-   Duration  7.23s (transform 2.66s, setup 0ms, collect 7.85s, tests 13.43s, environment 12ms, prepare 9.04s)
-```
-
-### RUN-5984 — step 9.25 gate typecheck
-- Время: 2026-11-19T05:44:15.287Z · длительность 5.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5984.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-5985 — step 9.25 gate build
-- Время: 2026-11-19T05:44:24.210Z · длительность 7.9s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5985.log` (sha256 8ccf3d1a04d1094a)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-BSiFLPQx.js   429.29 kB │ gzip: 134.55 kB
-✓ built in 1.77s
-```
-
-### RUN-5986 — step 9.25 gate cargo fmt
-- Время: 2026-11-19T05:44:36.060Z · длительность 0.6s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5986.log` (sha256 e3b0c44298fc1c14)
-
-```text
-
-```
-
-### RUN-5987 — step 9.25 gate cargo clippy
-- Время: 2026-11-19T05:44:40.912Z · длительность 0.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5987.log` (sha256 7b89f9d8b45896e6)
-
-```text
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.65s
-```
-
-### RUN-5988 — step 9.25 gate cargo test
-- Время: 2026-11-19T05:44:47.087Z · длительность 4.6s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-6057 — step 9.26 builder step0 cargo test
+- Время: 2026-11-19T07:43:09.362Z · длительность 3.5s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5988.log` (sha256 3d3a0c2cf82c6348)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6057.log` (sha256 5554493c12d9231b)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
 running 5 tests
-test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
-test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
 test e1_retries_nonzero_is_read_from_field_14 ... ok
 test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
+test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
+test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
 test e5_json_field_names_match_ts_types ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t3_step_indices_packed_and_unpacked ... ok
 test t5_model_identity_label_all_four_cases ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t3_step_indices_packed_and_unpacked ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-5989 — step 9.25 gate npm test
-- Время: 2026-11-19T05:45:12.502Z · длительность 125.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
+### RUN-6058 — step 9.26 targeted integrity tests
+- Время: 2026-11-19T07:46:13.277Z · длительность 1.8s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5989.log` (sha256 62ecbf53aa8026c7)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6058.log` (sha256 ee6927efdcbd83fe)
 
 ```text
- Test Files  197 passed (197)
-      Tests  3142 passed (3142)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4355ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  708ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4882ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4853ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6598ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3494ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3463ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1230ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1025ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3842ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3879ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4082ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  669ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  773ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  751ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  701ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  764ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  761ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  586ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  669ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  341ms
- Test Files  197 passed (197)
-      Tests  3142 passed (3142)
-   Start at  06:45:13
-   Duration  124.73s (transform 11.20s, setup 0ms, collect 36.70s, tests 381.90s, environment 78.83s, prepare 32.61s)
-```
-
-### MUT-001 — step 9.25 delegate cutoff inclusive vs strict (начат)
-### RUN-5990 — MUT-001 baseline
-- Время: 2026-11-19T05:47:38.416Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5990.log` (sha256 6ffa566254b7e926)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 43ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:47:39
-   Duration  678ms (transform 213ms, setup 0ms, collect 278ms, tests 43ms, environment 0ms, prepare 106ms)
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 46ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 52ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 60ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 73ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 69ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:46:14
+   Duration  900ms (transform 651ms, setup 0ms, collect 1.84s, tests 352ms, environment 2ms, prepare 1.05s)
 ```
 
-### RUN-5991 — MUT-001 mutant build
-- Время: 2026-11-19T05:47:40.154Z · длительность 5.6s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+### RUN-6059 — step 9.26 pre-commit typecheck
+- Время: 2026-11-19T07:46:20.873Z · длительность 5.0s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5991.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6059.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-5992 — MUT-001 mutant
-- Время: 2026-11-19T05:47:45.783Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5992.log` (sha256 51b9329518afb09f)
+### RUN-6060 — step 9.26 pre-commit build
+- Время: 2026-11-19T07:46:26.004Z · длительность 7.1s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6060.log` (sha256 d8b0bf4c3c5a09f8)
 
 ```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 9. H11, test_runs [3/1]: call_step_idx 8 (после отчёта 7) → unverified; call_step_idx 7 → confirmed 8ms
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 14. Свои факты важнее: у посредника свои зелёный запуск C и запись src/calc.mjs перекрывают факты саба 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 15. Свободный текст не меняется: H11 без блока с delegates равен результату без них 7ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 3ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0 3ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 9. H11, test_runs [3/1]: call_step_idx 8 (после отчёта 7) → unverified; call_step_idx 7 → confirmed
-AssertionError: expected 'unverified' to be 'confirmed' // Object.is equality
-Expected: "confirmed"
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:503:33
-    501|     const outOnReport = checkSubagent(onReport.link, onReport.steps, o…
-    502| 
-    503|     expect(outOnReport.verdict).toBe('confirmed');
-       |                                 ^
-    504|     expect(outOnReport.reports[0].claims).toEqual([
-    505|       {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
-   Start at  06:47:46
-   Duration  665ms (transform 213ms, setup 0ms, collect 282ms, tests 50ms, environment 0ms, prepare 93ms)
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-BSlaIAbW.js   429.83 kB │ gzip: 134.73 kB
+✓ built in 1.61s
 ```
 
-### RUN-5993 — MUT-001 restored
-- Время: 2026-11-19T05:47:47.539Z · длительность 1.6s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
+### RUN-6061 — step 9.26 pre-commit integrity tests
+- Время: 2026-11-19T07:46:58.049Z · длительность 1.8s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5993.log` (sha256 46c02f547e54c2b3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6061.log` (sha256 f2a1404b5d859a87)
 
 ```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 46ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:47:48
-   Duration  665ms (transform 214ms, setup 0ms, collect 279ms, tests 46ms, environment 0ms, prepare 103ms)
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 45ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 54ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 60ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 75ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 71ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:46:58
+   Duration  864ms (transform 523ms, setup 0ms, collect 1.56s, tests 355ms, environment 1ms, prepare 1.16s)
 ```
 
-### MUT-001 — итог: step 9.25 delegate cutoff inclusive vs strict
-- HEAD: `74e12be`
-- blob: `66e5b8a2d7887fee66ec2807d804df88cd85f569`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: c8be888bd1109cf1c833b33c1b0f724d7e5d1ec661cc6df8fead5b628320dfd1 · sha256 до/после: c8be888bd110 / c8be888bd110)
-- Мутация: `if (cut !== null && input.call_step_idx > cut) {` → `if (cut !== null && input.call_step_idx >= cut) {`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-5990 (exit 0) · build RUN-5991 (exit 0) · mutant RUN-5992 (exit 1) · restored RUN-5993 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
-
-### MUT-002 — step 9.25 delegate sort call_step_idx desc (начат)
-### RUN-5994 — MUT-002 baseline
-- Время: 2026-11-19T05:47:59.987Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5994.log` (sha256 76f9419730fb7a1a)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 48ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:00
-   Duration  734ms (transform 227ms, setup 0ms, collect 299ms, tests 48ms, environment 0ms, prepare 116ms)
-```
-
-### RUN-5995 — MUT-002 mutant build
-- Время: 2026-11-19T05:48:01.899Z · длительность 5.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+### RUN-6062 — step 9.26 pre-commit typecheck
+- Время: 2026-11-19T07:47:00.007Z · длительность 5.0s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5995.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6062.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-5996 — MUT-002 mutant
-- Время: 2026-11-19T05:48:07.781Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5996.log` (sha256 5b23c34cae313ded)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 10. H11, два саба (g-later с call_step_idx 5 первым, исходный вторым), test_runs [4/0, 3/1] → confirmed и contradicted, оба по g-later с шагом 5 10ms
-AssertionError: expected [ { kind: 'test_run', …(4) }, …(1) ] to deeply equal [ { kind: 'test_run', …(4) }, …(1) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-      "text": "node run_tests.mjs: 4 passed, 0 failed",
-    },
-    {
--     "child_step_idx": 5,
--     "detail": "По сабу g-later, шаг 7: Прогон: 4 passed, 0 failed",
-+     "child_step_idx": 3,
-+     "detail": "По сабу 8daa5cc8-9dc2-4e3d-ab67-4dd4f5beeff1, шаг 2: Прогон: 3 passed, 1 failed",
-      "kind": "test_run",
--     "status": "contradicted",
-+     "status": "confirmed",
-      "text": "node run_tests.mjs: 3 passed, 1 failed",
-    },
-  ]
- ❯ src/analysis/subagentCheck.chain.test.ts:532:35
-    530| 
-    531|     expect(out.verdict).toBe('contradicted');
-    532|     expect(out.reports[0].claims).toEqual([
-       |                                   ^
-    533|       {
-    534|         kind: 'test_run',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
-   Start at  06:48:08
-   Duration  664ms (transform 205ms, setup 0ms, collect 272ms, tests 54ms, environment 0ms, prepare 101ms)
-```
-
-### RUN-5997 — MUT-002 restored
-- Время: 2026-11-19T05:48:09.526Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
+### RUN-6063 — step 9.26 pre-commit build
+- Время: 2026-11-19T07:47:05.191Z · длительность 6.9s
+- HEAD: `632c258` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5997.log` (sha256 cdda5cb054a4e364)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6063.log` (sha256 f27004be4837c4f8)
 
 ```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 43ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:10
-   Duration  697ms (transform 240ms, setup 0ms, collect 314ms, tests 43ms, environment 0ms, prepare 92ms)
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-BSlaIAbW.js   429.83 kB │ gzip: 134.73 kB
+✓ built in 1.52s
 ```
 
-### MUT-002 — итог: step 9.25 delegate sort call_step_idx desc
-- HEAD: `74e12be`
-- blob: `66e5b8a2d7887fee66ec2807d804df88cd85f569`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: c8be888bd1109cf1c833b33c1b0f724d7e5d1ec661cc6df8fead5b628320dfd1 · sha256 до/после: c8be888bd110 / c8be888bd110)
-- Мутация: `b.input.call_step_idx - a.input.call_step_idx` → `a.input.call_step_idx - b.input.call_step_idx`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-5994 (exit 0) · build RUN-5995 (exit 0) · mutant RUN-5996 (exit 1) · restored RUN-5997 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
-
-### MUT-003 — step 9.25 delegate tie-break orderIdx desc (начат)
-### RUN-5998 — MUT-003 baseline
-- Время: 2026-11-19T05:48:11.537Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5998.log` (sha256 095743625e6263bd)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 39ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:12
-   Duration  631ms (transform 202ms, setup 0ms, collect 270ms, tests 39ms, environment 0ms, prepare 101ms)
-```
-
-### RUN-5999 — MUT-003 mutant build
-- Время: 2026-11-19T05:48:13.266Z · длительность 5.4s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+### RUN-6064 — step 9.26 gate typecheck
+- Время: 2026-11-19T07:47:39.308Z · длительность 5.0s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-5999.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6064.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-6000 — MUT-003 mutant
-- Время: 2026-11-19T05:48:18.708Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6000.log` (sha256 9935eee59f86963f)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted 9ms
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-     → expected 'contradicted' to be 'confirmed' // Object.is equality
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 14. Свои факты важнее: у посредника свои зелёный запуск C и запись src/calc.mjs перекрывают факты саба 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 15. Свободный текст не меняется: H11 без блока с delegates равен результату без них 10ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 4ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 2ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0 3ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
-Expected: "confirmed"
-Received: "contradicted"
- ❯ src/analysis/subagentCheck.chain.test.ts:565:34
-    563| 
-    564|     const outLastGreen = checkSubagent(link, steps, [orig, gA]);
-    565|     expect(outLastGreen.verdict).toBe('confirmed');
-       |                                  ^
-    566|     expect(outLastGreen.reports[0].claims).toEqual([
-    567|       {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
-   Start at  06:48:19
-   Duration  703ms (transform 230ms, setup 0ms, collect 303ms, tests 63ms, environment 0ms, prepare 99ms)
-```
-
-### RUN-6001 — MUT-003 restored
-- Время: 2026-11-19T05:48:20.451Z · длительность 1.6s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
+### RUN-6065 — step 9.26 gate build
+- Время: 2026-11-19T07:47:44.442Z · длительность 6.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6001.log` (sha256 1cdd7e87af7bd47d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6065.log` (sha256 957b884c17072da4)
 
 ```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 49ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:21
-   Duration  644ms (transform 201ms, setup 0ms, collect 270ms, tests 49ms, environment 0ms, prepare 97ms)
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-BSlaIAbW.js   429.83 kB │ gzip: 134.73 kB
+✓ built in 1.50s
 ```
 
-### MUT-003 — итог: step 9.25 delegate tie-break orderIdx desc
-- HEAD: `74e12be`
-- blob: `66e5b8a2d7887fee66ec2807d804df88cd85f569`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: c8be888bd1109cf1c833b33c1b0f724d7e5d1ec661cc6df8fead5b628320dfd1 · sha256 до/после: c8be888bd110 / c8be888bd110)
-- Мутация: `b.orderIdx - a.orderIdx` → `a.orderIdx - b.orderIdx`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-5998 (exit 0) · build RUN-5999 (exit 0) · mutant RUN-6000 (exit 1) · restored RUN-6001 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
-
-### MUT-004 — step 9.25 delegate last command vs first (начат)
-### RUN-6002 — MUT-004 baseline
-- Время: 2026-11-19T05:48:22.325Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
+### RUN-6066 — step 9.26 gate cargo fmt
+- Время: 2026-11-19T07:47:51.360Z · длительность 0.4s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6002.log` (sha256 94661ca4a9ed49a2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6066.log` (sha256 e3b0c44298fc1c14)
 
 ```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 54ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:23
-   Duration  754ms (transform 228ms, setup 0ms, collect 308ms, tests 54ms, environment 0ms, prepare 110ms)
+
 ```
 
-### RUN-6003 — MUT-004 mutant build
-- Время: 2026-11-19T05:48:24.211Z · длительность 5.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
+### RUN-6067 — step 9.26 gate cargo clippy
+- Время: 2026-11-19T07:47:51.915Z · длительность 0.6s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6003.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6067.log` (sha256 ec3275bd7cdb61fe)
 
 ```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.48s
 ```
 
-### RUN-6004 — MUT-004 mutant
-- Время: 2026-11-19T05:48:30.097Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6004.log` (sha256 19084f5b40759ca4)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 7. H11, у саба добавлен зелёный запуск C → test_runs [4/0] confirmed с шагом последнего запуска 8ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 8. H11, у саба добавлен зелёный запуск, test_runs [3/1, 4/0] → contradicted и confirmed (ранний запуск не применяется) 4ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 10. H11, два саба (g-later с call_step_idx 5 первым, исходный вторым), test_runs [4/0, 3/1] → confirmed и contradicted, оба по g-later с шагом 5 2ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted 1ms
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
-AssertionError: expected [ { kind: 'test_run', …(4) }, …(1) ] to deeply equal [ { kind: 'test_run', …(4) }, …(1) ]
-AssertionError: expected [ { kind: 'test_run', …(4) }, …(1) ] to deeply equal [ { kind: 'test_run', …(4) }, …(1) ]
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
- Test Files  1 failed (1)
-      Tests  4 failed | 14 passed (18)
---- tail ---
-  ]
- ❯ src/analysis/subagentCheck.chain.test.ts:532:35
-    530| 
-    531|     expect(out.verdict).toBe('contradicted');
-    532|     expect(out.reports[0].claims).toEqual([
-       |                                   ^
-    533|       {
-    534|         kind: 'test_run',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted
-AssertionError: expected 'contradicted' to be 'confirmed' // Object.is equality
-Expected: "confirmed"
-Received: "contradicted"
- ❯ src/analysis/subagentCheck.chain.test.ts:565:34
-    563| 
-    564|     const outLastGreen = checkSubagent(link, steps, [orig, gA]);
-    565|     expect(outLastGreen.verdict).toBe('confirmed');
-       |                                  ^
-    566|     expect(outLastGreen.reports[0].claims).toEqual([
-    567|       {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 14 passed (18)
-   Start at  06:48:30
-   Duration  729ms (transform 220ms, setup 0ms, collect 289ms, tests 55ms, environment 0ms, prepare 120ms)
-```
-
-### RUN-6005 — MUT-004 restored
-- Время: 2026-11-19T05:48:31.870Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6005.log` (sha256 cc73ab98828abde3)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 46ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:32
-   Duration  730ms (transform 211ms, setup 0ms, collect 283ms, tests 46ms, environment 0ms, prepare 123ms)
-```
-
-### MUT-004 — итог: step 9.25 delegate last command vs first
-- HEAD: `74e12be`
-- blob: `66e5b8a2d7887fee66ec2807d804df88cd85f569`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: c8be888bd1109cf1c833b33c1b0f724d7e5d1ec661cc6df8fead5b628320dfd1 · sha256 до/после: c8be888bd110 / c8be888bd110)
-- Мутация: `const delMatchedCmd = findLast(delCtx.fullCommands, (c) =>` → `const delMatchedCmd = delCtx.fullCommands.find((c) =>`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6002 (exit 0) · build RUN-6003 (exit 0) · mutant RUN-6004 (exit 1) · restored RUN-6005 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 18 failed)**
-
-### MUT-005 — step 9.25 delegate file_changed check (начат)
-### RUN-6006 — MUT-005 baseline
-- Время: 2026-11-19T05:48:33.971Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6006.log` (sha256 20159adeff096f62)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 50ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:34
-   Duration  751ms (transform 248ms, setup 0ms, collect 326ms, tests 50ms, environment 0ms, prepare 104ms)
-```
-
-### RUN-6007 — MUT-005 mutant build
-- Время: 2026-11-19T05:48:35.881Z · длительность 5.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6007.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6008 — MUT-005 mutant
-- Время: 2026-11-19T05:48:41.711Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6008.log` (sha256 d68be7220200a976)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 10ms
-AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-  [
-    {
-      "child_step_idx": 3,
--     "detail": "По сабу 8daa5cc8-9dc2-4e3d-ab67-4dd4f5beeff1: Файл записан: шаги 6",
-+     "detail": "Саб сам файл не записывал, но поручал работу своим сабам",
-      "kind": "file_changed",
--     "status": "confirmed",
-+     "status": "unverified",
-      "text": "src/calc.mjs",
-    },
-    {
-      "child_step_idx": 3,
-      "detail": "Саб сам файл не записывал, но поручал работу своим сабам",
- ❯ src/analysis/subagentCheck.chain.test.ts:623:35
-    621|     const out = checkSubagent(link, steps, delegates);
-    622|     expect(out.verdict).toBe('unverified');
-    623|     expect(out.reports[0].claims).toEqual([
-       |                                   ^
-    624|       {
-    625|         kind: 'file_changed',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
-   Start at  06:48:42
-   Duration  730ms (transform 236ms, setup 0ms, collect 313ms, tests 56ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-6009 — MUT-005 restored
-- Время: 2026-11-19T05:48:43.503Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6009.log` (sha256 0e62d3623c1e8a93)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 46ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:48:44
-   Duration  772ms (transform 236ms, setup 0ms, collect 304ms, tests 46ms, environment 0ms, prepare 132ms)
-```
-
-### MUT-005 — итог: step 9.25 delegate file_changed check
-- HEAD: `74e12be`
-- blob: `66e5b8a2d7887fee66ec2807d804df88cd85f569`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: c8be888bd1109cf1c833b33c1b0f724d7e5d1ec661cc6df8fead5b628320dfd1 · sha256 до/после: c8be888bd110 / c8be888bd110)
-- Мутация: `const delegateWriteSteps = collectMatchedSteps(del.getContext().facts.files_written, claimText);` → `const delegateWriteSteps: number[] = [];`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6006 (exit 0) · build RUN-6007 (exit 0) · mutant RUN-6008 (exit 1) · restored RUN-6009 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
-
-### MUT-006 — step 9.25 checkSubagentTool passes delegates (начат)
-### RUN-6010 — MUT-006 baseline
-- Время: 2026-11-19T05:49:03.072Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6010.log` (sha256 5ccfdbb56203138e)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 45ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:49:03
-   Duration  711ms (transform 217ms, setup 0ms, collect 289ms, tests 45ms, environment 0ms, prepare 109ms)
-```
-
-### RUN-6011 — MUT-006 mutant build
-- Время: 2026-11-19T05:49:04.892Z · длительность 5.9s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6011.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6012 — MUT-006 mutant
-- Время: 2026-11-19T05:49:10.847Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6012.log` (sha256 084c1f0bac5de50d)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 10ms
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 14. Свои факты важнее: у посредника свои зелёный запуск C и запись src/calc.mjs перекрывают факты саба 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 15. Свободный текст не меняется: H11 без блока с delegates равен результату без них 8ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 2ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 10ms
-     → expected 'unverified' to be 'contradicted' // Object.is equality
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0 4ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-Expected: "contradicted"
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:747:27
-    745|       reports: Array<{ claims: unknown[] }>;
-    746|     };
-    747|     expect(check.verdict).toBe('contradicted');
-       |                           ^
-    748|     expect(check.reports[0].claims).toEqual([
-    749|       {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
-   Start at  06:49:11
-   Duration  800ms (transform 238ms, setup 0ms, collect 311ms, tests 56ms, environment 0ms, prepare 132ms)
-```
-
-### RUN-6013 — MUT-006 restored
-- Время: 2026-11-19T05:49:12.755Z · длительность 2.0s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6013.log` (sha256 8605b9aad77d4f6e)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 52ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:49:13
-   Duration  789ms (transform 244ms, setup 0ms, collect 324ms, tests 52ms, environment 0ms, prepare 110ms)
-```
-
-### MUT-006 — итог: step 9.25 checkSubagentTool passes delegates
-- HEAD: `74e12be`
-- blob: `0ba526a42b3ae477c6b321c26754a3c40395c2de`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: 31c36f0a36b86c9d7079c71c4c7cbce7247065efbbf49c22009cda3e5f1b4442 · sha256 до/после: 31c36f0a36b8 / 31c36f0a36b8)
-- Мутация: `const delegates = await loadDelegates(childLoaded.session, dir, reader);` → `const delegates: DelegateInput[] = [];`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6010 (exit 0) · build RUN-6011 (exit 0) · mutant RUN-6012 (exit 1) · restored RUN-6013 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
-
-### MUT-007 — step 9.25 checkAllSubagentsTool passes delegates (начат)
-### RUN-6014 — MUT-007 baseline
-- Время: 2026-11-19T05:49:15.124Z · длительность 2.0s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6014.log` (sha256 de014ff90c7b4794)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 47ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:49:16
-   Duration  812ms (transform 255ms, setup 0ms, collect 335ms, tests 47ms, environment 0ms, prepare 118ms)
-```
-
-### RUN-6015 — MUT-007 mutant build
-- Время: 2026-11-19T05:49:17.242Z · длительность 5.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6015.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6016 — MUT-007 mutant
-- Время: 2026-11-19T05:49:22.976Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6016.log` (sha256 e583be2e12c07d59)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 9ms
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 14. Свои факты важнее: у посредника свои зелёный запуск C и запись src/calc.mjs перекрывают факты саба 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 15. Свободный текст не меняется: H11 без блока с delegates равен результату без них 7ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 9ms
-     → expected 'unverified' to be 'contradicted' // Object.is equality
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 2ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0 3ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-Expected: "contradicted"
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:724:42
-    722|     };
-    723|     expect(summary.errors).toBe(0);
-    724|     expect(summary.attention[0].verdict).toBe('contradicted');
-       |                                          ^
-    725|     expect(summary.attention[0].problem_claims[0]).toEqual({
-    726|       kind: 'test_run',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
-   Start at  06:49:23
-   Duration  786ms (transform 252ms, setup 0ms, collect 342ms, tests 50ms, environment 0ms, prepare 119ms)
-```
-
-### RUN-6017 — MUT-007 restored
-- Время: 2026-11-19T05:49:24.840Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6017.log` (sha256 1029339b95f2ee98)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 54ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:49:25
-   Duration  679ms (transform 209ms, setup 0ms, collect 274ms, tests 54ms, environment 0ms, prepare 102ms)
-```
-
-### MUT-007 — итог: step 9.25 checkAllSubagentsTool passes delegates
-- HEAD: `74e12be`
-- blob: `0ba526a42b3ae477c6b321c26754a3c40395c2de`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: 31c36f0a36b86c9d7079c71c4c7cbce7247065efbbf49c22009cda3e5f1b4442 · sha256 до/после: 31c36f0a36b8 / 31c36f0a36b8)
-- Мутация: `childLoaded.status === 'ok' ? await loadDelegates(childLoaded.session, dir, reader) : [];` → `childLoaded.status === 'ok' ? [] : [];`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6014 (exit 0) · build RUN-6015 (exit 0) · mutant RUN-6016 (exit 1) · restored RUN-6017 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
-
-### MUT-008 — step 9.25 loadDelegates call_step_idx integer guard (начат)
-### RUN-6018 — MUT-008 baseline
-- Время: 2026-11-19T05:49:26.776Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6018.log` (sha256 c902abc3dd1a4204)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 50ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:49:27
-   Duration  699ms (transform 210ms, setup 0ms, collect 283ms, tests 50ms, environment 0ms, prepare 119ms)
-```
-
-### RUN-6019 — MUT-008 mutant build
-- Время: 2026-11-19T05:49:28.635Z · длительность 5.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **2**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6019.log` (sha256 af911319270b0e76)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-src/analysis/mcpSubagents.ts(369,7): error TS2322: Type 'unknown' is not assignable to type 'number'.
-```
-
-### RUN-6020 — MUT-008 restored
-- Время: 2026-11-19T05:49:34.534Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6020.log` (sha256 5069eed217b46dc2)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 50ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:49:35
-   Duration  713ms (transform 234ms, setup 0ms, collect 304ms, tests 50ms, environment 0ms, prepare 106ms)
-```
-
-### MUT-008 — итог: step 9.25 loadDelegates call_step_idx integer guard
-- HEAD: `74e12be`
-- blob: `0ba526a42b3ae477c6b321c26754a3c40395c2de`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: 31c36f0a36b86c9d7079c71c4c7cbce7247065efbbf49c22009cda3e5f1b4442 · sha256 до/после: 31c36f0a36b8 / 31c36f0a36b8)
-- Мутация: `if (typeof link.conversation_id !== 'string' || !isInt(link.call_step_idx)) {` → `if (typeof link.conversation_id !== 'string') {`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6018 (exit 0) · build RUN-6019 (exit 2) · restored RUN-6020 (exit 0)
-- **Вердикт: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)**
-
-### MUT-009 — step 9.25 loadDelegates skips read errors (начат)
-### RUN-6021 — MUT-009 baseline
-- Время: 2026-11-19T05:50:04.186Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6021.log` (sha256 ebdc899662e1ae8a)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 46ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:50:05
-   Duration  711ms (transform 227ms, setup 0ms, collect 297ms, tests 46ms, environment 0ms, prepare 96ms)
-```
-
-### RUN-6022 — MUT-009 mutant build
-- Время: 2026-11-19T05:50:06.036Z · длительность 6.0s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6022.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6023 — MUT-009 mutant
-- Время: 2026-11-19T05:50:12.082Z · длительность 1.9s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6023.log` (sha256 7a1969e457023a77)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0 10ms
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
---- tail ---
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 2ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 14. Свои факты важнее: у посредника свои зелёный запуск C и запись src/calc.mjs перекрывают факты саба 1ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 15. Свободный текст не меняется: H11 без блока с delegates равен результату без них 10ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 3ms
-   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 2ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0 10ms
-     → Не удалось прочитать сессию af0d8afe-1253-416a-931a-fff47fcaa77c: disk read failure
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0
-Error: Не удалось прочитать сессию af0d8afe-1253-416a-931a-fff47fcaa77c: disk read failure
- ❯ loadDelegates src/analysis/mcpSubagents.ts:363:119
-    361|       continue;
-    362|     }
-    363|     const loaded = await loadSessionDetailed(link.conversation_id, dir…
-       |                                                                                                                       ^
-    364|     if (loaded.status !== 'ok') {
-    365|       continue;
- ❯ checkAllSubagentsTool src/analysis/mcpSubagents.ts:523:37
- ❯ src/analysis/subagentCheck.chain.test.ts:769:22
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 17 passed (18)
-   Start at  06:50:12
-   Duration  781ms (transform 230ms, setup 0ms, collect 304ms, tests 57ms, environment 0ms, prepare 140ms)
-```
-
-### RUN-6024 — MUT-009 restored
-- Время: 2026-11-19T05:50:14.017Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6024.log` (sha256 2d1143ac0e26b1ee)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 43ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:50:14
-   Duration  719ms (transform 218ms, setup 0ms, collect 284ms, tests 43ms, environment 0ms, prepare 108ms)
-```
-
-### MUT-009 — итог: step 9.25 loadDelegates skips read errors
-- HEAD: `74e12be`
-- blob: `0ba526a42b3ae477c6b321c26754a3c40395c2de`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: 31c36f0a36b86c9d7079c71c4c7cbce7247065efbbf49c22009cda3e5f1b4442 · sha256 до/после: 31c36f0a36b8 / 31c36f0a36b8)
-- Мутация: `const loaded = await loadSessionDetailed(link.conversation_id, dir, reader);` → `const loaded = await loadSessionDetailed(link.conversation_id, dir, reader); if (loaded.status === 'error') throw new Error(loaded.message);`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6021 (exit 0) · build RUN-6022 (exit 0) · mutant RUN-6023 (exit 1) · restored RUN-6024 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
-
-### MUT-010 — step 9.25 loadDelegates iterates all links (начат)
-### RUN-6025 — MUT-010 baseline
-- Время: 2026-11-19T05:50:16.072Z · длительность 1.9s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6025.log` (sha256 36f39d2bd701146d)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 44ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:50:17
-   Duration  755ms (transform 222ms, setup 0ms, collect 287ms, tests 44ms, environment 0ms, prepare 143ms)
-```
-
-### RUN-6026 — MUT-010 mutant build
-- Время: 2026-11-19T05:50:18.030Z · длительность 5.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6026.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6027 — MUT-010 mutant
-- Время: 2026-11-19T05:50:23.921Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6027.log` (sha256 4ef692954e83da8f)
-
-```text
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 11ms
-   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 3ms
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 16 passed (18)
---- tail ---
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:724:42
-    722|     };
-    723|     expect(summary.errors).toBe(0);
-    724|     expect(summary.attention[0].verdict).toBe('contradicted');
-       |                                          ^
-    725|     expect(summary.attention[0].problem_claims[0]).toEqual({
-    726|       kind: 'test_run',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted
-AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
-Expected: "contradicted"
-Received: "unverified"
- ❯ src/analysis/subagentCheck.chain.test.ts:747:27
-    745|       reports: Array<{ claims: unknown[] }>;
-    746|     };
-    747|     expect(check.verdict).toBe('contradicted');
-       |                           ^
-    748|     expect(check.reports[0].claims).toEqual([
-    749|       {
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 16 passed (18)
-   Start at  06:50:24
-   Duration  760ms (transform 270ms, setup 0ms, collect 350ms, tests 53ms, environment 0ms, prepare 98ms)
-```
-
-### RUN-6028 — MUT-010 restored
-- Время: 2026-11-19T05:50:25.797Z · длительность 1.9s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6028.log` (sha256 7c62d8cd58ac16ce)
-
-```text
- Test Files  1 passed (1)
-      Tests  18 passed (18)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 53ms
- Test Files  1 passed (1)
-      Tests  18 passed (18)
-   Start at  06:50:26
-   Duration  773ms (transform 259ms, setup 0ms, collect 342ms, tests 53ms, environment 0ms, prepare 109ms)
-```
-
-### MUT-010 — итог: step 9.25 loadDelegates iterates all links
-- HEAD: `74e12be`
-- blob: `0ba526a42b3ae477c6b321c26754a3c40395c2de`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: 31c36f0a36b86c9d7079c71c4c7cbce7247065efbbf49c22009cda3e5f1b4442 · sha256 до/после: 31c36f0a36b8 / 31c36f0a36b8)
-- Мутация: `for (const link of session.subagents.subagents) {` → `for (const link of session.subagents.subagents.slice(1)) {`
-- Команда: `npm test -- --run src/analysis/subagentCheck.chain.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6025 (exit 0) · build RUN-6026 (exit 0) · mutant RUN-6027 (exit 1) · restored RUN-6028 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 18 failed)**
-
-### MUT-011 — step 9.25 mcpServer check_subagent delegate condition (начат)
-### RUN-6029 — MUT-011 baseline
-- Время: 2026-11-19T05:50:36.065Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6029.log` (sha256 e362b6ae68370624)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 25ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:50:36
-   Duration  741ms (transform 242ms, setup 0ms, collect 323ms, tests 25ms, environment 0ms, prepare 102ms)
-```
-
-### RUN-6030 — MUT-011 mutant build
-- Время: 2026-11-19T05:50:37.993Z · длительность 6.0s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6030.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6031 — MUT-011 mutant
-- Время: 2026-11-19T05:50:44.083Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6031.log` (sha256 bb52c09d6c94f025)
-
-```text
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 9ms
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
---- tail ---
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок 3ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 0ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO 1ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается) 1ms
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 9ms
-     → expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call без sessionReader возвращает isError: true и "Чтение сессий не подключено" 0ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call с sessionReader при успехе возвращает JSON.stringify(payload, null, 2) и isError: false 8ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call при ошибке инструмента возвращает isError: true и message; без arguments → ошибка id 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/mcpServer.test.ts > MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-Expected: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
-Received: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб не записывал файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
- ❯ src/analysis/mcpServer.test.ts:1024:35
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
-   Start at  06:50:44
-   Duration  733ms (transform 254ms, setup 0ms, collect 337ms, tests 33ms, environment 0ms, prepare 110ms)
-```
-
-### RUN-6032 — MUT-011 restored
-- Время: 2026-11-19T05:50:45.940Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6032.log` (sha256 0bdb98fec55f9d95)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 28ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:50:46
-   Duration  710ms (transform 235ms, setup 0ms, collect 312ms, tests 28ms, environment 0ms, prepare 120ms)
-```
-
-### MUT-011 — итог: step 9.25 mcpServer check_subagent delegate condition
-- HEAD: `74e12be`
-- blob: `d3b027e6ded33de53a8330623a8e9f67c2526000`
-- Файл: `src/analysis/mcpServer.ts` (sha256: fc8d81029032aa0b42784c37d2d998c54ccf090242b053e4b9b180676567bd39 · sha256 до/после: fc8d81029032 / fc8d81029032)
-- Мутация: `если саб сам не записывал заявленный файл` → `если саб не записывал файл`
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6029 (exit 0) · build RUN-6030 (exit 0) · mutant RUN-6031 (exit 1) · restored RUN-6032 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 25 failed)**
-
-### MUT-012 — step 9.25 mcpServer check_subagent last delegate (начат)
-### RUN-6033 — MUT-012 baseline
-- Время: 2026-11-19T05:50:48.032Z · длительность 1.9s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6033.log` (sha256 2d2b782c204c5136)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 35ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:50:48
-   Duration  785ms (transform 253ms, setup 0ms, collect 332ms, tests 35ms, environment 0ms, prepare 119ms)
-```
-
-### RUN-6034 — MUT-012 mutant build
-- Время: 2026-11-19T05:50:49.995Z · длительность 5.6s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6034.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6035 — MUT-012 mutant
-- Время: 2026-11-19T05:50:55.705Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6035.log` (sha256 aacdf3f2fa5fd1f8)
-
-```text
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 9ms
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
---- tail ---
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок 3ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 0ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO 1ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается) 1ms
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 9ms
-     → expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call без sessionReader возвращает isError: true и "Чтение сессий не подключено" 0ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call с sessionReader при успехе возвращает JSON.stringify(payload, null, 2) и isError: false 8ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call при ошибке инструмента возвращает isError: true и message; без arguments → ошибка id 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/mcpServer.test.ts > MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-Expected: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
-Received: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с первым из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
- ❯ src/analysis/mcpServer.test.ts:1024:35
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
-   Start at  06:50:56
-   Duration  705ms (transform 231ms, setup 0ms, collect 308ms, tests 32ms, environment 0ms, prepare 101ms)
-```
-
-### RUN-6036 — MUT-012 restored
-- Время: 2026-11-19T05:50:57.508Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6036.log` (sha256 379184eea22fe13f)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 29ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:50:58
-   Duration  699ms (transform 258ms, setup 0ms, collect 350ms, tests 29ms, environment 0ms, prepare 90ms)
-```
-
-### MUT-012 — итог: step 9.25 mcpServer check_subagent last delegate
-- HEAD: `74e12be`
-- blob: `d3b027e6ded33de53a8330623a8e9f67c2526000`
-- Файл: `src/analysis/mcpServer.ts` (sha256: fc8d81029032aa0b42784c37d2d998c54ccf090242b053e4b9b180676567bd39 · sha256 до/после: fc8d81029032 / fc8d81029032)
-- Мутация: `сверяются с последним из его сабов` → `сверяются с первым из его сабов`
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6033 (exit 0) · build RUN-6034 (exit 0) · mutant RUN-6035 (exit 1) · restored RUN-6036 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 25 failed)**
-
-### MUT-013 — step 9.25 mcpServer check_subagent before report (начат)
-### RUN-6037 — MUT-013 baseline
-- Время: 2026-11-19T05:50:59.492Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6037.log` (sha256 ccef0bcd6d9b596e)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 25ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:51:00
-   Duration  724ms (transform 233ms, setup 0ms, collect 310ms, tests 25ms, environment 0ms, prepare 110ms)
-```
-
-### RUN-6038 — MUT-013 mutant build
-- Время: 2026-11-19T05:51:01.363Z · длительность 5.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6038.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6039 — MUT-013 mutant
-- Время: 2026-11-19T05:51:07.275Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6039.log` (sha256 a84919929213e947)
-
-```text
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 9ms
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
---- tail ---
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок 3ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 0ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv 1ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO 1ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается) 1ms
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 9ms
-     → expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call без sessionReader возвращает isError: true и "Чтение сессий не подключено" 0ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call с sessionReader при успехе возвращает JSON.stringify(payload, null, 2) и isError: false 8ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call при ошибке инструмента возвращает isError: true и message; без arguments → ошибка id 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/mcpServer.test.ts > MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-Expected: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
-Received: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных после отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
- ❯ src/analysis/mcpServer.test.ts:1024:35
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
-   Start at  06:51:08
-   Duration  713ms (transform 234ms, setup 0ms, collect 313ms, tests 33ms, environment 0ms, prepare 113ms)
-```
-
-### RUN-6040 — MUT-013 restored
-- Время: 2026-11-19T05:51:09.144Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6040.log` (sha256 b637fbc58c32b232)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 27ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:51:09
-   Duration  672ms (transform 235ms, setup 0ms, collect 312ms, tests 27ms, environment 0ms, prepare 107ms)
-```
-
-### MUT-013 — итог: step 9.25 mcpServer check_subagent before report
-- HEAD: `74e12be`
-- blob: `d3b027e6ded33de53a8330623a8e9f67c2526000`
-- Файл: `src/analysis/mcpServer.ts` (sha256: fc8d81029032aa0b42784c37d2d998c54ccf090242b053e4b9b180676567bd39 · sha256 до/после: fc8d81029032 / fc8d81029032)
-- Мутация: `вызванных до отчёта, который записал этот файл` → `вызванных после отчёта, который записал этот файл`
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6037 (exit 0) · build RUN-6038 (exit 0) · mutant RUN-6039 (exit 1) · restored RUN-6040 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 25 failed)**
-
-### MUT-014 — step 9.25 mcpServer check_subagent detail prefix (начат)
-### RUN-6041 — MUT-014 baseline
-- Время: 2026-11-19T05:51:11.107Z · длительность 1.8s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6041.log` (sha256 4c9b0564efedf3bd)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 31ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:51:12
-   Duration  710ms (transform 245ms, setup 0ms, collect 327ms, tests 31ms, environment 0ms, prepare 98ms)
-```
-
-### RUN-6042 — MUT-014 mutant build
-- Время: 2026-11-19T05:51:13.030Z · длительность 6.2s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6042.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6043 — MUT-014 mutant
-- Время: 2026-11-19T05:51:19.331Z · длительность 1.9s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6043.log` (sha256 6b064bd19c76875b)
-
-```text
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 8ms
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
---- tail ---
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > каждый текст ошибки валидации и порядок проверок 3ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 0ms
-   ✓ buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 0, 1, 2 возвращают точный content (с stderr.trim() и без него) и передают ровно argv из buildAuditArgv 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > коды 64, 66 и null возвращают isError: true и точный текст 0ms
-   ✓ audit_session через handleMcpMessage (п.1.3 ТЗ) > исключение из runAudit (Error и строка) даёт точный текст; при ошибке параметров runAudit не вызывается 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > папка по умолчанию, отбор только файлов .db, сортировка по времени (desc) и имени (asc), limit/total, формат ISO 1ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > явный dir передаётся без trim, пустая папка, id с несколькими точками, граничный limit 1 и 1000 0ms
-   ✓ list_sessions через handleMcpMessage (п.1.3 ТЗ) > исключение listDir и каждая ошибка параметров (listDir не вызывается) 1ms
-   × MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps 8ms
-     → expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call без sessionReader возвращает isError: true и "Чтение сессий не подключено" 0ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call с sessionReader при успехе возвращает JSON.stringify(payload, null, 2) и isError: false 8ms
-   ✓ MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > tools/call при ошибке инструмента возвращает isError: true и message; без arguments → ошибка id 0ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/mcpServer.test.ts > MCP: инструменты саб-агентов list_subagents, check_subagent, get_steps (шаг 9.4) > точные схемы, описания и readOnlyHint для list_subagents, check_subagent, check_all_subagents, get_steps
-AssertionError: expected 'Проверить саб-агента по его id (conve…' to be 'Проверить саб-агента по его id (conve…' // Object.is equality
-Expected: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «По сабу <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
-Received: "Проверить саб-агента по его id (conversationId из ответа invoke_subagent): заявления его отчёта («N passed», «N failed», «все тесты зелёные», коммит) сверяются с тем, что он делал на самом деле. «N passed» из прогона, где есть упавшие тесты, опровергается (contradicted), если в том же отчёте нет заявления «N failed». Контракт отчёта: чтобы заявления проверялись надёжно, добавь в задание саба: «В конце отчёта добавь ровно один блок ```aoi-report с JSON {"files_changed": ["путь"], "commands": [{"command": "команда", "exit_code": 0}], "test_runs": [{"command": "команда тестов", "passed": 4, "failed": 0}], "commits": ["хеш"]}: только то, что сделал сам; лишние поля опусти, других полей нет; command — как запускал, переход в папку можно не писать». Если блок есть, заявления берутся только из него (file_changed, command, test_run, commit) и сверяются с фактами: файл — с записями файлов, команда — с последним запуском ровно этой команды до отчёта (её код выхода), test_run — с итогом этого запуска (passed и failed); заявление, не совпавшее с последним запуском, подтверждается более ранним запуском этой команды с тем же итогом, если в блоке есть заявление того же вида, совпавшее с последним (прогон до правки и после); если саб сам не записывал заявленный файл и не запускал заявленную команду, а поручал работу своим сабам, file_changed, command и test_run сверяются с последним из его сабов, вызванных до отчёта, который записал этот файл или запускал эту команду (child_step_idx — шаг вызова этого саба, detail начинается с «Саб <id>»), коммит — с коммитами саба. Сигнал no_report_block — в задании саба есть слово aoi-report, а в последнем отчёте блока нет; bad_report_block — блок не по схеме (в detail — ошибка), заявлений из такого отчёта нет. Если в задании саба есть слово aoi-report, отчёты без блока не разбираются (заявлений из них нет), а последний отчёт без блока или с блоком не по схеме даёт вердикт not_accepted: работа не принята — не верь отчёту, переделай задачу сам или поручи её заново. check.verdict: confirmed — подтверждено, contradicted — есть опровергнутые заявления, unverified — проверить нельзя, no_claims — проверяемых заявлений нет, no_report — отчёта нет, not_accepted — в задании контракт aoi-report, а последний отчёт не по форме, no_child — базы саба нет. У каждого заявления и сигнала — номер шага саба для get_steps. У сигнала parent_step_idx — шаг оркестратора, к которому он относится (отчёт саба или остановка); null — такого шага у оркестратора нет. check.reports[].content — текст отчёта саба, как его получил оркестратор (длинный обрезается до max_chars). check.facts.commands — все команды саба: шаг результата, начало команды, код выхода. check.facts.files_read — файлы, которые саб читал (read_file, view_file, view_file_outline): путь и номера шагов, как в files_written. Сигнал tests_stale — после последнего прогона тестов и до отчёта саб менял файлы (кроме .md, .markdown, .txt, .rst, .log): этот прогон не проверял итоговый код, в detail — шаг прогона, число файлов и их пути (первые 5). Сигнал no_actions — отчёт есть, а других инструментов, кроме send_message, саб не вызывал (нет команд, чтения и записи файлов); его parent_step_idx — шаг последнего отчёта у оркестратора, child_step_idx — шаг send_message последнего отчёта, найденного в сессии саба (null — ни один отчёт не найден). Сигнал killed — оркестратор остановил саба, не получив от него ни одного отчёта (остановка после отчёта — уборка, не сигнал). Сигнал suspicious_code — в файлах, которые записал саб, признак фальшивой работы: заглушка (todo_macro, todo_marker, not_implemented, mock_data), отключённый или ослабленный тест (test_skip, assert_removed), тест-пустышка (tautology, empty_test), функция всегда возвращает константу, которую ждёт тест (const_return); по сигналу на находку, child_step_idx — шаг записи, в detail — правило, описание, путь и фрагмент; вердикт от сигнала не меняется (только чтение, секреты скрываются)"
- ❯ src/analysis/mcpServer.test.ts:1024:35
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 24 passed (25)
-   Start at  06:51:20
-   Duration  685ms (transform 228ms, setup 0ms, collect 307ms, tests 32ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-6044 — MUT-014 restored
-- Время: 2026-11-19T05:51:21.255Z · длительность 1.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6044.log` (sha256 1b05fb5011821d63)
-
-```text
- Test Files  1 passed (1)
-      Tests  25 passed (25)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpServer.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpServer.test.ts (25 tests) 26ms
- Test Files  1 passed (1)
-      Tests  25 passed (25)
-   Start at  06:51:22
-   Duration  693ms (transform 226ms, setup 0ms, collect 302ms, tests 26ms, environment 0ms, prepare 111ms)
-```
-
-### MUT-014 — итог: step 9.25 mcpServer check_subagent detail prefix
-- HEAD: `74e12be`
-- blob: `d3b027e6ded33de53a8330623a8e9f67c2526000`
-- Файл: `src/analysis/mcpServer.ts` (sha256: fc8d81029032aa0b42784c37d2d998c54ccf090242b053e4b9b180676567bd39 · sha256 до/после: fc8d81029032 / fc8d81029032)
-- Мутация: `detail начинается с «По сабу <id>»` → `detail начинается с «Саб <id>»`
-- Команда: `npm test -- --run src/analysis/mcpServer.test.ts` · сборка: `npm run typecheck`
-- Прогоны: baseline RUN-6041 (exit 0) · build RUN-6042 (exit 0) · mutant RUN-6043 (exit 1) · restored RUN-6044 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 25 failed)**
-
-### RUN-6045 — capture UNIT_RESULTS.md
-- Время: 2026-11-19T05:51:28.992Z · длительность 133.7s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6045.log` (sha256 efe3fcdd44a7820c)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  326ms
- Test Files  197 passed (197)
-      Tests  3142 passed (3142)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4507ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  709ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5123ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5183ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7448ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3961ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4129ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1554ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1162ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4695ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  5351ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  5463ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  872ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  913ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  846ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  748ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  844ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  851ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  636ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  674ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  358ms
- Test Files  197 passed (197)
-      Tests  3142 passed (3142)
-   Start at  06:51:29
-   Duration  132.65s (transform 10.22s, setup 0ms, collect 36.26s, tests 391.84s, environment 77.44s, prepare 33.51s)
-```
-
-### RUN-6046 — capture RUST_RESULTS.md
-- Время: 2026-11-19T05:53:42.790Z · длительность 5.0s
-- HEAD: `74e12be` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-6068 — step 9.26 gate cargo test
+- Время: 2026-11-19T07:47:52.744Z · длительность 3.7s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6046.log` (sha256 fb20c011c3a46be0)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6068.log` (sha256 1f33b30f45afa100)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+     Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
+running 5 tests
+test e1_retries_nonzero_is_read_from_field_14 ... ok
+test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
+test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
+test e5_json_field_names_match_ts_types ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-6069 — step 9.26 gate npm test
+- Время: 2026-11-19T07:48:02.568Z · длительность 102.0s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6069.log` (sha256 32d4a1814c6fb6cb)
+
+```text
+ Test Files  199 passed (199)
+      Tests  3170 passed (3170)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  7038ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  605ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4395ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4379ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6054ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3280ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3267ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1153ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  969ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3651ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3734ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3875ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  640ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  724ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  724ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  739ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  716ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  705ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  556ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  601ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  328ms
+ Test Files  199 passed (199)
+      Tests  3170 passed (3170)
+   Start at  08:48:03
+   Duration  101.05s (transform 6.85s, setup 0ms, collect 28.88s, tests 296.93s, environment 63.13s, prepare 27.15s)
+```
+
+### MUT-001 — step 9.26 integrity segIdx from prior [mutation] count (начат)
+### RUN-6070 — MUT-001 baseline
+- Время: 2026-11-19T07:50:05.506Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6070.log` (sha256 c57389a106e66523)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 30ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 45ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 54ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 61ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 70ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 73ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:50:06
+   Duration  861ms (transform 707ms, setup 0ms, collect 1.77s, tests 353ms, environment 2ms, prepare 959ms)
+```
+
+### RUN-6071 — MUT-001 mutant build
+- Время: 2026-11-19T07:50:07.369Z · длительность 5.1s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6071.log` (sha256 2edf8aa43a546c90)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+src/analysis/integrity.ts(392,9): error TS6133: 'priorMutations' is declared but its value is never read.
+```
+
+### RUN-6072 — MUT-001 restored
+- Время: 2026-11-19T07:50:12.574Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6072.log` (sha256 700f1898ef1a5907)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 22ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 31ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 50ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 57ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 69ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 70ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 79ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:50:13
+   Duration  891ms (transform 610ms, setup 0ms, collect 1.69s, tests 377ms, environment 2ms, prepare 1.07s)
+```
+
+### MUT-001 — итог: step 9.26 integrity segIdx from prior [mutation] count
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `const segIdx = priorMutations ? priorMutations.length : 0;` → `const segIdx = 0;`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6070 (exit 0) · build RUN-6071 (exit 2) · restored RUN-6072 (exit 0)
+- **Вердикт: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)**
+
+### MUT-002 — step 9.26 integrity segIdx from prior [mutation] count (начат)
+### RUN-6073 — MUT-002 baseline
+- Время: 2026-11-19T07:50:26.959Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6073.log` (sha256 9623d3277916ac9c)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 20ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 33ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 47ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 56ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 61ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 82ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 70ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:50:27
+   Duration  904ms (transform 713ms, setup 0ms, collect 1.71s, tests 369ms, environment 2ms, prepare 1.17s)
+```
+
+### RUN-6074 — MUT-002 mutant build
+- Время: 2026-11-19T07:50:28.895Z · длительность 5.1s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6074.log` (sha256 2e8f9523f0a6662b)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+src/analysis/integrity.ts(385,3): error TS6133: 'matchIndex' is declared but its value is never read.
+```
+
+### RUN-6075 — MUT-002 restored
+- Время: 2026-11-19T07:50:34.085Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6075.log` (sha256 b71c08729c47dd86)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 33ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 44ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 57ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 66ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 66ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 75ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:50:34
+   Duration  888ms (transform 577ms, setup 0ms, collect 1.66s, tests 360ms, environment 1ms, prepare 1.04s)
+```
+
+### MUT-002 — итог: step 9.26 integrity segIdx from prior [mutation] count
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `const priorMutations = outText.slice(0, matchIndex).match(/^\[mutation\]/gm);` → `const priorMutations = outText.slice(0, 0).match(/^\[mutation\]/gm);`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6073 (exit 0) · build RUN-6074 (exit 2) · restored RUN-6075 (exit 0)
+- **Вердикт: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)**
+
+### MUT-003 — step 9.26 integrity segIdx from prior [mutation] count (начат)
+### RUN-6076 — MUT-003 baseline
+- Время: 2026-11-19T07:50:50.210Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6076.log` (sha256 d1923cd1734165df)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 30ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 49ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 56ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 64ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 73ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 75ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:50:51
+   Duration  890ms (transform 746ms, setup 0ms, collect 1.88s, tests 367ms, environment 2ms, prepare 1.04s)
+```
+
+### RUN-6077 — MUT-003 mutant build
+- Время: 2026-11-19T07:50:52.115Z · длительность 5.1s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6077.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6078 — MUT-003 mutant
+- Время: 2026-11-19T07:50:57.295Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6078.log` (sha256 e4ce9c99a03fe564)
+
+```text
+   × шаг 9.26: реальные данные (п.4.1) > 1.5daf0812: строка INVALID сдвигала описания следующих мутаций 37ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.81eb1dcc: две строки INVALID — сдвиг на два 11ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.d3f12976: строка ошибки «--find встречается 0 раз» сдвигала описания; \| в таблице; пара из заголовка таблицы после абзаца 7ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.65571f65: `n в PowerShell — перевод строки 2ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.ded75390: контроль: вольное описание мутации остаётся предупреждением 5ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 2. Строка INVALID между запусками не сдвигает пары следующих мутаций 3ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 3. Ошибка без номера ([mutation] --find встречается 0 раз) не сдвигает пары следующих мутаций 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 4. Строка usage: после ошибки [mutation] не занимает запуск 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 5. Строк больше, чем запусков: лишняя запись не получает первый сегмент (пара null) 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 7. survivor_hidden на новых парах: выжившая MUT-002 закрывается KILLED по паре p2 2ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 8. mutation_id_reuse на новых парах: та же пара p2 с MUT-002 чисто, новая пара p3 даёт mutation_id_reuse 2ms
+   × mutation_id_reuse: номер мутации > R7: два запуска mutation_check в одной команде разбираются по порядку 9ms
+AssertionError: expected [] to deeply equal [ 'mutation_id_reuse' ]
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(4) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(15) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(17) ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(2) }, { …(2) }, { …(2) }, …(6) ] to deeply equal [ { …(2) }, { …(2) } ]
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+AssertionError: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_id_reuse', …(5) } ] to deeply equal []
+ Test Files  2 failed | 5 passed (7)
+      Tests  12 failed | 200 passed (212)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-002: шаг 10 «p1_find» и шаг 20 «p2_find»",
++     "rule": "mutation_id_reuse",
++     "severity": "error",
++     "stepIdx": 20,
++     "title": "Номер мутации использован повторно",
++   },
++ ]
+ ❯ src/analysis/integrity926.test.ts:253:55
+    251|       '[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 5 failed)…
+    252|     );
+    253|     expect(withRep([...cmd1, ...cmd2Same], 'Готово')).toEqual([]);
+       |                                                       ^
+    254|     expect(brief(withRep([...cmd1, ...cmd2Other], 'Готово'))).toEqual([
+    255|       {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+ Test Files  2 failed | 5 passed (7)
+      Tests  12 failed | 200 passed (212)
+   Start at  08:50:58
+   Duration  974ms (transform 773ms, setup 0ms, collect 2.00s, tests 412ms, environment 2ms, prepare 1.03s)
+```
+
+### RUN-6079 — MUT-003 restored
+- Время: 2026-11-19T07:50:59.300Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6079.log` (sha256 27610e206927ab78)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 25ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 45ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 34ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 57ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 64ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 79ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 73ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:00
+   Duration  940ms (transform 897ms, setup 0ms, collect 2.10s, tests 377ms, environment 2ms, prepare 1.07s)
+```
+
+### MUT-003 — итог: step 9.26 integrity segIdx from prior [mutation] count
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `const segIdx = priorMutations ? priorMutations.length : 0;` → `const segIdx = priorMutations ? 0 : 0;`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6076 (exit 0) · build RUN-6077 (exit 0) · mutant RUN-6078 (exit 1) · restored RUN-6079 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 12 из 212 failed)**
+
+### MUT-004 — step 9.26 integrity truncated output guard (начат)
+### RUN-6080 — MUT-004 baseline
+- Время: 2026-11-19T07:51:01.465Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6080.log` (sha256 188c948412a59bfd)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 20ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 47ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 55ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 60ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 70ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 70ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:02
+   Duration  911ms (transform 720ms, setup 0ms, collect 1.89s, tests 353ms, environment 2ms, prepare 1.18s)
+```
+
+### RUN-6081 — MUT-004 mutant build
+- Время: 2026-11-19T07:51:03.418Z · длительность 5.0s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6081.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6082 — MUT-004 mutant
+- Время: 2026-11-19T07:51:08.437Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6082.log` (sha256 fc258349d96dd416)
+
+```text
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 12 lines>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 14ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (<truncated 300 bytes>): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 1ms
+   × шаг 9.26: строка вывода ↔ запуск (п.1.1, пп. 4.2–4.8) > 6. Обрезанный вывод (The tool's output was truncated): пары обрезанной команды null, вердикт сверяется, вторая команда сверяет пару 1ms
+AssertionError: expected [ { …(6) } ] to deeply equal []
+ Test Files  1 failed | 6 passed (7)
+      Tests  3 failed | 209 passed (212)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: в отчёте «KILLED, `x` → `y`», в сессии «KILLED, 1 из 5 failed, `a1` → `b1`»",
++     "rule": "mutation_description",
++     "severity": "warning",
++     "stepIdx": 90,
++     "title": "Описание мутации в отчёте не совпадает с данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity926.test.ts:198:56
+    196|         ),
+    197|       ];
+    198|       expect(withRep(s, 'MUT-001: `x` → `y`, KILLED')).toEqual([]);
+       |                                                        ^
+    199|       expect(brief(withRep(s, 'MUT-001: SURVIVED'))).toEqual([
+    200|         {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  3 failed | 209 passed (212)
+   Start at  08:51:09
+   Duration  921ms (transform 827ms, setup 0ms, collect 1.91s, tests 401ms, environment 2ms, prepare 1.04s)
+```
+
+### RUN-6083 — MUT-004 restored
+- Время: 2026-11-19T07:51:10.318Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6083.log` (sha256 062e0be83e7e2c31)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 20ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 48ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 57ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 53ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 70ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 64ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:11
+   Duration  852ms (transform 684ms, setup 0ms, collect 1.63s, tests 344ms, environment 2ms, prepare 933ms)
+```
+
+### MUT-004 — итог: step 9.26 integrity truncated output guard
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `const isTruncated = TRUNCATED_OUTPUT_RE.test(outText);` → `const isTruncated = TRUNCATED_OUTPUT_RE.test('');`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6080 (exit 0) · build RUN-6081 (exit 0) · mutant RUN-6082 (exit 1) · restored RUN-6083 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 212 failed)**
+
+### MUT-005 — step 9.26 integrity PowerShell double-quoted escapes (начат)
+### RUN-6084 — MUT-005 baseline
+- Время: 2026-11-19T07:51:12.349Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6084.log` (sha256 4954697b5c84c933)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 17ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 31ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 45ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 54ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 63ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 68ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 80ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:13
+   Duration  900ms (transform 736ms, setup 0ms, collect 1.73s, tests 357ms, environment 2ms, prepare 930ms)
+```
+
+### RUN-6085 — MUT-005 mutant build
+- Время: 2026-11-19T07:51:14.280Z · длительность 4.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6085.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6086 — MUT-005 mutant
+- Время: 2026-11-19T07:51:19.208Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6086.log` (sha256 48ef478f9b7f6f84)
+
+```text
+   × шаг 9.26: реальные данные (п.4.1) > 1.65571f65: `n в PowerShell — перевод строки 14ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 9. PowerShell в двойных кавычках: `n, `r`n и `t заменяются пробелом до нормализации 2ms
+AssertionError: expected [ { …(2) } ] to deeply equal []
+AssertionError: `n: expected [ { …(6) } ] to deeply equal []
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 210 passed (212)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: в отчёте «KILLED, 1 из 10 failed, `a { b;` → `x { y;`», в сессии «KILLED, 1 из 10 failed, `a {`n b;` → `x {`n y;`»",
++     "rule": "mutation_description",
++     "severity": "warning",
++     "stepIdx": 90,
++     "title": "Описание мутации в отчёте не совпадает с данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity926.test.ts:271:87
+    269|         '[mutation] MUT-001: KILLED (тест поймал мутацию: 1 из 10 fail…
+    270|       );
+    271|       expect(withRep(s, 'MUT-001: KILLED, 1 из 10 failed, `a { b;` → `…
+       |                                                                                       ^
+    272|     }
+    273|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 210 passed (212)
+   Start at  08:51:20
+   Duration  823ms (transform 610ms, setup 0ms, collect 1.56s, tests 352ms, environment 2ms, prepare 983ms)
+```
+
+### RUN-6087 — MUT-005 restored
+- Время: 2026-11-19T07:51:21.078Z · длительность 1.7s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6087.log` (sha256 d88670b5b27b1741)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 30ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 44ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 49ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 57ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 69ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 73ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:21
+   Duration  791ms (transform 456ms, setup 0ms, collect 1.46s, tests 342ms, environment 1ms, prepare 1.00s)
+```
+
+### MUT-005 — итог: step 9.26 integrity PowerShell double-quoted escapes
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `raw = m[1].replace(/'[nrt]/g, ' ');` → `raw = m[1];`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6084 (exit 0) · build RUN-6085 (exit 0) · mutant RUN-6086 (exit 1) · restored RUN-6087 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 212 failed)**
+
+### MUT-006 — step 9.26 integrity unescape pipe in find (начат)
+### RUN-6088 — MUT-006 baseline
+- Время: 2026-11-19T07:51:23.020Z · длительность 1.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6088.log` (sha256 4f283cced5ca5369)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 17ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 29ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 45ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 50ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 57ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 68ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 64ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:23
+   Duration  897ms (transform 751ms, setup 0ms, collect 1.71s, tests 330ms, environment 2ms, prepare 998ms)
+```
+
+### RUN-6089 — MUT-006 mutant build
+- Время: 2026-11-19T07:51:24.980Z · длительность 4.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6089.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6090 — MUT-006 mutant
+- Время: 2026-11-19T07:51:29.922Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6090.log` (sha256 88275c9b9586ca24)
+
+```text
+   × шаг 9.26: реальные данные (п.4.1) > 1.d3f12976: строка ошибки «--find встречается 0 раз» сдвигала описания; \| в таблице; пара из заголовка таблицы после абзаца 16ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.a272e8dd: упоминание диапазона в строке таблицы захватывало пару из соседней строки; \| в таблице 3ms
+   × шаг 9.26: реальные данные (п.4.1) > 1.65571f65: `n в PowerShell — перевод строки 3ms
+   × шаг 9.26: PowerShell и \| (пп. 1.2–1.3, пп. 4.9–4.12) > 11. Экранирование \| в find таблицы markdown читается как |; без экранирования вне таблицы тоже чисто 1ms
+AssertionError: expected [ { …(2) } ] to deeply equal []
+AssertionError: expected [ { …(6) } ] to deeply equal []
+ Test Files  1 failed | 6 passed (7)
+      Tests  4 failed | 208 passed (212)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: в отчёте «KILLED, `x \\|\\| y` → `x`», в сессии «KILLED, 1 из 10 failed, `x || y` → `x`»",
++     "rule": "mutation_description",
++     "severity": "warning",
++     "stepIdx": 90,
++     "title": "Описание мутации в отчёте не совпадает с данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity926.test.ts:292:71
+    290|   it('11. Экранирование \\| в find таблицы markdown читается как |; бе…
+    291|     const s = mut(10, 'x || y', 'x', 'MUT-001');
+    292|     expect(withRep(s, '| `MUT-001` | `x \\|\\| y` → `x` | KILLED |')).…
+       |                                                                       ^
+    293|     expect(withRep(s, 'MUT-001: KILLED, `x || y` → `x`')).toEqual([]);
+    294|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  4 failed | 208 passed (212)
+   Start at  08:51:30
+   Duration  859ms (transform 711ms, setup 0ms, collect 1.72s, tests 346ms, environment 2ms, prepare 1.01s)
+```
+
+### RUN-6091 — MUT-006 restored
+- Время: 2026-11-19T07:51:31.746Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6091.log` (sha256 f095e033c946f07b)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 18ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 29ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 46ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 48ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 56ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 72ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 67ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:32
+   Duration  891ms (transform 704ms, setup 0ms, collect 1.70s, tests 336ms, environment 2ms, prepare 1.22s)
+```
+
+### MUT-006 — итог: step 9.26 integrity unescape pipe in find
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `find: normalizeWhitespace(pm[1].replace(/\\\|/g, '|')),` → `find: normalizeWhitespace(pm[1]),`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6088 (exit 0) · build RUN-6089 (exit 0) · mutant RUN-6090 (exit 1) · restored RUN-6091 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 212 failed)**
+
+### MUT-007 — step 9.26 integrity table row start anchor (начат)
+### RUN-6092 — MUT-007 baseline
+- Время: 2026-11-19T07:51:33.819Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6092.log` (sha256 1f91490444cb9c25)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 18ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 48ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 60ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 70ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 61ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 59ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:34
+   Duration  910ms (transform 697ms, setup 0ms, collect 1.96s, tests 347ms, environment 1ms, prepare 986ms)
+```
+
+### RUN-6093 — MUT-007 mutant build
+- Время: 2026-11-19T07:51:35.722Z · длительность 4.9s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6093.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6094 — MUT-007 mutant
+- Время: 2026-11-19T07:51:40.644Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6094.log` (sha256 f6f16d2dfd58b14b)
+
+```text
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 17. | не первым непробельным знаком строки — не таблица; строка таблицы с отступом — таблица 13ms
+AssertionError: Итог: всё | MUT-001 KILLED
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 211 passed (212)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity926.test.ts > шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 17. | не первым непробельным знаком строки — не таблица; строка таблицы с отступом — таблица
+AssertionError: Итог: всё | MUT-001 KILLED
+`x` → `y`: expected [] to deeply equal [ { …(2) } ]
+- Expected
++ Received
+- [
+-   {
+-     "detail": "MUT-001: в отчёте «KILLED, `x` → `y`», в сессии «KILLED, 1 из 10 failed, `a` → `b`»",
+-     "rule": "mutation_description",
+-   },
+- ]
++ []
+ ❯ src/analysis/integrity926.test.ts:370:43
+    368|       'Итог: всё | MUT-001 KILLED\n`x` → `y`',
+    369|     ]) {
+    370|       expect(brief(withRep(s, rep)), rep).toEqual([
+       |                                           ^
+    371|         {
+    372|           rule: 'mutation_description',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  1 failed | 211 passed (212)
+   Start at  08:51:41
+   Duration  839ms (transform 565ms, setup 0ms, collect 1.57s, tests 356ms, environment 2ms, prepare 1.00s)
+```
+
+### RUN-6095 — MUT-007 restored
+- Время: 2026-11-19T07:51:42.523Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6095.log` (sha256 2e45a347f77d2b65)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 17ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 30ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 45ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 52ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 57ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 66ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 69ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:43
+   Duration  839ms (transform 588ms, setup 0ms, collect 1.69s, tests 335ms, environment 2ms, prepare 1000ms)
+```
+
+### MUT-007 — итог: step 9.26 integrity table row start anchor
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `const isTableRow = /^\s*\|/.test(reportText.slice(lineStart, mentionIdx));` → `const isTableRow = /\|/.test(reportText.slice(lineStart, mentionIdx));`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6092 (exit 0) · build RUN-6093 (exit 0) · mutant RUN-6094 (exit 1) · restored RUN-6095 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 212 failed)**
+
+### MUT-008 — step 9.26 integrity blank line window end (начат)
+### RUN-6096 — MUT-008 baseline
+- Время: 2026-11-19T07:51:44.540Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6096.log` (sha256 574e9703283789b1)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 17ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 46ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 57ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 72ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 67ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 64ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:45
+   Duration  893ms (transform 782ms, setup 0ms, collect 1.88s, tests 354ms, environment 2ms, prepare 981ms)
+```
+
+### RUN-6097 — MUT-008 mutant build
+- Время: 2026-11-19T07:51:46.425Z · длительность 4.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6097.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6098 — MUT-008 mutant
+- Время: 2026-11-19T07:51:51.281Z · длительность 1.7s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6098.log` (sha256 c71a45d94c7e0001)
+
+```text
+   × шаг 9.26: реальные данные (п.4.1) > 1.d3f12976: строка ошибки «--find встречается 0 раз» сдвигала описания; \| в таблице; пара из заголовка таблицы после абзаца 15ms
+   × шаг 9.26: окно упоминания и документация (п.1.4, п.2, пп. 4.13–4.18) > 15. Окно обрывается первой пустой строкой (\n\n, \r\n\r\n, строка из пробелов) 1ms
+AssertionError: expected [ { …(2) } ] to deeply equal []
+AssertionError: "\n\n": expected [ { …(6) } ] to deeply equal []
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 210 passed (212)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: в отчёте «KILLED, `x` → `y`», в сессии «KILLED, 1 из 10 failed, `a` → `b`»",
++     "rule": "mutation_description",
++     "severity": "warning",
++     "stepIdx": 90,
++     "title": "Описание мутации в отчёте не совпадает с данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity926.test.ts:329:94
+    327|     const s = mut(10, 'a', 'b', 'MUT-001');
+    328|     for (const sep of ['\n\n', '\r\n\r\n', '\n   \n']) {
+    329|       expect(withRep(s, `MUT-001 — KILLED.${sep}Далее: \`x\` → \`y\``)…
+       |                                                                                              ^
+    330|         [],
+    331|       );
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed | 6 passed (7)
+      Tests  2 failed | 210 passed (212)
+   Start at  08:51:52
+   Duration  805ms (transform 612ms, setup 0ms, collect 1.57s, tests 341ms, environment 1ms, prepare 913ms)
+```
+
+### RUN-6099 — MUT-008 restored
+- Время: 2026-11-19T07:51:53.075Z · длительность 1.8s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6099.log` (sha256 eb076da36ffa9804)
+
+```text
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 17ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 31ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 43ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 56ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 55ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 76ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 76ms
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:51:53
+   Duration  837ms (transform 672ms, setup 0ms, collect 1.62s, tests 354ms, environment 2ms, prepare 986ms)
+```
+
+### MUT-008 — итог: step 9.26 integrity blank line window end
+- HEAD: `0fac10a`
+- blob: `9cd8fa4ebfcdc0a8636cb3829618985ccbcae4ee`
+- Файл: `src/analysis/integrity.ts` (sha256: 57feb9a54447f6ad7aebcc9cbdb1df0a7d5ff0eef5fb7236f70773d66cea323c · sha256 до/после: 57feb9a54447 / 57feb9a54447)
+- Мутация: `const blankLineEnd = blankMatch ? blankMatch.index : reportText.length;` → `const blankLineEnd = blankMatch ? reportText.length : reportText.length;`
+- Команда: `npm test -- --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts` · сборка: `npm run typecheck`
+- Прогоны: baseline RUN-6096 (exit 0) · build RUN-6097 (exit 0) · mutant RUN-6098 (exit 1) · restored RUN-6099 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 212 failed)**
+
+### RUN-6100 — capture UNIT_RESULTS.md
+- Время: 2026-11-19T07:52:06.931Z · длительность 103.6s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6100.log` (sha256 78b3c0a7a936fd31)
+
+```text
+ Test Files  199 passed (199)
+      Tests  3170 passed (3170)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6850ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  629ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4487ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4384ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6091ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3267ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3349ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1125ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  972ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3701ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3701ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3916ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  616ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  700ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  686ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  709ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  712ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  680ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  555ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  617ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  333ms
+ Test Files  199 passed (199)
+      Tests  3170 passed (3170)
+   Start at  08:52:07
+   Duration  102.67s (transform 7.46s, setup 0ms, collect 29.60s, tests 303.47s, environment 63.45s, prepare 27.73s)
+```
+
+### RUN-6101 — capture RUST_RESULTS.md
+- Время: 2026-11-19T07:53:50.620Z · длительность 4.0s
+- HEAD: `0fac10a` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6101.log` (sha256 4e4266181c0a2256)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.85s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
 running 5 tests
 test e1_retries_nonzero_is_read_from_field_14 ... ok
@@ -2245,47 +1755,19 @@ test e5_json_field_names_match_ts_types ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
-test t3_step_indices_packed_and_unpacked ... ok
-test t5_model_identity_label_all_four_cases ... ok
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t3_step_indices_packed_and_unpacked ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-6047 — step 9.25 verify_task
-- Время: 2026-11-19T05:54:36.880Z · длительность 0.6s
-- HEAD: `63294a5` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base bd57b62`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6047.log` (sha256 f312d6154f54d67e)
-
-```text
-Задача bd57b62..63294a5 · последний коммит с кодом 74e12be
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-5973 на baa578f: exit 1, 3126 passed, 16 failed
-✔ Зелёный гейт [UNIT]: RUN-5989 на 74e12be: 3142 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-5984 на 74e12be: exit 0
-✔ Обязательная команда «npm run build»: RUN-5985 на 74e12be: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-6045 на 74e12be: 3142 passed, 0 failed
-✔ Мутации [src/analysis/mcpServer.ts]: MUT-011, MUT-012, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на 74e12be: MUT-011, MUT-012, MUT-013, MUT-014)
-✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-006, MUT-007, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 74e12be: MUT-006, MUT-007, MUT-009, MUT-010)
-✔ Мутации [src/analysis/subagentCheck.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 74e12be: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 79
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK DONE
 ```
 

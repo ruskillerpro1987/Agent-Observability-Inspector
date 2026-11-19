@@ -1,0 +1,20 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity926.test.ts src/analysis/integrity.test.ts src/analysis/integrity13.test.ts src/analysis/integrity14.test.ts src/analysis/integrity15.test.ts src/analysis/integrity320.test.ts src/analysis/integrityGaps.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 30ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 45ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 54ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 61ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 70ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 73ms
+
+ Test Files  7 passed (7)
+      Tests  212 passed (212)
+   Start at  08:50:06
+   Duration  861ms (transform 707ms, setup 0ms, collect 1.77s, tests 353ms, environment 2ms, prepare 959ms)
+
