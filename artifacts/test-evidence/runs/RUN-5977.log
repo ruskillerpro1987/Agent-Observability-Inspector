@@ -1,0 +1,19 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts src/analysis/mcpServer.test.ts tests/verifier_guide_mcp.test.ts src/analysis/mcpSubagents.bench.test.ts src/analysis/mcpSubagents.test.ts src/analysis/mcpSubagents.all.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 4ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 38ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 72ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 94ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 108ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 127ms
+
+ Test Files  6 passed (6)
+      Tests  92 passed (92)
+   Start at  06:42:30
+   Duration  1.04s (transform 597ms, setup 0ms, collect 2.26s, tests 443ms, environment 3ms, prepare 1.05s)
+

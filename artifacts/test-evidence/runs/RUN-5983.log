@@ -1,0 +1,82 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run subagentCheck mcpSubagents mcpServer verifier_guide_mcp aoi_mcp
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 342ms
+   ✓ сквозной запуск check_all_subagents через scripts/aoi_mcp.mjs (п.5 ТЗ 9.7) > check_all_subagents на копии tests/fixtures/live/99e20685-…db и несуществующий id; оригинал не тронут  339ms
+ ✓ tests/aoi_mcp_pending.test.ts (1 test) 439ms
+   ✓ сквозная проверка scripts/aoi_mcp.mjs на живой базе с ожидающими вызовами (п.5 ТЗ 9.6) > get_steps и list_subagents на копии tests/fixtures/live/99e20685-…db  436ms
+ ✓ src/analysis/subagentCheck.contract.test.ts (25 tests) 128ms
+ ✓ tests/aoi_mcp_extra4.test.ts (3 tests) 400ms
+   ✓ 9.4 доп. тест верификатора (код агента) > W3: ошибка stat, отличная от ENOENT, — ошибка чтения, а не «не найдена»  394ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 231ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 225ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 114ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 112ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 109ms
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 2292ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»  660ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr  442ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  1187ms
+ ✓ src/analysis/subagentCheck.notaccepted.test.ts (27 tests) 87ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 94ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 66ms
+ ✓ src/analysis/subagentCheck.earlyrun.test.ts (15 tests) 101ms
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 48ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 74ms
+ ✓ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests) 53ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 86ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 66ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 3039ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит  416ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X2: без dir — папка <домашняя>/.gemini/antigravity/conversations  397ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  800ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  722ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  698ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 49ms
+ ✓ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests) 48ms
+ ✓ src/analysis/mcpSubagents.attention.test.ts (6 tests) 50ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 35ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 41ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 31ms
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 4389ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0  316ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  667ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  1225ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  721ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать  373ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  1083ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 36ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 41ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 33ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 39ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 30ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 36ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 35ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 30ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 32ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 32ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 28ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 32ms
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 31ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 22ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 23ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 22ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 67ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 20ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 18ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 17ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 11ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 13ms
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 5ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 5ms
+
+ Test Files  52 passed (52)
+      Tests  456 passed (456)
+   Start at  06:43:45
+   Duration  7.23s (transform 2.66s, setup 0ms, collect 7.85s, tests 13.43s, environment 12ms, prepare 9.04s)
+

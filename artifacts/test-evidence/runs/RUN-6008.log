@@ -1,0 +1,67 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subagentCheck.chain.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subagentCheck.chain.test.ts (18 tests | 1 failed) 56ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 1. L11, test_runs [C 4/0] с delegates → вердикт contradicted, заявление contradicted шаг 5 и detail по сабу, reports[0].child_step_idx 9 14ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 2. H11, test_runs [C 3/1] → confirmed шаг 3 и detail по сабу; вердикт confirmed 2ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 3. H11, test_runs [3/0, 4/1] → оба contradicted 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 4. H11, test_runs [3/1]: без delegates, с [] и с сабом без запуска C (только шаг 0) → unverified шаг 3 как раньше 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 5. H11, commands [C exit 1, C exit 0] → confirmed и contradicted, оба шаг 3, оба detail Код выхода: 1 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 6. H11, у саба запуски node other.mjs без exit_code и node t2.mjs без итога тестов → оба unverified с точным detail 3ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 7. H11, у саба добавлен зелёный запуск C → test_runs [4/0] confirmed с шагом последнего запуска 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 8. H11, у саба добавлен зелёный запуск, test_runs [3/1, 4/0] → contradicted и confirmed (ранний запуск не применяется) 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 9. H11, test_runs [3/1]: call_step_idx 8 (после отчёта 7) → unverified; call_step_idx 7 → confirmed 2ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 10. H11, два саба (g-later с call_step_idx 5 первым, исходный вторым), test_runs [4/0, 3/1] → confirmed и contradicted, оба по g-later с шагом 5 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 11. H11, два саба с call_step_idx 3 (исходный и g-a), test_runs [4/0]: [исходный, g-a] → confirmed; [g-a, исходный] → contradicted 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 12. H11, поздний g-idle (call_step_idx 5, только шаг 0) и исходный, test_runs [3/1] → confirmed шаг 3 по исходному 1ms
+   × subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified 10ms
+     → expected [ Array(2) ] to deeply equal [ Array(2) ]
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 14. Свои факты важнее: у посредника свои зелёный запуск C и запись src/calc.mjs перекрывают факты саба 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 15. Свободный текст не меняется: H11 без блока с delegates равен результату без них 8ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16a. MCP check_all_subagents({id: "orch"}) для L11 → attention[0].problem_claims[0] contradicted шаг 5, errors 0 3ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16b. MCP check_subagent({id: <посредник>}) для L11 → заявление contradicted 1ms
+   ✓ subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 16c. MCP: база саба не найдена, readSession бросает ошибку или call_step_idx строка "5" → заявление unverified, errors 0 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subagentCheck.chain.test.ts > subagentCheck & mcpSubagents: сверка заявлений посредника с его сабами (шаг 9.25, п.6) > 13. H11, у саба запись src/calc.mjs, files_changed [src/calc.mjs, src/other.mjs] → confirmed и unverified; при call_step_idx 8 оба unverified
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  [
+    {
+      "child_step_idx": 3,
+-     "detail": "По сабу 8daa5cc8-9dc2-4e3d-ab67-4dd4f5beeff1: Файл записан: шаги 6",
++     "detail": "Саб сам файл не записывал, но поручал работу своим сабам",
+      "kind": "file_changed",
+-     "status": "confirmed",
++     "status": "unverified",
+      "text": "src/calc.mjs",
+    },
+    {
+      "child_step_idx": 3,
+      "detail": "Саб сам файл не записывал, но поручал работу своим сабам",
+
+ ❯ src/analysis/subagentCheck.chain.test.ts:623:35
+    621|     const out = checkSubagent(link, steps, delegates);
+    622|     expect(out.verdict).toBe('unverified');
+    623|     expect(out.reports[0].claims).toEqual([
+       |                                   ^
+    624|       {
+    625|         kind: 'file_changed',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  06:48:42
+   Duration  730ms (transform 236ms, setup 0ms, collect 313ms, tests 56ms, environment 0ms, prepare 112ms)
+
