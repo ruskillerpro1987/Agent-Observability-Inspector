@@ -1,0 +1,5 @@
+
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+
+src/analysis/processChecks.ts(3,1): error TS6133: 'stripQuotedText' is declared but its value is never read.
