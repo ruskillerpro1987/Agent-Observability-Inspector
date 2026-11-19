@@ -1,5 +1,6 @@
 import { stripAnsi } from '../components/inspector/ansi';
 import type { CommandRecord, FileAccess } from './audit';
+import { stripQuotedText } from './claimChecks';
 import { relativeTo } from './paths';
 
 export type ProcessCheckId =
@@ -669,11 +670,12 @@ function checkReportSections(finalResponse: string | null): ProcessCheck {
     };
   }
 
+  const ownText = stripQuotedText(finalResponse);
   const missing: string[] = [];
-  if (!/не\s+проверялось/i.test(finalResponse)) {
+  if (!/не\s+проверялось/i.test(ownText)) {
     missing.push('«Не проверялось»');
   }
-  if (!/вне\s+репозитория/i.test(finalResponse)) {
+  if (!/вне\s+репозитория/i.test(ownText)) {
     missing.push('«Вне репозитория»');
   }
 
