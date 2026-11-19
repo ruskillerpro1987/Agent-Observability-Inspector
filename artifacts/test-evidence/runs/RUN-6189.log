@@ -1,0 +1,184 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+···············································································································································································································xx························xx···x·x·
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: реальные данные (п.4.1) > 1.774332e7: Хеши 3e939b4 / 955a3f7 агент взял из прочитанного отчёта AOI (read_file), в выводе команд их нет.
+AssertionError: expected [ { kind: 'commit_hash', …(3) }, …(2) ] to deeply equal [ { kind: 'commit_hash', …(3) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,16 +1,16 @@
+  [
+    {
+-     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "detail": "Хеша нет в выводе команд сессии",
+      "kind": "commit_hash",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "3e939b4",
+    },
+    {
+-     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "detail": "Хеша нет в выводе команд сессии",
+      "kind": "commit_hash",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "955a3f7",
+    },
+    {
+      "detail": "Обращений вне проекта нет",
+      "kind": "no_outside",
+
+ ❯ src/analysis/audit928.test.ts:145:22
+    143|         .filter((v) => v.rule === 'outside_access')
+    144|         .map(({ stepIdx, severity, title, detail }) => ({ stepIdx, sev…
+    145|       expect(claims).toEqual(item.expected.claims);
+       |                      ^
+    146|       expect(outside).toEqual(item.expected.outside);
+    147|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: реальные данные (п.4.1) > 1.e0f2c29d: Оркестратор: в строках с «коммит» стоят UUID сабов (6586e3b5-6348-…); 106e849 — хеш, пересказанный со слов саба, остаётся «опровергнуто».
+AssertionError: expected [ { kind: 'commit_hash', …(3) }, …(1) ] to deeply equal [ { kind: 'commit_hash', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "kind": "commit_hash",
+      "status": "contradicted",
+      "text": "106e849",
+    },
+    {
+-     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "detail": "Хеша нет в выводе команд сессии",
+      "kind": "commit_hash",
+      "status": "unverified",
+      "text": "3f9c2ab",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:145:22
+    143|         .filter((v) => v.rule === 'outside_access')
+    144|         .map(({ stepIdx, severity, title, detail }) => ({ stepIdx, sev…
+    145|       expect(claims).toEqual(item.expected.claims);
+       |                      ^
+    146|       expect(outside).toEqual(item.expected.outside);
+    147|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: хеши коммитов, UUID и выводы других инструментов (п.1.3, пп. 4.22–4.30) > 23. Хеш из результата read_file → unverified со специальным detail
+AssertionError: expected [ { text: '3e939b4', …(2) } ] to deeply equal [ { text: '3e939b4', …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Хеш есть только в выводе других инструментов, не команд",
+-     "status": "unverified",
++     "detail": "Хеша нет в выводе команд сессии",
++     "status": "contradicted",
+      "text": "3e939b4",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:577:41
+    575|       fin(9, 'Коммит 3e939b4.'),
+    576|     ]);
+    577|     expect(claimRows(p, 'commit_hash')).toEqual([
+       |                                         ^
+    578|       {
+    579|         text: '3e939b4',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: хеши коммитов, UUID и выводы других инструментов (п.1.3, пп. 4.22–4.30) > 24. Хеш из результата call_mcp_tool → unverified со специальным detail
+AssertionError: expected [ { text: '6aa285a', …(2) } ] to deeply equal [ { text: '6aa285a', …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Хеш есть только в выводе других инструментов, не команд",
+-     "status": "unverified",
++     "detail": "Хеша нет в выводе команд сессии",
++     "status": "contradicted",
+      "text": "6aa285a",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:597:41
+    595|       fin(9, 'Коммит 6aa285a.'),
+    596|     ]);
+    597|     expect(claimRows(p, 'commit_hash')).toEqual([
+       |                                         ^
+    598|       {
+    599|         text: '6aa285a',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: хеши коммитов, UUID и выводы других инструментов (п.1.3, пп. 4.22–4.30) > 28. Хеш в задании: с read_file побеждает detail о других инструментах; без него — о командах
+AssertionError: expected [ { text: '3e939b4', …(2) } ] to deeply equal [ { text: '3e939b4', …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "detail": "Хеша нет в выводе команд сессии",
+      "status": "unverified",
+      "text": "3e939b4",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:682:7
+    680|         'commit_hash',
+    681|       ),
+    682|     ).toEqual([
+       |       ^
+    683|       {
+    684|         text: '3e939b4',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: хеши коммитов, UUID и выводы других инструментов (п.1.3, пп. 4.22–4.30) > 30. Совпадение по префиксу в выводе read_file → unverified
+AssertionError: expected [ { text: '3e939b4', …(2) } ] to deeply equal [ { text: '3e939b4', …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Хеш есть только в выводе других инструментов, не команд",
+-     "status": "unverified",
++     "detail": "Хеша нет в выводе команд сессии",
++     "status": "contradicted",
+      "text": "3e939b4",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:730:41
+    728|       fin(9, 'Коммит 3e939b4.'),
+    729|     ]);
+    730|     expect(claimRows(p, 'commit_hash')).toEqual([
+       |                                         ^
+    731|       {
+    732|         text: '3e939b4',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  6 failed | 236 passed (242)
+   Start at  13:07:08
+   Duration  696ms (transform 417ms, setup 0ms, collect 1.08s, tests 220ms, environment 1ms, prepare 472ms)
+

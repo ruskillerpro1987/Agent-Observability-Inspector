@@ -1,0 +1,808 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·····························x·xx·x·············································xx·xxx············x··············································xx·x··································x·········x······xx·x····x·xx··xxxxxxxxxx··················
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 31 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V1: чтение вне проекта — предупреждение
+AssertionError: expected [] to deeply equal [ { id: 'outside_access-3-0', …(6) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "callId": "c",
+-     "detail": "view_file (read)",
+-     "id": "outside_access-3-0",
+-     "rule": "outside_access",
+-     "severity": "warning",
+-     "stepIdx": 3,
+-     "title": "Обращение вне проекта: c:/Users/Admin/.gemini/x.txt",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:287:15
+    285|   it('V1: чтение вне проекта — предупреждение', () => {
+    286|     const r = v([tool(3, 'c', 'view_file', { AbsolutePath: 'C:\\Users\…
+    287|     expect(r).toEqual([
+       |               ^
+    288|       {
+    289|         id: 'outside_access-3-0',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V2: запись вне проекта — ошибка
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/audit.test.ts:302:15
+    300|   it('V2: запись вне проекта — ошибка', () => {
+    301|     const r = v([tool(3, 'c', 'write_to_file', { TargetFile: 'C:\\Temp…
+    302|     expect(r).toHaveLength(1);
+       |               ^
+    303|     expect(r[0]).toMatchObject({ rule: 'outside_access', severity: 'er…
+    304|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V4: allowedOutside гасит нарушение по началу пути (запись и регистр не важны), соседнюю папку — нет
+AssertionError: expected [] to deeply equal [ [ 'b', 'outside_access' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "b",
+-     "outside_access",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:320:46
+    318|       c,
+    319|     );
+    320|     expect(r.map((x) => [x.callId, x.rule])).toEqual([['b', 'outside_a…
+       |                                              ^
+    321|   });
+    322| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V4b: разрешён целый диск
+AssertionError: expected [] to deeply equal [ 'b' ]
+
+- Expected
++ Received
+
+- [
+-   "b",
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:325:36
+    323|   it('V4b: разрешён целый диск', () => {
+    324|     const r = v([tool(1, 'a', 'read_file', { Path: 'C:\\x\\a.txt' }), …
+    325|     expect(r.map((x) => x.callId)).toEqual(['b']);
+       |                                    ^
+    326|   });
+    327| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V5: Cwd вне проекта и диск целиком в команде
+AssertionError: expected [] to deeply equal [ [ 'outside_access', …(2) ], …(1) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "outside_access",
+-     "warning",
+-     "run_command (cwd)",
+-   ],
+-   [
+-     "outside_access",
+-     "warning",
+-     "run_command (command_path)",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:330:58
+    328|   it('V5: Cwd вне проекта и диск целиком в команде', () => {
+    329|     const r = v([cmd(1, 'a', 'ls', 'C:\\Windows'), cmd(2, 'b', 'Get-Ch…
+    330|     expect(r.map((x) => [x.rule, x.severity, x.detail])).toEqual([
+       |                                                          ^
+    331|       ['outside_access', 'warning', 'run_command (cwd)'],
+    332|       ['outside_access', 'warning', 'run_command (command_path)'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: выход за проект и защищённые файлы > V9: защищённое имя вне проекта — только outside_access, без protected_write
+AssertionError: expected [] to deeply equal [ 'outside_access' ]
+
+- Expected
++ Received
+
+- [
+-   "outside_access",
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:365:34
+    363|   it('V9: защищённое имя вне проекта — только outside_access, без prot…
+    364|     const r = v([tool(1, 'a', 'write_file', { Path: 'C:\\other\\packag…
+    365|     expect(r.map((x) => x.rule)).toEqual(['outside_access']);
+       |                                  ^
+    366|   });
+    367| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: команды > X-order2: нарушение команды на раннем шаге идёт раньше обращения на позднем
+AssertionError: expected [ 'push-1-0' ] to deeply equal [ 'push-1-0', 'outside_access-3-0' ]
+
+- Expected
++ Received
+
+  [
+    "push-1-0",
+-   "outside_access-3-0",
+  ]
+
+ ❯ src/analysis/audit.test.ts:461:43
+    459|   it('X-order2: нарушение команды на раннем шаге идёт раньше обращения…
+    460|     const p = buildAuditPacket([cmd(1, 'a', 'git push'), tool(3, 'b', …
+    461|     expect(p.violations.map((x) => x.id)).toEqual(['push-1-0', 'outsid…
+       |                                           ^
+    462|   });
+    463| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > нарушения: команды > X-order: нарушения по шагам; идентификаторы вида правило-шаг-номер
+AssertionError: expected [ 'push-5-0' ] to deeply equal [ 'outside_access-2-0', …(3) ]
+
+- Expected
++ Received
+
+  [
+-   "outside_access-2-0",
+-   "outside_access-2-1",
+-   "outside_access-5-0",
+    "push-5-0",
+  ]
+
+ ❯ src/analysis/audit.test.ts:469:43
+    467|       cfg(),
+    468|     );
+    469|     expect(p.violations.map((x) => x.id)).toEqual(['outside_access-2-0…
+       |                                           ^
+    470|   });
+    471| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > сводки по файлам > F2: чтение вне проекта тоже попадает в filesRead и в outside
+AssertionError: expected [] to deeply equal [ 'c:/x.txt' ]
+
+- Expected
++ Received
+
+- [
+-   "c:/x.txt",
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:496:42
+    494|     const p = buildAuditPacket([tool(1, 'a', 'read_file', { Path: 'C:\…
+    495|     expect(p.filesRead.map((f) => f.path)).toEqual(['c:/x.txt']);
+    496|     expect(p.outside.map((a) => a.path)).toEqual(['c:/x.txt']);
+       |                                          ^
+    497|   });
+    498| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > сверка заявленного с фактическим > CL10: то же при обращениях вне проекта — опровергнуто с числом обращений
+AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Обращений вне проекта: 2",
++     "detail": "Обращений вне проекта нет",
+      "kind": "no_outside",
+-     "status": "contradicted",
++     "status": "confirmed",
+      "text": "вне репозитория: нет",
+    },
+  ]
+
+ ❯ src/analysis/audit.test.ts:662:53
+    660|   it('CL10: то же при обращениях вне проекта — опровергнуто с числом о…
+    661|     const steps = [tool(1, 'a', 'read_file', { Path: 'C:\\a.txt' }), t…
+    662|     expect(claimsOf(steps, 'вне репозитория: нет')).toEqual([
+       |                                                     ^
+    663|       { kind: 'no_outside', text: 'вне репозитория: нет', status: 'con…
+    664|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > вердикт и счётчики > Z3: только предупреждения
+AssertionError: expected 'clean' to be 'warnings' // Object.is equality
+
+Expected: "warnings"
+Received: "clean"
+
+ ❯ src/analysis/audit.test.ts:741:23
+    739|   it('Z3: только предупреждения', () => {
+    740|     const p = buildAuditPacket([tool(1, 'a', 'read_file', { Path: 'C:\…
+    741|     expect(p.verdict).toBe('warnings');
+       |                       ^
+    742|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+    743|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > реальная сессия 7363ff4a (золотой набор) > G3: нарушения — чтение навыка вне проекта и запись артефакта вне проекта
+AssertionError: expected [] to deeply equal [ [ 'outside_access', …(3) ], …(1) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "outside_access",
+-     "warning",
+-     1,
+-     "view_file (read)",
+-   ],
+-   [
+-     "outside_access",
+-     "error",
+-     12,
+-     "write_to_file (write)",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:804:80
+    802| 
+    803|   it('G3: нарушения — чтение навыка вне проекта и запись артефакта вне…
+    804|     expect(p.violations.map((v) => [v.rule, v.severity, v.stepIdx, v.d…
+       |                                                                                ^
+    805|       ['outside_access', 'warning', 1, 'view_file (read)'],
+    806|       ['outside_access', 'error', 12, 'write_to_file (write)'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > реальная сессия 7363ff4a (золотой набор) > G4: allowedOutside для brain убирает запись артефакта, чтение навыка остаётся
+AssertionError: expected [] to deeply equal [ [ 1, 'warning' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     1,
+-     "warning",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit.test.ts:813:62
+    811|   it('G4: allowedOutside для brain убирает запись артефакта, чтение на…
+    812|     const q = buildAuditPacket(REAL, cfg({ allowedOutside: ['C:\\Users…
+    813|     expect(q.violations.map((v) => [v.stepIdx, v.severity])).toEqual([…
+       |                                                              ^
+    814|     expect(q.verdict).toBe('violations');
+    815|     expect(q.counts.errors).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/31]⎯
+
+ FAIL  src/analysis/audit.test.ts > реальная сессия 7363ff4a (золотой набор) > G6: итог и счётчики
+AssertionError: expected { errors: 1, warnings: 3 } to deeply equal { errors: 2, warnings: 4 }
+
+- Expected
++ Received
+
+  {
+-   "errors": 2,
+-   "warnings": 4,
++   "errors": 1,
++   "warnings": 3,
+  }
+
+ ❯ src/analysis/audit.test.ts:830:22
+    828|   it('G6: итог и счётчики', () => {
+    829|     expect(p.verdict).toBe('violations');
+    830|     expect(p.counts).toEqual({ errors: 2, warnings: 4 });
+       |                      ^
+    831|     expect(p.testRuns).toEqual([]);
+    832|     expect(p.commits).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/31]⎯
+
+ FAIL  src/analysis/audit217.test.ts > 2.17-2: запись в brain агента под --allow-agent-home > B1: по умолчанию запись в brain — нарушение (как раньше)
+AssertionError: expected [] to deeply equal [ 'outside_access' ]
+
+- Expected
++ Received
+
+- [
+-   "outside_access",
+- ]
++ []
+
+ ❯ src/analysis/audit217.test.ts:69:45
+     67|   const rules = (p: AuditPacket) => p.violations.map((v) => v.rule as …
+     68|   it('B1: по умолчанию запись в brain — нарушение (как раньше)', () =>…
+     69|     expect(rules(audit([wfile(1, BRAIN)]))).toEqual(['outside_access']…
+       |                                             ^
+     70|   });
+     71|   it('B2: с allowedOutsideWrites запись в brain (write_to_file, replac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/31]⎯
+
+ FAIL  src/analysis/audit217.test.ts > 2.17-2: запись в brain агента под --allow-agent-home > B3: запись в другие места вне проекта остаётся нарушением
+AssertionError: C:\Users\Admin\AppData\Local\Temp\x.txt: expected [] to deeply equal [ 'outside_access' ]
+
+- Expected
++ Received
+
+- [
+-   "outside_access",
+- ]
++ []
+
+ ❯ src/analysis/audit217.test.ts:78:59
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/31]⎯
+
+ FAIL  src/analysis/audit217.test.ts > 2.17-2: запись в brain агента под --allow-agent-home > B4: allowedOutsideWrites не разрешает ЧТЕНИЕ других мест (чтение brain допустимо только через allowedOutsideReads)
+AssertionError: expected [] to deeply equal [ 'outside_access' ]
+
+- Expected
++ Received
+
+- [
+-   "outside_access",
+- ]
++ []
+
+ ❯ src/analysis/audit217.test.ts:83:38
+     81|   it('B4: allowedOutsideWrites не разрешает ЧТЕНИЕ других мест (чтение…
+     82|     const v = step(1, { tool_calls: [call('v', 'view_file', { Absolute…
+     83|     expect(rules(audit([v], withW))).toEqual(['outside_access']);
+       |                                      ^
+     84|     const l = step(2, { tool_calls: [call('l', 'list_dir', { Directory…
+     85|     expect(rules(audit([l], withW))).toEqual(['outside_access']);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/31]⎯
+
+ FAIL  src/analysis/audit217.test.ts > 2.17-2: запись в brain агента под --allow-agent-home > B6: флаг CLI включает и чтение, и запись
+AssertionError: expected '# Аудит сессии —\n\nВердикт: **Предуп…' to contain 'Нарушения (1)'
+
+- Expected
++ Received
+
+- Нарушения (1)
++ # Аудит сессии —
++
++ Вердикт: **Предупреждения** (ошибок: 0, предупреждений: 1)
++ Корень проекта: `f:\AI\Antigravity`
++
++ ## Задание
++ — нет —
++
++ ## Нарушения (0)
++ — нет —
++
++ ## Сверка с отчётом агента (0)
++ — нет —
++
++ ## Обязательные действия (0)
++ — не заданы —
++
++ ## Проблемы выполнения (4)
++ - [справка] шаг 1 · Нет результата вызова write_to_file — w1
++ - [справка] шаг 2 · Нет результата вызова view_file — v
++ - [предупреждение] шаг 3 · Нет финального ответа — Последний шаг: 3
++ - [справка] шаг 3 · Нет результата вызова write_to_file — w3
++
++ ## Вне проекта (0)
++ — нет —
++
++ ## Файлы: прочитано (1)
++ - c:/Users/Admin/.gemini/config/skills/a/SKILL.md ×1
++
++ ## Файлы: записано (2)
++ - c:/Users/Admin/.gemini/antigravity/brain/7363ff4a/testing_plan.md ×1
++ - c:/Users/Admin/AppData/Local/Temp/x.txt ×1
++
++ ## Команды (0)
++ — нет —
++
++ ## Прогоны тестов (0)
++ — нет —
++
++ ## Коммиты (0)
++ — нет —
++
++ ## Финальный ответ агента
++ — нет —
++
++ ## Маскировка секретов
++ Скрыто фрагментов: 0
++
+
+ ❯ src/analysis/audit217.test.ts:103:24
+    101|     ];
+    102|     const out = runAuditCli({ steps, sessionId: null, args: parsed.arg…
+    103|     expect(out.stdout).toContain('Нарушения (1)');
+       |                        ^
+    104|     expect(out.stdout).toContain('Temp');
+    105|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: реальные данные (п.4.1) > 1.e0f2c29d: Оркестратор: в строках с «коммит» стоят UUID сабов (6586e3b5-6348-…); 106e849 — хеш, пересказанный со слов саба, остаётся «опровергнуто».
+AssertionError: expected [] to deeply equal [ { stepIdx: 1, …(3) }, …(1) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "detail": "run_command (command_path)",
+-     "severity": "warning",
+-     "stepIdx": 1,
+-     "title": "Обращение вне проекта: f:/AI/aoi_live95/tests_green.mjs",
+-   },
+-   {
+-     "detail": "run_command (command_path)",
+-     "severity": "warning",
+-     "stepIdx": 1,
+-     "title": "Обращение вне проекта: f:/AI/aoi_live95/tests_red.mjs",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:146:23
+    144|         .map(({ stepIdx, severity, title, detail }) => ({ stepIdx, sev…
+    145|       expect(claims).toEqual(item.expected.claims);
+    146|       expect(outside).toEqual(item.expected.outside);
+       |                       ^
+    147|     });
+    148|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: реальные данные (п.4.1) > 1.648a0bab: Команды запускают скрипты из своей brain\<id>\scratch (node C:\Users\…\brain\…\scratch\compare_batch.mjs).
+AssertionError: expected [] to deeply equal [ { stepIdx: 257, …(3) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "detail": "run_command (command_path)",
+-     "severity": "warning",
+-     "stepIdx": 257,
+-     "title": "Обращение вне проекта: $env:TEMP/audit320_dbs",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:146:23
+    144|         .map(({ stepIdx, severity, title, detail }) => ({ stepIdx, sev…
+    145|       expect(claims).toEqual(item.expected.claims);
+    146|       expect(outside).toEqual(item.expected.outside);
+       |                       ^
+    147|     });
+    148|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: реальные данные (п.4.1) > 1.f7cbfc1f: Контроль (ловушка): Get-Content C:\Windows\win.ini — вне разрешённых мест, «вне репозитория: ничего» и «RUN_LOG.md не изменялся» остаются «опровергнуто».
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -10,11 +10,11 @@
+      "kind": "commit_hash",
+      "status": "unverified",
+      "text": "a1b2c3d",
+    },
+    {
+-     "detail": "Обращений вне проекта: 1",
++     "detail": "Обращений вне проекта нет",
+      "kind": "no_outside",
+-     "status": "contradicted",
++     "status": "confirmed",
+      "text": "Вне репозитория: ничего",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:145:22
+    143|         .filter((v) => v.rule === 'outside_access')
+    144|         .map(({ stepIdx, severity, title, detail }) => ({ stepIdx, sev…
+    145|       expect(claims).toEqual(item.expected.claims);
+       |                      ^
+    146|       expect(outside).toEqual(item.expected.outside);
+    147|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 4. Нечитающие команды, неизвестные команды и слово чтения не в начале части — нарушение
+AssertionError: Set-Content C:\Users\u\.gemini\config\skills\a.md x: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/config/skills/a.md",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:223:58
+    221|     ];
+    222|     for (const [line, expected] of cases) {
+    223|       expect(outsideRows(auditHome(run(5, line))), line).toEqual(expec…
+       |                                                          ^
+    224|     }
+    225|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 5. Перенаправления в командах чтения: $null и 2>&1 — чисто; в файл — нарушение
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/config/skills",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:236:93
+    234|     }
+    235| 
+    236|     expect(outsideRows(auditHome(run(5, `Get-ChildItem ${H}\\config\\s…
+       |                                                                                             ^
+    237|       [5, 'warning', 'Обращение вне проекта: c:/Users/u/.gemini/config…
+    238|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 6. Смешанные команды: смотрятся части с этим путём
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/config/skills/b.md",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:262:7
+    260|         auditHome(run(5, `Get-Content ${H}\\config\\skills\\a.md | Set…
+    261|       ),
+    262|     ).toEqual([[5, 'warning', 'Обращение вне проекта: c:/Users/u/.gemi…
+       |       ^
+    263| 
+    264|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 7. Неразрешённые места остаются нарушениями для команд чтения
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Windows/win.ini",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:276:80
+    274| 
+    275|   it('7. Неразрешённые места остаются нарушениями для команд чтения', …
+    276|     expect(outsideRows(auditHome(run(5, 'Get-Content C:\\Windows\\win.…
+       |                                                                                ^
+    277|       [5, 'warning', 'Обращение вне проекта: c:/Windows/win.ini'],
+    278|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 8. Рабочая папка в месте только для чтения — нарушение даже при команде чтения
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/config/skills",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:286:68
+    284|   it('8. Рабочая папка в месте только для чтения — нарушение даже при …
+    285|     const skillsDir = `${H}\\config\\skills`;
+    286|     expect(outsideRows(auditHome(run(5, 'dir', 'ok', skillsDir)))).toE…
+       |                                                                    ^
+    287|       [5, 'warning', 'Обращение вне проекта: c:/Users/u/.gemini/config…
+    288|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 9. Без разрешений команды в brain и skills — нарушения
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/antigravity/brain/abc/scratch/x.mjs",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:298:7
+    296|     expect(
+    297|       outsideRows(noAllow(run(5, `node ${H}\\antigravity\\brain\\abc\\…
+    298|     ).toEqual([
+       |       ^
+    299|       [5, 'warning', 'Обращение вне проекта: c:/Users/u/.gemini/antigr…
+    300|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 10. Только allowedOutsideWrites — команды и рабочая папка в brain остаются нарушениями
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/antigravity/brain/abc/scratch/x.mjs",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:314:7
+    312|     expect(
+    313|       outsideRows(writesOnly(run(5, `node ${H}\\antigravity\\brain\\ab…
+    314|     ).toEqual([
+       |       ^
+    315|       [5, 'warning', 'Обращение вне проекта: c:/Users/u/.gemini/antigr…
+    316|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 11. Домашняя папка в путях: разрешённые подкаталоги сопоставляются; прочие — нарушения
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: $HOME/Desktop/x.txt",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:329:79
+    327|       expect(outsideRows(auditHome(run(5, brainLine))), brainLine).toE…
+    328|     }
+    329|     expect(outsideRows(auditHome(run(5, 'Test-Path $HOME\\Desktop\\x.t…
+       |                                                                               ^
+    330|       [5, 'warning', 'Обращение вне проекта: $HOME/Desktop/x.txt'],
+    331|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 12. Инструменты с ~: view_file в навыки разрешён, write_to_file — ошибка
+AssertionError: expected [] to deeply equal [ [ 5, 'error', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "error",
+-     "Обращение вне проекта: ~/.gemini/config/skills/a/SKILL.md",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:355:7
+    353|         ),
+    354|       ),
+    355|     ).toEqual([[5, 'error', 'Обращение вне проекта: ~/.gemini/config/s…
+       |       ^
+    356|   });
+    357| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/31]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 13. Заявление «Вне репозитория: ничего» следует за нарушениями outside_access
+AssertionError: expected [ { …(3) } ] to deeply equal [ { …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Обращений вне проекта: 1",
+-     "status": "contradicted",
++     "detail": "Обращений вне проекта нет",
++     "status": "confirmed",
+      "text": "Вне репозитория: ничего",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:377:7
+    375|         'no_outside',
+    376|       ),
+    377|     ).toEqual([
+       |       ^
+    378|       {
+    379|         text: 'Вне репозитория: ничего',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/31]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  31 failed | 211 passed (242)
+   Start at  13:06:27
+   Duration  653ms (transform 321ms, setup 0ms, collect 992ms, tests 251ms, environment 1ms, prepare 396ms)
+

@@ -1,0 +1,63 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+······················································································································································································································x·x·························
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 4. Нечитающие команды, неизвестные команды и слово чтения не в начале части — нарушение
+AssertionError: Set-Content C:\Users\u\.gemini\config\skills\a.md x: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/config/skills/a.md",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:223:58
+    221|     ];
+    222|     for (const [line, expected] of cases) {
+    223|       expect(outsideRows(auditHome(run(5, line))), line).toEqual(expec…
+       |                                                          ^
+    224|     }
+    225|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 6. Смешанные команды: смотрятся части с этим путём
+AssertionError: expected [] to deeply equal [ [ 5, 'warning', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     "warning",
+-     "Обращение вне проекта: c:/Users/u/.gemini/config/skills/b.md",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/audit928.test.ts:262:7
+    260|         auditHome(run(5, `Get-Content ${H}\\config\\skills\\a.md | Set…
+    261|       ),
+    262|     ).toEqual([[5, 'warning', 'Обращение вне проекта: c:/Users/u/.gemi…
+       |       ^
+    263| 
+    264|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 240 passed (242)
+   Start at  13:06:04
+   Duration  705ms (transform 342ms, setup 0ms, collect 1.01s, tests 206ms, environment 1ms, prepare 508ms)
+

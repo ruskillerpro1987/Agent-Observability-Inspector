@@ -1,0 +1,39 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·································································································································································································································x················
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: «файл не изменялся» для неотслеживаемых файлов (п.1.2, пп. 4.14–4.21) > 15. Только один git status на шаге 10 (?? docs/a.md) → contradicted
+AssertionError: expected [ { text: 'docs/a.md', …(2) } ] to deeply equal [ { text: 'docs/a.md', …(2) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл значится изменённым в git status",
+-     "status": "contradicted",
++     "detail": "Файл неотслеживаемый с первого git status сессии: git не показывает его изменения",
++     "status": "unverified",
+      "text": "docs/a.md",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:414:44
+    412|       fin(12, FINAL_UNCHANGED),
+    413|     ]);
+    414|     expect(claimRows(p, 'file_unchanged')).toEqual([C_STATUS]);
+       |                                            ^
+    415|   });
+    416| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 241 passed (242)
+   Start at  13:06:46
+   Duration  643ms (transform 360ms, setup 0ms, collect 1.04s, tests 214ms, environment 1ms, prepare 399ms)
+

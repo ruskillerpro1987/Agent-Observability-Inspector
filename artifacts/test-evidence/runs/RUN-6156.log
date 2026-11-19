@@ -1,0 +1,17 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit928.test.ts src/analysis/audit217.test.ts src/analysis/audit.test.ts src/analysis/auditRealData.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 26ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 26ms
+ ✓ src/analysis/audit.test.ts (170 tests) 48ms
+ ✓ src/analysis/audit928.test.ts (37 tests) 96ms
+
+ Test Files  4 passed (4)
+      Tests  242 passed (242)
+   Start at  13:02:41
+   Duration  656ms (transform 342ms, setup 0ms, collect 1.04s, tests 196ms, environment 1ms, prepare 398ms)
+

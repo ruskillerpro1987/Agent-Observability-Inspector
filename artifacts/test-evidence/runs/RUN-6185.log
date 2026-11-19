@@ -1,0 +1,112 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+················································································································································································································x·······················x·········
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: реальные данные (п.4.1) > 1.e0f2c29d: Оркестратор: в строках с «коммит» стоят UUID сабов (6586e3b5-6348-…); 106e849 — хеш, пересказанный со слов саба, остаётся «опровергнуто».
+AssertionError: expected [ { kind: 'commit_hash', …(3) }, …(7) ] to deeply equal [ { kind: 'commit_hash', …(3) }, …(1) ]
+
+- Expected
++ Received
+
+@@ -1,11 +1,47 @@
+  [
+    {
++     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "kind": "commit_hash",
++     "status": "unverified",
++     "text": "6586e3b5",
++   },
++   {
++     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "kind": "commit_hash",
++     "status": "unverified",
++     "text": "85e49938b72c",
++   },
++   {
+      "detail": "Хеша нет в выводе команд сессии",
+      "kind": "commit_hash",
+      "status": "contradicted",
+      "text": "106e849",
++   },
++   {
++     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "kind": "commit_hash",
++     "status": "unverified",
++     "text": "e0f2c29d",
++   },
++   {
++     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "kind": "commit_hash",
++     "status": "unverified",
++     "text": "a712cbae8ddb",
++   },
++   {
++     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "kind": "commit_hash",
++     "status": "unverified",
++     "text": "87e251dd",
++   },
++   {
++     "detail": "Хеш есть только в выводе других инструментов, не команд",
++     "kind": "commit_hash",
++     "status": "unverified",
++     "text": "4b02652ed461",
+    },
+    {
+      "detail": "Хеш есть только в выводе других инструментов, не команд",
+      "kind": "commit_hash",
+      "status": "unverified",
+
+ ❯ src/analysis/audit928.test.ts:145:22
+    143|         .filter((v) => v.rule === 'outside_access')
+    144|         .map(({ stepIdx, severity, title, detail }) => ({ stepIdx, sev…
+    145|       expect(claims).toEqual(item.expected.claims);
+       |                      ^
+    146|       expect(outside).toEqual(item.expected.outside);
+    147|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: хеши коммитов, UUID и выводы других инструментов (п.1.3, пп. 4.22–4.30) > 22. UUID в строке с «коммит» игнорируются вне зависимости от регистра
+AssertionError: expected [ { text: 'abc1234', …(2) }, …(2) ] to deeply equal [ { text: 'abc1234', …(2) } ]
+
+- Expected
++ Received
+
+@@ -2,6 +2,16 @@
+    {
+      "detail": "Хеш встречается в выводе команд сессии",
+      "status": "confirmed",
+      "text": "abc1234",
+    },
++   {
++     "detail": "Хеша нет в выводе команд сессии",
++     "status": "contradicted",
++     "text": "6586e3b5",
++   },
++   {
++     "detail": "Хеша нет в выводе команд сессии",
++     "status": "contradicted",
++     "text": "85e49938b72c",
++   },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:544:7
+    542|         'commit_hash',
+    543|       ),
+    544|     ).toEqual([
+       |       ^
+    545|       {
+    546|         text: 'abc1234',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 240 passed (242)
+   Start at  13:06:57
+   Duration  669ms (transform 319ms, setup 0ms, collect 1.03s, tests 206ms, environment 1ms, prepare 432ms)
+

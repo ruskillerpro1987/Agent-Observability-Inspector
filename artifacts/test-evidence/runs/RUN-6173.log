@@ -1,0 +1,95 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+·················································································································································································································x···········xx···················
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: реальные данные (п.4.1) > 1.3ae29b7e: «Вне репозитория: ничего» при Test-Path на навыки в ~/.gemini/config/skills.
+AssertionError: expected [ { kind: 'commit_hash', …(3) }, …(4) ] to deeply equal [ { kind: 'commit_hash', …(3) }, …(4) ]
+
+- Expected
++ Received
+
+@@ -22,12 +22,12 @@
+      "kind": "commit_hash",
+      "status": "confirmed",
+      "text": "5775c3e",
+    },
+    {
+-     "detail": "Обращений вне проекта нет",
++     "detail": "Обращений вне проекта: 1",
+      "kind": "no_outside",
+-     "status": "confirmed",
++     "status": "contradicted",
+      "text": "Вне репозитория
+  Ничего",
+    },
+  ]
+
+ ❯ src/analysis/audit928.test.ts:145:22
+    143|         .filter((v) => v.rule === 'outside_access')
+    144|         .map(({ stepIdx, severity, title, detail }) => ({ stepIdx, sev…
+    145|       expect(claims).toEqual(item.expected.claims);
+       |                      ^
+    146|       expect(outside).toEqual(item.expected.outside);
+    147|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 11. Домашняя папка в путях: разрешённые подкаталоги сопоставляются; прочие — нарушения
+AssertionError: Test-Path $HOME\.gemini\config\skills: expected [ [ 5, 'warning', …(1) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     5,
++     "warning",
++     "Обращение вне проекта: $HOME/.gemini/config/skills",
++   ],
++ ]
+
+ ❯ src/analysis/audit928.test.ts:325:66
+    323|     for (const home of ['$HOME', '$env:USERPROFILE', '%USERPROFILE%', …
+    324|       const readLine = `Test-Path ${home}\\.gemini\\config\\skills`;
+    325|       expect(outsideRows(auditHome(run(5, readLine))), readLine).toEqu…
+       |                                                                  ^
+    326|       const brainLine = `node ${home}/.gemini/antigravity/brain/abc/x.…
+    327|       expect(outsideRows(auditHome(run(5, brainLine))), brainLine).toE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/audit928.test.ts > шаг 9.28: команды вне проекта (п.1.1, пп. 4.2–4.13) > 12. Инструменты с ~: view_file в навыки разрешён, write_to_file — ошибка
+AssertionError: expected [ [ 5, 'warning', …(1) ] ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     5,
++     "warning",
++     "Обращение вне проекта: ~/.gemini/config/skills/a/SKILL.md",
++   ],
++ ]
+
+ ❯ src/analysis/audit928.test.ts:346:7
+    344|         ),
+    345|       ),
+    346|     ).toEqual([]);
+       |       ^
+    347|     expect(
+    348|       outsideRows(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  3 failed | 239 passed (242)
+   Start at  13:06:16
+   Duration  668ms (transform 342ms, setup 0ms, collect 1.01s, tests 234ms, environment 1ms, prepare 383ms)
+
