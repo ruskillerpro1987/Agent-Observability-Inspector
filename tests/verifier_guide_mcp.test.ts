@@ -37,6 +37,7 @@ describe('docs/VERIFIER_GUIDE.md: раздел MCP-сервера (п.3, п.4 Т
       'AOI_DUMP_BIN',
       'not_accepted',
       'ранний запуск',
+      'По сабу',
     ]) {
       expect(GUIDE, token).toContain(token);
     }
