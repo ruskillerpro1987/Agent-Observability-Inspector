@@ -1328,3 +1328,29 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-6144 — step 9.27 verify_task
+- Время: 2026-11-19T09:47:20.327Z · длительность 0.3s
+- HEAD: `63db1c9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4b1cbb0`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6144.log` (sha256 5999aed39d04eabc)
+
+```text
+Задача 4b1cbb0..63db1c9 · последний коммит с кодом 06cdb42
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6107 на 9d70edf: exit 1, 3179 passed, 21 failed
+✔ Зелёный гейт [UNIT]: RUN-6121 на 06cdb42: 3200 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6116 на 06cdb42: exit 0
+✔ Обязательная команда «npm run build»: RUN-6117 на 06cdb42: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6142 на 06cdb42: 3200 passed, 0 failed
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 06cdb42: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 41
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
