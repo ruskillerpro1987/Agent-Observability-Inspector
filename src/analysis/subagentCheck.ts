@@ -13,6 +13,13 @@ export interface SubagentLinkInput {
   kill_step_idx: number | null;
 }
 
+export interface DelegateInput { // CONTRACT-STUB
+  conversation_id: string;
+  call_step_idx: number;
+  workspace: string | null;
+  steps: readonly DecodedStep[];
+}
+
 export type SubClaimKind =
   | 'tests_passed'
   | 'tests_failed'
@@ -1261,6 +1268,7 @@ function resolveVerdict(
 export function checkSubagent(
   link: SubagentLinkInput,
   childSteps: readonly DecodedStep[] | null,
+  _delegates: readonly DelegateInput[] = [], // CONTRACT-STUB
 ): SubagentCheck {
   const ctx = childSteps === null ? null : buildChildContext(childSteps, link.workspace);
   const blockResults: ReportBlockParseResult[] = link.reports.map((report) =>
