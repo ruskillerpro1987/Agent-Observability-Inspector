@@ -1,0 +1,5 @@
+
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+
+src/analysis/claimChecks.ts(61,36): error TS18047: 'block' is possibly 'null'.
