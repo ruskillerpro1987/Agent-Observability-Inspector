@@ -266,7 +266,14 @@ function extractFlagValue(seg: string, flag: string): string | null {
   if (!m) {
     return null;
   }
-  const raw = m[1] ?? (m[2] !== undefined ? m[2].replace(/''/g, "'") : m[3] ?? '');
+  let raw: string;
+  if (m[1] !== undefined) {
+    raw = m[1].replace(/`[nrt]/g, ' ');
+  } else if (m[2] !== undefined) {
+    raw = m[2].replace(/''/g, "'");
+  } else {
+    raw = m[3] ?? '';
+  }
   return normalizeWhitespace(raw);
 }
 
@@ -370,6 +377,52 @@ function isMutationCountMatch(windowText: string, match: RegExpExecArray): boole
   return COUNT_AFTER_VERDICT_RE.test(after);
 }
 
+const TRUNCATED_OUTPUT_RE = /<truncated\s+\d+\s+(?:lines?|bytes?)>|output was truncated/i;
+
+/** Resolves the command segment matching the N-th [mutation] output line, or null if truncated/out-of-bounds. */
+function resolveSegmentPair(
+  outText: string,
+  matchIndex: number,
+  segs: readonly string[],
+  isTruncated: boolean,
+): { find: string; replace: string } | null {
+  if (isTruncated) {
+    return null;
+  }
+  const priorMutations = outText.slice(0, matchIndex).match(/^\[mutation\]/gm);
+  const segIdx = priorMutations ? priorMutations.length : 0;
+  if (segIdx >= segs.length) {
+    return null;
+  }
+  const { find, replace } = extractFindReplace(segs[segIdx]);
+  return find !== null && replace !== null ? { find, replace } : null;
+}
+
+/** Computes the end offset of a MUT-N mention window, stopping at table row ends and blank lines. */
+function computeMentionWindowEnd(
+  reportText: string,
+  mentionIdx: number,
+  nextOtherIdx: number,
+): number {
+  const prevNl = mentionIdx > 0 ? reportText.lastIndexOf('\n', mentionIdx - 1) : -1;
+  const lineStart = prevNl + 1;
+  const isTableRow = /^\s*\|/.test(reportText.slice(lineStart, mentionIdx));
+  let tableLineEnd = reportText.length;
+  if (isTableRow) {
+    const nl = reportText.indexOf('\n', mentionIdx);
+    if (nl !== -1) {
+      tableLineEnd = nl;
+    }
+  }
+
+  const blankRe = /\n[ \t\r]*\n/g;
+  blankRe.lastIndex = mentionIdx;
+  const blankMatch = blankRe.exec(reportText);
+  const blankLineEnd = blankMatch ? blankMatch.index : reportText.length;
+
+  return Math.min(nextOtherIdx, mentionIdx + 700, tableLineEnd, blankLineEnd);
+}
+
 export function analyzeIntegrity(
   steps: readonly DecodedStep[],
   finalResponse: string | null,
@@ -469,10 +522,10 @@ export function analyzeIntegrity(
         }
       }
 
+      const isTruncated = TRUNCATED_OUTPUT_RE.test(outText);
       const lineRe =
         /\[mutation\]\s*\S*?(MUT-\d+):\s*(KILLED|SURVIVED)(?:\s*\((?:[^)]*?(\d+)\s+из\s+(\d+)\s+failed|[^)]*)\))?/gi;
       let lm: RegExpExecArray | null;
-      let segIdx = 0;
       while ((lm = lineRe.exec(outText)) !== null) {
         const mutId = lm[1];
         const verdict = lm[2].toUpperCase() as 'KILLED' | 'SURVIVED';
@@ -480,10 +533,7 @@ export function analyzeIntegrity(
         const total = lm[4] !== undefined ? parseInt(lm[4], 10) : null;
         const counts =
           failed !== null && total !== null ? { failed, total } : null;
-        const seg = segs[segIdx] ?? segs[0] ?? '';
-        segIdx++;
-        const { find, replace } = extractFindReplace(seg);
-        const pair = find !== null && replace !== null ? { find, replace } : null;
+        const pair = resolveSegmentPair(outText, lm.index, segs, isTruncated);
 
         if (pair) {
           addKnownSessionPair(pair.find, pair.replace);
@@ -622,7 +672,7 @@ export function analyzeIntegrity(
         }
       }
 
-      const windowEnd = Math.min(nextOtherIdx, cur.index + 700);
+      const windowEnd = computeMentionWindowEnd(reportText, cur.index, nextOtherIdx);
       const windowText = reportText.slice(cur.index, windowEnd);
 
       const verdictMatch = /\b(KILLED|SURVIVED)\b/i.exec(windowText);
@@ -642,8 +692,8 @@ export function analyzeIntegrity(
       while ((pm = windowPairRe.exec(windowText)) !== null) {
         if (!isNonMutationPair(pm[1], pm[2])) {
           claimPair = {
-            find: normalizeWhitespace(pm[1]),
-            replace: normalizeWhitespace(pm[2]),
+            find: normalizeWhitespace(pm[1].replace(/\\\|/g, '|')),
+            replace: normalizeWhitespace(pm[2].replace(/\\\|/g, '|')),
           };
           break;
         }
