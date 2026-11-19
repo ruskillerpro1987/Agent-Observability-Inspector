@@ -237,13 +237,13 @@ export function runsNodeScript(
   commandLine: string,
   scriptName: 'verify_task' | 'capture_evidence',
 ): boolean {
-  for (const part of splitTopLevelCommands(commandLine)) {
+  for (const part of splitCommands(commandLine, true)) {
     if (isNodeScriptPart(part, scriptName)) {
       return true;
     }
   }
   for (const inner of evidenceInners(commandLine)) {
-    for (const part of splitTopLevelCommands(inner)) {
+    for (const part of splitCommands(inner, true)) {
       if (isNodeScriptPart(part, scriptName)) {
         return true;
       }
@@ -285,10 +285,11 @@ export function matchesBuild(inner: string): boolean {
   );
 }
 
+const FULL_TESTS_RE =
+  /^(?:npm\s+(?:run\s+)?test(?:\s+--[a-z0-9_-]+(?:=\S+)?)*(?:\s+--(?:\s+--[a-z0-9_-]+(?:=\S+)?)*)?|(?:npx\s+)?vitest(?:\s+run)?(?:\s+--[a-z0-9_-]+(?:=\S+)?)*)$/i;
+
 function matchesFullTests(inner: string): boolean {
-  return /^(?:npm\s+(?:run\s+)?test|(?:npx\s+)?vitest(?:\s+run)?)(?:\s+--[a-z0-9_-]+(?:=\S+)?)*$/i.test(
-    inner.trim(),
-  );
+  return FULL_TESTS_RE.test(inner.trim());
 }
 
 function matchesCargoFmt(inner: string): boolean {
@@ -458,14 +459,16 @@ function checkMutations(
     }
 
     const cleanOut = stripAnsi(cmd.output);
-    const verdicts = [
-      ...cleanOut.matchAll(/\[mutation\]\s+MUT-\d+:\s*(KILLED|SURVIVED)\b/gi),
-    ].map((m) => m[1].toUpperCase());
+    const mutLines = cleanOut.match(/^\[mutation\].*$/gm) ?? [];
 
-    const pairCount = Math.min(subFiles.length, verdicts.length);
+    const pairCount = Math.min(subFiles.length, mutLines.length);
     for (let i = 0; i < pairCount; i++) {
       const f = subFiles[i];
-      const v = verdicts[i];
+      const vm = /^\[mutation\]\s+MUT-\d+:\s*(KILLED|SURVIVED)\b/i.exec(mutLines[i]);
+      if (!vm) {
+        continue;
+      }
+      const v = vm[1].toUpperCase();
       if (f !== null && counts.has(f)) {
         counts.set(f, (counts.get(f) ?? 0) + 1);
         if (v === 'SURVIVED') {
