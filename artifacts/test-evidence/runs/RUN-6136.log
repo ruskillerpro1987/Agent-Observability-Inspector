@@ -1,0 +1,37 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+···········x·················································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: мутации — строка вывода ↔ запуск (п.1.1, пп. 4.2–4.9) > 6. [mutation] не в начале строки не засчитывается и не занимает запуск
+AssertionError: expected { status: 'missing', …(3) } to deeply equal { status: 'missing', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 0 из 4; src/b.ts: 1 из 4",
++   "detail": "src/a.ts: 1 из 4; src/b.ts: 0 из 4",
+    "severity": "error",
+    "status": "missing",
+    "stepIdx": 30,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:357:40
+    355|       }),
+    356|     );
+    357|     expect(pick(proc(p, 'mutations'))).toEqual({
+       |                                        ^
+    358|       status: 'missing',
+    359|       severity: 'error',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 124 passed (125)
+   Start at  10:44:20
+   Duration  699ms (transform 222ms, setup 0ms, collect 482ms, tests 258ms, environment 0ms, prepare 174ms)
+

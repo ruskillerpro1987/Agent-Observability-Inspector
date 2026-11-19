@@ -1,0 +1,39 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+··················x··········································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: скрипт внутри блока { } (п.1.2, пп. 4.10–4.15) > 13. verify_task внутри блока { } напрямую и внутри команды evidence засчитывается с TASK DONE
+AssertionError: node scripts/evidence.mjs --label "v" -- "node scripts/fixture_sidecars.mjs --clean; if ($?) { node scripts/verify_task.mjs --base abc }": expected { status: 'missing', …(3) } to deeply equal { status: 'done', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Последний запуск: TASK DONE",
++   "detail": "verify_task не запускался",
+    "severity": "error",
+-   "status": "done",
+-   "stepIdx": 80,
++   "status": "missing",
++   "stepIdx": null,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:535:50
+    533|         }),
+    534|       );
+    535|       expect(pick(proc(p, 'verify_task')), line).toEqual({
+       |                                                  ^
+    536|         status: 'done',
+    537|         severity: 'error',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 124 passed (125)
+   Start at  10:43:39
+   Duration  682ms (transform 245ms, setup 0ms, collect 501ms, tests 224ms, environment 0ms, prepare 186ms)
+

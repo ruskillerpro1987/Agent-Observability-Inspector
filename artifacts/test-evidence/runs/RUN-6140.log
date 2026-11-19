@@ -1,0 +1,219 @@
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+xx·····xxx·xxx···············································································································
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: реальные данные (п.4.1) > 1.81eb1dcc: Пакетная команда мутаций с INVALID (шаг 153) и capture_evidence внутри if (...) { } (шаг 167).
+AssertionError: expected { mutations: { …(4) }, …(1) } to deeply equal { mutations: { …(4) }, …(1) }
+
+- Expected
++ Received
+
+@@ -4,11 +4,11 @@
+      "severity": "error",
+      "status": "done",
+      "stepIdx": 167,
+    },
+    "mutations": {
+-     "detail": "src/analysis/autorules.ts: 4 из 4; src/analysis/loadedclaims.ts: 4 из 4; src/analysis/auditcli.ts: 4 из 4; scripts/aoi_audit.mjs: 4 из 4; src/analysis/audit.ts: 5 из 4",
+-     "severity": "error",
+-     "status": "done",
++     "detail": "src/analysis/autorules.ts: 4 из 4; src/analysis/loadedclaims.ts: 4 из 4; src/analysis/auditcli.ts: 5 из 4; scripts/aoi_audit.mjs: 2 из 4; src/analysis/audit.ts: 6 из 4",
++     "severity": "warning",
++     "status": "missing",
+      "stepIdx": 163,
+    },
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:210:19
+    208|         Object.keys(item.expected).map((id) => [id, pick(proc(p, id as…
+    209|       );
+    210|       expect(got).toEqual(item.expected);
+       |                   ^
+    211|     });
+    212|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: реальные данные (п.4.1) > 1.7b537d2e: Строки ошибок mutation_check («не задан --replace», «уже идёт мутация») в пакетных командах (шаги 86, 88).
+AssertionError: expected { mutations: { status: 'done', …(3) } } to deeply equal { mutations: { status: 'done', …(3) } }
+
+- Expected
++ Received
+
+  {
+    "mutations": {
+-     "detail": "src/analysis/secretmask.ts: 7 из 4; src/analysis/auditexport.ts: 5 из 4; src/analysis/auditcli.ts: 5 из 4, выжило 1",
++     "detail": "src/analysis/secretmask.ts: 9 из 4; src/analysis/auditexport.ts: 4 из 4; src/analysis/auditcli.ts: 4 из 4, выжило 1",
+      "severity": "error",
+      "status": "done",
+      "stepIdx": 146,
+    },
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:210:19
+    208|         Object.keys(item.expected).map((id) => [id, pick(proc(p, id as…
+    209|       );
+    210|       expect(got).toEqual(item.expected);
+       |                   ^
+    211|     });
+    212|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: мутации — строка вывода ↔ запуск (п.1.1, пп. 4.2–4.9) > 2. INVALID между запусками не сдвигает следующие вердикты; вердикт строчными засчитывается так же
+AssertionError: [mutation] MUT-003: KILLED (тест поймал мутацию: 2 из 5 failed): expected { status: 'missing', …(3) } to deeply equal { status: 'missing', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 1 из 4; src/b.ts: 1 из 4",
+-   "severity": "warning",
++   "detail": "src/a.ts: 2 из 4; src/b.ts: 0 из 4",
++   "severity": "error",
+    "status": "missing",
+    "stepIdx": 30,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:244:55
+    242|         }),
+    243|       );
+    244|       expect(pick(proc(p, 'mutations')), verdictLine).toEqual({
+       |                                                       ^
+    245|         status: 'missing',
+    246|         severity: 'warning',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: мутации — строка вывода ↔ запуск (п.1.1, пп. 4.2–4.9) > 3. Ошибка [mutation] --find встречается 0 раз занимает запуск и не сдвигает следующие
+AssertionError: expected { status: 'missing', …(3) } to deeply equal { status: 'missing', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 1 из 4; src/b.ts: 1 из 4",
+-   "severity": "warning",
++   "detail": "src/a.ts: 2 из 4; src/b.ts: 0 из 4",
++   "severity": "error",
+    "status": "missing",
+    "stepIdx": 30,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:273:40
+    271|       }),
+    272|     );
+    273|     expect(pick(proc(p, 'mutations'))).toEqual({
+       |                                        ^
+    274|       status: 'missing',
+    275|       severity: 'warning',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: мутации — строка вывода ↔ запуск (п.1.1, пп. 4.2–4.9) > 4. Ошибка [mutation] без --replace и следующая строка usage: строка usage запуск не занимает
+AssertionError: expected { status: 'missing', …(3) } to deeply equal { status: 'missing', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 1 из 4; src/b.ts: 1 из 4",
+-   "severity": "warning",
++   "detail": "src/a.ts: 2 из 4; src/b.ts: 0 из 4",
++   "severity": "error",
+    "status": "missing",
+    "stepIdx": 30,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:302:40
+    300|       }),
+    301|     );
+    302|     expect(pick(proc(p, 'mutations'))).toEqual({
+       |                                        ^
+    303|       status: 'missing',
+    304|       severity: 'warning',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: мутации — строка вывода ↔ запуск (п.1.1, пп. 4.2–4.9) > 6. [mutation] не в начале строки не засчитывается и не занимает запуск
+AssertionError: expected { status: 'missing', …(3) } to deeply equal { status: 'missing', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 0 из 4; src/b.ts: 1 из 4",
++   "detail": "src/a.ts: 1 из 4; src/b.ts: 0 из 4",
+    "severity": "error",
+    "status": "missing",
+    "stepIdx": 30,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:357:40
+    355|       }),
+    356|     );
+    357|     expect(pick(proc(p, 'mutations'))).toEqual({
+       |                                        ^
+    358|       status: 'missing',
+    359|       severity: 'error',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: мутации — строка вывода ↔ запуск (п.1.1, пп. 4.2–4.9) > 7. SURVIVED после INVALID засчитывается второму файлу с пометкой «выжило 1»
+AssertionError: expected { status: 'missing', …(3) } to deeply equal { status: 'missing', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 0 из 4; src/b.ts: 1 из 4, выжило 1",
++   "detail": "src/a.ts: 1 из 4; src/b.ts: 0 из 4, выжило 1",
+    "severity": "error",
+    "status": "missing",
+    "stepIdx": 30,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:384:40
+    382|       }),
+    383|     );
+    384|     expect(pick(proc(p, 'mutations'))).toEqual({
+       |                                        ^
+    385|       status: 'missing',
+    386|       severity: 'error',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/analysis/processChecks927.test.ts > шаг 9.27: мутации — строка вывода ↔ запуск (п.1.1, пп. 4.2–4.9) > 8. Вывод с разделителями строк \r\n разбирается так же, как \n
+AssertionError: expected { status: 'missing', …(3) } to deeply equal { status: 'missing', …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 1 из 4; src/b.ts: 1 из 4",
+-   "severity": "warning",
++   "detail": "src/a.ts: 2 из 4; src/b.ts: 0 из 4",
++   "severity": "error",
+    "status": "missing",
+    "stepIdx": 30,
+  }
+
+ ❯ src/analysis/processChecks927.test.ts:412:40
+    410|       }),
+    411|     );
+    412|     expect(pick(proc(p, 'mutations'))).toEqual({
+       |                                        ^
+    413|       status: 'missing',
+    414|       severity: 'warning',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  8 failed | 117 passed (125)
+   Start at  10:44:39
+   Duration  688ms (transform 246ms, setup 0ms, collect 517ms, tests 205ms, environment 0ms, prepare 204ms)
+
