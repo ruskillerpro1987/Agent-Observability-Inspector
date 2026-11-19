@@ -210,7 +210,7 @@ const TOOL_ACCESS_MAP: Record<string, { argKey: string; kind: AccessKind }> = {
 
 const CMD_DRIVE_PATH_RE = /(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s"'`|;<>*?]*/g;
 const CMD_HOME_PATH_RE =
-  /(?:\$env:(?:USERPROFILE|HOMEPATH|APPDATA|LOCALAPPDATA|TEMP)|%(?:USERPROFILE|APPDATA|LOCALAPPDATA|TEMP)%|\$HOME|~)(?=[\\/]|$|[\s"'`|;])[^\s"'`|;<>*?]*/g;
+  /(?:\$env:(?:USERPROFILE|HOMEPATH|APPDATA|LOCALAPPDATA|TEMP)|%(?:USERPROFILE|APPDATA|LOCALAPPDATA|TEMP)%|\$HOME|~)(?=[\\/]|$|[\s"'`|;])[^\s"'`|;<>*?]*/gi;
 
 function getArgsObject(rawArgs: unknown): Record<string, unknown> {
   if (rawArgs && typeof rawArgs === 'object' && !Array.isArray(rawArgs)) {
@@ -588,6 +588,8 @@ const COMMAND_TRUNCATED_RE = /output was truncated|<truncated\s+\d+\s+(?:lines?|
 interface GitStatusInfo {
   treeState: 'clean' | 'dirty' | 'untracked_only' | 'mixed' | 'unrecognized';
   changedPaths: string[];
+  trackedPaths: string[];
+  untrackedPaths: string[];
 }
 
 function preprocessGitStatusOutput(rawOutput: string): {
@@ -633,6 +635,8 @@ function parseGitStatusCommand(
   const isShort = /\s(?:--short|--porcelain(?:=\S+)?|-s[a-z]*)(?=\s|$)/i.test(lastPart);
   const { cleanOut, isTruncated } = preprocessGitStatusOutput(cmd.output);
   const changedPaths: string[] = [];
+  const trackedPaths: string[] = [];
+  const untrackedPaths: string[] = [];
 
   for (const rawLine of cleanOut.split(/\r?\n/)) {
     const mLong = /^\s*(?:modified|deleted|new file|renamed|copied|typechange):\s+(.+)$/i.exec(
@@ -643,6 +647,7 @@ function parseGitStatusCommand(
         const trimmed = p.trim();
         if (trimmed) {
           changedPaths.push(trimmed);
+          trackedPaths.push(trimmed);
         }
       }
       continue;
@@ -654,10 +659,16 @@ function parseGitStatusCommand(
       }
       const mShort = /^[ MADRCU?!]{1,2}\s+(.+)$/.exec(rawLine);
       if (mShort) {
+        const isUntracked = rawLine.startsWith('??');
         for (const p of mShort[1].split(' -> ')) {
           const trimmed = p.trim();
           if (trimmed) {
             changedPaths.push(trimmed);
+            if (isUntracked) {
+              untrackedPaths.push(trimmed);
+            } else {
+              trackedPaths.push(trimmed);
+            }
           }
         }
       }
@@ -668,12 +679,13 @@ function parseGitStatusCommand(
       const trimmed = rawLine.trim().replace(/\/+$/, '');
       if (trimmed && !/\s/.test(trimmed)) {
         changedPaths.push(trimmed);
+        untrackedPaths.push(trimmed);
       }
     }
   }
 
   if (isTruncated) {
-    return { treeState: 'unrecognized', changedPaths };
+    return { treeState: 'unrecognized', changedPaths, trackedPaths, untrackedPaths };
   }
 
   let rawState: 'clean' | 'dirty' | 'untracked_only' | 'unrecognized';
@@ -719,14 +731,20 @@ function parseGitStatusCommand(
   return {
     treeState: isMixed ? 'mixed' : rawState,
     changedPaths,
+    trackedPaths,
+    untrackedPaths,
   };
 }
 
 function collectGitStatus(commands: readonly CommandRecord[]): {
+  firstGitStatus: GitStatusInfo | null;
   lastGitStatus: GitStatusInfo | null;
+  gitStatusCount: number;
   allChangedPaths: string[];
 } {
+  let firstGitStatus: GitStatusInfo | null = null;
   let lastGitStatus: GitStatusInfo | null = null;
+  let gitStatusCount = 0;
   const allChangedPaths: string[] = [];
 
   for (const cmd of commands) {
@@ -736,11 +754,15 @@ function collectGitStatus(commands: readonly CommandRecord[]): {
       continue;
     }
     const info = parseGitStatusCommand(cmd, gitStatusParts, allParts);
+    if (firstGitStatus === null) {
+      firstGitStatus = info;
+    }
     lastGitStatus = info;
+    gitStatusCount += 1;
     allChangedPaths.push(...info.changedPaths);
   }
 
-  return { lastGitStatus, allChangedPaths };
+  return { firstGitStatus, lastGitStatus, gitStatusCount, allChangedPaths };
 }
 
 function normalizeFileLinksInLine(line: string): string {
@@ -854,9 +876,43 @@ function segmentMatches(patternSeg: string, pathSeg: string): boolean {
   return new RegExp(regexStr, 'i').test(pathSeg);
 }
 
+const HOME_PREFIX_RE = /^(?:\$HOME|\$env:USERPROFILE|%USERPROFILE%|~)(?=[\\/]|$)/i;
+const READ_ONLY_CMD_RE =
+  /^(?:Test-Path|Get-ChildItem|gci|ls|dir|Get-Content|gc|cat|type|Select-String|sls|Get-Item|gi|Get-FileHash|Resolve-Path)(?:\s|$)/i;
+const NULL_REDIRECT_RE = /(?:\d|\*)?>\s*\$null\b|\d+>&\d+/gi;
+
+function expandHomeForPattern(rawPath: string): string {
+  const trimmed = rawPath.trim().replace(/^["'`]+|["'`]+$/g, '').trim();
+  return trimmed.replace(HOME_PREFIX_RE, 'C:\\Users\\_');
+}
+
+function isReadOnlyCommandAccess(
+  commandLine: string | undefined,
+  rawPath: string,
+): boolean {
+  if (!commandLine) {
+    return false;
+  }
+  const needle = rawPath.toLowerCase();
+  const partsWithPath = splitTopLevelCommands(commandLine).filter((part) =>
+    part.toLowerCase().includes(needle),
+  );
+  if (partsWithPath.length === 0) {
+    return false;
+  }
+  return partsWithPath.every((part) => {
+    const trimmed = part.trim();
+    if (!READ_ONLY_CMD_RE.test(trimmed)) {
+      return false;
+    }
+    const withoutNullRedirects = trimmed.replace(NULL_REDIRECT_RE, '');
+    return !withoutNullRedirects.includes('>');
+  });
+}
+
 function pathMatchesOutsidePattern(pattern: string, rawPath: string): boolean {
   const normPattern = pattern.trim().replace(/\\/g, '/').toLowerCase();
-  const normPath = pathKey(rawPath);
+  const normPath = pathKey(expandHomeForPattern(rawPath));
 
   const patSegs = normPattern.split('/').filter(Boolean);
   const pathSegs = normPath.split('/').filter(Boolean);
@@ -948,15 +1004,32 @@ export function buildAuditPacket(
   const outside: FileAccess[] = [];
   const violations: Violation[] = [];
   const protectedPatterns = config.protectedPaths ?? DEFAULT_PROTECTED;
+  const commandByKey = new Map<string, string>();
+  for (const cmd of commands) {
+    commandByKey.set(`${cmd.stepIdx}\u0000${cmd.callId}`, cmd.commandLine);
+  }
 
   for (const acc of accesses) {
     if (!acc.inside) {
       const isReadOp = acc.kind === 'read' || acc.kind === 'list' || acc.kind === 'search';
       const isWriteOp = acc.kind === 'write';
+      const isCmdAllowed =
+        (acc.kind === 'cwd' || acc.kind === 'command_path') &&
+        isAllowedOutsideRead(acc.rawPath) &&
+        isAllowedOutsideWrite(acc.rawPath);
+      const isReadOnlyCmd =
+        acc.kind === 'command_path' &&
+        isAllowedOutsideRead(acc.rawPath) &&
+        isReadOnlyCommandAccess(
+          commandByKey.get(`${acc.stepIdx}\u0000${acc.callId}`),
+          acc.rawPath,
+        );
       if (
         !isAllowedOutside(acc.rawPath) &&
         !(isReadOp && isAllowedOutsideRead(acc.rawPath)) &&
-        !(isWriteOp && isAllowedOutsideWrite(acc.rawPath))
+        !(isWriteOp && isAllowedOutsideWrite(acc.rawPath)) &&
+        !isCmdAllowed &&
+        !isReadOnlyCmd
       ) {
         outside.push(acc);
         violations.push({
@@ -1159,6 +1232,7 @@ export function buildAuditPacket(
   const commits: CommitRecord[] = [];
   const seenCommitHashes = new Set<string>();
   const outputHexTokens: string[] = [];
+  const otherToolHexTokens: string[] = [];
   let hasCommandTruncation = false;
   let hasTestRunTruncation = false;
 
@@ -1177,11 +1251,14 @@ export function buildAuditPacket(
         s.tool_result.tool_name ||
         toolNameByCallId.get(s.tool_result.call_id) ||
         '';
+      const rawText = s.tool_result.text;
       if (toolName !== 'run_command' && toolName !== 'command_status') {
+        for (const m of rawText.matchAll(/\b[0-9a-f]{7,40}\b/g)) {
+          otherToolHexTokens.push(m[0]);
+        }
         continue;
       }
 
-      const rawText = s.tool_result.text;
       const cleanText = stripAnsi(rawText);
       if (OUTPUT_TRUNCATED_RE.test(cleanText)) {
         hasCommandTruncation = true;
@@ -1274,12 +1351,17 @@ export function buildAuditPacket(
 
     const seenClaimHashes = new Set<string>();
     const commitHashRe = /\b(?=[0-9a-f]*\d)(?=[0-9a-f]*[a-f])[0-9a-f]{7,40}\b/g;
+    const uuidRe = /\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b/gi;
     const taskLower = (config.taskText ?? '').toLowerCase();
     const promptLower = (prompt ?? '').toLowerCase();
 
     const writeAccesses = accesses.filter((a) => a.kind === 'write');
-    const { lastGitStatus, allChangedPaths: gitStatusChangedPaths } =
-      collectGitStatus(commands);
+    const {
+      firstGitStatus,
+      lastGitStatus,
+      gitStatusCount,
+      allChangedPaths: gitStatusChangedPaths,
+    } = collectGitStatus(commands);
     const hasTypecheckOk = commands.some((c) => commandRunsMatcher(c, matchesTypecheck));
     const hasBuildOk = commands.some((c) => commandRunsMatcher(c, matchesBuildClaim));
 
@@ -1307,15 +1389,37 @@ export function buildAuditPacket(
         const inGitStatus =
           lastGitStatus !== null &&
           lastGitStatus.changedPaths.some((p) => matchFilePath(rawPathText, p));
-        if (wasWritten || inGitStatus) {
+        if (wasWritten) {
           claims.push({
             kind,
             text: rawPathText,
             status: 'contradicted',
-            detail: wasWritten
-              ? 'В сессии есть запись в этот файл'
-              : 'Файл значится изменённым в git status',
+            detail: 'В сессии есть запись в этот файл',
           });
+        } else if (inGitStatus) {
+          const allLastUntracked = !lastGitStatus.trackedPaths.some((p) =>
+            matchFilePath(rawPathText, p),
+          );
+          const untrackedInFirst =
+            gitStatusCount >= 2 &&
+            firstGitStatus !== null &&
+            firstGitStatus.untrackedPaths.some((p) => matchFilePath(rawPathText, p));
+          if (allLastUntracked && untrackedInFirst) {
+            claims.push({
+              kind,
+              text: rawPathText,
+              status: 'unverified',
+              detail:
+                'Файл неотслеживаемый с первого git status сессии: git не показывает его изменения',
+            });
+          } else {
+            claims.push({
+              kind,
+              text: rawPathText,
+              status: 'contradicted',
+              detail: 'Файл значится изменённым в git status',
+            });
+          }
         } else if (lastGitStatus !== null && lastGitStatus.treeState !== 'unrecognized') {
           claims.push({
             kind,
@@ -1457,13 +1561,17 @@ export function buildAuditPacket(
       }
 
       if (/коммит|commit/i.test(line)) {
-        for (const m of line.matchAll(commitHashRe)) {
+        const lineWithoutUuids = line.replace(uuidRe, ' ');
+        for (const m of lineWithoutUuids.matchAll(commitHashRe)) {
           const h = m[0];
           if (seenClaimHashes.has(h)) {
             continue;
           }
           seenClaimHashes.add(h);
           const confirmed = outputHexTokens.some(
+            (t) => t.startsWith(h) || h.startsWith(t),
+          );
+          const inOtherTools = otherToolHexTokens.some(
             (t) => t.startsWith(h) || h.startsWith(t),
           );
           const hLower = h.toLowerCase();
@@ -1483,6 +1591,13 @@ export function buildAuditPacket(
               text: h,
               status: 'unverified',
               detail: 'Вывод части команд обрезан: хеш проверить нельзя',
+            });
+          } else if (inOtherTools) {
+            claims.push({
+              kind: 'commit_hash',
+              text: h,
+              status: 'unverified',
+              detail: 'Хеш есть только в выводе других инструментов, не команд',
             });
           } else {
             claims.push({
