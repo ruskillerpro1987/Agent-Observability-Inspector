@@ -1,6 +1,7 @@
 // Экспорт пакета аудита (шаг 2.9). Написаны верификатором; агент не имеет права их менять.
 // Агент-проверяющий получает пакет как JSON или Markdown; корень проекта программа угадывает сама по данным сессии.
 // Шаг 6.1 (верификатор): J1, M1, M4 дополнены ключом secretsMasked и разделом «Маскировка секретов».
+// Шаг 9.31 (верификатор): J5 — финальный ответ агента в отчёте целиком, задание по-прежнему обрезается.
 import '../../tests/_guard.mjs';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -158,7 +159,7 @@ describe('auditToJson', () => {
     expect(mk(2001)).toMatchObject({ output: `${'я'.repeat(2000)}…`, outputTruncated: true });
   });
 
-  it('J5: задание и финальный ответ обрезаются по лимиту текста', () => {
+  it('J5: задание обрезается по лимиту текста, финальный ответ — целиком (шаг 9.31)', () => {
     expect(TEXT_EXPORT_LIMIT).toBe(4000);
     const long = 'ж'.repeat(4001);
     const exact = 'ж'.repeat(4000);
@@ -166,9 +167,12 @@ describe('auditToJson', () => {
     const o = JSON.parse(auditToJson(p, { workspaceRoot: ROOT }));
     expect(o.prompt).toBe(`${exact}…`);
     expect(o.finalResponse).toBe(exact);
+    expect(auditToMarkdown(p, { workspaceRoot: ROOT })).toContain(`## Задание\n> ${exact}…\n`);
     const q = buildAuditPacket([step(0, { final_response: long })], { workspaceRoot: ROOT });
-    expect(JSON.parse(auditToJson(q, { workspaceRoot: ROOT })).finalResponse).toBe(`${exact}…`);
-    expect(auditToMarkdown(q, { workspaceRoot: ROOT })).toContain(`> ${exact}…\n`);
+    expect(JSON.parse(auditToJson(q, { workspaceRoot: ROOT })).finalResponse).toBe(long);
+    const m = auditToMarkdown(q, { workspaceRoot: ROOT });
+    expect(m).toContain(`> ${long}\n`);
+    expect(m).not.toContain(`${exact}…`);
   });
 
   it('J6: пустая сессия — null для задания и ответа, пустые массивы', () => {
