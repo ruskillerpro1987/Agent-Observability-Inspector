@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { maskDeep } from './secretMask';
 import {
   checkSubagent,
+  type DelegateInput,
   type SubagentLinkInput,
   type SubClaimKind,
   type SubClaimStatus,
@@ -348,6 +349,31 @@ function buildSubagentMeta(
   };
 }
 
+/** Загружает базы сабов первого уровня для посредника, пропуская битые связки и недоступные файлы. */
+async function loadDelegates(
+  session: ParsedSession,
+  dir: string,
+  reader: SessionReader,
+): Promise<DelegateInput[]> {
+  const delegates: DelegateInput[] = [];
+  for (const link of session.subagents.subagents) {
+    if (typeof link.conversation_id !== 'string' || !isInt(link.call_step_idx)) {
+      continue;
+    }
+    const loaded = await loadSessionDetailed(link.conversation_id, dir, reader);
+    if (loaded.status !== 'ok') {
+      continue;
+    }
+    delegates.push({
+      conversation_id: link.conversation_id,
+      call_step_idx: link.call_step_idx,
+      workspace: typeof link.workspace === 'string' ? link.workspace : null,
+      steps: loaded.session.steps as DecodedStep[],
+    });
+  }
+  return delegates;
+}
+
 /** Проверяет отчёты и заявления саб-агента по его id, автоматически находя родителя. */
 export async function checkSubagentTool(
   args: unknown,
@@ -382,9 +408,11 @@ export async function checkSubagentTool(
     return { ok: false, message: `Родитель ${parentId} не запускал саба ${id}` };
   }
 
+  const delegates = await loadDelegates(childLoaded.session, dir, reader);
   const check = checkSubagent(
     link as unknown as SubagentLinkInput,
     childLoaded.session.steps as DecodedStep[],
+    delegates,
   );
 
   const payload = {
@@ -491,7 +519,9 @@ export async function checkAllSubagentsTool(
 
     const childSteps =
       childLoaded.status === 'ok' ? (childLoaded.session.steps as DecodedStep[]) : null;
-    const check = checkSubagent(link as unknown as SubagentLinkInput, childSteps);
+    const delegates =
+      childLoaded.status === 'ok' ? await loadDelegates(childLoaded.session, dir, reader) : [];
+    const check = checkSubagent(link as unknown as SubagentLinkInput, childSteps, delegates);
     byVerdict[check.verdict] += 1;
     if (check.signals.length > 0) {
       withSignals += 1;

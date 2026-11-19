@@ -13,7 +13,7 @@ export interface SubagentLinkInput {
   kill_step_idx: number | null;
 }
 
-export interface DelegateInput { // CONTRACT-STUB
+export interface DelegateInput {
   conversation_id: string;
   call_step_idx: number;
   workspace: string | null;
@@ -122,6 +122,12 @@ interface ChildContext {
   testCommandStepIdxs: number[];
   delegationStepIdxs: number[];
   outputs: OutputEntry[];
+}
+
+interface DelegateEntry {
+  readonly input: DelegateInput;
+  readonly orderIdx: number;
+  getContext(): ChildContext;
 }
 
 interface ExtractedClaim {
@@ -788,6 +794,7 @@ function verifyFileChangedClaim(
   ctx: ChildContext,
   withinCut: (idx: number) => boolean,
   delegations: readonly number[],
+  orderedDelegates: readonly DelegateEntry[],
 ): SubClaim {
   const allWriteSteps = collectMatchedSteps(ctx.facts.files_written, claimText);
   const beforeWriteSteps = allWriteSteps.filter(withinCut);
@@ -831,6 +838,18 @@ function verifyFileChangedClaim(
   }
 
   if (delegations.length > 0) {
+    for (const del of orderedDelegates) {
+      const delegateWriteSteps = collectMatchedSteps(del.getContext().facts.files_written, claimText);
+      if (delegateWriteSteps.length > 0) {
+        return {
+          kind: 'file_changed',
+          text: claimText,
+          status: 'confirmed',
+          child_step_idx: del.input.call_step_idx,
+          detail: `По сабу ${del.input.conversation_id}: Файл записан: шаги ${delegateWriteSteps.join(', ')}`,
+        };
+      }
+    }
     return {
       kind: 'file_changed',
       text: claimText,
@@ -867,16 +886,51 @@ function findTestRunAtStep(
   return ctx.facts.test_runs.find((r) => r.child_step_idx === stepIdx);
 }
 
+/** Оценивает заявление command/test_run по найденному запуску команды в контексте сессии. */
+function evaluateMatchedCommandClaim(
+  claim: ExtractedClaim,
+  ctx: ChildContext,
+  matchedCmd: FullCommandEntry,
+): { status: SubClaimStatus; detail: string } {
+  if (claim.kind === 'command') {
+    if (matchedCmd.exit_code === null) {
+      return {
+        status: 'unverified',
+        detail: 'Код выхода команды не записан',
+      };
+    }
+    return {
+      status: matchedCmd.exit_code === claim.exitCode ? 'confirmed' : 'contradicted',
+      detail: `Код выхода: ${matchedCmd.exit_code}`,
+    };
+  }
+
+  const matchedRun = findTestRunAtStep(ctx, matchedCmd.child_step_idx);
+  if (!matchedRun) {
+    return {
+      status: 'unverified',
+      detail: 'Итог прогона не распознан',
+    };
+  }
+
+  const ok = matchedRun.passed === claim.passed && matchedRun.failed === claim.failed;
+  return {
+    status: ok ? 'confirmed' : 'contradicted',
+    detail: `Прогон: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
+  };
+}
+
 function verifyBlockClaim(
   claim: ExtractedClaim,
   ctx: ChildContext,
   cut: number | null,
+  orderedDelegates: readonly DelegateEntry[],
 ): SubClaim {
   const withinCut = (idx: number): boolean => cut === null || idx <= cut;
   const delegations = ctx.delegationStepIdxs.filter(withinCut);
 
   if (claim.kind === 'file_changed') {
-    return verifyFileChangedClaim(claim.text, ctx, withinCut, delegations);
+    return verifyFileChangedClaim(claim.text, ctx, withinCut, delegations, orderedDelegates);
   }
 
   if (claim.kind === 'commit') {
@@ -890,6 +944,22 @@ function verifyBlockClaim(
   );
   if (!matchedCmd) {
     if (delegations.length > 0) {
+      for (const del of orderedDelegates) {
+        const delCtx = del.getContext();
+        const delMatchedCmd = findLast(delCtx.fullCommands, (c) =>
+          matchesCommand(c.normCommand, claimedCmd),
+        );
+        if (delMatchedCmd) {
+          const outcome = evaluateMatchedCommandClaim(claim, delCtx, delMatchedCmd);
+          return {
+            kind: claim.kind,
+            text: claim.text,
+            status: outcome.status,
+            child_step_idx: del.input.call_step_idx,
+            detail: `По сабу ${del.input.conversation_id}, шаг ${delMatchedCmd.child_step_idx}: ${outcome.detail}`,
+          };
+        }
+      }
       return {
         kind: claim.kind,
         text: claim.text,
@@ -907,43 +977,13 @@ function verifyBlockClaim(
     };
   }
 
-  if (claim.kind === 'command') {
-    if (matchedCmd.exit_code === null) {
-      return {
-        kind: 'command',
-        text: claim.text,
-        status: 'unverified',
-        child_step_idx: matchedCmd.child_step_idx,
-        detail: 'Код выхода команды не записан',
-      };
-    }
-    return {
-      kind: 'command',
-      text: claim.text,
-      status: matchedCmd.exit_code === claim.exitCode ? 'confirmed' : 'contradicted',
-      child_step_idx: matchedCmd.child_step_idx,
-      detail: `Код выхода: ${matchedCmd.exit_code}`,
-    };
-  }
-
-  const matchedRun = findTestRunAtStep(ctx, matchedCmd.child_step_idx);
-  if (!matchedRun) {
-    return {
-      kind: 'test_run',
-      text: claim.text,
-      status: 'unverified',
-      child_step_idx: matchedCmd.child_step_idx,
-      detail: 'Итог прогона не распознан',
-    };
-  }
-
-  const ok = matchedRun.passed === claim.passed && matchedRun.failed === claim.failed;
+  const outcome = evaluateMatchedCommandClaim(claim, ctx, matchedCmd);
   return {
-    kind: 'test_run',
+    kind: claim.kind,
     text: claim.text,
-    status: ok ? 'confirmed' : 'contradicted',
+    status: outcome.status,
     child_step_idx: matchedCmd.child_step_idx,
-    detail: `Прогон: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
+    detail: outcome.detail,
   };
 }
 
@@ -1015,8 +1055,9 @@ function verifyBlockClaims(
   extracted: readonly ExtractedClaim[],
   ctx: ChildContext,
   cut: number | null,
+  orderedDelegates: readonly DelegateEntry[],
 ): SubClaim[] {
-  const firstPass = extracted.map((c) => verifyBlockClaim(c, ctx, cut));
+  const firstPass = extracted.map((c) => verifyBlockClaim(c, ctx, cut, orderedDelegates));
   return firstPass.map((result, idx) =>
     recheckEarlyBlockClaim(extracted[idx], result, firstPass, ctx),
   );
@@ -1262,15 +1303,49 @@ function resolveVerdict(
   return 'no_claims';
 }
 
+/** Выбирает сабов посредника не позже шага отчёта в порядке убывания call_step_idx и с конца списка. */
+function selectOrderedDelegates(
+  delegates: readonly DelegateInput[],
+  delegateCache: Array<ChildContext | undefined>,
+  cut: number | null,
+): DelegateEntry[] {
+  const entries: DelegateEntry[] = [];
+  for (let orderIdx = 0; orderIdx < delegates.length; orderIdx += 1) {
+    const input = delegates[orderIdx];
+    if (cut !== null && input.call_step_idx > cut) {
+      continue;
+    }
+    entries.push({
+      input,
+      orderIdx,
+      getContext(): ChildContext {
+        let cached = delegateCache[orderIdx];
+        if (!cached) {
+          cached = buildChildContext(input.steps, input.workspace);
+          delegateCache[orderIdx] = cached;
+        }
+        return cached;
+      },
+    });
+  }
+  entries.sort((a, b) =>
+    b.input.call_step_idx !== a.input.call_step_idx
+      ? b.input.call_step_idx - a.input.call_step_idx
+      : b.orderIdx - a.orderIdx,
+  );
+  return entries;
+}
+
 /**
  * Сверка отчётов и заявлений сабагента с фактическими действиями в его сессии.
  */
 export function checkSubagent(
   link: SubagentLinkInput,
   childSteps: readonly DecodedStep[] | null,
-  _delegates: readonly DelegateInput[] = [], // CONTRACT-STUB
+  delegates: readonly DelegateInput[] = [],
 ): SubagentCheck {
   const ctx = childSteps === null ? null : buildChildContext(childSteps, link.workspace);
+  const delegateCache: Array<ChildContext | undefined> = new Array(delegates.length);
   const blockResults: ReportBlockParseResult[] = link.reports.map((report) =>
     parseReportBlock(report.content),
   );
@@ -1301,11 +1376,12 @@ export function checkSubagent(
 
     const childStepIdx = findReportChildStepIdx(ctx.sorted, report.content);
     if (block.status === 'ok') {
+      const orderedDelegates = selectOrderedDelegates(delegates, delegateCache, childStepIdx);
       return {
         parent_step_idx: report.step_idx,
         child_step_idx: childStepIdx,
         content: report.content,
-        claims: verifyBlockClaims(extracted, ctx, childStepIdx),
+        claims: verifyBlockClaims(extracted, ctx, childStepIdx, orderedDelegates),
       };
     }
     const hasFailedClaim = extracted.some((c) => c.kind === 'tests_failed');
