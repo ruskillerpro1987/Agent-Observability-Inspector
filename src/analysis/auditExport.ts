@@ -111,8 +111,7 @@ export function auditToJson(
     verdict: p.verdict,
     counts: p.counts,
     prompt: p.prompt === null ? null : cut(p.prompt, TEXT_EXPORT_LIMIT).text,
-    finalResponse:
-      p.finalResponse === null ? null : cut(p.finalResponse, TEXT_EXPORT_LIMIT).text,
+    finalResponse: p.finalResponse,
     violations: p.violations,
     claims: p.claims,
     required: p.required,
@@ -181,13 +180,17 @@ export function auditToMarkdown(
     '',
   ];
 
-  const appendQuoteSection = (heading: string, text: string | null): void => {
+  const appendQuoteSection = (
+    heading: string,
+    text: string | null,
+    limit: number | null = TEXT_EXPORT_LIMIT,
+  ): void => {
     lines.push(heading);
     if (text === null) {
       lines.push('— нет —');
     } else {
-      const truncated = cut(text, TEXT_EXPORT_LIMIT).text;
-      for (const line of truncated.split(/\r?\n/)) {
+      const content = limit === null ? text : cut(text, limit).text;
+      for (const line of content.split(/\r?\n/)) {
         lines.push(`> ${line}`);
       }
     }
@@ -389,7 +392,7 @@ export function auditToMarkdown(
     p.commits.map((c) => `- шаг ${c.stepIdx} · ${c.hash} (${c.branch}) ${c.message}`),
   );
 
-  appendQuoteSection('## Финальный ответ агента', p.finalResponse);
+  appendQuoteSection('## Финальный ответ агента', p.finalResponse, null);
 
   lines.push('## Маскировка секретов');
   lines.push(shouldMask ? `Скрыто фрагментов: ${masked.count}` : 'Маскировка выключена');
