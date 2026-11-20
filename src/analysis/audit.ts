@@ -270,6 +270,9 @@ export function extractFileAccesses(
           }
           for (const m of cmdLine.matchAll(CMD_HOME_PATH_RE)) {
             const raw = m[0].replace(/[.,)\]}]+$/, '');
+            if (raw === '~' || raw === '~/' || raw === '~\\') {
+              continue;
+            }
             pushAccess(raw, 'command_path');
           }
         }

@@ -152,7 +152,7 @@ function findTamperInSegment(segment: string): TamperMatch | null {
 
   const shVerb = findVerbMatch(
     segment,
-    /(?<=^|[\s|;&])(rm|del|erase|ri|mv|move|ren|tee|truncate)(?=[\s|;&]|$)/gi,
+    /(?<=^|[\s|;&])(rm|del|erase|ri|mv|move|ren|tee|truncate)(?![ \t]*=)(?=[\s|;&]|$)/gi,
   );
   if (shVerb) {
     return { verb: shVerb, token };
