@@ -36,6 +36,17 @@ export interface ProcessInput {
 
 export const MIN_MUTATIONS_PER_FILE = 4;
 
+const TASK_ROLE_RE =
+  /(?<![\p{L}\p{N}_])(?:(?:роль|role)(?:\s*:\s*|\s+)|ты\s*[—-]\s*)(tester|builder|auditor|orchestrator)(?![\p{L}\p{N}_])/iu;
+
+export function taskRole(taskText: string | null): string | null {
+  if (taskText === null || taskText === '') {
+    return null;
+  }
+  const match = TASK_ROLE_RE.exec(taskText);
+  return match ? match[1].toLowerCase() : null;
+}
+
 function splitCommands(commandLine: string, splitBraces: boolean): string[] {
   const parts: string[] = [];
   let current = '';
@@ -730,7 +741,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
   const logicFiles = writtenRels.filter(isLogicPath);
   const uiChanged = writtenRels.some(isUiPath);
 
-  return [
+  const checks: ProcessCheck[] = [
     checkHash(input.taskText, sortedCommands, firstWriteStepIdx),
     checkEvidenceGate(
       'gate_typecheck',
@@ -786,4 +797,14 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
     checkUiMeasure(uiChanged, sortedCommands),
     checkReportSections(input.finalResponse),
   ];
+
+  if (taskRole(input.taskText) === 'tester') {
+    return checks.map((c) =>
+      c.status === 'missing' && c.id !== 'hash_check' && c.id !== 'report_sections'
+        ? { ...c, status: 'na', stepIdx: null, detail: 'Роль tester: не требуется' }
+        : c,
+    );
+  }
+
+  return checks;
 }

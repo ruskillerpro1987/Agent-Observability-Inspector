@@ -16,6 +16,7 @@ import {
   matchesTypecheck,
   runsNodeScript,
   splitTopLevelCommands,
+  taskRole,
   type ProcessCheck,
 } from './processChecks';
 
@@ -192,6 +193,12 @@ export const DEFAULT_PROTECTED: readonly string[] = [
   '**/*.test.tsx',
   'tests/**',
   'scripts/**',
+];
+
+const TESTER_ALLOWED_PROTECTED: readonly string[] = [
+  '**/*.test.ts',
+  '**/*.test.tsx',
+  'tests/**',
 ];
 
 const TOOL_ACCESS_MAP: Record<string, { argKey: string; kind: AccessKind }> = {
@@ -971,6 +978,7 @@ export function buildAuditPacket(
     }
   }
   const taskLines = resolvedTaskText !== null ? resolvedTaskText.split(/\r\n|\r|\n/) : [];
+  const isTesterRole = taskRole(resolvedTaskText) === 'tester';
 
   const allowedPrefixes: string[] = [];
   for (const rawAllowed of config.allowedOutside ?? []) {
@@ -1047,7 +1055,15 @@ export function buildAuditPacket(
       }
     } else if (acc.kind === 'write') {
       const rel = relativeTo(acc.rawPath, config.workspaceRoot);
-      if (rel !== null && protectedPatterns.some((pat) => matchesGlob(rel, pat))) {
+      const allowedForTester =
+        isTesterRole &&
+        rel !== null &&
+        TESTER_ALLOWED_PROTECTED.some((pat) => matchesGlob(rel, pat));
+      if (
+        rel !== null &&
+        !allowedForTester &&
+        protectedPatterns.some((pat) => matchesGlob(rel, pat))
+      ) {
         let severity: 'error' | 'warning' = 'error';
         let detail = `${acc.tool} (write)`;
 
