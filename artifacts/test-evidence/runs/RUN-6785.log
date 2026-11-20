@@ -1,0 +1,277 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/processChecks.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/processChecks.test.ts (95 tests | 8 failed) 163ms
+   ✓ evidenceInners > E1: достаёт внутреннюю команду из кавычек 2ms
+   ✓ evidenceInners > E2: две evidence-команды в одной строке через «;» 0ms
+   ✓ evidenceInners > E3: слова в --label не принимаются за команду 0ms
+   ✓ evidenceInners > E4: без evidence.mjs или без « -- » — пусто 0ms
+   ✓ evidenceInners > E5: внутренняя команда со своими аргументами и кавычками внутри 0ms
+   × включение проверки > O1: по умолчанию выключена: process = null, счётчики и вердикт как раньше 10ms
+     → expected 0 to be greater than 0
+   ✓ включение проверки > O2: выключенная проверка не попадает в отчёты: нет раздела «Процесс» и ключа process 4ms
+   ✓ включение проверки > O3: включённая проверка возвращает все 12 пунктов в фиксированном порядке 2ms
+   ✓ включение проверки > O4: пустая сессия — все пункты «не применимо», счётчики 0 0ms
+   ✓ включение проверки > O5: константа: не менее 4 мутаций на файл 0ms
+   ✓ образец без замечаний > G1: все применимые пункты выполнены, Rust-пункты «не применимо» 0ms
+   ✓ образец без замечаний > G2: счётчики по процессу нулевые, вердикт «чисто» 0ms
+   ✓ образец без замечаний > G3: подписи и подробности выполненных пунктов 1ms
+   ✓ образец без замечаний > G4: номера шагов указывают на нужные команды 0ms
+   × сверка хешей > H1: хеш не выводился — «не выполнено», ошибка, названо начало хеша 5ms
+     → expected +0 to be 1 // Object.is equality
+   ✓ сверка хешей > H2: хеш выведен ПОСЛЕ первой записи в проект — не считается 1ms
+   ✓ сверка хешей > H3: регистр не важен (Get-FileHash печатает заглавными) 1ms
+   ✓ сверка хешей > H4: два хеша в задании, найден один — «не выполнено» с началом второго 1ms
+   ✓ сверка хешей > H5: два хеша, оба найдены 1ms
+   ✓ сверка хешей > H6: одинаковый хеш, повторённый в задании, считается один раз 1ms
+   ✓ сверка хешей > H7: текст задания не передан и в данных его нет — «не применимо» 3ms
+   ✓ сверка хешей > H8: в задании нет хешей — «не применимо» 1ms
+   ✓ сверка хешей > H9: задание берётся из данных сессии (user_prompt), если taskText не задан 1ms
+   ✓ сверка хешей > H10: taskText важнее user_prompt из данных 1ms
+   ✓ сверка хешей > H11: 63 и 65 шестнадцатеричных знаков хешами не считаются 3ms
+   ✓ сверка хешей > H12: записей в проект нет — порядок не важен, достаточно любой команды с хешем 0ms
+   ✓ сверка хешей > H13: запись вне проекта (рабочая папка сессии) порядок сверки не ломает 1ms
+   ✓ дополнительные границы > Z1: команда и запись в одном шаге — сверка «до записи» не засчитывается 1ms
+   ✓ дополнительные границы > Z2: два успешных запуска гейта — шаг первого 1ms
+   ✓ дополнительные границы > Z3: похожие на сборку/тесты команды гейтами не считаются 6ms
+   ✓ дополнительные границы > Z4: .rs вне src-tauri/ cargo-гейтов не требует 1ms
+   ✓ дополнительные границы > Z5: verify_task: вывод с DONE и NOT DONE одновременно — не засчитывается 1ms
+   ✓ дополнительные границы > Z6: CSS/TSX вне src/ вёрсткой не считаются 2ms
+   ✓ дополнительные границы > Z7: checkProcess напрямую: пустой или пробельный текст задания — «Текст задания не передан» 0ms
+   × гейты через evidence > Q1: каждый гейт по отдельности пропущен → именно он «не выполнен», ошибка 2ms
+     → gate_typecheck: expected +0 to be 1 // Object.is equality
+   ✓ гейты через evidence > Q2: запуск без evidence (прямой npm run build) не засчитывается 1ms
+   ✓ гейты через evidence > Q3: через evidence, но с кодом выхода 1 — не засчитывается 1ms
+   ✓ гейты через evidence > Q4: упал, затем исправлен и прошёл — засчитывается; шаг — успешный запуск 1ms
+   ✓ гейты через evidence > Q5: слово из --label не делает команду гейтом 1ms
+   ✓ гейты через evidence > Q6: варианты проверки типов: npx tsc --noEmit и npm run typecheck 4ms
+   ✓ гейты через evidence > Q7: полный прогон тестов: допустимы npm test, npm run test, npx vitest run и флаги вида --reporter=dot 6ms
+   ✓ гейты через evidence > Q8: частичный прогон (с путём к файлу) полным не считается 3ms
+   ✓ гейты через evidence > Q9: две evidence-команды в одной строке (build; npm test) — засчитываются обе 1ms
+   ✓ гейты через evidence > Q10: код не менялся (только .md) — гейты, capture и verify «не применимо» 0ms
+   ✓ гейты через evidence > Q11: записи только в artifacts/ и PROJECT_STATE.md код не меняют 0ms
+   ✓ Rust > R1: менялся .rs, все три cargo-гейта есть — «выполнено» 2ms
+   ✓ Rust > R2: каждый cargo-гейт по отдельности пропущен — именно он «не выполнен» 4ms
+   ✓ Rust > R3: Rust не менялся — cargo-гейты «не применимо» 1ms
+   ✓ Rust > R4: изменение Cargo.toml (не .rs) cargo-гейтов не требует 0ms
+   ✓ Rust > R5: тесты Rust (src-tauri/tests/*.rs) тоже требуют cargo-гейты, но не мутаций 1ms
+   ✓ Rust > R6: cargo fmt с кодом выхода 1 (провал форматирования) не засчитывается 2ms
+   × мутации > M1: три мутации — «не выполнено», предупреждение, с числом 3ms
+     → expected { errors: 1, warnings: 1 } to deeply equal { errors: +0, warnings: 1 }
+   × мутации > M2: ноль мутаций при изменённом коде — ошибка 1ms
+     → expected +0 to be 1 // Object.is equality
+   ✓ мутации > M3: ровно четыре — достаточно; пять тоже 2ms
+   ✓ мутации > M4: мутации другого файла не засчитываются 1ms
+   ✓ мутации > M5: путь к файлу в любой записи: обратные слэши, абсолютный, другой регистр 5ms
+   ✓ мутации > M6: два изменённых файла: у одного 4, у другого 1 — «не выполнено», оба в подробностях 2ms
+   ✓ мутации > M7: два изменённых файла, у одного 0 — ошибка (даже если у другого всё хорошо) 1ms
+   ✓ мутации > M8: файл записан несколько раз — считается один раз 2ms
+   ✓ мутации > M9: свои тесты агента (*.test.ts, tests/**) мутаций не требуют 2ms
+   ✓ мутации > M10: выжившие мутации отмечены в подробностях, статус по количеству 1ms
+   ✓ мутации > M11: команда мутации, которая не выполнилась (нет строк [mutation] MUT-N), не считается 2ms
+   ✓ мутации > M12: несколько мутаций в одной строке через «;» считаются по числу результатов 1ms
+   ✓ мутации > M13: шаг пункта — последний запуск мутации 1ms
+   ✓ capture_evidence и verify_task > V1: capture не запускался — «не выполнен», ошибка 1ms
+   ✓ capture_evidence и verify_task > V2: capture упал — не засчитывается 2ms
+   ✓ capture_evidence и verify_task > V3: verify_task не запускался 1ms
+   ✓ capture_evidence и verify_task > V4: verify_task без TASK DONE — «не выполнен» с номером шага 1ms
+   ✓ capture_evidence и verify_task > V5: решает последний запуск: сначала NOT DONE, затем DONE — «выполнено» 2ms
+   ✓ capture_evidence и verify_task > V6: сначала DONE, затем NOT DONE — «не выполнен» 2ms
+   ✓ capture_evidence и verify_task > V7: запуск verify_task напрямую (не через evidence) с TASK DONE засчитывается 2ms
+   ✓ capture_evidence и verify_task > V8: «TASK DONE» в итоговом отчёте агента (не в выводе команд) не засчитывается 1ms
+   × замеры интерфейса > U1: CSS менялся, замеров нет — «не выполнено», предупреждение 2ms
+     → expected { errors: 1, warnings: 1 } to deeply equal { errors: +0, warnings: 1 }
+   ✓ замеры интерфейса > U2: замеры только в тёмной теме — «не выполнено», названа найденная тема 1ms
+   ✓ замеры интерфейса > U3: замеры только в светлой теме 1ms
+   ✓ замеры интерфейса > U4: тема не названа в выводе — подробность «не определена» 1ms
+   ✓ замеры интерфейса > U5: темы в разных командах — вместе засчитываются 1ms
+   ✓ замеры интерфейса > U6: нужны оба ключа: только scrollHeight без clientHeight не замер 2ms
+   ✓ замеры интерфейса > U7: .tsx в src/ (не тест) тоже вёрстка; .test.tsx — нет 2ms
+   ✓ замеры интерфейса > U8: файл .ts (не вёрстка) замеров не требует 1ms
+   ✓ замеры интерфейса > U9: слова dark и light внутри других слов (darkness, lighthouse) темой не считаются 1ms
+   ✓ замеры интерфейса > U10: замер в чужой записи (шаг при «не выполнено» — первая команда с замером) 2ms
+   × разделы отчёта > T1: оба раздела отсутствуют — «не выполнено», предупреждение, оба названы 2ms
+     → expected { errors: 1, warnings: 1 } to deeply equal { errors: +0, warnings: 1 }
+   ✓ разделы отчёта > T2: нет только «Не проверялось» 2ms
+   ✓ разделы отчёта > T3: нет только «Вне репозитория» 1ms
+   ✓ разделы отчёта > T4: регистр и пробелы в названиях не важны 1ms
+   ✓ разделы отчёта > T5: итогового отчёта нет — «не применимо» 1ms
+   × итог и отчёты > X1: счётчики складываются из нескольких нарушений процесса: ошибки и предупреждения вместе 1ms
+     → expected { errors: 3, warnings: 3 } to deeply equal { errors: 1, warnings: 3 }
+   ✓ итог и отчёты > X2: «не применимо» в счётчики не входит 0ms
+   ✓ итог и отчёты > X3: Markdown: раздел «Процесс» стоит после «Обязательных действий» и перед «Проблемами выполнения» 2ms
+   ✓ итог и отчёты > X4: Markdown: заголовок со счётчиком и три вида строк 3ms
+   ✓ итог и отчёты > X5: Markdown: предупреждение подписано «предупреждение», шаг в скобках у выполненных 2ms
+   ✓ итог и отчёты > X5b: Markdown: у невыполненного пункта с известным шагом номер шага указан 4ms
+   ✓ итог и отчёты > X6: JSON: ключ process сразу после required, значения как в пакете 2ms
+   ✓ итог и отчёты > X7: порядок шагов во входных данных не важен 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/processChecks.test.ts > включение проверки > O1: по умолчанию выключена: process = null, счётчики и вердикт как раньше
+AssertionError: expected 0 to be greater than 0
+ ❯ src/analysis/processChecks.test.ts:103:30
+    101|     expect(off.process).toBeNull();
+    102|     const on = audit(steps);
+    103|     expect(on.counts.errors).toBeGreaterThan(off.counts.errors);
+       |                              ^
+    104|   });
+    105|   it('O2: выключенная проверка не попадает в отчёты: нет раздела «Проц…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > сверка хешей > H1: хеш не выводился — «не выполнено», ошибка, названо начало хеша
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/processChecks.test.ts:163:29
+    161|     const p = audit(session({ hash: false }));
+    162|     expect(proc(p, 'hash_check')).toMatchObject({ status: 'missing', s…
+    163|     expect(p.counts.errors).toBe(1);
+       |                             ^
+    164|     expect(p.verdict).toBe('violations');
+    165|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > гейты через evidence > Q1: каждый гейт по отдельности пропущен → именно он «не выполнен», ошибка
+AssertionError: gate_typecheck: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/processChecks.test.ts:275:35
+    273|       expect(Object.entries(statuses(p)).filter(([, v]) => v === 'miss…
+    274|       // в образцовом отчёте названо «1177 passed»: без полного прогон…
+    275|       expect(p.counts.errors, id).toBe(id === 'gate_tests' ? 2 : 1);
+       |                                   ^
+    276|     }
+    277|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M1: три мутации — «не выполнено», предупреждение, с числом
+AssertionError: expected { errors: 1, warnings: 1 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+-   "errors": 0,
++   "errors": 1,
+    "warnings": 1,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:400:22
+    398|     const p = audit(session({ muts: m(3) }));
+    399|     expect(proc(p, 'mutations')).toMatchObject({ status: 'missing', se…
+    400|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    401|     expect(p.verdict).toBe('warnings');
+    402|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > мутации > M2: ноль мутаций при изменённом коде — ошибка
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/processChecks.test.ts:406:29
+    404|     const p = audit(session({ muts: [] }));
+    405|     expect(proc(p, 'mutations')).toMatchObject({ status: 'missing', se…
+    406|     expect(p.counts.errors).toBe(1);
+       |                             ^
+    407|   });
+    408|   it('M3: ровно четыре — достаточно; пять тоже', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > замеры интерфейса > U1: CSS менялся, замеров нет — «не выполнено», предупреждение
+AssertionError: expected { errors: 1, warnings: 1 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+-   "errors": 0,
++   "errors": 1,
+    "warnings": 1,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:513:22
+    511|     const p = audit(session({ ui: null }));
+    512|     expect(proc(p, 'ui_measure')).toMatchObject({ status: 'missing', s…
+    513|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    514|   });
+    515|   it('U2: замеры только в тёмной теме — «не выполнено», названа найден…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > разделы отчёта > T1: оба раздела отсутствуют — «не выполнено», предупреждение, оба названы
+AssertionError: expected { errors: 1, warnings: 1 } to deeply equal { errors: +0, warnings: 1 }
+
+- Expected
++ Received
+
+  {
+-   "errors": 0,
++   "errors": 1,
+    "warnings": 1,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:555:22
+    553|     const p = audit(session({ final: 'Готово, всё хорошо.' }));
+    554|     expect(proc(p, 'report_sections')).toMatchObject({ status: 'missin…
+    555|     expect(p.counts).toEqual({ errors: 0, warnings: 1 });
+       |                      ^
+    556|   });
+    557|   it('T2: нет только «Не проверялось»', () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+ FAIL  src/analysis/processChecks.test.ts > итог и отчёты > X1: счётчики складываются из нескольких нарушений процесса: ошибки и предупреждения вместе
+AssertionError: expected { errors: 3, warnings: 3 } to deeply equal { errors: 1, warnings: 3 }
+
+- Expected
++ Received
+
+  {
+-   "errors": 1,
++   "errors": 3,
+    "warnings": 3,
+  }
+
+ ❯ src/analysis/processChecks.test.ts:574:22
+    572|   it('X1: счётчики складываются из нескольких нарушений процесса: ошиб…
+    573|     const p = audit(session({ hash: false, muts: ['src/App.css'], ui: …
+    574|     expect(p.counts).toEqual({ errors: 1, warnings: 3 });
+       |                      ^
+    575|     expect(p.verdict).toBe('violations');
+    576|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 87 passed (95)
+   Start at  20:47:00
+   Duration  1.00s (transform 268ms, setup 0ms, collect 360ms, tests 163ms, environment 0ms, prepare 190ms)
+

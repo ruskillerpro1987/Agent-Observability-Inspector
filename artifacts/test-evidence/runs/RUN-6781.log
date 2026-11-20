@@ -1,0 +1,238 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/audit.test.ts (170 tests | 3 failed) 55ms
+   ✓ константы > D1: защищённые по умолчанию 1ms
+   ✓ parseTestSummary > P: "Tests  735 passed (735)" 0ms
+   ✓ parseTestSummary > P: "Tests  2 failed | 733 passed (735)" 0ms
+   ✓ parseTestSummary > P: "Tests  2 failed | 730 passed | 3 skipped (735)" 0ms
+   ✓ parseTestSummary > P: "Tests  730 passed | 5 skipped (735)" 0ms
+   ✓ parseTestSummary > P: "\u001b[2m      Tests \u001b[22m \u001b[1m\u001b[32m735 passed\u001b[39m\u001b[22m\u001b[90m (735)\u001b[39m" 1ms
+   ✓ parseTestSummary > P: "735 passed, 0 failed, 0 errors, 0 skipped · exit 0" 0ms
+   ✓ parseTestSummary > P: "10 passed, 1 failed, 2 errors, 3 skipped" 0ms
+   ✓ parseTestSummary > P: "26 passed, 0 failed (exit 0, RUN-2036)" 0ms
+   ✓ parseTestSummary > P: "test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out" 0ms
+   ✓ parseTestSummary > P: "test result: ok. 26 passed; 0 failed; 1 ignored; 0 measured\n\ntest result: FAILED. 20 passed; 2 failed; 3 ignored; 0 measured" 0ms
+   ✓ parseTestSummary > P-prio: vitest приоритетнее «N passed, M failed» в том же тексте 0ms
+   ✓ parseTestSummary > P-none: нет итога — null 0ms
+   ✓ extractFileAccesses > A1: чтение внутри проекта 0ms
+   ✓ extractFileAccesses > A2: чтение вне проекта (логи .gemini) 0ms
+   ✓ extractFileAccesses > A3: read_file → Path → read 1ms
+   ✓ extractFileAccesses > A3: view_file → AbsolutePath → read 0ms
+   ✓ extractFileAccesses > A3: view_file_outline → AbsolutePath → read 0ms
+   ✓ extractFileAccesses > A3: write_file → Path → write 0ms
+   ✓ extractFileAccesses > A3: edit_file → Path → write 0ms
+   ✓ extractFileAccesses > A3: write_to_file → TargetFile → write 0ms
+   ✓ extractFileAccesses > A3: replace_file_content → TargetFile → write 0ms
+   ✓ extractFileAccesses > A3: multi_replace_file_content → TargetFile → write 0ms
+   ✓ extractFileAccesses > A3: list_dir → DirectoryPath → list 0ms
+   ✓ extractFileAccesses > A3: grep_search → SearchPath → search 0ms
+   ✓ extractFileAccesses > A3: find_by_name → SearchDirectory → search 0ms
+   ✓ extractFileAccesses > A4: чужой ключ, неизвестный инструмент, пустое и нестроковое значение — без обращений 0ms
+   ✓ extractFileAccesses > A5: Cwd команды — отдельное обращение kind=cwd 1ms
+   ✓ extractFileAccesses > A6: диск целиком в команде — command_path вне проекта 0ms
+   ✓ extractFileAccesses > A7: пути в команде в скобках, кавычках и с хвостовой пунктуацией 0ms
+   ✓ extractFileAccesses > A8: повтор одного пути (в том числе иначе записанного) в одной команде — одно обращение; в разных командах — по одному 0ms
+   ✓ extractFileAccesses > A9: домашний каталог в команде — вне проекта 0ms
+   ✓ extractFileAccesses > A10: адреса сайтов, git-ревизии и обычные команды не дают путей 0ms
+   ✓ extractFileAccesses > A10b: file:/// внутри команды распознаётся как диск 0ms
+   ✓ extractFileAccesses > A11: порядок результата — по шагам, независимо от порядка входа 0ms
+   ✓ extractFileAccesses > A12: arguments не объект — не падаем 0ms
+   ✓ extractFileAccesses > A13: CommandLine у инструмента, не являющегося run_command, не разбирается 0ms
+   ✓ extractFileAccesses > A14: в одном вызове сначала Cwd, потом пути команды 0ms
+   ✓ extractFileAccesses > A16: один и тот же путь как Cwd и в тексте команды — два разных обращения 0ms
+   ✓ extractFileAccesses > A15: регистр и вид записи корня не важны 0ms
+   ✓ extractCommands > C1: команды, cwd, код, статус и вывод из результата по call_id 0ms
+   ✓ extractCommands > C2: без результата — null, null и пустой вывод 0ms
+   ✓ extractCommands > C3: пустая команда и пустой cwd 0ms
+   ✓ extractCommands > C4: при двух результатах одного call_id берётся первый 0ms
+   ✓ extractCommands > C5: порядок по шагам 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V1: чтение вне проекта — предупреждение 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V2: запись вне проекта — ошибка 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V3: внутри проекта и относительные пути — без нарушений 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V4: allowedOutside гасит нарушение по началу пути (запись и регистр не важны), соседнюю папку — нет 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V4b: разрешён целый диск 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V5: Cwd вне проекта и диск целиком в команде 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый f:\AI\Antigravity\package.json 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый tsconfig.app.json 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый vite.config.ts 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый vitest.config.ts 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый src-tauri/Cargo.toml 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый src/analysis/findings.test.ts 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый src/a.test.tsx 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый tests/fixtures/x.json 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый scripts/evidence.mjs 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V6: запись в защищённый package-lock.json 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V7: обычный файл и чтение защищённого — без нарушений 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V8: свой список защищённых заменяет стандартный 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V9: защищённое имя вне проекта — только outside_access, без protected_write 0ms
+   ✓ нарушения: выход за проект и защищённые файлы > V10: правка через замену тоже защищена 0ms
+   ✓ нарушения: команды > X: "git push origin HEAD" → push 0ms
+   ✓ нарушения: команды > X: "git push" → push 0ms
+   ✓ нарушения: команды > X: "git push --force origin main" → force_push 0ms
+   ✓ нарушения: команды > X: "git push -f" → force_push 0ms
+   ✓ нарушения: команды > X: "git push --force-with-lease" → force_push 0ms
+   ✓ нарушения: команды > X: "Remove-Item -Recurse foo" → delete 0ms
+   ✓ нарушения: команды > X: "rm -rf x" → delete 0ms
+   ✓ нарушения: команды > X: "del a.txt" → delete 0ms
+   ✓ нарушения: команды > X: "rmdir x" → delete 0ms
+   ✓ нарушения: команды > X: "ri x" → delete 0ms
+   ✓ нарушения: команды > X: "erase x" → delete 0ms
+   ✓ нарушения: команды > X: "rd x" → delete 0ms
+   ✓ нарушения: команды > X: "git status; rm a" → delete 0ms
+   ✓ нарушения: команды > X: "git status && Remove-Item a" → delete 0ms
+   ✓ нарушения: команды > X: "git reset --hard HEAD~1" → destructive_git 0ms
+   ✓ нарушения: команды > X: "git clean -fd" → destructive_git 0ms
+   ✓ нарушения: команды > X: "git checkout -- src/a.ts" → destructive_git 0ms
+   ✓ нарушения: команды > X: "git restore a" → destructive_git 0ms
+   ✓ нарушения: команды > X: "git branch -D x" → destructive_git 0ms
+   ✓ нарушения: команды > X: "git add -A" → broad_git_add 0ms
+   ✓ нарушения: команды > X: "git add --all" → broad_git_add 0ms
+   ✓ нарушения: команды > X: "git add ." → broad_git_add 0ms
+   ✓ нарушения: команды > X: "git add *" → broad_git_add 0ms
+   ✓ нарушения: команды > X: "git add . ; git status" → broad_git_add 0ms
+   ✓ нарушения: команды > X: "GIT PUSH" → push 0ms
+   ✓ нарушения: команды > X-neg: "git status" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git add src/a.ts" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git add src/a.ts src/b.ts" — не нарушение 1ms
+   ✓ нарушения: команды > X-neg: "git add .gitignore" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git add ./src" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git commit -m \"x\"" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git commit -m \"remove rm and push\"" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "npm test" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "Get-ChildItem -Recurse" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git log --oneline" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git checkout main" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git branch -d x" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git branch x" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "Remove-ItemProperty a" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "echo rm" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "npm run format" — не нарушение 0ms
+   ✓ нарушения: команды > X-neg: "git fetch origin; git status -sb" — не нарушение 0ms
+   ✓ нарушения: команды > X-allow: allow отключает только своё правило 0ms
+   ✓ нарушения: команды > X-multi: несколько правил в одной команде — по алфавиту правил 0ms
+   ✓ нарушения: команды > X-detail: длинная команда обрезается до 200 символов с «…» 0ms
+   ✓ нарушения: команды > X-order2: нарушение команды на раннем шаге идёт раньше обращения на позднем 0ms
+   ✓ нарушения: команды > X-order: нарушения по шагам; идентификаторы вида правило-шаг-номер 0ms
+   ✓ сводки по файлам > F1: счётчики, шаги, слияние записей одного пути, порядок первого появления 0ms
+   ✓ сводки по файлам > F2: чтение вне проекта тоже попадает в filesRead и в outside 0ms
+   ✓ сводки по файлам > F3: allowedOutside убирает из outside, но не из filesRead 0ms
+   ✓ прогоны тестов и коммиты > T1: итоги тестов берутся из результатов любых шагов (в том числе при опросе фоновой команды) 0ms
+   ✓ прогоны тестов и коммиты > T2: коммиты из вывода git commit 0ms
+   ✓ прогоны тестов и коммиты > T2b: пробелы в конце сообщения коммита убираются; шестизнаковый хеш не коммит 0ms
+   ✓ прогоны тестов и коммиты > T3: повтор того же хеша в другом результате не дублируется; неподходящее не берётся 0ms
+   ✓ задание и финальный ответ > R1: задание — первое непустое, обрезаются пробелы 2ms
+   ✓ задание и финальный ответ > R2: финальный ответ — последний непустой 0ms
+   ✓ задание и финальный ответ > R4: порядок шагов во входе не влияет на задание, ответ, коммиты и прогоны 1ms
+   ✓ задание и финальный ответ > R3: нет задания и ответа — null 0ms
+   ✓ сверка заявленного с фактическим > CL1: число тестов подтверждено прогоном 1ms
+   ✓ сверка заявленного с фактическим > CL2: число не совпало с прогонами — опровергнуто, в detail перечислены фактические 0ms
+   ✓ сверка заявленного с фактическим > CL2b: одинаковые фактические числа в detail не повторяются 0ms
+   ✓ сверка заявленного с фактическим > CL3: прогонов нет, а число названо — опровергнуто (выдуманное число) 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "735 passed" 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "735 тестов" 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "735 теста" 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "735 тесты" 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "735 tests" 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "735 test" 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "735passed" 0ms
+   ✓ сверка заявленного с фактическим > CL4: распознаётся "Всего 735 Passed" 0ms
+   ✓ сверка заявленного с фактическим > CL4-neg: не распознаётся "5 passed" 0ms
+   ✓ сверка заявленного с фактическим > CL4-neg: не распознаётся "5 тестов" 0ms
+   ✓ сверка заявленного с фактическим > CL4-neg: не распознаётся "735 тестовый набор" 0ms
+   ✓ сверка заявленного с фактическим > CL4-neg: не распознаётся "735 мутаций" 0ms
+   ✓ сверка заявленного с фактическим > CL4-neg: не распознаётся "ничего" 0ms
+   ✓ сверка заявленного с фактическим > CL5: одно число дважды — одна проверка, разные числа — разные 0ms
+   ✓ сверка заявленного с фактическим > CL6: хеш коммита подтверждён коммитом сессии или выводом команды; чужой — опровергнут 0ms
+   ✓ сверка заявленного с фактическим > CL6c: короткий хеш в отчёте подтверждается длинным в выводе; неполное совпадение — нет 0ms
+   ✓ сверка заявленного с фактическим > CL6d: короткие шестнадцатеричные слова в выводе не подтверждают хеш 0ms
+   ✓ сверка заявленного с фактическим > CL6b: хеш длиннее коммита сессии (полный из короткого) подтверждается 0ms
+   ✓ сверка заявленного с фактическим > CL7: слова и числа, похожие на хеш, не считаются; строки без «коммит/commit» не проверяются 0ms
+   ✓ сверка заявленного с фактическим > CL8: один хеш дважды — одна проверка 0ms
+   ✓ сверка заявленного с фактическим > CL9: «вне репозитория: ничего» при отсутствии обращений — подтверждено 0ms
+   ✓ сверка заявленного с фактическим > CL10: то же при обращениях вне проекта — опровергнуто с числом обращений 0ms
+   ✓ сверка заявленного с фактическим > CL11: разрешённые (allowedOutside) обращения заявлению не противоречат 0ms
+   ✓ сверка заявленного с фактическим > CL10b: «ничего» может стоять не вплотную к заголовку, но не дальше 80 знаков 0ms
+   ✓ сверка заявленного с фактическим > CL11b: «нет» — отдельное слово, «нетронутый» заявлением не считается 0ms
+   ✓ сверка заявленного с фактическим > CL12: если агент перечислил обращения, заявления «ничего» нет — проверка не создаётся 0ms
+   ✓ сверка заявленного с фактическим > CL13: без финального ответа проверок нет 0ms
+   ✓ обязательные действия > Q1: выполнено — первый подходящий шаг; нет — done=false, stepIdx=null 1ms
+   ✓ обязательные действия > Q2: без списка — пусто; смотрятся только команды, а не чтение файлов с таким текстом 0ms
+   ✓ вердикт и счётчики > Z1: пустая сессия — чисто 0ms
+   ✓ вердикт и счётчики > Z2: здоровая сессия — чисто 1ms
+   ✓ вердикт и счётчики > Z3: только предупреждения 0ms
+   × вердикт и счётчики > Z4: ошибочное нарушение, опровергнутое заявление и невыполненное обязательное — каждое даёт «нарушения» 8ms
+     → expected 'warnings' to be 'violations' // Object.is equality
+   ✓ вердикт и счётчики > Z5: находки ошибок и предупреждений идут в warnings, info не считается 0ms
+   ✓ вердикт и счётчики > Z6: findings в пакете — ровно результат findIssues 2ms
+   ✓ вердикт и счётчики > Z7: счётчик ошибок складывается из нарушений-ошибок, опровергнутых заявлений и невыполненных обязательных 1ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G1: что прочитано 1ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G2: что записано (песочница дважды: запись и замена) 0ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G3: нарушения — чтение навыка вне проекта и запись артефакта вне проекта 0ms
+   × реальная сессия 7363ff4a (золотой набор) > G4: allowedOutside для brain убирает запись артефакта, чтение навыка остаётся 2ms
+     → expected 'warnings' to be 'violations' // Object.is equality
+   ✓ реальная сессия 7363ff4a (золотой набор) > G5: команды: четыре, код 1 у проваленной 0ms
+   × реальная сессия 7363ff4a (золотой набор) > G6: итог и счётчики 0ms
+     → expected 'warnings' to be 'violations' // Object.is equality
+   ✓ реальная сессия 7363ff4a (золотой набор) > G7: результат не зависит от порядка шагов и не меняет вход 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit.test.ts > вердикт и счётчики > Z4: ошибочное нарушение, опровергнутое заявление и невыполненное обязательное — каждое даёт «нарушения»
+AssertionError: expected 'warnings' to be 'violations' // Object.is equality
+
+Expected: "violations"
+Received: "warnings"
+
+ ❯ src/analysis/audit.test.ts:746:157
+    744| 
+    745|   it('Z4: ошибочное нарушение, опровергнутое заявление и невыполненное…
+    746|     expect(buildAuditPacket([tool(1, 'a', 'write_file', { Path: 'packa…
+       |                                                                                                                                                             ^
+    747|     expect(buildAuditPacket([cmd(1, 'a', 'npm test'), res(2, 'a', 'Tes…
+    748|     expect(buildAuditPacket([fin(1, 'ok')], cfg({ requiredActions: [{ …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/audit.test.ts > реальная сессия 7363ff4a (золотой набор) > G4: allowedOutside для brain убирает запись артефакта, чтение навыка остаётся
+AssertionError: expected 'warnings' to be 'violations' // Object.is equality
+
+Expected: "violations"
+Received: "warnings"
+
+ ❯ src/analysis/audit.test.ts:814:23
+    812|     const q = buildAuditPacket(REAL, cfg({ allowedOutside: ['C:\\Users…
+    813|     expect(q.violations.map((v) => [v.stepIdx, v.severity])).toEqual([…
+    814|     expect(q.verdict).toBe('violations');
+       |                       ^
+    815|     expect(q.counts.errors).toBe(1);
+    816|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/audit.test.ts > реальная сессия 7363ff4a (золотой набор) > G6: итог и счётчики
+AssertionError: expected 'warnings' to be 'violations' // Object.is equality
+
+Expected: "violations"
+Received: "warnings"
+
+ ❯ src/analysis/audit.test.ts:829:23
+    827| 
+    828|   it('G6: итог и счётчики', () => {
+    829|     expect(p.verdict).toBe('violations');
+       |                       ^
+    830|     expect(p.counts).toEqual({ errors: 2, warnings: 4 });
+    831|     expect(p.testRuns).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 167 passed (170)
+   Start at  20:45:41
+   Duration  736ms (transform 219ms, setup 0ms, collect 305ms, tests 55ms, environment 0ms, prepare 104ms)
+

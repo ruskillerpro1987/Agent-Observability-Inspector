@@ -1,0 +1,4 @@
+74fcf90 [orchestrator] chore(step-9.38): add task spec and CONTRACT-STUB (2 файлов)
+0064c9a [tester      ] test(step-9.38): add process938 tests, real fixture, and step 9.37 extra test (3 файлов)
+! HEAD: осталась заготовка CONTRACT-STUB: src/analysis/processChecks.ts:41:// CONTRACT-STUB (шаг 9.38): заготовка orchestrator, реализация — builder.
+ROLES VIOLATED (1)

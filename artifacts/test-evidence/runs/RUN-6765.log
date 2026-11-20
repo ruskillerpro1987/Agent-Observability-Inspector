@@ -1,0 +1,65 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process938.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process938.test.ts (22 tests | 1 failed) 120ms
+   ✓ шаг 9.38: реальные данные (п.4.1–4.3) > 1. 9 реальных случаев: статусы семи пунктов без правил = before, с правилами = after, mutations.detail = after_mutations_detail 61ms
+   ✓ шаг 9.38: реальные данные (п.4.1–4.3) > 2. before ≠ after ровно у 8 указанных сессий в этом порядке; у контрольной 520209cb равны 27ms
+   ✓ шаг 9.38: реальные данные (п.4.1–4.3) > 3. RULES из фикстуры: mutationPaths, 6 mutationExclude, маски гейтов и их длины 1ms
+   ✓ шаг 9.38: parseProcessRules (п.4.4–4.6) > 4. невалидный JSON, не объект, нет verify или mutation_paths не массив строк → null 0ms
+   ✓ шаг 9.38: parseProcessRules (п.4.4–4.6) > 5. пустой verify.mutation_paths и невалидный mutation_exclude 0ms
+   ✓ шаг 9.38: parseProcessRules (п.4.4–4.6) > 6. приоритет required_commands перед suites, отбор записей и валидация applies_to 0ms
+   ✓ шаг 9.38: projectGlobMatch (п.4.7) > 7. таблица совпадений масок без учёта регистра и с нормализацией слэшей 1ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 8. без правил (processRules не передан и null) результат одинаков; запись src-tauri/src/a.rs → gate_typecheck missing 0ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 9. с RULES и записью только src-tauri/src/a.rs: TS-гейты na NA_RULES stepIdx null, cargo-гейты missing 1ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 10. с RULES и записью src-tauri/Cargo.toml: cargo test missing, fmt na NA_RULES; с запуском на шаге 5 — done stepIdx 5 1ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 11. с RULES и записью package.json: typecheck/build/tests missing; без правил typecheck na «Код не менялся» 1ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 12. правила с пустым gates и записью src/a.ts → все шесть гейтов na NA_RULES 0ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 13. правила с gate_typecheck: null и gate_cargo_test: null сохраняют прежнюю применимость и пояснения 0ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 14. с RULES: фильтрация файлов мутаций по mutationPaths / mutationExclude и отличие от «Файлы с логикой не менялись» 1ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 15. с RULES: освобождение Mutation-Exempt в успешном git commit и нормализация вариантов пути 2ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 16. трейлер Mutation-Exempt не засчитывается при неверной команде/коде выхода и игнорируется для незаписанного файла 1ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 17. с RULES: запись только src/App.css и коммит с трейлером → na с NA_RULES и Mutation-Exempt 0ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 18. порядок пояснения мутаций: выжившие до Mutation-Exempt 1ms
+   ✓ шаг 9.38: checkProcess с processRules (п.4.8–4.19) > 19. с RULES: processAvailable: false и роль tester действуют поверх правил 3ms
+   × шаг 9.38: CLI чтение scripts/evidence.config.json (п.4.20–4.21) > 20. CLI читает f:/W/scripts/evidence.config.json при наличии evidence.mjs и при --root f:/W// 14ms
+     → expected { id: 'gate_typecheck', …(5) } to match object { status: 'na', …(1) }
+(4 matching properties omitted from actual)
+   ✓ шаг 9.38: CLI чтение scripts/evidence.config.json (п.4.20–4.21) > 21. CLI не читает файл правил без evidence.mjs и с --no-process; без файла правил или при «не json» gate_typecheck missing 2ms
+   ✓ шаг 9.38: документация VERIFIER_GUIDE.md (п.4.22) > 22. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process938.test.ts > шаг 9.38: CLI чтение scripts/evidence.config.json (п.4.20–4.21) > 20. CLI читает f:/W/scripts/evidence.config.json при наличии evidence.mjs и при --root f:/W//
+AssertionError: expected { id: 'gate_typecheck', …(5) } to match object { status: 'na', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "Не требуется по scripts/evidence.config.json",
+-   "status": "na",
++   "detail": "Нет успешного запуска через scripts/evidence.mjs",
++   "status": "missing",
+  }
+
+ ❯ src/analysis/process938.test.ts:842:62
+    840|     const normal = runCli(['s.db', '--root', 'f:/W', '--format', 'json…
+    841|     expect(normal.readPaths).toContain(RULES_PATH);
+    842|     expect(getCheck(normal.json.process!, 'gate_typecheck')).toMatchOb…
+       |                                                              ^
+    843|       status: 'na',
+    844|       detail: NA_RULES,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  20:44:51
+   Duration  793ms (transform 231ms, setup 0ms, collect 315ms, tests 120ms, environment 0ms, prepare 117ms)
+
