@@ -1,0 +1,5 @@
+74fcf90 [orchestrator] chore(step-9.38): add task spec and CONTRACT-STUB (2 файлов)
+0064c9a [tester      ] test(step-9.38): add process938 tests, real fixture, and step 9.37 extra test (3 файлов)
+55270b8 [builder     ] feat(step-9.38): check process gates and mutations by evidence.config.json rules (4 файлов)
+ae74a7f [builder     ] docs: test evidence & state for 55270b8 (93 файлов)
+ROLES OK (4 коммитов)

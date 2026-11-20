@@ -2540,3 +2540,46 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-6797 — step-9.38 check_roles
+- Время: 2026-11-20T19:51:09.657Z · длительность 0.4s
+- HEAD: `ae74a7f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 4fceb9d`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6797.log` (sha256 b6642e90e2e2ff0c)
+
+```text
+74fcf90 [orchestrator] chore(step-9.38): add task spec and CONTRACT-STUB (2 файлов)
+0064c9a [tester      ] test(step-9.38): add process938 tests, real fixture, and step 9.37 extra test (3 файлов)
+55270b8 [builder     ] feat(step-9.38): check process gates and mutations by evidence.config.json rules (4 файлов)
+ae74a7f [builder     ] docs: test evidence & state for 55270b8 (93 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-6798 — step-9.38 verify_task
+- Время: 2026-11-20T19:51:10.253Z · длительность 0.6s
+- HEAD: `ae74a7f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4fceb9d`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6798.log` (sha256 8ea3858e90881f3f)
+
+```text
+Задача 4fceb9d..ae74a7f · последний коммит с кодом 55270b8
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6710 на 0064c9a: exit 1, 3405 passed, 18 failed
+✔ Зелёный гейт [UNIT]: RUN-6727 на 55270b8: 3423 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6722 на 55270b8: exit 0
+✔ Обязательная команда «npm run build»: RUN-6723 на 55270b8: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6795 на 55270b8: 3423 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-011, MUT-015, MUT-016, MUT-017 (4/4 разных KILLED на текущей версии, на 55270b8: MUT-011, MUT-015, MUT-016, MUT-017)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-006, MUT-007, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 55270b8: MUT-006, MUT-007, MUT-009, MUT-010)
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 55270b8: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на 55270b8 или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 90
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
