@@ -1,0 +1,63 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process936.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process936.test.ts (18 tests | 1 failed) 49ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 1. в фикстуре 3 случая, вердикты и пустые without_process.process_missing 2ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 00f9c38e: без поля и с processAvailable: true совпадает с with_process 13ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 4d8d58ba: без поля и с processAvailable: true совпадает с with_process 1ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 103753eb: без поля и с processAvailable: true совпадает с with_process 1ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 00f9c38e: с processAvailable: false совпадает с without_process и отключает только process 2ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 4d8d58ba: с processAvailable: false совпадает с without_process и отключает только process 1ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 103753eb: с processAvailable: false совпадает с without_process и отключает только process 1ms
+   ✓ шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 4. S(ЗАДАНИЕ): статусы без поля, processAvailable: false и processAvailable: true 6ms
+   ✓ шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 5. роль tester: processAvailable: false перекрывает 9.35, без поля 9.35 не сломан 2ms
+   ✓ шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 6. checkProcess напрямую с processAvailable: false → 12 пунктов na 0ms
+   ✓ шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 7. без processChecks поле processAvailable: false ничего не меняет 1ms
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 8. --root f:/W с evidence.mjs в ruleReader → есть missing как без ruleReader, exitCode 2 3ms
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 9. --root f:/W с ruleReader, readText везде null → 12 na, exitCode 0 1ms
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 10. --root f:/W/ и --root f:\W\ → путь чтения без дублирования слэша 1ms
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 11. без ruleReader (null) → process как в п.8 (есть missing) 1ms
+   × шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 12. --no-auto-rules с ruleReader без evidence.mjs → все 12 na 9ms
+     → hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 13. --no-process → в JSON нет ключа process и scripts/evidence.mjs не читается 1ms
+   ✓ шаг 9.36: документация (п.4.14) > 14. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 12. --no-auto-rules с ruleReader без evidence.mjs → все 12 na
+AssertionError: hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "В проекте нет scripts/evidence.mjs",
+-   "status": "na",
++   "detail": "Нет сверки до первой записи в проект: aaaaaaaa",
++   "status": "missing",
+    "stepIdx": null,
+  }
+
+ ❯ expectAllNaNoEvidence src/analysis/process936.test.ts:79:27
+     77|   expect(checks).toHaveLength(12);
+     78|   for (const item of checks ?? []) {
+     79|     expect(item, item.id).toMatchObject({
+       |                           ^
+     80|       status: 'na',
+     81|       stepIdx: null,
+ ❯ src/analysis/process936.test.ts:430:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  16:51:42
+   Duration  586ms (transform 179ms, setup 0ms, collect 241ms, tests 49ms, environment 0ms, prepare 95ms)
+

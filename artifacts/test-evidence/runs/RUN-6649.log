@@ -1,0 +1,151 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process936.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process936.test.ts (18 tests | 7 failed) 47ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 1. в фикстуре 3 случая, вердикты и пустые without_process.process_missing 2ms
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 00f9c38e: без поля и с processAvailable: true совпадает с with_process 16ms
+     → expected 'warnings' to be 'violations' // Object.is equality
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 4d8d58ba: без поля и с processAvailable: true совпадает с with_process 2ms
+     → expected 'clean' to be 'violations' // Object.is equality
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 103753eb: без поля и с processAvailable: true совпадает с with_process 1ms
+     → expected 'clean' to be 'violations' // Object.is equality
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 00f9c38e: с processAvailable: false совпадает с without_process и отключает только process 2ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 4d8d58ba: с processAvailable: false совпадает с without_process и отключает только process 1ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 103753eb: с processAvailable: false совпадает с without_process и отключает только process 1ms
+   × шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 4. S(ЗАДАНИЕ): статусы без поля, processAvailable: false и processAvailable: true 5ms
+     → expected [] to deeply equal [ 'gate_typecheck', 'report_sections' ]
+   × шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 5. роль tester: processAvailable: false перекрывает 9.35, без поля 9.35 не сломан 4ms
+     → expected 'В проекте нет scripts/evidence.mjs' to be 'Роль tester: не требуется' // Object.is equality
+   ✓ шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 6. checkProcess напрямую с processAvailable: false → 12 пунктов na 0ms
+   ✓ шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 7. без processChecks поле processAvailable: false ничего не меняет 1ms
+   × шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 8. --root f:/W с evidence.mjs в ruleReader → есть missing как без ruleReader, exitCode 2 3ms
+     → expected +0 to be 2 // Object.is equality
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 9. --root f:/W с ruleReader, readText везде null → 12 na, exitCode 0 1ms
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 10. --root f:/W/ и --root f:\W\ → путь чтения без дублирования слэша 2ms
+   × шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 11. без ruleReader (null) → process как в п.8 (есть missing) 2ms
+     → expected false to be true // Object.is equality
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 12. --no-auto-rules с ruleReader без evidence.mjs → все 12 na 1ms
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 13. --no-process → в JSON нет ключа process и scripts/evidence.mjs не читается 1ms
+   ✓ шаг 9.36: документация (п.4.14) > 14. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 00f9c38e: без поля и с processAvailable: true совпадает с with_process
+AssertionError: expected 'warnings' to be 'violations' // Object.is equality
+
+Expected: "violations"
+Received: "warnings"
+
+ ❯ src/analysis/process936.test.ts:241:30
+    239|       processChecks: true,
+    240|     });
+    241|     expect(baseline.verdict).toBe(c.with_process.verdict);
+       |                              ^
+    242|     expect(missingProcessIds(baseline.process)).toEqual(c.with_process…
+    243| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 4d8d58ba: без поля и с processAvailable: true совпадает с with_process
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 103753eb: без поля и с processAvailable: true совпадает с with_process
+AssertionError: expected 'clean' to be 'violations' // Object.is equality
+
+Expected: "violations"
+Received: "clean"
+
+ ❯ src/analysis/process936.test.ts:241:30
+    239|       processChecks: true,
+    240|     });
+    241|     expect(baseline.verdict).toBe(c.with_process.verdict);
+       |                              ^
+    242|     expect(missingProcessIds(baseline.process)).toEqual(c.with_process…
+    243| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 4. S(ЗАДАНИЕ): статусы без поля, processAvailable: false и processAvailable: true
+AssertionError: expected [] to deeply equal [ 'gate_typecheck', 'report_sections' ]
+
+- Expected
++ Received
+
+- [
+-   "gate_typecheck",
+-   "report_sections",
+- ]
++ []
+
+ ❯ src/analysis/process936.test.ts:293:83
+    291| 
+    292|     expect(baseline.process?.map((p) => p.id)).toEqual(EXPECTED_IDS);
+    293|     expect(baseline.process?.filter((p) => p.status === 'done').map((p…
+       |                                                                                   ^
+    294|       'gate_typecheck',
+    295|       'report_sections',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 5. роль tester: processAvailable: false перекрывает 9.35, без поля 9.35 не сломан
+AssertionError: expected 'В проекте нет scripts/evidence.mjs' to be 'Роль tester: не требуется' // Object.is equality
+
+Expected: "Роль tester: не требуется"
+Received: "В проекте нет scripts/evidence.mjs"
+
+ ❯ src/analysis/process936.test.ts:347:31
+    345|     });
+    346|     const gateBuild = baseline.process?.find((p) => p.id === 'gate_bui…
+    347|     expect(gateBuild?.detail).toBe('Роль tester: не требуется');
+       |                               ^
+    348|   });
+    349| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 8. --root f:/W с evidence.mjs в ruleReader → есть missing как без ruleReader, exitCode 2
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/analysis/process936.test.ts:386:33
+    384|     const jsonWithReader = JSON.parse(withReader.stdout) as AuditJsonO…
+    385| 
+    386|     expect(withReader.exitCode).toBe(2);
+       |                                 ^
+    387|     expect(jsonWithReader.process?.some((p) => p.status === 'missing')…
+    388|     expect(jsonWithReader.process).toEqual(jsonWithoutReader.process);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 11. без ruleReader (null) → process как в п.8 (есть missing)
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/analysis/process936.test.ts:421:76
+    419|     const jsonWithoutReader = JSON.parse(withoutReader.stdout) as Audi…
+    420| 
+    421|     expect(jsonWithoutReader.process?.some((p) => p.status === 'missin…
+       |                                                                            ^
+    422|     expect(jsonWithoutReader.process).toEqual(jsonWithReader.process);
+    423|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 11 passed (18)
+   Start at  16:52:44
+   Duration  639ms (transform 180ms, setup 0ms, collect 242ms, tests 47ms, environment 0ms, prepare 138ms)
+

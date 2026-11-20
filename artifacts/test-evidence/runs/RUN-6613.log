@@ -1,0 +1,501 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process936.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process936.test.ts (18 tests | 13 failed) 58ms
+   ✓ шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 1. в фикстуре 3 случая, вердикты и пустые without_process.process_missing 2ms
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 00f9c38e: без поля и с processAvailable: true совпадает с with_process 22ms
+     → expected [ { id: 'hash_check', …(5) }, …(11) ] to deeply equal [ { id: 'hash_check', …(5) }, …(11) ]
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 4d8d58ba: без поля и с processAvailable: true совпадает с with_process 3ms
+     → expected [ { id: 'hash_check', …(5) }, …(11) ] to deeply equal [ { id: 'hash_check', …(5) }, …(11) ]
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 103753eb: без поля и с processAvailable: true совпадает с with_process 3ms
+     → expected [ { id: 'hash_check', …(5) }, …(11) ] to deeply equal [ { id: 'hash_check', …(5) }, …(11) ]
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 00f9c38e: с processAvailable: false совпадает с without_process и отключает только process 3ms
+     → expected 'violations' to be 'warnings' // Object.is equality
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 4d8d58ba: с processAvailable: false совпадает с without_process и отключает только process 1ms
+     → expected 'violations' to be 'clean' // Object.is equality
+   × шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 103753eb: с processAvailable: false совпадает с without_process и отключает только process 1ms
+     → expected 'violations' to be 'clean' // Object.is equality
+   × шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 4. S(ЗАДАНИЕ): статусы без поля, processAvailable: false и processAvailable: true 7ms
+     → hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+   × шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 5. роль tester: processAvailable: false перекрывает 9.35, без поля 9.35 не сломан 1ms
+     → hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+   × шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 6. checkProcess напрямую с processAvailable: false → 12 пунктов na 1ms
+     → hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+   ✓ шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 7. без processChecks поле processAvailable: false ничего не меняет 1ms
+   × шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 8. --root f:/W с evidence.mjs в ruleReader → есть missing как без ruleReader, exitCode 2 3ms
+     → expected +0 to be 2 // Object.is equality
+   × шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 9. --root f:/W с ruleReader, readText везде null → 12 na, exitCode 0 1ms
+     → expected 2 to be +0 // Object.is equality
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 10. --root f:/W/ и --root f:\W\ → путь чтения без дублирования слэша 2ms
+   × шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 11. без ruleReader (null) → process как в п.8 (есть missing) 3ms
+     → expected [ { id: 'hash_check', …(5) }, …(11) ] to deeply equal [ { id: 'hash_check', …(5) }, …(11) ]
+   × шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 12. --no-auto-rules с ruleReader без evidence.mjs → все 12 na 1ms
+     → hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+   ✓ шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 13. --no-process → в JSON нет ключа process и scripts/evidence.mjs не читается 1ms
+   ✓ шаг 9.36: документация (п.4.14) > 14. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 00f9c38e: без поля и с processAvailable: true совпадает с with_process
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 4d8d58ba: без поля и с processAvailable: true совпадает с with_process
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 2. 103753eb: без поля и с processAvailable: true совпадает с with_process
+AssertionError: expected [ { id: 'hash_check', …(5) }, …(11) ] to deeply equal [ { id: 'hash_check', …(5) }, …(11) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Текст задания не передан",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "hash_check",
+      "label": "Сверка хешей тестов верификатора до начала работы",
+      "severity": "error",
+      "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Нет успешного запуска через scripts/evidence.mjs",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "gate_typecheck",
+      "label": "Проверка типов через evidence",
+      "severity": "error",
+-     "status": "missing",
++     "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Нет успешного запуска через scripts/evidence.mjs",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "gate_build",
+      "label": "Сборка через evidence",
+      "severity": "error",
+-     "status": "missing",
++     "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Нет успешного запуска через scripts/evidence.mjs",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "gate_tests",
+      "label": "Полный прогон тестов через evidence",
+      "severity": "error",
+-     "status": "missing",
++     "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Rust не менялся",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "gate_cargo_fmt",
+      "label": "cargo fmt --check через evidence",
+      "severity": "error",
+      "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Rust не менялся",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "gate_cargo_clippy",
+      "label": "cargo clippy через evidence",
+      "severity": "error",
+      "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Rust не менялся",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "gate_cargo_test",
+      "label": "cargo test через evidence",
+      "severity": "error",
+      "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "live924/s1/src/calc.mjs: 0 из 4",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "mutations",
+      "label": "Мутационные проверки (не менее 4 на файл)",
+      "severity": "error",
+-     "status": "missing",
++     "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Нет успешного запуска scripts/capture_evidence.mjs",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "capture_evidence",
+      "label": "Захват свидетельств (capture_evidence)",
+      "severity": "error",
+-     "status": "missing",
++     "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "verify_task не запускался",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "verify_task",
+      "label": "Приёмка verify_task (TASK DONE)",
+      "severity": "error",
+-     "status": "missing",
++     "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Вёрстка не менялась",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "ui_measure",
+      "label": "Замеры интерфейса в светлой и тёмной темах",
+      "severity": "warning",
+      "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
++     "detail": "В проекте нет scripts/evidence.mjs",
+      "id": "report_sections",
+      "label": "Разделы «Не проверялось» и «Вне репозитория» в отчёте",
+      "severity": "warning",
+-     "status": "missing",
++     "status": "na",
+      "stepIdx": null,
+    },
+  ]
+
+ ❯ src/analysis/process936.test.ts:249:30
+    247|       processAvailable: true,
+    248|     });
+    249|     expect(withTrue.process).toEqual(baseline.process);
+       |                              ^
+    250|   });
+    251| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 00f9c38e: с processAvailable: false совпадает с without_process и отключает только process
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+
+Expected: "warnings"
+Received: "violations"
+
+ ❯ src/analysis/process936.test.ts:265:30
+    263|     });
+    264| 
+    265|     expect(disabled.verdict).toBe(c.without_process.verdict);
+       |                              ^
+    266|     expect(missingProcessIds(disabled.process)).toEqual(c.without_proc…
+    267|     expect(disabled.process).toHaveLength(12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 4d8d58ba: с processAvailable: false совпадает с without_process и отключает только process
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: реальные данные process936_real.json (п.4.1–4.3) > 3. 103753eb: с processAvailable: false совпадает с without_process и отключает только process
+AssertionError: expected 'violations' to be 'clean' // Object.is equality
+
+Expected: "clean"
+Received: "violations"
+
+ ❯ src/analysis/process936.test.ts:265:30
+    263|     });
+    264| 
+    265|     expect(disabled.verdict).toBe(c.without_process.verdict);
+       |                              ^
+    266|     expect(missingProcessIds(disabled.process)).toEqual(c.without_proc…
+    267|     expect(disabled.process).toHaveLength(12);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 4. S(ЗАДАНИЕ): статусы без поля, processAvailable: false и processAvailable: true
+AssertionError: hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "В проекте нет scripts/evidence.mjs",
+-   "status": "na",
++   "detail": "Нет сверки до первой записи в проект: aaaaaaaa",
++   "status": "missing",
+    "stepIdx": null,
+  }
+
+ ❯ expectAllNaNoEvidence src/analysis/process936.test.ts:79:27
+     77|   expect(checks).toHaveLength(12);
+     78|   for (const item of checks ?? []) {
+     79|     expect(item, item.id).toMatchObject({
+       |                           ^
+     80|       status: 'na',
+     81|       stepIdx: null,
+ ❯ src/analysis/process936.test.ts:320:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 5. роль tester: processAvailable: false перекрывает 9.35, без поля 9.35 не сломан
+AssertionError: hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "В проекте нет scripts/evidence.mjs",
+-   "status": "na",
++   "detail": "Нет сверки до первой записи в проект: aaaaaaaa",
++   "status": "missing",
+    "stepIdx": null,
+  }
+
+ ❯ expectAllNaNoEvidence src/analysis/process936.test.ts:79:27
+     77|   expect(checks).toHaveLength(12);
+     78|   for (const item of checks ?? []) {
+     79|     expect(item, item.id).toMatchObject({
+       |                           ^
+     80|       status: 'na',
+     81|       stepIdx: null,
+ ❯ src/analysis/process936.test.ts:340:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: синтетика checkProcess и buildAuditPacket (п.4.4–4.7) > 6. checkProcess напрямую с processAvailable: false → 12 пунктов na
+AssertionError: hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "В проекте нет scripts/evidence.mjs",
++   "detail": "Текст задания не передан",
+    "status": "na",
+    "stepIdx": null,
+  }
+
+ ❯ expectAllNaNoEvidence src/analysis/process936.test.ts:79:27
+     77|   expect(checks).toHaveLength(12);
+     78|   for (const item of checks ?? []) {
+     79|     expect(item, item.id).toMatchObject({
+       |                           ^
+     80|       status: 'na',
+     81|       stepIdx: null,
+ ❯ src/analysis/process936.test.ts:359:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 8. --root f:/W с evidence.mjs в ruleReader → есть missing как без ruleReader, exitCode 2
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/analysis/process936.test.ts:386:33
+    384|     const jsonWithReader = JSON.parse(withReader.stdout) as AuditJsonO…
+    385| 
+    386|     expect(withReader.exitCode).toBe(2);
+       |                                 ^
+    387|     expect(jsonWithReader.process?.some((p) => p.status === 'missing')…
+    388|     expect(jsonWithReader.process).toEqual(jsonWithoutReader.process);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 9. --root f:/W с ruleReader, readText везде null → 12 na, exitCode 0
+AssertionError: expected 2 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 2
+
+ ❯ src/analysis/process936.test.ts:397:26
+    395|     const json = JSON.parse(res.stdout) as AuditJsonOutput;
+    396| 
+    397|     expect(res.exitCode).toBe(0);
+       |                          ^
+    398|     expectAllNaNoEvidence(json.process);
+    399|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 11. без ruleReader (null) → process как в п.8 (есть missing)
+AssertionError: expected [ { id: 'hash_check', …(5) }, …(11) ] to deeply equal [ { id: 'hash_check', …(5) }, …(11) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Нет сверки до первой записи в проект: aaaaaaaa",
+      "id": "hash_check",
+      "label": "Сверка хешей тестов верификатора до начала работы",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Запущено через evidence, код выхода 0",
+      "id": "gate_typecheck",
+      "label": "Проверка типов через evidence",
+      "severity": "error",
+-     "status": "na",
+-     "stepIdx": null,
++     "status": "done",
++     "stepIdx": 3,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Нет успешного запуска через scripts/evidence.mjs",
+      "id": "gate_build",
+      "label": "Сборка через evidence",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Нет успешного запуска через scripts/evidence.mjs",
+      "id": "gate_tests",
+      "label": "Полный прогон тестов через evidence",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Нет успешного запуска через scripts/evidence.mjs",
+      "id": "gate_cargo_fmt",
+      "label": "cargo fmt --check через evidence",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Нет успешного запуска через scripts/evidence.mjs",
+      "id": "gate_cargo_clippy",
+      "label": "cargo clippy через evidence",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Нет успешного запуска через scripts/evidence.mjs",
+      "id": "gate_cargo_test",
+      "label": "cargo test через evidence",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "src/foo.ts: 0 из 4; src-tauri/src/lib.rs: 0 из 4",
+      "id": "mutations",
+      "label": "Мутационные проверки (не менее 4 на файл)",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Нет успешного запуска scripts/capture_evidence.mjs",
+      "id": "capture_evidence",
+      "label": "Захват свидетельств (capture_evidence)",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "verify_task не запускался",
+      "id": "verify_task",
+      "label": "Приёмка verify_task (TASK DONE)",
+      "severity": "error",
+-     "status": "na",
++     "status": "missing",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Вёрстка не менялась",
+      "id": "ui_measure",
+      "label": "Замеры интерфейса в светлой и тёмной темах",
+      "severity": "warning",
+      "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "В проекте нет scripts/evidence.mjs",
++     "detail": "Оба раздела на месте",
+      "id": "report_sections",
+      "label": "Разделы «Не проверялось» и «Вне репозитория» в отчёте",
+      "severity": "warning",
+-     "status": "na",
++     "status": "done",
+      "stepIdx": null,
+    },
+  ]
+
+ ❯ src/analysis/process936.test.ts:422:39
+    420| 
+    421|     expect(jsonWithoutReader.process?.some((p) => p.status === 'missin…
+    422|     expect(jsonWithoutReader.process).toEqual(jsonWithReader.process);
+       |                                       ^
+    423|   });
+    424| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  src/analysis/process936.test.ts > шаг 9.36: CLI parseCliArgs + runAuditCli (п.4.8–4.13) > 12. --no-auto-rules с ruleReader без evidence.mjs → все 12 na
+AssertionError: hash_check: expected { id: 'hash_check', …(5) } to match object { status: 'na', stepIdx: null, …(1) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "В проекте нет scripts/evidence.mjs",
+-   "status": "na",
++   "detail": "Нет сверки до первой записи в проект: aaaaaaaa",
++   "status": "missing",
+    "stepIdx": null,
+  }
+
+ ❯ expectAllNaNoEvidence src/analysis/process936.test.ts:79:27
+     77|   expect(checks).toHaveLength(12);
+     78|   for (const item of checks ?? []) {
+     79|     expect(item, item.id).toMatchObject({
+       |                           ^
+     80|       status: 'na',
+     81|       stepIdx: null,
+ ❯ src/analysis/process936.test.ts:430:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 5 passed (18)
+   Start at  16:50:21
+   Duration  604ms (transform 177ms, setup 0ms, collect 239ms, tests 58ms, environment 0ms, prepare 83ms)
+
