@@ -1,0 +1,16 @@
+Задача 8e255b0..dce2103 · последний коммит с кодом b7a0e9a
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6408 на 84fa5f5: exit 1, 3314 passed, 9 failed
+✔ Зелёный гейт [UNIT]: RUN-6422 на b7a0e9a: 3323 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6417 на b7a0e9a: exit 0
+✔ Обязательная команда «npm run build»: RUN-6418 на b7a0e9a: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6454 на b7a0e9a: 3323 passed, 0 failed
+✘ Мутации [src/analysis/loadedClaims.ts]: MUT-004 SURVIVED на b7a0e9a — тесты не ловят изменение
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-004 — причина «нет KILLED перезапуска»
+✔ Целостность runs/*.log: проверено записей: 52
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK NOT DONE (2)

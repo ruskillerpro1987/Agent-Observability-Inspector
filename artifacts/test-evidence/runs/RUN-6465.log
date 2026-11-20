@@ -1,0 +1,46 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded933.test.ts src/analysis/loaded933.extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/loaded933.extra.test.ts (4 tests | 1 failed) 10ms
+   × шаг 9.33 (доп. верификатора): несбалансированные скобки не раскрываются > X1. две { и одна } — пункт как был 8ms
+     → expected [ 'a', '{b', 'c' ] to deeply equal [ '{a,{b,c}' ]
+   ✓ шаг 9.33 (доп. верификатора): несбалансированные скобки не раскрываются > X2. { без } — пункт как был 1ms
+   ✓ шаг 9.33 (доп. верификатора): несбалансированные скобки не раскрываются > X3. одна { и две } — пункт как был 0ms
+   ✓ шаг 9.33 (доп. верификатора): несбалансированные скобки не раскрываются > X4. ~/: путь должен начинаться с <диск>:/users/ 0ms
+ ✓ src/analysis/loaded933.test.ts (9 tests) 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/loaded933.extra.test.ts > шаг 9.33 (доп. верификатора): несбалансированные скобки не раскрываются > X1. две { и одна } — пункт как был
+AssertionError: expected [ 'a', '{b', 'c' ] to deeply equal [ '{a,{b,c}' ]
+
+- Expected
++ Received
+
+  [
+-   "{a,{b,c}",
++   "a",
++   "{b",
++   "c",
+  ]
+
+ ❯ src/analysis/loaded933.extra.test.ts:9:72
+      7| describe('шаг 9.33 (доп. верификатора): несбалансированные скобки не р…
+      8|   it('X1. две { и одна } — пункт как был', () => {
+      9|     expect(parseLoadedItems('Загружено: {a,{b,c}').map((i) => i.text))…
+       |                                                                        ^
+     10|   });
+     11| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 12 passed (13)
+   Start at  10:19:18
+   Duration  567ms (transform 232ms, setup 0ms, collect 324ms, tests 35ms, environment 0ms, prepare 183ms)
+
