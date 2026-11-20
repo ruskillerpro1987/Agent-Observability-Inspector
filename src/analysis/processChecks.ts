@@ -38,8 +38,8 @@ export interface ProcessInput {
 
 export const MIN_MUTATIONS_PER_FILE = 4;
 
-// CONTRACT-STUB (шаг 9.38): заготовка orchestrator, реализация — builder.
 export const PROCESS_RULES_FILE = 'scripts/evidence.config.json';
+const NA_RULES_DETAIL = 'Не требуется по scripts/evidence.config.json';
 
 export type GateId =
   | 'gate_typecheck'
@@ -55,12 +55,89 @@ export interface ProcessRules {
   gates: Partial<Record<GateId, string[] | null>>;
 }
 
-export function projectGlobMatch(_rel: string, _glob: string): boolean {
-  return false;
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
 }
 
-export function parseProcessRules(_text: string): ProcessRules | null {
-  return null;
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
+}
+
+export function projectGlobMatch(rel: string, glob: string): boolean {
+  const normRel = rel.replace(/\\/g, '/');
+  const g = glob.includes('/') ? glob : `**/${glob}`;
+  let re = '';
+  for (let i = 0; i < g.length; i++) {
+    const c = g[i];
+    if (c === '*' && g[i + 1] === '*') {
+      if (g[i + 2] === '/') {
+        re += '(?:.*/)?';
+        i += 2;
+      } else {
+        re += '.*';
+        i += 1;
+      }
+    } else if (c === '*') {
+      re += '[^/]*';
+    } else if (c === '?') {
+      re += '[^/]';
+    } else {
+      re += c.replace(/[.+^${}()|[\]\\]/g, '\\$&');
+    }
+  }
+  return new RegExp(`^${re}$`, 'i').test(normRel);
+}
+
+export function parseProcessRules(text: string): ProcessRules | null {
+  let parsed: unknown;
+  try {
+    parsed = JSON.parse(text);
+  } catch {
+    return null;
+  }
+  if (!isPlainObject(parsed)) {
+    return null;
+  }
+  const verify = parsed.verify;
+  if (!isPlainObject(verify) || !isStringArray(verify.mutation_paths)) {
+    return null;
+  }
+  const mutationPaths = [...verify.mutation_paths];
+  const mutationExclude = isStringArray(verify.mutation_exclude)
+    ? [...verify.mutation_exclude]
+    : [];
+
+  const entries: unknown[] = [];
+  if (Array.isArray(verify.required_commands)) {
+    entries.push(...verify.required_commands);
+  }
+  if (Array.isArray(parsed.suites)) {
+    entries.push(...parsed.suites);
+  }
+
+  const gateMatchers: readonly (readonly [GateId, (inner: string) => boolean])[] = [
+    ['gate_typecheck', matchesTypecheck],
+    ['gate_build', matchesBuild],
+    ['gate_tests', matchesFullTests],
+    ['gate_cargo_fmt', matchesCargoFmt],
+    ['gate_cargo_clippy', matchesCargoClippy],
+    ['gate_cargo_test', matchesCargoTest],
+  ];
+
+  const gates: Partial<Record<GateId, string[] | null>> = {};
+  for (const entry of entries) {
+    if (!isPlainObject(entry) || typeof entry.command !== 'string') {
+      continue;
+    }
+    const appliesTo = isStringArray(entry.applies_to) ? entry.applies_to : null;
+    for (const [gateId, matcher] of gateMatchers) {
+      if (!Object.prototype.hasOwnProperty.call(gates, gateId) && matcher(entry.command)) {
+        gates[gateId] = appliesTo !== null ? [...appliesTo] : null;
+      }
+    }
+  }
+
+  return { mutationPaths, mutationExclude, gates };
 }
 
 const TASK_ROLE_RE =
@@ -456,10 +533,31 @@ function checkEvidenceGate(
   };
 }
 
+function collectExemptFiles(commands: readonly CommandRecord[]): Set<string> {
+  const exempt = new Set<string>();
+  for (const cmd of commands) {
+    if (cmd.exitCode !== 0 || !/\bgit\s+commit\b/i.test(cmd.commandLine)) {
+      continue;
+    }
+    for (const m of cmd.commandLine.matchAll(/mutation-exempt:\s+([^\s"'`]+)/gi)) {
+      const cleaned = m[1]
+        .replace(/\\/g, '/')
+        .replace(/^\.\//, '')
+        .replace(/[,;:.]+$/, '')
+        .toLowerCase();
+      if (cleaned !== '') {
+        exempt.add(cleaned);
+      }
+    }
+  }
+  return exempt;
+}
+
 function checkMutations(
   logicFiles: readonly string[],
   commands: readonly CommandRecord[],
   workspaceRoot: string,
+  processRules: ProcessRules | null | undefined,
 ): ProcessCheck {
   const label = 'Мутационные проверки (не менее 4 на файл)';
   if (logicFiles.length === 0) {
@@ -473,8 +571,36 @@ function checkMutations(
     };
   }
 
+  let targetFiles: readonly string[] = logicFiles;
+  let exemptedFiles: string[] = [];
+
+  if (processRules) {
+    const ruleMatched = logicFiles.filter(
+      (f) =>
+        processRules.mutationPaths.some((g) => projectGlobMatch(f, g)) &&
+        !processRules.mutationExclude.some((g) => projectGlobMatch(f, g)),
+    );
+    const exemptSet = collectExemptFiles(commands);
+    exemptedFiles = ruleMatched.filter((f) => exemptSet.has(f));
+    targetFiles = ruleMatched.filter((f) => !exemptSet.has(f));
+  }
+
+  const exemptSuffix =
+    exemptedFiles.length > 0 ? `; Mutation-Exempt: ${exemptedFiles.join(', ')}` : '';
+
+  if (targetFiles.length === 0) {
+    return {
+      id: 'mutations',
+      label,
+      status: 'na',
+      severity: 'error',
+      stepIdx: null,
+      detail: `${NA_RULES_DETAIL}${exemptSuffix}`,
+    };
+  }
+
   const counts = new Map<string, number>();
-  for (const f of logicFiles) {
+  for (const f of targetFiles) {
     counts.set(f, 0);
   }
 
@@ -518,13 +644,14 @@ function checkMutations(
     }
   }
 
-  const parts = logicFiles.map(
+  const parts = targetFiles.map(
     (f) => `${f}: ${counts.get(f) ?? 0} из ${MIN_MUTATIONS_PER_FILE}`,
   );
-  const detail =
+  const baseDetail =
     survived > 0 ? `${parts.join('; ')}, выжило ${survived}` : parts.join('; ');
+  const detail = `${baseDetail}${exemptSuffix}`;
 
-  const allDone = logicFiles.every((f) => (counts.get(f) ?? 0) >= MIN_MUTATIONS_PER_FILE);
+  const allDone = targetFiles.every((f) => (counts.get(f) ?? 0) >= MIN_MUTATIONS_PER_FILE);
   if (allDone) {
     return {
       id: 'mutations',
@@ -536,7 +663,7 @@ function checkMutations(
     };
   }
 
-  const anyZero = logicFiles.some((f) => (counts.get(f) ?? 0) === 0);
+  const anyZero = targetFiles.some((f) => (counts.get(f) ?? 0) === 0);
   return {
     id: 'mutations',
     label,
@@ -738,6 +865,29 @@ function checkReportSections(finalResponse: string | null): ProcessCheck {
   };
 }
 
+function resolveGateApplicability(
+  gateId: GateId,
+  defaultApplicable: boolean,
+  defaultNaDetail: string,
+  writtenRels: readonly string[],
+  processRules: ProcessRules | null | undefined,
+): { applicable: boolean; naDetail: string } {
+  if (!processRules) {
+    return { applicable: defaultApplicable, naDetail: defaultNaDetail };
+  }
+  const patterns = processRules.gates[gateId];
+  if (patterns === undefined) {
+    return { applicable: false, naDetail: NA_RULES_DETAIL };
+  }
+  if (patterns === null) {
+    return { applicable: defaultApplicable, naDetail: defaultNaDetail };
+  }
+  const matched = writtenRels.some((rel) =>
+    patterns.some((pattern) => projectGlobMatch(rel, pattern)),
+  );
+  return { applicable: matched, naDetail: NA_RULES_DETAIL };
+}
+
 export function checkProcess(input: ProcessInput): ProcessCheck[] {
   const sortedCommands = [...input.commands].sort((a, b) => a.stepIdx - b.stepIdx);
   const sortedAccesses = [...input.accesses].sort((a, b) => a.stepIdx - b.stepIdx);
@@ -768,57 +918,100 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
   const logicFiles = writtenRels.filter(isLogicPath);
   const uiChanged = writtenRels.some(isUiPath);
 
+  const typecheckGate = resolveGateApplicability(
+    'gate_typecheck',
+    codeChanged,
+    'Код не менялся',
+    writtenRels,
+    input.processRules,
+  );
+  const buildGate = resolveGateApplicability(
+    'gate_build',
+    codeChanged,
+    'Код не менялся',
+    writtenRels,
+    input.processRules,
+  );
+  const testsGate = resolveGateApplicability(
+    'gate_tests',
+    codeChanged,
+    'Код не менялся',
+    writtenRels,
+    input.processRules,
+  );
+  const cargoFmtGate = resolveGateApplicability(
+    'gate_cargo_fmt',
+    rustChanged,
+    'Rust не менялся',
+    writtenRels,
+    input.processRules,
+  );
+  const cargoClippyGate = resolveGateApplicability(
+    'gate_cargo_clippy',
+    rustChanged,
+    'Rust не менялся',
+    writtenRels,
+    input.processRules,
+  );
+  const cargoTestGate = resolveGateApplicability(
+    'gate_cargo_test',
+    rustChanged,
+    'Rust не менялся',
+    writtenRels,
+    input.processRules,
+  );
+
   const checks: ProcessCheck[] = [
     checkHash(input.taskText, sortedCommands, firstWriteStepIdx),
     checkEvidenceGate(
       'gate_typecheck',
       'Проверка типов через evidence',
-      codeChanged,
-      'Код не менялся',
+      typecheckGate.applicable,
+      typecheckGate.naDetail,
       sortedCommands,
       matchesTypecheck,
     ),
     checkEvidenceGate(
       'gate_build',
       'Сборка через evidence',
-      codeChanged,
-      'Код не менялся',
+      buildGate.applicable,
+      buildGate.naDetail,
       sortedCommands,
       matchesBuild,
     ),
     checkEvidenceGate(
       'gate_tests',
       'Полный прогон тестов через evidence',
-      codeChanged,
-      'Код не менялся',
+      testsGate.applicable,
+      testsGate.naDetail,
       sortedCommands,
       matchesFullTests,
     ),
     checkEvidenceGate(
       'gate_cargo_fmt',
       'cargo fmt --check через evidence',
-      rustChanged,
-      'Rust не менялся',
+      cargoFmtGate.applicable,
+      cargoFmtGate.naDetail,
       sortedCommands,
       matchesCargoFmt,
     ),
     checkEvidenceGate(
       'gate_cargo_clippy',
       'cargo clippy через evidence',
-      rustChanged,
-      'Rust не менялся',
+      cargoClippyGate.applicable,
+      cargoClippyGate.naDetail,
       sortedCommands,
       matchesCargoClippy,
     ),
     checkEvidenceGate(
       'gate_cargo_test',
       'cargo test через evidence',
-      rustChanged,
-      'Rust не менялся',
+      cargoTestGate.applicable,
+      cargoTestGate.naDetail,
       sortedCommands,
       matchesCargoTest,
     ),
-    checkMutations(logicFiles, sortedCommands, input.workspaceRoot),
+    checkMutations(logicFiles, sortedCommands, input.workspaceRoot, input.processRules),
     checkCaptureEvidence(codeChanged, sortedCommands),
     checkVerifyTask(codeChanged, sortedCommands),
     checkUiMeasure(uiChanged, sortedCommands),

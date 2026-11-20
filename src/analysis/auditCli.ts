@@ -4,6 +4,7 @@ import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
 import { autoLoadedRulePaths, type RuleReader } from './autoRules';
+import { parseProcessRules, PROCESS_RULES_FILE } from './processChecks';
 import type { RepoReader } from './repoCheck';
 import { maskDeep } from './secretMask';
 import { formatTelemetryMarkdown } from './telemetryReport';
@@ -437,8 +438,14 @@ export function runAuditCli({
   }
 
   if (args.process && ruleReader !== null) {
-    const evidencePath = `${workspaceRoot.replace(/[/\\]+$/, '')}/scripts/evidence.mjs`;
-    config.processAvailable = ruleReader.readText(evidencePath) !== null;
+    const cleanRoot = workspaceRoot.replace(/[/\\]+$/, '');
+    const evidencePath = `${cleanRoot}/scripts/evidence.mjs`;
+    const processAvailable = ruleReader.readText(evidencePath) !== null;
+    config.processAvailable = processAvailable;
+    if (processAvailable) {
+      const rulesText = ruleReader.readText(`${cleanRoot}/${PROCESS_RULES_FILE}`);
+      config.processRules = rulesText !== null ? parseProcessRules(rulesText) : null;
+    }
   }
 
   const packet = buildAuditPacket(steps, config);

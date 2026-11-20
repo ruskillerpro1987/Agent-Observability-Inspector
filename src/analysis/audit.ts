@@ -18,6 +18,7 @@ import {
   splitTopLevelCommands,
   taskRole,
   type ProcessCheck,
+  type ProcessRules,
 } from './processChecks';
 
 export type AllowRule =
@@ -43,6 +44,7 @@ export interface AuditConfig {
   requiredActions?: RequiredAction[];
   processChecks?: boolean;
   processAvailable?: boolean;
+  processRules?: ProcessRules | null;
   codeChecks?: boolean;
   behaviorChecks?: boolean;
   integrityChecks?: boolean;
@@ -1789,6 +1791,7 @@ export function buildAuditPacket(
         finalResponse,
         taskText: effectiveTaskText,
         processAvailable: config.processAvailable,
+        processRules: config.processRules,
       })
     : null;
 
