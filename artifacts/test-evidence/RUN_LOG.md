@@ -1886,3 +1886,30 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-6403 — step-9.32 verify_task
+- Время: 2026-11-20T06:14:18.379Z · длительность 0.4s
+- HEAD: `686d018` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base e830b92`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6403.log` (sha256 c521d0fa5d031211)
+
+```text
+Задача e830b92..686d018 · последний коммит с кодом 8eb6c43
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6346 на fe0b725: exit 1, 3305 passed, 9 failed
+✔ Зелёный гейт [UNIT]: RUN-6360 на 8eb6c43: 3314 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6355 на 8eb6c43: exit 0
+✔ Обязательная команда «npm run build»: RUN-6356 на 8eb6c43: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6401 на 8eb6c43: 3314 passed, 0 failed
+✔ Мутации [src/analysis/autoRules.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 8eb6c43: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/analysis/loadedClaims.ts]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009, MUT-010 (6/4 разных KILLED на текущей версии, на 8eb6c43: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 61
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
