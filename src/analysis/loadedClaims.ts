@@ -83,6 +83,36 @@ function cleanLoadedItem(rawItem: string): { text: string; hasExplicitRange: boo
   return { text: s, hasExplicitRange };
 }
 
+function expandLoadedBraceItem(text: string): string[] {
+  const openIdx = text.indexOf('{');
+  if (openIdx === -1) {
+    return [text];
+  }
+  const closeIdx = text.indexOf('}');
+  if (
+    closeIdx === -1 ||
+    closeIdx < openIdx ||
+    text.indexOf('{', openIdx + 1) !== -1 ||
+    text.indexOf('}', closeIdx + 1) !== -1
+  ) {
+    return [text];
+  }
+
+  const inner = text.slice(openIdx + 1, closeIdx);
+  if (!inner.includes(',')) {
+    return [text];
+  }
+
+  const prefix = text.slice(0, openIdx);
+  const suffix = text.slice(closeIdx + 1);
+  const variants = inner.split(',').filter((v) => v !== '');
+  if (variants.length === 0) {
+    return [text];
+  }
+
+  return variants.map((v) => `${prefix}${v}${suffix}`);
+}
+
 export function parseLoadedItems(text: string | null | undefined): LoadedItem[] {
   if (!text || typeof text !== 'string') {
     return [];
@@ -112,27 +142,29 @@ export function parseLoadedItems(text: string | null | undefined): LoadedItem[] 
     if (!cleaned) {
       continue;
     }
-    const key = cleaned.text.toLowerCase();
-    if (seen.has(key)) {
-      continue;
-    }
-    seen.add(key);
+    for (const itemText of expandLoadedBraceItem(cleaned.text)) {
+      const key = itemText.toLowerCase();
+      if (seen.has(key)) {
+        continue;
+      }
+      seen.add(key);
 
-    items.push({
-      text: cleaned.text,
-      raw: rawPart,
-      hasExplicitRange: cleaned.hasExplicitRange,
-      explicitRange: cleaned.hasExplicitRange,
-      toString() {
-        return this.text;
-      },
-      valueOf() {
-        return this.text;
-      },
-      [Symbol.toPrimitive]() {
-        return this.text;
-      },
-    });
+      items.push({
+        text: itemText,
+        raw: rawPart,
+        hasExplicitRange: cleaned.hasExplicitRange,
+        explicitRange: cleaned.hasExplicitRange,
+        toString() {
+          return this.text;
+        },
+        valueOf() {
+          return this.text;
+        },
+        [Symbol.toPrimitive]() {
+          return this.text;
+        },
+      });
+    }
   }
 
   return items;
@@ -149,6 +181,19 @@ export function normalizePathForMatching(raw: string): string {
 export function matchFile(claimedItemText: string, normalizedFilePath: string): boolean {
   const item = normalizePathForMatching(claimedItemText);
   const file = normalizedFilePath;
+
+  if (item.startsWith('~/')) {
+    const rest = item.slice(2);
+    if (!rest) {
+      return false;
+    }
+    const homeMatch = file.match(/^[a-z]:\/users\/[^/]+\/(.+)$/);
+    if (!homeMatch) {
+      return false;
+    }
+    const tail = homeMatch[1];
+    return tail === rest || tail.startsWith(rest + '/');
+  }
 
   if (item.includes('/')) {
     return (
