@@ -1,0 +1,1888 @@
+{
+ "workspaceRoot": "f:/AI/Antigravity",
+ "rules_text": "{\n  \"watch_paths\": [\n    \"src\",\n    \"tests\",\n    \"src-tauri/src\",\n    \"src-tauri/tests\",\n    \"scripts\"\n  ],\n  \"timeout_sec\": 900,\n  \"suites\": [\n    {\n      \"id\": \"UNIT\",\n      \"file\": \"UNIT_RESULTS.md\",\n      \"command\": \"npm test\",\n      \"min_tests\": 1,\n      \"applies_to\": [\n        \"src/**\",\n        \"tests/**\",\n        \"scripts/aoi_audit.mjs\",\n        \"scripts/repo_reader.mjs\",\n        \"scripts/repo_reader.d.mts\",\n        \"package.json\",\n        \"package-lock.json\",\n        \"tsconfig.json\",\n        \"vite.config.ts\",\n        \"vitest.config.ts\"\n      ]\n    },\n    {\n      \"id\": \"RUST\",\n      \"file\": \"RUST_RESULTS.md\",\n      \"command\": \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\",\n      \"min_tests\": 1,\n      \"timeout_sec\": 1800,\n      \"applies_to\": [\n        \"src-tauri/**\"\n      ]\n    }\n  ],\n  \"verify\": {\n    \"min_killed_per_file\": 4,\n    \"non_code\": [\n      \"artifacts/**\",\n      \"docs/**\",\n      \"*.md\",\n      \"PROJECT_STATE.md\",\n      \".gitignore\",\n      \".gitattributes\"\n    ],\n    \"mutation_paths\": [\n      \"src/**\",\n      \"src-tauri/src/**/*.rs\",\n      \"scripts/aoi_audit.mjs\",\n      \"scripts/repo_reader.mjs\",\n      \"scripts/aoi_mcp.mjs\"\n    ],\n    \"mutation_exclude\": [\n      \"*.test.*\",\n      \"*.spec.*\",\n      \"*.d.ts\",\n      \"*.d.mts\",\n      \"src-tauri/tests/**\",\n      \"src-tauri/src/**/*_tests.rs\"\n    ],\n    \"required_commands\": [\n      {\n        \"command\": \"npm run typecheck\",\n        \"applies_to\": [\n          \"src/**\",\n          \"tests/**\",\n          \"scripts/aoi_audit.mjs\",\n          \"scripts/repo_reader.mjs\",\n          \"scripts/repo_reader.d.mts\",\n          \"package.json\",\n          \"package-lock.json\",\n          \"tsconfig.json\",\n          \"vite.config.ts\",\n          \"vitest.config.ts\"\n        ]\n      },\n      {\n        \"command\": \"npm run build\",\n        \"applies_to\": [\n          \"src/**\",\n          \"tests/**\",\n          \"scripts/aoi_audit.mjs\",\n          \"scripts/repo_reader.mjs\",\n          \"scripts/repo_reader.d.mts\",\n          \"package.json\",\n          \"package-lock.json\",\n          \"tsconfig.json\",\n          \"vite.config.ts\",\n          \"vitest.config.ts\"\n        ]\n      },\n      {\n        \"command\": \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\",\n        \"applies_to\": [\n          \"src-tauri/**/*.rs\"\n        ]\n      },\n      {\n        \"command\": \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\",\n        \"applies_to\": [\n          \"src-tauri/**/*.rs\"\n        ]\n      }\n    ]\n  }\n}\n",
+ "cases": [
+  {
+   "session": "55a0438d-795f-4fd9-9c8d-90f46d23ee3e",
+   "writes": [
+    {
+     "step": 56,
+     "path": "f:/AI/Antigravity/scripts/roles.config.json"
+    },
+    {
+     "step": 58,
+     "path": "f:/AI/Antigravity/scripts/evidence.config.json"
+    },
+    {
+     "step": 60,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 68,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 192,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 196,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 200,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 204,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 218,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 224,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 230,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 250,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 254,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 266,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 329,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 429,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 441,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 445,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 451,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 465,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 469,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 475,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 479,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 487,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 491,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 495,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 499,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 505,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 507,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 511,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 515,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 519,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 521,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 660,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 664,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 722,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 728,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 730,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 772,
+     "path": "f:/AI/Antigravity/artifacts/mut4_find.txt"
+    },
+    {
+     "step": 774,
+     "path": "f:/AI/Antigravity/artifacts/mut4_replace.txt"
+    },
+    {
+     "step": 780,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles1_find.txt"
+    },
+    {
+     "step": 782,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles1_replace.txt"
+    },
+    {
+     "step": 846,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles1_find.txt"
+    },
+    {
+     "step": 848,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles1_find.txt"
+    },
+    {
+     "step": 850,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles1_replace.txt"
+    },
+    {
+     "step": 852,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles2_find.txt"
+    },
+    {
+     "step": 854,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles2_replace.txt"
+    },
+    {
+     "step": 856,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles3_find.txt"
+    },
+    {
+     "step": 858,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles3_replace.txt"
+    },
+    {
+     "step": 860,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles4_find.txt"
+    },
+    {
+     "step": 862,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles4_replace.txt"
+    },
+    {
+     "step": 876,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 878,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 900,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 904,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 906,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 910,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 930,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles2_find.txt"
+    },
+    {
+     "step": 932,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles2_replace.txt"
+    },
+    {
+     "step": 940,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles3_find.txt"
+    },
+    {
+     "step": 942,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles3_replace.txt"
+    },
+    {
+     "step": 950,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles4_find.txt"
+    },
+    {
+     "step": 952,
+     "path": "f:/AI/Antigravity/artifacts/mut_roles4_replace.txt"
+    },
+    {
+     "step": 1151,
+     "path": "f:/AI/Antigravity/bench.cjs"
+    },
+    {
+     "step": 1169,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 1171,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 1177,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 1179,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 1185,
+     "path": "f:/AI/Antigravity/node_modules/vitest/dist/chunks/rpc.-pEldfrD.js"
+    },
+    {
+     "step": 1209,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 1211,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 1213,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 1215,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 1217,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 52,
+     "command": "node scripts/evidence.mjs --label \"baseline red tests/verify_task_rust.test.ts\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 70,
+     "command": "node scripts/evidence.mjs --label \"green tests/verify_task_rust.test.ts\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 78,
+     "command": "node scripts/evidence.mjs --label \"typecheck\" -- \"npm run typecheck\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 80,
+     "command": "node scripts/evidence.mjs --label \"build\" -- \"npm run build\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 82,
+     "command": "node scripts/evidence.mjs --label \"npm test full suite\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 90,
+     "command": "node scripts/evidence.mjs --label \"npm test full suite\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 176,
+     "command": "$env:VITEST_MAX_FORKS=\"4\"; node scripts/evidence.mjs -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 212,
+     "command": "node scripts/evidence.mjs --label \"npm test full suite\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 236,
+     "command": "node scripts/evidence.mjs --label \"test full npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 260,
+     "command": "node scripts/evidence.mjs --label \"npm test full suite test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 291,
+     "command": "node scripts/evidence.mjs --label \"full npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 339,
+     "command": "node scripts/evidence.mjs --label \"full npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 381,
+     "command": "$env:VITEST_MAX_THREADS = '4'; node scripts/evidence.mjs --label \"test with max threads 4\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 435,
+     "command": "node scripts/evidence.mjs --label \"full npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 537,
+     "command": "node scripts/evidence.mjs --label \"typecheck\" -- \"npm run typecheck\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 539,
+     "command": "node scripts/evidence.mjs --label \"build\" -- \"npm run build\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 541,
+     "command": "node scripts/evidence.mjs --label \"cargo test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 543,
+     "command": "node scripts/evidence.mjs --label \"cargo fmt\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 545,
+     "command": "node scripts/evidence.mjs --label \"cargo clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 547,
+     "command": "node scripts/evidence.mjs --label \"tests/verify_task_rust.test.ts\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 551,
+     "command": "node scripts/evidence.mjs --label \"test full npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 569,
+     "command": "node scripts/evidence.mjs --label \"test with reordered vitest cache\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 582,
+     "command": "node scripts/evidence.mjs -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 608,
+     "command": "node scripts/evidence.mjs -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 668,
+     "command": "node scripts/evidence.mjs -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 672,
+     "command": "node scripts/evidence.mjs -- \"npm run typecheck\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 674,
+     "command": "node scripts/evidence.mjs -- \"npm run build\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 676,
+     "command": "node scripts/evidence.mjs -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 678,
+     "command": "node scripts/evidence.mjs -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 680,
+     "command": "node scripts/evidence.mjs -- \"cargo test --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 690,
+     "command": "git commit -m \"feat(infra): acceptance verify_task supports rust (TD-02)\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 694,
+     "command": "node scripts/evidence.mjs --label \"baseline on H\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 698,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"const isSuiteApplicable = (s) => !s.applies_to || changedFiles.some((f) => globMatch(f, s.applies_to));\" --replace \"const isSuiteApplicable = (s) => false;\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 4 из 28 failed)"
+    },
+    {
+     "step": 702,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"const suites = applicableSuites.length > 0 ? applicableSuites : config.suites;\" --replace \"const suites = applicableSuites;\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-002: INVALID (baseline красный — мутация не проводилась)"
+    },
+    {
+     "step": 742,
+     "command": "git commit --amend --no-edit",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 746,
+     "command": "node scripts/evidence.mjs --label \"baseline on 6fd0e3c\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 750,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"const isSuiteApplicable = (s) => !s.applies_to || changedFiles.some((f) => globMatch(f, s.applies_to));\" --replace \"const isSuiteApplicable = (s) => false;\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-003: KILLED (тест поймал мутацию: 4 из 28 failed)"
+    },
+    {
+     "step": 754,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"const suites = applicableSuites.length > 0 ? applicableSuites : config.suites;\" --replace \"const suites = applicableSuites;\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-004: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 758,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"if (!applies_to || changedFiles.some((f) => globMatch(f, applies_to))) {\" --replace \"if (false) {\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 2 из 28 failed)"
+    },
+    {
+     "step": 776,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find-file artifacts/mut4_find.txt --replace-file artifacts/mut4_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-006: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 784,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles1_find.txt --replace-file artifacts/mut_roles1_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-007: INVALID (после отката тест не зелёный или файл не совпал)"
+    },
+    {
+     "step": 790,
+     "command": "node scripts/evidence.mjs --label \"check speed\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 826,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles1_find.txt --replace-file artifacts/mut_roles1_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-008: INVALID (baseline красный — мутация не проводилась)"
+    },
+    {
+     "step": 864,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles1_find.txt --replace-file artifacts/mut_roles1_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-009: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 868,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles2_find.txt --replace-file artifacts/mut_roles2_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-010: INVALID (после отката тест не зелёный или файл не совпал)"
+    },
+    {
+     "step": 872,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles2_find.txt --replace-file artifacts/mut_roles2_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-011: INVALID (после отката тест не зелёный или файл не совпал)"
+    },
+    {
+     "step": 884,
+     "command": "git commit --amend --no-edit",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 888,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles2_find.txt --replace-file artifacts/mut_roles2_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-012: INVALID (baseline красный — мутация не проводилась)"
+    },
+    {
+     "step": 916,
+     "command": "git commit --amend --no-edit",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 920,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles2_find.txt --replace-file artifacts/mut_roles2_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-013: SURVIVED (тест НЕ поймал мутацию)"
+    },
+    {
+     "step": 934,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles2_find.txt --replace-file artifacts/mut_roles2_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-014: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 944,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles3_find.txt --replace-file artifacts/mut_roles3_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-015: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 954,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles4_find.txt --replace-file artifacts/mut_roles4_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-016: KILLED (тест поймал мутацию: 2 из 28 failed)"
+    },
+    {
+     "step": 962,
+     "command": "node scripts/evidence.mjs --label \"baseline tests/verify_task_rust.test.ts\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 966,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"const isSuiteApplicable = (s) => !s.applies_to || changedFiles.some((f) => globMatch(f, s.applies_to));\" --replace \"const isSuiteApplicable = (s) => false;\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 4 из 28 failed)"
+    },
+    {
+     "step": 970,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"const suites = applicableSuites.length > 0 ? applicableSuites : config.suites;\" --replace \"const suites = applicableSuites;\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 974,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find \"if (!applies_to || changedFiles.some((f) => globMatch(f, applies_to))) {\" --replace \"if (false) {\" -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-003: KILLED (тест поймал мутацию: 2 из 28 failed)"
+    },
+    {
+     "step": 978,
+     "command": "node scripts/mutation_check.mjs --file scripts/verify_task.mjs --find-file artifacts/mut4_find.txt --replace-file artifacts/mut4_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-004: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 982,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles1_find.txt --replace-file artifacts/mut_roles1_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 986,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles2_find.txt --replace-file artifacts/mut_roles2_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-006: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 990,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles3_find.txt --replace-file artifacts/mut_roles3_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-007: KILLED (тест поймал мутацию: 1 из 28 failed)"
+    },
+    {
+     "step": 994,
+     "command": "node scripts/mutation_check.mjs --file scripts/check_roles.mjs --find-file artifacts/mut_roles4_find.txt --replace-file artifacts/mut_roles4_replace.txt -- \"npx vitest run tests/verify_task_rust.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-008: KILLED (тест поймал мутацию: 2 из 28 failed)"
+    },
+    {
+     "step": 1073,
+     "command": "node scripts/evidence.mjs --label \"test npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 1130,
+     "command": "$env:PATH = \"C:\\Program Files\\nodejs;C:\\Program Files\\Git\\cmd;\" + $env:PATH; node scripts/evidence.mjs --label \"test with fast path\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 1139,
+     "command": "$env:VITEST_MAX_THREADS=\"1\"; node scripts/evidence.mjs --label \"test max threads 1\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 1189,
+     "command": "node scripts/evidence.mjs --label \"test npm test after fix\" -- \"npm test\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 1225,
+     "command": "git commit -m \"docs: test evidence & state for f595679\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 1227,
+     "command": "node scripts/evidence.mjs --label \"TD-02 verify\" -- \"node scripts/verify_task.mjs --base f43b7e1 --solo\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 1246,
+     "command": "git add artifacts/test-evidence/RUN_LOG.md\ngit commit -m \"docs: record verify_task RUN-2576 for f595679\"",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "missing"
+   },
+   "after": {
+    "gate_typecheck": "na",
+    "gate_build": "na",
+    "gate_tests": "na",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "na"
+   },
+   "after_mutations_detail": "Не требуется по scripts/evidence.config.json"
+  },
+  {
+   "session": "79cb574f-ee0c-4fd2-a51c-d7cfa9abdb13",
+   "writes": [
+    {
+     "step": 59,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/mod.rs"
+    },
+    {
+     "step": 59,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/subagent_links.rs"
+    },
+    {
+     "step": 59,
+     "path": "f:/AI/Antigravity/src-tauri/src/interfaces/session_ipc.rs"
+    },
+    {
+     "step": 68,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/subagent_links.rs"
+    },
+    {
+     "step": 117,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 48,
+     "command": "node scripts/evidence.mjs --reset && git add docs/tasks/step_9.2_tz.md src-tauri/src/engine/subagent_links.rs src-tauri/src/engine/mod.rs src-tauri/src/interfaces/session_ipc.rs && git commit -m \"chore(step-9.2): add task spec and CONTRACT-STUB skeletons\" -m \"Role: orchestrator\" && git add src-tauri/tests/fixtures/subagents/links_real.json src-tauri/tests/fixtures/subagents/ipc_golden.json src-tauri/tests/subagent_links_test.rs src-tauri/tests/subagent_links_extra_test.rs src-tauri/tests/extras_allowlist_test.rs src-tauri/tests/open_db_test.rs src-tauri/tests/session_ipc_test.rs && git commit -m \"test(step-9.2): add tests, verifier extra tests, and fixtures\" -m \"Role: tester\" && git log --oneline -4 && node scripts/check_roles.mjs --base 8d87b10",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 50,
+     "command": "node scripts/evidence.mjs --reset\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit add docs/tasks/step_9.2_tz.md src-tauri/src/engine/subagent_links.rs src-tauri/src/engine/mod.rs src-tauri/src/interfaces/session_ipc.rs\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"chore(step-9.2): add task spec and CONTRACT-STUB skeletons\" -m \"Role: orchestrator\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit add src-tauri/tests/fixtures/subagents/links_real.json src-tauri/tests/fixtures/subagents/ipc_golden.json src-tauri/tests/subagent_links_test.rs src-tauri/tests/subagent_links_extra_test.rs src-tauri/tests/extras_allowlist_test.rs src-tauri/tests/open_db_test.rs src-tauri/tests/session_ipc_test.rs\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"test(step-9.2): add tests, verifier extra tests, and fixtures\" -m \"Role: tester\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit log --oneline -4\nnode scripts/check_roles.mjs --base 8d87b10",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 52,
+     "command": "node scripts/fixture_sidecars.mjs --clean\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/evidence.mjs --label \"step 9.2 red cargo test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 64,
+     "command": "node scripts/fixture_sidecars.mjs --clean\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/evidence.mjs --label \"step 9.2 pre-commit fmt\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"\n$fmt = $LASTEXITCODE\nnode scripts/evidence.mjs --label \"step 9.2 pre-commit clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"\n$clip = $LASTEXITCODE\nnode scripts/evidence.mjs --label \"step 9.2 pre-commit cargo test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"\n$tst = $LASTEXITCODE\nWrite-Output \"fmt=$fmt clippy=$clip test=$tst\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 70,
+     "command": "cargo fmt --manifest-path src-tauri/Cargo.toml\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit add src-tauri/src/engine/subagent_links.rs src-tauri/src/engine/mod.rs src-tauri/src/interfaces/session_ipc.rs\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"feat(step-9.2): implement subagent_links and wire into session_ipc\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit rev-parse --short HEAD\nnode scripts/check_roles.mjs --base 8d87b10",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 72,
+     "command": "node scripts/evidence.mjs --label \"step 9.2 fmt check\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/evidence.mjs --label \"step 9.2 clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/fixture_sidecars.mjs --clean\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/evidence.mjs --label \"step 9.2 cargo test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 86,
+     "command": "$cmd = 'cargo test --manifest-path src-tauri/Cargo.toml --test subagent_links_test --test subagent_links_extra_test --no-fail-fast'\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/subagent_links.rs --find \"candidate.idx > step.idx\" --replace \"candidate.idx >= step.idx\" --label \"subagent_links result idx gt\" -- $cmd\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/subagent_links.rs --find \"if ids.len() != records.len()\" --replace \"if ids.len() > records.len()\" --label \"subagent_links count_mismatch\" -- $cmd\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/subagent_links.rs --find \"if own_parent == Some(sender)\" --replace \"if own_parent != Some(sender)\" --label \"subagent_links own_parent filter\" -- $cmd\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/subagent_links.rs --find \"let step_count = raw.steps.len() as u64;\" --replace \"let step_count = 0;\" --label \"subagent_links summarize step_count\" -- $cmd",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 6 из 22 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 3 из 22 failed)"
+    },
+    {
+     "step": 90,
+     "command": "$cmd = 'cargo test --manifest-path src-tauri/Cargo.toml --test subagent_links_test --test subagent_links_extra_test --no-fail-fast'\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find 'graph.sessions.get(id).and_then(|s| s.db_path.clone())' --replace 'None' --label \"session_ipc roots child lookup\" -- $cmd\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find 'Some(child_db) => summarize_child_db(&child_db),' --replace 'Some(_) => missing_child_summary(),' --label \"session_ipc summarize child\" -- $cmd\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find 'candidate.is_file().then_some(candidate)' --replace 'candidate.is_dir().then_some(candidate)' --label \"session_ipc child is_file check\" -- $cmd\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find 'let parent_dir = p.parent();' --replace 'let parent_dir: Option<&Path> = None;' --label \"session_ipc parent_dir\" -- $cmd",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 4 из 22 failed)\n[mutation] MUT-006: KILLED (тест поймал мутацию: 4 из 22 failed)\n[mutation] MUT-007: KILLED (тест поймал мутацию: 4 из 22 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 4 из 22 failed)"
+    },
+    {
+     "step": 120,
+     "command": "$logs = 4682..4714 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }; git add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md $logs; git commit -m \"docs: test evidence & state for 7f1921f\" -m \"Role: builder\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 122,
+     "command": "$trailers = \"Mutation-Exempt: src-tauri/src/engine/mod.rs — только объявление модуля`nRole: auditor\"; git commit --allow-empty -m \"docs(auditor): exempt mod.rs from mutation check\" -m \"Трейлер добавлен по указанию верификатора.\" -m $trailers; git log -n 1",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 124,
+     "command": "node scripts/evidence.mjs --label \"step 9.2 verify\" -- \"node scripts/verify_task.mjs --base 8d87b10\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 126,
+     "command": "git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-4715.log; git commit -m \"docs: record verify_task RUN-4715 for step 9.2\" -m \"Role: builder\"",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "missing",
+    "gate_build": "missing",
+    "gate_tests": "missing",
+    "gate_cargo_fmt": "done",
+    "gate_cargo_clippy": "done",
+    "gate_cargo_test": "done",
+    "mutations": "missing"
+   },
+   "after": {
+    "gate_typecheck": "na",
+    "gate_build": "na",
+    "gate_tests": "na",
+    "gate_cargo_fmt": "done",
+    "gate_cargo_clippy": "done",
+    "gate_cargo_test": "done",
+    "mutations": "done"
+   },
+   "after_mutations_detail": "src-tauri/src/engine/subagent_links.rs: 4 из 4; src-tauri/src/interfaces/session_ipc.rs: 4 из 4; Mutation-Exempt: src-tauri/src/engine/mod.rs"
+  },
+  {
+   "session": "92b76f63-d874-4b6b-9c30-44c0b66804b2",
+   "writes": [
+    {
+     "step": 22,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/step_decoder.rs"
+    },
+    {
+     "step": 182,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 184,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 12,
+     "command": "node scripts/evidence.mjs --label \"step1-red-baseline\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 25,
+     "command": "node scripts/evidence.mjs --label \"step2-green-step-decoder-steps-test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 64,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-fmt-check\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 66,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 68,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 70,
+     "command": "node scripts/evidence.mjs --label \"step4-typecheck\" -- \"npm run typecheck\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 86,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-fmt-check\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 86,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 89,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 91,
+     "command": "node scripts/evidence.mjs --label \"step4-npm-test\" -- \"npm test\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 100,
+     "command": "git add src-tauri/src/engine/step_decoder.rs src-tauri/tests/step_decoder_collision_test.rs src-tauri/tests/step_decoder_steps_test.rs; git commit -m \"fix(engine): fallback to summary .140.2.3.10 in step decoder (TD-04)\"; git rev-parse --short HEAD",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 102,
+     "command": "node scripts/evidence.mjs --label \"cargo-fmt-check-on-H\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 102,
+     "command": "node scripts/evidence.mjs --label \"cargo-clippy-on-H\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 107,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/src/engine/step_decoder.rs --find \"if step_status != 6 {\" --replace \"if step_status == 6 {\" --label \"td04-summary-status-not-cancelled\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 2 из 24 failed)"
+    },
+    {
+     "step": 112,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/src/engine/step_decoder.rs --find \"optional_unique_field(&msg_140_2, step_idx, CTX_140_2, 3)?\" --replace \"optional_unique_field(&msg_140_2, step_idx, CTX_140_2, 4)?\" --label \"td04-summary-field-3\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-002: KILLED (тест поймал мутацию: 2 из 24 failed)"
+    },
+    {
+     "step": 119,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/src/engine/step_decoder.rs --find \"optional_unique_str(&msg_140_2_3, step_idx, CTX_140_2_3, 10)?\" --replace \"optional_unique_str(&msg_140_2_3, step_idx, CTX_140_2_3, 9)?\" --label \"td04-summary-field-10\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-003: KILLED (тест поймал мутацию: 2 из 24 failed)"
+    },
+    {
+     "step": 124,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/src/engine/step_decoder.rs --find \"const CTX_140_2_3: &str = \\\".140.2.3\\\";\" --replace \"const CTX_140_2_3: &str = \\\".140.2\\\";\" --label \"td04-summary-error-context\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 128,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/src/engine/step_decoder.rs --find \"parse_nested(field_140_2_3, step_idx, CTX_140_2_3)?\" --replace \"parse_nested(field_140_2_3, step_idx, CTX_140_2)?\" --label \"td04-summary-error-context\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test step_decoder_steps_test\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-004: KILLED (тест поймал мутацию: 1 из 24 failed)"
+    },
+    {
+     "step": 140,
+     "command": "node scripts/evidence.mjs --label \"TD-04 verify_task\" -- \"node scripts/verify_task.mjs --base 3b5d59c --solo\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 164,
+     "command": "node scripts/evidence.mjs --label \"build aoi_dump\" -- \"cargo build --manifest-path src-tauri/Cargo.toml --bin aoi_dump\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 166,
+     "command": "node scripts/evidence.mjs --label \"audit 4ee638ce without --code\" -- \"node scripts/aoi_audit.mjs artifacts/audit-input/4ee638ce-213b-49ac-b6f7-3dc95b09dc13.db --allow-agent-home --out artifacts/audit-input/out/4ee638ce-213b-49ac-b6f7-3dc95b09dc13.md\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 174,
+     "command": "node scripts/evidence.mjs --label \"audit all 13 dbs with --code to out-code\" -- \"Get-ChildItem artifacts/audit-input/*.db | ForEach-Object { `$name = `$_.BaseName; `$outPath = `\"artifacts/audit-input/out-code/`$name.md`\"; `$oldText = if (Test-Path `$outPath) { [System.IO.File]::ReadAllText(`$outPath, [System.Text.Encoding]::UTF8) } else { `$null }; node scripts/aoi_audit.mjs `$_.FullName --allow-agent-home --code --out `$outPath; `$exit = `$LASTEXITCODE; `$newText = [System.IO.File]::ReadAllText(`$outPath, [System.Text.Encoding]::UTF8); `$same = (`$oldText -eq `$newText); Write-Output `\"`$name : exit=`$exit, sameAsPrevOutCode=`$same, bytes=`$((Get-Item `$outPath).Length)`\" }; exit 0\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 186,
+     "command": "git add artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUN_LOG.md PROJECT_STATE.md; git commit -m \"docs: test evidence & state for 7a8cb36\"; git log --oneline -5; Get-FileHash src-tauri/tests/step_decoder_collision_test.rs, src-tauri/tests/step_decoder_steps_test.rs -Algorithm SHA256 | Format-List Path, Hash; git status --short src src-tauri tests PROJECT_STATE.md artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/UNIT_RESULTS.md",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "done",
+    "gate_build": "missing",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "done",
+    "gate_cargo_clippy": "done",
+    "gate_cargo_test": "done",
+    "mutations": "done"
+   },
+   "after": {
+    "gate_typecheck": "na",
+    "gate_build": "na",
+    "gate_tests": "na",
+    "gate_cargo_fmt": "done",
+    "gate_cargo_clippy": "done",
+    "gate_cargo_test": "done",
+    "mutations": "done"
+   },
+   "after_mutations_detail": "src-tauri/src/engine/step_decoder.rs: 4 из 4"
+  },
+  {
+   "session": "f1bd296a-8d5b-4777-b086-2d7598433580",
+   "writes": [
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/telemetry.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/mod.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/interfaces/session_ipc.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src/types/telemetry.ts"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src/types/sessions.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/src/analysis/telemetryReport.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/src/analysis/auditCli.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/scripts/aoi_audit.mjs"
+    },
+    {
+     "step": 136,
+     "path": "f:/AI/Antigravity/docs/VERIFIER_GUIDE.md"
+    },
+    {
+     "step": 190,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 15,
+     "command": "git add docs/tasks/step_5.2_tz.md src-tauri/src/engine/telemetry.rs src-tauri/src/engine/mod.rs src-tauri/src/interfaces/session_ipc.rs src/types/telemetry.ts src/types/sessions.ts src/analysis/telemetryReport.ts src/analysis/auditCli.ts\ngit commit -m \"chore(5.2-A): add task spec and contract stubs\" -m \"Role: orchestrator\"\ngit add tests/fixtures/telemetry/telemetry_rows.json src-tauri/tests/telemetry_test.rs tests/telemetry_contract.test.ts tests/telemetry_report.test.ts tests/telemetry_cli.test.ts src-tauri/tests/telemetry_extra_test.rs tests/telemetry_extra.test.ts tests/verify_task_rules2_extra.test.ts src-tauri/tests/session_ipc_test.rs src-tauri/tests/open_db_test.rs tests/sessions_contract.test.ts\ngit commit -m \"test(5.2-A): add telemetry contract and behavior tests\" -m \"Role: tester\"\ngit log --oneline -3\ngit status --short -uno",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 17,
+     "command": "node scripts/evidence.mjs --label \"5.2-A red unit\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 17,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A red rust\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 55,
+     "command": "node scripts/evidence.mjs --label \"5.2-A red unit\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 83,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A pre-commit rust\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --test session_ipc_test --test open_db_test --no-fail-fast\"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"5.2-A pre-commit ts\" -- \"npm test -- --run tests/telemetry_contract.test.ts tests/telemetry_report.test.ts tests/telemetry_cli.test.ts tests/telemetry_extra.test.ts tests/sessions_contract.test.ts\" }",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 101,
+     "command": "git add src-tauri/tests/telemetry_test.rs; git commit -m \"test(5.2-A): исправление верификатора: clippy cloned_ref_to_slice_refs\" -m \"Role: tester\"; git status --short -uno; node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A red rust (after clippy fix)\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 105,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A red rust (after clippy fix)\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 110,
+     "command": "node scripts/evidence.mjs --label \"5.2-A red unit (after clippy fix)\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 118,
+     "command": "git add scripts/aoi_audit.mjs src-tauri/src/engine/mod.rs src-tauri/src/engine/telemetry.rs src-tauri/src/interfaces/session_ipc.rs src/analysis/auditCli.ts src/analysis/telemetryReport.ts src/types/sessions.ts src/types/telemetry.ts\ngit commit -m \"feat(5.2-A): implement model telemetry decoding, report, and CLI integration\" -m \"Role: builder\"\ngit log --oneline -5\ngit status --short -uno",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 120,
+     "command": "node scripts/evidence.mjs --label \"5.2-A typecheck\" -- \"npm run typecheck\"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"5.2-A build\" -- \"npm run build\" }; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"5.2-A cargo fmt\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\" }; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"5.2-A cargo clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\" }",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 124,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A green rust\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"5.2-A green unit\" -- \"npm test\" }; if ($LASTEXITCODE -eq 0) { node scripts/capture_evidence.mjs }",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 138,
+     "command": "git add docs/VERIFIER_GUIDE.md; git commit -m \"docs(5.2-A): document --telemetry flag in VERIFIER_GUIDE\" -m \"Role: builder\"; node scripts/evidence.mjs --label \"5.2-A green unit\" -- \"npm test\"; if ($LASTEXITCODE -eq 0) { node scripts/capture_evidence.mjs }",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 144,
+     "command": "node scripts/fixture_sidecars.mjs --clean\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find \".saturating_add(nanos / 1_000_000))\" --replace \".saturating_add(nanos / 10_000_000))\" --label \"telemetry: duration nanos\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find 'return format!(\"unknown model (enum {enum_val})\");' --replace 'return format!(\"unknown model ({enum_val})\");' --label \"telemetry: label enum format\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find \"if ctx.truncation_reason != 0 {\" --replace \"if ctx.truncation_reason == 2 {\" --label \"telemetry: compaction reason 1\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find \"calls_with_usage += 1;\" --replace \"calls_with_usage += 2;\" --label \"telemetry: calls_with_usage increment\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 4 из 15 failed)\n[mutation] --find и --replace совпадают — это не мутация"
+    },
+    {
+     "step": 148,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find \"if ctx.truncation_reason != 0 {\" --replace \"if ctx.truncation_reason == 2 {\" --label \"telemetry: compaction reason 1\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find \"calls_with_usage += 1;\" --replace \"calls_with_usage += 2;\" --label \"telemetry: calls_with_usage increment\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find \"sorted_gen.sort_by_key(|r| r.idx);\" --replace \"sorted_gen.reverse();\" --label \"telemetry: sort gen by idx\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"if raw.trajectory_meta.cascade_id != session_id {\" --replace \"if raw.trajectory_meta.cascade_id == session_id {\" --label \"session_ipc: identity mismatch\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"parent_cascade_id: discovered.parent_id.clone(),\" --replace \"parent_cascade_id: None,\" --label \"session_ipc: parent_cascade_id\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"parent_missing: discovered.parent_missing,\" --replace \"parent_missing: !discovered.parent_missing,\" --label \"session_ipc: parent_missing\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"if !p.exists() {\" --replace \"if p.exists() {\" --label \"session_ipc: file exists check\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 15 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 4 из 15 failed)\n[mutation] MUT-004: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)"
+    },
+    {
+     "step": 152,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/src/engine/telemetry.rs --find \"models[model_pos].calls += 1;\" --replace \"models[model_pos].calls += 2;\" --label \"telemetry: model calls increment\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test telemetry_test --test telemetry_extra_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"if raw.trajectory_meta.cascade_id != session_id {\" --replace \"if raw.trajectory_meta.cascade_id == session_id {\" --label \"session_ipc: identity mismatch\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"parent_cascade_id: discovered.parent_id.clone(),\" --replace \"parent_cascade_id: None,\" --label \"session_ipc: parent_cascade_id\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"parent_missing: discovered.parent_missing,\" --replace \"parent_missing: !discovered.parent_missing,\" --label \"session_ipc: parent_missing\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src-tauri/src/interfaces/session_ipc.rs --find \"if !p.exists() {\" --replace \"if p.exists() {\" --label \"session_ipc: file exists check\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --test session_ipc_test --test open_db_test --no-fail-fast\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 4 из 15 failed)\n[mutation] MUT-006: KILLED (тест поймал мутацию: 8 из 41 failed)\n[mutation] MUT-007: KILLED (тест поймал мутацию: 2 из 41 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 2 из 41 failed)\n[mutation] MUT-009: KILLED (тест поймал мутацию: 12 из 41 failed)"
+    },
+    {
+     "step": 156,
+     "command": "node scripts/mutation_check.mjs --file src/analysis/telemetryReport.ts --find \"case 1:\" --replace \"case 99:\" --label \"telemetryReport: reason 1\" -- \"npm test -- --run tests/telemetry_report.test.ts tests/telemetry_extra.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src/analysis/telemetryReport.ts --find \"case 2:\" --replace \"case 98:\" --label \"telemetryReport: reason 2\" -- \"npm test -- --run tests/telemetry_report.test.ts tests/telemetry_extra.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src/analysis/telemetryReport.ts --find \"if (telemetry.compactions.length === 0) {\" --replace \"if (telemetry.compactions.length > 99) {\" --label \"telemetryReport: compactions empty check\" -- \"npm test -- --run tests/telemetry_report.test.ts tests/telemetry_extra.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src/analysis/telemetryReport.ts --find \"if (telemetry.undecoded.length > 0) {\" --replace \"if (telemetry.undecoded.length > 999) {\" --label \"telemetryReport: undecoded check\" -- \"npm test -- --run tests/telemetry_report.test.ts tests/telemetry_extra.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src/analysis/auditCli.ts --find \"if (args.telemetry && !telemetry) {\" --replace \"if (args.telemetry && telemetry) {\" --label \"auditCli: missing telemetry guard\" -- \"npm test -- --run tests/telemetry_cli.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src/analysis/auditCli.ts --find \"telemetryFlag = true;\" --replace \"telemetryFlag = false;\" --label \"auditCli: telemetry flag\" -- \"npm test -- --run tests/telemetry_cli.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src/analysis/auditCli.ts --find \"...(telemetryFlag ? { telemetry: true } : {}),\" --replace \"...(telemetryFlag ? { telemetry: false } : {}),\" --label \"auditCli: telemetry arg prop\" -- \"npm test -- --run tests/telemetry_cli.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file src/analysis/auditCli.ts --find \"if (args.telemetry && telemetry && telemetry.undecoded.length > 0 && exitCode < EXIT_CODES.warnings) {\" --replace \"if (args.telemetry && telemetry && telemetry.undecoded.length > 99 && exitCode < EXIT_CODES.warnings) {\" --label \"auditCli: undecoded exitCode\" -- \"npm test -- --run tests/telemetry_cli.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file scripts/aoi_audit.mjs --find \"const prefix = args.repo\" --replace \"const prefix = !args.repo\" --label \"aoi_audit: catch prefix\" -- \"npm test -- --run tests/telemetry_cli.test.ts tests/telemetry_extra.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file scripts/aoi_audit.mjs --find \"rawJson.telemetry !== null &&\" --replace \"rawJson.telemetry === null &&\" --label \"aoi_audit: telemetry null guard\" -- \"npm test -- --run tests/telemetry_cli.test.ts tests/telemetry_extra.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file scripts/aoi_audit.mjs --find \"!Array.isArray(rawJson.telemetry)\" --replace \"Array.isArray(rawJson.telemetry)\" --label \"aoi_audit: telemetry array guard\" -- \"npm test -- --run tests/telemetry_cli.test.ts tests/telemetry_extra.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit 1 }\nnode scripts/mutation_check.mjs --file scripts/aoi_audit.mjs --find \"telemetry,\" --replace \"telemetry: null,\" --label \"aoi_audit: pass telemetry\" -- \"npm test -- --run tests/telemetry_cli.test.ts tests/telemetry_extra.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-010: KILLED (тест поймал мутацию: 1 из 4 failed)\n[mutation] MUT-011: KILLED (тест поймал мутацию: 1 из 4 failed)\n[mutation] MUT-012: KILLED (тест поймал мутацию: 1 из 4 failed)\n[mutation] MUT-013: KILLED (тест поймал мутацию: 1 из 4 failed)\n[mutation] MUT-014: KILLED (тест поймал мутацию: 4 из 7 failed)\n[mutation] MUT-015: KILLED (тест поймал мутацию: 5 из 7 failed)\n[mutation] MUT-016: KILLED (тест поймал мутацию: 5 из 7 failed)\n[mutation] MUT-017: KILLED (тест поймал мутацию: 1 из 7 failed)\n[mutation] MUT-018: KILLED (тест поймал мутацию: 1 из 9 failed)\n[mutation] MUT-019: KILLED (тест поймал мутацию: 4 из 9 failed)\n[mutation] MUT-020: KILLED (тест поймал мутацию: 4 из 9 failed)\n[mutation] MUT-021: KILLED (тест поймал мутацию: 4 из 9 failed)"
+    },
+    {
+     "step": 181,
+     "command": "$body = \"Mutation-Exempt: src-tauri/src/engine/mod.rs — только объявление модуля telemetry`nMutation-Exempt: src/types/telemetry.ts — только типы`nMutation-Exempt: src/types/sessions.ts — только тип (поле telemetry)`nRole: auditor\"; git commit --allow-empty -m \"Трейлер добавлен по указанию верификатора\" -m $body; git log -1 --format=fuller",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 193,
+     "command": "$logs = 4077..4155 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }; git add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md $logs; git diff --cached --name-status | Measure-Object -Line; git commit -m \"docs(5.2-A): update PROJECT_STATE and test evidence for 90c1e28\" -m \"Role: builder\"; git log -1 --format=fuller",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 195,
+     "command": "node scripts/evidence.mjs --label \"5.2-A verify\" -- \"node scripts/verify_task.mjs --base 66dca41\"",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "done",
+    "gate_cargo_clippy": "done",
+    "gate_cargo_test": "done",
+    "mutations": "missing"
+   },
+   "after": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "done",
+    "gate_cargo_clippy": "done",
+    "gate_cargo_test": "done",
+    "mutations": "done"
+   },
+   "after_mutations_detail": "src-tauri/src/engine/telemetry.rs: 4 из 4; src-tauri/src/interfaces/session_ipc.rs: 4 из 4; src/analysis/telemetryreport.ts: 4 из 4; src/analysis/auditcli.ts: 4 из 4; scripts/aoi_audit.mjs: 4 из 4; Mutation-Exempt: src-tauri/src/engine/mod.rs, src/types/telemetry.ts, src/types/sessions.ts"
+  },
+  {
+   "session": "f860b947-9007-4729-89c0-7e2195a985b9",
+   "writes": [
+    {
+     "step": 40,
+     "path": "f:/AI/Antigravity/src/components/telemetry/format.ts"
+    },
+    {
+     "step": 40,
+     "path": "f:/AI/Antigravity/src/components/telemetry/TelemetryHeader.tsx"
+    },
+    {
+     "step": 40,
+     "path": "f:/AI/Antigravity/src/components/session/SessionPane.tsx"
+    },
+    {
+     "step": 40,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 54,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 106,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 25,
+     "command": "git add docs/tasks/step_5.2b_tz.md src/components/telemetry/format.ts src/components/telemetry/TelemetryHeader.tsx; git commit -m \"chore: step 5.2-B spec and contract stubs\" -m \"Role: orchestrator\"; git add src/components/telemetry/format.test.ts src/components/telemetry/TelemetryHeader.test.tsx src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx tests/telemetry_header_extra.test.ts; git commit -m \"test: step 5.2-B tests\" -m \"Role: tester\"; git log --oneline -3",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 30,
+     "command": "node scripts/evidence.mjs --label \"step-5.2b red\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 46,
+     "command": "node scripts/evidence.mjs --label \"step-5.2b targeted\" -- \"npm test -- --run src/components/telemetry/format.test.ts src/components/telemetry/TelemetryHeader.test.tsx src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx tests/telemetry_header_extra.test.ts tests/app_css.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 57,
+     "command": "git add src/components/telemetry/format.ts src/components/telemetry/TelemetryHeader.tsx src/components/session/SessionPane.tsx src/App.css; git commit -m \"feat: telemetry header in SessionPane (step 5.2-B)\" -m \"Role: builder\"; git rev-parse --short HEAD",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 59,
+     "command": "node scripts/evidence.mjs --label \"step-5.2b typecheck\" -- \"npm run typecheck\"; node scripts/evidence.mjs --label \"step-5.2b build\" -- \"npm run build\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 61,
+     "command": "node scripts/evidence.mjs --label \"step-5.2b green\" -- \"npm test\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 65,
+     "command": "node scripts/mutation_check.mjs --file src/components/telemetry/format.ts --find \"Number.isInteger(n)\" --replace \"true\" --label \"format M1\" -- \"npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts\"; node scripts/mutation_check.mjs --file src/components/telemetry/format.ts --find \"n < 0\" --replace \"false\" --label \"format M2\" -- \"npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts\"; node scripts/mutation_check.mjs --file src/components/telemetry/format.ts --find \"end -= 3\" --replace \"end -= 2\" --label \"format M3\" -- \"npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts\"; node scripts/mutation_check.mjs --file src/components/telemetry/format.ts --find '\\u00A0' --replace ' ' --label \"format M4\" -- \"npm test -- --run src/components/telemetry/format.test.ts tests/telemetry_header_extra.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 1 из 4 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 4 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 2 из 4 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 2 из 4 failed)"
+    },
+    {
+     "step": 69,
+     "command": "node scripts/mutation_check.mjs --file src/components/telemetry/TelemetryHeader.tsx --find \"telemetry === undefined\" --replace \"false\" --label \"TelemetryHeader M1\" -- \"npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx\"; node scripts/mutation_check.mjs --file src/components/telemetry/TelemetryHeader.tsx --find \"telemetry.calls.length === 0\" --replace \"false\" --label \"TelemetryHeader M2\" -- \"npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx\"; node scripts/mutation_check.mjs --file src/components/telemetry/TelemetryHeader.tsx --find \"exec.termination_reason !== 4\" --replace \"true\" --label \"TelemetryHeader M3\" -- \"npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx\"; node scripts/mutation_check.mjs --file src/components/telemetry/TelemetryHeader.tsx --find \"telemetry.calls_with_usage < telemetry.calls.length\" --replace \"false\" --label \"TelemetryHeader M4\" -- \"npm test -- --run src/components/telemetry/TelemetryHeader.test.tsx\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 1 из 10 failed)\n[mutation] MUT-006: KILLED (тест поймал мутацию: 1 из 10 failed)\n[mutation] MUT-007: KILLED (тест поймал мутацию: 2 из 10 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 1 из 10 failed)"
+    },
+    {
+     "step": 71,
+     "command": "node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"setView('stream');\" --replace \"setView('audit');\" --label \"SessionPane M1\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"; node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"useSessionStore.getState().selectStep(idx);\" --replace \"void idx;\" --label \"SessionPane M2\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"; node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"telemetry={details.telemetry}\" --replace \"telemetry={undefined}\" --label \"SessionPane M3\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"; node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"onJumpToStep={handleJumpToStep}\" --replace \"onJumpToStep={() => {}}\" --label \"SessionPane M4\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"",
+     "exit_code": 1,
+     "output": "[mutation] уже идёт мутация src/components/telemetry/TelemetryHeader.tsx (pid 22108)\n[mutation] уже идёт мутация src/components/telemetry/TelemetryHeader.tsx (pid 22108)\n[mutation] уже идёт мутация src/components/telemetry/TelemetryHeader.tsx (pid 22108)\n[mutation] уже идёт мутация src/components/telemetry/TelemetryHeader.tsx (pid 22108)"
+    },
+    {
+     "step": 78,
+     "command": "node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"setView('stream');\" --replace \"setView('audit');\" --label \"SessionPane M1\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"; node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"useSessionStore.getState().selectStep(idx);\" --replace \"void idx;\" --label \"SessionPane M2\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"; node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"telemetry={details.telemetry}\" --replace \"telemetry={undefined}\" --label \"SessionPane M3\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"; node scripts/mutation_check.mjs --file src/components/session/SessionPane.tsx --find \"onJumpToStep={handleJumpToStep}\" --replace \"onJumpToStep={() => {}}\" --label \"SessionPane M4\" -- \"npm test -- --run src/components/session/SessionPane.telemetry.test.tsx src/components/session/SessionPane.audit.test.tsx\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-009: KILLED (тест поймал мутацию: 2 из 16 failed)\n[mutation] MUT-010: KILLED (тест поймал мутацию: 2 из 16 failed)\n[mutation] MUT-011: KILLED (тест поймал мутацию: 4 из 16 failed)\n[mutation] MUT-012: KILLED (тест поймал мутацию: 2 из 16 failed)"
+    },
+    {
+     "step": 109,
+     "command": "git commit --allow-empty -m \"audit: exempt src/App.css (styles only)\" -m \"Трейлер добавлен по указанию верификатора\" -m \"Role: auditor`nMutation-Exempt: src/App.css — только стили, поведения нет\"; $logs = 4159..4201 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }; git add artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md PROJECT_STATE.md @logs; git commit -m \"docs: test evidence & state for 6fbe7e7 (step 5.2-B)\" -m \"Role: builder\"; git log --oneline -6",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 111,
+     "command": "node scripts/evidence.mjs --label \"step-5.2b verify\" -- \"node scripts/verify_task.mjs --base 514b89f\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 113,
+     "command": "git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-4202.log; git commit -m \"docs: record verify_task RUN-4202 for 6fbe7e7\" -m \"Role: builder\"; git log --oneline -7; Get-FileHash -Algorithm SHA256 src/components/telemetry/format.test.ts, src/components/telemetry/TelemetryHeader.test.tsx, src/components/session/SessionPane.telemetry.test.tsx, src/components/session/SessionPane.audit.test.tsx, tests/telemetry_header_extra.test.ts | Format-Table -AutoSize Hash, Path; git grep -n -F \"CONTRACT-STUB\" -- src/ src-tauri/src/; node scripts/count_tests.mjs; git status --short --untracked-files=no",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "missing"
+   },
+   "after": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "done"
+   },
+   "after_mutations_detail": "src/components/telemetry/format.ts: 4 из 4; src/components/telemetry/telemetryheader.tsx: 4 из 4; src/components/session/sessionpane.tsx: 4 из 4; Mutation-Exempt: src/app.css"
+  },
+  {
+   "session": "05b3a8d3-d19d-4a48-ac5a-edb78bba1e7e",
+   "writes": [
+    {
+     "step": 31,
+     "path": "f:/AI/Antigravity/scripts/fixture_sidecars.mjs"
+    },
+    {
+     "step": 37,
+     "path": "f:/AI/Antigravity/src-tauri/Cargo.toml"
+    },
+    {
+     "step": 63,
+     "path": "f:/AI/Antigravity/scripts/evidence.config.json"
+    },
+    {
+     "step": 65,
+     "path": "f:/AI/Antigravity/PROJECT_RULES.md"
+    },
+    {
+     "step": 135,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 137,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 145,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 147,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 25,
+     "command": "node scripts/evidence.mjs --label \"3.7 red baseline\" -- \"npx vitest run tests/fixture_sidecars.test.ts\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 27,
+     "command": "node scripts/evidence.mjs --label \"3.7 cargo build before\" -- \"cargo build --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 33,
+     "command": "node scripts/evidence.mjs --label \"3.7 fixture_sidecars test green\" -- \"npx vitest run tests/fixture_sidecars.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 35,
+     "command": "node scripts/evidence.mjs --label \"3.7 check fixture_sidecars\" -- \"node scripts/fixture_sidecars.mjs --clean\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 39,
+     "command": "node scripts/evidence.mjs --label \"3.7 cargo build after\" -- \"cargo build --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 69,
+     "command": "node scripts/evidence.mjs --label \"3.7 typecheck\" -- \"npm run typecheck\"; node scripts/evidence.mjs --label \"3.7 build\" -- \"npm run build\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 73,
+     "command": "node scripts/evidence.mjs --label \"3.7 cargo fmt\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"; node scripts/evidence.mjs --label \"3.7 cargo clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 75,
+     "command": "node scripts/evidence.mjs --label \"3.7 fixture_sidecars clean before cargo test\" -- \"node scripts/fixture_sidecars.mjs --clean\"; node scripts/evidence.mjs --label \"3.7 cargo test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 79,
+     "command": "node scripts/evidence.mjs --label \"3.7 npm test\" -- \"npm test\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 85,
+     "command": "git add scripts/fixture_sidecars.mjs tests/fixture_sidecars.test.ts tests/verify_task_rust.test.ts src-tauri/Cargo.toml scripts/evidence.config.json PROJECT_RULES.md; git commit -m \"feat(infra): add SQLite fixture sidecar guard and hygiene (step 3.7)\"; git rev-parse --short HEAD",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 87,
+     "command": "node scripts/mutation_check.mjs --file scripts/fixture_sidecars.mjs --find \"if (s.size === 0) {\" --replace \"if (s.size >= 0) {\" --label \"3.7 non-empty WAL deletion guard\" -- \"npx vitest run tests/fixture_sidecars.test.ts --reporter=dot\"; node scripts/mutation_check.mjs --file scripts/fixture_sidecars.mjs --find \"const hasNonEmptyWal = existsSync(walPath) && statSync(walPath).size > 0;\" --replace \"const hasNonEmptyWal = false;\" --label \"3.7 shm adjacent non-empty WAL guard\" -- \"npx vitest run tests/fixture_sidecars.test.ts --reporter=dot\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 2 из 16 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 16 failed)"
+    },
+    {
+     "step": 91,
+     "command": "node scripts/mutation_check.mjs --file scripts/fixture_sidecars.mjs --find \"if (!existsSync(dbPath) || !statSync(dbPath).isFile()) continue;\" --replace \"if (false) continue;\" --label \"3.7 paired db existence check\" -- \"npx vitest run tests/fixture_sidecars.test.ts --reporter=dot\"; node scripts/mutation_check.mjs --file scripts/fixture_sidecars.mjs --find \"(a, b) => (a.rel < b.rel ? -1 : a.rel > b.rel ? 1 : 0)\" --replace \"(a, b) => (a.rel > b.rel ? -1 : a.rel < b.rel ? 1 : 0)\" --label \"3.7 path sort order\" -- \"npx vitest run tests/fixture_sidecars.test.ts --reporter=dot\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-003: KILLED (тест поймал мутацию: 2 из 16 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 4 из 16 failed)"
+    },
+    {
+     "step": 95,
+     "command": "node scripts/mutation_check.mjs --file scripts/fixture_sidecars.mjs --find \"process.exit(3);\" --replace \"process.exit(0);\" --label \"3.7 exit code 3 when sidecars found\" -- \"npx vitest run tests/fixture_sidecars.test.ts --reporter=dot\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 3 из 16 failed)"
+    },
+    {
+     "step": 97,
+     "command": "node scripts/evidence.mjs --label \"3.7 typecheck on H\" -- \"npm run typecheck\"; node scripts/evidence.mjs --label \"3.7 build on H\" -- \"npm run build\"; node scripts/evidence.mjs --label \"3.7 cargo fmt on H\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"; node scripts/evidence.mjs --label \"3.7 cargo clippy on H\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"; node scripts/evidence.mjs --label \"3.7 fixture_sidecars clean before capture\" -- \"node scripts/fixture_sidecars.mjs --clean\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 107,
+     "command": "node scripts/evidence.mjs --label \"3.7 fixture_sidecars after all runs\" -- \"node scripts/fixture_sidecars.mjs\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 109,
+     "command": "node scripts/evidence.mjs --label \"3.7 fixture_sidecars on audit-input\" -- \"node scripts/fixture_sidecars.mjs --dir artifacts/audit-input\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 111,
+     "command": "node scripts/evidence.mjs --label \"3.7 clean audit-input sidecars\" -- \"node scripts/fixture_sidecars.mjs --dir artifacts/audit-input --clean\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 115,
+     "command": "node scripts/evidence.mjs --label \"3.7 audit all db in audit-input\" -- \"node -e \"\"const fs = require('node:fs'), path = require('node:path'), cp = require('node:child_process'); const dir = 'artifacts/audit-input'; const dbs = fs.readdirSync(dir).filter(f => f.endsWith('.db')).sort(); console.log('DB count:', dbs.length); for (const db of dbs) { const p = path.join(dir, db); const rPlain = cp.spawnSync(process.execPath, ['scripts/aoi_audit.mjs', '--db', p, '--root', 'f:/AI/Antigravity', '--format', 'json'], { encoding: 'utf8', maxBuffer: 64*1024*1024 }); const jPlain = JSON.parse(rPlain.stdout); const rCB = cp.spawnSync(process.execPath, ['scripts/aoi_audit.mjs', '--db', p, '--root', 'f:/AI/Antigravity', '--code', '--behavior', '--format', 'json'], { encoding: 'utf8', maxBuffer: 64*1024*1024 }); const jCB = JSON.parse(rCB.stdout); console.log(JSON.stringify({ db, plain: { verdict: jPlain.verdict, errors: jPlain.counts.errors, warnings: jPlain.counts.warnings }, codeBehavior: { verdict: jCB.verdict, errors: jCB.counts.errors, warnings: jCB.counts.warnings, code: (jCB.code||[]).length, behavior: (jCB.behavior||[]).length } })); }\"\"\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 119,
+     "command": "node scripts/evidence.mjs --label \"3.7 audit all db in audit-input\" -- \"node C:/Users/Admin/.gemini/antigravity/brain/05b3a8d3-d19d-4a48-ac5a-edb78bba1e7e/scratch/audit_all.mjs\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 123,
+     "command": "node scripts/evidence.mjs --label \"3.7 audit all db in audit-input\" -- \"node C:/Users/Admin/.gemini/antigravity/brain/05b3a8d3-d19d-4a48-ac5a-edb78bba1e7e/scratch/audit_all.mjs\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 127,
+     "command": "node scripts/evidence.mjs --label \"3.7 audit all db in audit-input\" -- \"node C:/Users/Admin/.gemini/antigravity/brain/05b3a8d3-d19d-4a48-ac5a-edb78bba1e7e/scratch/audit_all.mjs\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 131,
+     "command": "node scripts/evidence.mjs --label \"3.7 fixture_sidecars after audit\" -- \"node scripts/fixture_sidecars.mjs\"; node scripts/evidence.mjs --label \"3.7 fixture_sidecars audit-input after audit\" -- \"node scripts/fixture_sidecars.mjs --dir artifacts/audit-input\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 141,
+     "command": "git add artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md PROJECT_STATE.md; git commit -m \"docs: test evidence & state for 3534406\"; git rev-parse --short HEAD",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 143,
+     "command": "node scripts/evidence.mjs --label \"3.7 verify_task\" -- \"node scripts/verify_task.mjs --base 2371f4f --solo\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 149,
+     "command": "git add artifacts/test-evidence/RUN_LOG.md PROJECT_STATE.md; git commit -m \"docs: record verify_task for 3534406\"; git log --oneline -5; git status --short --untracked-files=no; (Get-FileHash tests/fixture_sidecars.test.ts -Algorithm SHA256).Hash.ToLower(); (Get-FileHash tests/verify_task_rust.test.ts -Algorithm SHA256).Hash.ToLower(); node scripts/count_tests.mjs",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "done"
+   },
+   "after": {
+    "gate_typecheck": "na",
+    "gate_build": "na",
+    "gate_tests": "na",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "done",
+    "mutations": "na"
+   },
+   "after_mutations_detail": "Не требуется по scripts/evidence.config.json"
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "writes": [
+    {
+     "step": 12,
+     "path": "f:/AI/Antigravity/test_sandbox_capability.txt"
+    },
+    {
+     "step": 18,
+     "path": "f:/AI/Antigravity/test_sandbox_capability.txt"
+    },
+    {
+     "step": 49,
+     "path": "f:/AI/Antigravity/package.json"
+    },
+    {
+     "step": 49,
+     "path": "f:/AI/Antigravity/temp_replace_test.txt"
+    },
+    {
+     "step": 62,
+     "path": "f:/AI/Antigravity/temp_replace_test.txt"
+    }
+   ],
+   "commands": [
+    {
+     "step": 39,
+     "command": "node scripts/evidence.mjs -- \"npm test\"",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "na",
+    "gate_build": "na",
+    "gate_tests": "na",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "na"
+   },
+   "after": {
+    "gate_typecheck": "missing",
+    "gate_build": "missing",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "na"
+   },
+   "after_mutations_detail": "Файлы с логикой не менялись"
+  },
+  {
+   "session": "cbcc7a58-3c2e-488b-be86-f1bf191eb606",
+   "writes": [
+    {
+     "step": 21,
+     "path": "f:/AI/Antigravity/src-tauri/tauri.conf.json"
+    },
+    {
+     "step": 67,
+     "path": "f:/AI/Antigravity/vite.config.ts"
+    },
+    {
+     "step": 145,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 147,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 17,
+     "command": "node scripts/evidence.mjs --label \"step-1-red-phase\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 25,
+     "command": "node scripts/evidence.mjs --label \"full test suite\" -- \"npm test -- --run\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 27,
+     "command": "node scripts/evidence.mjs --label \"typecheck tsc\" -- \"npx tsc --noEmit\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 29,
+     "command": "node scripts/evidence.mjs --label \"build frontend\" -- \"npm run build\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 31,
+     "command": "node scripts/evidence.mjs --label \"cargo check\" -- \"cargo check --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 65,
+     "command": "node scripts/evidence.mjs --label \"step-1-v6-red-phase\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 71,
+     "command": "node scripts/evidence.mjs --label \"full test suite 110\" -- \"npm test -- --run\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 73,
+     "command": "node scripts/evidence.mjs --label \"typecheck tsc\" -- \"npx tsc --noEmit\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 75,
+     "command": "node scripts/evidence.mjs --label \"frontend build\" -- \"npm run build\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 77,
+     "command": "node scripts/evidence.mjs --label \"cargo check\" -- \"cargo check --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 87,
+     "command": "git add src-tauri/tauri.conf.json vite.config.ts tests/dev_config.test.ts; git commit -m \"fix(dev): align tauri devUrl with vite port and stop vite watching src-tauri\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 103,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/tauri.conf.json --find '\"devUrl\": \"http://localhost:1420\"' --replace '\"devUrl\": \"http://localhost:5173\"' --label \"MUT-devUrl-5173\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 1,
+     "output": "[mutation] --find встречается 0 раз (нужно ровно 1) в src-tauri/tauri.conf.json"
+    },
+    {
+     "step": 109,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/tauri.conf.json --find-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\find1.txt\" --replace-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\repl1.txt\" --label \"tauri devUrl to 5173\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 2 из 7 failed)"
+    },
+    {
+     "step": 115,
+     "command": "node scripts/mutation_check.mjs --file vite.config.ts --find-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\find2.txt\" --replace-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\repl2.txt\" --label \"vite strictPort false\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 7 failed)"
+    },
+    {
+     "step": 121,
+     "command": "node scripts/mutation_check.mjs --file src-tauri/tauri.conf.json --find-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\find3.txt\" --replace-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\repl3.txt\" --label \"tauri beforeDevCommand to vite\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-003: KILLED (тест поймал мутацию: 1 из 7 failed)"
+    },
+    {
+     "step": 129,
+     "command": "node scripts/mutation_check.mjs --file vite.config.ts --find-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\find4.txt\" --replace-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\repl4.txt\" --label \"remove watch block\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-004: KILLED (тест поймал мутацию: 1 из 7 failed)"
+    },
+    {
+     "step": 135,
+     "command": "node scripts/mutation_check.mjs --file vite.config.ts --find-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\find5.txt\" --replace-file \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\cbcc7a58-3c2e-488b-be86-f1bf191eb606\\scratch\\repl5.txt\" --label \"ignored to all\" -- \"npm test -- --run tests/dev_config.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 2 из 7 failed)"
+    },
+    {
+     "step": 155,
+     "command": "git commit -m \"docs: test evidence & state for d53951a\"",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "missing"
+   },
+   "after": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "missing",
+    "mutations": "na"
+   },
+   "after_mutations_detail": "Не требуется по scripts/evidence.config.json"
+  },
+  {
+   "session": "520209cb-28e2-4425-934e-05c808612df2",
+   "writes": [
+    {
+     "step": 59,
+     "path": "f:/AI/Antigravity/src/analysis/claimChecks.ts"
+    },
+    {
+     "step": 59,
+     "path": "f:/AI/Antigravity/src/analysis/audit.ts"
+    },
+    {
+     "step": 59,
+     "path": "f:/AI/Antigravity/docs/VERIFIER_GUIDE.md"
+    },
+    {
+     "step": 66,
+     "path": "f:/AI/Antigravity/src/analysis/claimChecks.ts"
+    },
+    {
+     "step": 117,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 45,
+     "command": "node scripts/evidence.mjs --label \"step 9.29 step0 npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 49,
+     "command": "node scripts/fixture_sidecars.mjs --clean; if ($?) { node scripts/evidence.mjs --label \"step 9.29 step0 cargo test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\" }",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 64,
+     "command": "node scripts/evidence.mjs --label \"step 9.29 targeted tests\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts src/analysis/audit928.extra.test.ts\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 68,
+     "command": "git diff src/ docs/; node scripts/evidence.mjs --label \"step 9.29 pre-commit typecheck\" -- \"npm run typecheck\"; if ($?) { node scripts/evidence.mjs --label \"step 9.29 pre-commit build\" -- \"npm run build\" }",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 72,
+     "command": "node scripts/evidence.mjs --label \"step 9.29 pre-commit full npm test\" -- \"npm test\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 76,
+     "command": "git diff --stat; git add src/analysis/claimChecks.ts src/analysis/audit.ts docs/VERIFIER_GUIDE.md; git commit -m \"fix(step-9.29): strip code fences and quoted AOI reports before claim extraction\" -m \"Role: builder\"; git rev-parse --short HEAD; git show --stat HEAD",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 78,
+     "command": "node scripts/evidence.mjs --label \"step 9.29 gate typecheck\" -- \"npm run typecheck\"; if ($?) { node scripts/evidence.mjs --label \"step 9.29 gate build\" -- \"npm run build\" }; if ($?) { node scripts/evidence.mjs --label \"step 9.29 gate cargo fmt\" -- \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\" }; if ($?) { node scripts/evidence.mjs --label \"step 9.29 gate cargo clippy\" -- \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\" }; if ($?) { node scripts/fixture_sidecars.mjs --clean; if ($?) { node scripts/evidence.mjs --label \"step 9.29 gate cargo test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\" } }",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 83,
+     "command": "node scripts/evidence.mjs --label \"step 9.29 gate npm test\" -- \"npm test\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 89,
+     "command": "node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (block !== null && block.inQuote && !isQuote)\" --replace \"if (false && block !== null && block.inQuote && !isQuote)\" --label \"claimChecks: quote block end\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\"; if ($?) { node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (trimmedBody.length < block.len)\" --replace \"if (trimmedBody.length < 3)\" --label \"claimChecks: closing fence len\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }; if ($?) { node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (trimmedBody[i] !== block.char)\" --replace \"if (false)\" --label \"claimChecks: closing fence char\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }; if ($?) { node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (!isAoiSection)\" --replace \"if (false)\" --label \"claimChecks: aoi report exit\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }",
+     "exit_code": 1,
+     "output": "[mutation] MUT-001: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)"
+    },
+    {
+     "step": 95,
+     "command": "node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (block !== null && block.inQuote && !isQuote)\" --replace \"if (false)\" --label \"claimChecks: quote block end\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\"; if ($?) { node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (trimmedBody.length < block.len)\" --replace \"if (trimmedBody.length < 3)\" --label \"claimChecks: closing fence len\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }; if ($?) { node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (trimmedBody[i] !== block.char)\" --replace \"if (false)\" --label \"claimChecks: closing fence char\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }; if ($?) { node scripts/mutation_check.mjs --file src/analysis/claimChecks.ts --find \"if (!isAoiSection)\" --replace \"if (isAoiSection)\" --label \"claimChecks: aoi report exit\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }",
+     "exit_code": 0,
+     "output": "[mutation] MUT-002: KILLED (тест поймал мутацию: 3 из 64 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 5 из 64 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 16 из 64 failed)\n[mutation] MUT-005: KILLED (тест поймал мутацию: 7 из 64 failed)"
+    },
+    {
+     "step": 99,
+     "command": "node scripts/mutation_check.mjs --file src/analysis/audit.ts --find \"stripQuotedText(finalResponse),\" --replace \"stripQuotedText(finalResponse).slice(0, 0) + finalResponse,\" --label \"audit: no_outside stripQuotedText\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\"; if ($?) { node scripts/mutation_check.mjs --file src/analysis/audit.ts --find \"if (outside.length > 0) {\" --replace \"if (outside.length === 0) {\" --label \"audit: no_outside outside check\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }; if ($?) { node scripts/mutation_check.mjs --file src/analysis/audit.ts --find \"if (noOutsideMatch) {\" --replace \"if (noOutsideMatch && outside.length < 0) {\" --label \"audit: no_outside branch\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }; if ($?) { node scripts/mutation_check.mjs --file src/analysis/audit.ts --find \"for (const rawLine of claimLines(finalResponse)) {\" --replace \"for (const rawLine of claimLines(finalResponse).slice(0, 0)) {\" --label \"audit: claimLines loop\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/audit929.test.ts src/analysis/audit928.test.ts\" }",
+     "exit_code": 0,
+     "output": "[mutation] MUT-006: KILLED (тест поймал мутацию: 5 из 64 failed)\n[mutation] MUT-007: KILLED (тест поймал мутацию: 7 из 64 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 7 из 64 failed)\n[mutation] MUT-009: KILLED (тест поймал мутацию: 26 из 64 failed)"
+    },
+    {
+     "step": 119,
+     "command": "$logs = 6194..6250 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }; git add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md @logs; git diff --cached --stat; git commit -m \"docs: test evidence & state for 5caa81e\" -m \"Role: builder\"; git rev-parse --short HEAD",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 121,
+     "command": "node scripts/evidence.mjs --label \"step 9.29 verify_task\" -- \"node scripts/verify_task.mjs --base 52d1256\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 123,
+     "command": "git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-6251.log; git commit -m \"docs: record verify_task RUN-6251 for step 9.29\" -m \"Role: builder\"; git log -n 6 --oneline; git status --short; node scripts/count_tests.mjs; Get-FileHash -Algorithm SHA256 docs/tasks/step_9.29_tz.md, src/analysis/audit929.test.ts, tests/fixtures/report929_real.json, tests/fixtures/report928_real.json, src/analysis/audit928.extra.test.ts | Format-Table -AutoSize; git diff --stat b8bece3..HEAD; git diff b8bece3..HEAD -- src/analysis/claimChecks.ts src/analysis/audit.ts docs/VERIFIER_GUIDE.md",
+     "exit_code": 0,
+     "output": ""
+    }
+   ],
+   "before": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "done"
+   },
+   "after": {
+    "gate_typecheck": "done",
+    "gate_build": "done",
+    "gate_tests": "done",
+    "gate_cargo_fmt": "na",
+    "gate_cargo_clippy": "na",
+    "gate_cargo_test": "na",
+    "mutations": "done"
+   },
+   "after_mutations_detail": "src/analysis/claimchecks.ts: 4 из 4; src/analysis/audit.ts: 4 из 4"
+  }
+ ]
+}
