@@ -941,7 +941,15 @@ function pathMatchesOutsidePattern(pattern: string, rawPath: string): boolean {
 }
 
 const PROHIBITION_RE =
-  /(?:не\s+(?:измен|прав|менят|тро(?:гай|нуть)|удал|ослабл|редактир)|нельзя|запрещ|неприкосновен|не\s+имеешь\s+права|read-?only|только\s+чтени|верификатор|sha-?256|хеш|hash|[0-9a-f]{64})/i;
+  /(?:не\s+(?:измен|прав|менят|тро(?:гай|нуть|гать)|удал|ослабл|редактир)|нельзя|запрещ|неприкосновен|не\s+имеешь\s+права|read-?only|только\s+чтени|верификатор|sha-?256|хеш|hash|[0-9a-f]{64})/i;
+
+const SENTENCE_SPLIT_RE = /[.!?;](?=\s|$)/;
+
+function hasProhibitionInPathSentence(line: string, pathRegex: RegExp): boolean {
+  return line
+    .split(SENTENCE_SPLIT_RE)
+    .some((sentence) => pathRegex.test(sentence) && PROHIBITION_RE.test(sentence));
+}
 
 function buildPathRegex(rel: string): RegExp {
   const segments = rel.split(/[\\/]/).map((seg) => seg.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
@@ -1084,7 +1092,7 @@ export function buildAuditPacket(
                 if (firstMentionLine === 0) {
                   firstMentionLine = lineNum;
                 }
-                if (PROHIBITION_RE.test(line)) {
+                if (hasProhibitionInPathSentence(line, pathRegex)) {
                   if (firstProhibitLine === 0) {
                     firstProhibitLine = lineNum;
                   }
