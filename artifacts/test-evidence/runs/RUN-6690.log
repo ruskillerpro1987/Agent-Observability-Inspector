@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/promptScope937.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/promptScope937.test.ts (19 tests) 21ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  18:44:36
+   Duration  714ms (transform 204ms, setup 0ms, collect 264ms, tests 21ms, environment 0ms, prepare 122ms)
+

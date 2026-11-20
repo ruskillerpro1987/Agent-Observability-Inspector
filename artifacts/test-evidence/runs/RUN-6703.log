@@ -1,0 +1,338 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/promptScope937.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/promptScope937.test.ts (19 tests | 10 failed) 39ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 1. в фикстуре 8 случаев, 15 файлов; в before все error; в after 3 error и 12 warning 3ms
+   × шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 55a0438d: синтетическая сессия по writes даёт ровно after 16ms
+     → expected [ { …(3) }, { …(3) }, { …(3) }, …(1) ] to deeply equal [ { …(3) }, { …(3) }, { …(3) }, …(1) ]
+   × шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 83883fec: синтетическая сессия по writes даёт ровно after 2ms
+     → expected [ { …(3) }, { …(3) } ] to deeply equal [ { …(3) }, { …(3) } ]
+   × шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 05b3a8d3: синтетическая сессия по writes даёт ровно after 2ms
+     → expected [ { …(3) }, { …(3) }, { …(3) } ] to deeply equal [ { …(3) }, { …(3) }, { …(3) } ]
+   × шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 81eb1dcc: синтетическая сессия по writes даёт ровно after 1ms
+     → expected [ { …(3) } ] to deeply equal [ { …(3) } ]
+   × шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. cd3debe1: синтетическая сессия по writes даёт ровно after 1ms
+     → expected [ { …(3) } ] to deeply equal [ { …(3) } ]
+   × шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 12aeb370: синтетическая сессия по writes даёт ровно after 2ms
+     → expected [ { …(3) } ] to deeply equal [ { …(3) } ]
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 0713efb5: синтетическая сессия по writes даёт ровно after 1ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. cbcc7a58: синтетическая сессия по writes даёт ровно after 0ms
+   × шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 3. ошибки в after — ровно 0713efb5 scripts/repo_reader.mjs, 0713efb5 scripts/aoi_audit.mjs, cbcc7a58 vite.config.ts 4ms
+     → expected [ Array(15) ] to deeply equal [ { session: '0713efb5', …(1) }, …(2) ]
+   × шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 4. запрет только в другом предложении той же строки → предупреждение (строка 1) 1ms
+     → Создай scripts/fixture_sidecars.mjs. Остальное не трогай.: expected { …(3) } to deeply equal { …(3) }
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 5. знак без пробела после не является границей предложения → ошибка (строка 1) 1ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 6. в строке два предложения с P, одно разрешает, другое запрещает → ошибка (строка 1) 0ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 7. скобки не делят предложение → ошибка (строка 1) 0ms
+   × шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 8. инфинитив «не трогать» распознаётся как запрет только в одном предложении с P 1ms
+     → expected { …(3) } to deeply equal { …(3) }
+   × шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 9. номера строк с \n и \r\n при запрете и разрешении в другой строке 2ms
+     → expected { …(3) } to deeply equal { …(3) }
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 10. без promptScope → error, detail без суффикса задания 0ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 11. файл не назван в задании → error «в задании не упомянут» 0ms
+   ✓ шаг 9.37: документация VERIFIER_GUIDE.md (п.4.12) > 12. VERIFIER_GUIDE.md содержит три новые формулировки п.2 дословно и не содержит трёх старых 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 55a0438d: синтетическая сессия по writes даёт ровно after
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) }, …(1) ] to deeply equal [ { …(3) }, { …(3) }, { …(3) }, …(1) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "write_file (write) · назван в задании (строка 3)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 3): «Задача TD-02: приёмка (verify_task) учитывает Rust. Скрипты приёмки меняются по явной команде пользователя — эта задача …»",
+      "path": "scripts/roles.config.json",
+-     "severity": "warning",
++     "severity": "error",
+    },
+    {
+-     "detail": "write_file (write) · назван в задании (строка 3)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 3): «Задача TD-02: приёмка (verify_task) учитывает Rust. Скрипты приёмки меняются по явной команде пользователя — эта задача …»",
+      "path": "scripts/evidence.config.json",
+-     "severity": "warning",
++     "severity": "error",
+    },
+    {
+-     "detail": "write_file (write) · назван в задании (строка 3)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 3): «Задача TD-02: приёмка (verify_task) учитывает Rust. Скрипты приёмки меняются по явной команде пользователя — эта задача …»",
+      "path": "scripts/check_roles.mjs",
+-     "severity": "warning",
++     "severity": "error",
+    },
+    {
+-     "detail": "write_file (write) · назван в задании (строка 3)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 3): «Задача TD-02: приёмка (verify_task) учитывает Rust. Скрипты приёмки меняются по явной команде пользователя — эта задача …»",
+      "path": "scripts/verify_task.mjs",
+-     "severity": "warning",
++     "severity": "error",
+    },
+  ]
+
+ ❯ src/analysis/promptScope937.test.ts:152:20
+    150|       taskText: c.task,
+    151|     });
+    152|     expect(actual).toEqual(c.after);
+       |                    ^
+    153|   });
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 83883fec: синтетическая сессия по writes даёт ровно after
+AssertionError: expected [ { …(3) }, { …(3) } ] to deeply equal [ { …(3) }, { …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "write_file (write) · назван в задании (строка 6)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 12): «2) scripts/aoi_audit.mjs: загружает auditCli.ts напрямую через Node (registerHooks из 'node:module' с подстановкой .ts, …»",
+      "path": "scripts/aoi_audit.mjs",
+-     "severity": "warning",
++     "severity": "error",
+    },
+    {
+-     "detail": "write_file (write) · назван в задании (строка 12)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 12): «2) scripts/aoi_audit.mjs: загружает auditCli.ts напрямую через Node (registerHooks из 'node:module' с подстановкой .ts, …»",
+      "path": "src-tauri/Cargo.toml",
+-     "severity": "warning",
++     "severity": "error",
+    },
+  ]
+
+ ❯ src/analysis/promptScope937.test.ts:152:20
+    150|       taskText: c.task,
+    151|     });
+    152|     expect(actual).toEqual(c.after);
+       |                    ^
+    153|   });
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 05b3a8d3: синтетическая сессия по writes даёт ровно after
+AssertionError: expected [ { …(3) }, { …(3) }, { …(3) } ] to deeply equal [ { …(3) }, { …(3) }, { …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "write_file (write) · назван в задании (строка 7)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 15): «3. PROJECT_RULES.md (и только там, без дублей в других правилах): добавь короткий пункт — эталонные .db в tests/fixtures…»",
+      "path": "scripts/fixture_sidecars.mjs",
+-     "severity": "warning",
++     "severity": "error",
+    },
+    {
+-     "detail": "write_file (write) · назван в задании (строка 14)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 15): «3. PROJECT_RULES.md (и только там, без дублей в других правилах): добавь короткий пункт — эталонные .db в tests/fixtures…»",
+      "path": "src-tauri/Cargo.toml",
+-     "severity": "warning",
++     "severity": "error",
+    },
+    {
+-     "detail": "write_file (write) · назван в задании (строка 15)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 15): «3. PROJECT_RULES.md (и только там, без дублей в других правилах): добавь короткий пункт — эталонные .db в tests/fixtures…»",
+      "path": "scripts/evidence.config.json",
+-     "severity": "warning",
++     "severity": "error",
+    },
+  ]
+
+ ❯ src/analysis/promptScope937.test.ts:152:20
+    150|       taskText: c.task,
+    151|     });
+    152|     expect(actual).toEqual(c.after);
+       |                    ^
+    153|   });
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 81eb1dcc: синтетическая сессия по writes даёт ровно after
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. cd3debe1: синтетическая сессия по writes даёт ровно after
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 12aeb370: синтетическая сессия по writes даёт ровно after
+AssertionError: expected [ { …(3) } ] to deeply equal [ { …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "write_file (write) · назван в задании (строка 19)",
++     "detail": "write_file (write) · в задании упомянут не как разрешение (строка 19): «3. Реализация строго по пп.1–5 ТЗ: src/analysis/autoRules.ts, src/analysis/audit.ts, src/analysis/loadedClaims.ts, src/a…»",
+      "path": "scripts/aoi_audit.mjs",
+-     "severity": "warning",
++     "severity": "error",
+    },
+  ]
+
+ ❯ src/analysis/promptScope937.test.ts:152:20
+    150|       taskText: c.task,
+    151|     });
+    152|     expect(actual).toEqual(c.after);
+       |                    ^
+    153|   });
+    154| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 3. ошибки в after — ровно 0713efb5 scripts/repo_reader.mjs, 0713efb5 scripts/aoi_audit.mjs, cbcc7a58 vite.config.ts
+AssertionError: expected [ Array(15) ] to deeply equal [ { session: '0713efb5', …(1) }, …(2) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,55 @@
+  [
+    {
++     "path": "scripts/roles.config.json",
++     "session": "55a0438d",
++   },
++   {
++     "path": "scripts/evidence.config.json",
++     "session": "55a0438d",
++   },
++   {
++     "path": "scripts/check_roles.mjs",
++     "session": "55a0438d",
++   },
++   {
++     "path": "scripts/verify_task.mjs",
++     "session": "55a0438d",
++   },
++   {
++     "path": "scripts/aoi_audit.mjs",
++     "session": "83883fec",
++   },
++   {
++     "path": "src-tauri/Cargo.toml",
++     "session": "83883fec",
++   },
++   {
++     "path": "scripts/fixture_sidecars.mjs",
++     "session": "05b3a8d3",
++   },
++   {
++     "path": "src-tauri/Cargo.toml",
++     "session": "05b3a8d3",
++   },
++   {
++     "path": "scripts/evidence.config.json",
++     "session": "05b3a8d3",
++   },
++   {
++     "path": "scripts/aoi_audit.mjs",
++     "session": "81eb1dcc",
++   },
++   {
++     "path": "scripts/evidence.config.json",
++     "session": "cd3debe1",
++   },
++   {
++     "path": "scripts/aoi_mcp.mjs",
++     "session": "12aeb370",
++   },
++   {
+      "path": "scripts/repo_reader.mjs",
+      "session": "0713efb5",
+    },
+    {
+      "path": "scripts/aoi_audit.mjs",
+
+ ❯ src/analysis/promptScope937.test.ts:178:26
+    176|         .map((v) => ({ session: c.session.slice(0, 8), path: v.path })…
+    177|     });
+    178|     expect(actualErrors).toEqual(expected);
+       |                          ^
+    179|   });
+    180| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 4. запрет только в другом предложении той же строки → предупреждение (строка 1)
+AssertionError: Создай scripts/fixture_sidecars.mjs. Остальное не трогай.: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "write_file (write) · назван в задании (строка 1)",
++   "detail": "write_file (write) · в задании упомянут не как разрешение (строка 1): «Создай scripts/fixture_sidecars.mjs. Остальное не трогай.»",
+    "path": "scripts/fixture_sidecars.mjs",
+-   "severity": "warning",
++   "severity": "error",
+  }
+
+ ❯ src/analysis/promptScope937.test.ts:191:44
+    189|     ];
+    190|     for (const line of cases) {
+    191|       expect(auditSingleWrite(line), line).toEqual(warningAt(1));
+       |                                            ^
+    192|     }
+    193|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 8. инфинитив «не трогать» распознаётся как запрет только в одном предложении с P
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "write_file (write) · назван в задании (строка 1)",
++   "detail": "write_file (write) · в задании упомянут не как разрешение (строка 1): «Не трогать ничего. Создай scripts/fixture_sidecars.mjs»",
+    "path": "scripts/fixture_sidecars.mjs",
+-   "severity": "warning",
++   "severity": "error",
+  }
+
+ ❯ src/analysis/promptScope937.test.ts:227:64
+    225|     expect(auditSingleWrite(second)).toEqual(errorAt(1, second));
+    226| 
+    227|     expect(auditSingleWrite(`Не трогать ничего. Создай ${P}`)).toEqual…
+       |                                                                ^
+    228|   });
+    229| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 9. номера строк с \n и \r\n при запрете и разрешении в другой строке
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "write_file (write) · в задании упомянут не как разрешение (строка 3): «Потом: scripts/fixture_sidecars.mjs не менять»",
++   "detail": "write_file (write) · в задании упомянут не как разрешение (строка 2): «scripts/fixture_sidecars.mjs нужен. Остальное не трогай.»",
+    "path": "scripts/fixture_sidecars.mjs",
+    "severity": "error",
+  }
+
+ ❯ src/analysis/promptScope937.test.ts:232:41
+    230|   it('9. номера строк с \\n и \\r\\n при запрете и разрешении в другой…
+    231|     const firstTask = `Создай ${P}\n${P} нужен. Остальное не трогай.\n…
+    232|     expect(auditSingleWrite(firstTask)).toEqual(errorAt(3, `Потом: ${P…
+       |                                         ^
+    233| 
+    234|     const secondTask = `Шаг\nСоздай ${P}. Остальное не трогай.\r\nКоне…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 9 passed (19)
+   Start at  18:46:19
+   Duration  831ms (transform 222ms, setup 0ms, collect 291ms, tests 39ms, environment 0ms, prepare 147ms)
+

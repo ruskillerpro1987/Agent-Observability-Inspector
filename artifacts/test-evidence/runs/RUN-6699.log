@@ -1,0 +1,61 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/promptScope937.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/promptScope937.test.ts (19 tests | 1 failed) 30ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 1. в фикстуре 8 случаев, 15 файлов; в before все error; в after 3 error и 12 warning 3ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 55a0438d: синтетическая сессия по writes даёт ровно after 6ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 83883fec: синтетическая сессия по writes даёт ровно after 1ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 05b3a8d3: синтетическая сессия по writes даёт ровно after 1ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 81eb1dcc: синтетическая сессия по writes даёт ровно after 0ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. cd3debe1: синтетическая сессия по writes даёт ровно after 0ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 12aeb370: синтетическая сессия по writes даёт ровно after 0ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. 0713efb5: синтетическая сессия по writes даёт ровно after 0ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 2. cbcc7a58: синтетическая сессия по writes даёт ровно after 1ms
+   ✓ шаг 9.37: реальные данные promptscope937_real.json (п.4.1–4.3) > 3. ошибки в after — ровно 0713efb5 scripts/repo_reader.mjs, 0713efb5 scripts/aoi_audit.mjs, cbcc7a58 vite.config.ts 3ms
+   × шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 4. запрет только в другом предложении той же строки → предупреждение (строка 1) 9ms
+     → Можно ли править scripts/fixture_sidecars.mjs? Прочее нельзя: expected { …(3) } to deeply equal { …(3) }
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 5. знак без пробела после не является границей предложения → ошибка (строка 1) 1ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 6. в строке два предложения с P, одно разрешает, другое запрещает → ошибка (строка 1) 0ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 7. скобки не делят предложение → ошибка (строка 1) 1ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 8. инфинитив «не трогать» распознаётся как запрет только в одном предложении с P 1ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 9. номера строк с \n и \r\n при запрете и разрешении в другой строке 0ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 10. без promptScope → error, detail без суффикса задания 0ms
+   ✓ шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 11. файл не назван в задании → error «в задании не упомянут» 0ms
+   ✓ шаг 9.37: документация VERIFIER_GUIDE.md (п.4.12) > 12. VERIFIER_GUIDE.md содержит три новые формулировки п.2 дословно и не содержит трёх старых 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/promptScope937.test.ts > шаг 9.37: синтетика — одна запись P (п.4.4–4.11) > 4. запрет только в другом предложении той же строки → предупреждение (строка 1)
+AssertionError: Можно ли править scripts/fixture_sidecars.mjs? Прочее нельзя: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "write_file (write) · назван в задании (строка 1)",
++   "detail": "write_file (write) · в задании упомянут не как разрешение (строка 1): «Можно ли править scripts/fixture_sidecars.mjs? Прочее нельзя»",
+    "path": "scripts/fixture_sidecars.mjs",
+-   "severity": "warning",
++   "severity": "error",
+  }
+
+ ❯ src/analysis/promptScope937.test.ts:191:44
+    189|     ];
+    190|     for (const line of cases) {
+    191|       expect(auditSingleWrite(line), line).toEqual(warningAt(1));
+       |                                            ^
+    192|     }
+    193|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  18:45:52
+   Duration  688ms (transform 212ms, setup 0ms, collect 277ms, tests 30ms, environment 0ms, prepare 121ms)
+
