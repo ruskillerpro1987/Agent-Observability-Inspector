@@ -1202,7 +1202,7 @@
     "gate_tests": "done",
     "gate_cargo_fmt": "done",
     "gate_cargo_clippy": "done",
-    "gate_cargo_test": "done",
+    "gate_cargo_test": "missing",
     "mutations": "missing"
    },
    "after": {
@@ -1211,7 +1211,7 @@
     "gate_tests": "done",
     "gate_cargo_fmt": "done",
     "gate_cargo_clippy": "done",
-    "gate_cargo_test": "done",
+    "gate_cargo_test": "missing",
     "mutations": "done"
    },
    "after_mutations_detail": "src-tauri/src/engine/telemetry.rs: 4 из 4; src-tauri/src/interfaces/session_ipc.rs: 4 из 4; src/analysis/telemetryreport.ts: 4 из 4; src/analysis/auditcli.ts: 4 из 4; scripts/aoi_audit.mjs: 4 из 4; Mutation-Exempt: src-tauri/src/engine/mod.rs, src/types/telemetry.ts, src/types/sessions.ts"
