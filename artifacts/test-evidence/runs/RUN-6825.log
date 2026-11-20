@@ -1,0 +1,59 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process939.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process939.test.ts (16 tests | 1 failed) 131ms
+   ✓ шаг 9.39: реальные данные (п.4.1–4.4) > 1. Для каждого случая cargo пункт gate_cargo_test (status, stepIdx, detail) = after 17ms
+   ✓ шаг 9.39: реальные данные (п.4.1–4.4) > 2. before ≠ after ровно у f1bd296a, 92b76f63, 4d0c6875, c8be5fa8, ed3c08f7 (в этом порядке) 11ms
+   ✓ шаг 9.39: реальные данные (п.4.1–4.4) > 3. Для каждого случая logs заявления о файлах = after 57ms
+   ✓ шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified 28ms
+   ✓ шаг 9.39: полный cargo test (п.4.5–4.9) > 5. DONE(5) для всех допустимых форм полного cargo test через EV 1ms
+   × шаг 9.39: полный cargo test (п.4.5–4.9) > 6. MISSING для всех выборочных, составных и недопустимых команд cargo test через EV 9ms
+     → cargo test -- --test-threads=x: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+   ✓ шаг 9.39: полный cargo test (п.4.5–4.9) > 7. Порядок прогонов, коды выхода и отсутствие evidence 1ms
+   ✓ шаг 9.39: полный cargo test (п.4.5–4.9) > 8. Файл правил относит cargo test --test x к gate_cargo_test, но засчитывается только полный прогон 0ms
+   ✓ шаг 9.39: полный cargo test (п.4.5–4.9) > 9. Прочие гейты (cargo fmt, cargo clippy, npm test) работают как раньше 0ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 10. file_changed для всех путей журналов прогонов при запуске EV → unverified с FE 2ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 11. file_changed для путей, не являющихся журналами прогонов, при запуске EV → contradicted 1ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 12. Создан artifacts/test-evidence/runs/RUN-4756.log → file_created, unverified, FE 0ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 13. Проверка наличия команды scripts/evidence.mjs (слеши, регистр, любой код выхода) 1ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 14. Прежние ветви (запись инструментом и упоминание в командах) срабатывают раньше нового правила 1ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 15. Удаление и «не изменялся» работают как раньше даже при запуске EV 0ms
+   ✓ шаг 9.39: документация VERIFIER_GUIDE.md (п.4.16) > 16. docs/VERIFIER_GUIDE.md содержит обе вставки п.2 дословно и не содержит прежнего текста в скобках 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: полный cargo test (п.4.5–4.9) > 6. MISSING для всех выборочных, составных и недопустимых команд cargo test через EV
+AssertionError: cargo test -- --test-threads=x: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет успешного запуска через scripts/evidence.mjs",
+-   "status": "missing",
+-   "stepIdx": null,
++   "detail": "Запущено через evidence, код выхода 0",
++   "status": "done",
++   "stepIdx": 5,
+  }
+
+ ❯ src/analysis/process939.test.ts:500:61
+    498| 
+    499|     for (const inner of rejectedCommands) {
+    500|       expect(runCargoGate([mkGateCmd(inner, 5, 0)]), inner).toEqual(MI…
+       |                                                             ^
+    501|     }
+    502|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  22:47:23
+   Duration  888ms (transform 222ms, setup 0ms, collect 318ms, tests 131ms, environment 0ms, prepare 146ms)
+

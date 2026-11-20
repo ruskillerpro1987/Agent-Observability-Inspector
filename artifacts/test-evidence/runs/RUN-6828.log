@@ -1,0 +1,161 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process939.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process939.test.ts (16 tests | 5 failed) 125ms
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 1. Для каждого случая cargo пункт gate_cargo_test (status, stepIdx, detail) = after 18ms
+     → f1bd296a-8d5b-4777-b086-2d7598433580: expected { status: 'done', stepIdx: 83, …(1) } to deeply equal { status: 'missing', …(2) }
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 2. before ≠ after ровно у f1bd296a, 92b76f63, 4d0c6875, c8be5fa8, ed3c08f7 (в этом порядке) 12ms
+     → expected [] to deeply equal [ 'f1bd296a', '92b76f63', …(3) ]
+   ✓ шаг 9.39: реальные данные (п.4.1–4.4) > 3. Для каждого случая logs заявления о файлах = after 54ms
+   ✓ шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified 30ms
+   ✓ шаг 9.39: полный cargo test (п.4.5–4.9) > 5. DONE(5) для всех допустимых форм полного cargo test через EV 2ms
+   × шаг 9.39: полный cargo test (п.4.5–4.9) > 6. MISSING для всех выборочных, составных и недопустимых команд cargo test через EV 1ms
+     → cargo test --test x: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+   × шаг 9.39: полный cargo test (п.4.5–4.9) > 7. Порядок прогонов, коды выхода и отсутствие evidence 1ms
+     → выборочный на шаге 3, полный на шаге 7: expected { status: 'done', stepIdx: 3, …(1) } to deeply equal { status: 'done', stepIdx: 7, …(1) }
+   × шаг 9.39: полный cargo test (п.4.5–4.9) > 8. Файл правил относит cargo test --test x к gate_cargo_test, но засчитывается только полный прогон 1ms
+     → выборочный прогон с правилами: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+   ✓ шаг 9.39: полный cargo test (п.4.5–4.9) > 9. Прочие гейты (cargo fmt, cargo clippy, npm test) работают как раньше 0ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 10. file_changed для всех путей журналов прогонов при запуске EV → unverified с FE 2ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 11. file_changed для путей, не являющихся журналами прогонов, при запуске EV → contradicted 1ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 12. Создан artifacts/test-evidence/runs/RUN-4756.log → file_created, unverified, FE 0ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 13. Проверка наличия команды scripts/evidence.mjs (слеши, регистр, любой код выхода) 1ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 14. Прежние ветви (запись инструментом и упоминание в командах) срабатывают раньше нового правила 1ms
+   ✓ шаг 9.39: журналы прогонов в заявлениях о файлах (п.4.10–4.15) > 15. Удаление и «не изменялся» работают как раньше даже при запуске EV 0ms
+   ✓ шаг 9.39: документация VERIFIER_GUIDE.md (п.4.16) > 16. docs/VERIFIER_GUIDE.md содержит обе вставки п.2 дословно и не содержит прежнего текста в скобках 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: реальные данные (п.4.1–4.4) > 1. Для каждого случая cargo пункт gate_cargo_test (status, stepIdx, detail) = after
+AssertionError: f1bd296a-8d5b-4777-b086-2d7598433580: expected { status: 'done', stepIdx: 83, …(1) } to deeply equal { status: 'missing', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет успешного запуска через scripts/evidence.mjs",
+-   "status": "missing",
+-   "stepIdx": null,
++   "detail": "Запущено через evidence, код выхода 0",
++   "status": "done",
++   "stepIdx": 83,
+  }
+
+ ❯ src/analysis/process939.test.ts:334:76
+    332|     for (const c of REAL_FIXTURE.cargo) {
+    333|       const checks = checkProcess(cargoFixtureInput(c, rules));
+    334|       expect(pickGateView(getCheck(checks, 'gate_cargo_test')), c.sess…
+       |                                                                            ^
+    335|     }
+    336|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: реальные данные (п.4.1–4.4) > 2. before ≠ after ровно у f1bd296a, 92b76f63, 4d0c6875, c8be5fa8, ed3c08f7 (в этом порядке)
+AssertionError: expected [] to deeply equal [ 'f1bd296a', '92b76f63', …(3) ]
+
+- Expected
++ Received
+
+- [
+-   "f1bd296a",
+-   "92b76f63",
+-   "4d0c6875",
+-   "c8be5fa8",
+-   "ed3c08f7",
+- ]
++ []
+
+ ❯ src/analysis/process939.test.ts:353:21
+    351|       }
+    352|     }
+    353|     expect(changed).toEqual(['f1bd296a', '92b76f63', '4d0c6875', 'c8be…
+       |                     ^
+    354|   });
+    355| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: полный cargo test (п.4.5–4.9) > 6. MISSING для всех выборочных, составных и недопустимых команд cargo test через EV
+AssertionError: cargo test --test x: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет успешного запуска через scripts/evidence.mjs",
+-   "status": "missing",
+-   "stepIdx": null,
++   "detail": "Запущено через evidence, код выхода 0",
++   "status": "done",
++   "stepIdx": 5,
+  }
+
+ ❯ src/analysis/process939.test.ts:500:61
+    498| 
+    499|     for (const inner of rejectedCommands) {
+    500|       expect(runCargoGate([mkGateCmd(inner, 5, 0)]), inner).toEqual(MI…
+       |                                                             ^
+    501|     }
+    502|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: полный cargo test (п.4.5–4.9) > 7. Порядок прогонов, коды выхода и отсутствие evidence
+AssertionError: выборочный на шаге 3, полный на шаге 7: expected { status: 'done', stepIdx: 3, …(1) } to deeply equal { status: 'done', stepIdx: 7, …(1) }
+
+- Expected
++ Received
+
+  {
+    "detail": "Запущено через evidence, код выхода 0",
+    "status": "done",
+-   "stepIdx": 7,
++   "stepIdx": 3,
+  }
+
+ ❯ src/analysis/process939.test.ts:508:7
+    506|       runCargoGate([mkGateCmd('cargo test --test x', 3, 0), mkGateCmd(…
+    507|       'выборочный на шаге 3, полный на шаге 7',
+    508|     ).toEqual(done(7));
+       |       ^
+    509| 
+    510|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: полный cargo test (п.4.5–4.9) > 8. Файл правил относит cargo test --test x к gate_cargo_test, но засчитывается только полный прогон
+AssertionError: выборочный прогон с правилами: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет успешного запуска через scripts/evidence.mjs",
+-   "status": "missing",
+-   "stepIdx": null,
++   "detail": "Запущено через evidence, код выхода 0",
++   "status": "done",
++   "stepIdx": 5,
+  }
+
+ ❯ src/analysis/process939.test.ts:537:7
+    535|       }),
+    536|       'выборочный прогон с правилами',
+    537|     ).toEqual(MISSING);
+       |       ^
+    538| 
+    539|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 11 passed (16)
+   Start at  22:47:29
+   Duration  808ms (transform 194ms, setup 0ms, collect 256ms, tests 125ms, environment 0ms, prepare 133ms)
+
