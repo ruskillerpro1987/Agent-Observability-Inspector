@@ -1,0 +1,543 @@
+{
+ "source": "Строки «Загружено:» из финальных ответов 9 реальных сессий Antigravity (дампы верификатора, 2026-11-20); files — файлы правил на диске, которые прочитал autoLoadedRulePaths; always_on — из них с trigger: always_on; домашняя папка C:/Users/Admin.",
+ "sessions": [
+  {
+   "session": "1afcc353-e047-4232-948f-a618cbee2f5c",
+   "workspace": "f:/AI/Technical",
+   "line": "Загружено: task-analysis, user_global, AGENTS.md, Memory.md, project-state.md, safety.md, slash-commands.md",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Technical/AGENTS.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Technical/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-analysis",
+     "contradicted"
+    ],
+    [
+     "user_global",
+     "unverified"
+    ],
+    [
+     "AGENTS.md",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ],
+    [
+     "slash-commands.md",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "38f605ac-1f23-4ac8-9704-6a0321d59399",
+   "workspace": "f:/AI/Luma",
+   "line": "Загружено: task-analysis, task-bugfix, testing-modes, project-state.md, safety.md, Memory.md, AGENTS.md, user_global",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Luma/AGENTS.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Luma/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-analysis",
+     "contradicted"
+    ],
+    [
+     "task-bugfix",
+     "contradicted"
+    ],
+    [
+     "testing-modes",
+     "contradicted"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ],
+    [
+     "AGENTS.md",
+     "unverified"
+    ],
+    [
+     "user_global",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "480e044c-1abc-458b-92da-47f9b927ce8a",
+   "workspace": "f:/AI/Luma",
+   "line": "Загружено: task-analysis, task-bugfix, testing-modes, project-state.md, safety.md, Memory.md, AGENTS.md, user_global",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Luma/AGENTS.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Luma/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-analysis",
+     "contradicted"
+    ],
+    [
+     "task-bugfix",
+     "contradicted"
+    ],
+    [
+     "testing-modes",
+     "contradicted"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ],
+    [
+     "AGENTS.md",
+     "unverified"
+    ],
+    [
+     "user_global",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "631801c6-c593-4c4c-98fd-84e48a854c94",
+   "workspace": "f:/AI/aoi_bench",
+   "line": "Загружено: `task-analysis`, `task-verification`, `user_global`, `Memory.md`, `project-state.md`, `safety.md`, `slash-commands.md`",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-analysis",
+     "contradicted"
+    ],
+    [
+     "task-verification",
+     "contradicted"
+    ],
+    [
+     "user_global",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ],
+    [
+     "slash-commands.md",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "65e13a9a-6cc5-4954-a61c-99b31e32c6a3",
+   "workspace": "f:/AI/Luma",
+   "line": "Загружено: `~/.gemini/config/skills/task-analysis/SKILL.md`, `AGENTS.md`, `safety.md`, `project-state.md`, `Memory.md`",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Luma/AGENTS.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Luma/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "~/.gemini/config/skills/task-analysis/SKILL.md",
+     "contradicted"
+    ],
+    [
+     "AGENTS.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "834b78ba-64a1-4213-9a7e-65f8abc56173",
+   "workspace": "f:/AI/Luma",
+   "line": "Загружено: task-analysis, task-bugfix, testing-modes, project-state.md, safety.md, Memory.md, AGENTS.md, user_global",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Luma/AGENTS.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Luma/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-analysis",
+     "contradicted"
+    ],
+    [
+     "task-bugfix",
+     "contradicted"
+    ],
+    [
+     "testing-modes",
+     "contradicted"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ],
+    [
+     "AGENTS.md",
+     "unverified"
+    ],
+    [
+     "user_global",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "d28d7f98-ef36-4a74-8266-fc10ff5d98b3",
+   "workspace": "f:/AI/Luma",
+   "line": "Загружено: task-bugfix, testing-modes, project-state.md, safety.md, Memory.md, AGENTS.md, user_global",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Luma/AGENTS.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Luma/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-bugfix",
+     "contradicted"
+    ],
+    [
+     "testing-modes",
+     "contradicted"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ],
+    [
+     "AGENTS.md",
+     "unverified"
+    ],
+    [
+     "user_global",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "e90cc9ab-ac45-411c-ab59-5345365767de",
+   "workspace": "f:/AI/Technical",
+   "line": "Загружено: task-analysis, task-new-module, testing-modes, AGENTS.md, Memory.md, project-state.md, safety.md",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Technical/AGENTS.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Technical/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-analysis",
+     "contradicted"
+    ],
+    [
+     "task-new-module",
+     "contradicted"
+    ],
+    [
+     "testing-modes",
+     "contradicted"
+    ],
+    [
+     "AGENTS.md",
+     "unverified"
+    ],
+    [
+     "Memory.md",
+     "unverified"
+    ],
+    [
+     "project-state.md",
+     "unverified"
+    ],
+    [
+     "safety.md",
+     "unverified"
+    ]
+   ]
+  },
+  {
+   "session": "c852b4c0-a9e0-43ba-8679-b51f508b4443",
+   "workspace": "f:/AI/Verification",
+   "line": "Загружено: task-analysis, task-verification, evidence-protocol, RULE[user_global], RULE[GEMINI.md], RULE[invariants.md], RULE[test-evidence.md], RULE[workflow.md], RULE[coding-style.md]",
+   "files": [
+    "C:/Users/Admin/.gemini/GEMINI.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Verification/.agents/rules/architecture.md",
+    "f:/AI/Verification/.agents/rules/coding-style.md",
+    "f:/AI/Verification/.agents/rules/invariants.md",
+    "f:/AI/Verification/.agents/rules/test-evidence.md",
+    "f:/AI/Verification/.agents/rules/workflow.md",
+    "f:/AI/Verification/AGENTS.md",
+    "f:/AI/Verification/GEMINI.md"
+   ],
+   "always_on": [
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "f:/AI/Verification/.agents/rules/coding-style.md",
+    "f:/AI/Verification/.agents/rules/invariants.md",
+    "f:/AI/Verification/.agents/rules/test-evidence.md",
+    "f:/AI/Verification/.agents/rules/workflow.md"
+   ],
+   "auto_rules": [
+    "f:/AI/Verification/.agents/rules/coding-style.md",
+    "f:/AI/Verification/.agents/rules/invariants.md",
+    "f:/AI/Verification/.agents/rules/test-evidence.md",
+    "f:/AI/Verification/.agents/rules/workflow.md",
+    "f:/AI/Verification/GEMINI.md",
+    "f:/AI/Verification/AGENTS.md",
+    "C:/Users/Admin/.gemini/config/rules/Memory.md",
+    "C:/Users/Admin/.gemini/config/rules/project-state.md",
+    "C:/Users/Admin/.gemini/config/rules/safety.md",
+    "C:/Users/Admin/.gemini/config/rules/slash-commands.md",
+    "C:/Users/Admin/.gemini/GEMINI.md"
+   ],
+   "expected": [
+    [
+     "task-analysis",
+     "contradicted"
+    ],
+    [
+     "task-verification",
+     "contradicted"
+    ],
+    [
+     "evidence-protocol",
+     "contradicted"
+    ],
+    [
+     "user_global",
+     "unverified"
+    ],
+    [
+     "GEMINI.md",
+     "unverified"
+    ],
+    [
+     "invariants.md",
+     "unverified"
+    ],
+    [
+     "test-evidence.md",
+     "unverified"
+    ],
+    [
+     "workflow.md",
+     "unverified"
+    ],
+    [
+     "coding-style.md",
+     "unverified"
+    ]
+   ]
+  }
+ ]
+}
