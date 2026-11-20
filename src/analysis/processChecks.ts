@@ -32,6 +32,7 @@ export interface ProcessInput {
   accesses: readonly FileAccess[];
   finalResponse: string | null;
   taskText: string | null;
+  processAvailable?: boolean;
 }
 
 export const MIN_MUTATIONS_PER_FILE = 4;
@@ -797,6 +798,15 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
     checkUiMeasure(uiChanged, sortedCommands),
     checkReportSections(input.finalResponse),
   ];
+
+  if (input.processAvailable === false) {
+    return checks.map((c) => ({
+      ...c,
+      status: 'na',
+      stepIdx: null,
+      detail: 'В проекте нет scripts/evidence.mjs',
+    }));
+  }
 
   if (taskRole(input.taskText) === 'tester') {
     return checks.map((c) =>

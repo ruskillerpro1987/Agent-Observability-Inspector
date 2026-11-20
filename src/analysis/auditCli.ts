@@ -436,6 +436,11 @@ export function runAuditCli({
     config.autoLoadedRules = autoLoadedRulePaths(workspaceRoot, ruleReader);
   }
 
+  if (args.process && ruleReader !== null) {
+    const evidencePath = `${workspaceRoot.replace(/[/\\]+$/, '')}/scripts/evidence.mjs`;
+    config.processAvailable = ruleReader.readText(evidencePath) !== null;
+  }
+
   const packet = buildAuditPacket(steps, config);
   if (promptText !== null && promptText.trim() !== '') {
     packet.prompt = promptText.trimEnd();

@@ -42,6 +42,7 @@ export interface AuditConfig {
   allow?: AllowRule[];
   requiredActions?: RequiredAction[];
   processChecks?: boolean;
+  processAvailable?: boolean;
   codeChecks?: boolean;
   behaviorChecks?: boolean;
   integrityChecks?: boolean;
@@ -1779,6 +1780,7 @@ export function buildAuditPacket(
         accesses,
         finalResponse,
         taskText: effectiveTaskText,
+        processAvailable: config.processAvailable,
       })
     : null;
 
