@@ -1,0 +1,16 @@
+Задача 8e255b0..95f7e6c · последний коммит с кодом a99c086
+✔ Роли (check_roles): ROLES OK, 6 коммитов
+✔ Красный гейт [UNIT]: RUN-6408 на 84fa5f5: exit 1, 3314 passed, 9 failed
+✔ Зелёный гейт [UNIT]: RUN-6462 на a99c086: 3327 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6457 на a99c086: exit 0
+✔ Обязательная команда «npm run build»: RUN-6458 на a99c086: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6467 на a99c086: 3327 passed, 0 failed
+✔ Мутации [src/analysis/loadedClaims.ts]: MUT-002, MUT-003, MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (7/4 разных KILLED на текущей версии, на a99c086: MUT-009)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на a99c086 или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 65
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
