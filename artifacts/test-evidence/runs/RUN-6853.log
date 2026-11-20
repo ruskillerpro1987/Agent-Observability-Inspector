@@ -1,0 +1,6 @@
+c21851c [orchestrator] chore(step-9.39): add task spec (1 файлов)
+dd23d53 [tester      ] test(step-9.39): add process939 tests, real fixtures, and step 9.38 extra test (4 файлов)
+bb568cd [tester      ] test(step-9.39): verifier extra test (1 файлов)
+0c4e691 [builder     ] fix(step-9.39): require full cargo test for gate and treat evidence run logs as unverified (3 файлов)
+558e44d [builder     ] docs: test evidence & state for 0c4e691 (58 файлов)
+ROLES OK (5 коммитов)
