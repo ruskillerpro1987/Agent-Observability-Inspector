@@ -62,6 +62,11 @@ function cleanLoadedItem(rawItem: string): { text: string; hasExplicitRange: boo
 
   s = s.replace(/[.,;:\s]+$/, '').trim();
 
+  const ruleMatch = s.match(/^rule\[([^\]]+)\]$/i);
+  if (ruleMatch) {
+    s = ruleMatch[1];
+  }
+
   if (!s) {
     return null;
   }
@@ -351,6 +356,9 @@ export function extractLoadedClaims(
   const normAutoRules = autoLoadedRules
     .map((p) => normalizePathForMatching(p))
     .filter((p) => p !== '');
+  const hasGlobalGeminiAutoRule = normAutoRules.some((rulePath) =>
+    rulePath.endsWith('/.gemini/gemini.md'),
+  );
   const claims: Claim[] = [];
 
   for (const item of items) {
@@ -395,7 +403,10 @@ export function extractLoadedClaims(
         });
       }
     } else {
-      if (normAutoRules.some((rulePath) => matchFile(item.text, rulePath))) {
+      const isAutoRule =
+        normAutoRules.some((rulePath) => matchFile(item.text, rulePath)) ||
+        (hasGlobalGeminiAutoRule && /^user_global$/i.test(item.text));
+      if (isAutoRule) {
         claims.push({
           kind: 'loaded_file',
           text: item.text,

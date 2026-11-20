@@ -65,6 +65,12 @@ export function autoLoadedRulePaths(
     const root = trimmedRoot.replace(/[/\\]+$/, '');
     collectAlwaysOnFromDir(`${root}/.agents/rules`, reader, result);
     collectAlwaysOnFromDir(`${root}/.agent/rules`, reader, result);
+    for (const fileName of ['GEMINI.md', 'AGENTS.md'] as const) {
+      const filePath = `${root}/${fileName}`;
+      if (reader.readText(filePath) !== null) {
+        result.push(filePath);
+      }
+    }
   }
 
   const trimmedHome = reader.homeDir !== null ? reader.homeDir.trim() : '';
