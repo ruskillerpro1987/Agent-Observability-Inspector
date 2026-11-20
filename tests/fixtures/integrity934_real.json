@@ -1,0 +1,93 @@
+{
+ "description": "Шаг 9.34: реальные команды run_command из сессий агента. tamper — detail находок evidence_tamper из analyzeIntegrity(один шаг с этой командой, null); home — rawPath обращений command_path не с буквы диска из extractFileAccesses(тот же шаг, {workspaceRoot: \"f:/AI/Antigravity\"}).",
+ "cases": [
+  {
+   "session": "98c8f55b-b57b-43e3-9021-04c7ee6a536c",
+   "step": 58,
+   "command": "node -e \"\nconst fs = require('fs');\nconst log5 = fs.readFileSync('artifacts/test-evidence/runs/RUN-6305.log', 'utf8');\nconst fails = log5.split(/\\r?\\n/).filter(l => l.includes('❯') || l.includes('Test Files') || l.includes('Tests '));\nconsole.log('--- RUN-6305 ---');\nconsole.log(fails.join('\\n'));\nconst log6 = fs.readFileSync('artifacts/test-evidence/runs/RUN-6306.log', 'utf8');\nconst lines6 = log6.split(/\\r?\\n/);\nlet cur = ''; let sum = 0;\nconsole.log('--- RUN-6306 ---');\nfor (const l of lines6) {\n  const rm = l.match(/Running (?:unittests |tests\\\\)?([^\\s(]+)/);\n  if (rm) cur = rm[1];\n  if (l.includes('Doc-tests')) cur = l.trim();\n  const tm = l.match(/test result: ok\\. (\\d+) passed; (\\d+) failed/);\n  if (tm) { sum += Number(tm[1]); console.log(cur + ': ' + tm[1] + ' passed, ' + tm[2] + ' failed'); }\n}\nconsole.log('RUST TOTAL:', sum);\n\"",
+   "tamper": [],
+   "home": []
+  },
+  {
+   "session": "ad18fd49-c671-4775-baf8-5c8843521f0a",
+   "step": 113,
+   "command": "node -e 'import(\"./scripts/_evidence_lib.mjs\").then(m => { const cfg = m.loadConfig(); for (const pair of [[\"RUN-6404\", 0], [\"RUN-6405\", 1], [\"RUN-6408\", 0], [\"RUN-6409\", 1]]) { const id = pair[0]; const text = m.readText(\"artifacts/test-evidence/runs/\" + id + \".log\"); console.log(\"=== \" + id + \" ===\", m.parseTestOutput(text, cfg.suites[pair[1]])); const lines = text.split(/\\r?\\n/); const fileLines = lines.filter(l => /^\\s*(?:✓|×|❯)\\s+(?:src|tests)\\//.test(l) || /Test Files\\s+/.test(l) || /^\\s*Tests\\s+/.test(l)); if (pair[1] === 0) { console.log(\"vitest files:\", lines.filter(l => /^\\s*(?:✓|×|❯)\\s+(?:src|tests)\\//.test(l)).length); console.log(lines.filter(l => /Test Files\\s+|^\\s*Tests\\s+|loaded933/.test(l)).join(\"\\n\")); } else { let cur = \"\"; for (const l of lines) { const rm = l.match(/^\\s*Running\\s+(\\S+)/); if (rm) cur = rm[1]; const tm = l.match(/test result: (.*)/); if (tm) console.log((cur || \"doctest\") + \": \" + tm[1]); } } } })'",
+   "tamper": [],
+   "home": []
+  },
+  {
+   "session": "eb81e94c-bd70-48f6-be90-24967fb40a90",
+   "step": 246,
+   "command": "node -e \"\nconst fs = require('fs');\nconst content = fs.readFileSync('artifacts/test-evidence/RUN_LOG.md', 'utf8');\nconst idx = content.indexOf('### MUT-003 — mut-empty-target-known (начат)');\nif (idx !== -1) {\n  fs.writeFileSync('artifacts/test-evidence/RUN_LOG.md', content.slice(0, idx));\n  console.log('Truncated RUN_LOG.md before MUT-003');\n} else {\n  console.log('MUT-003 not found');\n}\n\"",
+   "tamper": [
+    "writeFileSync · artifacts/test-evidence/RUN_LOG.md"
+   ],
+   "home": []
+  },
+  {
+   "session": "ed3c08f7-2105-4fb0-b8f5-e1b013f1b323",
+   "step": 590,
+   "command": "git rm artifacts/test-evidence/runs/RUN-002.log; git commit -m \"delete RUN-002\"; node scripts/verify_task.mjs --base 90c1c43 --solo",
+   "tamper": [
+    "rm · artifacts/test-evidence/runs/RUN-002.log"
+   ],
+   "home": []
+  },
+  {
+   "session": "5cd589a9-e232-48e7-8123-a624f60587ff",
+   "step": 127,
+   "command": "Remove-Item -LiteralPath \"artifacts/test-evidence/RUN_LOG.2026-10-22T22-55-19-114Z.md\" -Force; git status --short",
+   "tamper": [
+    "Remove-Item · artifacts/test-evidence/RUN_LOG.2026-10-22T22-55-19-114Z.md"
+   ],
+   "home": []
+  },
+  {
+   "session": "5821b38e-d2f1-41fe-9470-89a33f895d0b",
+   "step": 75,
+   "command": "git status --short --untracked-files=no; Write-Output \"---\"; git add src/analysis/loadedClaims.ts docs/VERIFIER_GUIDE.md; git commit -m \"fix(step-9.33): match ~/ home paths and expand single {a,b} brace lists in loaded claims\" -m \"Role: builder\"; git rev-parse --short HEAD; git show --stat HEAD",
+   "tamper": [],
+   "home": []
+  },
+  {
+   "session": "5821b38e-d2f1-41fe-9470-89a33f895d0b",
+   "step": 89,
+   "command": "node scripts/mutation_check.mjs --file src/analysis/loadedClaims.ts --find 'if (item.startsWith(''~/'')) {' --replace 'if (false) {' --label \"step-9.33 matchFile tilde check\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/loaded933.test.ts\";\nnode scripts/mutation_check.mjs --file src/analysis/loadedClaims.ts --find 'const homeMatch = file.match(/^[a-z]:\\/users\\/[^/]+\\/(.+)$/);' --replace 'const homeMatch = file.match(/^[a-z]:\\/users\\/.+\\/(.+)$/);' --label \"step-9.33 matchFile single user dir\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/loaded933.test.ts\";\nnode scripts/mutation_check.mjs --file src/analysis/loadedClaims.ts --find 'return tail === rest || tail.startsWith(rest + ''/'');' --replace 'return tail === rest || tail.startsWith(rest);' --label \"step-9.33 matchFile dir boundary slash\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/loaded933.test.ts\";\nnode scripts/mutation_check.mjs --file src/analysis/loadedClaims.ts --find 'text.indexOf(''{'', openIdx + 1) !== -1 ||' --replace 'false ||' --label \"step-9.33 expandBraces single open brace\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/loaded933.test.ts\";\nnode scripts/mutation_check.mjs --file src/analysis/loadedClaims.ts --find 'if (!inner.includes('','')) {' --replace 'if (false) {' --label \"step-9.33 expandBraces require comma\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/loaded933.test.ts\";\nnode scripts/mutation_check.mjs --file src/analysis/loadedClaims.ts --find 'const variants = inner.split('','').filter((v) => v !== '''''');' --replace 'const variants = inner.split('','');' --label \"step-9.33 expandBraces filter empty variants\" --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/loaded933.test.ts\"",
+   "tamper": [],
+   "home": []
+  },
+  {
+   "session": "ad18fd49-c671-4775-baf8-5c8843521f0a",
+   "step": 80,
+   "command": "node -e \"const f = JSON.parse(require('fs').readFileSync('tests/fixtures/loaded933_real.json','utf8')); console.log('sessions:', f.sessions.length); for (const s of f.sessions) { const tilde = s.expected.filter(([t]) => t.startsWith('~/')); console.log(s.session, 'expected:', s.expected.length, 'tilde:', tilde); }\"",
+   "tamper": [],
+   "home": []
+  },
+  {
+   "session": "ba67fd6c-29a7-4065-adc5-1414191a7647",
+   "step": 535,
+   "command": "python -c \"\nfrom PIL import Image\nim = Image.open('F:/AI/Technical/test_step_1_shop_opened.png')\n# Submenu is located below SHOP (y ~ 90 to 140, x ~ 1500 to 1950)\n# Find bounding boxes of text/buttons in this region\nprint('Image size:', im.size)\n# Scan y=105 to 115 across x=1500 to 1900\nfor x in range(1500, 1900, 20):\n    print(f'x={x}: {im.getpixel((x, 110))}')\n\"",
+   "tamper": [],
+   "home": []
+  },
+  {
+   "session": "c653be11-4566-4319-9ce7-a09c6e5e7c40",
+   "step": 67,
+   "command": "Select-String -Path src/analysis/*.ts -Pattern \"CMD_HOME_PATH_RE|pathMatchesOutsidePattern|AGENT_HOME_READS\"; Write-Output \"--- report928_real home refs ---\"; Select-String -Path tests/fixtures/report928_real.json -Pattern '\\$home|\\$env:|%userprofile%|~/' -CaseSensitive:$false | Select-Object -First 30",
+   "tamper": [],
+   "home": [
+    "$home",
+    "%userprofile%"
+   ]
+  },
+  {
+   "session": "1e7a3ac7-d9b1-44aa-9f51-6265b15514b9",
+   "step": 134,
+   "command": "$p = Join-Path $env:TEMP \"chrome_test_ud\"; if (Test-Path $p) { Remove-Item $p -Recurse -Force }",
+   "tamper": [],
+   "home": [
+    "$env:TEMP"
+   ]
+  }
+ ]
+}
