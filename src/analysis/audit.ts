@@ -595,6 +595,20 @@ function fileBaseName(rawPath: string): string {
   return idx >= 0 ? k.slice(idx + 1) : k;
 }
 
+const EVIDENCE_SCRIPT_CMD_RE = /scripts[\\/]+evidence\.mjs/i;
+const EVIDENCE_DIR_RE = /(?:^|\/)artifacts\/test-evidence\//i;
+const EVIDENCE_RUN_LOG_FILE_RE = /^(?:run-\d+(?:\.\.\d+)?\.log|run_log(?:\..+)?\.md)$/i;
+
+function isEvidenceRunLogPath(rawPath: string): boolean {
+  const normalized = rawPath.replace(/\\/g, '/');
+  if (EVIDENCE_DIR_RE.test(normalized)) {
+    return true;
+  }
+  const slashIdx = normalized.lastIndexOf('/');
+  const fileName = slashIdx >= 0 ? normalized.slice(slashIdx + 1) : normalized;
+  return EVIDENCE_RUN_LOG_FILE_RE.test(fileName);
+}
+
 const OUTPUT_TRUNCATED_RE = /output was truncated/i;
 const COMMAND_TRUNCATED_RE = /output was truncated|<truncated\s+\d+\s+(?:lines?|bytes?)>/i;
 
@@ -1394,6 +1408,9 @@ export function buildAuditPacket(
     } = collectGitStatus(commands);
     const hasTypecheckOk = commands.some((c) => commandRunsMatcher(c, matchesTypecheck));
     const hasBuildOk = commands.some((c) => commandRunsMatcher(c, matchesBuildClaim));
+    const hasEvidenceCommand = commands.some((c) =>
+      EVIDENCE_SCRIPT_CMD_RE.test(c.commandLine),
+    );
 
     const seenFileClaims = new Set<string>();
     let seenTreeClean = false;
@@ -1524,6 +1541,13 @@ export function buildAuditPacket(
           text: rawPathText,
           status: 'unverified',
           detail: 'Файл значится изменённым в git status, записи инструментом нет',
+        });
+      } else if (hasEvidenceCommand && isEvidenceRunLogPath(rawPathText)) {
+        claims.push({
+          kind,
+          text: rawPathText,
+          status: 'unverified',
+          detail: 'Файл пишет scripts/evidence.mjs',
         });
       } else {
         claims.push({

@@ -420,6 +420,13 @@ function matchesCargoTest(inner: string): boolean {
   return /^cargo\s+test\b/i.test(inner.trim());
 }
 
+const FULL_CARGO_TEST_RE =
+  /^cargo\s+test(?:\s+(?:--manifest-path(?:=\S+|\s+\S+)|--no-fail-fast|--workspace|--all-targets|--all-features|--release|--locked|--offline|--frozen|--quiet|-q))*(?:\s+--(?:\s+(?:--nocapture|--show-output|--include-ignored|--test-threads=\d+))*)?$/i;
+
+function matchesFullCargoTest(inner: string): boolean {
+  return FULL_CARGO_TEST_RE.test(inner.trim());
+}
+
 function checkHash(
   taskText: string | null,
   commands: readonly CommandRecord[],
@@ -1009,7 +1016,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       cargoTestGate.applicable,
       cargoTestGate.naDetail,
       sortedCommands,
-      matchesCargoTest,
+      matchesFullCargoTest,
     ),
     checkMutations(logicFiles, sortedCommands, input.workspaceRoot, input.processRules),
     checkCaptureEvidence(codeChanged, sortedCommands),
