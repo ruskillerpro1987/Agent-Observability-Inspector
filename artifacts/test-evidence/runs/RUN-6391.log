@@ -1,0 +1,57 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/loaded932.test.ts src/analysis/autoRules.test.ts src/analysis/audit31.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/autoRules.test.ts (15 tests) 16ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 50ms
+ ❯ src/analysis/loaded932.test.ts (10 tests | 1 failed) 30ms
+   ✓ шаг 9.32: реальные данные loaded932_real.json (п.5.1–5.3) > 1. 9 реальных сессий: autoLoadedRulePaths и extractLoadedClaims совпадают с auto_rules и expected 7ms
+   ✓ шаг 9.32: реальные данные loaded932_real.json (п.5.1–5.3) > 2. в 9 реальных сессиях все 15 заявлений AGENTS.md, GEMINI.md, user_global имеют статус unverified и detail автоправила 2ms
+   ✓ шаг 9.32: реальные данные loaded932_real.json (п.5.1–5.3) > 3. с пустым списком автоправил (как --no-auto-rules) те же пункты имеют статус contradicted 1ms
+   ✓ шаг 9.32: синтетика autoLoadedRulePaths и loadedClaims (п.5.4–5.8) > 4. порядок autoLoadedRulePaths: .agents/rules → .agent/rules → GEMINI.md → AGENTS.md → ~/.gemini/config/rules → ~/.gemini/GEMINI.md 0ms
+   ✓ шаг 9.32: синтетика autoLoadedRulePaths и loadedClaims (п.5.4–5.8) > 5. отсутствие файла, концевые слэши корня, пустой корень, AGENTS.md только в подпапке и README.md в корне 0ms
+   ✓ шаг 9.32: синтетика autoLoadedRulePaths и loadedClaims (п.5.4–5.8) > 6. parseLoadedItems: снимает обёртку RULE[имя] только с пункта целиком в любом регистре 0ms
+   ✓ шаг 9.32: синтетика autoLoadedRulePaths и loadedClaims (п.5.4–5.8) > 7. RULE[x.md] при чтении f:/W/docs/x.md через view_file — confirmed с текстом x.md 1ms
+   × шаг 9.32: синтетика autoLoadedRulePaths и loadedClaims (п.5.4–5.8) > 8. user_global: сверяется только с домашним /.gemini/gemini.md в любом регистре и со слэшами 8ms
+     → expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   ✓ шаг 9.32: CLI и документация (п.5.9–5.10) > 9. runAuditCli с ruleReader и --no-auto-rules для AGENTS.md, RULE[GEMINI.md], user_global 8ms
+   ✓ шаг 9.32: CLI и документация (п.5.9–5.10) > 10. docs/VERIFIER_GUIDE.md описывает GEMINI.md, AGENTS.md, RULE[...] и user_global 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/loaded932.test.ts > шаг 9.32: синтетика autoLoadedRulePaths и loadedClaims (п.5.4–5.8) > 8. user_global: сверяется только с домашним /.gemini/gemini.md в любом регистре и со слэшами
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "В сессии нет чтения этого файла",
++     "detail": "Файл правил подставляется в контекст автоматически",
+      "kind": "loaded_file",
+-     "status": "contradicted",
++     "status": "unverified",
+      "text": "user_global",
+    },
+  ]
+
+ ❯ src/analysis/loaded932.test.ts:308:7
+    306|         'f:/W/.agents/rules/a.md',
+    307|       ]),
+    308|     ).toEqual([
+       |       ^
+    309|       {
+    310|         kind: 'loaded_file',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 57 passed (58)
+   Start at  07:11:05
+   Duration  689ms (transform 320ms, setup 0ms, collect 823ms, tests 96ms, environment 1ms, prepare 369ms)
+
