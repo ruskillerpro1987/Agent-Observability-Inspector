@@ -33,9 +33,35 @@ export interface ProcessInput {
   finalResponse: string | null;
   taskText: string | null;
   processAvailable?: boolean;
+  processRules?: ProcessRules | null;
 }
 
 export const MIN_MUTATIONS_PER_FILE = 4;
+
+// CONTRACT-STUB (шаг 9.38): заготовка orchestrator, реализация — builder.
+export const PROCESS_RULES_FILE = 'scripts/evidence.config.json';
+
+export type GateId =
+  | 'gate_typecheck'
+  | 'gate_build'
+  | 'gate_tests'
+  | 'gate_cargo_fmt'
+  | 'gate_cargo_clippy'
+  | 'gate_cargo_test';
+
+export interface ProcessRules {
+  mutationPaths: string[];
+  mutationExclude: string[];
+  gates: Partial<Record<GateId, string[] | null>>;
+}
+
+export function projectGlobMatch(_rel: string, _glob: string): boolean {
+  return false;
+}
+
+export function parseProcessRules(_text: string): ProcessRules | null {
+  return null;
+}
 
 const TASK_ROLE_RE =
   /(?<![\p{L}\p{N}_])(?:(?:роль|role)(?:\s*:\s*|\s+)|ты\s*[—-]\s*)(tester|builder|auditor|orchestrator)(?![\p{L}\p{N}_])/iu;
