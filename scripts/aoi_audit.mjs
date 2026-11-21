@@ -158,6 +158,16 @@ async function main() {
       ? sessionRulesFromJson(rawJson.session_rules)
       : null;
 
+  const trajectoryType =
+    rawJson !== null &&
+    typeof rawJson === 'object' &&
+    !Array.isArray(rawJson) &&
+    rawJson.trajectory !== null &&
+    typeof rawJson.trajectory === 'object' &&
+    typeof rawJson.trajectory.trajectory_type === 'number'
+      ? rawJson.trajectory.trajectory_type
+      : null;
+
   let requireFileText = null;
   if (args.requireFile !== null) {
     try {
@@ -232,6 +242,7 @@ async function main() {
       workspaceUri,
       parentCascadeId,
       sessionRules,
+      trajectoryType,
     });
   } catch (e) {
     const prefix = args.repo

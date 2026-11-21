@@ -324,6 +324,7 @@ export function extractSteps(json: unknown): ExtractStepsResult {
 }
 
 const FILE_URI_PREFIX = 'file:///';
+const BTW_TRAJECTORY_TYPE = 22;
 
 export function workspaceFromUri(uri: unknown): string | null {
   if (typeof uri !== 'string' || !uri.startsWith(FILE_URI_PREFIX)) {
@@ -364,7 +365,6 @@ export interface RunAuditCliInput {
   workspaceUri?: string | null;
   parentCascadeId?: string | null;
   sessionRules?: SessionRules | null;
-  // CONTRACT-STUB 9.48: trajectory_type сессии (22 — ветка btw); вход пока не используется, логику пишет builder.
   trajectoryType?: number | null;
 }
 
@@ -386,6 +386,7 @@ export function runAuditCli({
   workspaceUri = null,
   parentCascadeId = null,
   sessionRules = null,
+  trajectoryType = null,
 }: RunAuditCliInput): RunAuditCliResult {
   if (args.telemetry && !telemetry) {
     return {
@@ -471,7 +472,7 @@ export function runAuditCli({
   }
 
   if (!args.noAutoRules) {
-    if (sessionRules !== null) {
+    if (sessionRules !== null && trajectoryType !== BTW_TRAJECTORY_TYPE) {
       config.autoLoadedRules = injectedRulePaths(
         sessionRules.injected,
         ruleReader?.homeDir ?? null,
