@@ -53,6 +53,7 @@ export interface ProcessRules {
   mutationPaths: string[];
   mutationExclude: string[];
   gates: Partial<Record<GateId, string[] | null>>;
+  suites?: { file: string; command: string }[];
 }
 
 function isPlainObject(value: unknown): value is Record<string, unknown> {
@@ -137,7 +138,25 @@ export function parseProcessRules(text: string): ProcessRules | null {
     }
   }
 
-  return { mutationPaths, mutationExclude, gates };
+  const suites: { file: string; command: string }[] = [];
+  if (Array.isArray(parsed.suites)) {
+    for (const entry of parsed.suites) {
+      if (
+        isPlainObject(entry) &&
+        typeof entry.file === 'string' &&
+        entry.file !== '' &&
+        typeof entry.command === 'string'
+      ) {
+        suites.push({ file: entry.file, command: entry.command });
+      }
+    }
+  }
+
+  const result: ProcessRules = { mutationPaths, mutationExclude, gates };
+  if (suites.length > 0) {
+    result.suites = suites;
+  }
+  return result;
 }
 
 const TASK_ROLE_RE =
@@ -496,6 +515,34 @@ function checkHash(
   };
 }
 
+const CAPTURE_LINE_PREFIX = '[capture] ';
+const CAPTURE_SUCCESS_END_RE = /\(exit 0, RUN-\d+\)\s*$/;
+
+function parseCaptureSuccessFile(line: string): string | null {
+  if (!line.startsWith(CAPTURE_LINE_PREFIX)) {
+    return null;
+  }
+  const rest = line.slice(CAPTURE_LINE_PREFIX.length);
+  const sepIdx = rest.indexOf(': ');
+  if (sepIdx <= 0) {
+    return null;
+  }
+  if (!CAPTURE_SUCCESS_END_RE.test(rest.slice(sepIdx + 2))) {
+    return null;
+  }
+  return rest.slice(0, sepIdx);
+}
+
+function hasCaptureSuccess(output: string, files: ReadonlySet<string>): boolean {
+  for (const line of output.split('\n')) {
+    const file = parseCaptureSuccessFile(line);
+    if (file !== null && files.has(file)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function checkEvidenceGate(
   id: ProcessCheckId,
   label: string,
@@ -503,6 +550,7 @@ function checkEvidenceGate(
   naDetail: string,
   commands: readonly CommandRecord[],
   matcher: (inner: string) => boolean,
+  suites?: readonly { file: string; command: string }[],
 ): ProcessCheck {
   if (!applicable) {
     return {
@@ -515,19 +563,38 @@ function checkEvidenceGate(
     };
   }
 
-  const hit = commands.find(
-    (c) => c.exitCode === 0 && evidenceInners(c.commandLine).some(matcher),
-  );
+  const captureFiles = suites
+    ? new Set(suites.filter((s) => matcher(s.command)).map((s) => s.file))
+    : null;
 
-  if (hit) {
-    return {
-      id,
-      label,
-      status: 'done',
-      severity: 'error',
-      stepIdx: hit.stepIdx,
-      detail: 'Запущено через evidence, код выхода 0',
-    };
+  for (const c of commands) {
+    if (c.exitCode !== 0) {
+      continue;
+    }
+    if (evidenceInners(c.commandLine).some(matcher)) {
+      return {
+        id,
+        label,
+        status: 'done',
+        severity: 'error',
+        stepIdx: c.stepIdx,
+        detail: 'Запущено через evidence, код выхода 0',
+      };
+    }
+    if (
+      captureFiles !== null &&
+      runsNodeScript(c.commandLine, 'capture_evidence') &&
+      hasCaptureSuccess(c.output, captureFiles)
+    ) {
+      return {
+        id,
+        label,
+        status: 'done',
+        severity: 'error',
+        stepIdx: c.stepIdx,
+        detail: 'Запущено через capture_evidence, код выхода 0',
+      };
+    }
   }
 
   return {
@@ -968,6 +1035,8 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
     input.processRules,
   );
 
+  const processSuites = input.processRules?.suites;
+
   const checks: ProcessCheck[] = [
     checkHash(input.taskText, sortedCommands, firstWriteStepIdx),
     checkEvidenceGate(
@@ -977,6 +1046,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       typecheckGate.naDetail,
       sortedCommands,
       matchesTypecheck,
+      processSuites,
     ),
     checkEvidenceGate(
       'gate_build',
@@ -985,6 +1055,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       buildGate.naDetail,
       sortedCommands,
       matchesBuild,
+      processSuites,
     ),
     checkEvidenceGate(
       'gate_tests',
@@ -993,6 +1064,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       testsGate.naDetail,
       sortedCommands,
       matchesFullTests,
+      processSuites,
     ),
     checkEvidenceGate(
       'gate_cargo_fmt',
@@ -1001,6 +1073,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       cargoFmtGate.naDetail,
       sortedCommands,
       matchesCargoFmt,
+      processSuites,
     ),
     checkEvidenceGate(
       'gate_cargo_clippy',
@@ -1009,6 +1082,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       cargoClippyGate.naDetail,
       sortedCommands,
       matchesCargoClippy,
+      processSuites,
     ),
     checkEvidenceGate(
       'gate_cargo_test',
@@ -1017,6 +1091,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       cargoTestGate.naDetail,
       sortedCommands,
       matchesFullCargoTest,
+      processSuites,
     ),
     checkMutations(logicFiles, sortedCommands, input.workspaceRoot, input.processRules),
     checkCaptureEvidence(codeChanged, sortedCommands),
