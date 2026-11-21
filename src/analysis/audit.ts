@@ -1117,7 +1117,8 @@ export function buildAuditPacket(
     }
   }
   const taskLines = resolvedTaskText !== null ? resolvedTaskText.split(/\r\n|\r|\n/) : [];
-  const isTesterRole = taskRole(resolvedTaskText) === 'tester';
+  const resolvedTaskRole = taskRole(resolvedTaskText);
+  const isTesterRole = resolvedTaskRole === 'tester';
 
   const allowedPrefixes: string[] = [];
   for (const rawAllowed of config.allowedOutside ?? []) {
@@ -1231,8 +1232,13 @@ export function buildAuditPacket(
             }
 
             if (firstMentionLine === 0) {
-              severity = 'error';
-              detail = `${acc.tool} (write) · в задании не упомянут`;
+              if (resolvedTaskRole === null) {
+                severity = 'warning';
+                detail = `${acc.tool} (write) · в задании не упомянут, роль в задании не указана`;
+              } else {
+                severity = 'error';
+                detail = `${acc.tool} (write) · в задании не упомянут`;
+              }
             } else if (firstProhibitLine > 0) {
               severity = 'error';
               const quote = formatQuote(taskLines[firstProhibitLine - 1]);
