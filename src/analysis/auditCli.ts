@@ -322,18 +322,33 @@ export function extractSteps(json: unknown): ExtractStepsResult {
   return { error: 'В JSON нет списка шагов (ожидался массив или объект с полем steps)' };
 }
 
-/** CONTRACT-STUB 9.43: папка проекта из workspace_uri сессии; тело пишет builder. */
-export function workspaceFromUri(_uri: unknown): string | null {
-  throw new Error('CONTRACT-STUB 9.43: workspaceFromUri не реализована');
+const FILE_URI_PREFIX = 'file:///';
+
+export function workspaceFromUri(uri: unknown): string | null {
+  if (typeof uri !== 'string' || !uri.startsWith(FILE_URI_PREFIX)) {
+    return null;
+  }
+  let decoded: string;
+  try {
+    decoded = decodeURIComponent(uri.slice(FILE_URI_PREFIX.length));
+  } catch {
+    return null;
+  }
+  const withPrefix = /^[A-Za-z]:/.test(decoded) ? decoded : `/${decoded}`;
+  const trimmed = withPrefix.replace(/\/+$/, '');
+  return trimmed === '' ? null : trimmed;
 }
 
-/** CONTRACT-STUB 9.43: корень проекта — явный root, угадывание, папка из workspace_uri; тело пишет builder. */
 export function resolveWorkspaceRoot(
-  _explicitRoot: string | null,
-  _steps: readonly DecodedStep[],
-  _workspaceUri: unknown,
+  explicitRoot: string | null,
+  steps: readonly DecodedStep[],
+  workspaceUri: unknown,
 ): string | null {
-  throw new Error('CONTRACT-STUB 9.43: resolveWorkspaceRoot не реализована');
+  const trimmed = explicitRoot !== null ? explicitRoot.trim() : '';
+  if (trimmed !== '') {
+    return trimmed;
+  }
+  return guessWorkspaceRoot(steps) ?? workspaceFromUri(workspaceUri);
 }
 
 export interface RunAuditCliInput {
@@ -345,7 +360,6 @@ export interface RunAuditCliInput {
   repoReader?: RepoReader | null;
   telemetry?: SessionTelemetry | null;
   ruleReader?: RuleReader | null;
-  // CONTRACT-STUB 9.43: принимается, но пока не используется.
   workspaceUri?: string | null;
 }
 
@@ -364,6 +378,7 @@ export function runAuditCli({
   repoReader = null,
   telemetry = null,
   ruleReader = null,
+  workspaceUri = null,
 }: RunAuditCliInput): RunAuditCliResult {
   if (args.telemetry && !telemetry) {
     return {
@@ -373,8 +388,7 @@ export function runAuditCli({
     };
   }
 
-  const explicitRoot = args.root !== null ? args.root.trim() : '';
-  const workspaceRoot = explicitRoot !== '' ? explicitRoot : guessWorkspaceRoot(steps);
+  const workspaceRoot = resolveWorkspaceRoot(args.root, steps, workspaceUri);
 
   if (!workspaceRoot) {
     return {

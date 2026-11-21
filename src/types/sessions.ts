@@ -54,7 +54,6 @@ export interface SessionDetails {
   trajectory: TrajectoryMeta;
   parent_cascade_id: string | null;
   parent_missing: boolean;
-  // CONTRACT-STUB 9.43: поле объявлено orchestrator; заполняет builder.
   workspace_uri?: string | null;
   step_count: number;
   steps: DecodedStep[];

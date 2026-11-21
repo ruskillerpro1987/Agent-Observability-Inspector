@@ -28,12 +28,8 @@ registerHooks({
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT_DIR = resolve(__dirname, '..');
 
-const { EXIT_CODES, USAGE, extractSteps, parseCliArgs, runAuditCli } = await import(
-  pathToFileURL(resolve(ROOT_DIR, 'src/analysis/auditCli.ts')).href
-);
-const { guessWorkspaceRoot } = await import(
-  pathToFileURL(resolve(ROOT_DIR, 'src/analysis/auditExport.ts')).href
-);
+const { EXIT_CODES, USAGE, extractSteps, parseCliArgs, resolveWorkspaceRoot, runAuditCli } =
+  await import(pathToFileURL(resolve(ROOT_DIR, 'src/analysis/auditCli.ts')).href);
 
 async function main() {
   const parsed = parseCliArgs(process.argv.slice(2));
@@ -139,6 +135,14 @@ async function main() {
       ? rawJson.telemetry
       : null;
 
+  const workspaceUri =
+    rawJson !== null &&
+    typeof rawJson === 'object' &&
+    !Array.isArray(rawJson) &&
+    typeof rawJson.workspace_uri === 'string'
+      ? rawJson.workspace_uri
+      : null;
+
   let requireFileText = null;
   if (args.requireFile !== null) {
     try {
@@ -165,8 +169,7 @@ async function main() {
 
   let repoReader = null;
   if (args.repo) {
-    const explicitRoot = args.root !== null ? args.root.trim() : '';
-    const repoRoot = explicitRoot !== '' ? explicitRoot : guessWorkspaceRoot(extracted.steps);
+    const repoRoot = resolveWorkspaceRoot(args.root, extracted.steps, workspaceUri);
     if (!repoRoot) {
       process.stderr.write('Не удалось определить корень проекта — укажите --root.\n');
       process.exitCode = EXIT_CODES.usage;
@@ -211,6 +214,7 @@ async function main() {
       repoReader,
       telemetry,
       ruleReader,
+      workspaceUri,
     });
   } catch (e) {
     const prefix = args.repo

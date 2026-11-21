@@ -448,7 +448,6 @@ fn finish_attempts<T>(
 pub struct SessionIdentity {
     pub trajectory_meta: TrajectoryMeta,
     pub parent_cascade_id: Option<String>,
-    // CONTRACT-STUB 9.43: поле объявлено orchestrator; значение читает builder (поле 7 trajectory_metadata_blob).
     pub workspace_uri: Option<String>,
 }
 
@@ -575,11 +574,21 @@ fn read_identity_from_snapshot(
         parent_cascade_id = Some(s.to_string());
     }
 
+    let field7: Vec<_> = wire_msg.fields_with_number(7).collect();
+    let workspace_uri = if field7.len() == 1 {
+        field7[0]
+            .as_str()
+            .ok()
+            .filter(|s| !s.is_empty())
+            .map(str::to_string)
+    } else {
+        None
+    };
+
     Ok(SessionIdentity {
         trajectory_meta,
         parent_cascade_id,
-        // CONTRACT-STUB 9.43: всегда None до builder.
-        workspace_uri: None,
+        workspace_uri,
     })
 }
 
