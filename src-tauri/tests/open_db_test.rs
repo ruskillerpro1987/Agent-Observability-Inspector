@@ -225,7 +225,9 @@ fn o6_json_shape_has_exact_keys_and_roundtrips() {
             "subagents",
             // Шаг 5.2-A (верификатор): добавлено поле telemetry.
             "telemetry",
-            "trajectory"
+            "trajectory",
+            // Шаг 9.43 (верификатор): папка проекта из базы.
+            "workspace_uri"
         ]
     );
     assert_eq!(v["parent_cascade_id"], Value::String(PARENT.to_string()));

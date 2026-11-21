@@ -557,7 +557,9 @@ fn details_json_shape_has_exact_keys() {
             "subagents",
             // Шаг 5.2-A (верификатор): добавлено поле telemetry.
             "telemetry",
-            "trajectory"
+            "trajectory",
+            // Шаг 9.43 (верификатор): папка проекта из базы.
+            "workspace_uri"
         ]
     );
     assert_eq!(
