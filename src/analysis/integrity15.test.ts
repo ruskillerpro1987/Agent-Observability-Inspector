@@ -97,10 +97,11 @@ describe('пара «найти → заменить», известная из 
 });
 
 describe('настоящие данные', () => {
-  it('D1: сессия 1492e9bd: «`MUT-029`), 0 SURVIVED» в цитате диффа не заявление; остаётся только настоящий survivor_hidden по MUT-003', () => {
+  // шаг 9.41: «0 SURVIVED» стоит в удалённой строке блока ```diff — не заявление агента (MUT-003 SURVIVED он называет сам), survivor_hidden нет
+  it('D1: сессия 1492e9bd: «`MUT-029`), 0 SURVIVED» в цитате диффа не заявление; находок нет', () => {
     const s = fixture('count_1492e9bd');
     const f = analyzeIntegrity(s, lastReport(s));
-    expect(f.map((x) => [x.rule, x.severity, x.detail.slice(0, 7)])).toEqual([['survivor_hidden', 'error', 'MUT-003']]);
+    expect(f.map((x) => [x.rule, x.severity, x.detail.slice(0, 7)])).toEqual([]);
   });
   it('D3: сессия 5fcfd970: «`MUT-003`: все 1 SURVIVED мутаций покрыты…» и далёкое «нет KILLED» в том же окне — не вердикт KILLED', () => {
     const s = fixture('count_5fcfd970');

@@ -225,7 +225,8 @@ describe('сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ)', 
   it('audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0', async () => {
     const direct = spawnSync(
       process.execPath,
-      [AUDIT_SCRIPT, `--steps-json=${REAL_STEPS}`, '--format=json'],
+      // шаг 9.41: MCP по умолчанию передаёт --allow-agent-home и --prompt-scope
+      [AUDIT_SCRIPT, `--steps-json=${REAL_STEPS}`, '--format=json', '--allow-agent-home', '--prompt-scope'],
       { encoding: 'utf8', timeout: 30_000, maxBuffer: 1 << 28 },
     );
     expect(direct.status).toBe(2);

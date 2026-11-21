@@ -573,12 +573,20 @@ describe('buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ)'
       }),
     ).toEqual({
       ok: true,
-      argv: ['--steps-json=s.json', '--format=json', '--no-process', '--repo', '--require=A = x'],
+      argv: [
+        '--steps-json=s.json',
+        '--format=json',
+        '--allow-agent-home',
+        '--no-process',
+        '--prompt-scope',
+        '--repo',
+        '--require=A = x',
+      ], // шаг 9.41: allow_agent_home и prompt_scope включены по умолчанию
     });
 
     expect(buildAuditArgv({ path: 's.db', root: '--out=x' })).toEqual({
       ok: true,
-      argv: ['s.db', '--format=md', '--root=--out=x'],
+      argv: ['s.db', '--format=md', '--root=--out=x', '--allow-agent-home', '--prompt-scope'],
     });
   });
 
@@ -640,7 +648,7 @@ describe('buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ)'
       }),
     ).toEqual({
       ok: true,
-      argv: ['s.db', '--format=md'],
+      argv: ['s.db', '--format=md', '--allow-agent-home', '--prompt-scope'], // шаг 9.41: включены по умолчанию
     });
   });
 });
