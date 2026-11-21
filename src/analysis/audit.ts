@@ -53,6 +53,16 @@ export interface AuditConfig {
   autoLoadedRules?: string[];
   repoChecks?: boolean;
   repoReader?: RepoReader;
+  // CONTRACT-STUB 9.44: принимается, но пока не используется.
+  parentCascadeId?: string | null;
+}
+
+/** CONTRACT-STUB 9.44: предупреждение «отчёт саба ушёл оркестратору»; тело пишет builder. */
+export function subReportFinding(
+  _steps: readonly DecodedStep[],
+  _parentCascadeId: string | null | undefined,
+): Finding | null {
+  throw new Error('CONTRACT-STUB 9.44: subReportFinding не реализована');
 }
 
 export const AGENT_HOME_READS = [

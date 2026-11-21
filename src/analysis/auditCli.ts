@@ -361,6 +361,8 @@ export interface RunAuditCliInput {
   telemetry?: SessionTelemetry | null;
   ruleReader?: RuleReader | null;
   workspaceUri?: string | null;
+  // CONTRACT-STUB 9.44: принимается, но пока не используется.
+  parentCascadeId?: string | null;
 }
 
 export interface RunAuditCliResult {
