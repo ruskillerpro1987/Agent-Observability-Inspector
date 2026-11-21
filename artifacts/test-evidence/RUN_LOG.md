@@ -1555,3 +1555,45 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-6954 — step-9.41 check_roles
+- Время: 2026-11-21T08:58:17.751Z · длительность 0.3s
+- HEAD: `b5016d6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 4525c4a`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6954.log` (sha256 b04e8874dc79d3b9)
+
+```text
+c74d86f [orchestrator] chore(step-9.41): add task spec (1 файлов)
+dd43f21 [tester      ] test(step-9.41): add integrity941 and mcpDefaults941 tests, fixture, and verifier test updates (6 файлов)
+a104a2f [builder     ] feat(step-9.41): enable MCP defaults and ignore quoted blocks and markdown counts in integrity (3 файлов)
+b5016d6 [builder     ] docs: test evidence & state for a104a2f (48 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-6955 — step-9.41 verify_task
+- Время: 2026-11-21T08:58:18.230Z · длительность 0.5s
+- HEAD: `b5016d6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4525c4a`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6955.log` (sha256 02c0f2ecf7085c93)
+
+```text
+Задача 4525c4a..b5016d6 · последний коммит с кодом a104a2f
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6916 на dd43f21: exit 1, 3457 passed, 22 failed
+✔ Зелёный гейт [UNIT]: RUN-6951 на a104a2f: 3479 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6922 на a104a2f: exit 0
+✔ Обязательная команда «npm run build»: RUN-6923 на a104a2f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6952 на a104a2f: 3479 passed, 0 failed
+✔ Мутации [src/analysis/integrity.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на a104a2f: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
+✔ Мутации [src/analysis/mcpServer.ts]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на a104a2f: MUT-006, MUT-007, MUT-008, MUT-009)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 45
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+

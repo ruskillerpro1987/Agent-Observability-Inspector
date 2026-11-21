@@ -1,0 +1,5 @@
+c74d86f [orchestrator] chore(step-9.41): add task spec (1 файлов)
+dd43f21 [tester      ] test(step-9.41): add integrity941 and mcpDefaults941 tests, fixture, and verifier test updates (6 файлов)
+a104a2f [builder     ] feat(step-9.41): enable MCP defaults and ignore quoted blocks and markdown counts in integrity (3 файлов)
+b5016d6 [builder     ] docs: test evidence & state for a104a2f (48 файлов)
+ROLES OK (4 коммитов)
