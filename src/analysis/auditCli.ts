@@ -4,7 +4,7 @@ import type { SessionTelemetry } from '../types/telemetry';
 import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
-import { autoLoadedRulePaths, type RuleReader } from './autoRules';
+import { autoLoadedRulePaths, injectedRulePaths, type RuleReader } from './autoRules';
 import { parseProcessRules, PROCESS_RULES_FILE } from './processChecks';
 import type { RepoReader } from './repoCheck';
 import { maskDeep } from './secretMask';
@@ -363,7 +363,6 @@ export interface RunAuditCliInput {
   ruleReader?: RuleReader | null;
   workspaceUri?: string | null;
   parentCascadeId?: string | null;
-  // CONTRACT-STUB 9.47: принимается, но пока не используется.
   sessionRules?: SessionRules | null;
 }
 
@@ -384,6 +383,7 @@ export function runAuditCli({
   ruleReader = null,
   workspaceUri = null,
   parentCascadeId = null,
+  sessionRules = null,
 }: RunAuditCliInput): RunAuditCliResult {
   if (args.telemetry && !telemetry) {
     return {
@@ -468,8 +468,19 @@ export function runAuditCli({
     config.allowedOutsideWrites = [...AGENT_HOME_WRITES];
   }
 
-  if (ruleReader !== null && !args.noAutoRules) {
-    config.autoLoadedRules = autoLoadedRulePaths(workspaceRoot, ruleReader);
+  if (!args.noAutoRules) {
+    if (sessionRules !== null) {
+      config.autoLoadedRules = injectedRulePaths(
+        sessionRules.injected,
+        ruleReader?.homeDir ?? null,
+      );
+      config.notInjectedRules = {
+        excluded: sessionRules.excluded,
+        conditional: sessionRules.conditional,
+      };
+    } else if (ruleReader !== null) {
+      config.autoLoadedRules = autoLoadedRulePaths(workspaceRoot, ruleReader);
+    }
   }
 
   if (args.process && ruleReader !== null) {

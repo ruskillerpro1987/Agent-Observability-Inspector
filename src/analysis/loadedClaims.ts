@@ -357,7 +357,7 @@ export function extractLoadedClaims(
   steps: readonly DecodedStep[],
   commands: readonly CommandRecord[],
   autoLoadedRules: readonly string[] = [],
-  _notInjectedRules: NotInjectedRules = { excluded: [], conditional: [] }, // CONTRACT-STUB 9.47: пока не используется
+  notInjectedRules: NotInjectedRules = { excluded: [], conditional: [] },
 ): Claim[] {
   if (!finalResponse || typeof finalResponse !== 'string' || finalResponse.trim() === '') {
     return [];
@@ -406,6 +406,12 @@ export function extractLoadedClaims(
 
   const allReadFiles = Array.from(readsByFile.values());
   const normAutoRules = autoLoadedRules
+    .map((p) => normalizePathForMatching(p))
+    .filter((p) => p !== '');
+  const normExcludedRules = notInjectedRules.excluded
+    .map((p) => normalizePathForMatching(p))
+    .filter((p) => p !== '');
+  const normConditionalRules = notInjectedRules.conditional
     .map((p) => normalizePathForMatching(p))
     .filter((p) => p !== '');
   const hasGlobalGeminiAutoRule = normAutoRules.some((rulePath) =>
@@ -471,6 +477,20 @@ export function extractLoadedClaims(
           text: item.text,
           status: 'unverified',
           detail: 'Файл упомянут в командах, чтения инструментом нет',
+        });
+      } else if (normExcludedRules.some((rulePath) => matchFile(item.text, rulePath))) {
+        claims.push({
+          kind: 'loaded_file',
+          text: item.text,
+          status: 'contradicted',
+          detail: 'Правило не подставлялось в сессию (превышен бюджет правил), чтения нет',
+        });
+      } else if (normConditionalRules.some((rulePath) => matchFile(item.text, rulePath))) {
+        claims.push({
+          kind: 'loaded_file',
+          text: item.text,
+          status: 'contradicted',
+          detail: 'Условное правило: в сессии было только его описание, чтения нет',
         });
       } else {
         claims.push({

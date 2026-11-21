@@ -88,12 +88,37 @@ export function autoLoadedRulePaths(
   return result;
 }
 
-/** CONTRACT-STUB 9.47: session_rules из дампа сессии; тело пишет builder. */
-export function sessionRulesFromJson(_raw: unknown): SessionRules | null {
-  throw new Error('CONTRACT-STUB 9.47: sessionRulesFromJson не реализована');
+function isStringArray(value: unknown): value is string[] {
+  return Array.isArray(value) && value.every((item) => typeof item === 'string');
 }
 
-/** CONTRACT-STUB 9.47: пути подставленных правил; тело пишет builder. */
-export function injectedRulePaths(_injected: readonly string[], _homeDir: string | null): string[] {
-  throw new Error('CONTRACT-STUB 9.47: injectedRulePaths не реализована');
+/** Validates and clones session_rules from a session dump JSON value. */
+export function sessionRulesFromJson(raw: unknown): SessionRules | null {
+  if (raw === null || typeof raw !== 'object' || Array.isArray(raw)) {
+    return null;
+  }
+  const obj = raw as Record<string, unknown>;
+  if (
+    !isStringArray(obj.injected) ||
+    !isStringArray(obj.excluded) ||
+    !isStringArray(obj.conditional)
+  ) {
+    return null;
+  }
+  return {
+    injected: [...obj.injected],
+    excluded: [...obj.excluded],
+    conditional: [...obj.conditional],
+  };
+}
+
+/** Expands injected rule identifiers (including user_global) to matchable file paths. */
+export function injectedRulePaths(
+  injected: readonly string[],
+  homeDir: string | null,
+): string[] {
+  const trimmedHome = homeDir !== null ? homeDir.trim().replace(/[/\\]+$/, '') : '';
+  const home = trimmedHome !== '' ? trimmedHome : '~';
+  const globalGeminiPath = `${home}/.gemini/GEMINI.md`;
+  return injected.map((entry) => (entry === 'user_global' ? globalGeminiPath : entry));
 }

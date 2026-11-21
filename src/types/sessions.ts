@@ -62,7 +62,6 @@ export interface SessionDetails {
   parent_cascade_id: string | null;
   parent_missing: boolean;
   workspace_uri?: string | null;
-  // CONTRACT-STUB 9.47: поле объявлено orchestrator; заполняет builder.
   session_rules?: SessionRules | null;
   step_count: number;
   steps: DecodedStep[];

@@ -30,6 +30,8 @@ const ROOT_DIR = resolve(__dirname, '..');
 
 const { EXIT_CODES, USAGE, extractSteps, parseCliArgs, resolveWorkspaceRoot, runAuditCli } =
   await import(pathToFileURL(resolve(ROOT_DIR, 'src/analysis/auditCli.ts')).href);
+const { sessionRulesFromJson } =
+  await import(pathToFileURL(resolve(ROOT_DIR, 'src/analysis/autoRules.ts')).href);
 
 async function main() {
   const parsed = parseCliArgs(process.argv.slice(2));
@@ -151,6 +153,11 @@ async function main() {
       ? rawJson.parent_cascade_id
       : null;
 
+  const sessionRules =
+    rawJson !== null && typeof rawJson === 'object' && !Array.isArray(rawJson)
+      ? sessionRulesFromJson(rawJson.session_rules)
+      : null;
+
   let requireFileText = null;
   if (args.requireFile !== null) {
     try {
@@ -224,6 +231,7 @@ async function main() {
       ruleReader,
       workspaceUri,
       parentCascadeId,
+      sessionRules,
     });
   } catch (e) {
     const prefix = args.repo

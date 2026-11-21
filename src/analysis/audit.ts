@@ -6,7 +6,7 @@ import { analyzeBehavior, type BehaviorFinding } from './behavior';
 import { analyzeCode, type CodeFinding } from './codeLayers';
 import { analyzeIntegrity, type IntegrityFinding } from './integrity';
 import { findIssues, type Finding } from './findings';
-import { extractLoadedClaims } from './loadedClaims';
+import { extractLoadedClaims, type NotInjectedRules } from './loadedClaims';
 import { isInside, matchesGlob, normalizePath, pathKey, relativeTo } from './paths';
 import { analyzeRepo, type RepoCheckResult, type RepoReader } from './repoCheck';
 import {
@@ -51,6 +51,7 @@ export interface AuditConfig {
   promptScope?: boolean;
   taskText?: string | null;
   autoLoadedRules?: string[];
+  notInjectedRules?: NotInjectedRules;
   repoChecks?: boolean;
   repoReader?: RepoReader;
   parentCascadeId?: string | null;
@@ -1490,6 +1491,7 @@ export function buildAuditPacket(
         sortedSteps,
         commands,
         config.autoLoadedRules ?? [],
+        config.notInjectedRules,
       ),
     );
     const seenTestCounts = new Set<number>();
