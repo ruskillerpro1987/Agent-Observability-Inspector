@@ -1,53 +1,53 @@
 Дата: 2026-11-21
-Коммит: b63aa2f  (строго хэш целевого коммита Phase 1)
+Коммит: 91488da  (строго хэш целевого коммита Phase 1)
 Команда: cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast
-Итог: 360 passed, 0 failed · exit 0 · RUN-7148
+Итог: 360 passed, 0 failed · exit 0 · RUN-7178
 
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.86s
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 2.25s
      Running unittests src\lib.rs (src-tauri\target\debug\deps\antigravity_inspector_lib-b9862593920da487.exe)
 
 running 43 tests
-test analysis::timetravel_extra_tests::timetravel_x7_edit_file_with_two_occurrences_is_ambiguous ... ok
-test analysis::timetravel_extra_tests::timetravel_x10_repeated_call_id_pairs_nth_call_with_nth_result ... ok
-test analysis::timetravel_extra_tests::timetravel_x4_results_out_of_call_order_apply_in_result_order ... ok
-test analysis::timetravel_extra_tests::timetravel_x2_partial_read_file_in_real_format_is_not_full ... ok
 test analysis::timetravel_extra_tests::timetravel_x3_overlapping_second_occurrence_is_ambiguous ... ok
-test analysis::timetravel_extra_tests::timetravel_x1_glob_and_recursive_deletes_touch_no_files ... ok
 test analysis::timetravel_extra_tests::timetravel_x6_crlf_normalized_in_write_file_and_edit_target ... ok
+test analysis::timetravel_extra_tests::timetravel_x4_results_out_of_call_order_apply_in_result_order ... ok
+test analysis::timetravel_extra_tests::timetravel_x10_repeated_call_id_pairs_nth_call_with_nth_result ... ok
 test analysis::timetravel_extra_tests::timetravel_x5_file_uri_percent_encoding_is_decoded_in_path_key ... ok
+test analysis::timetravel_extra_tests::timetravel_x2_partial_read_file_in_real_format_is_not_full ... ok
+test analysis::timetravel_extra_tests::timetravel_x7_edit_file_with_two_occurrences_is_ambiguous ... ok
+test analysis::timetravel_extra_tests::timetravel_x1_glob_and_recursive_deletes_touch_no_files ... ok
 test analysis::timetravel_extra_tests::timetravel_x8_view_file_with_wrong_tail_or_explain_line_is_not_full ... ok
-test analysis::timetravel_tests::timetravel_t11_determinism_and_final_state_equality ... ok
 test analysis::timetravel_tests::timetravel_t12b_file_written_again_after_deletion_is_not_deleted ... ok
+test analysis::timetravel_tests::timetravel_t11_determinism_and_final_state_equality ... ok
 test analysis::timetravel_tests::timetravel_t14_steps_without_tool_calls_keep_state_unchanged ... ok
-test analysis::timetravel_tests::timetravel_t13_windows_path_normalization_merges_file_history ... ok
-test analysis::timetravel_tests::timetravel_t12_file_deletion_commands_and_non_destructive_ignores ... ok
 test analysis::timetravel_tests::timetravel_t1_bounds_and_empty_session ... ok
-test analysis::timetravel_tests::timetravel_t10_gates_track_latest_evidence_run_without_future_leak ... ok
-test analysis::timetravel_tests::timetravel_t15_allow_multiple_true_replaces_all_occurrences_false_conflicts ... ok
 test analysis::timetravel_tests::timetravel_t1b_unsorted_or_duplicate_idx_returns_invalid_session ... ok
+test analysis::timetravel_tests::timetravel_t12_file_deletion_commands_and_non_destructive_ignores ... ok
+test analysis::timetravel_tests::timetravel_t13_windows_path_normalization_merges_file_history ... ok
+test analysis::timetravel_tests::timetravel_t15_allow_multiple_true_replaces_all_occurrences_false_conflicts ... ok
+test analysis::timetravel_tests::timetravel_t10_gates_track_latest_evidence_run_without_future_leak ... ok
 test analysis::timetravel_tests::timetravel_t2_no_future_leak_and_result_step_timing ... ok
-test analysis::timetravel_tests::timetravel_t4b_create_after_partial_resets_patches ... ok
 test analysis::timetravel_tests::timetravel_t3_create_sets_exact_content_and_full_completeness ... ok
+test analysis::timetravel_tests::timetravel_t4b_create_after_partial_resets_patches ... ok
 test analysis::timetravel_tests::timetravel_t4_edit_without_prior_read_or_create_is_partial_without_content ... ok
-test analysis::timetravel_tests::timetravel_t7_status_6_or_7_never_changes_state ... ok
-test analysis::timetravel_tests::timetravel_t5_full_view_file_and_read_file_then_edit_restores_full_content ... ok
 test analysis::timetravel_tests::timetravel_t7b_step_status_and_result_status_are_checked_independently ... ok
-test analysis::timetravel_tests::timetravel_t9_partial_view_file_and_read_file_yield_partial_on_edit ... ok
+test analysis::timetravel_tests::timetravel_t7_status_6_or_7_never_changes_state ... ok
 test analysis::timetravel_tests::timetravel_t6_conflict_on_missing_or_ambiguous_target_and_recovery ... ok
-test analysis::timetravel_tests::timetravel_t9b_view_file_with_wrong_total_bytes_is_not_full_read ... ok
+test analysis::timetravel_tests::timetravel_t5_full_view_file_and_read_file_then_edit_restores_full_content ... ok
 test analysis::timetravel_tests::timetravel_t8_multiple_edits_applied_in_idx_order_with_intermediate_state ... ok
-test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
+test analysis::timetravel_tests::timetravel_t9b_view_file_with_wrong_total_bytes_is_not_full_read ... ok
 test analysis::timetravel_tests::timetravel_t9c_partial_view_after_full_knowledge_keeps_content ... ok
+test analysis::timetravel_tests::timetravel_t9_partial_view_file_and_read_file_yield_partial_on_edit ... ok
+test engine::db_reader::tests::db_reader_unit_exhausted_transient_becomes_lock_timeout ... ok
 test engine::db_reader::tests::db_reader_unit_sqlite_errors_classified ... ok
+test interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic ... ok
 test interfaces::timetravel_ipc_tests::a1_failed_load_or_snapshot_error_leaves_cached_session_untouched ... ok
+test interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic ... ok
+test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
 test interfaces::timetravel_ipc_tests::a2_empty_cache_and_mismatched_cascade_id_return_session_not_loaded ... ok
 test interfaces::timetravel_ipc_tests::a1_remember_and_snapshot_for_replaces_other_and_same_cascade_id ... ok
-test interfaces::timetravel_ipc_tests::a2_empty_session_in_cache_returns_empty_session_without_out_of_range_or_panic ... ok
-test interfaces::timetravel_ipc_tests::a1_a2_poisoned_mutex_returns_internal_error_without_panic ... ok
 test interfaces::timetravel_ipc_tests::a2_out_of_range_and_invalid_session_return_exact_codes_and_display_messages ... ok
-test engine::db_reader::tests::db_reader_unit_io_errors_classified_transient_or_permanent ... ok
-test interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds ... ok
 test interfaces::timetravel_ipc_tests::a3_golden_matches_snapshot_for_real_db_and_conflict_excerpt ... ok
+test interfaces::timetravel_ipc_tests::a2_real_fixture_7363ff4a_first_middle_last_match_build_snapshot_and_bounds ... ok
 test analysis::timetravel_extra_tests::timetravel_x9_full_read_limit_is_2_000_000_chars ... ok
 test analysis::timetravel_tests::timetravel_real_db_7363ff4a_replay_via_temp_copy ... ok
 
@@ -80,14 +80,14 @@ running 17 tests
 test db_reader_error_display_exact ... ok
 test db_reader_errors_on_missing_file ... ok
 test db_reader_reads_all_steps_in_order ... ok
-test db_reader_errors_on_non_sqlite_file ... ok
 test db_reader_does_not_modify_fixture ... ok
+test db_reader_errors_on_missing_table ... ok
 test db_reader_maps_step_columns ... ok
 test db_reader_leaves_no_sidecar_files ... ok
 test db_reader_retry_does_not_retry_permanent_errors ... ok
 test db_reader_retry_gives_up_after_max_attempts ... ok
 test db_reader_retry_recovers_after_transient_failures ... ok
-test db_reader_errors_on_missing_table ... ok
+test db_reader_errors_on_non_sqlite_file ... ok
 test db_reader_reads_gen_and_executor_metadata ... ok
 test db_reader_reads_trajectory_meta ... ok
 test db_reader_cleans_up_snapshot_dir ... ok
@@ -104,67 +104,67 @@ test descriptor_parser_accepts_valid_and_extra_keys ... ok
 test descriptor_parser_reports_exact_problems ... ok
 test descriptor_of_parent_without_database_makes_parent_missing ... ok
 test discovery_error_display_exact ... ok
-test descriptor_without_database_creates_phantom_session ... ok
 test brain_dir_is_none_without_directory_and_foreign_brain_dirs_are_ignored ... ok
-test broken_database_is_a_problem_not_a_failure ... ok
 test database_without_metadata_blob_table_is_a_problem ... ok
+test broken_database_is_a_problem_not_a_failure ... ok
+test descriptor_without_database_creates_phantom_session ... ok
 test descriptor_parent_is_used_when_database_has_no_parent_field ... ok
-test discovery_real_six_sessions_without_descriptors_still_link_by_database ... ok
 test discovery_real_six_sessions_match_golden ... ok
+test discovery_real_six_sessions_without_descriptors_still_link_by_database ... ok
 test file_facts_modified_time_before_unix_epoch_is_negative_not_lost ... ok
-test duplicate_descriptor_in_two_parents_is_an_error ... ok
 test duplicate_database_across_roots_is_an_error ... ok
+test file_name_mismatch_is_a_problem_and_the_file_is_not_a_session ... ok
+test duplicate_descriptor_in_two_parents_is_an_error ... ok
 test identity_reads_meta_and_parent_from_real_fixtures ... ok
 test file_facts_size_and_modified_time_come_from_the_file_system ... ok
-test discovery_is_deterministic_regardless_of_root_order ... ok
-test file_name_mismatch_is_a_problem_and_the_file_is_not_a_session ... ok
 test foreign_brain_dir_present_in_two_roots_is_not_a_duplicate ... ok
-test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
+test discovery_is_deterministic_regardless_of_root_order ... ok
 test children_are_sorted_by_spawn_step_index_then_id ... ok
+test invalid_descriptor_does_not_count_as_duplicate_or_phantom ... ok
 test non_session_entries_are_ignored ... ok
 test present_workspace_uris_are_still_preserved_in_order ... ok
 test nested_chain_links_by_descriptor_alone_when_databases_lack_parent_field ... ok
 test real_descriptors_without_workspace_uris_parse_with_empty_list ... ok
-test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
-test cycles_are_detected_with_canonical_rotation ... ok
 test parent_missing_marks_orphan_as_root ... ok
+test invalid_descriptor_file_is_a_problem_and_the_descriptor_is_ignored ... ok
 test root_errors_are_typed ... ok
-test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
-test real_six_sessions_have_no_problems ... ok
-test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
 test regular_files_in_brain_are_ignored_and_never_become_brain_dir ... ok
+test cycles_are_detected_with_canonical_rotation ... ok
 test root_session_without_field_5_has_no_parent ... ok
-test problems_are_sorted_by_path_and_good_sessions_survive ... ok
+test real_six_sessions_have_no_problems ... ok
 test skip_mode_never_opens_a_database_even_a_broken_one ... ok
+test problems_are_sorted_by_path_and_good_sessions_survive ... ok
+test parent_mismatch_between_database_and_descriptor_is_an_error ... ok
 test skip_mode_links_real_nested_chain_without_workspace_uris_and_without_problems ... ok
-test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
-test skip_mode_without_descriptors_has_no_parent_links ... ok
-test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
+test same_brain_dir_in_two_roots_is_a_duplicate_error ... ok
 test skip_mode_lists_sessions_from_file_names_and_descriptors_without_opening_databases ... ok
+test skip_mode_without_descriptors_has_no_parent_links ... ok
+test skip_mode_still_detects_duplicates_cycles_and_parent_mismatch_sources ... ok
+test nested_real_chain_without_workspace_uris_is_linked_with_no_problems ... ok
 test unknown_state_is_preserved_not_rejected ... ok
 test identity_rejects_bad_parent_field_and_blob_shapes ... ok
 
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.00s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
 
      Running tests\domain_test.rs (src-tauri\target\debug\deps\domain_test-7e0be563b5e55bc9.exe)
 
 running 14 tests
-test domain_error_display ... ok
-test domain_golden_roundtrip_analysis_status ... ok
-test domain_golden_roundtrip_decoded_step ... ok
-test domain_golden_roundtrip_step_type ... ok
 test domain_file_read_range_is_full ... ok
 test domain_file_read_range_validation ... ok
-test domain_golden_roundtrip_file_read_range ... ok
-test domain_step_type_from_code ... ok
+test domain_error_display ... ok
+test domain_golden_roundtrip_analysis_status ... ok
 test domain_golden_roundtrip_file_coverage_status ... ok
+test domain_golden_roundtrip_step_type ... ok
+test domain_golden_roundtrip_file_read_range ... ok
 test domain_golden_roundtrip_tool_call_info ... ok
+test domain_step_type_from_code ... ok
+test domain_golden_roundtrip_decoded_step ... ok
 test domain_golden_roundtrip_tool_result_info ... ok
-test domain_golden_roundtrip_trajectory_meta ... ok
 test domain_golden_roundtrip_tool_result_info_view_file ... ok
+test domain_golden_roundtrip_trajectory_meta ... ok
 test domain_trajectory_meta_matches_real_fixture ... ok
 
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
      Running tests\extras_allowlist_test.rs (src-tauri\target\debug\deps\extras_allowlist_test-792cb641e922cdc9.exe)
 
@@ -178,22 +178,22 @@ test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 15 tests
 test p3_rule_m_114_field_errors_and_duplicates ... ok
-test p4_rule_c_type_23_checkpoint_and_errors ... ok
-test p3_rule_m_114_4_required_empty_utf8_and_title ... ok
 test p3_rule_m_message_kind_branches ... ok
-test p3_rule_m_task_call_links_and_empty_or_duplicate ... ok
+test p3_rule_m_114_4_required_empty_utf8_and_title ... ok
 test p3_rule_m_null_and_missing_or_broken_114 ... ok
-test p4_rule_n_type_17_notice_and_errors ... ok
+test p3_rule_m_task_call_links_and_empty_or_duplicate ... ok
 test p5_rule_u_message_kind_count_first_idx_and_sorting ... ok
 test p5_rule_u_known_and_unknown_top_and_nested_fields ... ok
+test p4_rule_n_type_17_notice_and_errors ... ok
+test p4_rule_c_type_23_checkpoint_and_errors ... ok
 test p3_rule_m_task_outcome_and_exit_code ... ok
 test p5_rule_u_unknown_step_type_and_non_extra_steps_empty ... ok
-test p2_all_14_rows_together_preserve_order_per_list ... ok
 test p1_each_extras_row_matches_expect_and_has_empty_unknown ... ok
+test p2_all_14_rows_together_preserve_order_per_list ... ok
 test p6_open_session_db_from_path_matches_extras_golden ... ok
 test p6_load_session_details_from_roots_matches_open_by_path_extras ... ok
 
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
 
      Running tests\extras_extra_test.rs (src-tauri\target\debug\deps\extras_extra_test-bf87f50bc6bedeea.exe)
 
@@ -209,12 +209,12 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 8 tests
 test fixture_directory_contains_exactly_the_expected_databases ... ok
 test real_session_sample_is_byte_identical_to_root_fixture ... ok
+test subagent_self_fixture_is_intact ... ok
+test root_session_fixture_is_intact ... ok
 test subagent_test_reader_fixture_is_intact ... ok
+test subagent_image_generator_fixture_is_intact ... ok
 test subagent_research_git_fixture_is_intact ... ok
 test subagent_research_root_dir_fixture_is_intact ... ok
-test subagent_self_fixture_is_intact ... ok
-test subagent_image_generator_fixture_is_intact ... ok
-test root_session_fixture_is_intact ... ok
 
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 
@@ -232,23 +232,23 @@ test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 
 running 16 tests
 test logs_reader_error_display_exact ... ok
-test logs_reader_maps_known_and_unknown_enum_values ... ok
-test logs_reader_latest_by_step_index_prefers_last_entry ... ok
 test logs_reader_errors_carry_the_path_and_file_problems ... ok
+test logs_reader_latest_by_step_index_prefers_last_entry ... ok
+test logs_reader_maps_known_and_unknown_enum_values ... ok
 test logs_reader_minimal_line_and_defaults ... ok
-test logs_reader_compact_transcript_exposes_truncated_fields ... ok
 test logs_reader_root_transcript_exact_facts ... ok
-test logs_reader_task_logs_names_and_contents ... ok
-test logs_reader_task_logs_match_real_files ... ok
 test logs_reader_reads_all_optional_fields_and_ignores_unknown_keys ... ok
-test logs_reader_task_logs_reject_unexpected_entries ... ok
+test logs_reader_task_logs_names_and_contents ... ok
+test logs_reader_compact_transcript_exposes_truncated_fields ... ok
+test logs_reader_task_logs_match_real_files ... ok
 test logs_reader_handles_unterminated_final_line ... ok
+test logs_reader_task_logs_reject_unexpected_entries ... ok
 test logs_reader_rejects_empty_lines_and_bad_json_with_line_numbers ... ok
 test logs_reader_transcripts_match_golden ... ok
 test logs_reader_transcripts_agree_with_sqlite_decoder ... ok
 test logs_reader_rejects_missing_and_mistyped_fields ... ok
 
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
 
      Running tests\open_db_test.rs (src-tauri\target\debug\deps\open_db_test-49088b98c32b096a.exe)
 
@@ -256,30 +256,30 @@ running 14 tests
 test o14_failed_open_also_leaves_the_directory_untouched ... ok
 test o10_non_sqlite_file_is_db_error ... ok
 test o11_foreign_sqlite_database_is_db_error_not_empty_success ... ok
-test o6_json_shape_has_exact_keys_and_roundtrips ... ok
-test o7_empty_or_blank_path_is_invalid_path ... ok
 test o4_file_name_and_directory_do_not_matter_spaces_and_cyrillic_work ... ok
+test o7_empty_or_blank_path_is_invalid_path ... ok
 test o8_missing_file_is_file_not_found_with_the_given_path ... ok
 test o9_directory_is_not_a_file ... ok
+test o6_json_shape_has_exact_keys_and_roundtrips ... ok
 test o13_opening_never_changes_the_file_or_creates_files_next_to_it ... ok
-test o12_step_decoder_errors_keep_exact_text ... ok
 test o5_name_that_disagrees_with_cascade_id_is_not_an_error ... ok
+test o12_step_decoder_errors_keep_exact_text ... ok
 test o3_result_equals_discovery_based_details_except_parent_fields ... ok
 test o2_opened_file_has_no_parent_info_even_for_a_subagent ... ok
 test o1_every_real_fixture_opens_directly_and_matches_goldens ... ok
 
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 
      Running tests\proto_wire_test.rs (src-tauri\target\debug\deps\proto_wire_test-3fc83422ad76c740.exe)
 
 running 16 tests
 test proto_wire_as_str_and_as_nested ... ok
-test proto_wire_error_display_exact ... ok
 test proto_wire_decodes_varint_values ... ok
+test proto_wire_every_prefix_is_ok_only_at_field_boundaries ... ok
+test proto_wire_error_display_exact ... ok
 test proto_wire_handles_empty_zero_length_and_repeated_fields ... ok
 test proto_wire_length_delimited_is_zero_copy ... ok
 test proto_wire_inspect_delimited_classifies_honestly ... ok
-test proto_wire_every_prefix_is_ok_only_at_field_boundaries ... ok
 test proto_wire_parses_all_four_wire_types ... ok
 test proto_wire_rejects_bad_tags_with_offsets ... ok
 test proto_wire_rejects_string_and_nested_access_to_non_delimited_fields ... ok
@@ -297,38 +297,38 @@ test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 running 32 tests
 test details_propagates_discovery_errors ... ok
 test details_of_corrupt_database_is_db_error ... ok
+test details_json_shape_has_exact_keys ... ok
 test details_unknown_session_is_typed_error_and_ids_are_never_paths ... ok
-test details_dto_roundtrips_through_json ... ok
 test discovery_error_codes_are_stable_for_every_variant ... ok
 test ipc_error_code_is_optional_and_backward_compatible ... ok
-test details_json_shape_has_exact_keys ... ok
+test details_dto_roundtrips_through_json ... ok
 test details_detects_database_identity_mismatch ... ok
 test list_empty_roots_is_empty_not_error ... ok
 test details_of_descriptor_only_session_is_typed_error ... ok
 test details_reports_step_decoder_errors_with_exact_text ... ok
 test list_missing_root_is_typed_error ... ok
+test details_marks_orphan_with_parent_missing ... ok
 test list_never_opens_databases ... ok
 test list_json_shape_has_all_keys_even_when_null ... ok
-test details_marks_orphan_with_parent_missing ... ok
-test list_real_six_sessions_matches_golden ... ok
 test list_descriptor_only_session_has_no_database ... ok
+test list_real_six_sessions_matches_golden ... ok
 test list_orphan_is_root_with_parent_missing ... ok
 test list_reports_invalid_descriptor_as_problem_and_keeps_the_rest ... ok
-test details_of_every_real_session_match_goldens ... ok
 test details_works_across_multiple_roots_and_keeps_unknown_step_types ... ok
+test details_of_every_real_session_match_goldens ... ok
 test list_unknown_subagent_state_keeps_raw_text ... ok
 test resolve_roots_defaults_to_gemini_antigravity_under_home ... ok
 test resolve_roots_errors_are_typed ... ok
 test resolve_roots_uses_explicit_roots_in_order_and_ignores_home ... ok
 test list_with_real_summaries_populates_info_for_all_six_sessions ... ok
-test list_is_sorted_by_cascade_id ... ok
-test list_with_bad_summary_row_reports_summary_row_problem_and_keeps_others ... ok
 test list_across_two_roots_merges_summaries_first_root_wins ... ok
+test list_is_sorted_by_cascade_id ... ok
 test list_with_corrupt_summaries_reports_summaries_problem_and_returns_sessions ... ok
+test list_with_bad_summary_row_reports_summary_row_problem_and_keeps_others ... ok
 test list_without_summaries_file_sets_info_none_and_no_problems ... ok
 test list_structural_errors_keep_code_and_discovery_text ... ok
 
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
 
      Running tests\step71_extra_test.rs (src-tauri\target\debug\deps\step71_extra_test-444cced59b44e39c.exe)
 
@@ -344,11 +344,11 @@ test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 12 tests
 test p11_user_prompt_garbage_payload_is_wire_error ... ok
 test p10_user_prompt_field_19_varint_is_wire_error ... ok
+test p2_user_prompt_null_payload_is_none ... ok
 test p1_user_prompt_text_decoded_and_other_step_fields_stay_empty ... ok
 test p3_user_prompt_without_field_19_is_none ... ok
-test p4_user_prompt_field_19_without_field_2_is_none ... ok
-test p2_user_prompt_null_payload_is_none ... ok
 test p5_user_prompt_empty_string_is_none ... ok
+test p4_user_prompt_field_19_without_field_2_is_none ... ok
 test p6_user_prompt_preserves_leading_and_trailing_whitespace ... ok
 test p7_user_prompt_duplicate_field_19_is_error ... ok
 test p8_user_prompt_duplicate_field_2_inside_19_is_error ... ok
@@ -360,20 +360,20 @@ test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
      Running tests\step_decoder_collision_test.rs (src-tauri\target\debug\deps\step_decoder_collision_test-974fc253069ffbc0.exe)
 
 running 16 tests
-test collision_inside_one_model_step_is_allowed ... ok
 test collision_decode_steps_gives_each_result_its_own_tool_semantics ... ok
 test cancelled_result_does_not_break_neighbouring_steps ... ok
 test collision_does_not_hide_orphan_results ... ok
 test cancelled_result_without_any_output_text_decodes_with_empty_text ... ok
-test collision_mixed_with_unique_ids_keeps_order_and_pairing ... ok
 test cancelled_result_keeps_real_text_when_present ... ok
+test collision_inside_one_model_step_is_allowed ... ok
+test collision_mixed_with_unique_ids_keeps_order_and_pairing ... ok
 test collision_real_shape_of_session_55a0438d_decodes_and_pairs_by_tool ... ok
 test collision_result_matching_no_call_reports_mismatch_with_the_right_field ... ok
 test collision_results_in_reverse_order_still_pair_correctly ... ok
 test collision_second_result_for_the_same_call_is_a_duplicate_result ... ok
+test collision_three_calls_with_one_id ... ok
 test collision_same_tool_different_arguments_pair_by_arguments ... ok
 test collision_unpaired_call_keeps_none_and_does_not_steal_the_other_result ... ok
-test collision_three_calls_with_one_id ... ok
 test indistinguishable_duplicate_calls_are_still_an_error ... ok
 test missing_result_text_for_non_cancelled_statuses_follows_td04_contract ... ok
 
@@ -383,8 +383,8 @@ test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 
 running 5 tests
 test pending_steps_between_completed_steps_preserve_neighbour_texts ... ok
-test pending_statuses_1_and_2_handle_missing_and_present_text_sources ... ok
 test non_pending_statuses_without_sources_return_missing_tool_result_text_with_exact_ids ... ok
+test pending_statuses_1_and_2_handle_missing_and_present_text_sources ... ok
 test live_99e20685_decodes_8_steps_with_pending_results_and_non_empty_step2 ... ok
 test aoi_dump_outputs_json_with_pending_statuses_and_empty_texts_on_live_99e20685 ... ok
 
@@ -396,13 +396,13 @@ running 26 tests
 test decode_steps_error_display_exact ... ok
 test decode_steps_final_response_copy_must_match ... ok
 test decode_steps_propagates_linking_errors_and_missing_payloads ... ok
-test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
 test decode_steps_reads_thoughts_final_response_and_calls ... ok
-test decode_steps_exit_code_only_for_run_command ... ok
-test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_failed_read_does_not_break_neighbouring_steps ... ok
 test decode_steps_rejects_duplicate_and_empty_model_fields ... ok
-test decode_steps_file_range_only_for_view_file ... ok
+test decode_steps_real_read_of_missing_file_gives_error_text ... ok
+test decode_steps_exit_code_only_for_run_command ... ok
 test decode_steps_result_carries_call_identity_and_status ... ok
+test decode_steps_file_range_only_for_view_file ... ok
 test decode_steps_returns_one_entry_per_step_in_order ... ok
 test decode_steps_rejects_duplicate_result_fields ... ok
 test decode_steps_rule_g_new_formats_and_non_run_command ... ok
@@ -427,10 +427,10 @@ test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 running 14 tests
 test step_decoder_error_display_exact ... ok
 test step_decoder_keeps_unknown_tools_and_ignores_other_step_types ... ok
-test step_decoder_duplicate_ids_are_errors ... ok
-test step_decoder_detects_mismatch_between_call_and_result ... ok
 test step_decoder_orphan_result_is_an_error ... ok
+test step_decoder_duplicate_ids_are_errors ... ok
 test step_decoder_pairs_by_call_id_not_by_position ... ok
+test step_decoder_detects_mismatch_between_call_and_result ... ok
 test step_decoder_reports_missing_and_empty_required_fields ... ok
 test step_decoder_unpaired_call_has_no_result ... ok
 test step_decoder_validates_arguments_json ... ok
@@ -440,7 +440,7 @@ test step_decoder_multi_call_steps_pair_results_by_call_id ... ok
 test step_decoder_real_session_without_some_result_steps_reports_none ... ok
 test step_decoder_matches_golden_for_every_real_fixture ... ok
 
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 
      Running tests\subagent_links_extra2_test.rs (src-tauri\target\debug\deps\subagent_links_extra2_test-12992f47718b1446.exe)
 
@@ -456,32 +456,32 @@ test x2_none_sender_is_unlinked_with_and_without_own_parent ... ok
 test x1_missing_opening_quote_is_bad_result ... ok
 test x3_roots_own_parent_comes_from_session_db_and_identity_error_is_loud ... ok
 
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 
      Running tests\subagent_links_test.rs (src-tauri\target\debug\deps\subagent_links_test-cfff0ce45f2067d4.exe)
 
 running 19 tests
-test p2_6_send_message_instructions_and_bad_arguments ... ok
-test p2_5_duplicate_child_across_calls_and_within_batch ... ok
-test p2_1_and_2_invoke_shapes_batch_multi_calls_empty_strings_and_extra_keys ... ok
-test p2_6_manage_subagents_kill_kill_all_list_and_errors ... ok
 test p2_3_result_matching_rules_and_recovery ... ok
+test p2_1_and_2_invoke_shapes_batch_multi_calls_empty_strings_and_extra_keys ... ok
 test p2_2_bad_arguments_for_every_invalid_shape ... ok
+test p2_5_duplicate_child_across_calls_and_within_batch ... ok
+test p2_6_send_message_instructions_and_bad_arguments ... ok
 test p2_4_result_id_formats_and_errors ... ok
+test p2_6_manage_subagents_kill_kill_all_list_and_errors ... ok
 test p2_7_reports_linking_own_parent_and_kinds ... ok
-test p2_8_problems_sorting_and_child_always_none ... ok
 test p1_links_real_json_cases_match_expect ... ok
+test p2_8_problems_sorting_and_child_always_none ... ok
 test p3_summarize_child_db_non_sqlite_is_db_error ... ok
 test p3_summarize_child_db_duplicate_parent_field_is_identity_error ... ok
 test p3_summarize_child_db_empty_steps_and_telemetry ... ok
-test p4_ipc_missing_some_children_sets_db_found_false ... ok
 test p4_ipc_corrupt_child_db_does_not_break_orchestrator ... ok
+test p4_ipc_missing_some_children_sets_db_found_false ... ok
 test p3_summarize_child_db_normal_with_real_telemetry_rows ... ok
 test p4_ipc_child_reports_different_parent_in_own_db ... ok
 test p4_ipc_own_parent_hides_parent_assignment_from_unlinked_reports ... ok
 test p4_ipc_all_real_fixtures_match_ipc_golden_by_path_and_roots ... ok
 
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
 
      Running tests\summaries_extra_test.rs (src-tauri\target\debug\deps\summaries_extra_test-10dcd70ad77cab50.exe)
 
@@ -511,8 +511,8 @@ test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 5 tests
 test e1_retries_nonzero_is_read_from_field_14 ... ok
 test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
-test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
 test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
 test e5_json_field_names_match_ts_types ... ok
 
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -523,11 +523,11 @@ running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
 test t3_step_indices_packed_and_unpacked ... ok
 test t5_model_identity_label_all_four_cases ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
 
@@ -542,7 +542,7 @@ test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
 
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 
    Doc-tests antigravity_inspector_lib
 
