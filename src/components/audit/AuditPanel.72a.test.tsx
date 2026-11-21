@@ -190,7 +190,7 @@ describe('AuditPanel: флажки и разделы 7.2-A', () => {
     render(<AuditPanel steps={buildDemoSteps('Обнови package.json')} sessionId="s-3" />);
     expect(rows(/^Нарушения \(/)[0]).toContain('назван в задании');
 
-    fireEvent.change(taskBox(), { target: { value: 'Реализуй модуль src/demo.ts' } });
+    fireEvent.change(taskBox(), { target: { value: 'Роль: builder. Реализуй модуль src/demo.ts' } });
     const overridden = rows(/^Нарушения \(/);
     expect(overridden[0]).toMatch(/^\[ошибка\]/);
     expect(overridden[0]).toContain('в задании не упомянут');

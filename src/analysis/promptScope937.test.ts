@@ -251,7 +251,7 @@ describe('шаг 9.37: синтетика — одна запись P (п.4.4–
   });
 
   it('11. файл не назван в задании → error «в задании не упомянут»', () => {
-    expect(auditSingleWrite('Создай что-нибудь. Не трогай.')).toEqual({
+    expect(auditSingleWrite('Роль: builder. Создай что-нибудь. Не трогай.')).toEqual({
       path: P,
       severity: 'error',
       detail: 'write_file (write) · в задании не упомянут',

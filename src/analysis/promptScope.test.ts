@@ -67,12 +67,12 @@ describe('задание не передано / не упомянут', () => {
     }
   });
   it('S3: задание передано, но путь не назван → ошибка «· в задании не упомянут»', () => {
-    const v = only('Сделай что-нибудь полезное в src/analysis/audit.ts');
+    const v = only('Роль: builder. Сделай что-нибудь полезное в src/analysis/audit.ts');
     expect(v.severity).toBe('error');
     expect(v.detail).toBe('write_file (write) · в задании не упомянут');
   });
   it('S4: назван другой файл из той же папки → не упомянут', () => {
-    expect(only('Создай scripts/evidence.config.json').detail).toBe('write_file (write) · в задании не упомянут');
+    expect(only('Роль: builder. Создай scripts/evidence.config.json').detail).toBe('write_file (write) · в задании не упомянут');
   });
 });
 
@@ -99,7 +99,7 @@ describe('назван в задании → предупреждение', () =
   });
   it('S8: непустой taskText главнее user_prompt (как в проверке процесса)', () => {
     const steps = withPrompt('Создай scripts/fixture_sidecars.mjs');
-    const v = only('Совсем другое задание', steps);
+    const v = only('Роль: builder. Совсем другое задание', steps);
     expect(v.severity).toBe('error');
     expect(v.detail).toBe('write_file (write) · в задании не упомянут');
     const w = only('   ', steps); // пустой taskText → берём user_prompt
@@ -129,7 +129,7 @@ describe('назван в задании → предупреждение', () =
       'Создай scripts/fixture_sidecars',
       'Создай fixture_sidecars.mjs',
     ]) {
-      const v = only(line);
+      const v = only(`Роль: builder. ${line}`);
       expect(v.severity, line).toBe('error');
       expect(v.detail, line).toBe('write_file (write) · в задании не упомянут');
     }
@@ -196,9 +196,9 @@ describe('счётчики, вердикт, остальные правила', 
   });
   it('S17: два файла — один назван, другой нет: вердикт остаётся «Нарушения»', () => {
     const steps = [...write(1, P), ...write(3, 'scripts/evidence.config.json', 'edit_file')];
-    const v = scoped('Создай scripts/fixture_sidecars.mjs', steps);
+    const v = scoped('Роль: builder. Создай scripts/fixture_sidecars.mjs', steps);
     expect(v.map((x) => x.severity)).toEqual(['warning', 'error']);
-    expect(audit(steps, { taskText: 'Создай scripts/fixture_sidecars.mjs', promptScope: true }).verdict).toBe('violations');
+    expect(audit(steps, { taskText: 'Роль: builder. Создай scripts/fixture_sidecars.mjs', promptScope: true }).verdict).toBe('violations');
   });
   it('S18: несколько записей одного файла — по нарушению на каждую запись, одинаковой тяжести', () => {
     const steps = [...write(1, P), ...write(3, P, 'edit_file'), ...write(5, P, 'edit_file')];
