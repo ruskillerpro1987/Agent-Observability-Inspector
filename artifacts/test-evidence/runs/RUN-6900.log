@@ -1,0 +1,16 @@
+Задача 4962d08..c942b11 · последний коммит с кодом e198637
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6859 на d076823: exit 1, 3445 passed, 10 failed
+✔ Зелёный гейт [UNIT]: RUN-6896 на e198637: 3455 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6867 на e198637: exit 0
+✔ Обязательная команда «npm run build»: RUN-6868 на e198637: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6897 на e198637: 3455 passed, 0 failed
+✘ Мутации [src/analysis/processChecks.ts]: MUT-003 SURVIVED на e198637 — тесты не ловят изменение
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-003 — причина «нет KILLED перезапуска»
+✔ Целостность runs/*.log: проверено записей: 45
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK NOT DONE (2)

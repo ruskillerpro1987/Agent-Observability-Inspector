@@ -1430,3 +1430,44 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-6899 — step-9.40 check_roles
+- Время: 2026-11-21T00:34:49.834Z · длительность 0.3s
+- HEAD: `c942b11` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 4962d08`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6899.log` (sha256 9a481228445a0ca2)
+
+```text
+4bbb303 [orchestrator] chore(step-9.40): add task spec (1 файлов)
+d076823 [tester      ] test(step-9.40): add process940 tests and real fixture (2 файлов)
+e198637 [builder     ] feat(step-9.40): count capture_evidence runs toward process gates (2 файлов)
+c942b11 [builder     ] docs: test evidence & state for e198637 (48 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-6900 — step-9.40 verify_task
+- Время: 2026-11-21T00:34:50.281Z · длительность 0.5s
+- HEAD: `c942b11` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4962d08`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6900.log` (sha256 d01804634c7d691d)
+
+```text
+Задача 4962d08..c942b11 · последний коммит с кодом e198637
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6859 на d076823: exit 1, 3445 passed, 10 failed
+✔ Зелёный гейт [UNIT]: RUN-6896 на e198637: 3455 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6867 на e198637: exit 0
+✔ Обязательная команда «npm run build»: RUN-6868 на e198637: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6897 на e198637: 3455 passed, 0 failed
+✘ Мутации [src/analysis/processChecks.ts]: MUT-003 SURVIVED на e198637 — тесты не ловят изменение
+✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-003 — причина «нет KILLED перезапуска»
+✔ Целостность runs/*.log: проверено записей: 45
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK NOT DONE (2)
+```
+
