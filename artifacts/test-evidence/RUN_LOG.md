@@ -1506,3 +1506,30 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-7349 — step 9.48 verify_task
+- Время: 2026-11-21T23:59:47.134Z · длительность 0.5s
+- HEAD: `854bcc0` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base dbffca1`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7349.log` (sha256 1a00a31947e2fd64)
+
+```text
+Задача dbffca1..854bcc0 · последний коммит с кодом d088985
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-7313 на 0eea6d8: exit 1, 3600 passed, 12 failed
+✔ Зелёный гейт [UNIT]: RUN-7347 на d088985: 3612 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7318 на d088985: exit 0
+✔ Обязательная команда «npm run build»: RUN-7319 на d088985: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7347 на d088985: 3612 passed, 0 failed
+✔ Мутации [scripts/aoi_audit.mjs]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (5/4 разных KILLED на текущей версии, на d088985: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на d088985: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 42
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
