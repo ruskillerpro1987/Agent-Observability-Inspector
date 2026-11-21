@@ -2256,3 +2256,47 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-7149 — step 9.44 check_roles
+- Время: 2026-11-21T17:05:17.091Z · длительность 0.4s
+- HEAD: `af8adca` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 9157e3f`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7149.log` (sha256 afc39e0c539de622)
+
+```text
+c86e64e [orchestrator] chore(step-9.44): add task spec and subReportFinding stubs (4 файлов)
+2f3cb83 [tester      ] test(step-9.44): add subReport944 tests and real session fixture (2 файлов)
+b63aa2f [builder     ] feat(step-9.44): warn on subagent report sent via send_message (5 файлов)
+af8adca [builder     ] docs: test evidence & state for b63aa2f (67 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-7150 — step 9.44 verify_task
+- Время: 2026-11-21T17:05:17.638Z · длительность 0.7s
+- HEAD: `af8adca` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 9157e3f`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7150.log` (sha256 8c67c79763157ad1)
+
+```text
+Задача 9157e3f..af8adca · последний коммит с кодом b63aa2f
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-7092 на 2f3cb83: exit 1, 3525 passed, 19 failed
+✔ Зелёный гейт [UNIT]: RUN-7147 на b63aa2f: 3544 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7097 на b63aa2f: exit 0
+✔ Обязательная команда «npm run build»: RUN-7098 на b63aa2f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7147 на b63aa2f: 3544 passed, 0 failed
+✔ Мутации [scripts/aoi_audit.mjs]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/analysis/findings.ts]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-013, MUT-014, MUT-015, MUT-016)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 64
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+

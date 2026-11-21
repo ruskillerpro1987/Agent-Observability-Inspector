@@ -1,0 +1,5 @@
+c86e64e [orchestrator] chore(step-9.44): add task spec and subReportFinding stubs (4 файлов)
+2f3cb83 [tester      ] test(step-9.44): add subReport944 tests and real session fixture (2 файлов)
+b63aa2f [builder     ] feat(step-9.44): warn on subagent report sent via send_message (5 файлов)
+af8adca [builder     ] docs: test evidence & state for b63aa2f (67 файлов)
+ROLES OK (4 коммитов)

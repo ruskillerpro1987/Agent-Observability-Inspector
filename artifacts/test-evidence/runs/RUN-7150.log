@@ -1,0 +1,19 @@
+Задача 9157e3f..af8adca · последний коммит с кодом b63aa2f
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-7092 на 2f3cb83: exit 1, 3525 passed, 19 failed
+✔ Зелёный гейт [UNIT]: RUN-7147 на b63aa2f: 3544 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7097 на b63aa2f: exit 0
+✔ Обязательная команда «npm run build»: RUN-7098 на b63aa2f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7147 на b63aa2f: 3544 passed, 0 failed
+✔ Мутации [scripts/aoi_audit.mjs]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/analysis/findings.ts]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на b63aa2f: MUT-013, MUT-014, MUT-015, MUT-016)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 64
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
