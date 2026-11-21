@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/aoiQuote942.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 69ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  11:47:43
+   Duration  753ms (transform 196ms, setup 0ms, collect 267ms, tests 69ms, environment 0ms, prepare 133ms)
+
