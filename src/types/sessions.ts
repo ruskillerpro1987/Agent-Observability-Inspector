@@ -13,6 +13,13 @@ export interface SubagentInfo {
   workspace_uris: string[];
 }
 
+/** Правила из блока <user_rules> запроса модели в базе сессии. */
+export interface SessionRules {
+  injected: string[];
+  excluded: string[];
+  conditional: string[];
+}
+
 export interface ConversationInfo {
   title: string;
   preview: string;
@@ -55,6 +62,8 @@ export interface SessionDetails {
   parent_cascade_id: string | null;
   parent_missing: boolean;
   workspace_uri?: string | null;
+  // CONTRACT-STUB 9.47: поле объявлено orchestrator; заполняет builder.
+  session_rules?: SessionRules | null;
   step_count: number;
   steps: DecodedStep[];
   telemetry?: SessionTelemetry;

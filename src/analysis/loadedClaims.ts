@@ -346,11 +346,18 @@ export function collectReads(steps: readonly DecodedStep[]): FileReadInfo[] {
   return fileReads;
 }
 
+/** Правила, которые Antigravity в сессию не подставил (из блока <user_rules>). */
+export interface NotInjectedRules {
+  excluded: readonly string[];
+  conditional: readonly string[];
+}
+
 export function extractLoadedClaims(
   finalResponse: string | null | undefined,
   steps: readonly DecodedStep[],
   commands: readonly CommandRecord[],
   autoLoadedRules: readonly string[] = [],
+  _notInjectedRules: NotInjectedRules = { excluded: [], conditional: [] }, // CONTRACT-STUB 9.47: пока не используется
 ): Claim[] {
   if (!finalResponse || typeof finalResponse !== 'string' || finalResponse.trim() === '') {
     return [];

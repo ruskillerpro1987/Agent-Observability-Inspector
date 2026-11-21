@@ -1,3 +1,5 @@
+import type { SessionRules } from '../types/sessions';
+
 export interface RuleReader {
   homeDir: string | null;
   listDir(path: string): string[] | null;
@@ -84,4 +86,14 @@ export function autoLoadedRulePaths(
   }
 
   return result;
+}
+
+/** CONTRACT-STUB 9.47: session_rules из дампа сессии; тело пишет builder. */
+export function sessionRulesFromJson(_raw: unknown): SessionRules | null {
+  throw new Error('CONTRACT-STUB 9.47: sessionRulesFromJson не реализована');
+}
+
+/** CONTRACT-STUB 9.47: пути подставленных правил; тело пишет builder. */
+export function injectedRulePaths(_injected: readonly string[], _homeDir: string | null): string[] {
+  throw new Error('CONTRACT-STUB 9.47: injectedRulePaths не реализована');
 }

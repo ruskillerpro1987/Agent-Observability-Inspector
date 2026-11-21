@@ -1,4 +1,5 @@
 import type { DecodedStep } from '../types/domain';
+import type { SessionRules } from '../types/sessions';
 import type { SessionTelemetry } from '../types/telemetry';
 import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
 import { makeAuditConfig } from './auditConfig';
@@ -362,6 +363,8 @@ export interface RunAuditCliInput {
   ruleReader?: RuleReader | null;
   workspaceUri?: string | null;
   parentCascadeId?: string | null;
+  // CONTRACT-STUB 9.47: принимается, но пока не используется.
+  sessionRules?: SessionRules | null;
 }
 
 export interface RunAuditCliResult {

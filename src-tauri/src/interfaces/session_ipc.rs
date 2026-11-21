@@ -9,6 +9,7 @@ use crate::engine::discovery::{
     discover_sessions_with, DiscoveryError, DiscoveryOptions, IdentityMode, SubagentState,
 };
 use crate::engine::extras_decoder::{decode_extras, SessionExtras};
+use crate::engine::session_rules::SessionRules;
 use crate::engine::step_decoder::decode_steps;
 use crate::engine::subagent_links::{
     link_subagents, missing_child_summary, summarize_child_db, SubagentLinks,
@@ -66,6 +67,8 @@ pub struct SessionDetailsDto {
     pub parent_cascade_id: Option<String>,
     pub parent_missing: bool,
     pub workspace_uri: Option<String>,
+    // CONTRACT-STUB 9.47: поле объявлено orchestrator; заполняет builder.
+    pub session_rules: Option<SessionRules>,
     pub step_count: u64,
     pub steps: Vec<DecodedStep>,
     pub telemetry: SessionTelemetry,
@@ -271,6 +274,7 @@ pub fn load_session_details_from_roots(
         parent_cascade_id: discovered.parent_id.clone(),
         parent_missing: discovered.parent_missing,
         workspace_uri: identity.workspace_uri,
+        session_rules: None, // CONTRACT-STUB 9.47
         step_count: steps.len() as u64,
         steps,
         telemetry,
@@ -338,6 +342,7 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
         parent_cascade_id: identity.parent_cascade_id,
         parent_missing: false,
         workspace_uri: identity.workspace_uri,
+        session_rules: None, // CONTRACT-STUB 9.47
         step_count: steps.len() as u64,
         steps,
         telemetry,
