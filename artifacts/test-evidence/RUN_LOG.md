@@ -987,3 +987,44 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-7179 — step 9.46 check_roles
+- Время: 2026-11-21T19:48:45.682Z · длительность 0.3s
+- HEAD: `e0361bb` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 6eb90f8`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7179.log` (sha256 c3d11f4079b3fb51)
+
+```text
+e298ec7 [orchestrator] chore(step-9.46): add task spec (1 файлов)
+86be6b7 [tester      ] test(step-9.46): add protected946 tests, real fixture, and verifier test updates (5 файлов)
+91488da [builder     ] fix(step-9.46): downgrade unmentioned protected_write to warning when task has no role (2 файлов)
+e0361bb [builder     ] docs: test evidence & state for 91488da (32 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-7180 — step 9.46 verify_task
+- Время: 2026-11-21T19:48:51.604Z · длительность 0.5s
+- HEAD: `e0361bb` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 6eb90f8`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7180.log` (sha256 a41345e723c5aec7)
+
+```text
+Задача 6eb90f8..e0361bb · последний коммит с кодом 91488da
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-7158 на 86be6b7: exit 1, 3556 passed, 10 failed
+✔ Зелёный гейт [UNIT]: RUN-7176 на 91488da: 3566 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7162 на 91488da: exit 0
+✔ Обязательная команда «npm run build»: RUN-7163 на 91488da: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7177 на 91488da: 3566 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 91488da: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 29
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
