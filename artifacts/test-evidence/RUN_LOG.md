@@ -2743,3 +2743,50 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.60s
 ```
 
+### RUN-7084 — step 9.43 check_roles
+- Время: 2026-11-21T14:13:32.391Z · длительность 0.6s
+- HEAD: `cd4d099` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 60f4b11`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7084.log` (sha256 08124065370453ee)
+
+```text
+a2e374d [orchestrator] chore(step-9.43): add task spec and workspace_uri/workspaceFromUri stubs (5 файлов)
+35efec6 [tester      ] test(step-9.43): add workspace_uri943 and workspaceRoot943 tests, real fixture, and verifier contract updates (6 файлов)
+0123f7b [builder     ] feat(step-9.43): read workspace_uri from session db and use as workspace root fallback (6 файлов)
+cd4d099 [builder     ] docs: test evidence & state for 0123f7b (87 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-7085 — step 9.43 verify_task
+- Время: 2026-11-21T14:13:33.135Z · длительность 0.7s
+- HEAD: `cd4d099` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 60f4b11`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7085.log` (sha256 422a0080d9cfaf37)
+
+```text
+Задача 60f4b11..cd4d099 · последний коммит с кодом 0123f7b
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-7007 на 35efec6: exit 1, 3505 passed, 13 failed
+✔ Красный гейт [RUST]: RUN-7008 на 35efec6: exit 101, 357 passed, 3 failed
+✔ Зелёный гейт [UNIT]: RUN-7081 на 0123f7b: 3518 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-7017 на 0123f7b: 360 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7013 на 0123f7b: exit 0
+✔ Обязательная команда «npm run build»: RUN-7014 на 0123f7b: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-7015 на 0123f7b: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-7016 на 0123f7b: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7081 на 0123f7b: 3518 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-7082 на 0123f7b: 360 passed, 0 failed
+✔ Мутации [scripts/aoi_audit.mjs]: MUT-014, MUT-015, MUT-016, MUT-017 (4/4 разных KILLED на текущей версии, на 0123f7b: MUT-014, MUT-015, MUT-016, MUT-017)
+✔ Мутации [src-tauri/src/engine/db_reader.rs]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 0123f7b: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 0123f7b: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-009, MUT-010, MUT-011, MUT-012, MUT-013 (5/4 разных KILLED на текущей версии, на 0123f7b: MUT-009, MUT-010, MUT-011, MUT-012, MUT-013)
+✔ Мутации [src/types/sessions.ts]: MUT-018, MUT-019, MUT-020, MUT-021 (4/4 разных KILLED на текущей версии, на 0123f7b: MUT-018, MUT-019, MUT-020, MUT-021)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 84
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK DONE
+```
+

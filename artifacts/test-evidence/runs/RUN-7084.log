@@ -1,0 +1,5 @@
+a2e374d [orchestrator] chore(step-9.43): add task spec and workspace_uri/workspaceFromUri stubs (5 файлов)
+35efec6 [tester      ] test(step-9.43): add workspace_uri943 and workspaceRoot943 tests, real fixture, and verifier contract updates (6 файлов)
+0123f7b [builder     ] feat(step-9.43): read workspace_uri from session db and use as workspace root fallback (6 файлов)
+cd4d099 [builder     ] docs: test evidence & state for 0123f7b (87 файлов)
+ROLES OK (4 коммитов)
