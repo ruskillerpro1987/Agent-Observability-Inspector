@@ -322,6 +322,20 @@ export function extractSteps(json: unknown): ExtractStepsResult {
   return { error: 'В JSON нет списка шагов (ожидался массив или объект с полем steps)' };
 }
 
+/** CONTRACT-STUB 9.43: папка проекта из workspace_uri сессии; тело пишет builder. */
+export function workspaceFromUri(_uri: unknown): string | null {
+  throw new Error('CONTRACT-STUB 9.43: workspaceFromUri не реализована');
+}
+
+/** CONTRACT-STUB 9.43: корень проекта — явный root, угадывание, папка из workspace_uri; тело пишет builder. */
+export function resolveWorkspaceRoot(
+  _explicitRoot: string | null,
+  _steps: readonly DecodedStep[],
+  _workspaceUri: unknown,
+): string | null {
+  throw new Error('CONTRACT-STUB 9.43: resolveWorkspaceRoot не реализована');
+}
+
 export interface RunAuditCliInput {
   steps: readonly DecodedStep[];
   sessionId: string | null;
@@ -331,6 +345,8 @@ export interface RunAuditCliInput {
   repoReader?: RepoReader | null;
   telemetry?: SessionTelemetry | null;
   ruleReader?: RuleReader | null;
+  // CONTRACT-STUB 9.43: принимается, но пока не используется.
+  workspaceUri?: string | null;
 }
 
 export interface RunAuditCliResult {

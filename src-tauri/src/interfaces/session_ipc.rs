@@ -65,6 +65,8 @@ pub struct SessionDetailsDto {
     pub trajectory: TrajectoryMeta,
     pub parent_cascade_id: Option<String>,
     pub parent_missing: bool,
+    // CONTRACT-STUB 9.43: поле объявлено orchestrator; заполняет builder.
+    pub workspace_uri: Option<String>,
     pub step_count: u64,
     pub steps: Vec<DecodedStep>,
     pub telemetry: SessionTelemetry,
@@ -269,6 +271,7 @@ pub fn load_session_details_from_roots(
         trajectory: raw.trajectory_meta,
         parent_cascade_id: discovered.parent_id.clone(),
         parent_missing: discovered.parent_missing,
+        workspace_uri: None, // CONTRACT-STUB 9.43
         step_count: steps.len() as u64,
         steps,
         telemetry,
@@ -335,6 +338,7 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
         trajectory: raw.trajectory_meta,
         parent_cascade_id: identity.parent_cascade_id,
         parent_missing: false,
+        workspace_uri: None, // CONTRACT-STUB 9.43
         step_count: steps.len() as u64,
         steps,
         telemetry,

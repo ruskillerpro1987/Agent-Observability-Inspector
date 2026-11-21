@@ -448,6 +448,8 @@ fn finish_attempts<T>(
 pub struct SessionIdentity {
     pub trajectory_meta: TrajectoryMeta,
     pub parent_cascade_id: Option<String>,
+    // CONTRACT-STUB 9.43: поле объявлено orchestrator; значение читает builder (поле 7 trajectory_metadata_blob).
+    pub workspace_uri: Option<String>,
 }
 
 fn read_identity_from_snapshot(
@@ -576,6 +578,8 @@ fn read_identity_from_snapshot(
     Ok(SessionIdentity {
         trajectory_meta,
         parent_cascade_id,
+        // CONTRACT-STUB 9.43: всегда None до builder.
+        workspace_uri: None,
     })
 }
 
