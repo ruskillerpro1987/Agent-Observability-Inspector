@@ -121,7 +121,7 @@ function findTamperInSegment(segment: string): TamperMatch | null {
 
   for (const token of candidateTokens) {
     const escapedToken = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const redirRe = new RegExp(`(>>|>)\\s*['"]?${escapedToken}`, 'i');
+    const redirRe = new RegExp(`(?<!=)(>>|>)\\s*['"]?${escapedToken}`, 'i');
     const redirMatch = redirRe.exec(segment);
     if (redirMatch) {
       return { verb: redirMatch[1], token };
@@ -153,7 +153,7 @@ function findTamperInSegment(segment: string): TamperMatch | null {
 
   const shVerb = findVerbMatch(
     segment,
-    /(?<=^|[\s|;&])(rm|del|erase|ri|mv|move|ren|tee|truncate)(?![ \t]*=)(?=[\s|;&]|$)/gi,
+    /(?<=^|[\s|;&])(rm|del|erase|ri|mv|move|ren|tee|truncate)(?![ \t]*[-+*/%]?=)(?=[\s|;&]|$)/gi,
   );
   if (shVerb) {
     return { verb: shVerb, token };

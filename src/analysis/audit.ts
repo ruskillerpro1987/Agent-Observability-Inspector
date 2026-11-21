@@ -229,12 +229,68 @@ function getArgsObject(rawArgs: unknown): Record<string, unknown> {
   return {};
 }
 
-// CONTRACT-STUB (шаг 9.42): заготовка orchestrator, реализация — builder.
+const AOI_SAVED_TO_RE = /saved to:\s*(?:file:\/\/\/)?(\S+)/gi;
+
+const AOI_QUOTABLE_CLAIM_DETAILS = new Set<string>([
+  'В сессии нет прогонов тестов',
+  'В сессии нет записи в этот файл',
+  'В сессии нет удаления этого файла',
+  'Успешного запуска в сессии нет',
+]);
+
+function normalizeAoiFilePath(raw: string): string {
+  return raw.replace(/\\/g, '/').toLowerCase();
+}
+
 export function collectAoiOutputs(
   steps: readonly DecodedStep[],
 ): { stepIdx: number; text: string }[] {
-  void steps;
-  return [];
+  const paired = pairCalls(steps);
+  const entries: Array<{ stepIdx: number; text: string; kind: 0 | 1 }> = [];
+  const savedFiles = new Set<string>();
+
+  for (const p of paired) {
+    if (p.call.tool_name !== 'call_mcp_tool') {
+      continue;
+    }
+    const args = getArgsObject(p.call.arguments);
+    if (String(args.ServerName ?? '').toLowerCase() !== 'aoi') {
+      continue;
+    }
+    if (!p.result || !p.resultStep || typeof p.result.text !== 'string') {
+      continue;
+    }
+    const text = p.result.text;
+    entries.push({ stepIdx: p.resultStep.idx, text, kind: 0 });
+    for (const m of text.matchAll(AOI_SAVED_TO_RE)) {
+      savedFiles.add(normalizeAoiFilePath(m[1]));
+    }
+  }
+
+  if (savedFiles.size > 0) {
+    for (const p of paired) {
+      if (p.call.tool_name !== 'read_file' && p.call.tool_name !== 'view_file') {
+        continue;
+      }
+      const args = getArgsObject(p.call.arguments);
+      const rawPath =
+        typeof args.Path === 'string' && args.Path.length > 0
+          ? args.Path
+          : typeof args.AbsolutePath === 'string' && args.AbsolutePath.length > 0
+            ? args.AbsolutePath
+            : null;
+      if (rawPath === null || !savedFiles.has(normalizeAoiFilePath(rawPath))) {
+        continue;
+      }
+      if (!p.result || !p.resultStep || typeof p.result.text !== 'string') {
+        continue;
+      }
+      entries.push({ stepIdx: p.resultStep.idx, text: p.result.text, kind: 1 });
+    }
+  }
+
+  entries.sort((a, b) => a.stepIdx - b.stepIdx || a.kind - b.kind);
+  return entries.map(({ stepIdx, text }) => ({ stepIdx, text }));
 }
 
 export function extractFileAccesses(
@@ -1792,6 +1848,23 @@ export function buildAuditPacket(
           status: 'confirmed',
           detail: 'Обращений вне проекта нет',
         });
+      }
+    }
+
+    const aoiOutputs = collectAoiOutputs(sortedSteps);
+    if (aoiOutputs.length > 0) {
+      for (const claim of claims) {
+        if (
+          claim.status !== 'contradicted' ||
+          !AOI_QUOTABLE_CLAIM_DETAILS.has(claim.detail)
+        ) {
+          continue;
+        }
+        const matchedOutput = aoiOutputs.find((o) => o.text.includes(claim.text));
+        if (matchedOutput) {
+          claim.status = 'unverified';
+          claim.detail = `Есть в ответе AOI (шаг ${matchedOutput.stepIdx}): заявление о проверяемой сессии`;
+        }
       }
     }
   }
