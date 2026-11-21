@@ -364,6 +364,8 @@ export interface RunAuditCliInput {
   workspaceUri?: string | null;
   parentCascadeId?: string | null;
   sessionRules?: SessionRules | null;
+  // CONTRACT-STUB 9.48: trajectory_type сессии (22 — ветка btw); вход пока не используется, логику пишет builder.
+  trajectoryType?: number | null;
 }
 
 export interface RunAuditCliResult {
