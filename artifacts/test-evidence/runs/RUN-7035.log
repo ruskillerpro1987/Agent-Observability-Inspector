@@ -1,0 +1,13 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.20s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+

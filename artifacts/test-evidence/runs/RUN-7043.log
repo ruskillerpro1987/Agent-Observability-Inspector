@@ -1,0 +1,85 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/workspaceRoot943.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/workspaceRoot943.test.ts (17 tests | 3 failed) 887ms
+   ✓ шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.1: корректные file:/// URI декодируются по правилам п.2.1 и п.5.5 2ms
+   ✓ шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.2: некорректные URI, битое кодирование и не-строки возвращают null 0ms
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.1: явный root (с пробелами по краям) важнее угадывания и папки из базы 0ms
+   × шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.2: root из пробелов и null как отсутствующий; угадывание (Cwd) важнее папки из базы 7ms
+     → expected 'f:/AI/from_db' to be 'f:/AI/guessed_proj' // Object.is equality
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.3: без явного root и угадывания берётся папка из базы; без всех источников → null 0ms
+   × шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.4: реальный срез e98b94fa — угадывание (f:/AI/Antigravity) важнее базы (.SKILLS.SH) 1ms
+     → expected 'f:/AI/.SKILLS.SH' to be 'f:/AI/Antigravity' // Object.is equality
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7.0: фикстура содержит все 5 ожидаемых реальных сессий 0ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (b95adcd1): runAuditCli совпадает с expect (оркестратор живой проверки: без --root угадать нечем, папка проекта из базы) 7ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (2e63b300): runAuditCli совпадает с expect (саб набора-ловушки aoi_bench: без --root угадать нечем, папка из базы, настоящие нарушения) 4ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (7e634c22): runAuditCli совпадает с expect (обычная сессия без Cwd и файлов-маркеров: папка из базы) 5ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (f8d088c5): runAuditCli совпадает с expect (в базе нет поля 7 (workspace_uri null): по-прежнему код 64) 0ms
+   × шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (e98b94fa): runAuditCli совпадает с expect (срез: угадывание по шагам даёт f:/AI/Antigravity, в базе .SKILLS.SH — угадывание важнее) 3ms
+     → expected 'f:/AI/.SKILLS.SH' to be 'f:/AI/Antigravity' // Object.is equality
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T8: b95adcd1 без workspaceUri и с null → код 64; с --root F:/AI/other и workspaceUri → F:/AI/other 1ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T9: папка из базы влияет на проверку, а не только на шапку (2e63b300) 2ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку  665ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём 184ms
+   ✓ шаг 9.43: документация docs/VERIFIER_GUIDE.md (п.3, п.5.12) > T12: VERIFIER_GUIDE.md содержит обновлённую строку --root дословно и не содержит старую 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.2: root из пробелов и null как отсутствующий; угадывание (Cwd) важнее папки из базы
+AssertionError: expected 'f:/AI/from_db' to be 'f:/AI/guessed_proj' // Object.is equality
+
+Expected: "f:/AI/guessed_proj"
+Received: "f:/AI/from_db"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:150:87
+    148|   it('T6.2: root из пробелов и null как отсутствующий; угадывание (Cwd…
+    149|     const stepsWithCwd = [makeCwdStep('f:/AI/guessed_proj')];
+    150|     expect(resolveWorkspaceRoot('   \t\n ', stepsWithCwd, 'file:///f%3…
+       |                                                                                       ^
+    151|       'f:/AI/guessed_proj',
+    152|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.4: реальный срез e98b94fa — угадывание (f:/AI/Antigravity) важнее базы (.SKILLS.SH)
+AssertionError: expected 'f:/AI/.SKILLS.SH' to be 'f:/AI/Antigravity' // Object.is equality
+
+Expected: "f:/AI/Antigravity"
+Received: "f:/AI/.SKILLS.SH"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:168:78
+    166|     const caseE98 = findCase('e98b94fa');
+    167|     expect(caseE98.workspace_uri).toBe('file:///f%3A/AI/.SKILLS.SH');
+    168|     expect(resolveWorkspaceRoot(null, caseE98.steps, caseE98.workspace…
+       |                                                                              ^
+    169|       'f:/AI/Antigravity',
+    170|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (e98b94fa): runAuditCli совпадает с expect (срез: угадывание по шагам даёт f:/AI/Antigravity, в базе .SKILLS.SH — угадывание важнее)
+AssertionError: expected 'f:/AI/.SKILLS.SH' to be 'f:/AI/Antigravity' // Object.is equality
+
+Expected: "f:/AI/Antigravity"
+Received: "f:/AI/.SKILLS.SH"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:208:38
+    206|           verdict: string;
+    207|         };
+    208|         expect(parsed.workspaceRoot).toBe(c.expect.workspaceRoot);
+       |                                      ^
+    209|         expect(parsed.verdict).toBe(c.expect.verdict);
+    210|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Start at  15:07:10
+   Duration  1.63s (transform 247ms, setup 0ms, collect 332ms, tests 887ms, environment 0ms, prepare 122ms)
+

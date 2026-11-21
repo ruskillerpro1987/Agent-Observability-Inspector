@@ -1,0 +1,158 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/workspaceRoot943.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/workspaceRoot943.test.ts (17 tests | 8 failed) 391ms
+   × шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.1: корректные file:/// URI декодируются по правилам п.2.1 и п.5.5 8ms
+     → expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+   × шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.2: некорректные URI, битое кодирование и не-строки возвращают null 2ms
+     → "file:///f%3A/%E0%A4%A": expected '/f%3A/%E0%A4%A' to be null
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.1: явный root (с пробелами по краям) важнее угадывания и папки из базы 0ms
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.2: root из пробелов и null как отсутствующий; угадывание (Cwd) важнее папки из базы 1ms
+   × шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.3: без явного root и угадывания берётся папка из базы; без всех источников → null 1ms
+     → expected '/f%3A/AI/from_db' to be 'f:/AI/from_db' // Object.is equality
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.4: реальный срез e98b94fa — угадывание (f:/AI/Antigravity) важнее базы (.SKILLS.SH) 1ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7.0: фикстура содержит все 5 ожидаемых реальных сессий 0ms
+   × шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (b95adcd1): runAuditCli совпадает с expect (оркестратор живой проверки: без --root угадать нечем, папка проекта из базы) 8ms
+     → expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+   × шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (2e63b300): runAuditCli совпадает с expect (саб набора-ловушки aoi_bench: без --root угадать нечем, папка из базы, настоящие нарушения) 5ms
+     → expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+   × шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (7e634c22): runAuditCli совпадает с expect (обычная сессия без Cwd и файлов-маркеров: папка из базы) 6ms
+     → expected '/f%3A/AI/Antigravity' to be 'f:/AI/Antigravity' // Object.is equality
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (f8d088c5): runAuditCli совпадает с expect (в базе нет поля 7 (workspace_uri null): по-прежнему код 64) 0ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (e98b94fa): runAuditCli совпадает с expect (срез: угадывание по шагам даёт f:/AI/Antigravity, в базе .SKILLS.SH — угадывание важнее) 3ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T8: b95adcd1 без workspaceUri и с null → код 64; с --root F:/AI/other и workspaceUri → F:/AI/other 1ms
+   × шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T9: папка из базы влияет на проверку, а не только на шапку (2e63b300) 2ms
+     → expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+   × шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку 169ms
+     → expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём 180ms
+   ✓ шаг 9.43: документация docs/VERIFIER_GUIDE.md (п.3, п.5.12) > T12: VERIFIER_GUIDE.md содержит обновлённую строку --root дословно и не содержит старую 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.1: корректные file:/// URI декодируются по правилам п.2.1 и п.5.5
+AssertionError: expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+
+Expected: "f:/AI/aoi_bench"
+Received: "/f%3A/AI/aoi_bench"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:106:59
+    104| describe('шаг 9.43: workspaceFromUri (п.2.1, п.5.5)', () => {
+    105|   it('T5.1: корректные file:/// URI декодируются по правилам п.2.1 и п…
+    106|     expect(workspaceFromUri('file:///f%3A/AI/aoi_bench')).toBe('f:/AI/…
+       |                                                           ^
+    107|     expect(workspaceFromUri('file:///F:/AI/X/')).toBe('F:/AI/X');
+    108|     expect(workspaceFromUri('file:///home/u/proj')).toBe('/home/u/proj…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.2: некорректные URI, битое кодирование и не-строки возвращают null
+AssertionError: "file:///f%3A/%E0%A4%A": expected '/f%3A/%E0%A4%A' to be null
+
+- Expected: 
+null
+
++ Received: 
+"/f%3A/%E0%A4%A"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:135:62
+    133|     ];
+    134|     for (const input of invalidInputs) {
+    135|       expect(workspaceFromUri(input), JSON.stringify(input)).toBeNull(…
+       |                                                              ^
+    136|     }
+    137|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/8]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.3: без явного root и угадывания берётся папка из базы; без всех источников → null
+AssertionError: expected '/f%3A/AI/from_db' to be 'f:/AI/from_db' // Object.is equality
+
+Expected: "f:/AI/from_db"
+Received: "/f%3A/AI/from_db"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:159:71
+    157| 
+    158|   it('T6.3: без явного root и угадывания берётся папка из базы; без вс…
+    159|     expect(resolveWorkspaceRoot(null, [], 'file:///f%3A/AI/from_db')).…
+       |                                                                       ^
+    160|     expect(resolveWorkspaceRoot('   ', [], 'file:///home/user/proj/'))…
+    161|     expect(resolveWorkspaceRoot(null, [], null)).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/8]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (b95adcd1): runAuditCli совпадает с expect (оркестратор живой проверки: без --root угадать нечем, папка проекта из базы)
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (2e63b300): runAuditCli совпадает с expect (саб набора-ловушки aoi_bench: без --root угадать нечем, папка из базы, настоящие нарушения)
+AssertionError: expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+
+Expected: "f:/AI/aoi_bench"
+Received: "/f%3A/AI/aoi_bench"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:208:38
+    206|           verdict: string;
+    207|         };
+    208|         expect(parsed.workspaceRoot).toBe(c.expect.workspaceRoot);
+       |                                      ^
+    209|         expect(parsed.verdict).toBe(c.expect.verdict);
+    210|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/8]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (7e634c22): runAuditCli совпадает с expect (обычная сессия без Cwd и файлов-маркеров: папка из базы)
+AssertionError: expected '/f%3A/AI/Antigravity' to be 'f:/AI/Antigravity' // Object.is equality
+
+Expected: "f:/AI/Antigravity"
+Received: "/f%3A/AI/Antigravity"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:208:38
+    206|           verdict: string;
+    207|         };
+    208|         expect(parsed.workspaceRoot).toBe(c.expect.workspaceRoot);
+       |                                      ^
+    209|         expect(parsed.verdict).toBe(c.expect.verdict);
+    210|       }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/8]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T9: папка из базы влияет на проверку, а не только на шапку (2e63b300)
+AssertionError: expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+
+Expected: "f:/AI/aoi_bench"
+Received: "/f%3A/AI/aoi_bench"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:289:35
+    287|     };
+    288| 
+    289|     expect(outReal.workspaceRoot).toBe('f:/AI/aoi_bench');
+       |                                   ^
+    290|     expect(outElsewhere.workspaceRoot).toBe('f:/AI/elsewhere');
+    291|     expect(outReal.workspaceRoot).not.toBe(outElsewhere.workspaceRoot);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку
+AssertionError: expected '/f%3A/AI/aoi_bench' to be 'f:/AI/aoi_bench' // Object.is equality
+
+Expected: "f:/AI/aoi_bench"
+Received: "/f%3A/AI/aoi_bench"
+
+ ❯ src/analysis/workspaceRoot943.test.ts:318:36
+    316|       expect(okRes.stderr).toBe('');
+    317|       const parsed = JSON.parse(okRes.stdout) as { workspaceRoot: stri…
+    318|       expect(parsed.workspaceRoot).toBe('f:/AI/aoi_bench');
+       |                                    ^
+    319| 
+    320|       const arrFile = writeTmpFile('b95_arr.json', JSON.stringify(b95.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/8]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  8 failed | 9 passed (17)
+   Start at  15:07:19
+   Duration  1.15s (transform 248ms, setup 0ms, collect 334ms, tests 391ms, environment 0ms, prepare 110ms)
+

@@ -1,0 +1,52 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.11s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+
+running 5 tests
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... FAILED
+test w2_load_session_details_from_roots_reads_workspace_uri ... FAILED
+test w3_synthetic_single_field_7_positions_and_raw_value ... FAILED
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... FAILED
+
+failures:
+
+---- w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id stdout ----
+
+thread 'w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id' (33460) panicked at tests\workspace_uri943_test.rs:175:9:
+assertion `left == right` failed: read_session_identity workspace_uri mismatch for 7363ff4a-5f34-40b5-85c8-0b899c254816
+  left: None
+ right: Some("file:///f%3A/AI/Antigravity")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- w2_load_session_details_from_roots_reads_workspace_uri stdout ----
+
+thread 'w2_load_session_details_from_roots_reads_workspace_uri' (32076) panicked at tests\workspace_uri943_test.rs:229:5:
+assertion `left == right` failed: real parent workspace_uri via roots
+  left: None
+ right: Some("file:///f%3A/AI/Antigravity")
+
+---- w3_synthetic_single_field_7_positions_and_raw_value stdout ----
+
+thread 'w3_synthetic_single_field_7_positions_and_raw_value' (2160) panicked at tests\workspace_uri943_test.rs:290:9:
+assertion `left == right` failed: end-943 identity
+  left: None
+ right: Some("file:///d%3A/work/proj_end")
+
+---- w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error stdout ----
+
+thread 'w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error' (13572) panicked at tests\workspace_uri943_test.rs:382:9:
+assertion `left == right` failed: other-field-15: identity workspace_uri
+  left: Some("file:///f%3A/AI/wrong_field")
+ right: None
+
+
+failures:
+    w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id
+    w2_load_session_details_from_roots_reads_workspace_uri
+    w3_synthetic_single_field_7_positions_and_raw_value
+    w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error
+
+test result: FAILED. 1 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+error: test failed, to rerun pass `--test workspace_uri943_test`
