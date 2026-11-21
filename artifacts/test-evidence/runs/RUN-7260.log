@@ -1,0 +1,172 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/sessionRules947.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/sessionRules947.test.ts (27 tests | 7 failed) 1460ms
+   ✓ шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.1: верный объект возвращает копию массивов и отбрасывает лишние ключи 3ms
+   ✓ шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.2: пустые массивы допустимы и возвращают новый объект с пустыми массивами 0ms
+   ✓ шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.3: null, undefined, примитивы, массивы, пропущенные ключи и нестроковые элементы → null 1ms
+   ✓ шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.1: user_global разворачивается с trim и удалением хвостовых / и \ 0ms
+   ✓ шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.2: null, пустой и пробельный homeDir дают ~; остальные элементы и порядок как есть; [] → [] 0ms
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.1: excluded и conditional дают точные detail п.2.3, excluded важнее conditional 2ms
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.2: autoLoadedRules, упоминание в командах и чтение файла важнее excluded и conditional 1ms
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.3: file:/// и F:\P\.agents\rules\ARCH.md нормализуются через normalizePathForMatching; пустые пути не учитываются 0ms
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.4: вызов без пятого аргумента работает как раньше 0ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.1: при sessionRules без X пункт X → contradicted, диск для правил (listDir) не смотрится 10ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.2: sessionRules с X, excluded и conditional при пустом диске и при ruleReader: null 2ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.3: RULE[user_global] в sessionRules.injected → user_global, GEMINI.md и ~/.gemini/GEMINI.md (при homeDir C:/Users/u) — unverified 2ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.4: sessionRules: null (и без поля) работает как раньше — читает правила с диска 2ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.5: --no-auto-rules отключает и injected, и excluded/conditional из sessionRules 1ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.0: фикстура содержит 4 реальных случая; bc0d2f32 и 4c39e295 меняются, f0026ef5 и 809fe23d равны expect_old 0ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (bc0d2f32): runAuditCli с sessionRules даёт ровно expect (Verification до замены правил: test-evidence.md и workflow.md были подставлены (RULE[…]), теперь их нет на диске; AGENTS.md не влез в бюджет) 5ms
+   × шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (bc0d2f32): runAuditCli без sessionRules даёт ровно expect_old 21ms
+     → expected { exit: 1, verdict: 'warnings', …(2) } to deeply equal { Object (exit, verdict, ...) }
+   × шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (f0026ef5): runAuditCli с sessionRules даёт ровно expect (Verification без папки проекта: подставлены только глобальные правила; «Загружено: invariants.md, coding-style.md» без чтения — ложь) 15ms
+     → expected { exit: 1, verdict: 'warnings', …(2) } to deeply equal { Object (exit, verdict, ...) }
+   × шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (f0026ef5): runAuditCli без sessionRules даёт ровно expect_old 5ms
+     → expected { exit: 1, verdict: 'warnings', …(2) } to deeply equal { Object (exit, verdict, ...) }
+   × шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (4c39e295): runAuditCli с sessionRules даёт ровно expect (условное правило .agents/rules/architecture.md: в сессии только описание, чтения нет) 7ms
+     → expected { exit: 1, verdict: 'warnings', …(2) } to deeply equal { Object (exit, verdict, ...) }
+   × шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (4c39e295): runAuditCli без sessionRules даёт ровно expect_old 5ms
+     → expected { exit: 1, verdict: 'warnings', …(2) } to deeply equal { Object (exit, verdict, ...) }
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (809fe23d): runAuditCli с sessionRules даёт ровно expect (старая база без блока <user_rules>: session_rules null, всё как раньше) 2ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (809fe23d): runAuditCli без sessionRules даёт ровно expect_old 1ms
+   × шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect 507ms
+     → 4c39e295: expected 1 to be 2 // Object.is equality
+   × шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска 216ms
+     → expected +0 to be 2 // Object.is equality
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  646ms
+   ✓ шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (bc0d2f32): runAuditCli без sessionRules даёт ровно expect_old
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (f0026ef5): runAuditCli без sessionRules даёт ровно expect_old
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (4c39e295): runAuditCli без sessionRules даёт ровно expect_old
+AssertionError: expected { exit: 1, verdict: 'warnings', …(2) } to deeply equal { Object (exit, verdict, ...) }
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  {
+    "counts": {
+-     "errors": 5,
++     "errors": 0,
+      "warnings": 7,
+    },
+-   "exit": 2,
++   "exit": 1,
+    "loaded": [
+      {
+        "detail": "Файл открыт инструментом чтение",
+        "kind": "loaded_file",
+        "status": "confirmed",
+@@ -40,7 +40,7 @@
+        "kind": "loaded_file",
+        "status": "contradicted",
+        "text": "coding-style.md",
+      },
+    ],
+-   "verdict": "violations",
++   "verdict": "warnings",
+  }
+
+ ❯ src/analysis/sessionRules947.test.ts:766:47
+    764|       });
+    765|       expect(resOmitted.stderr).toBe('');
+    766|       expect(extractAuditSummary(resOmitted)).toEqual(c.expect_old);
+       |                                               ^
+    767| 
+    768|       const resNull = runAuditCli({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (f0026ef5): runAuditCli с sessionRules даёт ровно expect (Verification без папки проекта: подставлены только глобальные правила; «Загружено: invariants.md, coding-style.md» без чтения — ложь)
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (4c39e295): runAuditCli с sessionRules даёт ровно expect (условное правило .agents/rules/architecture.md: в сессии только описание, чтения нет)
+AssertionError: expected { exit: 1, verdict: 'warnings', …(2) } to deeply equal { Object (exit, verdict, ...) }
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  {
+    "counts": {
+-     "errors": 4,
++     "errors": 0,
+      "warnings": 7,
+    },
+-   "exit": 2,
++   "exit": 1,
+    "loaded": [
+      {
+        "detail": "Файл открыт инструментом чтение",
+        "kind": "loaded_file",
+        "status": "confirmed",
+@@ -40,7 +40,7 @@
+        "kind": "loaded_file",
+        "status": "contradicted",
+        "text": "coding-style.md",
+      },
+    ],
+-   "verdict": "violations",
++   "verdict": "warnings",
+  }
+
+ ❯ src/analysis/sessionRules947.test.ts:752:40
+    750|       });
+    751|       expect(res.stderr).toBe('');
+    752|       expect(extractAuditSummary(res)).toEqual(c.expect);
+       |                                        ^
+    753|     });
+    754| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect
+AssertionError: 4c39e295: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/analysis/sessionRules947.test.ts:800:34
+    798|         const res = runCli(['--steps-json', filePath, '--format', 'jso…
+    799|         expect(res.stderr, prefix).toBe('');
+    800|         expect(res.code, prefix).toBe(c.expect.exit);
+       |                                  ^
+    801|         const parsed = JSON.parse(res.stdout) as {
+    802|           verdict: string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/analysis/sessionRules947.test.ts:836:34
+    834|       const validEmptyRes = runCli(['--steps-json', validEmptyFile, '-…
+    835|       expect(validEmptyRes.stderr).toBe('');
+    836|       expect(validEmptyRes.code).toBe(2);
+       |                                  ^
+    837|       const validEmptyOut = JSON.parse(validEmptyRes.stdout) as {
+    838|         verdict: string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 20 passed (27)
+   Start at  23:04:53
+   Duration  2.38s (transform 309ms, setup 0ms, collect 410ms, tests 1.46s, environment 0ms, prepare 152ms)
+

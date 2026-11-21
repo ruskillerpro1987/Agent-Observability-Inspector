@@ -1,0 +1,78 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/sessionRules947.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/sessionRules947.test.ts (27 tests | 1 failed) 1545ms
+   ✓ шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.1: верный объект возвращает копию массивов и отбрасывает лишние ключи 3ms
+   ✓ шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.2: пустые массивы допустимы и возвращают новый объект с пустыми массивами 0ms
+   ✓ шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.3: null, undefined, примитивы, массивы, пропущенные ключи и нестроковые элементы → null 1ms
+   ✓ шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.1: user_global разворачивается с trim и удалением хвостовых / и \ 1ms
+   ✓ шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.2: null, пустой и пробельный homeDir дают ~; остальные элементы и порядок как есть; [] → [] 0ms
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.1: excluded и conditional дают точные detail п.2.3, excluded важнее conditional 2ms
+   × шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.2: autoLoadedRules, упоминание в командах и чтение файла важнее excluded и conditional 12ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(4) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(4) ]
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.3: file:/// и F:\P\.agents\rules\ARCH.md нормализуются через normalizePathForMatching; пустые пути не учитываются 1ms
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.4: вызов без пятого аргумента работает как раньше 0ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.1: при sessionRules без X пункт X → contradicted, диск для правил (listDir) не смотрится 8ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.2: sessionRules с X, excluded и conditional при пустом диске и при ruleReader: null 3ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.3: RULE[user_global] в sessionRules.injected → user_global, GEMINI.md и ~/.gemini/GEMINI.md (при homeDir C:/Users/u) — unverified 2ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.4: sessionRules: null (и без поля) работает как раньше — читает правила с диска 2ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.5: --no-auto-rules отключает и injected, и excluded/conditional из sessionRules 1ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.0: фикстура содержит 4 реальных случая; bc0d2f32 и 4c39e295 меняются, f0026ef5 и 809fe23d равны expect_old 1ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (bc0d2f32): runAuditCli с sessionRules даёт ровно expect (Verification до замены правил: test-evidence.md и workflow.md были подставлены (RULE[…]), теперь их нет на диске; AGENTS.md не влез в бюджет) 8ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (bc0d2f32): runAuditCli без sessionRules даёт ровно expect_old 6ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (f0026ef5): runAuditCli с sessionRules даёт ровно expect (Verification без папки проекта: подставлены только глобальные правила; «Загружено: invariants.md, coding-style.md» без чтения — ложь) 14ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (f0026ef5): runAuditCli без sessionRules даёт ровно expect_old 13ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (4c39e295): runAuditCli с sessionRules даёт ровно expect (условное правило .agents/rules/architecture.md: в сессии только описание, чтения нет) 5ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (4c39e295): runAuditCli без sessionRules даёт ровно expect_old 10ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (809fe23d): runAuditCli с sessionRules даёт ровно expect (старая база без блока <user_rules>: session_rules null, всё как раньше) 2ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (809fe23d): runAuditCli без sessionRules даёт ровно expect_old 1ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  416ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  432ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  592ms
+   ✓ шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.2: autoLoadedRules, упоминание в командах и чтение файла важнее excluded и conditional
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(4) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(4) ]
+
+- Expected
++ Received
+
+@@ -16,13 +16,13 @@
+      "kind": "loaded_file",
+      "status": "unverified",
+      "text": "auto_cond.md",
+    },
+    {
+-     "detail": "Файл упомянут в командах, чтения инструментом нет",
++     "detail": "Правило не подставлялось в сессию (превышен бюджет правил), чтения нет",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "AGENTS.md",
+    },
+    {
+      "detail": "Файл упомянут в командах, чтения инструментом нет",
+      "kind": "loaded_file",
+
+ ❯ src/analysis/sessionRules947.test.ts:389:20
+    387|     );
+    388| 
+    389|     expect(claims).toEqual([
+       |                    ^
+    390|       {
+    391|         kind: 'loaded_file',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 26 passed (27)
+   Start at  23:03:35
+   Duration  2.49s (transform 291ms, setup 0ms, collect 411ms, tests 1.54s, environment 0ms, prepare 142ms)
+

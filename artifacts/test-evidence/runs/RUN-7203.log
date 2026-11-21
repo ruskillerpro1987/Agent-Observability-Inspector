@@ -1,0 +1,13 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error: mismatched closing delimiter: `}`
+  --> src\engine\session_rules.rs:56:48
+   |
+55 |                 ListState::Excluded => {
+   |                                        - closing delimiter possibly meant for this
+56 |                     let value = rest.split_once(:
+   |                                                ^ unclosed delimiter
+...
+60 |                 }
+   |                 ^ mismatched closing delimiter
+
+error: could not compile `antigravity-inspector` (lib) due to 1 previous error

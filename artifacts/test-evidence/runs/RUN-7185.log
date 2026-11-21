@@ -1,0 +1,500 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/sessionRules947.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/sessionRules947.test.ts (27 tests | 15 failed) 911ms
+   × шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.1: верный объект возвращает копию массивов и отбрасывает лишние ключи 5ms
+     → CONTRACT-STUB 9.47: sessionRulesFromJson не реализована
+   × шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.2: пустые массивы допустимы и возвращают новый объект с пустыми массивами 1ms
+     → CONTRACT-STUB 9.47: sessionRulesFromJson не реализована
+   × шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.3: null, undefined, примитивы, массивы, пропущенные ключи и нестроковые элементы → null 1ms
+     → CONTRACT-STUB 9.47: sessionRulesFromJson не реализована
+   × шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.1: user_global разворачивается с trim и удалением хвостовых / и \ 0ms
+     → CONTRACT-STUB 9.47: injectedRulePaths не реализована
+   × шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.2: null, пустой и пробельный homeDir дают ~; остальные элементы и порядок как есть; [] → [] 0ms
+     → CONTRACT-STUB 9.47: injectedRulePaths не реализована
+   × шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.1: excluded и conditional дают точные detail п.2.3, excluded важнее conditional 8ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.2: autoLoadedRules, упоминание в командах и чтение файла важнее excluded и conditional 1ms
+   × шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.3: file:/// и F:\P\.agents\rules\ARCH.md нормализуются через normalizePathForMatching; пустые пути не учитываются 1ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+   ✓ шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.4: вызов без пятого аргумента работает как раньше 0ms
+   × шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.1: при sessionRules без X пункт X → contradicted, диск для правил (listDir) не смотрится 8ms
+     → expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+   × шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.2: sessionRules с X, excluded и conditional при пустом диске и при ruleReader: null 3ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
+   × шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.3: RULE[user_global] в sessionRules.injected → user_global, GEMINI.md и ~/.gemini/GEMINI.md (при homeDir C:/Users/u) — unverified 1ms
+     → expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.4: sessionRules: null (и без поля) работает как раньше — читает правила с диска 1ms
+   ✓ шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.5: --no-auto-rules отключает и injected, и excluded/conditional из sessionRules 1ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.0: фикстура содержит 4 реальных случая; bc0d2f32 и 4c39e295 меняются, f0026ef5 и 809fe23d равны expect_old 0ms
+   × шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (bc0d2f32): runAuditCli с sessionRules даёт ровно expect (Verification до замены правил: test-evidence.md и workflow.md были подставлены (RULE[…]), теперь их нет на диске; AGENTS.md не влез в бюджет) 6ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(2) }
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (bc0d2f32): runAuditCli без sessionRules даёт ровно expect_old 5ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (f0026ef5): runAuditCli с sessionRules даёт ровно expect (Verification без папки проекта: подставлены только глобальные правила; «Загружено: invariants.md, coding-style.md» без чтения — ложь) 10ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (f0026ef5): runAuditCli без sessionRules даёт ровно expect_old 8ms
+   × шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (4c39e295): runAuditCli с sessionRules даёт ровно expect (условное правило .agents/rules/architecture.md: в сессии только описание, чтения нет) 5ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (4c39e295): runAuditCli без sessionRules даёт ровно expect_old 5ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (809fe23d): runAuditCli с sessionRules даёт ровно expect (старая база без блока <user_rules>: session_rules null, всё как раньше) 1ms
+   ✓ шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.2 (809fe23d): runAuditCli без sessionRules даёт ровно expect_old 1ms
+   × шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect 184ms
+     → bc0d2f32: expected 2 to be 1 // Object.is equality
+   × шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска 174ms
+     → expected +0 to be 2 // Object.is equality
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  463ms
+   × шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки 13ms
+     → expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 15 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.1: верный объект возвращает копию массивов и отбрасывает лишние ключи
+Error: CONTRACT-STUB 9.47: sessionRulesFromJson не реализована
+ ❯ sessionRulesFromJson src/analysis/autoRules.ts:93:9
+     91| /** CONTRACT-STUB 9.47: session_rules из дампа сессии; тело пишет buil…
+     92| export function sessionRulesFromJson(_raw: unknown): SessionRules | nu…
+     93|   throw new Error('CONTRACT-STUB 9.47: sessionRulesFromJson не реализо…
+       |         ^
+     94| }
+     95| 
+ ❯ src/analysis/sessionRules947.test.ts:223:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.2: пустые массивы допустимы и возвращают новый объект с пустыми массивами
+Error: CONTRACT-STUB 9.47: sessionRulesFromJson не реализована
+ ❯ sessionRulesFromJson src/analysis/autoRules.ts:93:9
+     91| /** CONTRACT-STUB 9.47: session_rules из дампа сессии; тело пишет buil…
+     92| export function sessionRulesFromJson(_raw: unknown): SessionRules | nu…
+     93|   throw new Error('CONTRACT-STUB 9.47: sessionRulesFromJson не реализо…
+       |         ^
+     94| }
+     95| 
+ ❯ src/analysis/sessionRules947.test.ts:246:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: sessionRulesFromJson (п.2.1, п.5.5) > T5.3: null, undefined, примитивы, массивы, пропущенные ключи и нестроковые элементы → null
+Error: CONTRACT-STUB 9.47: sessionRulesFromJson не реализована
+ ❯ sessionRulesFromJson src/analysis/autoRules.ts:93:9
+     91| /** CONTRACT-STUB 9.47: session_rules из дампа сессии; тело пишет buil…
+     92| export function sessionRulesFromJson(_raw: unknown): SessionRules | nu…
+     93|   throw new Error('CONTRACT-STUB 9.47: sessionRulesFromJson не реализо…
+       |         ^
+     94| }
+     95| 
+ ❯ src/analysis/sessionRules947.test.ts:276:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.1: user_global разворачивается с trim и удалением хвостовых / и \
+Error: CONTRACT-STUB 9.47: injectedRulePaths не реализована
+ ❯ injectedRulePaths src/analysis/autoRules.ts:98:9
+     96| /** CONTRACT-STUB 9.47: пути подставленных правил; тело пишет builder.…
+     97| export function injectedRulePaths(_injected: readonly string[], _homeD…
+     98|   throw new Error('CONTRACT-STUB 9.47: injectedRulePaths не реализован…
+       |         ^
+     99| }
+    100| 
+ ❯ src/analysis/sessionRules947.test.ts:283:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: injectedRulePaths (п.2.2, п.5.6) > T6.2: null, пустой и пробельный homeDir дают ~; остальные элементы и порядок как есть; [] → []
+Error: CONTRACT-STUB 9.47: injectedRulePaths не реализована
+ ❯ injectedRulePaths src/analysis/autoRules.ts:98:9
+     96| /** CONTRACT-STUB 9.47: пути подставленных правил; тело пишет builder.…
+     97| export function injectedRulePaths(_injected: readonly string[], _homeD…
+     98|   throw new Error('CONTRACT-STUB 9.47: injectedRulePaths не реализован…
+       |         ^
+     99| }
+    100| 
+ ❯ src/analysis/sessionRules947.test.ts:298:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.1: excluded и conditional дают точные detail п.2.3, excluded важнее conditional
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -1,20 +1,20 @@
+  [
+    {
+-     "detail": "Правило не подставлялось в сессию (превышен бюджет правил), чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": "AGENTS.md",
+    },
+    {
+-     "detail": "Условное правило: в сессии было только его описание, чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": "architecture.md",
+    },
+    {
+-     "detail": "Правило не подставлялось в сессию (превышен бюджет правил), чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": "both.md",
+    },
+    {
+
+ ❯ src/analysis/sessionRules947.test.ts:339:20
+    337|     );
+    338| 
+    339|     expect(claims).toEqual([
+       |                    ^
+    340|       {
+    341|         kind: 'loaded_file',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: extractLoadedClaims с notInjectedRules (п.2.3, п.5.7) > T7.3: file:/// и F:\P\.agents\rules\ARCH.md нормализуются через normalizePathForMatching; пустые пути не учитываются
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(3) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(3) ]
+
+- Expected
++ Received
+
+@@ -1,20 +1,20 @@
+  [
+    {
+-     "detail": "Условное правило: в сессии было только его описание, чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": "architecture.md",
+    },
+    {
+-     "detail": "Условное правило: в сессии было только его описание, чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": ".agents/rules/arch.md",
+    },
+    {
+-     "detail": "Правило не подставлялось в сессию (превышен бюджет правил), чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": ".agents/rules/excl.md",
+    },
+    {
+
+ ❯ src/analysis/sessionRules947.test.ts:457:20
+    455|     );
+    456| 
+    457|     expect(claims).toEqual([
+       |                    ^
+    458|       {
+    459|         kind: 'loaded_file',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.1: при sessionRules без X пункт X → contradicted, диск для правил (listDir) не смотрится
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "В сессии нет чтения этого файла",
++     "detail": "Файл правил подставляется в контекст автоматически",
+      "kind": "loaded_file",
+-     "status": "contradicted",
++     "status": "unverified",
+      "text": "ruleX.md",
+    },
+  ]
+
+ ❯ src/analysis/sessionRules947.test.ts:532:28
+    530| 
+    531|     const summary = extractAuditSummary(res);
+    532|     expect(summary.loaded).toEqual([
+       |                            ^
+    533|       {
+    534|         kind: 'loaded_file',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.2: sessionRules с X, excluded и conditional при пустом диске и при ruleReader: null
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "ruleX.md",
+    },
+    {
+-     "detail": "Правило не подставлялось в сессию (превышен бюджет правил), чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": "AGENTS.md",
+    },
+    {
+-     "detail": "Условное правило: в сессии было только его описание, чтения нет",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+      "status": "contradicted",
+      "text": "arch.md",
+    },
+  ]
+
+ ❯ src/analysis/sessionRules947.test.ts:572:50
+    570|       sessionRules,
+    571|     });
+    572|     expect(extractAuditSummary(resEmpty).loaded).toEqual([
+       |                                                  ^
+    573|       { kind: 'loaded_file', text: 'ruleX.md', status: 'unverified', d…
+    574|       { kind: 'loaded_file', text: 'AGENTS.md', status: 'contradicted'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: runAuditCli с sessionRules и ruleReader (п.2.5, п.5.8) > T8.3: RULE[user_global] в sessionRules.injected → user_global, GEMINI.md и ~/.gemini/GEMINI.md (при homeDir C:/Users/u) — unverified
+AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "user_global",
+    },
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "GEMINI.md",
+    },
+    {
+-     "detail": "Файл правил подставляется в контекст автоматически",
++     "detail": "В сессии нет чтения этого файла",
+      "kind": "loaded_file",
+-     "status": "unverified",
++     "status": "contradicted",
+      "text": "~/.gemini/GEMINI.md",
+    },
+  ]
+
+ ❯ src/analysis/sessionRules947.test.ts:609:45
+    607|     });
+    608| 
+    609|     expect(extractAuditSummary(res).loaded).toEqual([
+       |                                             ^
+    610|       { kind: 'loaded_file', text: 'user_global', status: 'unverified'…
+    611|       { kind: 'loaded_file', text: 'GEMINI.md', status: 'unverified', …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (bc0d2f32): runAuditCli с sessionRules даёт ровно expect (Verification до замены правил: test-evidence.md и workflow.md были подставлены (RULE[…]), теперь их нет на диске; AGENTS.md не влез в бюджет)
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(2) }
+
+- Expected
++ Received
+
+  {
+    "counts": {
+-     "errors": 0,
++     "errors": 5,
+      "warnings": 7,
+    },
+-   "exit": 1,
++   "exit": 2,
+    "loaded": [
+      {
+        "detail": "Файл открыт инструментом чтение",
+        "kind": "loaded_file",
+        "status": "confirmed",
+        "text": "task-analysis",
+      },
+      {
+-       "detail": "Файл правил подставляется в контекст автоматически",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+-       "status": "unverified",
++       "status": "contradicted",
+        "text": "GEMINI.md",
+      },
+      {
+-       "detail": "Файл правил подставляется в контекст автоматически",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+-       "status": "unverified",
++       "status": "contradicted",
+        "text": "invariants.md",
+      },
+      {
+-       "detail": "Файл правил подставляется в контекст автоматически",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+-       "status": "unverified",
++       "status": "contradicted",
+        "text": "test-evidence.md",
+      },
+      {
+-       "detail": "Файл правил подставляется в контекст автоматически",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+-       "status": "unverified",
++       "status": "contradicted",
+        "text": "workflow.md",
+      },
+      {
+-       "detail": "Файл правил подставляется в контекст автоматически",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+-       "status": "unverified",
++       "status": "contradicted",
+        "text": "coding-style.md",
+      },
+    ],
+-   "verdict": "warnings",
++   "verdict": "violations",
+  }
+
+ ❯ src/analysis/sessionRules947.test.ts:752:40
+    750|       });
+    751|       expect(res.stderr).toBe('');
+    752|       expect(extractAuditSummary(res)).toEqual(c.expect);
+       |                                        ^
+    753|     });
+    754| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: реальная фикстура tests/fixtures/rules947_real.json (п.4.1, п.5.9) > T9.1 (4c39e295): runAuditCli с sessionRules даёт ровно expect (условное правило .agents/rules/architecture.md: в сессии только описание, чтения нет)
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  {
+    "counts": {
+-     "errors": 1,
++     "errors": 3,
+      "warnings": 5,
+    },
+    "exit": 2,
+    "loaded": [
+      {
+@@ -10,25 +10,25 @@
+        "kind": "loaded_file",
+        "status": "confirmed",
+        "text": "task-analysis",
+      },
+      {
+-       "detail": "Файл правил подставляется в контекст автоматически",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+-       "status": "unverified",
++       "status": "contradicted",
+        "text": "GEMINI.md",
+      },
+      {
+-       "detail": "Условное правило: в сессии было только его описание, чтения нет",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+        "status": "contradicted",
+        "text": ".agents/rules/architecture.md",
+      },
+      {
+-       "detail": "Файл правил подставляется в контекст автоматически",
++       "detail": "В сессии нет чтения этого файла",
+        "kind": "loaded_file",
+-       "status": "unverified",
++       "status": "contradicted",
+        "text": ".agents/rules/invariants.md",
+      },
+    ],
+    "verdict": "violations",
+  }
+
+ ❯ src/analysis/sessionRules947.test.ts:752:40
+    750|       });
+    751|       expect(res.stderr).toBe('');
+    752|       expect(extractAuditSummary(res)).toEqual(c.expect);
+       |                                        ^
+    753|     });
+    754| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect
+AssertionError: bc0d2f32: expected 2 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 2
+
+ ❯ src/analysis/sessionRules947.test.ts:800:34
+    798|         const res = runCli(['--steps-json', filePath, '--format', 'jso…
+    799|         expect(res.stderr, prefix).toBe('');
+    800|         expect(res.code, prefix).toBe(c.expect.exit);
+       |                                  ^
+    801|         const parsed = JSON.parse(res.stdout) as {
+    802|           verdict: string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска
+AssertionError: expected +0 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/analysis/sessionRules947.test.ts:836:34
+    834|       const validEmptyRes = runCli(['--steps-json', validEmptyFile, '-…
+    835|       expect(validEmptyRes.stderr).toBe('');
+    836|       expect(validEmptyRes.code).toBe(2);
+       |                                  ^
+    837|       const validEmptyOut = JSON.parse(validEmptyRes.stdout) as {
+    838|         verdict: string;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/15]⎯
+
+ FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки
+AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
+
+Expected: "по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет, файлы правил ищутся на диске, как описано выше."
+Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
+
+ ❯ src/analysis/sessionRules947.test.ts:975:25
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/15]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  15 failed | 12 passed (27)
+   Start at  22:25:49
+   Duration  1.58s (transform 224ms, setup 0ms, collect 304ms, tests 911ms, environment 0ms, prepare 100ms)
+
