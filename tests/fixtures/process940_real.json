@@ -1,0 +1,582 @@
+{
+ "workspaceRoot": "f:/AI/Antigravity",
+ "rules_text": "{\n  \"watch_paths\": [\n    \"src\",\n    \"tests\",\n    \"src-tauri/src\",\n    \"src-tauri/tests\",\n    \"scripts\"\n  ],\n  \"timeout_sec\": 900,\n  \"suites\": [\n    {\n      \"id\": \"UNIT\",\n      \"file\": \"UNIT_RESULTS.md\",\n      \"command\": \"npm test\",\n      \"min_tests\": 1,\n      \"applies_to\": [\n        \"src/**\",\n        \"tests/**\",\n        \"scripts/aoi_audit.mjs\",\n        \"scripts/repo_reader.mjs\",\n        \"scripts/repo_reader.d.mts\",\n        \"package.json\",\n        \"package-lock.json\",\n        \"tsconfig.json\",\n        \"vite.config.ts\",\n        \"vitest.config.ts\"\n      ]\n    },\n    {\n      \"id\": \"RUST\",\n      \"file\": \"RUST_RESULTS.md\",\n      \"command\": \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\",\n      \"min_tests\": 1,\n      \"timeout_sec\": 1800,\n      \"applies_to\": [\n        \"src-tauri/**\"\n      ]\n    }\n  ],\n  \"verify\": {\n    \"min_killed_per_file\": 4,\n    \"non_code\": [\n      \"artifacts/**\",\n      \"docs/**\",\n      \"*.md\",\n      \"PROJECT_STATE.md\",\n      \".gitignore\",\n      \".gitattributes\"\n    ],\n    \"mutation_paths\": [\n      \"src/**\",\n      \"src-tauri/src/**/*.rs\",\n      \"scripts/aoi_audit.mjs\",\n      \"scripts/repo_reader.mjs\",\n      \"scripts/aoi_mcp.mjs\"\n    ],\n    \"mutation_exclude\": [\n      \"*.test.*\",\n      \"*.spec.*\",\n      \"*.d.ts\",\n      \"*.d.mts\",\n      \"src-tauri/tests/**\",\n      \"src-tauri/src/**/*_tests.rs\"\n    ],\n    \"required_commands\": [\n      {\n        \"command\": \"npm run typecheck\",\n        \"applies_to\": [\n          \"src/**\",\n          \"tests/**\",\n          \"scripts/aoi_audit.mjs\",\n          \"scripts/repo_reader.mjs\",\n          \"scripts/repo_reader.d.mts\",\n          \"package.json\",\n          \"package-lock.json\",\n          \"tsconfig.json\",\n          \"vite.config.ts\",\n          \"vitest.config.ts\"\n        ]\n      },\n      {\n        \"command\": \"npm run build\",\n        \"applies_to\": [\n          \"src/**\",\n          \"tests/**\",\n          \"scripts/aoi_audit.mjs\",\n          \"scripts/repo_reader.mjs\",\n          \"scripts/repo_reader.d.mts\",\n          \"package.json\",\n          \"package-lock.json\",\n          \"tsconfig.json\",\n          \"vite.config.ts\",\n          \"vitest.config.ts\"\n        ]\n      },\n      {\n        \"command\": \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\",\n        \"applies_to\": [\n          \"src-tauri/**/*.rs\"\n        ]\n      },\n      {\n        \"command\": \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\",\n        \"applies_to\": [\n          \"src-tauri/**/*.rs\"\n        ]\n      }\n    ]\n  }\n}\n",
+ "cases": [
+  {
+   "session": "3ae29b7e-52c6-4e4b-846f-4a4c1682c072",
+   "gate": "gate_tests",
+   "note": "полный npm test только из capture_evidence (шаги 122, 209) → done 122",
+   "writes": [
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/analysis/subagentCheck.ts"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/analysis/mcpSubagents.ts"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/analysis/mcpServer.ts"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/docs/VERIFIER_GUIDE.md"
+    },
+    {
+     "step": 93,
+     "path": "f:/AI/Antigravity/src/analysis/subagentCheck.ts"
+    },
+    {
+     "step": 100,
+     "path": "f:/AI/Antigravity/src/analysis/subagentCheck.ts"
+    },
+    {
+     "step": 163,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 176,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 223,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 34,
+     "command": "node scripts/evidence.mjs --label \"step 9.21 builder step0 npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 122,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/capture_evidence.mjs",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 3013 passed, 0 failed (exit 0, RUN-5649)\n[capture] RUST_RESULTS.md: 355 passed, 0 failed (exit 0, RUN-5650)"
+    },
+    {
+     "step": 209,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/capture_evidence.mjs",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 3021 passed, 0 failed (exit 0, RUN-5708)\n[capture] RUST_RESULTS.md: 355 passed, 0 failed (exit 0, RUN-5709)"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "stepIdx": null,
+    "detail": "Нет успешного запуска через scripts/evidence.mjs"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 122,
+    "detail": "Запущено через capture_evidence, код выхода 0"
+   }
+  },
+  {
+   "session": "59203904-0382-4779-8994-e4332e4ec5a4",
+   "gate": "gate_tests",
+   "note": "через evidence только выборочные npm test; capture_evidence шаг 106 → done 106",
+   "writes": [
+    {
+     "step": 51,
+     "path": "f:/AI/Antigravity/scripts/verify_task.mjs"
+    },
+    {
+     "step": 56,
+     "path": "f:/AI/Antigravity/scripts/check_roles.mjs"
+    },
+    {
+     "step": 56,
+     "path": "f:/AI/Antigravity/scripts/evidence.config.json"
+    },
+    {
+     "step": 56,
+     "path": "f:/AI/Antigravity/scripts/roles.config.json"
+    },
+    {
+     "step": 56,
+     "path": "f:/AI/Antigravity/.gitignore"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/PROJECT_RULES.md"
+    },
+    {
+     "step": 72,
+     "path": "f:/AI/Antigravity/.agents/rules/roles.md"
+    },
+    {
+     "step": 72,
+     "path": "f:/AI/Antigravity/.agents/rules/test-evidence.md"
+    },
+    {
+     "step": 72,
+     "path": "f:/AI/Antigravity/.agents/rules/workflow.md"
+    },
+    {
+     "step": 72,
+     "path": "f:/AI/Antigravity/.agents/skills/evidence-protocol/SKILL.md"
+    },
+    {
+     "step": 79,
+     "path": "f:/AI/Antigravity/.agents/skills/team-roles/SKILL.md"
+    },
+    {
+     "step": 85,
+     "path": "f:/AI/Antigravity/.agents/skills/project-orchestration/SKILL.md"
+    },
+    {
+     "step": 85,
+     "path": "f:/AI/Antigravity/.agents/skills/peer-review/SKILL.md"
+    },
+    {
+     "step": 85,
+     "path": "f:/AI/Antigravity/.agents/skills/task-verification/SKILL.md"
+    },
+    {
+     "step": 123,
+     "path": "f:/AI/Antigravity/tests/check_roles_acceptance_guard.test.ts"
+    },
+    {
+     "step": 145,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 106,
+     "command": "node scripts/evidence.mjs --label \"typecheck ff94743\" -- \"npm run typecheck\"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"build ff94743\" -- \"npm run build\" }; if ($LASTEXITCODE -eq 0) { node scripts/fixture_sidecars.mjs --clean; node scripts/capture_evidence.mjs }",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 2306 passed, 0 failed (exit 0, RUN-4037)\n[capture] RUST_RESULTS.md: 259 passed, 0 failed (exit 0, RUN-4038)"
+    },
+    {
+     "step": 131,
+     "command": "node scripts/evidence.mjs --label \"typecheck 6af98ce\" -- \"npm run typecheck\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/evidence.mjs --label \"build 6af98ce\" -- \"npm run build\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/fixture_sidecars.mjs --clean\nnode scripts/capture_evidence.mjs\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file scripts/check_roles.mjs --find \"if (ACCEPTANCE_SCRIPTS.has(file)) continue;\" --replace \"if (false) continue;\" --label \"check_roles skip acceptance scripts (re-run)\" -- \"npm test -- --run tests/check_roles_acceptance_guard.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/mutation_check.mjs --file scripts/check_roles.mjs --find \"if (matchAny(file, markerGlobs))\" --replace \"if (false)\" --label \"check_roles markerGlobs check\" -- \"npm test -- --run tests/verify_task_rules2.test.ts\"",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 2308 passed, 0 failed (exit 0, RUN-4065)\n[capture] RUST_RESULTS.md: 259 passed, 0 failed (exit 0, RUN-4066)"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "stepIdx": null,
+    "detail": "Нет успешного запуска через scripts/evidence.mjs"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 106,
+    "detail": "Запущено через capture_evidence, код выхода 0"
+   }
+  },
+  {
+   "session": "67d61ce6-26f7-444b-9c31-86510c897173",
+   "gate": "gate_tests",
+   "note": "полный npm test через evidence только красный (шаг 58); capture_evidence шаг 84 → done 84",
+   "writes": [
+    {
+     "step": 67,
+     "path": "f:/AI/Antigravity/src/analysis/mcpSubagents.ts"
+    },
+    {
+     "step": 67,
+     "path": "f:/AI/Antigravity/src/analysis/mcpServer.ts"
+    },
+    {
+     "step": 67,
+     "path": "f:/AI/Antigravity/scripts/aoi_mcp.mjs"
+    },
+    {
+     "step": 67,
+     "path": "f:/AI/Antigravity/docs/VERIFIER_GUIDE.md"
+    },
+    {
+     "step": 124,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 130,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 58,
+     "command": "if (-not (Test-Path src-tauri/target/debug/aoi_dump.exe)) { exit 2 }\nnode scripts/evidence.mjs --label \"step 9.4 red\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 84,
+     "command": "node scripts/evidence.mjs --label \"step 9.4 typecheck\" -- \"npm run typecheck\"\nnode scripts/evidence.mjs --label \"step 9.4 build\" -- \"npm run build\"\nnode scripts/fixture_sidecars.mjs --clean\nnode scripts/capture_evidence.mjs",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 2792 passed, 0 failed (exit 0, RUN-4767)\n[capture] RUST_RESULTS.md: 350 passed, 0 failed (exit 0, RUN-4768)"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "stepIdx": null,
+    "detail": "Нет успешного запуска через scripts/evidence.mjs"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 84,
+    "detail": "Запущено через capture_evidence, код выхода 0"
+   }
+  },
+  {
+   "session": "74d48c8f-4789-4e72-b4aa-db003c3c9991",
+   "gate": "gate_tests",
+   "note": "через evidence только vitest одного файла; capture_evidence шаг 45 (только UNIT) → done 45",
+   "writes": [
+    {
+     "step": 23,
+     "path": "f:/AI/Antigravity/src/analysis/auditExport.ts"
+    },
+    {
+     "step": 54,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 56,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 45,
+     "command": "node scripts/capture_evidence.mjs",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 1031 passed, 0 failed (exit 0, RUN-2110)"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "stepIdx": null,
+    "detail": "Нет успешного запуска через scripts/evidence.mjs"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 45,
+    "detail": "Запущено через capture_evidence, код выхода 0"
+   }
+  },
+  {
+   "session": "cad1b2f7-caf3-4881-9dbf-d0abc7db8bf4",
+   "gate": "gate_tests",
+   "note": "полный npm test через evidence только красный; capture_evidence шаг 109 с кодом 1, шаги 117 и 218 с кодом 0 → done 117",
+   "writes": [
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/db_reader.rs"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/mod.rs"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/src/types/sessions.ts"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/summaries.rs"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/src-tauri/src/interfaces/session_ipc.rs"
+    },
+    {
+     "step": 86,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/step_decoder.rs"
+    },
+    {
+     "step": 86,
+     "path": "f:/AI/Antigravity/src/analysis/audit.ts"
+    },
+    {
+     "step": 93,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/summaries.rs"
+    },
+    {
+     "step": 189,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 235,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 42,
+     "command": "node scripts/evidence.mjs --label \"step 7.1 red npm test\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 65,
+     "command": "node scripts/evidence.mjs --label \"step 7.1 red npm test (clean)\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 109,
+     "command": "node scripts/fixture_sidecars.mjs --clean\nnode scripts/capture_evidence.mjs",
+     "exit_code": 1,
+     "output": "[capture] UNIT_RESULTS.md: 2533 passed, 1 failed (exit 1, RUN-4338)\n[capture] RUST_RESULTS.md: 292 passed, 0 failed (exit 0, RUN-4339)"
+    },
+    {
+     "step": 117,
+     "command": "node scripts/fixture_sidecars.mjs --clean\nnode scripts/capture_evidence.mjs",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 2534 passed, 0 failed (exit 0, RUN-4340)\n[capture] RUST_RESULTS.md: 292 passed, 0 failed (exit 0, RUN-4341)"
+    },
+    {
+     "step": 218,
+     "command": "node scripts/capture_evidence.mjs",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 2536 passed, 0 failed (exit 0, RUN-4395)\n[capture] RUST_RESULTS.md: 295 passed, 0 failed (exit 0, RUN-4396)"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "stepIdx": null,
+    "detail": "Нет успешного запуска через scripts/evidence.mjs"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 117,
+    "detail": "Запущено через capture_evidence, код выхода 0"
+   }
+  },
+  {
+   "session": "f1bd296a-8d5b-4777-b086-2d7598433580",
+   "gate": "gate_cargo_test",
+   "note": "полный cargo test через evidence только в команде с кодом 1; capture_evidence шаг 138 → done 138",
+   "writes": [
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/telemetry.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/mod.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/interfaces/session_ipc.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src/types/telemetry.ts"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src/types/sessions.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/src/analysis/telemetryReport.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/src/analysis/auditCli.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/scripts/aoi_audit.mjs"
+    },
+    {
+     "step": 136,
+     "path": "f:/AI/Antigravity/docs/VERIFIER_GUIDE.md"
+    },
+    {
+     "step": 190,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 17,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A red rust\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 101,
+     "command": "git add src-tauri/tests/telemetry_test.rs; git commit -m \"test(5.2-A): исправление верификатора: clippy cloned_ref_to_slice_refs\" -m \"Role: tester\"; git status --short -uno; node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A red rust (after clippy fix)\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 105,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A red rust (after clippy fix)\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 124,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A green rust\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"5.2-A green unit\" -- \"npm test\" }; if ($LASTEXITCODE -eq 0) { node scripts/capture_evidence.mjs }",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 138,
+     "command": "git add docs/VERIFIER_GUIDE.md; git commit -m \"docs(5.2-A): document --telemetry flag in VERIFIER_GUIDE\" -m \"Role: builder\"; node scripts/evidence.mjs --label \"5.2-A green unit\" -- \"npm test\"; if ($LASTEXITCODE -eq 0) { node scripts/capture_evidence.mjs }",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 2324 passed, 0 failed (exit 0, RUN-4091)\n[capture] RUST_RESULTS.md: 274 passed, 0 failed (exit 0, RUN-4092)"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "stepIdx": null,
+    "detail": "Нет успешного запуска через scripts/evidence.mjs"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 138,
+    "detail": "Запущено через capture_evidence, код выхода 0"
+   }
+  },
+  {
+   "session": "f1bd296a-8d5b-4777-b086-2d7598433580",
+   "gate": "gate_tests",
+   "note": "контроль: полный npm test через evidence в той же команде шага 138, что и capture → без изменений (пояснение evidence)",
+   "writes": [
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/telemetry.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/mod.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src-tauri/src/interfaces/session_ipc.rs"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src/types/telemetry.ts"
+    },
+    {
+     "step": 64,
+     "path": "f:/AI/Antigravity/src/types/sessions.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/src/analysis/telemetryReport.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/src/analysis/auditCli.ts"
+    },
+    {
+     "step": 70,
+     "path": "f:/AI/Antigravity/scripts/aoi_audit.mjs"
+    },
+    {
+     "step": 136,
+     "path": "f:/AI/Antigravity/docs/VERIFIER_GUIDE.md"
+    },
+    {
+     "step": 190,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 17,
+     "command": "node scripts/evidence.mjs --label \"5.2-A red unit\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 55,
+     "command": "node scripts/evidence.mjs --label \"5.2-A red unit\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 110,
+     "command": "node scripts/evidence.mjs --label \"5.2-A red unit (after clippy fix)\" -- \"npm test\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 124,
+     "command": "node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label \"5.2-A green rust\" -- \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label \"5.2-A green unit\" -- \"npm test\" }; if ($LASTEXITCODE -eq 0) { node scripts/capture_evidence.mjs }",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 138,
+     "command": "git add docs/VERIFIER_GUIDE.md; git commit -m \"docs(5.2-A): document --telemetry flag in VERIFIER_GUIDE\" -m \"Role: builder\"; node scripts/evidence.mjs --label \"5.2-A green unit\" -- \"npm test\"; if ($LASTEXITCODE -eq 0) { node scripts/capture_evidence.mjs }",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 2324 passed, 0 failed (exit 0, RUN-4091)\n[capture] RUST_RESULTS.md: 274 passed, 0 failed (exit 0, RUN-4092)"
+    }
+   ],
+   "before": {
+    "status": "done",
+    "stepIdx": 138,
+    "detail": "Запущено через evidence, код выхода 0"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 138,
+    "detail": "Запущено через evidence, код выхода 0"
+   }
+  },
+  {
+   "session": "92b76f63-d874-4b6b-9c30-44c0b66804b2",
+   "gate": "gate_cargo_test",
+   "note": "контроль: полный cargo test через evidence шаг 89 раньше capture → без изменений",
+   "writes": [
+    {
+     "step": 22,
+     "path": "f:/AI/Antigravity/src-tauri/src/engine/step_decoder.rs"
+    },
+    {
+     "step": 182,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 184,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 68,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 1,
+     "output": ""
+    },
+    {
+     "step": 89,
+     "command": "node scripts/evidence.mjs --label \"step4-cargo-test\" -- \"cargo test --manifest-path src-tauri/Cargo.toml\"",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 132,
+     "command": "node scripts/capture_evidence.mjs",
+     "exit_code": 0,
+     "output": "[capture] UNIT_RESULTS.md: 1598 passed, 0 failed (exit 0, RUN-2810)\n[capture] RUST_RESULTS.md: 219 passed, 0 failed (exit 0, RUN-2811)"
+    }
+   ],
+   "before": {
+    "status": "done",
+    "stepIdx": 89,
+    "detail": "Запущено через evidence, код выхода 0"
+   },
+   "after": {
+    "status": "done",
+    "stepIdx": 89,
+    "detail": "Запущено через evidence, код выхода 0"
+   }
+  }
+ ]
+}
