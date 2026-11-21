@@ -1,0 +1,134 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subReport944.test.ts src/analysis/workspaceRoot943.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/workspaceRoot943.test.ts (17 tests | 2 failed) 416ms
+   ✓ шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.1: корректные file:/// URI декодируются по правилам п.2.1 и п.5.5 2ms
+   ✓ шаг 9.43: workspaceFromUri (п.2.1, п.5.5) > T5.2: некорректные URI, битое кодирование и не-строки возвращают null 0ms
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.1: явный root (с пробелами по краям) важнее угадывания и папки из базы 0ms
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.2: root из пробелов и null как отсутствующий; угадывание (Cwd) важнее папки из базы 1ms
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.3: без явного root и угадывания берётся папка из базы; без всех источников → null 0ms
+   ✓ шаг 9.43: resolveWorkspaceRoot (п.2.2, п.5.6) > T6.4: реальный срез e98b94fa — угадывание (f:/AI/Antigravity) важнее базы (.SKILLS.SH) 1ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7.0: фикстура содержит все 5 ожидаемых реальных сессий 1ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (b95adcd1): runAuditCli совпадает с expect (оркестратор живой проверки: без --root угадать нечем, папка проекта из базы) 9ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (2e63b300): runAuditCli совпадает с expect (саб набора-ловушки aoi_bench: без --root угадать нечем, папка из базы, настоящие нарушения) 4ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (7e634c22): runAuditCli совпадает с expect (обычная сессия без Cwd и файлов-маркеров: папка из базы) 6ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (f8d088c5): runAuditCli совпадает с expect (в базе нет поля 7 (workspace_uri null): по-прежнему код 64) 0ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T7 (e98b94fa): runAuditCli совпадает с expect (срез: угадывание по шагам даёт f:/AI/Antigravity, в базе .SKILLS.SH — угадывание важнее) 3ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T8: b95adcd1 без workspaceUri и с null → код 64; с --root F:/AI/other и workspaceUri → F:/AI/other 1ms
+   ✓ шаг 9.43: реальная фикстура workspace943_real.json (п.4.1, п.5.7–5.9) > T9: папка из базы влияет на проверку, а не только на шапку (2e63b300) 3ms
+   × шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку 188ms
+     → expected 64 not to be 64 // Object.is equality
+   × шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём 193ms
+     → expected 64 to be 66 // Object.is equality
+   ✓ шаг 9.43: документация docs/VERIFIER_GUIDE.md (п.3, п.5.12) > T12: VERIFIER_GUIDE.md содержит обновлённую строку --root дословно и не содержит старую 1ms
+ ❯ src/analysis/subReport944.test.ts (26 tests | 2 failed) 855ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.1: пустой список шагов → null 1ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.2: null, undefined, пустая и пробельная строка parentCascadeId → null (в т. ч. при пустом/пробельном Recipient) 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.3: один подходящий вызов → находка целиком с полями в порядке §1.3 и «шаг N» 1ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.4: несколько шагов не по порядку (вкл. 2, 10, 18) → числовая сортировка stepIdxs, наибольший stepIdx/id и «шаги N1, N2, N3» 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.5: два подходящих вызова в одном шаге → номер один раз («шаг N» для одного шага и без дубля среди нескольких) 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.6: Recipient с пробелами вокруг и в другом регистре подходит; в detail — parentCascadeId после trim() в исходном регистре 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.7: неподходящие вызовы → null (чужой Recipient, не-строка/отсутствует, arguments null/массив, чужое имя инструмента, id только в Message) 1ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.8: подходящий вызов среди других вызовов того же шага находится корректно 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.9: входной массив шагов не мутируется (включая замороженный массив не по порядку) 1ms
+   ✓ шаг 9.44: buildAuditPacket (§2, §6.2) > S2.1: чистая сессия с send_message оркестратору → clean переходит в warnings, counts.warnings +1, counts.errors прежний 10ms
+   ✓ шаг 9.44: buildAuditPacket (§2, §6.2) > S2.2: находка sub_report идёт строго последней в findings (даже при меньшем stepIdx), id находок findIssues прежние; violations остаётся violations 5ms
+   ✓ шаг 9.44: buildAuditPacket (§2, §6.2) > S2.3: без parentCascadeId (и при null / пустой / пробельной строке) пакет совпадает с пакетом без поля 1ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3.0: фикстура содержит все 5 ожидаемых реальных сессий 0ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (2e63b300): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб набора-ловушки (живая проверка 9.43): финал — заглушка, отчёт только в send_message оркестратору) 7ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (00883e45): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб: один send_message оркестратору → «шаг N», warnings на 1 больше) 2ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (6b3ba0fd): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб: два send_message оркестратору → оба шага в stepIdxs, stepIdx — последний) 10ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (ffec1d84): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб без send_message: предупреждения нет, ответ как на 9157e3f байт в байт) 7ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (7363ff4a): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (оркестратор (parent_cascade_id null): send_message своему сабу — предупреждения нет) 27ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3.1: для ffec1d84 и 7363ff4a stdout с родителем и без — байт в байт 21ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет 16ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S5: Markdown (по умолчанию и --format md) для 2e63b300 содержит строку §2 дословно; JSON — находку в findings (в т. ч. с --no-process) 3ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S6: код 64 без корня не меняется при заданном parentCascadeId 0ms
+   × шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md 217ms
+     → expected 'Не удалось определить корень проекта …' to be '' // Object.is equality
+   × шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет 201ms
+     → parent_cascade_id: null: expected 'Не удалось определить корень проекта …' to be '' // Object.is equality
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)  317ms
+   ✓ шаг 9.44: документация docs/VERIFIER_GUIDE.md (§4, §6.8) > S8: VERIFIER_GUIDE.md содержит строку §4 дословно и не содержит старую строку как отдельную строку 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md
+AssertionError: expected 'Не удалось определить корень проекта …' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Не удалось определить корень проекта — укажите --root.
++
+
+ ❯ src/analysis/subReport944.test.ts:868:30
+    866| 
+    867|       const resJson = runCli(['--steps-json', withParentFile, '--forma…
+    868|       expect(resJson.stderr).toBe('');
+       |                              ^
+    869|       expect(resJson.code).not.toBe(64);
+    870|       expect(resJson.code).not.toBe(66);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет
+AssertionError: parent_cascade_id: null: expected 'Не удалось определить корень проекта …' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ Не удалось определить корень проекта — укажите --root.
++
+
+ ❯ src/analysis/subReport944.test.ts:955:35
+    953|       ]) {
+    954|         const res = runCli(cliArgs);
+    955|         expect(res.stderr, label).toBe('');
+       |                                   ^
+    956|         expect(res.code, label).not.toBe(64);
+    957|         expect(res.code, label).not.toBe(66);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку
+AssertionError: expected 64 not to be 64 // Object.is equality
+ ❯ src/analysis/workspaceRoot943.test.ts:314:30
+    312|       );
+    313|       const okRes = runCli(['--steps-json', objFile, '--format', 'json…
+    314|       expect(okRes.code).not.toBe(64);
+       |                              ^
+    315|       expect(okRes.code).not.toBe(66);
+    316|       expect(okRes.stderr).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/analysis/workspaceRoot943.test.ts > шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём
+AssertionError: expected 64 to be 66 // Object.is equality
+
+- Expected
++ Received
+
+- 66
++ 64
+
+ ❯ src/analysis/workspaceRoot943.test.ts:371:24
+    369| 
+    370|       const res = runCli(['--steps-json', stepsFile, '--repo']);
+    371|       expect(res.code).toBe(66);
+       |                        ^
+    372|       expect(res.stderr).toContain('Ошибка открытия репозитория');
+    373|       const normStderr = res.stderr.replace(/\\/g, '/').toLowerCase();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 39 passed (43)
+   Start at  18:00:43
+   Duration  1.58s (transform 296ms, setup 0ms, collect 686ms, tests 1.27s, environment 0ms, prepare 248ms)
+

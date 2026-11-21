@@ -1,0 +1,319 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/findings.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/findings.test.ts (55 tests | 12 failed) 34ms
+   × константы правил > K1: пороги цикла 9ms
+     → expected 4 to be 3 // Object.is equality
+   ✓ здоровая сессия и пустой вход > E1: пустой список шагов — нет находок (в том числе «нет финального ответа») 1ms
+   ✓ здоровая сессия и пустой вход > E2: здоровая сессия без проблем даёт пустой результат 0ms
+   ✓ здоровая сессия и пустой вход > E3: шаг неизвестного типа не ломает разбор 0ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G1: ровно ожидаемые находки в ожидаемом порядке 0ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G2: команда с кодом 1 — заголовок и первая строка вывода 0ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G3: ошибка инструмента на шаге 59 0ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G4: отменённый шаг 51 0ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G5: идентификаторы вызовов без результата называются в detail 0ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G6: финальный ответ есть (шаг 47) — «нет финального ответа» не выдаётся; цикла нет 1ms
+   ✓ реальная сессия 7363ff4a (золотой набор) > G7: в первой строке detail нет управляющих кодов и пустых строк 1ms
+   ✓ ошибка, отмена, код возврата > S1: статус 7 без результата — «Ошибка шага» 1ms
+   ✓ ошибка, отмена, код возврата > S2: статус 7 + код 1 — только step_error, дубля command_failed нет 0ms
+   ✓ ошибка, отмена, код возврата > S3: код 0 и код null не дают находок 0ms
+   ✓ ошибка, отмена, код возврата > S4: отрицательный код тоже ошибка 0ms
+   ✓ ошибка, отмена, код возврата > S5: у отменённого шага без результата detail пустой 0ms
+   ✓ ошибка, отмена, код возврата > S6: статус 3 — не ошибка, любой иной статус (например 2) тоже не создаёт находок 0ms
+   ✓ ошибка, отмена, код возврата > S7: detail — первая непустая строка, ANSI вырезан, лимит 200 + «…» 0ms
+   ✓ ошибка, отмена, код возврата > S8: ровно 200 символов — без многоточия 0ms
+   ✓ ошибка, отмена, код возврата > S9: пустое имя инструмента — «инструмент» 0ms
+   × циклы повторяющихся вызовов > L1: три одинаковых вызова подряд (через шаги с результатами) — одна находка 2ms
+     → expected [] to have a length of 1 but got +0
+   ✓ циклы повторяющихся вызовов > L2: два одинаковых подряд — это ещё не цикл 0ms
+   ✓ циклы повторяющихся вызовов > L3: А,А,Б,А,А — серии по два, цикла нет 0ms
+   × циклы повторяющихся вызовов > L4: порядок ключей в аргументах не важен 1ms
+     → expected [] to have a length of 1 but got +0
+   ✓ циклы повторяющихся вызовов > L5: различие в значении аргумента ломает повтор 0ms
+   ✓ циклы повторяющихся вызовов > L6: порядок элементов массива важен 0ms
+   ✓ циклы повторяющихся вызовов > L7: одинаковые аргументы у разных инструментов — разные вызовы 0ms
+   × циклы повторяющихся вызовов > L8: цикл с периодом 2: А,Б,А,Б,А,Б 1ms
+     → expected [] to have a length of 1 but got +0
+   ✓ циклы повторяющихся вызовов > L9: А,Б,А,Б — только два повтора, цикла нет 0ms
+   × циклы повторяющихся вызовов > L10: цикл с периодом 3 1ms
+     → expected [] to have a length of 1 but got +0
+   ✓ циклы повторяющихся вызовов > L11: период 4 не ищем 0ms
+   × циклы повторяющихся вызовов > L12: три вызова внутри ОДНОГО шага модели — один шаг в stepIdxs 0ms
+     → expected [] to have a length of 1 but got +0
+   ✓ циклы повторяющихся вызовов > L13: длинный цикл в 255 вызовов — одна находка ×255 2ms
+   × циклы повторяющихся вызовов > L14: серия А×4 и сразу Б×3 — две находки 3ms
+     → expected [ 'Повтор вызова view_file ×4' ] to deeply equal [ 'Повтор вызова view_file ×4', …(1) ]
+   × циклы повторяющихся вызовов > L15: два отдельных цикла, между ними разные вызовы — упорядочены по шагу, id различаются 1ms
+     → expected [] to have a length of 2 but got +0
+   × циклы повторяющихся вызовов > L16: хвост цикла после прерывания — ×3 + остаток А,Б не мешает 1ms
+     → expected [] to have a length of 1 but got +0
+   × циклы повторяющихся вызовов > L17: detail называет инструменты 0ms
+     → Cannot read properties of undefined (reading 'detail')
+   ✓ циклы повторяющихся вызовов > L18: у цикла с периодом 1 detail называет один инструмент и длину 0ms
+   ✓ нет финального ответа > N1: ни одного final_response — находка на последнем шаге 0ms
+   ✓ нет финального ответа > N2: пустая или пробельная строка не считается ответом 0ms
+   ✓ нет финального ответа > N3: хоть один настоящий ответ — находки нет (даже не на последнем шаге) 0ms
+   ✓ вызов без результата > R1: результат с тем же call_id закрывает вызов, даже если он в другом месте списка 0ms
+   ✓ вызов без результата > R2: результат другого call_id не закрывает 0ms
+   ✓ порядок, идентификаторы, чистота > O1: внутри шага сначала error, потом warning, потом info; затем по возрастанию шагов 0ms
+   ✓ порядок, идентификаторы, чистота > O2: порядок входного массива не влияет на результат 0ms
+   ✓ порядок, идентификаторы, чистота > O3: входной массив и шаги не изменяются 0ms
+   ✓ порядок, идентификаторы, чистота > O4: идентификаторы уникальны и имеют вид «вид-шаг-номер» 0ms
+   ✓ порядок, идентификаторы, чистота > O7: при равенстве шага и важности порядок по названию вида 0ms
+   ✓ порядок, идентификаторы, чистота > O5: повторный вызов даёт тот же результат 0ms
+   ✓ порядок, идентификаторы, чистота > O6: stepIdxs всегда по возрастанию и содержит stepIdx 1ms
+   × сводки > W1: worstSeverityByStep берёт худшую и отмечает все шаги цикла 1ms
+     → expected [ [ 2, 'error' ] ] to deeply equal [ [ 1, 'warning' ], [ 2, 'error' ] ]
+   × сводки > W5: цикл через несколько шагов отмечает каждый из его шагов, а не только первый 1ms
+     → expected [] to deeply equal [ +0, 2, 4 ]
+   ✓ сводки > W2: info не перебивает warning; шаги без находок отсутствуют 0ms
+   ✓ сводки > W3: пустой список — пустая карта 0ms
+   ✓ сводки > W4: countBySeverity считает все три ключа, даже нулевые 0ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/findings.test.ts > константы правил > K1: пороги цикла
+AssertionError: expected 4 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 4
+
+ ❯ src/analysis/findings.test.ts:58:30
+     56| describe('константы правил', () => {
+     57|   it('K1: пороги цикла', () => {
+     58|     expect(LOOP_MIN_REPEATS).toBe(3);
+       |                              ^
+     59|     expect(LOOP_MAX_PERIOD).toBe(3);
+     60|     expect(DETAIL_MAX).toBe(200);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L1: три одинаковых вызова подряд (через шаги с результатами) — одна находка
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/findings.test.ts:232:15
+    230|   it('L1: три одинаковых вызова подряд (через шаги с результатами) — о…
+    231|     const f = findIssues(run([A, A, A]));
+    232|     expect(f).toHaveLength(1);
+       |               ^
+    233|     expect(f[0]).toMatchObject({
+    234|       kind: 'repeated_calls',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L4: порядок ключей в аргументах не важен
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/findings.test.ts:256:39
+    254|       ['t', { a: 1, b: { x: 1, y: [1, { m: 1, n: 2 }] } }],
+    255|     ]));
+    256|     expect(only(f, 'repeated_calls')).toHaveLength(1);
+       |                                       ^
+    257|   });
+    258| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L8: цикл с периодом 2: А,Б,А,Б,А,Б
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/findings.test.ts:273:15
+    271|   it('L8: цикл с периодом 2: А,Б,А,Б,А,Б', () => {
+    272|     const f = only(findIssues(run([A, B, A, B, A, B])), 'repeated_call…
+    273|     expect(f).toHaveLength(1);
+       |               ^
+    274|     expect(f[0].title).toBe('Цикл из 2 вызовов ×3');
+    275|     expect(f[0].stepIdx).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L10: цикл с периодом 3
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/findings.test.ts:285:15
+    283|   it('L10: цикл с периодом 3', () => {
+    284|     const f = only(findIssues(run([A, B, C, A, B, C, A, B, C])), 'repe…
+    285|     expect(f).toHaveLength(1);
+       |               ^
+    286|     expect(f[0].title).toBe('Цикл из 3 вызовов ×3');
+    287|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L12: три вызова внутри ОДНОГО шага модели — один шаг в stepIdxs
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/findings.test.ts:301:15
+    299|       FINAL,
+    300|     ]);
+    301|     expect(f).toHaveLength(1);
+       |               ^
+    302|     expect(f[0]).toMatchObject({ kind: 'repeated_calls', stepIdx: 1, s…
+    303|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L14: серия А×4 и сразу Б×3 — две находки
+AssertionError: expected [ 'Повтор вызова view_file ×4' ] to deeply equal [ 'Повтор вызова view_file ×4', …(1) ]
+
+- Expected
++ Received
+
+  [
+    "Повтор вызова view_file ×4",
+-   "Повтор вызова view_file ×3",
+  ]
+
+ ❯ src/analysis/findings.test.ts:314:35
+    312|   it('L14: серия А×4 и сразу Б×3 — две находки', () => {
+    313|     const f = only(findIssues(run([A, A, A, A, B, B, B])), 'repeated_c…
+    314|     expect(f.map((x) => x.title)).toEqual(['Повтор вызова view_file ×4…
+       |                                   ^
+    315|     expect(f.map((x) => x.stepIdx)).toEqual([0, 8]);
+    316|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L15: два отдельных цикла, между ними разные вызовы — упорядочены по шагу, id различаются
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ src/analysis/findings.test.ts:320:15
+    318|   it('L15: два отдельных цикла, между ними разные вызовы — упорядочены…
+    319|     const f = only(findIssues(run([A, A, A, C, D, B, B, B])), 'repeate…
+    320|     expect(f).toHaveLength(2);
+       |               ^
+    321|     expect(f[0].stepIdx).toBeLessThan(f[1].stepIdx);
+    322|     expect(new Set(f.map((x) => x.id)).size).toBe(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L16: хвост цикла после прерывания — ×3 + остаток А,Б не мешает
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/findings.test.ts:327:15
+    325|   it('L16: хвост цикла после прерывания — ×3 + остаток А,Б не мешает',…
+    326|     const f = only(findIssues(run([A, B, A, B, A, B, A])), 'repeated_c…
+    327|     expect(f).toHaveLength(1);
+       |               ^
+    328|     expect(f[0].title).toBe('Цикл из 2 вызовов ×3');
+    329|     expect(f[0].stepIdxs).toEqual([0, 2, 4, 6, 8, 10, 12]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > циклы повторяющихся вызовов > L17: detail называет инструменты
+TypeError: Cannot read properties of undefined (reading 'detail')
+ ❯ src/analysis/findings.test.ts:334:14
+    332|   it('L17: detail называет инструменты', () => {
+    333|     const f = only(findIssues(run([A, B, C, A, B, C, A, B, C])), 'repe…
+    334|     expect(f.detail).toBe('Инструменты: view_file, run_command; вызово…
+       |              ^
+    335|   });
+    336| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > сводки > W1: worstSeverityByStep берёт худшую и отмечает все шаги цикла
+AssertionError: expected [ [ 2, 'error' ] ] to deeply equal [ [ 1, 'warning' ], [ 2, 'error' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     1,
+-     "warning",
+-   ],
+-   [
+      2,
+      "error",
+    ],
+  ]
+
+ ❯ src/analysis/findings.test.ts:443:58
+    441|     ];
+    442|     const m = worstSeverityByStep(findIssues(steps));
+    443|     expect([...m.entries()].sort((a, b) => a[0] - b[0])).toEqual([
+       |                                                          ^
+    444|       [1, 'warning'],
+    445|       [2, 'error'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+ FAIL  src/analysis/findings.test.ts > сводки > W5: цикл через несколько шагов отмечает каждый из его шагов, а не только первый
+AssertionError: expected [] to deeply equal [ +0, 2, 4 ]
+
+- Expected
++ Received
+
+- [
+-   0,
+-   2,
+-   4,
+- ]
++ []
+
+ ❯ src/analysis/findings.test.ts:452:49
+    450|     const steps = [...pair(0, 'a'), ...pair(2, 'b'), ...pair(4, 'c'), …
+    451|     const m = worstSeverityByStep(findIssues(steps));
+    452|     expect([...m.keys()].sort((x, y) => x - y)).toEqual([0, 2, 4]);
+       |                                                 ^
+    453|     expect([...m.values()]).toEqual(['warning', 'warning', 'warning']);
+    454|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 43 passed (55)
+   Start at  18:01:22
+   Duration  524ms (transform 75ms, setup 0ms, collect 100ms, tests 34ms, environment 0ms, prepare 123ms)
+

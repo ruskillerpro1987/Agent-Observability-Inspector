@@ -1,0 +1,130 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/subReport944.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/subReport944.test.ts (26 tests | 10 failed) 591ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.1: пустой список шагов → null 1ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.2: null, undefined, пустая и пробельная строка parentCascadeId → null (в т. ч. при пустом/пробельном Recipient) 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.3: один подходящий вызов → находка целиком с полями в порядке §1.3 и «шаг N» 1ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.4: несколько шагов не по порядку (вкл. 2, 10, 18) → числовая сортировка stepIdxs, наибольший stepIdx/id и «шаги N1, N2, N3» 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.5: два подходящих вызова в одном шаге → номер один раз («шаг N» для одного шага и без дубля среди нескольких) 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.6: Recipient с пробелами вокруг и в другом регистре подходит; в detail — parentCascadeId после trim() в исходном регистре 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.7: неподходящие вызовы → null (чужой Recipient, не-строка/отсутствует, arguments null/массив, чужое имя инструмента, id только в Message) 1ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.8: подходящий вызов среди других вызовов того же шага находится корректно 0ms
+   ✓ шаг 9.44: subReportFinding (§1, §6.1) > S1.9: входной массив шагов не мутируется (включая замороженный массив не по порядку) 0ms
+   ✓ шаг 9.44: buildAuditPacket (§2, §6.2) > S2.1: чистая сессия с send_message оркестратору → clean переходит в warnings, counts.warnings +1, counts.errors прежний 8ms
+   ✓ шаг 9.44: buildAuditPacket (§2, §6.2) > S2.2: находка sub_report идёт строго последней в findings (даже при меньшем stepIdx), id находок findIssues прежние; violations остаётся violations 4ms
+   ✓ шаг 9.44: buildAuditPacket (§2, §6.2) > S2.3: без parentCascadeId (и при null / пустой / пробельной строке) пакет совпадает с пакетом без поля 1ms
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3.0: фикстура содержит все 5 ожидаемых реальных сессий 0ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (2e63b300): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб набора-ловушки (живая проверка 9.43): финал — заглушка, отчёт только в send_message оркестратору) 9ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (00883e45): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб: один send_message оркестратору → «шаг N», warnings на 1 больше) 1ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (6b3ba0fd): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб: два send_message оркестратору → оба шага в stepIdxs, stepIdx — последний) 4ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (ffec1d84): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб без send_message: предупреждения нет, ответ как на 9157e3f байт в байт) 3ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (7363ff4a): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (оркестратор (parent_cascade_id null): send_message своему сабу — предупреждения нет) 14ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3.1: для ffec1d84 и 7363ff4a stdout с родителем и без — байт в байт 26ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет 5ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S5: Markdown (по умолчанию и --format md) для 2e63b300 содержит строку §2 дословно; JSON — находку в findings (в т. ч. с --no-process) 5ms
+     → s.db: expected [ '{', …(162) ] to include '- [предупреждение] шаг 3 · Отчёт саба…'
+   ✓ шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S6: код 64 без корня не меняется при заданном parentCascadeId 0ms
+   × шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md 184ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   × шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет 166ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   × шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings) 153ms
+     → Unexpected token '#', "# Аудит се"... is not valid JSON
+   ✓ шаг 9.44: документация docs/VERIFIER_GUIDE.md (§4, §6.8) > S8: VERIFIER_GUIDE.md содержит строку §4 дословно и не содержит старую строку как отдельную строку 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (2e63b300): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб набора-ловушки (живая проверка 9.43): финал — заглушка, отчёт только в send_message оркестратору)
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (00883e45): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб: один send_message оркестратору → «шаг N», warnings на 1 больше)
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (6b3ba0fd): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб: два send_message оркестратору → оба шага в stepIdxs, stepIdx — последний)
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (ffec1d84): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (саб без send_message: предупреждения нет, ответ как на 9157e3f байт в байт)
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (7363ff4a): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (оркестратор (parent_cascade_id null): send_message своему сабу — предупреждения нет)
+SyntaxError: Unexpected token '#', "# Аудит се"... is not valid JSON
+ ❯ assertCliMatchesExpect src/analysis/subReport944.test.ts:612:25
+    610|     expect(res.exitCode).toBe(exp.exit);
+    611|     expect(res.stderr).toBe('');
+    612|     const parsed = JSON.parse(res.stdout) as AuditJsonOutput;
+       |                         ^
+    613|     expect(parsed.verdict).toBe(exp.verdict);
+    614|     expect(parsed.counts).toEqual(exp.counts);
+ ❯ src/analysis/subReport944.test.ts:640:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет
+SyntaxError: Unexpected token '#', "# Аудит се"... is not valid JSON
+ ❯ src/analysis/subReport944.test.ts:724:30
+    722|     expect(resMatch.exitCode).toBe(c73.expect_no_parent.exit);
+    723|     expect(resMatch.stderr).toBe('');
+    724|     const parsedMatch = JSON.parse(resMatch.stdout) as AuditJsonOutput;
+       |                              ^
+    725|     expect(parsedMatch.counts.errors).toBe(c73.expect_no_parent.counts…
+    726|     expect(parsedMatch.counts.warnings).toBe(c73.expect_no_parent.coun…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S5: Markdown (по умолчанию и --format md) для 2e63b300 содержит строку §2 дословно; JSON — находку в findings (в т. ч. с --no-process)
+AssertionError: s.db: expected [ '{', …(162) ] to include '- [предупреждение] шаг 3 · Отчёт саба…'
+ ❯ src/analysis/subReport944.test.ts:780:37
+    778|       expect(resMd.stderr, argv.join(' ')).toBe('');
+    779|       const lines = resMd.stdout.split(/\r?\n/);
+    780|       expect(lines, argv.join(' ')).toContain(expectedMdLine);
+       |                                     ^
+    781| 
+    782|       const sectionIdx = lines.findIndex((l) => l.startsWith('## Пробл…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md
+SyntaxError: Unexpected token '#', "# Аудит се"... is not valid JSON
+ ❯ src/analysis/subReport944.test.ts:871:31
+    869|       expect(resJson.code).not.toBe(64);
+    870|       expect(resJson.code).not.toBe(66);
+    871|       const parsedWith = JSON.parse(resJson.stdout) as AuditJsonOutput;
+       |                               ^
+    872|       const subReports = parsedWith.findings.filter((f) => f.kind === …
+    873|       expect(subReports).toEqual([subReport]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет
+SyntaxError: Unexpected token '#', "# Аудит се"... is not valid JSON
+ ❯ src/analysis/subReport944.test.ts:958:29
+    956|         expect(res.code, label).not.toBe(64);
+    957|         expect(res.code, label).not.toBe(66);
+    958|         const parsed = JSON.parse(res.stdout) as AuditJsonOutput;
+       |                             ^
+    959|         expect(
+    960|           parsed.findings.filter((f) => f.kind === 'sub_report'),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)
+SyntaxError: Unexpected token '#', "# Аудит се"... is not valid JSON
+ ❯ src/analysis/subReport944.test.ts:1001:29
+    999|       expect(resClean.stderr).toBe('');
+    1000|       expect(resClean.code).toBe(0);
+    1001|       const outClean = JSON.parse(resClean.stdout) as AuditJsonOutput;
+       |                             ^
+    1002|       expect(outClean.verdict).toBe('clean');
+    1003|       expect(outClean.findings).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 16 passed (26)
+   Start at  17:59:50
+   Duration  1.33s (transform 230ms, setup 0ms, collect 321ms, tests 591ms, environment 0ms, prepare 112ms)
+
