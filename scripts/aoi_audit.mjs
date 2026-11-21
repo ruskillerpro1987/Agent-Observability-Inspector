@@ -143,6 +143,14 @@ async function main() {
       ? rawJson.workspace_uri
       : null;
 
+  const parentCascadeId =
+    rawJson !== null &&
+    typeof rawJson === 'object' &&
+    !Array.isArray(rawJson) &&
+    typeof rawJson.parent_cascade_id === 'string'
+      ? rawJson.parent_cascade_id
+      : null;
+
   let requireFileText = null;
   if (args.requireFile !== null) {
     try {
@@ -215,6 +223,7 @@ async function main() {
       telemetry,
       ruleReader,
       workspaceUri,
+      parentCascadeId,
     });
   } catch (e) {
     const prefix = args.repo

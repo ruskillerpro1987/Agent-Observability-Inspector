@@ -11,7 +11,6 @@ export type FindingKind =
   | 'repeated_calls'
   | 'no_final_response'
   | 'call_without_result'
-  // CONTRACT-STUB 9.44: вид находки объявлен orchestrator; находку создаёт builder (subReportFinding в audit.ts).
   | 'sub_report';
 
 export interface Finding {

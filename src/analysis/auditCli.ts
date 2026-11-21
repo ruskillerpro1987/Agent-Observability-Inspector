@@ -361,7 +361,6 @@ export interface RunAuditCliInput {
   telemetry?: SessionTelemetry | null;
   ruleReader?: RuleReader | null;
   workspaceUri?: string | null;
-  // CONTRACT-STUB 9.44: принимается, но пока не используется.
   parentCascadeId?: string | null;
 }
 
@@ -381,6 +380,7 @@ export function runAuditCli({
   telemetry = null,
   ruleReader = null,
   workspaceUri = null,
+  parentCascadeId = null,
 }: RunAuditCliInput): RunAuditCliResult {
   if (args.telemetry && !telemetry) {
     return {
@@ -479,6 +479,8 @@ export function runAuditCli({
       config.processRules = rulesText !== null ? parseProcessRules(rulesText) : null;
     }
   }
+
+  config.parentCascadeId = parentCascadeId;
 
   const packet = buildAuditPacket(steps, config);
   if (promptText !== null && promptText.trim() !== '') {

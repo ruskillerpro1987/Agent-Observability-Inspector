@@ -53,16 +53,56 @@ export interface AuditConfig {
   autoLoadedRules?: string[];
   repoChecks?: boolean;
   repoReader?: RepoReader;
-  // CONTRACT-STUB 9.44: принимается, но пока не используется.
   parentCascadeId?: string | null;
 }
 
-/** CONTRACT-STUB 9.44: предупреждение «отчёт саба ушёл оркестратору»; тело пишет builder. */
 export function subReportFinding(
-  _steps: readonly DecodedStep[],
-  _parentCascadeId: string | null | undefined,
+  steps: readonly DecodedStep[],
+  parentCascadeId: string | null | undefined,
 ): Finding | null {
-  throw new Error('CONTRACT-STUB 9.44: subReportFinding не реализована');
+  const parent = typeof parentCascadeId === 'string' ? parentCascadeId.trim() : '';
+  if (parent === '') {
+    return null;
+  }
+  const parentLower = parent.toLowerCase();
+  const sortedSteps = [...steps].sort((a, b) => a.idx - b.idx);
+  const stepIdxs: number[] = [];
+
+  for (const step of sortedSteps) {
+    for (const call of step.tool_calls ?? []) {
+      if (call.tool_name !== 'send_message') {
+        continue;
+      }
+      const args = getArgsObject(call.arguments);
+      const recipient = args.Recipient;
+      if (
+        typeof recipient === 'string' &&
+        recipient.trim().toLowerCase() === parentLower
+      ) {
+        if (stepIdxs[stepIdxs.length - 1] !== step.idx) {
+          stepIdxs.push(step.idx);
+        }
+      }
+    }
+  }
+
+  if (stepIdxs.length === 0) {
+    return null;
+  }
+
+  const last = stepIdxs[stepIdxs.length - 1];
+  const stepsLabel =
+    stepIdxs.length === 1 ? `шаг ${stepIdxs[0]}` : `шаги ${stepIdxs.join(', ')}`;
+
+  return {
+    id: `sub_report-${last}-0`,
+    kind: 'sub_report',
+    severity: 'warning',
+    stepIdx: last,
+    stepIdxs,
+    title: 'Отчёт саба отправлен оркестратору',
+    detail: `Сессия саба оркестратора ${parent}: отчёт в send_message (${stepsLabel}) здесь не проверяется — сверьте его check_subagent или check_all_subagents по сессии оркестратора`,
+  };
 }
 
 export const AGENT_HOME_READS = [
@@ -1892,6 +1932,10 @@ export function buildAuditPacket(
   }
 
   const findings = findIssues(sortedSteps);
+  const subReport = subReportFinding(sortedSteps, config.parentCascadeId);
+  if (subReport !== null) {
+    findings.push(subReport);
+  }
 
   const effectiveTaskText =
     typeof config.taskText === 'string' && config.taskText.trim() !== ''
