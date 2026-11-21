@@ -1471,3 +1471,235 @@ ROLES OK (4 коммитов)
 TASK NOT DONE (2)
 ```
 
+### RUN-6901 — step-9.40 typecheck on b0f7e3c
+- Время: 2026-11-21T00:53:36.940Z · длительность 6.5s
+- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6901.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6902 — step-9.40 build on b0f7e3c
+- Время: 2026-11-21T00:53:43.632Z · длительность 8.7s
+- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6902.log` (sha256 23d7feda4d95d6d2)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-pe0mT4kA.js   437.53 kB │ gzip: 137.42 kB
+✓ built in 1.84s
+```
+
+### MUT-009 — 9.40 capture line prefix at start (rerun MUT-003) (начат)
+### RUN-6903 — MUT-009 baseline
+- Время: 2026-11-21T00:53:52.611Z · длительность 1.7s
+- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6903.log` (sha256 d69ad70a16638db6)
+
+```text
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/process940.extra.test.ts (1 test) 6ms
+ ✓ src/analysis/process940.test.ts (14 tests) 46ms
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  01:53:53
+   Duration  576ms (transform 100ms, setup 0ms, collect 207ms, tests 53ms, environment 0ms, prepare 270ms)
+```
+
+### RUN-6904 — MUT-009 mutant
+- Время: 2026-11-21T00:53:54.401Z · длительность 1.6s
+- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6904.log` (sha256 1c78d5a7027aef4a)
+
+```text
+   × шаг 9.40, доп. тест верификатора > X1 [capture] не в начале строки и лишний пробел перед именем → не засчитывается 13ms
+AssertionError: 0123456789UNIT_RESULTS.md: echo [capture] (exit 0, RUN-7): expected { status: 'done', stepIdx: 5 } to deeply equal { status: 'missing', stepIdx: null }
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 14 passed (15)
+--- tail ---
+     → 0123456789UNIT_RESULTS.md: echo [capture] (exit 0, RUN-7): expected { status: 'done', stepIdx: 5 } to deeply equal { status: 'missing', stepIdx: null }
+ ✓ src/analysis/process940.test.ts (14 tests) 48ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/process940.extra.test.ts > шаг 9.40, доп. тест верификатора > X1 [capture] не в начале строки и лишний пробел перед именем → не засчитывается
+AssertionError: 0123456789UNIT_RESULTS.md: echo [capture] (exit 0, RUN-7): expected { status: 'done', stepIdx: 5 } to deeply equal { status: 'missing', stepIdx: null }
+- Expected
++ Received
+  {
+-   "status": "missing",
+-   "stepIdx": null,
++   "status": "done",
++   "stepIdx": 5,
+  }
+ ❯ src/analysis/process940.extra.test.ts:53:35
+     51|       '[capture] UNIT_RESULTS.md : 5 passed, 0 failed (exit 0, RUN-7)',
+     52|     ]) {
+     53|       expect(gateTests(out), out).toEqual({ status: 'missing', stepIdx…
+       |                                   ^
+     54|     }
+     55|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 14 passed (15)
+   Start at  01:53:55
+   Duration  575ms (transform 126ms, setup 0ms, collect 244ms, tests 63ms, environment 0ms, prepare 235ms)
+```
+
+### RUN-6905 — MUT-009 restored
+- Время: 2026-11-21T00:53:56.068Z · длительность 1.6s
+- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6905.log` (sha256 81c4c7007e6b4202)
+
+```text
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/process940.extra.test.ts (1 test) 6ms
+ ✓ src/analysis/process940.test.ts (14 tests) 44ms
+ Test Files  2 passed (2)
+      Tests  15 passed (15)
+   Start at  01:53:56
+   Duration  558ms (transform 107ms, setup 0ms, collect 211ms, tests 50ms, environment 0ms, prepare 233ms)
+```
+
+### MUT-009 — итог: 9.40 capture line prefix at start (rerun MUT-003)
+- HEAD: `b0f7e3c`
+- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
+- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
+- Мутация: `if (!line.startsWith(CAPTURE_LINE_PREFIX))` → `if (!line.includes(CAPTURE_LINE_PREFIX))`
+- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
+- Прогоны: baseline RUN-6903 (exit 0) · mutant RUN-6904 (exit 1) · restored RUN-6905 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 15 failed)**
+
+### RUN-6906 — capture UNIT_RESULTS.md
+- Время: 2026-11-21T00:54:06.284Z · длительность 134.6s
+- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6906.log` (sha256 0539585a0671277c)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  359ms
+ Test Files  222 passed (222)
+      Tests  3456 passed (3456)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4765ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  758ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5207ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5184ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7065ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3677ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3726ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1310ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1055ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4127ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4205ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4382ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  711ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  870ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  856ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  846ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  838ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  843ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  698ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  696ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  388ms
+ Test Files  222 passed (222)
+      Tests  3456 passed (3456)
+   Start at  01:54:07
+   Duration  133.50s (transform 13.44s, setup 0ms, collect 41.66s, tests 402.03s, environment 80.90s, prepare 39.25s)
+```
+
+### RUN-6907 — capture RUST_RESULTS.md
+- Время: 2026-11-21T00:56:20.944Z · длительность 4.9s
+- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6907.log` (sha256 048cabb6e5997d08)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+     Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
+running 5 tests
+test e1_retries_nonzero_is_read_from_field_14 ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
+test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
+test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
+test e5_json_field_names_match_ts_types ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
