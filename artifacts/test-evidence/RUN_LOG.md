@@ -4288,3 +4288,53 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
     Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.54s
 ```
 
+### RUN-7304 — step 9.47 check_roles
+- Время: 2026-11-21T22:13:11.746Z · длительность 0.7s
+- HEAD: `175459f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 7badc91`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7304.log` (sha256 4e4fa4e1e94c5f73)
+
+```text
+9c73fcd [orchestrator] chore(step-9.47): add task spec and session_rules stubs (8 файлов)
+ac20b93 [tester      ] test(step-9.47): add session_rules947 tests, fixtures, and verifier contract updates (7 файлов)
+690583d [builder     ] feat(step-9.47): read session rules from gen_metadata user_rules block (10 файлов)
+175459f [builder     ] docs: test evidence & state for 690583d (127 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-7305 — step 9.47 verify_task
+- Время: 2026-11-21T22:13:12.617Z · длительность 0.9s
+- HEAD: `175459f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 7badc91`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7305.log` (sha256 8bfa8a12921060ac)
+
+```text
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-7188 на ac20b93: exit 1, 3578 passed, 15 failed
+✔ Красный гейт [RUST]: RUN-7189 на ac20b93: exit 101, 360 passed, 9 failed
+✔ Зелёный гейт [UNIT]: RUN-7301 на 690583d: 3593 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-7198 на 690583d: 369 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7194 на 690583d: exit 0
+✔ Обязательная команда «npm run build»: RUN-7195 на 690583d: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-7196 на 690583d: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-7197 на 690583d: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7301 на 690583d: 3593 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-7302 на 690583d: 369 passed, 0 failed
+✔ Мутации [scripts/aoi_audit.mjs]: MUT-027, MUT-028, MUT-029, MUT-030 (4/4 разных KILLED на текущей версии, на 690583d: MUT-027, MUT-028, MUT-029, MUT-030)
+✘ Мутации [src-tauri/src/engine/mod.rs]: нет KILLED на 690583d (0 из 4 разных KILLED на текущей версии)
+✔ Мутации [src-tauri/src/engine/session_rules.rs]: MUT-001, MUT-003, MUT-004, MUT-005, MUT-006 (5/4 разных KILLED на текущей версии, на 690583d: MUT-001, MUT-003, MUT-004, MUT-005, MUT-006)
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 690583d: MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Мутации [src/analysis/audit.ts]: MUT-019, MUT-020, MUT-021, MUT-022 (4/4 разных KILLED на текущей версии, на 690583d: MUT-019, MUT-020, MUT-021, MUT-022)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-023, MUT-024, MUT-025, MUT-026 (4/4 разных KILLED на текущей версии, на 690583d: MUT-023, MUT-024, MUT-025, MUT-026)
+✔ Мутации [src/analysis/autoRules.ts]: MUT-011, MUT-012, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на 690583d: MUT-011, MUT-012, MUT-013, MUT-014)
+✔ Мутации [src/analysis/loadedClaims.ts]: MUT-015, MUT-016, MUT-017, MUT-018 (4/4 разных KILLED на текущей версии, на 690583d: MUT-015, MUT-016, MUT-017, MUT-018)
+✔ Мутации [src/types/sessions.ts]: MUT-031, MUT-032, MUT-033, MUT-034 (4/4 разных KILLED на текущей версии, на 690583d: MUT-031, MUT-032, MUT-033, MUT-034)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 124
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK NOT DONE (1)
+```
+

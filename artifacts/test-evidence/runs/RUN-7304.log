@@ -1,0 +1,5 @@
+9c73fcd [orchestrator] chore(step-9.47): add task spec and session_rules stubs (8 файлов)
+ac20b93 [tester      ] test(step-9.47): add session_rules947 tests, fixtures, and verifier contract updates (7 файлов)
+690583d [builder     ] feat(step-9.47): read session rules from gen_metadata user_rules block (10 файлов)
+175459f [builder     ] docs: test evidence & state for 690583d (127 файлов)
+ROLES OK (4 коммитов)

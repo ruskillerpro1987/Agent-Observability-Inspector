@@ -1,0 +1,26 @@
+Задача 7badc91..175459f · последний коммит с кодом 690583d
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-7188 на ac20b93: exit 1, 3578 passed, 15 failed
+✔ Красный гейт [RUST]: RUN-7189 на ac20b93: exit 101, 360 passed, 9 failed
+✔ Зелёный гейт [UNIT]: RUN-7301 на 690583d: 3593 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-7198 на 690583d: 369 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7194 на 690583d: exit 0
+✔ Обязательная команда «npm run build»: RUN-7195 на 690583d: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-7196 на 690583d: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-7197 на 690583d: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7301 на 690583d: 3593 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-7302 на 690583d: 369 passed, 0 failed
+✔ Мутации [scripts/aoi_audit.mjs]: MUT-027, MUT-028, MUT-029, MUT-030 (4/4 разных KILLED на текущей версии, на 690583d: MUT-027, MUT-028, MUT-029, MUT-030)
+✘ Мутации [src-tauri/src/engine/mod.rs]: нет KILLED на 690583d (0 из 4 разных KILLED на текущей версии)
+✔ Мутации [src-tauri/src/engine/session_rules.rs]: MUT-001, MUT-003, MUT-004, MUT-005, MUT-006 (5/4 разных KILLED на текущей версии, на 690583d: MUT-001, MUT-003, MUT-004, MUT-005, MUT-006)
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 690583d: MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Мутации [src/analysis/audit.ts]: MUT-019, MUT-020, MUT-021, MUT-022 (4/4 разных KILLED на текущей версии, на 690583d: MUT-019, MUT-020, MUT-021, MUT-022)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-023, MUT-024, MUT-025, MUT-026 (4/4 разных KILLED на текущей версии, на 690583d: MUT-023, MUT-024, MUT-025, MUT-026)
+✔ Мутации [src/analysis/autoRules.ts]: MUT-011, MUT-012, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на 690583d: MUT-011, MUT-012, MUT-013, MUT-014)
+✔ Мутации [src/analysis/loadedClaims.ts]: MUT-015, MUT-016, MUT-017, MUT-018 (4/4 разных KILLED на текущей версии, на 690583d: MUT-015, MUT-016, MUT-017, MUT-018)
+✔ Мутации [src/types/sessions.ts]: MUT-031, MUT-032, MUT-033, MUT-034 (4/4 разных KILLED на текущей версии, на 690583d: MUT-031, MUT-032, MUT-033, MUT-034)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 124
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK NOT DONE (1)
