@@ -1,0 +1,131 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpDefaults941.test.ts (5 tests | 4 failed) 16ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 12. Без allow_agent_home и prompt_scope оба флага добавляются по умолчанию 10ms
+     → expected { ok: true, argv: [ 's.db', …(2) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 1ms
+     → expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 14. Порядок при всех параметрах прежний (с явными true и при умолчаниях); undefined как не переданы; не-boolean даёт прежнюю ошибку типа 1ms
+     → expected { ok: true, argv: [ …(17) ] } to deeply equal { ok: true, argv: [ …(18) ] }
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 1ms
+     → expected [ [ 'session.db', …(2) ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+   ✓ шаг 9.41: документация VERIFIER_GUIDE.md — умолчания MCP (п.3.3, п.5.16) > 16.3. Пункт audit_session в разделе «MCP-сервер» содержит дословную вставку п.3.3 сразу после «(`0`/`1`/`2`). » до конца строки 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 12. Без allow_agent_home и prompt_scope оба флага добавляются по умолчанию
+AssertionError: expected { ok: true, argv: [ 's.db', …(2) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+
+- Expected
++ Received
+
+  {
+    "argv": [
+      "s.db",
+      "--format=md",
+      "--allow-agent-home",
+-     "--prompt-scope",
+    ],
+    "ok": true,
+  }
+
+ ❯ src/analysis/mcpDefaults941.test.ts:39:46
+     37| describe('шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп.…
+     38|   it('12. Без allow_agent_home и prompt_scope оба флага добавляются по…
+     39|     expect(buildAuditArgv({ path: 's.db' })).toEqual({
+       |                                              ^
+     40|       ok: true,
+     41|       argv: ['s.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+
+- Expected
++ Received
+
+  {
+    "argv": [
+      "s.db",
+      "--format=md",
+-     "--prompt-scope",
+    ],
+    "ok": true,
+  }
+
+ ❯ src/analysis/mcpDefaults941.test.ts:50:71
+     48| 
+     49|   it('13. Явные false/true управляют --allow-agent-home и --prompt-sco…
+     50|     expect(buildAuditArgv({ path: 's.db', allow_agent_home: false })).…
+       |                                                                       ^
+     51|       ok: true,
+     52|       argv: ['s.db', '--format=md', '--prompt-scope'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 14. Порядок при всех параметрах прежний (с явными true и при умолчаниях); undefined как не переданы; не-boolean даёт прежнюю ошибку типа
+AssertionError: expected { ok: true, argv: [ …(17) ] } to deeply equal { ok: true, argv: [ …(18) ] }
+
+- Expected
++ Received
+
+@@ -7,11 +7,10 @@
+      "--allow-agent-home",
+      "--no-process",
+      "--code",
+      "--behavior",
+      "--integrity",
+-     "--prompt-scope",
+      "--repo",
+      "--telemetry",
+      "--allow-outside=/ext/one",
+      "--allow-outside=/ext/two",
+      "--require=R1 = a",
+
+ ❯ src/analysis/mcpDefaults941.test.ts:116:38
+    114|     ).toEqual({ ok: true, argv: expectedFull });
+    115| 
+    116|     expect(buildAuditArgv(baseFull)).toEqual({ ok: true, argv: expecte…
+       |                                      ^
+    117| 
+    118|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope
+AssertionError: expected [ [ 'session.db', …(2) ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "session.db",
+      "--format=md",
+      "--allow-agent-home",
+-     "--prompt-scope",
+    ],
+  ]
+
+ ❯ src/analysis/mcpDefaults941.test.ts:183:27
+    181|       },
+    182|     });
+    183|     expect(runAuditCalls).toEqual([
+       |                           ^
+    184|       ['session.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+    185|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  09:52:22
+   Duration  751ms (transform 260ms, setup 0ms, collect 337ms, tests 16ms, environment 0ms, prepare 110ms)
+

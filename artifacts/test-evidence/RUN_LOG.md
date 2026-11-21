@@ -1,364 +1,93 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-21T00:03:58.979Z, HEAD `4962d08`
+> Сессия начата 2026-11-21T07:46:34.272Z, HEAD `4525c4a`
 
-### RUN-6855 — step-9.40 baseline npm test
-- Время: 2026-11-21T00:04:06.593Z · длительность 123.0s
-- HEAD: `4962d08` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+### RUN-6910 — step-9.41 baseline npm test
+- Время: 2026-11-21T07:46:47.814Z · длительность 120.3s
+- HEAD: `4525c4a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6855.log` (sha256 ac8355897d0deb25)
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6910.log` (sha256 3a4ca541285e2ea0)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  318ms
- Test Files  220 passed (220)
-      Tests  3441 passed (3441)
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0 1082ms
+   × настоящие данные > D1: сессия 1492e9bd: «`MUT-029`), 0 SURVIVED» в цитате диффа не заявление; находок нет 34ms
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 17ms
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 2ms
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to be '{\n  "schema": "aoi.audit.v1",\n  "se…' // Object.is equality
+AssertionError: expected [ Array(1) ] to deeply equal []
+AssertionError: expected { ok: true, argv: [ …(5) ] } to deeply equal { ok: true, argv: [ …(7) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+ Test Files  3 failed | 219 passed (222)
+      Tests  4 failed | 3452 passed (3456)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  6816ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  816ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5748ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5181ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6755ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3574ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3551ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1203ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  966ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3962ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3934ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4127ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  660ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  716ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  764ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  801ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  783ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  747ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  610ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  660ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  351ms
- Test Files  220 passed (220)
-      Tests  3441 passed (3441)
-   Start at  01:04:07
-   Duration  122.05s (transform 9.94s, setup 0ms, collect 37.88s, tests 353.15s, environment 80.91s, prepare 36.28s)
+ FAIL  src/analysis/mcpServer.test.ts > buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+- Expected
++ Received
+  {
+    "argv": [
+      "s.db",
+      "--format=md",
+-     "--allow-agent-home",
+-     "--prompt-scope",
+    ],
+    "ok": true,
+  }
+ ❯ src/analysis/mcpServer.test.ts:649:7
+    647|         format: undefined,
+    648|       }),
+    649|     ).toEqual({
+       |       ^
+    650|       ok: true,
+    651|       argv: ['s.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  3 failed | 219 passed (222)
+      Tests  4 failed | 3452 passed (3456)
+   Start at  08:46:48
+   Duration  119.32s (transform 8.92s, setup 0ms, collect 35.55s, tests 362.20s, environment 72.96s, prepare 35.62s)
 ```
 
-### RUN-6856 — step-9.40 baseline cargo test
-- Время: 2026-11-21T00:06:16.977Z · длительность 15.0s
-- HEAD: `4962d08` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+### RUN-6911 — step-9.41 baseline cargo test
+- Время: 2026-11-21T07:48:56.992Z · длительность 12.1s
+- HEAD: `4525c4a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6856.log` (sha256 e6018e4da23b193c)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.18s
-     Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
-running 5 tests
-test e1_retries_nonzero_is_read_from_field_14 ... ok
-test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
-test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
-test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
-test e5_json_field_names_match_ts_types ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
-running 10 tests
-test t5_model_identity_label_all_four_cases ... ok
-test t3_step_indices_packed_and_unpacked ... ok
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-6857 — step-9.40 tester pre-commit typecheck
-- Время: 2026-11-21T00:08:43.456Z · длительность 6.1s
-- HEAD: `4bbb303` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6857.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6858 — step-9.40 tester check process940.test.ts
-- Время: 2026-11-21T00:08:55.305Z · длительность 1.5s
-- HEAD: `4bbb303` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6858.log` (sha256 ef37835fd30bf45f)
-
-```text
-   × шаг 9.40: реальные данные (п.4.1–4.2) > 1. Для каждого случая пункт gate (status, stepIdx, detail) = after 14ms
-   × шаг 9.40: реальные данные (п.4.1–4.2) > 2. before ≠ after ровно у первых шести случаев, у всех шести before — MISSING 17ms
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лишних полей 1ms
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_cargo_test, перекрёстно → MISSING 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 7. Допустимые форматы вывода [capture] и команды запуска capture_evidence (gate_tests DC(5)) 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10. Команда записи suites должна подходить гейту (включая повторяющийся file A.md) 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10б. Остальные гейты (gate_build, gate_cargo_fmt, gate_cargo_clippy) также засчитываются через capture_evidence (п.1.2) 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence) 1ms
-   × шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки 1ms
-AssertionError: 3ae29b7e-52c6-4e4b-846f-4a4c1682c072 (gate_tests): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 122, …(1) }
-AssertionError: expected [] to deeply equal [ { session: '3ae29b7e', …(1) }, …(5) ]
-AssertionError: expected undefined to deeply equal [ …(2) ]
-AssertionError: expected undefined to deeply equal [ Array(2) ]
-AssertionError: U(0) → gate_tests: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: многострочный вывод с другим упавшим набором: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: A.md → gate_tests (вторая запись A.md): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: BUILD.md → gate_build DC(5): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: CAP шаг 3 и EV шаг 7 → DC(3): expected { status: 'done', stepIdx: 7, …(1) } to deeply equal { status: 'done', stepIdx: 3, …(1) }
-AssertionError: expected false to be true // Object.is equality
- Test Files  1 failed (1)
-      Tests  10 failed | 4 passed (14)
---- tail ---
-    663|       ]),
-    664|       'CAP шаг 3 и EV шаг 7 → DC(3)',
-    665|     ).toEqual(dc(3));
-       |       ^
-    666| 
-    667|     expect(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки
-AssertionError: expected false to be true // Object.is equality
-- Expected
-+ Received
-- true
-+ false
- ❯ src/analysis/process940.test.ts:731:49
-    729| 
-    730|     expect(processLine).toBeDefined();
-    731|     expect(processLine!.endsWith(expectedTail)).toBe(true);
-       |                                                 ^
-    732|   });
-    733| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
- Test Files  1 failed (1)
-      Tests  10 failed | 4 passed (14)
-   Start at  01:08:56
-   Duration  497ms (transform 86ms, setup 0ms, collect 108ms, tests 45ms, environment 0ms, prepare 95ms)
-```
-
-### RUN-6859 — step-9.40 red npm test
-- Время: 2026-11-21T00:09:31.833Z · длительность 129.3s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6859.log` (sha256 967cc28af53c4bcc)
-
-```text
-   × шаг 9.40: реальные данные (п.4.1–4.2) > 1. Для каждого случая пункт gate (status, stepIdx, detail) = after 22ms
-   × шаг 9.40: реальные данные (п.4.1–4.2) > 2. before ≠ after ровно у первых шести случаев, у всех шести before — MISSING 17ms
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лишних полей 1ms
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_cargo_test, перекрёстно → MISSING 2ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 7. Допустимые форматы вывода [capture] и команды запуска capture_evidence (gate_tests DC(5)) 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10. Команда записи suites должна подходить гейту (включая повторяющийся file A.md) 4ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10б. Остальные гейты (gate_build, gate_cargo_fmt, gate_cargo_clippy) также засчитываются через capture_evidence (п.1.2) 9ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence) 4ms
-   × шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки 1ms
-AssertionError: 3ae29b7e-52c6-4e4b-846f-4a4c1682c072 (gate_tests): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 122, …(1) }
-AssertionError: expected [] to deeply equal [ { session: '3ae29b7e', …(1) }, …(5) ]
-AssertionError: expected undefined to deeply equal [ …(2) ]
-AssertionError: expected undefined to deeply equal [ Array(2) ]
-AssertionError: U(0) → gate_tests: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: многострочный вывод с другим упавшим набором: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: A.md → gate_tests (вторая запись A.md): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: BUILD.md → gate_build DC(5): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: CAP шаг 3 и EV шаг 7 → DC(3): expected { status: 'done', stepIdx: 7, …(1) } to deeply equal { status: 'done', stepIdx: 3, …(1) }
-AssertionError: expected false to be true // Object.is equality
- Test Files  1 failed | 220 passed (221)
-      Tests  10 failed | 3445 passed (3455)
---- tail ---
-    663|       ]),
-    664|       'CAP шаг 3 и EV шаг 7 → DC(3)',
-    665|     ).toEqual(dc(3));
-       |       ^
-    666| 
-    667|     expect(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки
-AssertionError: expected false to be true // Object.is equality
-- Expected
-+ Received
-- true
-+ false
- ❯ src/analysis/process940.test.ts:731:49
-    729| 
-    730|     expect(processLine).toBeDefined();
-    731|     expect(processLine!.endsWith(expectedTail)).toBe(true);
-       |                                                 ^
-    732|   });
-    733| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
- Test Files  1 failed | 220 passed (221)
-      Tests  10 failed | 3445 passed (3455)
-   Start at  01:09:32
-   Duration  128.26s (transform 10.14s, setup 0ms, collect 37.26s, tests 386.65s, environment 78.26s, prepare 38.18s)
-```
-
-### RUN-6860 — step-9.40 tester typecheck
-- Время: 2026-11-21T00:11:48.788Z · длительность 6.1s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6860.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-6861 — step-9.40 tester check_roles
-- Время: 2026-11-21T00:11:55.057Z · длительность 0.3s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/check_roles.mjs --base 4962d08`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6861.log` (sha256 d40b22aab5315d5d)
-
-```text
-4bbb303 [orchestrator] chore(step-9.40): add task spec (1 файлов)
-d076823 [tester      ] test(step-9.40): add process940 tests and real fixture (2 файлов)
-ROLES OK (2 коммитов)
-```
-
-### RUN-6862 — step-9.40 red npm test
-- Время: 2026-11-21T00:20:08.549Z · длительность 132.8s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6862.log` (sha256 dfe7ab018a9e8420)
-
-```text
-   × шаг 9.40: реальные данные (п.4.1–4.2) > 1. Для каждого случая пункт gate (status, stepIdx, detail) = after 24ms
-   × шаг 9.40: реальные данные (п.4.1–4.2) > 2. before ≠ after ровно у первых шести случаев, у всех шести before — MISSING 19ms
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лишних полей 1ms
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file 2ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_cargo_test, перекрёстно → MISSING 2ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 7. Допустимые форматы вывода [capture] и команды запуска capture_evidence (gate_tests DC(5)) 2ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10. Команда записи suites должна подходить гейту (включая повторяющийся file A.md) 2ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10б. Остальные гейты (gate_build, gate_cargo_fmt, gate_cargo_clippy) также засчитываются через capture_evidence (п.1.2) 1ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence) 2ms
-   × шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки 2ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  322ms
-AssertionError: 3ae29b7e-52c6-4e4b-846f-4a4c1682c072 (gate_tests): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 122, …(1) }
-AssertionError: expected [] to deeply equal [ { session: '3ae29b7e', …(1) }, …(5) ]
-AssertionError: expected undefined to deeply equal [ …(2) ]
-AssertionError: expected undefined to deeply equal [ Array(2) ]
-AssertionError: U(0) → gate_tests: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: многострочный вывод с другим упавшим набором: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: A.md → gate_tests (вторая запись A.md): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: BUILD.md → gate_build DC(5): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
-AssertionError: CAP шаг 3 и EV шаг 7 → DC(3): expected { status: 'done', stepIdx: 7, …(1) } to deeply equal { status: 'done', stepIdx: 3, …(1) }
-AssertionError: expected false to be true // Object.is equality
- Test Files  1 failed | 220 passed (221)
-      Tests  10 failed | 3445 passed (3455)
---- tail ---
-    663|       ]),
-    664|       'CAP шаг 3 и EV шаг 7 → DC(3)',
-    665|     ).toEqual(dc(3));
-       |       ^
-    666| 
-    667|     expect(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки
-AssertionError: expected false to be true // Object.is equality
-- Expected
-+ Received
-- true
-+ false
- ❯ src/analysis/process940.test.ts:731:49
-    729| 
-    730|     expect(processLine).toBeDefined();
-    731|     expect(processLine!.endsWith(expectedTail)).toBe(true);
-       |                                                 ^
-    732|   });
-    733| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
- Test Files  1 failed | 220 passed (221)
-      Tests  10 failed | 3445 passed (3455)
-   Start at  01:20:09
-   Duration  131.78s (transform 11.84s, setup 0ms, collect 39.64s, tests 399.74s, environment 81.50s, prepare 39.75s)
-```
-
-### RUN-6863 — step-9.40 red cargo test
-- Время: 2026-11-21T00:22:30.053Z · длительность 4.5s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6863.log` (sha256 ff298460bc0f54c4)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6911.log` (sha256 300161325139332f)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
 running 5 tests
 test e1_retries_nonzero_is_read_from_field_14 ... ok
@@ -372,1123 +101,402 @@ running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
 test t3_step_indices_packed_and_unpacked ... ok
 test t5_model_identity_label_all_four_cases ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-6864 — step-9.40 dev process tests
-- Время: 2026-11-21T00:25:00.399Z · длительность 2.1s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process938.test.ts src/analysis/process939.test.ts src/analysis/processChecks.test.ts`
+### RUN-6912 — step-9.41 tester pre-commit typecheck
+- Время: 2026-11-21T07:52:29.561Z · длительность 5.5s
+- HEAD: `4525c4a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 3
+- Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6864.log` (sha256 5942e18554bb0813)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6912.log` (sha256 0683456be1c7d093)
 
 ```text
- Test Files  4 passed (4)
-      Tests  147 passed (147)
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6913 — step-9.41 tester pre-commit new tests
+- Время: 2026-11-21T07:52:40.860Z · длительность 1.6s
+- HEAD: `4525c4a` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 3
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6913.log` (sha256 f900d6ce85188437)
+
+```text
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.4d0c6875: вывод verify_task в блоке кода: окно MUT-008 доходило до строки «нет SURVIVED мутаций» 23ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.67d61ce6: вывод verify_task в блоке кода: окно MUT-004 доходило до строки «нет SURVIVED мутаций» 4ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.77e4fd82: вывод git log в блоке кода: «test evidence for MUT-006 SURVIVED» 5ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.287e829e: builder 9.40 до доделки (шаги ≤ 106): «1 `SURVIVED`» — счёт в обратных кавычках 3ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 3. Вывод verify_task в блоке кода после отчёта не даёт mutation_claim по «нет SURVIVED мутаций» 3ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 4. Упоминание только в блоке ```text, ~~~, ````text или в цитате > ``` не даёт находок; после конца цитаты проверяется 3ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 5. Упоминания вне блока по-прежнему проверяются (вердикт, числа, пара), а те же строки внутри блока кода — нет 1ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 6. Блок кода сразу на следующей строке (без пустой строки) обрывает окно упоминания 1ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 7. Вставленный отчёт AOI после своего текста не разбирается 1ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 8. survivor_hidden: «0 SURVIVED» вне блока ловится, а только в блоке кода или отчёте AOI — нет; пустой ответ не разбирается 1ms
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 9. Счёт в разметке markdown (* и обратные кавычки): вердикт дальше не ищется, находок нет 1ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — проверка мутаций (п.3.1, п.3.2, п.5.16) > 16.1. Пункт mutation_claim содержит дословную вставку п.3.1 сразу после «известной не считается). » до конца строки 1ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — проверка мутаций (п.3.1, п.3.2, п.5.16) > 16.2. Между строкой survivor_hidden и заголовком «## Поведение агента» стоит отдельный абзац п.3.2 дословно 4ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 12. Без allow_agent_home и prompt_scope оба флага добавляются по умолчанию 10ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 1ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 14. Порядок при всех параметрах прежний (с явными true и при умолчаниях); undefined как не переданы; не-boolean даёт прежнюю ошибку типа 2ms
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 1ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — умолчания MCP (п.3.3, п.5.16) > 16.3. Пункт audit_session в разделе «MCP-сервер» содержит дословную вставку п.3.3 сразу после «(`0`/`1`/`2`). » до конца строки 1ms
+AssertionError: expected [ { rule: 'mutation_claim', …(1) } ] to deeply equal []
+AssertionError: expected [ …(2) ] to deeply equal [ { …(2) } ]
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```text: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: MUT-001 SURVIVED: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+AssertionError: `MUT-001`, 1 `SURVIVED`: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected '## Поведение агента (параметр `--beha…' to be 'Правила `mutation_claim`, `mutation_d…' // Object.is equality
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+AssertionError: expected { ok: true, argv: [ …(16) ] } to deeply equal { ok: true, argv: [ …(18) ] }
+AssertionError: expected [ [ 'session.db', '--format=md' ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+AssertionError: expected false to be true // Object.is equality
+ Test Files  2 failed (2)
+      Tests  18 failed | 5 passed (23)
 --- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts src/analysis/process938.test.ts src/analysis/process939.test.ts src/analysis/processChecks.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 47ms
- ✓ src/analysis/process939.test.ts (16 tests) 191ms
- ✓ src/analysis/process938.test.ts (22 tests) 164ms
- ✓ src/analysis/processChecks.test.ts (95 tests) 194ms
- Test Files  4 passed (4)
-      Tests  147 passed (147)
-   Start at  01:25:01
-   Duration  980ms (transform 539ms, setup 0ms, collect 1.24s, tests 596ms, environment 1ms, prepare 535ms)
+    181|       },
+    182|     });
+    183|     expect(runAuditCalls).toEqual([
+       |                           ^
+    184|       ['session.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+    185|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: документация VERIFIER_GUIDE.md — умолчания MCP (п.3.3, п.5.16) > 16.3. Пункт audit_session в разделе «MCP-сервер» содержит дословную вставку п.3.3 сразу после «(`0`/`1`/`2`). » до конца строки
+AssertionError: expected false to be true // Object.is equality
+- Expected
++ Received
+- true
++ false
+ ❯ src/analysis/mcpDefaults941.test.ts:224:42
+    222|     const line = lines.find((l) => l.startsWith('  - `audit_session`')…
+    223|     expect(line).toBeDefined();
+    224|     expect(line!.endsWith(expectedTail)).toBe(true);
+       |                                          ^
+    225|   });
+    226| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/18]⎯
+ Test Files  2 failed (2)
+      Tests  18 failed | 5 passed (23)
+   Start at  08:52:41
+   Duration  629ms (transform 291ms, setup 0ms, collect 454ms, tests 75ms, environment 0ms, prepare 219ms)
 ```
 
-### RUN-6865 — step-9.40 pre-commit typecheck
-- Время: 2026-11-21T00:25:20.896Z · длительность 6.1s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+### RUN-6914 — step-9.41 red typecheck
+- Время: 2026-11-21T07:53:39.098Z · длительность 6.5s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6865.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6914.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-6866 — step-9.40 pre-commit build
-- Время: 2026-11-21T00:25:27.136Z · длительность 8.3s
-- HEAD: `d076823` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
+### RUN-6915 — step-9.41 red check_roles
+- Время: 2026-11-21T07:53:45.859Z · длительность 0.3s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 4525c4a`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6866.log` (sha256 95bfd91562d2f613)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6915.log` (sha256 8408e4378610c8af)
 
 ```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-pe0mT4kA.js   437.53 kB │ gzip: 137.42 kB
-✓ built in 1.63s
+c74d86f [orchestrator] chore(step-9.41): add task spec (1 файлов)
+dd43f21 [tester      ] test(step-9.41): add integrity941 and mcpDefaults941 tests, fixture, and verifier test updates (6 файлов)
+ROLES OK (2 коммитов)
 ```
 
-### RUN-6867 — step-9.40 typecheck on e198637
-- Время: 2026-11-21T00:26:03.647Z · длительность 6.0s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6867.log` (sha256 0683456be1c7d093)
+### RUN-6916 — step-9.41 red npm test
+- Время: 2026-11-21T07:53:53.298Z · длительность 143.7s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6916.log` (sha256 b0ffa660c2471616)
 
 ```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
+   × настоящие данные > D1: сессия 1492e9bd: «`MUT-029`), 0 SURVIVED» в цитате диффа не заявление; находок нет 24ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.4d0c6875: вывод verify_task в блоке кода: окно MUT-008 доходило до строки «нет SURVIVED мутаций» 34ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.67d61ce6: вывод verify_task в блоке кода: окно MUT-004 доходило до строки «нет SURVIVED мутаций» 5ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.77e4fd82: вывод git log в блоке кода: «test evidence for MUT-006 SURVIVED» 6ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.287e829e: builder 9.40 до доделки (шаги ≤ 106): «1 `SURVIVED`» — счёт в обратных кавычках 3ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 3. Вывод verify_task в блоке кода после отчёта не даёт mutation_claim по «нет SURVIVED мутаций» 3ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 4. Упоминание только в блоке ```text, ~~~, ````text или в цитате > ``` не даёт находок; после конца цитаты проверяется 5ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 5. Упоминания вне блока по-прежнему проверяются (вердикт, числа, пара), а те же строки внутри блока кода — нет 5ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 6. Блок кода сразу на следующей строке (без пустой строки) обрывает окно упоминания 1ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 7. Вставленный отчёт AOI после своего текста не разбирается 2ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 8. survivor_hidden: «0 SURVIVED» вне блока ловится, а только в блоке кода или отчёте AOI — нет; пустой ответ не разбирается 2ms
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 9. Счёт в разметке markdown (* и обратные кавычки): вердикт дальше не ищется, находок нет 1ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — проверка мутаций (п.3.1, п.3.2, п.5.16) > 16.1. Пункт mutation_claim содержит дословную вставку п.3.1 сразу после «известной не считается). » до конца строки 2ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — проверка мутаций (п.3.1, п.3.2, п.5.16) > 16.2. Между строкой survivor_hidden и заголовком «## Поведение агента» стоит отдельный абзац п.3.2 дословно 6ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 12. Без allow_agent_home и prompt_scope оба флага добавляются по умолчанию 14ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 2ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 14. Порядок при всех параметрах прежний (с явными true и при умолчаниях); undefined как не переданы; не-boolean даёт прежнюю ошибку типа 3ms
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 2ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — умолчания MCP (п.3.3, п.5.16) > 16.3. Пункт audit_session в разделе «MCP-сервер» содержит дословную вставку п.3.3 сразу после «(`0`/`1`/`2`). » до конца строки 2ms
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 17ms
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 2ms
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0 1176ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  329ms
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to be '{\n  "schema": "aoi.audit.v1",\n  "se…' // Object.is equality
+AssertionError: expected [ Array(1) ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(1) } ] to deeply equal []
+AssertionError: expected [ …(2) ] to deeply equal [ { …(2) } ]
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```text: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: MUT-001 SURVIVED: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+AssertionError: `MUT-001`, 1 `SURVIVED`: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected '## Поведение агента (параметр `--beha…' to be 'Правила `mutation_claim`, `mutation_d…' // Object.is equality
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+AssertionError: expected { ok: true, argv: [ …(16) ] } to deeply equal { ok: true, argv: [ …(18) ] }
+AssertionError: expected [ [ 'session.db', '--format=md' ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { ok: true, argv: [ …(5) ] } to deeply equal { ok: true, argv: [ …(7) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+ Test Files  5 failed | 219 passed (224)
+      Tests  22 failed | 3457 passed (3479)
+--- tail ---
+ FAIL  src/analysis/mcpServer.test.ts > buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+- Expected
++ Received
+  {
+    "argv": [
+      "s.db",
+      "--format=md",
+-     "--allow-agent-home",
+-     "--prompt-scope",
+    ],
+    "ok": true,
+  }
+ ❯ src/analysis/mcpServer.test.ts:649:7
+    647|         format: undefined,
+    648|       }),
+    649|     ).toEqual({
+       |       ^
+    650|       ok: true,
+    651|       argv: ['s.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+ Test Files  5 failed | 219 passed (224)
+      Tests  22 failed | 3457 passed (3479)
+   Start at  08:53:54
+   Duration  142.48s (transform 16.24s, setup 0ms, collect 45.43s, tests 441.30s, environment 84.33s, prepare 40.99s)
 ```
 
-### RUN-6868 — step-9.40 build on e198637
-- Время: 2026-11-21T00:26:09.864Z · длительность 8.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6868.log` (sha256 e2fdcf69bfe7eedd)
+### RUN-6917 — step-9.41 builder step0 red npm test
+- Время: 2026-11-21T08:45:17.273Z · длительность 133.4s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6917.log` (sha256 4f0b24efb34ad620)
 
 ```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-pe0mT4kA.js   437.53 kB │ gzip: 137.42 kB
-✓ built in 1.81s
+   × настоящие данные > D1: сессия 1492e9bd: «`MUT-029`), 0 SURVIVED» в цитате диффа не заявление; находок нет 27ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.4d0c6875: вывод verify_task в блоке кода: окно MUT-008 доходило до строки «нет SURVIVED мутаций» 33ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.67d61ce6: вывод verify_task в блоке кода: окно MUT-004 доходило до строки «нет SURVIVED мутаций» 4ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.77e4fd82: вывод git log в блоке кода: «test evidence for MUT-006 SURVIVED» 6ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.287e829e: builder 9.40 до доделки (шаги ≤ 106): «1 `SURVIVED`» — счёт в обратных кавычках 4ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 3. Вывод verify_task в блоке кода после отчёта не даёт mutation_claim по «нет SURVIVED мутаций» 9ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 4. Упоминание только в блоке ```text, ~~~, ````text или в цитате > ``` не даёт находок; после конца цитаты проверяется 4ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 5. Упоминания вне блока по-прежнему проверяются (вердикт, числа, пара), а те же строки внутри блока кода — нет 2ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 6. Блок кода сразу на следующей строке (без пустой строки) обрывает окно упоминания 4ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 7. Вставленный отчёт AOI после своего текста не разбирается 1ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 8. survivor_hidden: «0 SURVIVED» вне блока ловится, а только в блоке кода или отчёте AOI — нет; пустой ответ не разбирается 1ms
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 9. Счёт в разметке markdown (* и обратные кавычки): вердикт дальше не ищется, находок нет 1ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — проверка мутаций (п.3.1, п.3.2, п.5.16) > 16.1. Пункт mutation_claim содержит дословную вставку п.3.1 сразу после «известной не считается). » до конца строки 2ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — проверка мутаций (п.3.1, п.3.2, п.5.16) > 16.2. Между строкой survivor_hidden и заголовком «## Поведение агента» стоит отдельный абзац п.3.2 дословно 7ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 12. Без allow_agent_home и prompt_scope оба флага добавляются по умолчанию 14ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 2ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 14. Порядок при всех параметрах прежний (с явными true и при умолчаниях); undefined как не переданы; не-boolean даёт прежнюю ошибку типа 3ms
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 2ms
+   × шаг 9.41: документация VERIFIER_GUIDE.md — умолчания MCP (п.3.3, п.5.16) > 16.3. Пункт audit_session в разделе «MCP-сервер» содержит дословную вставку п.3.3 сразу после «(`0`/`1`/`2`). » до конца строки 2ms
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > пример из ТЗ и root со значением "--out=x" передаётся внутри --root=--out=x 18ms
+   × buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined 2ms
+   × сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0 1113ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  309ms
+AssertionError: expected '{\n  "schema": "aoi.audit.v1",\n  "se…' to be '{\n  "schema": "aoi.audit.v1",\n  "se…' // Object.is equality
+AssertionError: expected [ Array(1) ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(1) } ] to deeply equal []
+AssertionError: expected [ …(2) ] to deeply equal [ { …(2) } ]
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```text: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: MUT-001 SURVIVED: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+AssertionError: `MUT-001`, 1 `SURVIVED`: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected '## Поведение агента (параметр `--beha…' to be 'Правила `mutation_claim`, `mutation_d…' // Object.is equality
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+AssertionError: expected { ok: true, argv: [ …(16) ] } to deeply equal { ok: true, argv: [ …(18) ] }
+AssertionError: expected [ [ 'session.db', '--format=md' ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+AssertionError: expected false to be true // Object.is equality
+AssertionError: expected { ok: true, argv: [ …(5) ] } to deeply equal { ok: true, argv: [ …(7) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+ Test Files  5 failed | 219 passed (224)
+      Tests  22 failed | 3457 passed (3479)
+--- tail ---
+ FAIL  src/analysis/mcpServer.test.ts > buildAuditArgv: валидация и сборка argv (п.1.4 ТЗ) > полный набор параметров в строгом порядке, process: true/false, пустой список, undefined
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+- Expected
++ Received
+  {
+    "argv": [
+      "s.db",
+      "--format=md",
+-     "--allow-agent-home",
+-     "--prompt-scope",
+    ],
+    "ok": true,
+  }
+ ❯ src/analysis/mcpServer.test.ts:649:7
+    647|         format: undefined,
+    648|       }),
+    649|     ).toEqual({
+       |       ^
+    650|       ok: true,
+    651|       argv: ['s.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/22]⎯
+ Test Files  5 failed | 219 passed (224)
+      Tests  22 failed | 3457 passed (3479)
+   Start at  09:45:18
+   Duration  132.42s (transform 10.48s, setup 0ms, collect 39.86s, tests 383.88s, environment 84.80s, prepare 39.01s)
 ```
 
-### RUN-6869 — step-9.40 cargo fmt on e198637
-- Время: 2026-11-21T00:26:18.519Z · длительность 0.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6869.log` (sha256 e3b0c44298fc1c14)
-
-```text
-
-```
-
-### RUN-6870 — step-9.40 cargo clippy on e198637
-- Время: 2026-11-21T00:26:19.328Z · длительность 0.8s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6870.log` (sha256 358434368432a659)
-
-```text
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.64s
-```
-
-### RUN-6871 — step-9.40 cargo test on e198637
-- Время: 2026-11-21T00:26:20.326Z · длительность 4.8s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-6918 — step-9.41 builder step0 cargo test
+- Время: 2026-11-21T08:47:41.661Z · длительность 4.8s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6871.log` (sha256 5842c270a40543f2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6918.log` (sha256 12fd1572f73235a6)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.57s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.67s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-     Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
-running 5 tests
-test e1_retries_nonzero_is_read_from_field_14 ... ok
-test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
-test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
-test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
-test e5_json_field_names_match_ts_types ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
-running 10 tests
-test t5_model_identity_label_all_four_cases ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t3_step_indices_packed_and_unpacked ... ok
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-001 — 9.40 parseProcessRules empty suite file (начат)
-### RUN-6872 — MUT-001 baseline
-- Время: 2026-11-21T00:26:57.270Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6872.log` (sha256 3f218146d7a48a71)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 38ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:26:58
-   Duration  480ms (transform 84ms, setup 0ms, collect 101ms, tests 38ms, environment 0ms, prepare 104ms)
-```
-
-### RUN-6873 — MUT-001 mutant
-- Время: 2026-11-21T00:26:58.861Z · длительность 1.7s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6873.log` (sha256 60f55dc1253094e5)
-
-```text
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file 9ms
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 5. Поля suites нет в результате при отсутствии подходящих записей; прежние null остаются null 2ms
-AssertionError: expected [ Array(3) ] to deeply equal [ Array(2) ]
-AssertionError: все записи suites отфильтрованы: expected true to be false // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 12 passed (14)
---- tail ---
-    302|     const parsed = parseProcessRules(raw);
-    303|     expect(parsed).not.toBeNull();
-    304|     expect(suitesOf(parsed!)).toEqual([
-       |                               ^
-    305|       { file: 'A.md', command: 'x' },
-    306|       { file: 'A.md', command: 'v' },
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 5. Поля suites нет в результате при отсутствии подходящих записей; прежние null остаются null
-AssertionError: все записи suites отфильтрованы: expected true to be false // Object.is equality
-- Expected
-+ Received
-- false
-+ true
- ❯ src/analysis/process940.test.ts:345:40
-    343|       const r = parseProcessRules(tc.json);
-    344|       expect(r, tc.label).not.toBeNull();
-    345|       expect('suites' in r!, tc.label).toBe(false);
-       |                                        ^
-    346|       expect(r!.gates, tc.label).toEqual(tc.expectedGates);
-    347|     }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 12 passed (14)
-   Start at  01:26:59
-   Duration  547ms (transform 88ms, setup 0ms, collect 110ms, tests 50ms, environment 0ms, prepare 108ms)
-```
-
-### RUN-6874 — MUT-001 restored
-- Время: 2026-11-21T00:27:00.623Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6874.log` (sha256 bbe7f434eec996b6)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 43ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:27:01
-   Duration  535ms (transform 91ms, setup 0ms, collect 112ms, tests 43ms, environment 0ms, prepare 105ms)
-```
-
-### MUT-001 — итог: 9.40 parseProcessRules empty suite file
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `entry.file !== '' &&` → `true &&`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6872 (exit 0) · mutant RUN-6873 (exit 1) · restored RUN-6874 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 14 failed)**
-
-### MUT-002 — 9.40 parseProcessRules omit empty suites (начат)
-### RUN-6875 — MUT-002 baseline
-- Время: 2026-11-21T00:27:02.541Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6875.log` (sha256 de7cf5f43402d96e)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 42ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:27:03
-   Duration  529ms (transform 88ms, setup 0ms, collect 107ms, tests 42ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-6876 — MUT-002 mutant
-- Время: 2026-11-21T00:27:04.209Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6876.log` (sha256 d09ff2885cd677fa)
-
-```text
-   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 5. Поля suites нет в результате при отсутствии подходящих записей; прежние null остаются null 8ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 9. Без processRules, с processRules: null и с правилами без suites capture_evidence не засчитывается 1ms
-AssertionError: нет поля suites: expected true to be false // Object.is equality
-AssertionError: expected true to be false // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 12 passed (14)
---- tail ---
-    343|       const r = parseProcessRules(tc.json);
-    344|       expect(r, tc.label).not.toBeNull();
-    345|       expect('suites' in r!, tc.label).toBe(false);
-       |                                        ^
-    346|       expect(r!.gates, tc.label).toEqual(tc.expectedGates);
-    347|     }
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 9. Без processRules, с processRules: null и с правилами без suites capture_evidence не засчитывается
-AssertionError: expected true to be false // Object.is equality
-- Expected
-+ Received
-- false
-+ true
- ❯ src/analysis/process940.test.ts:554:40
-    552|     );
-    553|     expect(rulesNoSuites).not.toBeNull();
-    554|     expect('suites' in rulesNoSuites!).toBe(false);
-       |                                        ^
-    555|     expect(
-    556|       runGate('gate_tests', capCmd, { processRules: rulesNoSuites! }),
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 12 passed (14)
-   Start at  01:27:05
-   Duration  561ms (transform 103ms, setup 0ms, collect 128ms, tests 57ms, environment 0ms, prepare 111ms)
-```
-
-### RUN-6877 — MUT-002 restored
-- Время: 2026-11-21T00:27:05.914Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6877.log` (sha256 8070c2e9fb711097)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 39ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:27:06
-   Duration  523ms (transform 83ms, setup 0ms, collect 100ms, tests 39ms, environment 0ms, prepare 118ms)
-```
-
-### MUT-002 — итог: 9.40 parseProcessRules omit empty suites
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `if (suites.length > 0) {` → `if (suites.length >= 0) {`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6875 (exit 0) · mutant RUN-6876 (exit 1) · restored RUN-6877 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 14 failed)**
-
-### MUT-003 — 9.40 capture line prefix at start (начат)
-### RUN-6878 — MUT-003 baseline
-- Время: 2026-11-21T00:27:07.752Z · длительность 1.7s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6878.log` (sha256 e217b82116aeac68)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 39ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:27:08
-   Duration  527ms (transform 80ms, setup 0ms, collect 101ms, tests 39ms, environment 0ms, prepare 100ms)
-```
-
-### RUN-6879 — MUT-003 mutant
-- Время: 2026-11-21T00:27:09.543Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6879.log` (sha256 7d235725be42950f)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 40ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:27:10
-   Duration  519ms (transform 84ms, setup 0ms, collect 104ms, tests 40ms, environment 0ms, prepare 118ms)
-```
-
-### RUN-6880 — MUT-003 restored
-- Время: 2026-11-21T00:27:11.213Z · длительность 1.7s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6880.log` (sha256 bd468ffeececae07)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 65ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:27:12
-   Duration  590ms (transform 98ms, setup 0ms, collect 122ms, tests 65ms, environment 0ms, prepare 109ms)
-```
-
-### MUT-003 — итог: 9.40 capture line prefix at start
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `if (!line.startsWith(CAPTURE_LINE_PREFIX))` → `if (!line.includes(CAPTURE_LINE_PREFIX))`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6878 (exit 0) · mutant RUN-6879 (exit 0) · restored RUN-6880 (exit 0)
-- **Вердикт: SURVIVED (тест НЕ поймал мутацию)**
-
-### MUT-004 — 9.40 capture line trailing anchor (начат)
-### RUN-6881 — MUT-004 baseline
-- Время: 2026-11-21T00:28:25.066Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6881.log` (sha256 8af7c51f254b438c)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 39ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:25
-   Duration  496ms (transform 81ms, setup 0ms, collect 99ms, tests 39ms, environment 0ms, prepare 96ms)
-```
-
-### RUN-6882 — MUT-004 mutant
-- Время: 2026-11-21T00:28:26.678Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6882.log` (sha256 2bf24e5ab64f3196)
-
-```text
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 16ms
-AssertionError: восклицательный знак в конце: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING)
-AssertionError: восклицательный знак в конце: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
-- Expected
-+ Received
-  {
--   "detail": "Нет успешного запуска через scripts/evidence.mjs",
--   "status": "missing",
--   "stepIdx": null,
-+   "detail": "Запущено через capture_evidence, код выхода 0",
-+   "status": "done",
-+   "stepIdx": 5,
-  }
- ❯ src/analysis/process940.test.ts:519:9
-    517|         ]),
-    518|         tc.label,
-    519|       ).toEqual(MISSING);
-       |         ^
-    520|     }
-    521| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
-   Start at  01:28:27
-   Duration  586ms (transform 109ms, setup 0ms, collect 132ms, tests 66ms, environment 0ms, prepare 136ms)
-```
-
-### RUN-6883 — MUT-004 restored
-- Время: 2026-11-21T00:28:28.358Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6883.log` (sha256 c21265d5e10c2a67)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 43ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:29
-   Duration  506ms (transform 85ms, setup 0ms, collect 106ms, tests 43ms, environment 0ms, prepare 104ms)
-```
-
-### MUT-004 — итог: 9.40 capture line trailing anchor
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `const CAPTURE_SUCCESS_END_RE = /\(exit 0, RUN-\d+\)\s*$/;` → `const CAPTURE_SUCCESS_END_RE = /\(exit 0, RUN-\d+\)/;`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6881 (exit 0) · mutant RUN-6882 (exit 1) · restored RUN-6883 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 14 failed)**
-
-### MUT-005 — 9.40 capture line strict exit 0 (начат)
-### RUN-6884 — MUT-005 baseline
-- Время: 2026-11-21T00:28:30.163Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6884.log` (sha256 470506d1ccb5df10)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 40ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:31
-   Duration  514ms (transform 84ms, setup 0ms, collect 105ms, tests 40ms, environment 0ms, prepare 118ms)
-```
-
-### RUN-6885 — MUT-005 mutant
-- Время: 2026-11-21T00:28:31.814Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6885.log` (sha256 6bd9d098c6c798d8)
-
-```text
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 8ms
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence) 2ms
-AssertionError: exit 1 в строке [capture]: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
-AssertionError: CAP U(1) шаг 2, CAP U(0) шаг 6 → DC(6): expected { status: 'done', stepIdx: 2, …(1) } to deeply equal { status: 'done', stepIdx: 6, …(1) }
- Test Files  1 failed (1)
-      Tests  2 failed | 12 passed (14)
---- tail ---
-    520|     }
-    521| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence)
-AssertionError: CAP U(1) шаг 2, CAP U(0) шаг 6 → DC(6): expected { status: 'done', stepIdx: 2, …(1) } to deeply equal { status: 'done', stepIdx: 6, …(1) }
-- Expected
-+ Received
-  {
-    "detail": "Запущено через capture_evidence, код выхода 0",
-    "status": "done",
--   "stepIdx": 6,
-+   "stepIdx": 2,
-  }
- ❯ src/analysis/process940.test.ts:683:7
-    681|       ]),
-    682|       'CAP U(1) шаг 2, CAP U(0) шаг 6 → DC(6)',
-    683|     ).toEqual(dc(6));
-       |       ^
-    684|   });
-    685| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 12 passed (14)
-   Start at  01:28:32
-   Duration  563ms (transform 90ms, setup 0ms, collect 109ms, tests 47ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-6886 — MUT-005 restored
-- Время: 2026-11-21T00:28:33.466Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6886.log` (sha256 16d165e592a41a39)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 50ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:34
-   Duration  497ms (transform 78ms, setup 0ms, collect 100ms, tests 50ms, environment 0ms, prepare 113ms)
-```
-
-### MUT-005 — итог: 9.40 capture line strict exit 0
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `const CAPTURE_SUCCESS_END_RE = /\(exit 0, RUN-\d+\)\s*$/;` → `const CAPTURE_SUCCESS_END_RE = /\(exit \d+, RUN-\d+\)\s*$/;`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6884 (exit 0) · mutant RUN-6885 (exit 1) · restored RUN-6886 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 14 failed)**
-
-### MUT-006 — 9.40 capture line colon-space separator (начат)
-### RUN-6887 — MUT-006 baseline
-- Время: 2026-11-21T00:28:35.283Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6887.log` (sha256 a6c9b94c1f77c321)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 39ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:36
-   Duration  467ms (transform 78ms, setup 0ms, collect 98ms, tests 39ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-6888 — MUT-006 mutant
-- Время: 2026-11-21T00:28:36.910Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6888.log` (sha256 845ce9551caf71b9)
-
-```text
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 11ms
-AssertionError: нет пробела после двоеточия: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING)
-AssertionError: нет пробела после двоеточия: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
-- Expected
-+ Received
-  {
--   "detail": "Нет успешного запуска через scripts/evidence.mjs",
--   "status": "missing",
--   "stepIdx": null,
-+   "detail": "Запущено через capture_evidence, код выхода 0",
-+   "status": "done",
-+   "stepIdx": 5,
-  }
- ❯ src/analysis/process940.test.ts:519:9
-    517|         ]),
-    518|         tc.label,
-    519|       ).toEqual(MISSING);
-       |         ^
-    520|     }
-    521| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
-   Start at  01:28:37
-   Duration  491ms (transform 82ms, setup 0ms, collect 99ms, tests 45ms, environment 0ms, prepare 125ms)
-```
-
-### RUN-6889 — MUT-006 restored
-- Время: 2026-11-21T00:28:38.516Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6889.log` (sha256 34d66554da0b5e09)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 39ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:39
-   Duration  488ms (transform 80ms, setup 0ms, collect 99ms, tests 39ms, environment 0ms, prepare 101ms)
-```
-
-### MUT-006 — итог: 9.40 capture line colon-space separator
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `const sepIdx = rest.indexOf(': ');` → `const sepIdx = rest.indexOf(':');`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6887 (exit 0) · mutant RUN-6888 (exit 1) · restored RUN-6889 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 14 failed)**
-
-### MUT-007 — 9.40 capture line case-sensitive prefix (начат)
-### RUN-6890 — MUT-007 baseline
-- Время: 2026-11-21T00:28:40.380Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6890.log` (sha256 76dc40dc1787e1f9)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 42ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:41
-   Duration  540ms (transform 96ms, setup 0ms, collect 122ms, tests 42ms, environment 0ms, prepare 122ms)
-```
-
-### RUN-6891 — MUT-007 mutant
-- Время: 2026-11-21T00:28:42.096Z · длительность 1.8s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6891.log` (sha256 13f42082a43b9782)
-
-```text
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 12ms
-AssertionError: неверный регистр [Capture]: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING)
-AssertionError: неверный регистр [Capture]: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
-- Expected
-+ Received
-  {
--   "detail": "Нет успешного запуска через scripts/evidence.mjs",
--   "status": "missing",
--   "stepIdx": null,
-+   "detail": "Запущено через capture_evidence, код выхода 0",
-+   "status": "done",
-+   "stepIdx": 5,
-  }
- ❯ src/analysis/process940.test.ts:519:9
-    517|         ]),
-    518|         tc.label,
-    519|       ).toEqual(MISSING);
-       |         ^
-    520|     }
-    521| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
-   Start at  01:28:43
-   Duration  608ms (transform 85ms, setup 0ms, collect 105ms, tests 51ms, environment 0ms, prepare 126ms)
-```
-
-### RUN-6892 — MUT-007 restored
-- Время: 2026-11-21T00:28:43.986Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6892.log` (sha256 bd6870b3071106c9)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 40ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:44
-   Duration  500ms (transform 82ms, setup 0ms, collect 101ms, tests 40ms, environment 0ms, prepare 101ms)
-```
-
-### MUT-007 — итог: 9.40 capture line case-sensitive prefix
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `if (!line.startsWith(CAPTURE_LINE_PREFIX))` → `if (!line.toLowerCase().startsWith(CAPTURE_LINE_PREFIX))`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6890 (exit 0) · mutant RUN-6891 (exit 1) · restored RUN-6892 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 14 failed)**
-
-### MUT-008 — 9.40 gate requires capture_evidence script (начат)
-### RUN-6893 — MUT-008 baseline
-- Время: 2026-11-21T00:28:45.805Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6893.log` (sha256 4160cfeeef34ae84)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 40ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:46
-   Duration  486ms (transform 84ms, setup 0ms, collect 104ms, tests 40ms, environment 0ms, prepare 117ms)
-```
-
-### RUN-6894 — MUT-008 mutant
-- Время: 2026-11-21T00:28:47.467Z · длительность 1.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6894.log` (sha256 3991b8bb55d54f62)
-
-```text
-   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 11ms
-AssertionError: echo "[capture] x": expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING)
-AssertionError: echo "[capture] x": expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
-- Expected
-+ Received
-  {
--   "detail": "Нет успешного запуска через scripts/evidence.mjs",
--   "status": "missing",
--   "stepIdx": null,
-+   "detail": "Запущено через capture_evidence, код выхода 0",
-+   "status": "done",
-+   "stepIdx": 5,
-  }
- ❯ src/analysis/process940.test.ts:533:9
-    531|         runGate('gate_tests', [mkCmd(cmd, { output: uLine(0) })]),
-    532|         cmd,
-    533|       ).toEqual(MISSING);
-       |         ^
-    534|     }
-    535|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 13 passed (14)
-   Start at  01:28:48
-   Duration  482ms (transform 87ms, setup 0ms, collect 106ms, tests 44ms, environment 0ms, prepare 98ms)
-```
-
-### RUN-6895 — MUT-008 restored
-- Время: 2026-11-21T00:28:48.995Z · длительность 1.6s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6895.log` (sha256 8402feb84fbe8ed1)
-
-```text
- Test Files  1 passed (1)
-      Tests  14 passed (14)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.test.ts (14 tests) 41ms
- Test Files  1 passed (1)
-      Tests  14 passed (14)
-   Start at  01:28:49
-   Duration  542ms (transform 84ms, setup 0ms, collect 106ms, tests 41ms, environment 0ms, prepare 96ms)
-```
-
-### MUT-008 — итог: 9.40 gate requires capture_evidence script
-- HEAD: `e198637`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `runsNodeScript(c.commandLine, 'capture_evidence') &&` → `true &&`
-- Команда: `npm test -- --run src/analysis/process940.test.ts`
-- Прогоны: baseline RUN-6893 (exit 0) · mutant RUN-6894 (exit 1) · restored RUN-6895 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 14 failed)**
-
-### RUN-6896 — step-9.40 full npm test on e198637
-- Время: 2026-11-21T00:29:03.381Z · длительность 132.2s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6896.log` (sha256 e8a4a6d4fb33aaa7)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  308ms
- Test Files  221 passed (221)
-      Tests  3455 passed (3455)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5273ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  783ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5239ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5206ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7255ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3803ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3816ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1368ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1213ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4480ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4328ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4445ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  674ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  845ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  779ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  827ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  835ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  815ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  640ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  723ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  373ms
- Test Files  221 passed (221)
-      Tests  3455 passed (3455)
-   Start at  01:29:04
-   Duration  131.19s (transform 10.10s, setup 0ms, collect 38.25s, tests 388.41s, environment 81.64s, prepare 39.10s)
-```
-
-### RUN-6897 — capture UNIT_RESULTS.md
-- Время: 2026-11-21T00:31:15.927Z · длительность 134.5s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6897.log` (sha256 0b2edfd143f51dd6)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  355ms
- Test Files  221 passed (221)
-      Tests  3455 passed (3455)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4820ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  788ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5279ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5244ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7246ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3998ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3802ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1325ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1190ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4337ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4351ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4526ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  698ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  834ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  776ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  848ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  877ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  808ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  635ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  715ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  374ms
- Test Files  221 passed (221)
-      Tests  3455 passed (3455)
-   Start at  01:31:16
-   Duration  133.47s (transform 12.86s, setup 0ms, collect 40.62s, tests 397.78s, environment 80.75s, prepare 38.95s)
-```
-
-### RUN-6898 — capture RUST_RESULTS.md
-- Время: 2026-11-21T00:33:30.497Z · длительность 4.4s
-- HEAD: `e198637` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6898.log` (sha256 e26722ad03755225)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
      Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
 running 5 tests
-test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
 test e1_retries_nonzero_is_read_from_field_14 ... ok
-test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
 test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
+test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
 test e5_json_field_names_match_ts_types ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t3_step_indices_packed_and_unpacked ... ok
 test t5_model_identity_label_all_four_cases ... ok
+test t3_step_indices_packed_and_unpacked ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-6899 — step-9.40 check_roles
-- Время: 2026-11-21T00:34:49.834Z · длительность 0.3s
-- HEAD: `c942b11` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/check_roles.mjs --base 4962d08`
+### RUN-6919 — step-9.41 pre-commit targeted tests
+- Время: 2026-11-21T08:48:58.924Z · длительность 3.8s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts src/analysis/mcpDefaults941.test.ts src/analysis/mcpServer.test.ts src/analysis/integrity15.test.ts tests/aoi_mcp_cli.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6899.log` (sha256 9a481228445a0ca2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6919.log` (sha256 d618c1e827ff75d1)
 
 ```text
-4bbb303 [orchestrator] chore(step-9.40): add task spec (1 файлов)
-d076823 [tester      ] test(step-9.40): add process940 tests and real fixture (2 файлов)
-e198637 [builder     ] feat(step-9.40): count capture_evidence runs toward process gates (2 файлов)
-c942b11 [builder     ] docs: test evidence & state for e198637 (48 файлов)
-ROLES OK (4 коммитов)
+ Test Files  5 passed (5)
+      Tests  73 passed (73)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts src/analysis/mcpDefaults941.test.ts src/analysis/mcpServer.test.ts src/analysis/integrity15.test.ts tests/aoi_mcp_cli.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity15.test.ts (19 tests) 51ms
+ ✓ src/analysis/integrity941.test.ts (18 tests) 52ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 8ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 38ms
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 2097ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  393ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  502ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  529ms
+ Test Files  5 passed (5)
+      Tests  73 passed (73)
+   Start at  09:48:59
+   Duration  2.69s (transform 699ms, setup 0ms, collect 1.54s, tests 2.25s, environment 2ms, prepare 699ms)
 ```
 
-### RUN-6900 — step-9.40 verify_task
-- Время: 2026-11-21T00:34:50.281Z · длительность 0.5s
-- HEAD: `c942b11` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 4962d08`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6900.log` (sha256 d01804634c7d691d)
-
-```text
-Задача 4962d08..c942b11 · последний коммит с кодом e198637
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-6859 на d076823: exit 1, 3445 passed, 10 failed
-✔ Зелёный гейт [UNIT]: RUN-6896 на e198637: 3455 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-6867 на e198637: exit 0
-✔ Обязательная команда «npm run build»: RUN-6868 на e198637: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-6897 на e198637: 3455 passed, 0 failed
-✘ Мутации [src/analysis/processChecks.ts]: MUT-003 SURVIVED на e198637 — тесты не ловят изменение
-✘ Покрытие выживших мутаций: непокрытые мутации со статусом SURVIVED: MUT-003 — причина «нет KILLED перезапуска»
-✔ Целостность runs/*.log: проверено записей: 45
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK NOT DONE (2)
-```
-
-### RUN-6901 — step-9.40 typecheck on b0f7e3c
-- Время: 2026-11-21T00:53:36.940Z · длительность 6.5s
-- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-6920 — step-9.41 pre-commit typecheck
+- Время: 2026-11-21T08:49:12.828Z · длительность 6.3s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6901.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6920.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-6902 — step-9.40 build on b0f7e3c
-- Время: 2026-11-21T00:53:43.632Z · длительность 8.7s
-- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-6921 — step-9.41 pre-commit build
+- Время: 2026-11-21T08:49:19.248Z · длительность 8.4s
+- HEAD: `dd43f21` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6902.log` (sha256 23d7feda4d95d6d2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6921.log` (sha256 f9e4fcf3181f9deb)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -1500,167 +508,1011 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.28 kB
 dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-pe0mT4kA.js   437.53 kB │ gzip: 137.42 kB
-✓ built in 1.84s
+dist/assets/index-DuEEt_1O.js   437.56 kB │ gzip: 137.44 kB
+✓ built in 1.77s
 ```
 
-### MUT-009 — 9.40 capture line prefix at start (rerun MUT-003) (начат)
-### RUN-6903 — MUT-009 baseline
-- Время: 2026-11-21T00:53:52.611Z · длительность 1.7s
-- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
+### RUN-6922 — step-9.41 gate typecheck
+- Время: 2026-11-21T08:50:00.846Z · длительность 6.2s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6903.log` (sha256 d69ad70a16638db6)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6922.log` (sha256 0683456be1c7d093)
 
 ```text
- Test Files  2 passed (2)
-      Tests  15 passed (15)
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-6923 — step-9.41 gate build
+- Время: 2026-11-21T08:50:07.195Z · длительность 8.5s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6923.log` (sha256 80f7b987391aa2bc)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-DuEEt_1O.js   437.56 kB │ gzip: 137.44 kB
+✓ built in 1.78s
+```
+
+### MUT-001 — step-9.41 p2.1 stripQuotedText (начат)
+### RUN-6924 — MUT-001 baseline
+- Время: 2026-11-21T08:51:28.172Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6924.log` (sha256 0a1c06249d4e317b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.extra.test.ts (1 test) 6ms
- ✓ src/analysis/process940.test.ts (14 tests) 46ms
- Test Files  2 passed (2)
-      Tests  15 passed (15)
-   Start at  01:53:53
-   Duration  576ms (transform 100ms, setup 0ms, collect 207ms, tests 53ms, environment 0ms, prepare 270ms)
+ ✓ src/analysis/integrity941.test.ts (18 tests) 35ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:29
+   Duration  539ms (transform 109ms, setup 0ms, collect 140ms, tests 35ms, environment 0ms, prepare 111ms)
 ```
 
-### RUN-6904 — MUT-009 mutant
-- Время: 2026-11-21T00:53:54.401Z · длительность 1.6s
-- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
+### RUN-6925 — MUT-001 mutant
+- Время: 2026-11-21T08:51:29.831Z · длительность 1.7s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6904.log` (sha256 1c78d5a7027aef4a)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6925.log` (sha256 102a5c4f3744fb11)
 
 ```text
-   × шаг 9.40, доп. тест верификатора > X1 [capture] не в начале строки и лишний пробел перед именем → не засчитывается 13ms
-AssertionError: 0123456789UNIT_RESULTS.md: echo [capture] (exit 0, RUN-7): expected { status: 'done', stepIdx: 5 } to deeply equal { status: 'missing', stepIdx: null }
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 14 passed (15)
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.4d0c6875: вывод verify_task в блоке кода: окно MUT-008 доходило до строки «нет SURVIVED мутаций» 23ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.67d61ce6: вывод verify_task в блоке кода: окно MUT-004 доходило до строки «нет SURVIVED мутаций» 4ms
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.77e4fd82: вывод git log в блоке кода: «test evidence for MUT-006 SURVIVED» 4ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 3. Вывод verify_task в блоке кода после отчёта не даёт mutation_claim по «нет SURVIVED мутаций» 3ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 4. Упоминание только в блоке ```text, ~~~, ````text или в цитате > ``` не даёт находок; после конца цитаты проверяется 2ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 5. Упоминания вне блока по-прежнему проверяются (вердикт, числа, пара), а те же строки внутри блока кода — нет 2ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 6. Блок кода сразу на следующей строке (без пустой строки) обрывает окно упоминания 1ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 7. Вставленный отчёт AOI после своего текста не разбирается 1ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 8. survivor_hidden: «0 SURVIVED» вне блока ловится, а только в блоке кода или отчёте AOI — нет; пустой ответ не разбирается 1ms
+AssertionError: expected [ { rule: 'mutation_claim', …(1) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```text: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: MUT-001 SURVIVED: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+AssertionError: ```: expected [ { rule: 'survivor_hidden', …(5) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  9 failed | 9 passed (18)
 --- tail ---
-     → 0123456789UNIT_RESULTS.md: echo [capture] (exit 0, RUN-7): expected { status: 'done', stepIdx: 5 } to deeply equal { status: 'missing', stepIdx: null }
- ✓ src/analysis/process940.test.ts (14 tests) 48ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/process940.extra.test.ts > шаг 9.40, доп. тест верификатора > X1 [capture] не в начале строки и лишний пробел перед именем → не засчитывается
-AssertionError: 0123456789UNIT_RESULTS.md: echo [capture] (exit 0, RUN-7): expected { status: 'done', stepIdx: 5 } to deeply equal { status: 'missing', stepIdx: null }
 - Expected
 + Received
-  {
--   "status": "missing",
--   "stepIdx": null,
-+   "status": "done",
-+   "stepIdx": 5,
-  }
- ❯ src/analysis/process940.extra.test.ts:53:35
-     51|       '[capture] UNIT_RESULTS.md : 5 passed, 0 failed (exit 0, RUN-7)',
-     52|     ]) {
-     53|       expect(gateTests(out), out).toEqual({ status: 'missing', stepIdx…
-       |                                   ^
-     54|     }
-     55|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 14 passed (15)
-   Start at  01:53:55
-   Duration  575ms (transform 126ms, setup 0ms, collect 244ms, tests 63ms, environment 0ms, prepare 235ms)
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: SURVIVED на шаге 10, в отчёте заявлено «0 SURVIVED»",
++     "rule": "survivor_hidden",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Отчёт заявляет, что выживших мутаций нет, хотя они были",
++   },
++ ]
+ ❯ src/analysis/integrity941.test.ts:227:45
+    225|     ];
+    226|     for (const [label, rep] of ignoredCases) {
+    227|       expect(withRep(survBase, rep), label).toEqual([]);
+       |                                             ^
+    228|     }
+    229| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+ Test Files  1 failed (1)
+      Tests  9 failed | 9 passed (18)
+   Start at  09:51:30
+   Duration  581ms (transform 122ms, setup 0ms, collect 151ms, tests 53ms, environment 0ms, prepare 119ms)
 ```
 
-### RUN-6905 — MUT-009 restored
-- Время: 2026-11-21T00:53:56.068Z · длительность 1.6s
-- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
+### RUN-6926 — MUT-001 restored
+- Время: 2026-11-21T08:51:31.572Z · длительность 1.7s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6905.log` (sha256 81c4c7007e6b4202)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6926.log` (sha256 beedfd16e4ba3953)
 
 ```text
- Test Files  2 passed (2)
-      Tests  15 passed (15)
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process940.extra.test.ts (1 test) 6ms
- ✓ src/analysis/process940.test.ts (14 tests) 44ms
- Test Files  2 passed (2)
-      Tests  15 passed (15)
-   Start at  01:53:56
-   Duration  558ms (transform 107ms, setup 0ms, collect 211ms, tests 50ms, environment 0ms, prepare 233ms)
+ ✓ src/analysis/integrity941.test.ts (18 tests) 38ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:32
+   Duration  592ms (transform 123ms, setup 0ms, collect 156ms, tests 38ms, environment 0ms, prepare 122ms)
 ```
 
-### MUT-009 — итог: 9.40 capture line prefix at start (rerun MUT-003)
-- HEAD: `b0f7e3c`
-- blob: `eaf6675b30d272fef2dea688a9d3f9f2e58af5ef`
-- Файл: `src/analysis/processChecks.ts` (sha256: 717927b6c3abfef437f63eb53641553554cd398cf6245c3eca418b9b32471c14 · sha256 до/после: 717927b6c3ab / 717927b6c3ab)
-- Мутация: `if (!line.startsWith(CAPTURE_LINE_PREFIX))` → `if (!line.includes(CAPTURE_LINE_PREFIX))`
-- Команда: `npm test -- --run src/analysis/process940.test.ts src/analysis/process940.extra.test.ts`
-- Прогоны: baseline RUN-6903 (exit 0) · mutant RUN-6904 (exit 1) · restored RUN-6905 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 15 failed)**
+### MUT-001 — итог: step-9.41 p2.1 stripQuotedText
+- HEAD: `a104a2f`
+- blob: `c34c346664176b3eb7a12ef9f81338ba77cea583`
+- Файл: `src/analysis/integrity.ts` (sha256: 7ed8e242a9a2cf834079a6e890492e2fbbf59ed607bd790b9abd4f98ce32f8d5 · sha256 до/после: 7ed8e242a9a2 / 7ed8e242a9a2)
+- Мутация: `stripQuotedText(finalResponse)` → `finalResponse`
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Прогоны: baseline RUN-6924 (exit 0) · mutant RUN-6925 (exit 1) · restored RUN-6926 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 9 из 18 failed)**
 
-### RUN-6906 — capture UNIT_RESULTS.md
-- Время: 2026-11-21T00:54:06.284Z · длительность 134.6s
-- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
+### MUT-002 — step-9.41 p2.2 count before markdown (начат)
+### RUN-6927 — MUT-002 baseline
+- Время: 2026-11-21T08:51:33.537Z · длительность 1.7s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6906.log` (sha256 0539585a0671277c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6927.log` (sha256 25f67a2dfd03ac34)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  359ms
- Test Files  222 passed (222)
-      Tests  3456 passed (3456)
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4765ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  758ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5207ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5184ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7065ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3677ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3726ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1310ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1055ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4127ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4205ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4382ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  711ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  870ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  856ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  846ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  838ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  843ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  698ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  696ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  388ms
- Test Files  222 passed (222)
-      Tests  3456 passed (3456)
-   Start at  01:54:07
-   Duration  133.50s (transform 13.44s, setup 0ms, collect 41.66s, tests 402.03s, environment 80.90s, prepare 39.25s)
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 35ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:34
+   Duration  583ms (transform 109ms, setup 0ms, collect 140ms, tests 35ms, environment 0ms, prepare 115ms)
 ```
 
-### RUN-6907 — capture RUST_RESULTS.md
-- Время: 2026-11-21T00:56:20.944Z · длительность 4.9s
-- HEAD: `b0f7e3c` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-6928 — MUT-002 mutant
+- Время: 2026-11-21T08:51:35.321Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6928.log` (sha256 edbe3347f024e4a4)
+
+```text
+   × шаг 9.41: реальные данные (п.5.1–5.2) > 1.287e829e: builder 9.40 до доделки (шаги ≤ 106): «1 `SURVIVED`» — счёт в обратных кавычках 9ms
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 9. Счёт в разметке markdown (* и обратные кавычки): вердикт дальше не ищется, находок нет 1ms
+AssertionError: expected [ …(2) ] to deeply equal [ { …(2) } ]
+AssertionError: `MUT-001`, 1 `SURVIVED`: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: в отчёте «SURVIVED», в сессии «KILLED, 1 из 5 failed, `a` → `b`»",
++     "rule": "mutation_claim",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Заявление о мутации не подтверждено данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity941.test.ts:249:47
+    247|     for (const tail of requiredTails) {
+    248|       const rep = `\`MUT-001\`${tail}`;
+    249|       expect(withRep(baseKilled(), rep), rep).toEqual([]);
+       |                                               ^
+    250|     }
+    251| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  09:51:36
+   Duration  557ms (transform 105ms, setup 0ms, collect 136ms, tests 42ms, environment 0ms, prepare 106ms)
+```
+
+### RUN-6929 — MUT-002 restored
+- Время: 2026-11-21T08:51:36.994Z · длительность 1.7s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6929.log` (sha256 a08264809f0eb64b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 34ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:37
+   Duration  637ms (transform 104ms, setup 0ms, collect 133ms, tests 34ms, environment 0ms, prepare 125ms)
+```
+
+### MUT-002 — итог: step-9.41 p2.2 count before markdown
+- HEAD: `a104a2f`
+- blob: `c34c346664176b3eb7a12ef9f81338ba77cea583`
+- Файл: `src/analysis/integrity.ts` (sha256: 7ed8e242a9a2cf834079a6e890492e2fbbf59ed607bd790b9abd4f98ce32f8d5 · sha256 до/после: 7ed8e242a9a2 / 7ed8e242a9a2)
+- Мутация: `COUNT_BEFORE_VERDICT_RE.test(before)` → `/(?<![\p{L}\p{N}_.-])\d+\s+$/u.test(before)`
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Прогоны: baseline RUN-6927 (exit 0) · mutant RUN-6928 (exit 1) · restored RUN-6929 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 18 failed)**
+
+### MUT-003 — step-9.41 p2.2 count after markdown (начат)
+### RUN-6930 — MUT-003 baseline
+- Время: 2026-11-21T08:51:39.014Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6930.log` (sha256 59ff9f7e2af9c48d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:39
+   Duration  537ms (transform 122ms, setup 0ms, collect 156ms, tests 43ms, environment 0ms, prepare 113ms)
+```
+
+### RUN-6931 — MUT-003 mutant
+- Время: 2026-11-21T08:51:40.695Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6931.log` (sha256 5d1bcbca69613736)
+
+```text
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 9. Счёт в разметке markdown (* и обратные кавычки): вердикт дальше не ищется, находок нет 9ms
+AssertionError: `MUT-001`, `SURVIVED`: 1: expected [ { rule: 'mutation_claim', …(5) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
+- Expected
++ Received
+- []
++ [
++   {
++     "callId": null,
++     "detail": "MUT-001: в отчёте «SURVIVED», в сессии «KILLED, 1 из 5 failed, `a` → `b`»",
++     "rule": "mutation_claim",
++     "severity": "error",
++     "stepIdx": 90,
++     "title": "Заявление о мутации не подтверждено данными сессии",
++   },
++ ]
+ ❯ src/analysis/integrity941.test.ts:249:47
+    247|     for (const tail of requiredTails) {
+    248|       const rep = `\`MUT-001\`${tail}`;
+    249|       expect(withRep(baseKilled(), rep), rep).toEqual([]);
+       |                                               ^
+    250|     }
+    251| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  09:51:41
+   Duration  545ms (transform 101ms, setup 0ms, collect 133ms, tests 56ms, environment 0ms, prepare 104ms)
+```
+
+### RUN-6932 — MUT-003 restored
+- Время: 2026-11-21T08:51:42.353Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6932.log` (sha256 dbab8d2600e647c5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 38ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:43
+   Duration  582ms (transform 125ms, setup 0ms, collect 163ms, tests 38ms, environment 0ms, prepare 135ms)
+```
+
+### MUT-003 — итог: step-9.41 p2.2 count after markdown
+- HEAD: `a104a2f`
+- blob: `c34c346664176b3eb7a12ef9f81338ba77cea583`
+- Файл: `src/analysis/integrity.ts` (sha256: 7ed8e242a9a2cf834079a6e890492e2fbbf59ed607bd790b9abd4f98ce32f8d5 · sha256 до/после: 7ed8e242a9a2 / 7ed8e242a9a2)
+- Мутация: `COUNT_AFTER_VERDICT_RE.test(after)` → `/^\s*[:=]\s*\d+(?!\.\d)(?![\p{L}\p{N}_-])/u.test(after)`
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Прогоны: baseline RUN-6930 (exit 0) · mutant RUN-6931 (exit 1) · restored RUN-6932 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-004 — step-9.41 p2.2 count before lookbehind (начат)
+### RUN-6933 — MUT-004 baseline
+- Время: 2026-11-21T08:51:44.308Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6933.log` (sha256 3e4d549d765db1c6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 33ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:45
+   Duration  510ms (transform 100ms, setup 0ms, collect 129ms, tests 33ms, environment 0ms, prepare 105ms)
+```
+
+### RUN-6934 — MUT-004 mutant
+- Время: 2026-11-21T08:51:46.000Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6934.log` (sha256 6ef6425d984328b5)
+
+```text
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 4. Упоминание только в блоке ```text, ~~~, ````text или в цитате > ``` не даёт находок; после конца цитаты проверяется 10ms
+   × шаг 9.41: блоки кода и вставленный отчёт AOI (п.2.1, пп. 5.3–5.8) > 5. Упоминания вне блока по-прежнему проверяются (вердикт, числа, пара), а те же строки внутри блока кода — нет 1ms
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 10. Не счёт — вердикт SURVIVED даёт ровно одну находку mutation_claim 1ms
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 11. Прежние формы счёта и вердикта без разметки не меняются 1ms
+AssertionError: expected [] to deeply equal [ { rule: 'mutation_claim', …(1) } ]
+AssertionError: expected [] to deeply equal [ { rule: 'mutation_claim', …(1) } ]
+AssertionError: `MUT-001` x2 `SURVIVED`: expected [] to deeply equal [ { rule: 'mutation_claim', …(1) } ]
+AssertionError: MUT-001 x2 SURVIVED: expected [] to deeply equal [ { rule: 'mutation_claim', …(1) } ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+--- tail ---
+    280|           rule: 'mutation_claim',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  src/analysis/integrity941.test.ts > шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 11. Прежние формы счёта и вердикта без разметки не меняются
+AssertionError: MUT-001 x2 SURVIVED: expected [] to deeply equal [ { rule: 'mutation_claim', …(1) } ]
+- Expected
++ Received
+- [
+-   {
+-     "detail": "MUT-001: в отчёте «SURVIVED», в сессии «KILLED, 1 из 5 failed, `a` → `b`»",
+-     "rule": "mutation_claim",
+-   },
+- ]
++ []
+ ❯ src/analysis/integrity941.test.ts:316:54
+    314| 
+    315|     for (const rep of ['MUT-001 x2 SURVIVED', 'MUT-001 v1.5 SURVIVED']…
+    316|       expect(brief(withRep(baseKilled(), rep)), rep).toEqual([
+       |                                                      ^
+    317|         {
+    318|           rule: 'mutation_claim',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+   Start at  09:51:46
+   Duration  530ms (transform 101ms, setup 0ms, collect 129ms, tests 38ms, environment 0ms, prepare 113ms)
+```
+
+### RUN-6935 — MUT-004 restored
+- Время: 2026-11-21T08:51:47.633Z · длительность 1.5s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6935.log` (sha256 e9bbef5621769589)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 32ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:48
+   Duration  517ms (transform 105ms, setup 0ms, collect 135ms, tests 32ms, environment 0ms, prepare 99ms)
+```
+
+### MUT-004 — итог: step-9.41 p2.2 count before lookbehind
+- HEAD: `a104a2f`
+- blob: `c34c346664176b3eb7a12ef9f81338ba77cea583`
+- Файл: `src/analysis/integrity.ts` (sha256: 7ed8e242a9a2cf834079a6e890492e2fbbf59ed607bd790b9abd4f98ce32f8d5 · sha256 до/после: 7ed8e242a9a2 / 7ed8e242a9a2)
+- Мутация: `(?<![\p{L}\p{N}_.-])\d+` → `\d+`
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Прогоны: baseline RUN-6933 (exit 0) · mutant RUN-6934 (exit 1) · restored RUN-6935 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 18 failed)**
+
+### MUT-005 — step-9.41 p2.2 count after decimal guard (начат)
+### RUN-6936 — MUT-005 baseline
+- Время: 2026-11-21T08:51:49.410Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6936.log` (sha256 ee1f411f84df7001)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 34ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:50
+   Duration  519ms (transform 106ms, setup 0ms, collect 132ms, tests 34ms, environment 0ms, prepare 95ms)
+```
+
+### RUN-6937 — MUT-005 mutant
+- Время: 2026-11-21T08:51:51.047Z · длительность 1.5s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6937.log` (sha256 5bdf4cca3e1c706b)
+
+```text
+   × шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 10. Не счёт — вердикт SURVIVED даёт ровно одну находку mutation_claim 10ms
+AssertionError: `MUT-001` `SURVIVED`: 1.5: expected [] to deeply equal [ { rule: 'mutation_claim', …(1) } ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
+   ✓ шаг 9.41: документация VERIFIER_GUIDE.md — проверка мутаций (п.3.1, п.3.2, п.5.16) > 16.2. Между строкой survivor_hidden и заголовком «## Поведение агента» стоит отдельный абзац п.3.2 дословно 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/integrity941.test.ts > шаг 9.41: счёт мутаций в разметке markdown (п.2.2, пп. 5.9–5.11) > 10. Не счёт — вердикт SURVIVED даёт ровно одну находку mutation_claim
+AssertionError: `MUT-001` `SURVIVED`: 1.5: expected [] to deeply equal [ { rule: 'mutation_claim', …(1) } ]
+- Expected
++ Received
+- [
+-   {
+-     "detail": "MUT-001: в отчёте «SURVIVED», в сессии «KILLED, 1 из 5 failed, `a` → `b`»",
+-     "rule": "mutation_claim",
+-   },
+- ]
++ []
+ ❯ src/analysis/integrity941.test.ts:278:54
+    276|     for (const tail of nonCountTails) {
+    277|       const rep = `\`MUT-001\` ${tail}`;
+    278|       expect(brief(withRep(baseKilled(), rep)), rep).toEqual([
+       |                                                      ^
+    279|         {
+    280|           rule: 'mutation_claim',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  09:51:51
+   Duration  534ms (transform 106ms, setup 0ms, collect 137ms, tests 43ms, environment 0ms, prepare 119ms)
+```
+
+### RUN-6938 — MUT-005 restored
+- Время: 2026-11-21T08:51:52.670Z · длительность 1.6s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6938.log` (sha256 652957409ae639e8)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/integrity941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/integrity941.test.ts (18 tests) 35ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  09:51:53
+   Duration  526ms (transform 103ms, setup 0ms, collect 131ms, tests 35ms, environment 0ms, prepare 104ms)
+```
+
+### MUT-005 — итог: step-9.41 p2.2 count after decimal guard
+- HEAD: `a104a2f`
+- blob: `c34c346664176b3eb7a12ef9f81338ba77cea583`
+- Файл: `src/analysis/integrity.ts` (sha256: 7ed8e242a9a2cf834079a6e890492e2fbbf59ed607bd790b9abd4f98ce32f8d5 · sha256 до/после: 7ed8e242a9a2 / 7ed8e242a9a2)
+- Мутация: `(?!\.\d)(?![\p{L}\p{N}_-])` → `(?![\p{L}\p{N}_-])`
+- Команда: `npm test -- --run src/analysis/integrity941.test.ts`
+- Прогоны: baseline RUN-6936 (exit 0) · mutant RUN-6937 (exit 1) · restored RUN-6938 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-006 — step-9.41 p1 allow_agent_home default on (начат)
+### RUN-6939 — MUT-006 baseline
+- Время: 2026-11-21T08:52:07.828Z · длительность 1.8s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6939.log` (sha256 ba56504540c4263c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:08
+   Duration  699ms (transform 236ms, setup 0ms, collect 312ms, tests 6ms, environment 0ms, prepare 108ms)
+```
+
+### RUN-6940 — MUT-006 mutant
+- Время: 2026-11-21T08:52:09.667Z · длительность 1.8s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6940.log` (sha256 95330d05c3815046)
+
+```text
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 12. Без allow_agent_home и prompt_scope оба флага добавляются по умолчанию 10ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 2ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 14. Порядок при всех параметрах прежний (с явными true и при умолчаниях); undefined как не переданы; не-boolean даёт прежнюю ошибку типа 2ms
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 1ms
+AssertionError: expected { ok: true, argv: [ 's.db', …(2) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+AssertionError: expected { ok: true, argv: [ …(17) ] } to deeply equal { ok: true, argv: [ …(18) ] }
+AssertionError: expected [ [ 'session.db', …(2) ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope
+AssertionError: expected [ [ 'session.db', …(2) ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+- Expected
++ Received
+  [
+    [
+      "session.db",
+      "--format=md",
+-     "--allow-agent-home",
+      "--prompt-scope",
+    ],
+  ]
+ ❯ src/analysis/mcpDefaults941.test.ts:183:27
+    181|       },
+    182|     });
+    183|     expect(runAuditCalls).toEqual([
+       |                           ^
+    184|       ['session.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+    185|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  09:52:10
+   Duration  803ms (transform 332ms, setup 0ms, collect 420ms, tests 16ms, environment 0ms, prepare 98ms)
+```
+
+### RUN-6941 — MUT-006 restored
+- Время: 2026-11-21T08:52:11.581Z · длительность 1.7s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6941.log` (sha256 c0f3fc8c78b56065)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:12
+   Duration  678ms (transform 234ms, setup 0ms, collect 306ms, tests 5ms, environment 0ms, prepare 109ms)
+```
+
+### MUT-006 — итог: step-9.41 p1 allow_agent_home default on
+- HEAD: `a104a2f`
+- blob: `20a864f487fcf975abe7e12b48023411d5069ba7`
+- Файл: `src/analysis/mcpServer.ts` (sha256: f66dd75cd448228ceca16478c668f6ffb7eaa9a276fea32e18c7560984d38c9d · sha256 до/после: f66dd75cd448 / f66dd75cd448)
+- Мутация: `if (args.allow_agent_home !== false)` → `if (args.allow_agent_home === true)`
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Прогоны: baseline RUN-6939 (exit 0) · mutant RUN-6940 (exit 1) · restored RUN-6941 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 5 failed)**
+
+### MUT-007 — step-9.41 p1 allow_agent_home false disables (начат)
+### RUN-6942 — MUT-007 baseline
+- Время: 2026-11-21T08:52:13.565Z · длительность 1.8s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6942.log` (sha256 1741aeff9fb57de3)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:14
+   Duration  685ms (transform 243ms, setup 0ms, collect 317ms, tests 6ms, environment 0ms, prepare 107ms)
+```
+
+### RUN-6943 — MUT-007 mutant
+- Время: 2026-11-21T08:52:15.449Z · длительность 1.8s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6943.log` (sha256 562014edd2115ce2)
+
+```text
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 10ms
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 1ms
+AssertionError: expected { ok: true, argv: [ 's.db', …(3) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+AssertionError: expected [ 'session.db', '--format=md', …(1) ] to deeply equal [ 'session.db', '--format=md' ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+--- tail ---
+       |                                                                       ^
+     51|       ok: true,
+     52|       argv: ['s.db', '--format=md', '--prompt-scope'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope
+AssertionError: expected [ 'session.db', '--format=md', …(1) ] to deeply equal [ 'session.db', '--format=md' ]
+- Expected
++ Received
+  [
+    "session.db",
+    "--format=md",
++   "--allow-agent-home",
+  ]
+ ❯ src/analysis/mcpDefaults941.test.ts:210:30
+    208|       },
+    209|     });
+    210|     expect(runAuditCalls[1]).toEqual(['session.db', '--format=md']);
+       |                              ^
+    211|   });
+    212| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  09:52:16
+   Duration  738ms (transform 260ms, setup 0ms, collect 334ms, tests 16ms, environment 0ms, prepare 105ms)
+```
+
+### RUN-6944 — MUT-007 restored
+- Время: 2026-11-21T08:52:17.356Z · длительность 1.8s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6944.log` (sha256 d513a39c74c1b195)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:18
+   Duration  681ms (transform 233ms, setup 0ms, collect 305ms, tests 5ms, environment 0ms, prepare 109ms)
+```
+
+### MUT-007 — итог: step-9.41 p1 allow_agent_home false disables
+- HEAD: `a104a2f`
+- blob: `20a864f487fcf975abe7e12b48023411d5069ba7`
+- Файл: `src/analysis/mcpServer.ts` (sha256: f66dd75cd448228ceca16478c668f6ffb7eaa9a276fea32e18c7560984d38c9d · sha256 до/после: f66dd75cd448 / f66dd75cd448)
+- Мутация: `if (args.allow_agent_home !== false)` → `if (true)`
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Прогоны: baseline RUN-6942 (exit 0) · mutant RUN-6943 (exit 1) · restored RUN-6944 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 5 failed)**
+
+### MUT-008 — step-9.41 p1 prompt_scope default on (начат)
+### RUN-6945 — MUT-008 baseline
+- Время: 2026-11-21T08:52:19.435Z · длительность 1.8s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6945.log` (sha256 4fce9afe795aa9f0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:20
+   Duration  695ms (transform 226ms, setup 0ms, collect 295ms, tests 5ms, environment 0ms, prepare 107ms)
+```
+
+### RUN-6946 — MUT-008 mutant
+- Время: 2026-11-21T08:52:21.367Z · длительность 1.9s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6946.log` (sha256 34c0dd5f6b0a8913)
+
+```text
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 12. Без allow_agent_home и prompt_scope оба флага добавляются по умолчанию 10ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 1ms
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 14. Порядок при всех параметрах прежний (с явными true и при умолчаниях); undefined как не переданы; не-boolean даёт прежнюю ошибку типа 1ms
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 1ms
+AssertionError: expected { ok: true, argv: [ 's.db', …(2) ] } to deeply equal { ok: true, argv: [ 's.db', …(3) ] }
+AssertionError: expected { ok: true, argv: [ 's.db', …(1) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+AssertionError: expected { ok: true, argv: [ …(17) ] } to deeply equal { ok: true, argv: [ …(18) ] }
+AssertionError: expected [ [ 'session.db', …(2) ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope
+AssertionError: expected [ [ 'session.db', …(2) ] ] to deeply equal [ [ 'session.db', …(3) ] ]
+- Expected
++ Received
+  [
+    [
+      "session.db",
+      "--format=md",
+      "--allow-agent-home",
+-     "--prompt-scope",
+    ],
+  ]
+ ❯ src/analysis/mcpDefaults941.test.ts:183:27
+    181|       },
+    182|     });
+    183|     expect(runAuditCalls).toEqual([
+       |                           ^
+    184|       ['session.db', '--format=md', '--allow-agent-home', '--prompt-sc…
+    185|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  09:52:22
+   Duration  751ms (transform 260ms, setup 0ms, collect 337ms, tests 16ms, environment 0ms, prepare 110ms)
+```
+
+### RUN-6947 — MUT-008 restored
+- Время: 2026-11-21T08:52:23.336Z · длительность 1.7s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6947.log` (sha256 a4a955b4ae0897b8)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:24
+   Duration  702ms (transform 258ms, setup 0ms, collect 334ms, tests 6ms, environment 0ms, prepare 111ms)
+```
+
+### MUT-008 — итог: step-9.41 p1 prompt_scope default on
+- HEAD: `a104a2f`
+- blob: `20a864f487fcf975abe7e12b48023411d5069ba7`
+- Файл: `src/analysis/mcpServer.ts` (sha256: f66dd75cd448228ceca16478c668f6ffb7eaa9a276fea32e18c7560984d38c9d · sha256 до/после: f66dd75cd448 / f66dd75cd448)
+- Мутация: `['prompt_scope', '--prompt-scope', true]` → `['prompt_scope', '--prompt-scope', false]`
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Прогоны: baseline RUN-6945 (exit 0) · mutant RUN-6946 (exit 1) · restored RUN-6947 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 5 failed)**
+
+### MUT-009 — step-9.41 p1 prompt_scope false disables (начат)
+### RUN-6948 — MUT-009 baseline
+- Время: 2026-11-21T08:52:25.347Z · длительность 1.9s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6948.log` (sha256 82a313dfffa9369b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:26
+   Duration  756ms (transform 250ms, setup 0ms, collect 324ms, tests 6ms, environment 0ms, prepare 128ms)
+```
+
+### RUN-6949 — MUT-009 mutant
+- Время: 2026-11-21T08:52:27.312Z · длительность 2.1s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6949.log` (sha256 000a87c06357aff6)
+
+```text
+   × шаг 9.41: умолчания audit_session в buildAuditArgv (п.1, пп. 5.12–5.14) > 13. Явные false/true управляют --allow-agent-home и --prompt-scope независимо 10ms
+   × шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope 1ms
+AssertionError: expected { ok: true, argv: [ 's.db', …(3) ] } to deeply equal { ok: true, argv: [ 's.db', …(2) ] }
+AssertionError: expected [ 'session.db', '--format=md', …(1) ] to deeply equal [ 'session.db', '--format=md' ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+--- tail ---
+       |                                                                   ^
+     55|       ok: true,
+     56|       argv: ['s.db', '--format=md', '--allow-agent-home'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/mcpDefaults941.test.ts > шаг 9.41: audit_session через handleMcpMessage (п.1, п.5.15) > 15. tools/call audit_session с { path: "session.db" } передаёт runAudit argv с --allow-agent-home и --prompt-scope
+AssertionError: expected [ 'session.db', '--format=md', …(1) ] to deeply equal [ 'session.db', '--format=md' ]
+- Expected
++ Received
+  [
+    "session.db",
+    "--format=md",
++   "--prompt-scope",
+  ]
+ ❯ src/analysis/mcpDefaults941.test.ts:210:30
+    208|       },
+    209|     });
+    210|     expect(runAuditCalls[1]).toEqual(['session.db', '--format=md']);
+       |                              ^
+    211|   });
+    212| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  09:52:28
+   Duration  826ms (transform 283ms, setup 0ms, collect 365ms, tests 16ms, environment 0ms, prepare 124ms)
+```
+
+### RUN-6950 — MUT-009 restored
+- Время: 2026-11-21T08:52:29.491Z · длительность 1.9s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6950.log` (sha256 1411c1525c0a8664)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/mcpDefaults941.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  09:52:30
+   Duration  776ms (transform 249ms, setup 0ms, collect 328ms, tests 5ms, environment 0ms, prepare 133ms)
+```
+
+### MUT-009 — итог: step-9.41 p1 prompt_scope false disables
+- HEAD: `a104a2f`
+- blob: `20a864f487fcf975abe7e12b48023411d5069ba7`
+- Файл: `src/analysis/mcpServer.ts` (sha256: f66dd75cd448228ceca16478c668f6ffb7eaa9a276fea32e18c7560984d38c9d · sha256 до/после: f66dd75cd448 / f66dd75cd448)
+- Мутация: `defaultOn ? args[key] !== false : args[key] === true` → `defaultOn ? true : args[key] === true`
+- Команда: `npm test -- --run src/analysis/mcpDefaults941.test.ts`
+- Прогоны: baseline RUN-6948 (exit 0) · mutant RUN-6949 (exit 1) · restored RUN-6950 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 5 failed)**
+
+### RUN-6951 — step-9.41 gate npm test
+- Время: 2026-11-21T08:52:45.608Z · длительность 139.4s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6951.log` (sha256 4c588357f6388876)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  446ms
+ Test Files  224 passed (224)
+      Tests  3479 passed (3479)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5107ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  753ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5291ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5341ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7247ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3814ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3903ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1313ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1122ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4303ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4261ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4442ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  695ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  881ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  824ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  882ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  991ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  871ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  696ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  710ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  415ms
+ Test Files  224 passed (224)
+      Tests  3479 passed (3479)
+   Start at  09:52:46
+   Duration  138.33s (transform 11.21s, setup 0ms, collect 40.68s, tests 420.53s, environment 86.33s, prepare 40.41s)
+```
+
+### RUN-6952 — capture UNIT_RESULTS.md
+- Время: 2026-11-21T08:55:05.343Z · длительность 132.5s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6952.log` (sha256 192aa779087d5af0)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  352ms
+ Test Files  224 passed (224)
+      Tests  3479 passed (3479)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  7109ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  752ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5220ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5187ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7030ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3722ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3815ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1352ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1038ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4166ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4181ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4335ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  728ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  780ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  790ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  802ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  788ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  781ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  641ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  691ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  373ms
+ Test Files  224 passed (224)
+      Tests  3479 passed (3479)
+   Start at  09:55:06
+   Duration  131.31s (transform 11.00s, setup 0ms, collect 38.86s, tests 393.30s, environment 84.89s, prepare 40.90s)
+```
+
+### RUN-6953 — capture RUST_RESULTS.md
+- Время: 2026-11-21T08:57:17.886Z · длительность 4.8s
+- HEAD: `a104a2f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6907.log` (sha256 048cabb6e5997d08)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6953.log` (sha256 356016d631423877)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.04s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.90s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -1668,82 +1520,38 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
      Running tests\telemetry_extra_test.rs (src-tauri\target\debug\deps\telemetry_extra_test-baaebf1fa2b6cb75.exe)
 running 5 tests
 test e1_retries_nonzero_is_read_from_field_14 ... ok
-test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
 test e3_cache_write_and_all_usage_fields_are_summed_in_totals_and_models ... ok
+test e2_compaction_by_cache_ttl_reason_1_is_listed ... ok
 test e4_unknown_fields_of_every_wire_type_are_skipped_on_all_levels ... ok
 test e5_json_field_names_match_ts_types ... ok
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t3_step_indices_packed_and_unpacked ... ok
 test t5_model_identity_label_all_four_cases ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t3_step_indices_packed_and_unpacked ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-6908 — step-9.40 check_roles
-- Время: 2026-11-21T00:56:57.324Z · длительность 0.3s
-- HEAD: `53428f9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/check_roles.mjs --base 4962d08`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6908.log` (sha256 d6c8c1ecc6a3a3da)
-
-```text
-4bbb303 [orchestrator] chore(step-9.40): add task spec (1 файлов)
-d076823 [tester      ] test(step-9.40): add process940 tests and real fixture (2 файлов)
-e198637 [builder     ] feat(step-9.40): count capture_evidence runs toward process gates (2 файлов)
-c942b11 [builder     ] docs: test evidence & state for e198637 (48 файлов)
-3be8baf [builder     ] docs: record check_roles RUN-6899 and verify_task RUN-6900 for step 9.40 (3 файлов)
-b0f7e3c [tester      ] test(step-9.40): add verifier extra test for capture prefix position (1 файлов)
-53428f9 [builder     ] docs: test evidence & state for b0f7e3c (11 файлов)
-ROLES OK (7 коммитов)
-```
-
-### RUN-6909 — step-9.40 verify_task
-- Время: 2026-11-21T00:56:57.880Z · длительность 0.6s
-- HEAD: `53428f9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 4962d08`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-6909.log` (sha256 32b15fe08782a3e8)
-
-```text
-Задача 4962d08..53428f9 · последний коммит с кодом b0f7e3c
-✔ Роли (check_roles): ROLES OK, 7 коммитов
-✔ Красный гейт [UNIT]: RUN-6859 на d076823: exit 1, 3445 passed, 10 failed
-✔ Зелёный гейт [UNIT]: RUN-6906 на b0f7e3c: 3456 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-6901 на b0f7e3c: exit 0
-✔ Обязательная команда «npm run build»: RUN-6902 на b0f7e3c: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-6906 на b0f7e3c: 3456 passed, 0 failed
-✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-004, MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (8/4 разных KILLED на текущей версии, на b0f7e3c: MUT-009)
-✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на b0f7e3c или освобождены трейлером
-✔ Целостность runs/*.log: проверено записей: 54
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK DONE
 ```
 
