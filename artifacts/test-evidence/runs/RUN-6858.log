@@ -1,0 +1,309 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process940.test.ts (14 tests | 10 failed) 45ms
+   × шаг 9.40: реальные данные (п.4.1–4.2) > 1. Для каждого случая пункт gate (status, stepIdx, detail) = after 14ms
+     → 3ae29b7e-52c6-4e4b-846f-4a4c1682c072 (gate_tests): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 122, …(1) }
+   × шаг 9.40: реальные данные (п.4.1–4.2) > 2. before ≠ after ровно у первых шести случаев, у всех шести before — MISSING 17ms
+     → expected [] to deeply equal [ { session: '3ae29b7e', …(1) }, …(5) ]
+   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лишних полей 1ms
+     → expected undefined to deeply equal [ …(2) ]
+   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file 1ms
+     → expected undefined to deeply equal [ Array(2) ]
+   ✓ шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 5. Поля suites нет в результате при отсутствии подходящих записей; прежние null остаются null 1ms
+   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_cargo_test, перекрёстно → MISSING 1ms
+     → U(0) → gate_tests: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 7. Допустимые форматы вывода [capture] и команды запуска capture_evidence (gate_tests DC(5)) 1ms
+     → многострочный вывод с другим упавшим набором: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 4ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 9. Без processRules, с processRules: null и с правилами без suites capture_evidence не засчитывается 1ms
+   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10. Команда записи suites должна подходить гейту (включая повторяющийся file A.md) 1ms
+     → A.md → gate_tests (вторая запись A.md): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10б. Остальные гейты (gate_build, gate_cargo_fmt, gate_cargo_clippy) также засчитываются через capture_evidence (п.1.2) 1ms
+     → BUILD.md → gate_build DC(5): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence) 1ms
+     → CAP шаг 3 и EV шаг 7 → DC(3): expected { status: 'done', stepIdx: 7, …(1) } to deeply equal { status: 'done', stepIdx: 3, …(1) }
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 12. Неприменимый гейт и пункт capture_evidence остаются как на 4962d08 1ms
+   × шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки 1ms
+     → expected false to be true // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: реальные данные (п.4.1–4.2) > 1. Для каждого случая пункт gate (status, stepIdx, detail) = after
+AssertionError: 3ae29b7e-52c6-4e4b-846f-4a4c1682c072 (gate_tests): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 122, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Запущено через capture_evidence, код выхода 0",
+-   "status": "done",
+-   "stepIdx": 122,
++   "detail": "Нет успешного запуска через scripts/evidence.mjs",
++   "status": "missing",
++   "stepIdx": null,
+  }
+
+ ❯ src/analysis/process940.test.ts:244:82
+    242|     for (const c of REAL_FIXTURE.cases) {
+    243|       const checks = checkProcess(fixtureInput(c, rules));
+    244|       expect(pickGateView(getCheck(checks, c.gate)), `${c.session} (${…
+       |                                                                                  ^
+    245|         c.after,
+    246|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: реальные данные (п.4.1–4.2) > 2. before ≠ after ровно у первых шести случаев, у всех шести before — MISSING
+AssertionError: expected [] to deeply equal [ { session: '3ae29b7e', …(1) }, …(5) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "gate": "gate_tests",
+-     "session": "3ae29b7e",
+-   },
+-   {
+-     "gate": "gate_tests",
+-     "session": "59203904",
+-   },
+-   {
+-     "gate": "gate_tests",
+-     "session": "67d61ce6",
+-   },
+-   {
+-     "gate": "gate_tests",
+-     "session": "74d48c8f",
+-   },
+-   {
+-     "gate": "gate_tests",
+-     "session": "cad1b2f7",
+-   },
+-   {
+-     "gate": "gate_cargo_test",
+-     "session": "f1bd296a",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/process940.test.ts:270:69
+    268|     }
+    269| 
+    270|     expect(changed.map(({ session, gate }) => ({ session, gate }))).to…
+       |                                                                     ^
+    271|       { session: '3ae29b7e', gate: 'gate_tests' },
+    272|       { session: '59203904', gate: 'gate_tests' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лишних полей
+AssertionError: expected undefined to deeply equal [ …(2) ]
+
+- Expected: 
+[
+  {
+    "command": "npm test",
+    "file": "UNIT_RESULTS.md",
+  },
+  {
+    "command": "cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast",
+    "file": "RUST_RESULTS.md",
+  },
+]
+
++ Received: 
+undefined
+
+ ❯ src/analysis/process940.test.ts:288:29
+    286|   it('3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лиш…
+    287|     const rules = requireFixtureRules();
+    288|     expect(suitesOf(rules)).toEqual([
+       |                             ^
+    289|       { file: 'UNIT_RESULTS.md', command: 'npm test' },
+    290|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file
+AssertionError: expected undefined to deeply equal [ Array(2) ]
+
+- Expected: 
+[
+  {
+    "command": "x",
+    "file": "A.md",
+  },
+  {
+    "command": "v",
+    "file": "A.md",
+  },
+]
+
++ Received: 
+undefined
+
+ ❯ src/analysis/process940.test.ts:304:31
+    302|     const parsed = parseProcessRules(raw);
+    303|     expect(parsed).not.toBeNull();
+    304|     expect(suitesOf(parsed!)).toEqual([
+       |                               ^
+    305|       { file: 'A.md', command: 'x' },
+    306|       { file: 'A.md', command: 'v' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_cargo_test, перекрёстно → MISSING
+AssertionError: U(0) → gate_tests: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Запущено через capture_evidence, код выхода 0",
+-   "status": "done",
+-   "stepIdx": 5,
++   "detail": "Нет успешного запуска через scripts/evidence.mjs",
++   "status": "missing",
++   "stepIdx": null,
+  }
+
+ ❯ src/analysis/process940.test.ts:366:92
+    364| describe('шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.1…
+    365|   it('6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_ca…
+    366|     expect(runGate('gate_tests', [mkCmd(CAP, { output: uLine(0) })]), …
+       |                                                                                            ^
+    367|       dc(5),
+    368|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 7. Допустимые форматы вывода [capture] и команды запуска capture_evidence (gate_tests DC(5))
+AssertionError: многострочный вывод с другим упавшим набором: expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Запущено через capture_evidence, код выхода 0",
+-   "status": "done",
+-   "stepIdx": 5,
++   "detail": "Нет успешного запуска через scripts/evidence.mjs",
++   "status": "missing",
++   "stepIdx": null,
+  }
+
+ ❯ src/analysis/process940.test.ts:423:9
+    421|         runGate('gate_tests', [mkCmd(CAP, { output: tc.output })]),
+    422|         tc.label,
+    423|       ).toEqual(dc(5));
+       |         ^
+    424|     }
+    425| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10. Команда записи suites должна подходить гейту (включая повторяющийся file A.md)
+AssertionError: A.md → gate_tests (вторая запись A.md): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Запущено через capture_evidence, код выхода 0",
+-   "status": "done",
+-   "stepIdx": 5,
++   "detail": "Нет успешного запуска через scripts/evidence.mjs",
++   "status": "missing",
++   "stepIdx": null,
+  }
+
+ ❯ src/analysis/process940.test.ts:572:7
+    570|       runGate('gate_tests', [mkCmd(CAP, { output: capOut('A.md') })], …
+    571|       'A.md → gate_tests (вторая запись A.md)',
+    572|     ).toEqual(dc(5));
+       |       ^
+    573| 
+    574|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10б. Остальные гейты (gate_build, gate_cargo_fmt, gate_cargo_clippy) также засчитываются через capture_evidence (п.1.2)
+AssertionError: BUILD.md → gate_build DC(5): expected { status: 'missing', …(2) } to deeply equal { status: 'done', stepIdx: 5, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Запущено через capture_evidence, код выхода 0",
+-   "status": "done",
+-   "stepIdx": 5,
++   "detail": "Нет успешного запуска через scripts/evidence.mjs",
++   "status": "missing",
++   "stepIdx": null,
+  }
+
+ ❯ src/analysis/process940.test.ts:626:7
+    624|       }),
+    625|       'BUILD.md → gate_build DC(5)',
+    626|     ).toEqual(dc(5));
+       |       ^
+    627| 
+    628|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence)
+AssertionError: CAP шаг 3 и EV шаг 7 → DC(3): expected { status: 'done', stepIdx: 7, …(1) } to deeply equal { status: 'done', stepIdx: 3, …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Запущено через capture_evidence, код выхода 0",
++   "detail": "Запущено через evidence, код выхода 0",
+    "status": "done",
+-   "stepIdx": 3,
++   "stepIdx": 7,
+  }
+
+ ❯ src/analysis/process940.test.ts:665:7
+    663|       ]),
+    664|       'CAP шаг 3 и EV шаг 7 → DC(3)',
+    665|     ).toEqual(dc(3));
+       |       ^
+    666| 
+    667|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/analysis/process940.test.ts:731:49
+    729| 
+    730|     expect(processLine).toBeDefined();
+    731|     expect(processLine!.endsWith(expectedTail)).toBe(true);
+       |                                                 ^
+    732|   });
+    733| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 4 passed (14)
+   Start at  01:08:56
+   Duration  497ms (transform 86ms, setup 0ms, collect 108ms, tests 45ms, environment 0ms, prepare 95ms)
+

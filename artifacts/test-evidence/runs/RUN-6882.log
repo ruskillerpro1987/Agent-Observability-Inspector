@@ -1,0 +1,57 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process940.test.ts (14 tests | 1 failed) 66ms
+   ✓ шаг 9.40: реальные данные (п.4.1–4.2) > 1. Для каждого случая пункт gate (status, stepIdx, detail) = after 16ms
+   ✓ шаг 9.40: реальные данные (п.4.1–4.2) > 2. before ≠ after ровно у первых шести случаев, у всех шести before — MISSING 7ms
+   ✓ шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лишних полей 1ms
+   ✓ шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file 1ms
+   ✓ шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 5. Поля suites нет в результате при отсутствии подходящих записей; прежние null остаются null 1ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_cargo_test, перекрёстно → MISSING 2ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 7. Допустимые форматы вывода [capture] и команды запуска capture_evidence (gate_tests DC(5)) 6ms
+   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 16ms
+     → восклицательный знак в конце: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 9. Без processRules, с processRules: null и с правилами без suites capture_evidence не засчитывается 1ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10. Команда записи suites должна подходить гейту (включая повторяющийся file A.md) 1ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10б. Остальные гейты (gate_build, gate_cargo_fmt, gate_cargo_clippy) также засчитываются через capture_evidence (п.1.2) 1ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence) 11ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 12. Неприменимый гейт и пункт capture_evidence остаются как на 4962d08 1ms
+   ✓ шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING)
+AssertionError: восклицательный знак в конце: expected { status: 'done', stepIdx: 5, …(1) } to deeply equal { status: 'missing', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет успешного запуска через scripts/evidence.mjs",
+-   "status": "missing",
+-   "stepIdx": null,
++   "detail": "Запущено через capture_evidence, код выхода 0",
++   "status": "done",
++   "stepIdx": 5,
+  }
+
+ ❯ src/analysis/process940.test.ts:519:9
+    517|         ]),
+    518|         tc.label,
+    519|       ).toEqual(MISSING);
+       |         ^
+    520|     }
+    521| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  01:28:27
+   Duration  586ms (transform 109ms, setup 0ms, collect 132ms, tests 66ms, environment 0ms, prepare 136ms)
+

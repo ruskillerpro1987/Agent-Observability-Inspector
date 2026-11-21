@@ -1,0 +1,71 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/process940.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process940.test.ts (14 tests | 2 failed) 57ms
+   ✓ шаг 9.40: реальные данные (п.4.1–4.2) > 1. Для каждого случая пункт gate (status, stepIdx, detail) = after 19ms
+   ✓ шаг 9.40: реальные данные (п.4.1–4.2) > 2. before ≠ after ровно у первых шести случаев, у всех шести before — MISSING 11ms
+   ✓ шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 3. FR: suites содержит UNIT_RESULTS.md и RUST_RESULTS.md без лишних полей 1ms
+   ✓ шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 4. Фильтрация записей suites, сохранение порядка, без лишних полей и без склейки одинаковых file 1ms
+   × шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 5. Поля suites нет в результате при отсутствии подходящих записей; прежние null остаются null 8ms
+     → нет поля suites: expected true to be false // Object.is equality
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 6. Базовое засчитывание по FR: UNIT → gate_tests, RUST → gate_cargo_test, перекрёстно → MISSING 2ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 7. Допустимые форматы вывода [capture] и команды запуска capture_evidence (gate_tests DC(5)) 3ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 8. Недопустимые строки вывода, коды выхода и команды не засчитываются (gate_tests MISSING) 5ms
+   × шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 9. Без processRules, с processRules: null и с правилами без suites capture_evidence не засчитывается 1ms
+     → expected true to be false // Object.is equality
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10. Команда записи suites должна подходить гейту (включая повторяющийся file A.md) 1ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 10б. Остальные гейты (gate_build, gate_cargo_fmt, gate_cargo_clippy) также засчитываются через capture_evidence (п.1.2) 1ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 11. Порядок команд и выбор пояснения (evidence vs capture_evidence) 2ms
+   ✓ шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 12. Неприменимый гейт и пункт capture_evidence остаются как на 4962d08 1ms
+   ✓ шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13) > 13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: parseProcessRules и поле suites (п.4.3–4.5) > 5. Поля suites нет в результате при отсутствии подходящих записей; прежние null остаются null
+AssertionError: нет поля suites: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/analysis/process940.test.ts:345:40
+    343|       const r = parseProcessRules(tc.json);
+    344|       expect(r, tc.label).not.toBeNull();
+    345|       expect('suites' in r!, tc.label).toBe(false);
+       |                                        ^
+    346|       expect(r!.gates, tc.label).toEqual(tc.expectedGates);
+    347|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/process940.test.ts > шаг 9.40: засчитывание гейтов по capture_evidence (п.4.6–4.12) > 9. Без processRules, с processRules: null и с правилами без suites capture_evidence не засчитывается
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/analysis/process940.test.ts:554:40
+    552|     );
+    553|     expect(rulesNoSuites).not.toBeNull();
+    554|     expect('suites' in rulesNoSuites!).toBe(false);
+       |                                        ^
+    555|     expect(
+    556|       runGate('gate_tests', capCmd, { processRules: rulesNoSuites! }),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 12 passed (14)
+   Start at  01:27:05
+   Duration  561ms (transform 103ms, setup 0ms, collect 128ms, tests 57ms, environment 0ms, prepare 111ms)
+
