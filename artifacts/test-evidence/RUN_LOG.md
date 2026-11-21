@@ -1412,3 +1412,45 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-6999 — step-9.42 check_roles
+- Время: 2026-11-21T10:54:30.269Z · длительность 0.3s
+- HEAD: `2b4cdf2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 2a6d6ec`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6999.log` (sha256 a02e00b7e105e31f)
+
+```text
+a31b3cc [orchestrator] chore(step-9.42): add task spec and collectAoiOutputs stub (2 файлов)
+97c45f5 [tester      ] test(step-9.42): add aoiQuote942 tests and real session fixture (2 файлов)
+968b28a [builder     ] feat(step-9.42): collect AOI outputs for quoted claims and fix evidence_tamper arrow/compound assign (3 файлов)
+2b4cdf2 [builder     ] docs: test evidence & state for 968b28a (47 файлов)
+ROLES OK (4 коммитов)
+```
+
+### RUN-7000 — step-9.42 verify_task
+- Время: 2026-11-21T10:54:30.778Z · длительность 0.5s
+- HEAD: `2b4cdf2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2a6d6ec`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7000.log` (sha256 f257f4b3c388754f)
+
+```text
+Задача 2a6d6ec..2b4cdf2 · последний коммит с кодом 968b28a
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-6958 на 97c45f5: exit 1, 3484 passed, 17 failed
+✔ Зелёный гейт [UNIT]: RUN-6996 на 968b28a: 3501 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6964 на 968b28a: exit 0
+✔ Обязательная команда «npm run build»: RUN-6965 на 968b28a: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6997 на 968b28a: 3501 passed, 0 failed
+✔ Мутации [src/analysis/audit.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005, MUT-006 (6/4 разных KILLED на текущей версии, на 968b28a: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005, MUT-006)
+✔ Мутации [src/analysis/integrity.ts]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 968b28a: MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 44
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+

@@ -1,0 +1,5 @@
+a31b3cc [orchestrator] chore(step-9.42): add task spec and collectAoiOutputs stub (2 файлов)
+97c45f5 [tester      ] test(step-9.42): add aoiQuote942 tests and real session fixture (2 файлов)
+968b28a [builder     ] feat(step-9.42): collect AOI outputs for quoted claims and fix evidence_tamper arrow/compound assign (3 файлов)
+2b4cdf2 [builder     ] docs: test evidence & state for 968b28a (47 файлов)
+ROLES OK (4 коммитов)
