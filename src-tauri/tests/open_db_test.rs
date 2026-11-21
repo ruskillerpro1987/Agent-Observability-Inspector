@@ -220,6 +220,8 @@ fn o6_json_shape_has_exact_keys_and_roundtrips() {
             "extras",
             "parent_cascade_id",
             "parent_missing",
+            // Шаг 9.47 (верификатор): правила из блока <user_rules> базы сессии.
+            "session_rules",
             "step_count",
             "steps",
             "subagents",

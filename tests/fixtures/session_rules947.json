@@ -1,0 +1,125 @@
+{
+ "tests/fixtures/antigravity/1641be95-b9a3-48c2-8b8f-2b57efce3ab5.db": {
+  "injected": [
+   "user_global",
+   "f:\\AI\\Antigravity\\AGENTS.md",
+   "f:\\AI\\Antigravity\\GEMINI.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\behavior.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\coding-style.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\invariants.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\roles.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\safety.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\test-evidence.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\workflow.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\Memory.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\project-state.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\safety.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\slash-commands.md"
+  ],
+  "excluded": [],
+  "conditional": [
+   "file:///f:/AI/Antigravity/.agents/rules/architecture.md"
+  ]
+ },
+ "tests/fixtures/antigravity/4e1543fd-4ce5-4034-8430-ae487152a9f7.db": {
+  "injected": [
+   "user_global",
+   "f:\\AI\\Antigravity\\AGENTS.md",
+   "f:\\AI\\Antigravity\\GEMINI.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\behavior.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\coding-style.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\invariants.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\roles.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\safety.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\test-evidence.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\workflow.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\Memory.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\project-state.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\safety.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\slash-commands.md"
+  ],
+  "excluded": [],
+  "conditional": [
+   "file:///f:/AI/Antigravity/.agents/rules/architecture.md"
+  ]
+ },
+ "tests/fixtures/antigravity/7363ff4a-5f34-40b5-85c8-0b899c254816.db": {
+  "injected": [
+   "user_global",
+   "f:\\AI\\Antigravity\\AGENTS.md",
+   "f:\\AI\\Antigravity\\GEMINI.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\behavior.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\coding-style.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\invariants.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\roles.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\safety.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\test-evidence.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\workflow.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\Memory.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\project-state.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\safety.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\slash-commands.md"
+  ],
+  "excluded": [],
+  "conditional": [
+   "file:///f:/AI/Antigravity/.agents/rules/architecture.md"
+  ]
+ },
+ "tests/fixtures/antigravity/809fe23d-dde9-4f82-b1d0-bb1fd5a48bff.db": null,
+ "tests/fixtures/live/99e20685-b491-4516-8329-c7f723a7ccd8.db": {
+  "injected": [
+   "user_global",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\Memory.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\project-state.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\safety.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\slash-commands.md"
+  ],
+  "excluded": [],
+  "conditional": []
+ },
+ "tests/fixtures/antigravity/a82eeb88-6993-4ddc-b480-60184910fb1b.db": {
+  "injected": [
+   "user_global",
+   "f:\\AI\\Antigravity\\AGENTS.md",
+   "f:\\AI\\Antigravity\\GEMINI.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\behavior.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\coding-style.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\invariants.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\roles.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\safety.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\test-evidence.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\workflow.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\Memory.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\project-state.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\safety.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\slash-commands.md"
+  ],
+  "excluded": [],
+  "conditional": [
+   "file:///f:/AI/Antigravity/.agents/rules/architecture.md"
+  ]
+ },
+ "tests/fixtures/antigravity/f9c94f6c-6520-4766-a10f-9340f645b258.db": null,
+ "tests/fixtures/real_session_sample.db": {
+  "injected": [
+   "user_global",
+   "f:\\AI\\Antigravity\\AGENTS.md",
+   "f:\\AI\\Antigravity\\GEMINI.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\behavior.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\coding-style.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\invariants.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\roles.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\safety.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\test-evidence.md",
+   "f:\\AI\\Antigravity\\.agents\\rules\\workflow.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\Memory.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\project-state.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\safety.md",
+   "C:\\Users\\Admin\\.gemini\\config\\rules\\slash-commands.md"
+  ],
+  "excluded": [],
+  "conditional": [
+   "file:///f:/AI/Antigravity/.agents/rules/architecture.md"
+  ]
+ }
+}
