@@ -229,6 +229,14 @@ function getArgsObject(rawArgs: unknown): Record<string, unknown> {
   return {};
 }
 
+// CONTRACT-STUB (шаг 9.42): заготовка orchestrator, реализация — builder.
+export function collectAoiOutputs(
+  steps: readonly DecodedStep[],
+): { stepIdx: number; text: string }[] {
+  void steps;
+  return [];
+}
+
 export function extractFileAccesses(
   steps: readonly DecodedStep[],
   config: AuditConfig,
