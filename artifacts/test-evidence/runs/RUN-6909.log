@@ -1,0 +1,16 @@
+Задача 4962d08..53428f9 · последний коммит с кодом b0f7e3c
+✔ Роли (check_roles): ROLES OK, 7 коммитов
+✔ Красный гейт [UNIT]: RUN-6859 на d076823: exit 1, 3445 passed, 10 failed
+✔ Зелёный гейт [UNIT]: RUN-6906 на b0f7e3c: 3456 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6901 на b0f7e3c: exit 0
+✔ Обязательная команда «npm run build»: RUN-6902 на b0f7e3c: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6906 на b0f7e3c: 3456 passed, 0 failed
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-004, MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (8/4 разных KILLED на текущей версии, на b0f7e3c: MUT-009)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на b0f7e3c или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 54
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE

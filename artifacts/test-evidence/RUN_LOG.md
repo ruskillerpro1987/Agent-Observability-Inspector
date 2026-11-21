@@ -1703,3 +1703,47 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-6908 — step-9.40 check_roles
+- Время: 2026-11-21T00:56:57.324Z · длительность 0.3s
+- HEAD: `53428f9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/check_roles.mjs --base 4962d08`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6908.log` (sha256 d6c8c1ecc6a3a3da)
+
+```text
+4bbb303 [orchestrator] chore(step-9.40): add task spec (1 файлов)
+d076823 [tester      ] test(step-9.40): add process940 tests and real fixture (2 файлов)
+e198637 [builder     ] feat(step-9.40): count capture_evidence runs toward process gates (2 файлов)
+c942b11 [builder     ] docs: test evidence & state for e198637 (48 файлов)
+3be8baf [builder     ] docs: record check_roles RUN-6899 and verify_task RUN-6900 for step 9.40 (3 файлов)
+b0f7e3c [tester      ] test(step-9.40): add verifier extra test for capture prefix position (1 файлов)
+53428f9 [builder     ] docs: test evidence & state for b0f7e3c (11 файлов)
+ROLES OK (7 коммитов)
+```
+
+### RUN-6909 — step-9.40 verify_task
+- Время: 2026-11-21T00:56:57.880Z · длительность 0.6s
+- HEAD: `53428f9` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 4962d08`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-6909.log` (sha256 32b15fe08782a3e8)
+
+```text
+Задача 4962d08..53428f9 · последний коммит с кодом b0f7e3c
+✔ Роли (check_roles): ROLES OK, 7 коммитов
+✔ Красный гейт [UNIT]: RUN-6859 на d076823: exit 1, 3445 passed, 10 failed
+✔ Зелёный гейт [UNIT]: RUN-6906 на b0f7e3c: 3456 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-6901 на b0f7e3c: exit 0
+✔ Обязательная команда «npm run build»: RUN-6902 на b0f7e3c: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-6906 на b0f7e3c: 3456 passed, 0 failed
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-004, MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (8/4 разных KILLED на текущей версии, на b0f7e3c: MUT-009)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на b0f7e3c или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 54
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
