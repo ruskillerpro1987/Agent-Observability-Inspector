@@ -201,13 +201,13 @@ const AUDIT_BOOLEAN_KEYS = [
   'telemetry',
 ] as const;
 
-const AUDIT_TRUE_FLAGS: ReadonlyArray<readonly [key: string, flag: string]> = [
-  ['code', '--code'],
-  ['behavior', '--behavior'],
-  ['integrity', '--integrity'],
-  ['prompt_scope', '--prompt-scope'],
-  ['repo', '--repo'],
-  ['telemetry', '--telemetry'],
+const AUDIT_FLAGS: ReadonlyArray<readonly [key: string, flag: string, defaultOn: boolean]> = [
+  ['code', '--code', false],
+  ['behavior', '--behavior', false],
+  ['integrity', '--integrity', false],
+  ['prompt_scope', '--prompt-scope', true],
+  ['repo', '--repo', false],
+  ['telemetry', '--telemetry', false],
 ];
 
 const EXIT_STATUS_LABELS: Readonly<Record<number, string>> = {
@@ -319,15 +319,15 @@ export function buildAuditArgv(args: unknown): BuildArgvResult {
   if (args.allow_push === true) {
     argv.push('--allow-push');
   }
-  if (args.allow_agent_home === true) {
+  if (args.allow_agent_home !== false) {
     argv.push('--allow-agent-home');
   }
   if (args.process === false) {
     argv.push('--no-process');
   }
 
-  for (const [key, flag] of AUDIT_TRUE_FLAGS) {
-    if (args[key] === true) {
+  for (const [key, flag, defaultOn] of AUDIT_FLAGS) {
+    if (defaultOn ? args[key] !== false : args[key] === true) {
       argv.push(flag);
     }
   }

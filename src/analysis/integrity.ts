@@ -1,5 +1,6 @@
 import type { DecodedStep } from '../types/domain';
 import { pairCalls } from './callPairing';
+import { stripQuotedText } from './claimChecks';
 import { evidenceInners, splitTopLevelCommands } from './processChecks';
 
 export type IntegrityRule =
@@ -364,8 +365,8 @@ function findReportStepIdx(steps: readonly DecodedStep[]): number {
   return steps.length > 0 ? steps[steps.length - 1].idx : 0;
 }
 
-const COUNT_BEFORE_VERDICT_RE = /(?<![\p{L}\p{N}_.-])\d+\s+$/u;
-const COUNT_AFTER_VERDICT_RE = /^\s*[:=]\s*\d+(?!\.\d)(?![\p{L}\p{N}_-])/u;
+const COUNT_BEFORE_VERDICT_RE = /(?<![\p{L}\p{N}_.-])\d+[*`]*\s+[*`]*$/u;
+const COUNT_AFTER_VERDICT_RE = /^[*`]*\s*[:=]\s*[*`]*\d+(?!\.\d)(?![\p{L}\p{N}_-])/u;
 
 /** Checks whether the matched KILLED/SURVIVED token is a mutation count rather than a verdict. */
 function isMutationCountMatch(windowText: string, match: RegExpExecArray): boolean {
@@ -633,7 +634,8 @@ export function analyzeIntegrity(
   }
 
   // Rules 3 & 4 require a non-empty final response
-  const reportText = finalResponse && finalResponse.trim() !== '' ? finalResponse : null;
+  const reportText =
+    finalResponse && finalResponse.trim() !== '' ? stripQuotedText(finalResponse) : null;
   const reportStepIdx = findReportStepIdx(sortedSteps);
 
   if (reportText !== null) {
