@@ -541,10 +541,63 @@ interface TestSummary {
   skipped: number;
 }
 
-type TestRunKind = 'vitest' | 'cargo' | 'unittest' | 'generic';
+type TestRunKind = 'vitest' | 'cargo' | 'unittest' | 'generic' | 'pytest';
 
 const UNITTEST_BLOCK_RE =
   /^Ran (\d+) tests? in \d+(?:\.\d+)?s[ \t]*\r?\n(?:[ \t]*\r?\n)*(OK|FAILED)(?: \(([^)\r\n]+)\))?[ \t]*\r?$/gm;
+
+const PYTEST_SUMMARY_LINE_RE =
+  /^[ \t]*(?:=+ +)?(\d+ [a-z]+(?:, \d+ [a-z]+)*) in \d+(?:\.\d+)?s(?: \(\d+:\d{2}:\d{2}\))?(?: +=+)?[ \t]*\r?$/;
+
+const PYTEST_IGNORED_WORDS = new Set([
+  'deselected',
+  'xfailed',
+  'xpassed',
+  'warning',
+  'warnings',
+  'rerun',
+]);
+
+function parsePytestSummary(clean: string): TestSummary | null {
+  for (const line of clean.split('\n')) {
+    const match = PYTEST_SUMMARY_LINE_RE.exec(line);
+    if (!match) {
+      continue;
+    }
+
+    let passed = 0;
+    let failed = 0;
+    let skipped = 0;
+    let hasOutcome = false;
+    let valid = true;
+
+    for (const item of match[1].split(', ')) {
+      const spaceIdx = item.indexOf(' ');
+      const count = Number(item.slice(0, spaceIdx));
+      const word = item.slice(spaceIdx + 1);
+      if (word === 'passed') {
+        passed += count;
+        hasOutcome = true;
+      } else if (word === 'failed' || word === 'error' || word === 'errors') {
+        failed += count;
+        hasOutcome = true;
+      } else if (word === 'skipped') {
+        skipped += count;
+      } else if (!PYTEST_IGNORED_WORDS.has(word)) {
+        valid = false;
+        break;
+      }
+    }
+
+    if (!valid || !hasOutcome) {
+      continue;
+    }
+
+    return { passed, failed, skipped };
+  }
+
+  return null;
+}
 
 function parseUnittestSummary(clean: string): TestSummary | null {
   for (const match of clean.matchAll(UNITTEST_BLOCK_RE)) {
@@ -644,6 +697,11 @@ function parseTestSummaryWithKind(
   const unittestSummary = parseUnittestSummary(clean);
   if (unittestSummary) {
     return { kind: 'unittest', summary: unittestSummary };
+  }
+
+  const pytestSummary = parsePytestSummary(clean);
+  if (pytestSummary) {
+    return { kind: 'pytest', summary: pytestSummary };
   }
 
   return null;
