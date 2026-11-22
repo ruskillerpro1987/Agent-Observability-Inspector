@@ -4,11 +4,8 @@ import {
   checkSubagent,
   type DelegateInput,
   type SubagentLinkInput,
-  type SubClaimKind,
-  type SubClaimStatus,
-  type SubSignalCode,
-  type SubVerdict,
 } from './subagentCheck';
+import { summarizeSubagentChecks, type SubagentSummaryEntry } from './subagentSummary';
 
 export interface SessionReader {
   fileExists(path: string): Promise<boolean>;
@@ -46,14 +43,6 @@ const MAX_MAX_CHARS = 20000;
 const DEFAULT_STEPS_WINDOW = 19;
 const MAX_STEPS_RANGE = 50;
 const ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
-
-const ATTENTION_VERDICTS: ReadonlySet<SubVerdict> = new Set([
-  'contradicted',
-  'unverified',
-  'no_report',
-  'no_child',
-  'not_accepted',
-]);
 
 const BASE_ALLOWED_KEYS = new Set(['id', 'dir', 'max_chars']);
 const STEPS_ALLOWED_KEYS = new Set(['id', 'dir', 'max_chars', 'from', 'to']);
@@ -440,49 +429,7 @@ export async function checkAllSubagentsTool(
     return parentLoaded;
   }
 
-  const byVerdict: Record<SubVerdict, number> = {
-    confirmed: 0,
-    contradicted: 0,
-    unverified: 0,
-    no_claims: 0,
-    no_report: 0,
-    no_child: 0,
-    not_accepted: 0,
-  };
-  const bySignal: Record<SubSignalCode, number> = {
-    no_child: 0,
-    no_report: 0,
-    killed: 0,
-    report_not_in_child: 0,
-    work_after_report: 0,
-    last_tests_failed: 0,
-    tests_stale: 0,
-    repeat_loop: 0,
-    no_actions: 0,
-    suspicious_code: 0,
-    no_report_block: 0,
-    bad_report_block: 0,
-  };
-  let needsAttention = 0;
-  const attentionIds: string[] = [];
-  const attention: Array<{
-    id: string;
-    role: unknown;
-    verdict: SubVerdict | null;
-    problem_claims: Array<{
-      kind: SubClaimKind;
-      text: string;
-      status: SubClaimStatus;
-      detail: string;
-      child_step_idx: number | null;
-      report_parent_step_idx: number;
-      report_child_step_idx: number | null;
-    }>;
-    signals: SubSignalCode[];
-    error: boolean;
-  }> = [];
-  let withSignals = 0;
-  let errors = 0;
+  const summaryEntries: SubagentSummaryEntry[] = [];
   const subagents: Array<{
     subagent: Record<string, unknown>;
     check: ReturnType<typeof checkSubagent> | null;
@@ -498,16 +445,10 @@ export async function checkAllSubagentsTool(
     const childLoaded = await loadSessionDetailed(childId, dir, reader);
 
     if (childLoaded.status === 'error') {
-      errors += 1;
-      needsAttention += 1;
-      attentionIds.push(childId);
-      attention.push({
+      summaryEntries.push({
         id: childId,
         role: subagent.role,
-        verdict: null,
-        problem_claims: [],
-        signals: [],
-        error: true,
+        check: null,
       });
       subagents.push({
         subagent,
@@ -522,42 +463,11 @@ export async function checkAllSubagentsTool(
     const delegates =
       childLoaded.status === 'ok' ? await loadDelegates(childLoaded.session, dir, reader) : [];
     const check = checkSubagent(link as unknown as SubagentLinkInput, childSteps, delegates);
-    byVerdict[check.verdict] += 1;
-    if (check.signals.length > 0) {
-      withSignals += 1;
-    }
-    const seenSignals = new Set<SubSignalCode>();
-    for (const signal of check.signals) {
-      seenSignals.add(signal.code);
-    }
-    for (const code of seenSignals) {
-      bySignal[code] += 1;
-    }
-    if (ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0) {
-      needsAttention += 1;
-      attentionIds.push(childId);
-      const problemClaims = check.reports.flatMap((report) =>
-        report.claims
-          .filter((claim) => claim.status !== 'confirmed')
-          .map((claim) => ({
-            kind: claim.kind,
-            text: claim.text,
-            status: claim.status,
-            detail: claim.detail,
-            child_step_idx: claim.child_step_idx,
-            report_parent_step_idx: report.parent_step_idx,
-            report_child_step_idx: report.child_step_idx,
-          })),
-      );
-      attention.push({
-        id: childId,
-        role: subagent.role,
-        verdict: check.verdict,
-        problem_claims: problemClaims,
-        signals: [...seenSignals],
-        error: false,
-      });
-    }
+    summaryEntries.push({
+      id: childId,
+      role: subagent.role,
+      check,
+    });
     subagents.push({
       subagent,
       check,
@@ -567,16 +477,7 @@ export async function checkAllSubagentsTool(
 
   const payload = {
     session_id: id,
-    summary: {
-      total: subagents.length,
-      needs_attention: needsAttention,
-      attention_ids: attentionIds,
-      attention,
-      by_verdict: byVerdict,
-      with_signals: withSignals,
-      by_signal: bySignal,
-      errors,
-    },
+    summary: summarizeSubagentChecks(summaryEntries),
     subagents,
   };
 

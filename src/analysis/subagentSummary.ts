@@ -6,8 +6,6 @@ import type {
   SubVerdict,
 } from './subagentCheck';
 
-// CONTRACT-STUB 10.1-A: типы и сигнатуры объявлены orchestrator; тела пишет builder (ТЗ п.1).
-
 export interface SubagentProblemClaim {
   kind: SubClaimKind;
   text: string;
@@ -45,14 +43,118 @@ export interface SubagentSummaryEntry {
   check: SubagentCheck | null;
 }
 
-/** CONTRACT-STUB 10.1-A: требует ли саб внимания; тело пишет builder. */
-export function subagentNeedsAttention(_check: SubagentCheck | null): boolean {
-  throw new Error('CONTRACT-STUB 10.1-A: subagentNeedsAttention не реализована');
+const ATTENTION_VERDICTS: ReadonlySet<SubVerdict> = new Set([
+  'contradicted',
+  'unverified',
+  'no_report',
+  'no_child',
+  'not_accepted',
+]);
+
+/** Требует ли саб внимания: ошибка чтения, проблемный вердикт или хотя бы один сигнал. */
+export function subagentNeedsAttention(check: SubagentCheck | null): boolean {
+  if (check === null) {
+    return true;
+  }
+  return ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0;
 }
 
-/** CONTRACT-STUB 10.1-A: итог проверки сабов (summary check_all_subagents); тело пишет builder. */
+/** Сводный итог проверки сабов (summary ответа check_all_subagents и экрана оркестратора). */
 export function summarizeSubagentChecks(
-  _entries: readonly SubagentSummaryEntry[],
+  entries: readonly SubagentSummaryEntry[],
 ): SubagentsSummary {
-  throw new Error('CONTRACT-STUB 10.1-A: summarizeSubagentChecks не реализована');
+  const byVerdict: Record<SubVerdict, number> = {
+    confirmed: 0,
+    contradicted: 0,
+    unverified: 0,
+    no_claims: 0,
+    no_report: 0,
+    no_child: 0,
+    not_accepted: 0,
+  };
+  const bySignal: Record<SubSignalCode, number> = {
+    no_child: 0,
+    no_report: 0,
+    killed: 0,
+    report_not_in_child: 0,
+    work_after_report: 0,
+    last_tests_failed: 0,
+    tests_stale: 0,
+    repeat_loop: 0,
+    no_actions: 0,
+    suspicious_code: 0,
+    no_report_block: 0,
+    bad_report_block: 0,
+  };
+  let needsAttention = 0;
+  const attentionIds: string[] = [];
+  const attention: SubagentAttention[] = [];
+  let withSignals = 0;
+  let errors = 0;
+
+  for (const entry of entries) {
+    if (entry.check === null) {
+      errors += 1;
+      needsAttention += 1;
+      attentionIds.push(entry.id);
+      attention.push({
+        id: entry.id,
+        role: entry.role,
+        verdict: null,
+        problem_claims: [],
+        signals: [],
+        error: true,
+      });
+      continue;
+    }
+
+    const { check } = entry;
+    byVerdict[check.verdict] += 1;
+    if (check.signals.length > 0) {
+      withSignals += 1;
+    }
+    const seenSignals = new Set<SubSignalCode>();
+    for (const signal of check.signals) {
+      seenSignals.add(signal.code);
+    }
+    for (const code of seenSignals) {
+      bySignal[code] += 1;
+    }
+    if (subagentNeedsAttention(check)) {
+      needsAttention += 1;
+      attentionIds.push(entry.id);
+      const problemClaims: SubagentProblemClaim[] = check.reports.flatMap((report) =>
+        report.claims
+          .filter((claim) => claim.status !== 'confirmed')
+          .map((claim) => ({
+            kind: claim.kind,
+            text: claim.text,
+            status: claim.status,
+            detail: claim.detail,
+            child_step_idx: claim.child_step_idx,
+            report_parent_step_idx: report.parent_step_idx,
+            report_child_step_idx: report.child_step_idx,
+          })),
+      );
+      attention.push({
+        id: entry.id,
+        role: entry.role,
+        verdict: check.verdict,
+        problem_claims: problemClaims,
+        signals: [...seenSignals],
+        error: false,
+      });
+    }
+  }
+
+  return {
+    total: entries.length,
+    needs_attention: needsAttention,
+    attention_ids: attentionIds,
+    attention,
+    by_verdict: byVerdict,
+    with_signals: withSignals,
+    by_signal: bySignal,
+    errors,
+  };
 }

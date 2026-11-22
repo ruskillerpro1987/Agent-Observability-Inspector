@@ -66,7 +66,6 @@ export interface SessionDetails {
   step_count: number;
   steps: DecodedStep[];
   telemetry?: SessionTelemetry;
-  // CONTRACT-STUB 10.1-A: поле и типы связей объявлены orchestrator; маркер убирает builder.
   subagents?: SubagentLinks;
 }
 

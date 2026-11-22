@@ -1368,9 +1368,22 @@ function selectOrderedDelegates(
  */
 export type ReportClaimSource = 'block' | 'bad_block' | 'no_block' | 'text' | 'none';
 
-/** CONTRACT-STUB 10.1-A: источник заявлений каждого отчёта; тело пишет builder. */
-export function reportClaimSources(_link: SubagentLinkInput): ReportClaimSource[] {
-  throw new Error('CONTRACT-STUB 10.1-A: reportClaimSources не реализована');
+/** Источник заявлений каждого отчёта саба в порядке link.reports. */
+export function reportClaimSources(link: SubagentLinkInput): ReportClaimSource[] {
+  const hasContract = hasReportContract(link);
+  return link.reports.map((report) => {
+    const block = parseReportBlock(report.content);
+    if (block.status === 'ok') {
+      return 'block';
+    }
+    if (block.status === 'error') {
+      return 'bad_block';
+    }
+    if (hasContract) {
+      return 'no_block';
+    }
+    return extractReportClaims(report.content).length > 0 ? 'text' : 'none';
+  });
 }
 
 /**
