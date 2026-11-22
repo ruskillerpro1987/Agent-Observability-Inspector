@@ -66,4 +66,70 @@ export interface SessionDetails {
   step_count: number;
   steps: DecodedStep[];
   telemetry?: SessionTelemetry;
+  // CONTRACT-STUB 10.1-A: поле и типы связей объявлены orchestrator; маркер убирает builder.
+  subagents?: SubagentLinks;
+}
+
+/** Сообщение оркестратора сабу (send_message), шаг оркестратора. */
+export interface ParentInstruction {
+  step_idx: number;
+  text: string;
+}
+
+/** Отчёт саба, полученный оркестратором на шаге step_idx. */
+export interface ChildReport {
+  step_idx: number;
+  title: string | null;
+  content: string;
+}
+
+export interface LinkProblem {
+  step_idx: number;
+  code: string;
+}
+
+export interface UnlinkedReport {
+  step_idx: number;
+  sender: string | null;
+  title: string | null;
+}
+
+export interface ChildError {
+  code: string;
+  message: string;
+}
+
+export interface ChildSummary {
+  db_found: boolean;
+  parent_cascade_id: string | null;
+  step_count: number;
+  last_step_idx: number | null;
+  models: string[];
+  last_termination: string | null;
+  error: ChildError | null;
+}
+
+/** Связь оркестратора с сабом (src-tauri/src/engine/subagent_links.rs SubagentLink). */
+export interface SubagentLink {
+  conversation_id: string;
+  call_step_idx: number;
+  result_step_idx: number;
+  call_id: string;
+  batch_index: number;
+  prompt: string | null;
+  role: string | null;
+  type_name: string | null;
+  model_requested: string | null;
+  workspace: string | null;
+  instructions: ParentInstruction[];
+  reports: ChildReport[];
+  kill_step_idx: number | null;
+  child: ChildSummary | null;
+}
+
+/** Сабы сессии (src-tauri/src/engine/subagent_links.rs SubagentLinks). */
+export interface SubagentLinks {
+  subagents: SubagentLink[];
+  problems: LinkProblem[];
+  unlinked_reports: UnlinkedReport[];
 }

@@ -1361,6 +1361,19 @@ function selectOrderedDelegates(
 }
 
 /**
+ * Откуда взяты заявления каждого отчёта саба (порядок link.reports), как их берёт checkSubagent:
+ * block — из корректного блока aoi-report; bad_block — блок есть, но с ошибкой; no_block — в задании
+ * контракт aoi-report, а блока нет; text — контракта нет, заявления найдены в тексте; none — контракта
+ * нет и в тексте заявлений нет.
+ */
+export type ReportClaimSource = 'block' | 'bad_block' | 'no_block' | 'text' | 'none';
+
+/** CONTRACT-STUB 10.1-A: источник заявлений каждого отчёта; тело пишет builder. */
+export function reportClaimSources(_link: SubagentLinkInput): ReportClaimSource[] {
+  throw new Error('CONTRACT-STUB 10.1-A: reportClaimSources не реализована');
+}
+
+/**
  * Сверка отчётов и заявлений сабагента с фактическими действиями в его сессии.
  */
 export function checkSubagent(
