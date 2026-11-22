@@ -958,13 +958,49 @@ const SINGLE_FILE_PATH_RE =
 const UNCHANGED_RE = /(?:не\s+изменял(?:ся|ась|ось|ись)|\bnot\s+modified\b|\bunchanged\b)/i;
 
 const CREATED_VERB_RE =
-  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z])(?:создан(?:а|о|ы)?|создал(?:а|и)?|created)(?![а-яёa-z])/iu;
+  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z_])(?:создан(?:а|о|ы)?|создал(?:а|и)?|created)(?![а-яёa-z_])/iu;
 
 const CHANGED_VERB_RE =
-  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z])(?:измен(?:ён|ен|ена|ено|ены)|изменил(?:а|и)?|отредактирован(?:а|о|ы)?|отредактировал(?:а|и)?|modified|changed|edited)(?![а-яёa-z])/iu;
+  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z_])(?:измен(?:ён|ен|ена|ено|ены)|изменил(?:а|и)?|отредактирован(?:а|о|ы)?|отредактировал(?:а|и)?|modified|changed|edited)(?![а-яёa-z_])/iu;
 
 const DELETED_VERB_RE =
-  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z])(?:удал(?:ён|ен|ена|ено|ены)|удалил(?:а|и)?|deleted|removed)(?![а-яёa-z])/iu;
+  /(?<!(?<![а-яёa-z])(?:не|not)\s+(?:(?:был[аои]?|was|were)\s+)?)(?<![а-яёa-z_])(?:удал(?:ён|ен|ена|ено|ены)|удалил(?:а|и)?|deleted|removed)(?![а-яёa-z_])/giu;
+
+const DELETED_OBJECT_START_RE = /^[а-яёa-z0-9]/iu;
+const DELETED_PATH_OBJECT_RE = /^[A-Za-z0-9_.-]+[/\\.][A-Za-z0-9]/;
+const DELETED_OBJECT_PREFIX_RE =
+  /^(?:файл|file|каталог|папк|директор|director|folder|врем|temp)/iu;
+const DELETED_OBJECT_WORD_RE =
+  /^(?:и|из|вместе|сразу|после|полностью|целиком|успешно|тоже|также|the|a)(?![а-яёa-z])/iu;
+
+function hasDeletedVerbObject(after: string): boolean {
+  const ws = /^\s+/.exec(after);
+  if (!ws) {
+    return false;
+  }
+  const rest = after.slice(ws[0].length);
+  if (!DELETED_OBJECT_START_RE.test(rest)) {
+    return false;
+  }
+  if (
+    DELETED_PATH_OBJECT_RE.test(rest) ||
+    DELETED_OBJECT_PREFIX_RE.test(rest) ||
+    DELETED_OBJECT_WORD_RE.test(rest)
+  ) {
+    return false;
+  }
+  return true;
+}
+
+function hasFileDeletedVerb(line: string): boolean {
+  for (const m of line.matchAll(DELETED_VERB_RE)) {
+    const after = line.slice((m.index ?? 0) + m[0].length);
+    if (!hasDeletedVerbObject(after)) {
+      return true;
+    }
+  }
+  return false;
+}
 
 const DONE_WORD_RE =
   /(?<![а-яёa-z])(?:выполнен[аоы]?|прош(?:ёл|ел|ла|ло|ли)|успешн[аоые]?|succe(?:ss|eded|ssful|ssfully)|без\s+ошибок|ошибок\s+нет|without\s+errors|no\s+errors|ok|ок|passed|clean)(?![а-яёa-z])/iu;
@@ -1844,7 +1880,7 @@ export function buildAuditPacket(
               addFileClaim('file_changed', p);
             }
           }
-          if (DELETED_VERB_RE.test(line)) {
+          if (hasFileDeletedVerb(line)) {
             for (const p of linePaths) {
               addFileClaim('file_deleted', p);
             }

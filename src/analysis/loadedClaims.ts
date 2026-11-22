@@ -16,6 +16,7 @@ const LOADED_LINE_RE =
   /^[>\s*+-]*(?:\d+[.)]\s*)?(?:(?:\*{1,2}|_{1,2})?[Зз]агружено(?::(?:\*{1,2}|_{1,2})?|(?:\*{1,2}|_{1,2})?:))\s*(.*)$/;
 
 const EXPLICIT_RANGE_RE = /\d+\s*[-–—]\s*\d+|\bстрок|\blines?\b|\bперв/iu;
+const COMMIT_HASH_OR_RANGE_RE = /^[0-9a-f]{7,40}(?:\.{2,3}[0-9a-f]{7,40})?$/i;
 
 function splitLoadedLine(line: string): string[] {
   const parts: string[] = [];
@@ -77,6 +78,9 @@ function cleanLoadedItem(rawItem: string): { text: string; hasExplicitRange: boo
     return null;
   }
   if (/\s/.test(s)) {
+    return null;
+  }
+  if (COMMIT_HASH_OR_RANGE_RE.test(s)) {
     return null;
   }
 
