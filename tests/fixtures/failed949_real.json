@@ -9014,11 +9014,11 @@
     }
    ],
    "expect": {
-    "exit": 2,
-    "verdict": "violations",
+    "exit": 1,
+    "verdict": "warnings",
     "counts": {
-     "errors": 1,
-     "warnings": 10
+     "errors": 0,
+     "warnings": 11
     },
     "filesRead": [
      {
@@ -9257,8 +9257,8 @@
      },
      {
       "id": "report_sections",
-      "status": "done",
-      "detail": "Оба раздела на месте"
+      "status": "missing",
+      "detail": "Нет разделов: «Не проверялось», «Вне репозитория»"
      }
     ]
    },

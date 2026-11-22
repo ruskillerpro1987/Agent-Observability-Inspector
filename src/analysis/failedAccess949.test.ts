@@ -384,7 +384,8 @@ describe('шаг 9.49: реальная фикстура tests/fixtures/failed94
 
     expect(actual.violations).toHaveLength(7);
     expect(c.expect_old.violations).toHaveLength(10);
-    expect(actual.counts.warnings).toBe(10);
+    // Правка верификатора (ТЗ 9.50): +1 предупреждение report_sections — названия разделов в ответе только в кавычках.
+    expect(actual.counts.warnings).toBe(11);
     expect(c.expect_old.counts.warnings).toBe(13);
   });
 });
