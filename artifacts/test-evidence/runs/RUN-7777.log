@@ -1,0 +1,20 @@
+Задача ecd8cc9..70ee51c · последний коммит с кодом a99b123
+✔ Роли (check_roles): ROLES OK, 5 коммитов
+✔ Красный гейт [UNIT]: RUN-7702 на 42f0b92: exit 1, 4048 passed, 36 failed
+✔ Зелёный гейт [UNIT]: RUN-7710 на a99b123: 4084 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7707 на a99b123: exit 0
+✔ Обязательная команда «npm run build»: RUN-7708 на a99b123: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7772 на a99b123: 4084 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-017, MUT-018, MUT-019, MUT-020 (4/4 разных KILLED на текущей версии, на a99b123: MUT-017, MUT-018, MUT-019, MUT-020)
+✔ Мутации [src/components/session/SessionPane.tsx]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на a99b123: MUT-013, MUT-014, MUT-015, MUT-016)
+✔ Мутации [src/components/subagents/SubagentsPanel.tsx]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на a99b123: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/components/subagents/subagentsView.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на a99b123: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/components/subagents/useOrchestratorReview.ts]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-021 (5/4 разных KILLED на текущей версии, на a99b123: MUT-005, MUT-006, MUT-007, MUT-008, MUT-021)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 83
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
