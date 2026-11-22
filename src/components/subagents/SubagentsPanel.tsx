@@ -1,7 +1,10 @@
-import type React from 'react';
+import React, { useMemo } from 'react';
+import {
+  buildSubagentsView,
+  type ReviewRow,
+  type SubCardView,
+} from './subagentsView';
 import type { ReviewLoadState } from './useOrchestratorReview';
-
-// CONTRACT-STUB 10.1-C1: подпись объявлена orchestrator; компонент пишет builder (ТЗ п.4).
 
 export interface SubagentsPanelProps {
   state: ReviewLoadState;
@@ -9,7 +12,202 @@ export interface SubagentsPanelProps {
   onSelectStep: (idx: number) => void;
 }
 
-/** CONTRACT-STUB 10.1-C1: вкладка «Сабы» (проверка работы оркестратора и его сабов); тело пишет builder. */
-export function SubagentsPanel(_props: SubagentsPanelProps): React.JSX.Element {
-  throw new Error('CONTRACT-STUB 10.1-C1: SubagentsPanel не реализована');
+function ReviewRows({
+  rows,
+  onSelectStep,
+}: {
+  rows: readonly ReviewRow[];
+  onSelectStep: (idx: number) => void;
+}): React.JSX.Element {
+  return (
+    <ul>
+      {rows.map((row) => {
+        const { stepIdx } = row;
+        return (
+          <li key={row.key}>
+            {stepIdx !== null ? (
+              <button
+                type="button"
+                className="audit-row"
+                onClick={() => onSelectStep(stepIdx)}
+              >
+                {row.text}
+              </button>
+            ) : (
+              <span className="audit-row">{row.text}</span>
+            )}
+            {row.long !== null && (
+              <details>
+                <summary>Текст</summary>
+                <pre>{row.long}</pre>
+              </details>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+function StringListDetails({
+  label,
+  items,
+}: {
+  label: string;
+  items: readonly string[];
+}): React.JSX.Element | null {
+  if (items.length === 0) {
+    return null;
+  }
+  return (
+    <details>
+      <summary>{`${label} (${items.length})`}</summary>
+      <ul>
+        {items.map((item, idx) => (
+          <li key={idx}>
+            <span className="audit-row">{item}</span>
+          </li>
+        ))}
+      </ul>
+    </details>
+  );
+}
+
+function SubCard({
+  card,
+  onSelectStep,
+}: {
+  card: SubCardView;
+  onSelectStep: (idx: number) => void;
+}): React.JSX.Element {
+  return (
+    <details
+      className="subagent-card"
+      data-attention={card.attention ? 'true' : 'false'}
+    >
+      <summary>{card.title}</summary>
+      <h4>Саб</h4>
+      <ReviewRows rows={card.info} onSelectStep={onSelectStep} />
+      <details>
+        <summary>Задание саба</summary>
+        <pre>{card.task === null ? '— нет —' : card.task}</pre>
+      </details>
+      <h4>Отчёты</h4>
+      {card.reports.length === 0 ? (
+        <p>Отчётов нет</p>
+      ) : (
+        card.reports.map((report) => (
+          <div key={report.key} className="subagent-report">
+            <ReviewRows rows={[report.heading]} onSelectStep={onSelectStep} />
+            <p>{report.source}</p>
+            <details>
+              <summary>Текст отчёта</summary>
+              <pre>{report.content}</pre>
+            </details>
+            {report.claims.length > 0 && (
+              <ul>
+                {report.claims.map((claim, idx) => (
+                  <li key={idx}>
+                    <span className="audit-row">{claim}</span>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        ))
+      )}
+      <h4>Что нашёл AOI</h4>
+      <ReviewRows rows={card.aoi} onSelectStep={onSelectStep} />
+      <StringListDetails label="Записанные файлы" items={card.filesWritten} />
+      <StringListDetails label="Прочитанные файлы" items={card.filesRead} />
+      <StringListDetails label="Команды" items={card.commands} />
+      <h4>Что сделал оркестратор</h4>
+      <ReviewRows rows={card.actions} onSelectStep={onSelectStep} />
+    </details>
+  );
+}
+
+function SubagentsSuccessContent({
+  state,
+  onSelectStep,
+}: {
+  state: Extract<ReviewLoadState, { status: 'success' }>;
+  onSelectStep: (idx: number) => void;
+}): React.JSX.Element {
+  const view = useMemo(() => buildSubagentsView(state.review), [state]);
+
+  return (
+    <>
+      <p role="status" className="subagents-summary">
+        {view.summary}
+      </p>
+      <p>{view.recount}</p>
+      <details>
+        <summary>Задание оркестратору</summary>
+        <pre>{view.task === null ? '— нет —' : view.task}</pre>
+      </details>
+      <section aria-labelledby="subagents-common">
+        <h3 id="subagents-common">Общие действия оркестратора</h3>
+        {view.common.length === 0 ? (
+          <p>— нет —</p>
+        ) : (
+          <ReviewRows rows={view.common} onSelectStep={onSelectStep} />
+        )}
+      </section>
+      {view.linking.length > 0 && (
+        <section aria-labelledby="subagents-linking">
+          <h3 id="subagents-linking">Предупреждения связывания</h3>
+          <ReviewRows rows={view.linking} onSelectStep={onSelectStep} />
+        </section>
+      )}
+      <section aria-labelledby="subagents-cards">
+        <h3 id="subagents-cards">Сабы</h3>
+        {view.cards.length === 0 ? (
+          <p>Сабов нет</p>
+        ) : (
+          <ul>
+            {view.cards.map((card, idx) => (
+              <li key={`${card.id}-${idx}`}>
+                <SubCard card={card} onSelectStep={onSelectStep} />
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
+      <details>
+        <summary>Финальный ответ оркестратора</summary>
+        <pre>{view.finalResponse === null ? '— нет —' : view.finalResponse}</pre>
+      </details>
+    </>
+  );
+}
+
+/** Вкладка «Сабы» (проверка работы оркестратора и его сабов). */
+export function SubagentsPanel({
+  state,
+  onRetry,
+  onSelectStep,
+}: SubagentsPanelProps): React.JSX.Element {
+  return (
+    <div
+      className="subagents-panel"
+      role="region"
+      aria-label="Проверка оркестратора"
+    >
+      {(state.status === 'idle' || state.status === 'loading') && (
+        <p role="status">Загрузка баз сабов…</p>
+      )}
+      {state.status === 'error' && (
+        <>
+          <p role="alert">{`Не удалось загрузить сабов: ${state.message}`}</p>
+          <button type="button" onClick={onRetry}>
+            Повторить
+          </button>
+        </>
+      )}
+      {state.status === 'success' && (
+        <SubagentsSuccessContent state={state} onSelectStep={onSelectStep} />
+      )}
+    </div>
+  );
 }

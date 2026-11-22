@@ -410,4 +410,36 @@ button.audit-row:hover {
   color: var(--aoi-error);
 }
 
+.layout > section > .subagents-panel {
+  flex: 1 1 0%;
+  min-height: 0;
+  overflow: auto;
+}
+
+.subagents-panel pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.subagents-panel ul {
+  list-style: none;
+  padding: 0;
+}
+
+.subagents-panel button.audit-row {
+  font: inherit;
+}
+
+.subagent-card {
+  margin: 0 0 6px;
+  padding: 4px 8px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 4px;
+  background: var(--aoi-bg-panel);
+  overflow-wrap: anywhere;
+}
+
+.subagent-card[data-attention="true"] {
+  border-left: 3px solid var(--aoi-cancelled);
+}
 

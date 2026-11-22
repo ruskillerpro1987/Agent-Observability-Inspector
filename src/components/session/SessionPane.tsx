@@ -4,6 +4,8 @@ import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
 import { FilesPanel } from '../diff/FilesPanel';
 import { StepStream } from '../stream/StepStream';
+import { SubagentsPanel } from '../subagents/SubagentsPanel';
+import { useOrchestratorReview } from '../subagents/useOrchestratorReview';
 import { TelemetryHeader } from '../telemetry/TelemetryHeader';
 
 function parentLabel(details: SessionDetails): string {
@@ -17,7 +19,16 @@ function parentLabel(details: SessionDetails): string {
 }
 
 function SessionContent({ details }: { details: SessionDetails }): React.JSX.Element {
-  const [view, setView] = useState<'stream' | 'audit' | 'files'>('stream');
+  const [view, setView] = useState<'stream' | 'audit' | 'files' | 'subagents'>('stream');
+  const hasSubagentsTab =
+    details.subagents !== undefined &&
+    (details.subagents.subagents.length > 0 ||
+      details.subagents.problems.length > 0 ||
+      details.subagents.unlinked_reports.length > 0);
+  const { state: reviewState, retry: retryReview } = useOrchestratorReview(
+    details,
+    view === 'subagents',
+  );
   const stepIdxs = useMemo(() => {
     const unique = new Set<number>();
     for (const step of details.steps) {
@@ -28,6 +39,10 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
 
   const handleJumpToStep = (idx: number) => {
     setView('stream');
+    useSessionStore.getState().selectStep(idx);
+  };
+
+  const handleSelectSubagentsStep = (idx: number) => {
     useSessionStore.getState().selectStep(idx);
   };
 
@@ -71,6 +86,15 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
         >
           Файлы
         </button>
+        {hasSubagentsTab && (
+          <button
+            type="button"
+            aria-pressed={view === 'subagents'}
+            onClick={() => setView('subagents')}
+          >
+            Сабы
+          </button>
+        )}
       </div>
       {view === 'stream' && <StepStream steps={details.steps} />}
       {view === 'audit' && <AuditPanel steps={details.steps} sessionId={details.cascade_id} />}
@@ -80,6 +104,13 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
         ) : (
           <FilesPanel cascadeId={details.cascade_id} stepIdxs={stepIdxs} />
         ))}
+      {view === 'subagents' && (
+        <SubagentsPanel
+          state={reviewState}
+          onRetry={retryReview}
+          onSelectStep={handleSelectSubagentsStep}
+        />
+      )}
     </>
   );
 }
