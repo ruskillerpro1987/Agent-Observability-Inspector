@@ -2159,3 +2159,33 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-7625 — step 10.1-A verify_task
+- Время: 2026-11-22T18:43:36.835Z · длительность 0.7s
+- HEAD: `d33ca49` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base ec054a3`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7625.log` (sha256 3830b855373c9d3f)
+
+```text
+Задача ec054a3..d33ca49 · последний коммит с кодом 39267c8
+✔ Роли (check_roles): ROLES OK, 5 коммитов
+✔ Красный гейт [UNIT]: RUN-7566 на 8fffe11: exit 1, 3985 passed, 42 failed
+✔ Зелёный гейт [UNIT]: RUN-7623 на 39267c8: 4027 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7573 на 39267c8: exit 0
+✔ Обязательная команда «npm run build»: RUN-7574 на 39267c8: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7623 на 39267c8: 4027 passed, 0 failed
+✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-013, MUT-014, MUT-015, MUT-016)
+✔ Мутации [src/analysis/orchestratorReview.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/analysis/subagentCheck.ts]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/analysis/subagentSummary.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 63
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ мутации для src/types/sessions.ts не требуются по трейлеру Mutation-Exempt: только типы, удалена строка CONTRACT-STUB — аудитор проверяет обоснование
+TASK DONE
+```
+
