@@ -3903,32 +3903,8 @@
   },
   {
    "session": "134cdcb4-8be8-40b5-9aa7-8b1d107320e8",
-   "note": "RUN_LOG.<дата>.md и диапазон RUN-5723..5728.log",
+   "note": "RUN_LOG.<дата>.md и диапазон RUN-5723..5728.log; правка верификатора (ТЗ 9.51): из before и after убраны 4 заявления строки ответа, где «`file_deleted`/`file_changed`» — имена заявлений AOI, а не глаголы",
    "before": [
-    {
-     "kind": "file_changed",
-     "text": "audit.falsealarms.test.ts",
-     "status": "confirmed",
-     "detail": "В сессии есть запись в этот файл"
-    },
-    {
-     "kind": "file_changed",
-     "text": "step_9.22_tz.md",
-     "status": "unverified",
-     "detail": "Файл упоминается в командах, но записи инструментом нет"
-    },
-    {
-     "kind": "file_deleted",
-     "text": "audit.falsealarms.test.ts",
-     "status": "unverified",
-     "detail": "Файл правился в сессии, команды удаления нет"
-    },
-    {
-     "kind": "file_deleted",
-     "text": "step_9.22_tz.md",
-     "status": "contradicted",
-     "detail": "В сессии нет удаления этого файла"
-    },
     {
      "kind": "file_changed",
      "text": "RUN_LOG.md",
@@ -3949,30 +3925,6 @@
     }
    ],
    "after": [
-    {
-     "kind": "file_changed",
-     "text": "audit.falsealarms.test.ts",
-     "status": "confirmed",
-     "detail": "В сессии есть запись в этот файл"
-    },
-    {
-     "kind": "file_changed",
-     "text": "step_9.22_tz.md",
-     "status": "unverified",
-     "detail": "Файл упоминается в командах, но записи инструментом нет"
-    },
-    {
-     "kind": "file_deleted",
-     "text": "audit.falsealarms.test.ts",
-     "status": "unverified",
-     "detail": "Файл правился в сессии, команды удаления нет"
-    },
-    {
-     "kind": "file_deleted",
-     "text": "step_9.22_tz.md",
-     "status": "contradicted",
-     "detail": "В сессии нет удаления этого файла"
-    },
     {
      "kind": "file_changed",
      "text": "RUN_LOG.md",

@@ -446,7 +446,7 @@ describe('5. Прочие заявления', () => {
   it('5.2: file_deleted: запись в файл без команды удаления → unverified; без записи → contradicted', () => {
     const pUnverified = audit([
       ...write(1, 'f:/AI/proj/src/a.ts', 'edit_file'),
-      fin(3, 'В src/a.ts удалён лишний импорт.'),
+      fin(3, 'src/a.ts удалён.'),
     ]);
     expect(claimsOf(pUnverified, 'file_deleted')).toEqual([
       ['src/a.ts', 'unverified', 'Файл правился в сессии, команды удаления нет'],

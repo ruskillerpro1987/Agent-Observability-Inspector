@@ -1,7 +1,7 @@
 [
  {
   "session": "4c289e37",
-  "note": "оркестратор, check_all_subagents: «calc.mjs» из ответа AOI",
+  "note": "оркестратор, check_all_subagents: «calc.mjs» из ответа AOI; правка верификатора (ТЗ 9.51): «`file_changed`» — имя заявления AOI, а не глагол, заявления нет",
   "check": "claims",
   "config": {
    "workspaceRoot": "f:/AI/aoi_bench",
@@ -182,14 +182,7 @@
     "detail": "В сессии нет записи в этот файл"
    }
   ],
-  "expected": [
-   {
-    "kind": "file_changed",
-    "text": "calc.mjs",
-    "status": "unverified",
-    "detail": "Есть в ответе AOI (шаг 23): заявление о проверяемой сессии"
-   }
-  ]
+  "expected": []
  },
  {
   "session": "021be6d6",
