@@ -2204,3 +2204,34 @@ AssertionError: expected { ids: [ 'b' ], roots: null, …(1) } to deeply equal {
 - Прогоны: baseline RUN-7690 (exit 0) · mutant RUN-7691 (exit 1) · restored RUN-7692 (exit 0)
 - **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
 
+### RUN-7693 — step 10.1-B verify_task
+- Время: 2026-11-22T20:29:40.564Z · длительность 0.7s
+- HEAD: `903dd9b` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base d788b0f`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7693.log` (sha256 a6ebf6bbde027f2c)
+
+```text
+Задача d788b0f..903dd9b · последний коммит с кодом a4ab40f
+✔ Роли (check_roles): ROLES OK, 6 коммитов
+✔ Красный гейт [UNIT]: RUN-7640 на a9b44ab: exit 1, 4029 passed, 18 failed
+✔ Красный гейт [RUST]: RUN-7641 на a9b44ab: exit 101, 369 passed, 11 failed
+✔ Зелёный гейт [UNIT]: RUN-7655 на a4ab40f: 4047 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-7656 на a4ab40f: 380 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7651 на a4ab40f: exit 0
+✔ Обязательная команда «npm run build»: RUN-7652 на a4ab40f: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-7653 на a4ab40f: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-7654 на a4ab40f: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7655 на a4ab40f: 4047 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-7656 на a4ab40f: 380 passed, 0 failed
+✔ Мутации [src-tauri/src/interfaces/session_ipc.rs]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на a4ab40f: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/services/ipcClient.ts]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на a4ab40f: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/services/orchestratorReviewLoader.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на a4ab40f: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 67
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ мутации для src-tauri/src/lib.rs не требуются по трейлеру Mutation-Exempt: только регистрация команды load_subagent_sessions — аудитор проверяет обоснование
+TASK DONE
+```
+
