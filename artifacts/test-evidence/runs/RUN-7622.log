@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 76ms
+ ✓ src/analysis/orchestrator101.test.ts (43 tests) 136ms
+
+ Test Files  2 passed (2)
+      Tests  51 passed (51)
+   Start at  19:39:20
+   Duration  1.15s (transform 602ms, setup 0ms, collect 1.10s, tests 211ms, environment 0ms, prepare 222ms)
+

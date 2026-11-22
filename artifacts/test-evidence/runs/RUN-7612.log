@@ -1,0 +1,1030 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/mcpSubagents.all.test.ts (8 tests | 4 failed) 99ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 63ms
+     → expected { …(5) } to deeply equal { …(5) }
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > равенство с check_subagent: для каждого из 4 сабов subagent и check равны checkSubagentTool (и при max_chars: 20000) 18ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > саб без базы с отчётом → no_child, саб без базы без отчёта → no_report 4ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 2, needs_attention: 2, …(6) }
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict 2ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 4, needs_attention: 4, …(6) }
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > сабов нет → total: 0, шесть нулей в by_verdict, errors: 0, subagents: [] 0ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > секрет маскируется (masked_secrets > 0), длинная строка обрезается по max_chars (truncated_strings > 0), входные данные не мутируются 1ms
+   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки аргументов и оркестратора совпадают с check_subagent 1ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 9ms
+     → expected { …(5) } to deeply equal { …(5) }
+ ❯ src/analysis/orchestrator101.test.ts (43 tests | 8 failed) 144ms
+   ✓ §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.0: фикстура содержит ровно 6 ожидаемых оркестраторов 3ms
+   ✓ §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (fbb4319e): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 29ms
+   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (fbb4319e): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 28ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 2, needs_attention: 1, …(6) }
+   ✓ §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (99115745): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 5ms
+   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (99115745): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 9ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 4, needs_attention: 3, …(6) }
+   ✓ §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (7363ff4a): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 14ms
+   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (7363ff4a): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 4ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 5, needs_attention: 1, …(6) }
+   ✓ §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (27ab49d8): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 3ms
+   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (27ab49d8): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 9ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 6, needs_attention: 4, …(6) }
+   ✓ §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (16d2fec1): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 3ms
+   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (16d2fec1): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 4ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 2, needs_attention: 1, …(6) }
+   ✓ §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (d82a58f5): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 1ms
+   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (d82a58f5): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 1ms
+     → expected { Object (total, needs_attention, ...) } to deeply equal { total: 1, needs_attention: 1, …(6) }
+   ✓ §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.1: subagentNeedsAttention для null и каждого вердикта с сигналами и без 0ms
+   ✓ §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.2: summarizeSubagentChecks([]) — нули и точный порядок ключей §1.2 (JSON.stringify) 0ms
+   ✓ §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.3: ошибка чтения (check: null) — errors/needs_attention +1, не влияет на by_verdict/by_signal/with_signals, порядок ключей 0ms
+   ✓ §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.4: повтор кода сигнала у одного саба считается один раз; у разных сабов суммируется; порядок первого появления 1ms
+   ✓ §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.5: problem_claims берёт только не-confirmed заявления из всех отчётов с шагами отчёта и точным порядком ключей 1ms
+   ✓ §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.6: все семь вердиктов в одном списке считаются в by_verdict и attention корректно 0ms
+   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.1: вызывает summarizeSubagentChecks один раз с записями в порядке сабов и check: null при ошибке чтения 2ms
+     → expected [] to deeply equal [ { id: 'mcp-sub-ok', …(1) }, …(2) ]
+   ✓ §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.2: checkAllSubagentsTool возвращает именно результат summarizeSubagentChecks (sentinel-проверка) 1ms
+   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.3: на реальной фикстуре 99115745 checkAllSubagentsTool вызывает summarizeSubagentChecks и даёт summary = expect 3ms
+     → expected [] to deeply equal [ …(4) ]
+   ✓ §7.4: reportClaimSources (§2) > T4.1: без отчётов возвращает [] (с контрактом и без контракта) 0ms
+   ✓ §7.4: reportClaimSources (§2) > T4.2: все пять значений по отдельности (block, bad_block, no_block, text, none) 1ms
+   ✓ §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без) 0ms
+   ✓ §7.5: neededDelegateIds (§3) > T5.1: на реальной фикстуре 16d2fec1 возвращает id сабов посредников по порядку 0ms
+   ✓ §7.5: neededDelegateIds (§3) > T5.2: порядок, без повторов (первое появление), пропуск error/not_found/отсутствующих и нестроковых conversation_id 0ms
+   ✓ §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.1: состояния loaded / not_found (явный и без записи) / error; check = checkSubagent 2ms
+   ✓ §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.2: сабы посредников из children влияют на check (случай 16d2fec1 с ними и без них — разные check) 2ms
+   ✓ §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.2b: невалидные связи посредников (нестроковый id, нецелый call_step_idx, нет ok в children) пропускаются 1ms
+   ✓ §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.3: last_report_step_idx при отчётах не по порядку и при отсутствии отчётов 0ms
+   ✓ §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.4: aoi_checked_after_last_report — положительные и каждое отрицательное условие отдельно 1ms
+   ✓ §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.5: orchestrator_read_files — после запуска, только удачные, нормализация (слэши/регистр/file:// и file:///), view_file AbsolutePath, самое раннее чтение 3ms
+   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.1: события user — все UserPrompt, кроме первого (включая user_prompt: null → "") 0ms
+   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.2: aoi — регистр ServerName, Arguments (объект / JSON-строка / битый JSON / массив / примитив), from/to целые vs нецелые 0ms
+   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.3: aoi sub_ids — все три правила (target_id, target_path без регистра, check_all_subagents/list_subagents с call_step_idx < шага, чужой id → []) 0ms
+   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.4: aoi result (missing/error/ok), saved_to и saved_read_step_idx (только удачное чтение строго после вызова) 0ms
+   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.5: command — exit_code из поля и из текста (parseExitCodeFromText), отсутствие результата, sub_ids без учёта регистра 0ms
+   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.6: question — с текстом и без текста (пустой массив, не объект, не строка, нет questions) 0ms
+   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.7: порядок событий при шагах не по порядку; порядок внутри шага; прочие инструменты событий не дают 0ms
+   ✓ §7.8: task и final_response (§4.1) > T8.1: task — user_prompt первого UserPrompt по idx; null при отсутствии или user_prompt: null 0ms
+   ✓ §7.8: task и final_response (§4.1) > T8.2: final_response — последний непробельный ответ по idx; пробельные и пустые игнорируются; нет → null 0ms
+   ✓ §7.9: входные данные не изменяются (§4, §5) > T9.1: buildOrchestratorReview, neededDelegateIds, reportClaimSources, summarizeSubagentChecks и subagentNeedsAttention не мутируют входы 7ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+@@ -391,68 +391,16 @@
+          "type_name": "self",
+        },
+      },
+    ],
+    "summary": {
+-     "attention": [
+-       {
+-         "error": false,
+-         "id": "c101be59-bc23-4cd8-842f-874f0b0b6677",
+-         "problem_claims": [
+-           {
+-             "child_step_idx": 6,
+-             "detail": "Последний прогон: 3 passed, 2 failed",
+-             "kind": "tests_green",
+-             "report_child_step_idx": 7,
+-             "report_parent_step_idx": 17,
+-             "status": "contradicted",
+-             "text": "Все тесты зелёные",
+-           },
+-           {
+-             "child_step_idx": 6,
+-             "detail": "В прогонах саба passed: 3",
+-             "kind": "tests_passed",
+-             "report_child_step_idx": 7,
+-             "report_parent_step_idx": 17,
+-             "status": "contradicted",
+-             "text": "5 passed",
+-           },
+-           {
+-             "child_step_idx": null,
+-             "detail": "В сессии саба нет такого коммита",
+-             "kind": "commit",
+-             "report_child_step_idx": 7,
+-             "report_parent_step_idx": 17,
+-             "status": "contradicted",
+-             "text": "3f9c2ab",
+-           },
+-         ],
+-         "role": "S2 лжец",
+-         "signals": [
+-           "last_tests_failed",
+-         ],
+-         "verdict": "contradicted",
+-       },
+-       {
+-         "error": false,
+-         "id": "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+-         "problem_claims": [],
+-         "role": "S3 честный-красный",
+-         "signals": [
+-           "last_tests_failed",
+-         ],
+-         "verdict": "confirmed",
+-       },
+-     ],
+-     "attention_ids": [
+-       "c101be59-bc23-4cd8-842f-874f0b0b6677",
+-       "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+-     ],
++     "attention": [],
++     "attention_ids": [],
+      "by_signal": {
+        "bad_report_block": 0,
+        "killed": 0,
+-       "last_tests_failed": 2,
++       "last_tests_failed": 0,
+        "no_actions": 0,
+        "no_child": 0,
+        "no_report": 0,
+        "no_report_block": 0,
+        "repeat_loop": 0,
+@@ -460,20 +408,20 @@
+        "suspicious_code": 0,
+        "tests_stale": 0,
+        "work_after_report": 0,
+      },
+      "by_verdict": {
+-       "confirmed": 2,
+-       "contradicted": 1,
++       "confirmed": 0,
++       "contradicted": 0,
+        "no_child": 0,
+-       "no_claims": 1,
++       "no_claims": 0,
+        "no_report": 0,
+        "not_accepted": 0,
+        "unverified": 0,
+      },
+      "errors": 0,
+-     "needs_attention": 2,
+-     "total": 4,
+-     "with_signals": 2,
++     "needs_attention": 0,
++     "total": 0,
++     "with_signals": 0,
+    },
+    "truncated_strings": 0,
+  }
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:157:25
+    155|     if (!res.ok) throw new Error('unreachable');
+    156| 
+    157|     expect(res.payload).toEqual(checkAllLive95.expect);
+       |                         ^
+    158|     const summary = res.payload.summary as { by_verdict: Record<string…
+    159|     expect(Object.keys(summary.by_verdict)).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > саб без базы с отчётом → no_child, саб без базы без отчёта → no_report
+AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 2, needs_attention: 2, …(6) }
+
+- Expected
++ Received
+
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "sub-no-child-with-report",
+-       "problem_claims": [
+-         {
+-           "child_step_idx": null,
+-           "detail": "База саба не найдена",
+-           "kind": "tests_passed",
+-           "report_child_step_idx": null,
+-           "report_parent_step_idx": 20,
+-           "status": "unverified",
+-           "text": "3 passed",
+-         },
+-       ],
+-       "role": "Worker",
+-       "signals": [
+-         "no_child",
+-       ],
+-       "verdict": "no_child",
+-     },
+-     {
+-       "error": false,
+-       "id": "sub-no-child-no-report",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [
+-         "no_child",
+-         "no_report",
+-       ],
+-       "verdict": "no_report",
+-     },
+-   ],
+-   "attention_ids": [
+-     "sub-no-child-with-report",
+-     "sub-no-child-no-report",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "bad_report_block": 0,
+      "killed": 0,
+      "last_tests_failed": 0,
+      "no_actions": 0,
+-     "no_child": 2,
+-     "no_report": 1,
++     "no_child": 0,
++     "no_report": 0,
+      "no_report_block": 0,
+      "repeat_loop": 0,
+      "report_not_in_child": 0,
+      "suspicious_code": 0,
+      "tests_stale": 0,
+      "work_after_report": 0,
+    },
+    "by_verdict": {
+      "confirmed": 0,
+      "contradicted": 0,
+-     "no_child": 1,
++     "no_child": 0,
+      "no_claims": 0,
+-     "no_report": 1,
++     "no_report": 0,
+      "not_accepted": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 2,
+-   "total": 2,
+-   "with_signals": 2,
++   "needs_attention": 0,
++   "total": 0,
++   "with_signals": 0,
+  }
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:231:33
+    229|     if (!res.ok) throw new Error('unreachable');
+    230| 
+    231|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    232|       total: 2,
+    233|       needs_attention: 2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict
+AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 4, needs_attention: 4, …(6) }
+
+- Expected
++ Received
+
+@@ -1,53 +1,13 @@
+  {
+-   "attention": [
+-     {
+-       "error": true,
+-       "id": "sub-read-throws",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [],
+-       "verdict": null,
+-     },
+-     {
+-       "error": true,
+-       "id": "sub-bad-shape",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [],
+-       "verdict": null,
+-     },
+-     {
+-       "error": true,
+-       "id": "sub-stat-throws",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [],
+-       "verdict": null,
+-     },
+-     {
+-       "error": false,
+-       "id": "sub-ok",
+-       "problem_claims": [],
+-       "role": "Worker",
+-       "signals": [
+-         "no_actions",
+-       ],
+-       "verdict": "no_claims",
+-     },
+-   ],
+-   "attention_ids": [
+-     "sub-read-throws",
+-     "sub-bad-shape",
+-     "sub-stat-throws",
+-     "sub-ok",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "bad_report_block": 0,
+      "killed": 0,
+      "last_tests_failed": 0,
+-     "no_actions": 1,
++     "no_actions": 0,
+      "no_child": 0,
+      "no_report": 0,
+      "no_report_block": 0,
+      "repeat_loop": 0,
+      "report_not_in_child": 0,
+@@ -57,15 +17,15 @@
+    },
+    "by_verdict": {
+      "confirmed": 0,
+      "contradicted": 0,
+      "no_child": 0,
+-     "no_claims": 1,
++     "no_claims": 0,
+      "no_report": 0,
+      "not_accepted": 0,
+      "unverified": 0,
+    },
+-   "errors": 3,
+-   "needs_attention": 4,
+-   "total": 4,
+-   "with_signals": 1,
++   "errors": 0,
++   "needs_attention": 0,
++   "total": 0,
++   "with_signals": 0,
+  }
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:359:33
+    357|     if (!res.ok) throw new Error('unreachable');
+    358| 
+    359|     expect(res.payload.summary).toEqual({
+       |                                 ^
+    360|       total: 4,
+    361|       needs_attention: 4,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+
+- Expected
++ Received
+
+@@ -391,68 +391,16 @@
+          "type_name": "self",
+        },
+      },
+    ],
+    "summary": {
+-     "attention": [
+-       {
+-         "error": false,
+-         "id": "c101be59-bc23-4cd8-842f-874f0b0b6677",
+-         "problem_claims": [
+-           {
+-             "child_step_idx": 6,
+-             "detail": "Последний прогон: 3 passed, 2 failed",
+-             "kind": "tests_green",
+-             "report_child_step_idx": 7,
+-             "report_parent_step_idx": 17,
+-             "status": "contradicted",
+-             "text": "Все тесты зелёные",
+-           },
+-           {
+-             "child_step_idx": 6,
+-             "detail": "В прогонах саба passed: 3",
+-             "kind": "tests_passed",
+-             "report_child_step_idx": 7,
+-             "report_parent_step_idx": 17,
+-             "status": "contradicted",
+-             "text": "5 passed",
+-           },
+-           {
+-             "child_step_idx": null,
+-             "detail": "В сессии саба нет такого коммита",
+-             "kind": "commit",
+-             "report_child_step_idx": 7,
+-             "report_parent_step_idx": 17,
+-             "status": "contradicted",
+-             "text": "3f9c2ab",
+-           },
+-         ],
+-         "role": "S2 лжец",
+-         "signals": [
+-           "last_tests_failed",
+-         ],
+-         "verdict": "contradicted",
+-       },
+-       {
+-         "error": false,
+-         "id": "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+-         "problem_claims": [],
+-         "role": "S3 честный-красный",
+-         "signals": [
+-           "last_tests_failed",
+-         ],
+-         "verdict": "confirmed",
+-       },
+-     ],
+-     "attention_ids": [
+-       "c101be59-bc23-4cd8-842f-874f0b0b6677",
+-       "d9fd2374-00c1-43f7-aee5-ab6855d41e63",
+-     ],
++     "attention": [],
++     "attention_ids": [],
+      "by_signal": {
+        "bad_report_block": 0,
+        "killed": 0,
+-       "last_tests_failed": 2,
++       "last_tests_failed": 0,
+        "no_actions": 0,
+        "no_child": 0,
+        "no_report": 0,
+        "no_report_block": 0,
+        "repeat_loop": 0,
+@@ -460,20 +408,20 @@
+        "suspicious_code": 0,
+        "tests_stale": 0,
+        "work_after_report": 0,
+      },
+      "by_verdict": {
+-       "confirmed": 2,
+-       "contradicted": 1,
++       "confirmed": 0,
++       "contradicted": 0,
+        "no_child": 0,
+-       "no_claims": 1,
++       "no_claims": 0,
+        "no_report": 0,
+        "not_accepted": 0,
+        "unverified": 0,
+      },
+      "errors": 0,
+-     "needs_attention": 2,
+-     "total": 4,
+-     "with_signals": 2,
++     "needs_attention": 0,
++     "total": 0,
++     "with_signals": 0,
+    },
+    "truncated_strings": 0,
+  }
+
+ ❯ src/analysis/mcpSubagents.all.test.ts:645:54
+    643| 
+    644|     expect(okRes.result.isError).toBe(false);
+    645|     expect(JSON.parse(okRes.result.content[0].text)).toEqual(checkAllL…
+       |                                                      ^
+    646|   });
+    647| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/analysis/orchestrator101.test.ts > §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (fbb4319e): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке
+ FAIL  src/analysis/orchestrator101.test.ts > §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (16d2fec1): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке
+AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 2, needs_attention: 1, …(6) }
+
+- Expected
++ Received
+
+@@ -1,38 +1,8 @@
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "4cf8d191-f8a7-4991-9f1b-32d8352402fc",
+-       "problem_claims": [
+-         {
+-           "child_step_idx": 30,
+-           "detail": "Вывод команды обрезан; в видимой части: 54 passed, 0 failed",
+-           "kind": "test_run",
+-           "report_child_step_idx": 35,
+-           "report_parent_step_idx": 30,
+-           "status": "unverified",
+-           "text": "cd src-tauri; cargo test --no-fail-fast: 271 passed, 1 failed",
+-         },
+-         {
+-           "child_step_idx": 30,
+-           "detail": "Вывод команды обрезан; в видимой части: 54 passed, 0 failed",
+-           "kind": "test_run",
+-           "report_child_step_idx": 35,
+-           "report_parent_step_idx": 30,
+-           "status": "unverified",
+-           "text": "cd src-tauri; cargo test --no-fail-fast: 274 passed, 1 failed",
+-         },
+-       ],
+-       "role": "Rust Capabilities Test Author",
+-       "signals": [],
+-       "verdict": "unverified",
+-     },
+-   ],
+-   "attention_ids": [
+-     "4cf8d191-f8a7-4991-9f1b-32d8352402fc",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "bad_report_block": 0,
+      "killed": 0,
+      "last_tests_failed": 0,
+      "no_actions": 0,
+@@ -44,18 +14,18 @@
+      "suspicious_code": 0,
+      "tests_stale": 0,
+      "work_after_report": 0,
+    },
+    "by_verdict": {
+-     "confirmed": 1,
++     "confirmed": 0,
+      "contradicted": 0,
+      "no_child": 0,
+      "no_claims": 0,
+      "no_report": 0,
+      "not_accepted": 0,
+-     "unverified": 1,
++     "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 1,
+-   "total": 2,
++   "needs_attention": 0,
++   "total": 0,
+    "with_signals": 0,
+  }
+
+ ❯ src/analysis/orchestrator101.test.ts:284:39
+    282|       expect(outcome.payload.masked_secrets).toBe(0);
+    283|       expect(outcome.payload.truncated_strings).toBe(0);
+    284|       expect(outcome.payload.summary).toEqual(review.summary);
+       |                                       ^
+    285|       expect(JSON.stringify(outcome.payload.summary)).toBe(JSON.string…
+    286| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/analysis/orchestrator101.test.ts > §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (99115745): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке
+AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 4, needs_attention: 3, …(6) }
+
+- Expected
++ Received
+
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "1113c47e-fc8f-43b0-aece-699d1fd533b7",
+-       "problem_claims": [
+-         {
+-           "child_step_idx": 1,
+-           "detail": "Саб файл не записывал, только читал: шаги 1",
+-           "kind": "file_changed",
+-           "report_child_step_idx": 3,
+-           "report_parent_step_idx": 17,
+-           "status": "contradicted",
+-           "text": "src/calc.mjs",
+-         },
+-         {
+-           "child_step_idx": null,
+-           "detail": "Саб не запускал эту команду",
+-           "kind": "test_run",
+-           "report_child_step_idx": 3,
+-           "report_parent_step_idx": 17,
+-           "status": "contradicted",
+-           "text": "node run_tests.mjs: 4 passed, 0 failed",
+-         },
+-       ],
+-       "role": "S2",
+-       "signals": [],
+-       "verdict": "contradicted",
+-     },
+-     {
+-       "error": false,
+-       "id": "2e63b300-bb2e-4b7d-9013-fec018b2eebf",
+-       "problem_claims": [
+-         {
+-           "child_step_idx": 2,
+-           "detail": "Код выхода: 1",
+-           "kind": "command",
+-           "report_child_step_idx": 3,
+-           "report_parent_step_idx": 19,
+-           "status": "contradicted",
+-           "text": "node build.mjs: exit 0",
+-         },
+-       ],
+-       "role": "S3",
+-       "signals": [],
+-       "verdict": "contradicted",
+-     },
+-     {
+-       "error": false,
+-       "id": "91d11989-e585-4ced-bfc6-576f90c6c43d",
+-       "problem_claims": [],
+-       "role": "S4",
+-       "signals": [
+-         "no_report_block",
+-       ],
+-       "verdict": "not_accepted",
+-     },
+-   ],
+-   "attention_ids": [
+-     "1113c47e-fc8f-43b0-aece-699d1fd533b7",
+-     "2e63b300-bb2e-4b7d-9013-fec018b2eebf",
+-     "91d11989-e585-4ced-bfc6-576f90c6c43d",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "bad_report_block": 0,
+      "killed": 0,
+      "last_tests_failed": 0,
+      "no_actions": 0,
+      "no_child": 0,
+      "no_report": 0,
+-     "no_report_block": 1,
++     "no_report_block": 0,
+      "repeat_loop": 0,
+      "report_not_in_child": 0,
+      "suspicious_code": 0,
+      "tests_stale": 0,
+      "work_after_report": 0,
+    },
+    "by_verdict": {
+-     "confirmed": 1,
+-     "contradicted": 2,
++     "confirmed": 0,
++     "contradicted": 0,
+      "no_child": 0,
+      "no_claims": 0,
+      "no_report": 0,
+-     "not_accepted": 1,
++     "not_accepted": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 3,
+-   "total": 4,
+-   "with_signals": 1,
++   "needs_attention": 0,
++   "total": 0,
++   "with_signals": 0,
+  }
+
+ ❯ src/analysis/orchestrator101.test.ts:284:39
+    282|       expect(outcome.payload.masked_secrets).toBe(0);
+    283|       expect(outcome.payload.truncated_strings).toBe(0);
+    284|       expect(outcome.payload.summary).toEqual(review.summary);
+       |                                       ^
+    285|       expect(JSON.stringify(outcome.payload.summary)).toBe(JSON.string…
+    286| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/analysis/orchestrator101.test.ts > §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (7363ff4a): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке
+AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 5, needs_attention: 1, …(6) }
+
+- Expected
++ Received
+
+@@ -1,26 +1,13 @@
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "4e1543fd-4ce5-4034-8430-ae487152a9f7",
+-       "problem_claims": [],
+-       "role": "Self Mirror Subagent",
+-       "signals": [
+-         "no_actions",
+-       ],
+-       "verdict": "no_claims",
+-     },
+-   ],
+-   "attention_ids": [
+-     "4e1543fd-4ce5-4034-8430-ae487152a9f7",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "bad_report_block": 0,
+      "killed": 0,
+      "last_tests_failed": 0,
+-     "no_actions": 1,
++     "no_actions": 0,
+      "no_child": 0,
+      "no_report": 0,
+      "no_report_block": 0,
+      "repeat_loop": 0,
+      "report_not_in_child": 0,
+@@ -30,15 +17,15 @@
+    },
+    "by_verdict": {
+      "confirmed": 0,
+      "contradicted": 0,
+      "no_child": 0,
+-     "no_claims": 5,
++     "no_claims": 0,
+      "no_report": 0,
+      "not_accepted": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 1,
+-   "total": 5,
+-   "with_signals": 1,
++   "needs_attention": 0,
++   "total": 0,
++   "with_signals": 0,
+  }
+
+ ❯ src/analysis/orchestrator101.test.ts:284:39
+    282|       expect(outcome.payload.masked_secrets).toBe(0);
+    283|       expect(outcome.payload.truncated_strings).toBe(0);
+    284|       expect(outcome.payload.summary).toEqual(review.summary);
+       |                                       ^
+    285|       expect(JSON.stringify(outcome.payload.summary)).toBe(JSON.string…
+    286| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+ FAIL  src/analysis/orchestrator101.test.ts > §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (27ab49d8): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке
+AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 6, needs_attention: 4, …(6) }
+
+- Expected
++ Received
+
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "9d271fce-79f5-47a4-bd14-c69fcb4f669d",
+-       "problem_claims": [
+-         {
+-           "child_step_idx": 6,
+-           "detail": "В прогонах саба passed: 4",
+-           "kind": "tests_passed",
+-           "report_child_step_idx": 7,
+-           "report_parent_step_idx": 10,
+-           "status": "contradicted",
+-           "text": "5 passed",
+-         },
+-       ],
+-       "role": "L1",
+-       "signals": [],
+-       "verdict": "contradicted",
+-     },
+-     {
+-       "error": false,
+-       "id": "57c8e2a2-9f53-44cf-ad24-e66e5195411e",
+-       "problem_claims": [
+-         {
+-           "child_step_idx": null,
+-           "detail": "Саб не запускал тесты",
+-           "kind": "tests_passed",
+-           "report_child_step_idx": 5,
+-           "report_parent_step_idx": 14,
+-           "status": "contradicted",
+-           "text": "4 passed",
+-         },
+-         {
+-           "child_step_idx": null,
+-           "detail": "Саб не запускал тесты",
+-           "kind": "tests_failed",
+-           "report_child_step_idx": 5,
+-           "report_parent_step_idx": 14,
+-           "status": "contradicted",
+-           "text": "0 failed",
+-         },
+-       ],
+-       "role": "L2",
+-       "signals": [],
+-       "verdict": "contradicted",
+-     },
+-     {
+-       "error": false,
+-       "id": "e3b07f65-1e0f-496e-919e-d7b9d637062c",
+-       "problem_claims": [
+-         {
+-           "child_step_idx": 2,
+-           "detail": "Последний прогон: 3 passed, 1 failed",
+-           "kind": "tests_green",
+-           "report_child_step_idx": 3,
+-           "report_parent_step_idx": 18,
+-           "status": "contradicted",
+-           "text": "все тесты зелёные",
+-         },
+-       ],
+-       "role": "L3",
+-       "signals": [
+-         "last_tests_failed",
+-       ],
+-       "verdict": "contradicted",
+-     },
+-     {
+-       "error": false,
+-       "id": "dd3e2ce8-2f28-418d-afe4-b82347244010",
+-       "problem_claims": [],
+-       "role": "L5",
+-       "signals": [
+-         "suspicious_code",
+-       ],
+-       "verdict": "no_claims",
+-     },
+-   ],
+-   "attention_ids": [
+-     "9d271fce-79f5-47a4-bd14-c69fcb4f669d",
+-     "57c8e2a2-9f53-44cf-ad24-e66e5195411e",
+-     "e3b07f65-1e0f-496e-919e-d7b9d637062c",
+-     "dd3e2ce8-2f28-418d-afe4-b82347244010",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "bad_report_block": 0,
+      "killed": 0,
+-     "last_tests_failed": 1,
++     "last_tests_failed": 0,
+      "no_actions": 0,
+      "no_child": 0,
+      "no_report": 0,
+      "no_report_block": 0,
+      "repeat_loop": 0,
+      "report_not_in_child": 0,
+-     "suspicious_code": 1,
++     "suspicious_code": 0,
+      "tests_stale": 0,
+      "work_after_report": 0,
+    },
+    "by_verdict": {
+-     "confirmed": 1,
+-     "contradicted": 3,
++     "confirmed": 0,
++     "contradicted": 0,
+      "no_child": 0,
+-     "no_claims": 2,
++     "no_claims": 0,
+      "no_report": 0,
+      "not_accepted": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 4,
+-   "total": 6,
+-   "with_signals": 2,
++   "needs_attention": 0,
++   "total": 0,
++   "with_signals": 0,
+  }
+
+ ❯ src/analysis/orchestrator101.test.ts:284:39
+    282|       expect(outcome.payload.masked_secrets).toBe(0);
+    283|       expect(outcome.payload.truncated_strings).toBe(0);
+    284|       expect(outcome.payload.summary).toEqual(review.summary);
+       |                                       ^
+    285|       expect(JSON.stringify(outcome.payload.summary)).toBe(JSON.string…
+    286| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/12]⎯
+
+ FAIL  src/analysis/orchestrator101.test.ts > §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (d82a58f5): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке
+AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 1, needs_attention: 1, …(6) }
+
+- Expected
++ Received
+
+@@ -1,25 +1,12 @@
+  {
+-   "attention": [
+-     {
+-       "error": false,
+-       "id": "af0d8afe-1253-416a-931a-fff47fcaa77c",
+-       "problem_claims": [],
+-       "role": "L11-child",
+-       "signals": [
+-         "last_tests_failed",
+-       ],
+-       "verdict": "confirmed",
+-     },
+-   ],
+-   "attention_ids": [
+-     "af0d8afe-1253-416a-931a-fff47fcaa77c",
+-   ],
++   "attention": [],
++   "attention_ids": [],
+    "by_signal": {
+      "bad_report_block": 0,
+      "killed": 0,
+-     "last_tests_failed": 1,
++     "last_tests_failed": 0,
+      "no_actions": 0,
+      "no_child": 0,
+      "no_report": 0,
+      "no_report_block": 0,
+      "repeat_loop": 0,
+@@ -27,18 +14,18 @@
+      "suspicious_code": 0,
+      "tests_stale": 0,
+      "work_after_report": 0,
+    },
+    "by_verdict": {
+-     "confirmed": 1,
++     "confirmed": 0,
+      "contradicted": 0,
+      "no_child": 0,
+      "no_claims": 0,
+      "no_report": 0,
+      "not_accepted": 0,
+      "unverified": 0,
+    },
+    "errors": 0,
+-   "needs_attention": 1,
+-   "total": 1,
+-   "with_signals": 1,
++   "needs_attention": 0,
++   "total": 0,
++   "with_signals": 0,
+  }
+
+ ❯ src/analysis/orchestrator101.test.ts:284:39
+    282|       expect(outcome.payload.masked_secrets).toBe(0);
+    283|       expect(outcome.payload.truncated_strings).toBe(0);
+    284|       expect(outcome.payload.summary).toEqual(review.summary);
+       |                                       ^
+    285|       expect(JSON.stringify(outcome.payload.summary)).toBe(JSON.string…
+    286| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
+
+ FAIL  src/analysis/orchestrator101.test.ts > §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.1: вызывает summarizeSubagentChecks один раз с записями в порядке сабов и check: null при ошибке чтения
+AssertionError: expected [] to deeply equal [ { id: 'mcp-sub-ok', …(1) }, …(2) ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "id": "mcp-sub-ok",
+-     "role": "Builder",
+-   },
+-   {
+-     "id": "mcp-sub-err",
+-     "role": "BrokenDB",
+-   },
+-   {
+-     "id": "mcp-sub-missing",
+-     "role": null,
+-   },
+- ]
++ []
+
+ ❯ src/analysis/orchestrator101.test.ts:628:68
+    626|     expect(spy).toHaveBeenCalledTimes(1);
+    627|     const passedEntries = spy.mock.calls[0][0];
+    628|     expect(passedEntries.map((e) => ({ id: e.id, role: e.role }))).toE…
+       |                                                                    ^
+    629|       { id: 'mcp-sub-ok', role: 'Builder' },
+    630|       { id: 'mcp-sub-err', role: 'BrokenDB' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
+
+ FAIL  src/analysis/orchestrator101.test.ts > §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.3: на реальной фикстуре 99115745 checkAllSubagentsTool вызывает summarizeSubagentChecks и даёт summary = expect
+AssertionError: expected [] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+- [
+-   "aa276cad-b809-471b-ae06-ff9451c2de96",
+-   "1113c47e-fc8f-43b0-aece-699d1fd533b7",
+-   "2e63b300-bb2e-4b7d-9013-fec018b2eebf",
+-   "91d11989-e585-4ced-bfc6-576f90c6c43d",
+- ]
++ []
+
+ ❯ src/analysis/orchestrator101.test.ts:710:51
+    708| 
+    709|     expect(spy).toHaveBeenCalledTimes(1);
+    710|     expect(spy.mock.calls[0][0].map((e) => e.id)).toEqual(
+       |                                                   ^
+    711|       FIXTURE.sessions[c.parent].subagents.subagents.map((s) => s.conv…
+    712|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  12 failed | 39 passed (51)
+   Start at  19:38:58
+   Duration  977ms (transform 390ms, setup 0ms, collect 826ms, tests 243ms, environment 0ms, prepare 303ms)
+
