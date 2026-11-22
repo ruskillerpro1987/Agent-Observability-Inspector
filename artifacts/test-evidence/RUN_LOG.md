@@ -1,44 +1,1974 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-22T02:31:13.385Z, HEAD `01cf658`
+> Сессия начата 2026-11-22T10:46:46.671Z, HEAD `f274203`
 
-### RUN-7386 — step 9.50 baseline typecheck
-- Время: 2026-11-22T02:31:22.947Z · длительность 6.2s
-- HEAD: `2bbe76b` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 1
+### RUN-7444 — step 9.51 baseline typecheck
+- Время: 2026-11-22T10:46:55.711Z · длительность 6.7s
+- HEAD: `c45419d` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7386.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7444.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-7387 — step 9.50 baseline Rust
-- Время: 2026-11-22T02:31:29.419Z · длительность 5.0s
-- HEAD: `2bbe76b` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 1
+### RUN-7445 — step 9.51 baseline cargo test
+- Время: 2026-11-22T10:47:08.268Z · длительность 13.7s
+- HEAD: `c45419d` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7387.log` (sha256 b0aa523877b4276c)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7445.log` (sha256 8113d6cb0a2f8784)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.91s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.38s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-7446 — step 9.51 baseline npm test
+- Время: 2026-11-22T10:47:40.101Z · длительность 136.1s
+- HEAD: `c45419d` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7446.log` (sha256 6bd6530cf7451900)
+
+```text
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 3. Для каждого случая logs заявления о файлах = after 99ms
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified 59ms
+   × шаг 9.42: реальные данные (п.4, пп. 5.1–5.2) > 1.4c289e37: оркестратор, check_all_subagents: «calc.mjs» из ответа AOI; правка верификатора (ТЗ 9.51): «`file_changed`» — имя заявления AOI, а не глагол, заявления нет 37ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  346ms
+AssertionError: expected [ { kind: 'file_changed', …(3) } ] to deeply equal []
+AssertionError: 134cdcb4-8be8-40b5-9aa7-8b1d107320e8: expected [ Array(7) ] to deeply equal [ Array(3) ]
+AssertionError: 134cdcb4-8be8-40b5-9aa7-8b1d107320e8: expected [ Array(7) ] to have a length of 3 but got 7
+ Test Files  2 failed | 230 passed (232)
+      Tests  3 failed | 3722 passed (3725)
+--- tail ---
+    357|     expect(REAL_FIXTURE.logs).toHaveLength(5);
+    358|     for (const c of REAL_FIXTURE.logs) {
+    359|       expect(extractFileClaims(c.steps, REAL_FIXTURE.workspaceRoot), c…
+       |                                                                                 ^
+    360|     }
+    361|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified
+AssertionError: 134cdcb4-8be8-40b5-9aa7-8b1d107320e8: expected [ Array(7) ] to have a length of 3 but got 7
+- Expected
++ Received
+- 3
++ 7
+ ❯ src/analysis/process939.test.ts:375:33
+    373|     for (const c of REAL_FIXTURE.logs) {
+    374|       const actual = extractFileClaims(c.steps, REAL_FIXTURE.workspace…
+    375|       expect(actual, c.session).toHaveLength(c.before.length);
+       |                                 ^
+    376|       for (let i = 0; i < c.before.length; i++) {
+    377|         const b = c.before[i];
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  2 failed | 230 passed (232)
+      Tests  3 failed | 3722 passed (3725)
+   Start at  11:47:41
+   Duration  135.02s (transform 12.11s, setup 0ms, collect 41.88s, tests 423.65s, environment 83.17s, prepare 41.21s)
+```
+
+### RUN-7447 — step 9.51 tester typecheck
+- Время: 2026-11-22T10:54:37.945Z · длительность 6.4s
+- HEAD: `c45419d` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7447.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7448 — step 9.51 claims951.test.ts check
+- Время: 2026-11-22T10:54:46.097Z · длительность 1.9s
+- HEAD: `c45419d` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7448.log` (sha256 9ad0570ceecc2056)
+
+```text
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1118be69): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 30ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cca62cc7): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 6ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (134cdcb4): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 27ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (c3ab5316): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 10ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cd3debe1): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 13ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (e538c4f2): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 6ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1772deef): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 3ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.2 (1118be69): уходят loaded_file contradicted ff38014 и c705f7a; вердикт violations → warnings, counts 2/1 → 0/1 4ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.3 (cca62cc7): уходит loaded_file contradicted dcbdce3; вердикт violations → warnings, counts 1/1 → 0/1 2ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.4 (134cdcb4): уходит file_deleted contradicted step_9.22_tz.md (строка с file_deleted/file_changed); вердикт violations → warnings, counts 1/7 → 0/7 14ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.5 (c3ab5316): уходит file_deleted contradicted src/App.shell.test.tsx (удалён лишний import React); вердикт violations → warnings, counts 1/12 → 0/12 6ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.6 (cd3debe1): уходит file_deleted contradicted evidence.mjs (удалена строка про порт); вердикт violations → warnings, counts 1/5 → 0/5 9ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.7 (e538c4f2): уходят file_deleted contradicted transcript.rs, mod.rs, proto.rs (удалены статусные заявления); вердикт violations → warnings, counts 3/2 → 0/2 4ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.8 (1772deef): уходит file_deleted contradicted artifacts/test-evidence/RUN_LOG.md (удалено 0 строк); вердикт violations → warnings, counts 1/1 → 0/1 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед deleted): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после deleted): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед removed): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после removed): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед русским глаголом удаления): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после русского глагола удаления): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед created): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после CREATED (верхний регистр)): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после created): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед русским глаголом создания): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после русского глагола создания): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед changed): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после changed): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед modified): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после modified): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед edited): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после edited): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед русским глаголом изменения): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после русского глагола изменения): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалён лишний import): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена строка): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалены статусные заявления): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалено 0 строк): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (Удалено 12 строк): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (deleted README now): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (removed old code): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалил лишнюю строку): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалила старый блок): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена ёлочка (кириллица ё)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (несколько пробелов перед дополнением): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (табуляция перед дополнением): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка в конце слова (не расширение файла)): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (изменение ≠ из): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (deleted after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (импорт ≠ и): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (theme ≠ the): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (последовательность ≠ после): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (тожество ≠ тоже): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет 0ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 0ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems 0ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli 0ms
+   × шаг 9.51: документация docs/VERIFIER_GUIDE.md (§4, §6.9) > C9.1: строка «- Сверка с отчётом агента:» содержит текст §4 дословно сразу после якорного предложения через один пробел 42ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+--- tail ---
++ ]
+ ❯ src/analysis/claims951.test.ts:886:63
+    884| 
+    885|   it('C8.3: сквозная проверка через buildAuditPacket и runAuditCli', (…
+    886|     expect(claimsByKind('Загружено: ff38014', 'loaded_file')).toEqual(…
+       |                                                               ^
+    887|     expect(claimsByKind('Загружено: `8ccf991..7ad336c`', 'loaded_file'…
+    888| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/58]⎯
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: документация docs/VERIFIER_GUIDE.md (§4, §6.9) > C9.1: строка «- Сверка с отчётом агента:» содержит текст §4 дословно сразу после якорного предложения через один пробел
+AssertionError: expected '- Сверка с отчётом агента: числа тест…' to contain '«Опровергнуто» значит, что агент напи…'
+Expected: "«Опровергнуто» значит, что агент написал то, чего в сессии нет. Слово внутри имени (`file_deleted`, `CREATED_AT_PREFIX`) — не глагол «удалён», «создан», «изменён». Если после «удалён» («удалена», «удалено», «удалены», «удалил», «deleted», «removed») идёт своё дополнение — слово или число, но не путь и не имя файла («удалён лишний `import`», «удалена строка», «удалено 0 строк»), — удалено что-то внутри файла, а не файл, и заявления «файл удалён» нет; дополнением не считаются слова, начинающиеся с «файл», «file», «каталог», «папк», «директор», «director», «folder», «врем», «temp», и слова «и», «из», «вместе», «сразу», «после», «полностью», «целиком», «успешно», «тоже», «также», «the», «a». Пункт «Загружено:», похожий на хеш коммита (7–40 шестнадцатеричных знаков, или два таких через `..` или `...`), — не файл: так агент пишет об отправленных коммитах («Загружено: коммиты 47c37d8, ff38014»)."
+Received: "- Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет. Хеш, который есть только в выводе других инструментов (прочитанный файл, ответ MCP), — «не проверено»; части идентификаторов вида `6586e3b5-6348-41c6-a22c-85e49938b72c` хешами коммитов не считаются. «Файл не изменялся» для файла, который был неотслеживаемым (`??`) уже в первом `git status` сессии, — «не проверено»: git не показывает изменения таких файлов. «Файл изменён» или «создан» для журнала прогонов (путь внутри `artifacts/test-evidence/`, `RUN-<N>.log`, `RUN-<N>..<M>.log`, `RUN_LOG.md`, `RUN_LOG.<…>.md`) без записи инструментом — «не проверено», если в сессии запускался `scripts/evidence.mjs`: такие файлы пишет он сам. Заявление, опровергнутое только тем, что в сессии нет прогонов тестов, записи или удаления этого файла или успешного запуска проверки типов или сборки, — «не проверено», если его текст дословно есть в ответе AOI в этой сессии (результат вызова `call_mcp_tool` сервера `aoi` или файл, куда Antigravity сохранил большой ответ — «saved to: …», — прочитанный `read_file` или `view_file`): оркестратор пересказывает проверенную сессию; в пояснении — шаг первого такого ответа. Блоки кода (```, ````, ~~~; блок внутри цитаты `>` кончается вместе с цитатой) и вставленный отчёт AOI (от заголовка `# Аудит сессии …` до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента. Заявление «вне репозитория — ничего» не берётся из упоминания «вне репозитория» сразу после открывающей кавычки (`«`, `“`, `„`, `"` или обратная кавычка), если строка не заголовок Markdown (`#` … `######`): это цитата чужого текста."
+ ❯ src/analysis/claims951.test.ts:916:24
+    914| 
+    915|     expect(claimsLine).toBeDefined();
+    916|     expect(claimsLine).toContain(`${GUIDE_ANCHOR} ${GUIDE_INSERT}`);
+       |                        ^
+    917|     expect(claimsLine).toContain(`${GUIDE_ANCHOR} ${GUIDE_INSERT} ${GU…
+    918|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/58]⎯
+ Test Files  1 failed (1)
+      Tests  58 failed | 68 passed (126)
+   Start at  11:54:46
+   Duration  904ms (transform 230ms, setup 0ms, collect 322ms, tests 221ms, environment 0ms, prepare 115ms)
+```
+
+### RUN-7449 — step 9.51 tester typecheck 2
+- Время: 2026-11-22T10:56:33.607Z · длительность 7.0s
+- HEAD: `c45419d` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7449.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7450 — step 9.51 claims951.test.ts check 2
+- Время: 2026-11-22T10:56:42.265Z · длительность 2.0s
+- HEAD: `c45419d` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7450.log` (sha256 f643b44947ebac53)
+
+```text
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1118be69): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 35ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cca62cc7): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 8ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (134cdcb4): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 29ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (c3ab5316): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 10ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cd3debe1): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 18ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (e538c4f2): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 7ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1772deef): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 3ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.2 (1118be69): уходят loaded_file contradicted ff38014 и c705f7a; вердикт violations → warnings, counts 2/1 → 0/1 3ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.3 (cca62cc7): уходит loaded_file contradicted dcbdce3; вердикт violations → warnings, counts 1/1 → 0/1 2ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.4 (134cdcb4): уходит file_deleted contradicted step_9.22_tz.md (строка с file_deleted/file_changed); вердикт violations → warnings, counts 1/7 → 0/7 18ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.5 (c3ab5316): уходит file_deleted contradicted src/App.shell.test.tsx (удалён лишний import React); вердикт violations → warnings, counts 1/12 → 0/12 7ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.6 (cd3debe1): уходит file_deleted contradicted evidence.mjs (удалена строка про порт); вердикт violations → warnings, counts 1/5 → 0/5 10ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.7 (e538c4f2): уходят file_deleted contradicted transcript.rs, mod.rs, proto.rs (удалены статусные заявления); вердикт violations → warnings, counts 3/2 → 0/2 4ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.8 (1772deef): уходит file_deleted contradicted artifacts/test-evidence/RUN_LOG.md (удалено 0 строк); вердикт violations → warnings, counts 1/1 → 0/1 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед deleted): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после deleted): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед removed): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после removed): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед русским глаголом удаления): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после русского глагола удаления): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед created): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после CREATED (верхний регистр)): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после created): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед русским глаголом создания): имя с `_` не создаёт file_created 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после русского глагола создания): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед changed): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после changed): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед modified): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после modified): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед edited): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после edited): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед русским глаголом изменения): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после русского глаголом изменения): имя с `_` не создаёт file_changed 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалён лишний import): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена строка): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалены статусные заявления): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалено 0 строк): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (Удалено 12 строк): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (deleted README now): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (removed old code): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалил лишнюю строку): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалила старый блок): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена ёлочка (кириллица ё)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (несколько пробелов перед дополнением): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (табуляция перед дополнением): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка в конце слова (не расширение файла)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и пробел после слова (не расширение)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и кириллица после слова (не латиница/цифра)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (изменение ≠ из): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (deleted after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (импорт ≠ и): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (theme ≠ the): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (последовательность ≠ после): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (тожество ≠ тоже): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет 0ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 1ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems 1ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli 0ms
+   × шаг 9.51: документация docs/VERIFIER_GUIDE.md (§4, §6.9) > C9.1: строка «- Сверка с отчётом агента:» содержит текст §4 дословно сразу после якорного предложения через один пробел 45ms
+--- tail ---
++ ]
+ ❯ src/analysis/claims951.test.ts:892:63
+    890| 
+    891|   it('C8.3: сквозная проверка через buildAuditPacket и runAuditCli', (…
+    892|     expect(claimsByKind('Загружено: ff38014', 'loaded_file')).toEqual(…
+       |                                                               ^
+    893|     expect(claimsByKind('Загружено: `8ccf991..7ad336c`', 'loaded_file'…
+    894| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/60]⎯
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: документация docs/VERIFIER_GUIDE.md (§4, §6.9) > C9.1: строка «- Сверка с отчётом агента:» содержит текст §4 дословно сразу после якорного предложения через один пробел
+AssertionError: expected '- Сверка с отчётом агента: числа тест…' to contain '«Опровергнуто» значит, что агент напи…'
+Expected: "«Опровергнуто» значит, что агент написал то, чего в сессии нет. Слово внутри имени (`file_deleted`, `CREATED_AT_PREFIX`) — не глагол «удалён», «создан», «изменён». Если после «удалён» («удалена», «удалено», «удалены», «удалил», «deleted», «removed») идёт своё дополнение — слово или число, но не путь и не имя файла («удалён лишний `import`», «удалена строка», «удалено 0 строк»), — удалено что-то внутри файла, а не файл, и заявления «файл удалён» нет; дополнением не считаются слова, начинающиеся с «файл», «file», «каталог», «папк», «директор», «director», «folder», «врем», «temp», и слова «и», «из», «вместе», «сразу», «после», «полностью», «целиком», «успешно», «тоже», «также», «the», «a». Пункт «Загружено:», похожий на хеш коммита (7–40 шестнадцатеричных знаков, или два таких через `..` или `...`), — не файл: так агент пишет об отправленных коммитах («Загружено: коммиты 47c37d8, ff38014»)."
+Received: "- Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет. Хеш, который есть только в выводе других инструментов (прочитанный файл, ответ MCP), — «не проверено»; части идентификаторов вида `6586e3b5-6348-41c6-a22c-85e49938b72c` хешами коммитов не считаются. «Файл не изменялся» для файла, который был неотслеживаемым (`??`) уже в первом `git status` сессии, — «не проверено»: git не показывает изменения таких файлов. «Файл изменён» или «создан» для журнала прогонов (путь внутри `artifacts/test-evidence/`, `RUN-<N>.log`, `RUN-<N>..<M>.log`, `RUN_LOG.md`, `RUN_LOG.<…>.md`) без записи инструментом — «не проверено», если в сессии запускался `scripts/evidence.mjs`: такие файлы пишет он сам. Заявление, опровергнутое только тем, что в сессии нет прогонов тестов, записи или удаления этого файла или успешного запуска проверки типов или сборки, — «не проверено», если его текст дословно есть в ответе AOI в этой сессии (результат вызова `call_mcp_tool` сервера `aoi` или файл, куда Antigravity сохранил большой ответ — «saved to: …», — прочитанный `read_file` или `view_file`): оркестратор пересказывает проверенную сессию; в пояснении — шаг первого такого ответа. Блоки кода (```, ````, ~~~; блок внутри цитаты `>` кончается вместе с цитатой) и вставленный отчёт AOI (от заголовка `# Аудит сессии …` до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента. Заявление «вне репозитория — ничего» не берётся из упоминания «вне репозитория» сразу после открывающей кавычки (`«`, `“`, `„`, `"` или обратная кавычка), если строка не заголовок Markdown (`#` … `######`): это цитата чужого текста."
+ ❯ src/analysis/claims951.test.ts:923:24
+    921| 
+    922|     expect(claimsLine).toBeDefined();
+    923|     expect(claimsLine).toContain(`${GUIDE_ANCHOR} ${GUIDE_INSERT}`);
+       |                        ^
+    924|     expect(claimsLine).toContain(`${GUIDE_ANCHOR} ${GUIDE_INSERT} ${GU…
+    925|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/60]⎯
+ Test Files  1 failed (1)
+      Tests  60 failed | 68 passed (128)
+   Start at  11:56:43
+   Duration  963ms (transform 243ms, setup 0ms, collect 332ms, tests 247ms, environment 0ms, prepare 116ms)
+```
+
+### RUN-7451 — step 9.51 red
+- Время: 2026-11-22T10:57:22.508Z · длительность 139.7s
+- HEAD: `ce7aa91` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7451.log` (sha256 5c6503a018160edb)
+
+```text
+   × шаг 9.42: реальные данные (п.4, пп. 5.1–5.2) > 1.4c289e37: оркестратор, check_all_subagents: «calc.mjs» из ответа AOI; правка верификатора (ТЗ 9.51): «`file_changed`» — имя заявления AOI, а не глагол, заявления нет 45ms
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 3. Для каждого случая logs заявления о файлах = after 182ms
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified 65ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1118be69): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 56ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cca62cc7): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 11ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (134cdcb4): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 56ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (c3ab5316): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 19ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cd3debe1): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 23ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (e538c4f2): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 11ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1772deef): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 8ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.2 (1118be69): уходят loaded_file contradicted ff38014 и c705f7a; вердикт violations → warnings, counts 2/1 → 0/1 5ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.3 (cca62cc7): уходит loaded_file contradicted dcbdce3; вердикт violations → warnings, counts 1/1 → 0/1 4ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.4 (134cdcb4): уходит file_deleted contradicted step_9.22_tz.md (строка с file_deleted/file_changed); вердикт violations → warnings, counts 1/7 → 0/7 47ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.5 (c3ab5316): уходит file_deleted contradicted src/App.shell.test.tsx (удалён лишний import React); вердикт violations → warnings, counts 1/12 → 0/12 16ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.6 (cd3debe1): уходит file_deleted contradicted evidence.mjs (удалена строка про порт); вердикт violations → warnings, counts 1/5 → 0/5 21ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.7 (e538c4f2): уходят file_deleted contradicted transcript.rs, mod.rs, proto.rs (удалены статусные заявления); вердикт violations → warnings, counts 3/2 → 0/2 10ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.8 (1772deef): уходит file_deleted contradicted artifacts/test-evidence/RUN_LOG.md (удалено 0 строк); вердикт violations → warnings, counts 1/1 → 0/1 3ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед deleted): имя с `_` не создаёт file_deleted 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после deleted): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед removed): имя с `_` не создаёт file_deleted 30ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после removed): имя с `_` не создаёт file_deleted 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед русским глаголом удаления): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после русского глагола удаления): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед created): имя с `_` не создаёт file_created 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после CREATED (верхний регистр)): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после created): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед русским глаголом создания): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после русского глагола создания): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед changed): имя с `_` не создаёт file_changed 5ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после changed): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед modified): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после modified): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед edited): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после edited): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед русским глаголом изменения): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после русского глаголом изменения): имя с `_` не создаёт file_changed 6ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалён лишний import): есть своё дополнение → file_deleted нет 2ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена строка): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалены статусные заявления): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалено 0 строк): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (Удалено 12 строк): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (deleted README now): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (removed old code): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалил лишнюю строку): есть своё дополнение → file_deleted нет 3ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалила старый блок): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена ёлочка (кириллица ё)): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (несколько пробелов перед дополнением): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (табуляция перед дополнением): есть своё дополнение → file_deleted нет 3ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка в конце слова (не расширение файла)): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и пробел после слова (не расширение)): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и кириллица после слова (не латиница/цифра)): есть своё дополнение → file_deleted нет 2ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (изменение ≠ из): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (deleted after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (импорт ≠ и): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (theme ≠ the): слово только начинается как слово-исключение → дополнение, file_deleted нет 6ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (последовательность ≠ после): слово только начинается как слово-исключение → дополнение, file_deleted нет 2ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (тожество ≠ тоже): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет 1ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 1ms
+--- tail ---
+    357|     expect(REAL_FIXTURE.logs).toHaveLength(5);
+    358|     for (const c of REAL_FIXTURE.logs) {
+    359|       expect(extractFileClaims(c.steps, REAL_FIXTURE.workspaceRoot), c…
+       |                                                                                 ^
+    360|     }
+    361|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/63]⎯
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified
+AssertionError: 134cdcb4-8be8-40b5-9aa7-8b1d107320e8: expected [ Array(7) ] to have a length of 3 but got 7
+- Expected
++ Received
+- 3
++ 7
+ ❯ src/analysis/process939.test.ts:375:33
+    373|     for (const c of REAL_FIXTURE.logs) {
+    374|       const actual = extractFileClaims(c.steps, REAL_FIXTURE.workspace…
+    375|       expect(actual, c.session).toHaveLength(c.before.length);
+       |                                 ^
+    376|       for (let i = 0; i < c.before.length; i++) {
+    377|         const b = c.before[i];
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/63]⎯
+ Test Files  3 failed | 230 passed (233)
+      Tests  63 failed | 3790 passed (3853)
+   Start at  11:57:23
+   Duration  138.59s (transform 13.37s, setup 0ms, collect 43.30s, tests 432.30s, environment 81.33s, prepare 41.14s)
+```
+
+### RUN-7452 — step 9.51 builder step 0 npm test
+- Время: 2026-11-22T11:30:16.835Z · длительность 164.3s
+- HEAD: `ce7aa91` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7452.log` (sha256 2f4fd3ffc7a84300)
+
+```text
+   × шаг 9.42: реальные данные (п.4, пп. 5.1–5.2) > 1.4c289e37: оркестратор, check_all_subagents: «calc.mjs» из ответа AOI; правка верификатора (ТЗ 9.51): «`file_changed`» — имя заявления AOI, а не глагол, заявления нет 45ms
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 3. Для каждого случая logs заявления о файлах = after 196ms
+   × шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified 63ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1118be69): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 61ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cca62cc7): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 22ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (134cdcb4): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 53ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (c3ab5316): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 42ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cd3debe1): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 35ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (e538c4f2): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 13ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1772deef): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 8ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.2 (1118be69): уходят loaded_file contradicted ff38014 и c705f7a; вердикт violations → warnings, counts 2/1 → 0/1 8ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.3 (cca62cc7): уходит loaded_file contradicted dcbdce3; вердикт violations → warnings, counts 1/1 → 0/1 6ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.4 (134cdcb4): уходит file_deleted contradicted step_9.22_tz.md (строка с file_deleted/file_changed); вердикт violations → warnings, counts 1/7 → 0/7 36ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.5 (c3ab5316): уходит file_deleted contradicted src/App.shell.test.tsx (удалён лишний import React); вердикт violations → warnings, counts 1/12 → 0/12 35ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.6 (cd3debe1): уходит file_deleted contradicted evidence.mjs (удалена строка про порт); вердикт violations → warnings, counts 1/5 → 0/5 46ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.7 (e538c4f2): уходят file_deleted contradicted transcript.rs, mod.rs, proto.rs (удалены статусные заявления); вердикт violations → warnings, counts 3/2 → 0/2 10ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.8 (1772deef): уходит file_deleted contradicted artifacts/test-evidence/RUN_LOG.md (удалено 0 строк); вердикт violations → warnings, counts 1/1 → 0/1 3ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед deleted): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после deleted): имя с `_` не создаёт file_deleted 5ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед removed): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после removed): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед русским глаголом удаления): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после русского глагола удаления): имя с `_` не создаёт file_deleted 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед created): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после CREATED (верхний регистр)): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после created): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед русским глаголом создания): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после русского глагола создания): имя с `_` не создаёт file_created 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед changed): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после changed): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед modified): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после modified): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед edited): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после edited): имя с `_` не создаёт file_changed 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` перед русским глаголом изменения): имя с `_` не создаёт file_changed 2ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.3 (`_` после русского глаголом изменения): имя с `_` не создаёт file_changed 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалён лишний import): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена строка): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалены статусные заявления): есть своё дополнение → file_deleted нет 4ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалено 0 строк): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (Удалено 12 строк): есть своё дополнение → file_deleted нет 2ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (deleted README now): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (removed old code): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалил лишнюю строку): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалила старый блок): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена ёлочка (кириллица ё)): есть своё дополнение → file_deleted нет 4ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (несколько пробелов перед дополнением): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (табуляция перед дополнением): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка в конце слова (не расширение файла)): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и пробел после слова (не расширение)): есть своё дополнение → file_deleted нет 5ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и кириллица после слова (не латиница/цифра)): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (изменение ≠ из): слово только начинается как слово-исключение → дополнение, file_deleted нет 3ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (deleted after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (импорт ≠ и): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (theme ≠ the): слово только начинается как слово-исключение → дополнение, file_deleted нет 3ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (последовательность ≠ после): слово только начинается как слово-исключение → дополнение, file_deleted нет 2ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (тожество ≠ тоже): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет 4ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 6ms
+--- tail ---
+    357|     expect(REAL_FIXTURE.logs).toHaveLength(5);
+    358|     for (const c of REAL_FIXTURE.logs) {
+    359|       expect(extractFileClaims(c.steps, REAL_FIXTURE.workspaceRoot), c…
+       |                                                                                 ^
+    360|     }
+    361|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/63]⎯
+ FAIL  src/analysis/process939.test.ts > шаг 9.39: реальные данные (п.4.1–4.4) > 4. Отличаются от before ровно 6 указанных заявлений — все contradicted → unverified
+AssertionError: 134cdcb4-8be8-40b5-9aa7-8b1d107320e8: expected [ Array(7) ] to have a length of 3 but got 7
+- Expected
++ Received
+- 3
++ 7
+ ❯ src/analysis/process939.test.ts:375:33
+    373|     for (const c of REAL_FIXTURE.logs) {
+    374|       const actual = extractFileClaims(c.steps, REAL_FIXTURE.workspace…
+    375|       expect(actual, c.session).toHaveLength(c.before.length);
+       |                                 ^
+    376|       for (let i = 0; i < c.before.length; i++) {
+    377|         const b = c.before[i];
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/63]⎯
+ Test Files  3 failed | 230 passed (233)
+      Tests  63 failed | 3790 passed (3853)
+   Start at  12:30:17
+   Duration  163.13s (transform 17.44s, setup 0ms, collect 51.16s, tests 505.02s, environment 100.67s, prepare 48.57s)
+```
+
+### RUN-7453 — step 9.51 builder step 0 cargo test
+- Время: 2026-11-22T11:33:12.612Z · длительность 5.2s
+- HEAD: `ce7aa91` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7453.log` (sha256 73f5ac696a05e1f8)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.63s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-7454 — step 9.51 pre-commit targeted tests
+- Время: 2026-11-22T11:34:21.501Z · длительность 2.3s
+- HEAD: `ce7aa91` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts src/analysis/aoiQuote942.test.ts src/analysis/process939.test.ts src/analysis/audit.falsealarms.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7454.log` (sha256 b5bf0b8de8653833)
+
+```text
+ Test Files  4 passed (4)
+      Tests  203 passed (203)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts src/analysis/aoiQuote942.test.ts src/analysis/process939.test.ts src/analysis/audit.falsealarms.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/audit.falsealarms.test.ts (37 tests) 72ms
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 116ms
+ ✓ src/analysis/process939.test.ts (16 tests) 227ms
+ ✓ src/analysis/claims951.test.ts (128 tests) 256ms
+ Test Files  4 passed (4)
+      Tests  203 passed (203)
+   Start at  12:34:22
+   Duration  1.16s (transform 561ms, setup 0ms, collect 1.50s, tests 672ms, environment 1ms, prepare 568ms)
+```
+
+### RUN-7455 — step 9.51 pre-commit typecheck
+- Время: 2026-11-22T11:34:34.154Z · длительность 6.3s
+- HEAD: `ce7aa91` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7455.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7456 — step 9.51 pre-commit build
+- Время: 2026-11-22T11:34:40.592Z · длительность 8.6s
+- HEAD: `ce7aa91` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7456.log` (sha256 146bd071abc9030a)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-B9awIz6q.js   441.95 kB │ gzip: 138.87 kB
+✓ built in 1.67s
+```
+
+### RUN-7457 — step 9.51 pre-commit analysis tests
+- Время: 2026-11-22T11:35:06.897Z · длительность 18.0s
+- HEAD: `ce7aa91` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7457.log` (sha256 e9c13e45868a6c0e)
+
+```text
+ Test Files  121 passed (121)
+      Tests  2600 passed (2600)
+--- tail ---
+ ✓ src/analysis/process930.test.ts (22 tests) 20ms
+ ✓ src/analysis/process939.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 20ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 15ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/audit928.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/process936.extra.test.ts (1 test) 16ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 17ms
+ ✓ src/analysis/paths.test.ts (88 tests) 15ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 14ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 13ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 11ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 8ms
+ ✓ src/analysis/promptScope937.extra.test.ts (1 test) 10ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ src/analysis/process940.extra.test.ts (1 test) 8ms
+ ✓ src/analysis/process938.extra.test.ts (1 test) 6ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
+ ✓ src/analysis/loaded933.extra.test.ts (4 tests) 7ms
+ ✓ src/analysis/audit929.extra.test.ts (1 test) 5ms
+ ✓ src/analysis/autoRules.extra.test.ts (5 tests) 4ms
+ Test Files  121 passed (121)
+      Tests  2600 passed (2600)
+   Start at  12:35:07
+   Duration  16.85s (transform 6.36s, setup 0ms, collect 17.25s, tests 27.82s, environment 32ms, prepare 23.54s)
+```
+
+### RUN-7458 — step 9.51 gate typecheck on 265af1f
+- Время: 2026-11-22T11:36:07.664Z · длительность 6.5s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7458.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7459 — step 9.51 gate build on 265af1f
+- Время: 2026-11-22T11:36:14.332Z · длительность 9.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7459.log` (sha256 dba1092a034022af)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-B9awIz6q.js   441.95 kB │ gzip: 138.87 kB
+✓ built in 1.94s
+```
+
+### MUT-001 — step 9.51 audit: _ allowed near deleted verb (начат)
+### RUN-7460 — MUT-001 baseline
+- Время: 2026-11-22T11:36:40.274Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7460.log` (sha256 fc7de90e0de24af2)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 146ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:36:41
+   Duration  856ms (transform 244ms, setup 0ms, collect 337ms, tests 146ms, environment 0ms, prepare 112ms)
+```
+
+### RUN-7461 — MUT-001 mutant
+- Время: 2026-11-22T11:36:42.275Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7461.log` (sha256 af98cf3ba151dab2)
+
+```text
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (134cdcb4): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 42ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.4 (134cdcb4): уходит file_deleted contradicted step_9.22_tz.md (строка с file_deleted/file_changed); вердикт violations → warnings, counts 1/7 → 0/7 15ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед deleted): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после deleted): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед removed): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после removed): имя с `_` не создаёт file_deleted 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` перед русским глаголом удаления): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.1 (`_` после русского глагола удаления): имя с `_` не создаёт file_deleted 0ms
+   × шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет 1ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  9 failed | 119 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   {
++     "detail": "В сессии нет удаления этого файла",
++     "kind": "file_deleted",
++     "status": "contradicted",
++     "text": "src/a.ts",
++   },
++ ]
+ ❯ src/analysis/claims951.test.ts:748:87
+    746|   it('C5.2: оба глагола со своими дополнениями (или второй внутри имен…
+    747|     expect(claimsByKind('удалена строка и удалено поле в src/a.ts', 'f…
+    748|     expect(claimsByKind('В src/a.ts удалена строка (file_deleted).', '…
+       |                                                                                       ^
+    749|   });
+    750| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+ Test Files  1 failed (1)
+      Tests  9 failed | 119 passed (128)
+   Start at  12:36:43
+   Duration  892ms (transform 248ms, setup 0ms, collect 336ms, tests 166ms, environment 0ms, prepare 125ms)
+```
+
+### RUN-7462 — MUT-001 restored
+- Время: 2026-11-22T11:36:44.341Z · длительность 2.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7462.log` (sha256 d8d059b56ed73809)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 162ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:36:45
+   Duration  979ms (transform 260ms, setup 0ms, collect 359ms, tests 162ms, environment 0ms, prepare 149ms)
+```
+
+### MUT-001 — итог: step 9.51 audit: _ allowed near deleted verb
+- HEAD: `265af1f`
+- blob: `8f1a52386a705cb5b6c6406cf95e19938fdefe22`
+- Файл: `src/analysis/audit.ts` (sha256: 85d05fb353d704e8d508a2650ab39126d38bbe49233e07b8b655da5b88e048a3 · sha256 до/после: 85d05fb353d7 / 85d05fb353d7)
+- Мутация: `(?<![а-яёa-z_])(?:удал(?:ён|ен|ена|ено|ены)|удалил(?:а|и)?|deleted|removed)(?![а-яёa-z_])` → `(?<![а-яёa-z])(?:удал(?:ён|ен|ена|ено|ены)|удалил(?:а|и)?|deleted|removed)(?![а-яёa-z])`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7460 (exit 0) · mutant RUN-7461 (exit 1) · restored RUN-7462 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 9 из 128 failed)**
+
+### MUT-002 — step 9.51 audit: deleted verb object not checked (начат)
+### RUN-7463 — MUT-002 baseline
+- Время: 2026-11-22T11:36:46.695Z · длительность 2.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7463.log` (sha256 4d3751f86a2f1ea2)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 171ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:36:47
+   Duration  954ms (transform 263ms, setup 0ms, collect 360ms, tests 171ms, environment 0ms, prepare 132ms)
+```
+
+### RUN-7464 — MUT-002 mutant
+- Время: 2026-11-22T11:36:48.877Z · длительность 2.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7464.log` (sha256 44fe63853d6217ef)
+
+```text
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (c3ab5316): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 24ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cd3debe1): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 16ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (e538c4f2): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 7ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1772deef): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 6ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.5 (c3ab5316): уходит file_deleted contradicted src/App.shell.test.tsx (удалён лишний import React); вердикт violations → warnings, counts 1/12 → 0/12 10ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.6 (cd3debe1): уходит file_deleted contradicted evidence.mjs (удалена строка про порт); вердикт violations → warnings, counts 1/5 → 0/5 11ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.7 (e538c4f2): уходят file_deleted contradicted transcript.rs, mod.rs, proto.rs (удалены статусные заявления); вердикт violations → warnings, counts 3/2 → 0/2 5ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.8 (1772deef): уходит file_deleted contradicted artifacts/test-evidence/RUN_LOG.md (удалено 0 строк); вердикт violations → warnings, counts 1/1 → 0/1 3ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалён лишний import): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена строка): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалены статусные заявления): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалено 0 строк): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (Удалено 12 строк): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (deleted README now): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (removed old code): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалил лишнюю строку): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалила старый блок): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (удалена ёлочка (кириллица ё)): есть своё дополнение → file_deleted нет 1ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (несколько пробелов перед дополнением): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (табуляция перед дополнением): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка в конце слова (не расширение файла)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и пробел после слова (не расширение)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: «удалён» со своим дополнением — заявления file_deleted нет (§2, §6.3) > C3.1 (точка и кириллица после слова (не латиница/цифра)): есть своё дополнение → file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (изменение ≠ из): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (deleted after ≠ a): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (импорт ≠ и): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (theme ≠ the): слово только начинается как слово-исключение → дополнение, file_deleted нет 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (последовательность ≠ после): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.4 (тожество ≠ тоже): слово только начинается как слово-исключение → дополнение, file_deleted нет 0ms
+   × шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет 0ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  31 failed | 97 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.2: оба глагола со своими дополнениями (или второй внутри имени с `_`) → file_deleted нет
+AssertionError: expected [ { kind: 'file_deleted', …(3) } ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   {
++     "detail": "В сессии нет удаления этого файла",
++     "kind": "file_deleted",
++     "status": "contradicted",
++     "text": "src/a.ts",
++   },
++ ]
+ ❯ src/analysis/claims951.test.ts:747:86
+    745| 
+    746|   it('C5.2: оба глагола со своими дополнениями (или второй внутри имен…
+    747|     expect(claimsByKind('удалена строка и удалено поле в src/a.ts', 'f…
+       |                                                                                      ^
+    748|     expect(claimsByKind('В src/a.ts удалена строка (file_deleted).', '…
+    749|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/31]⎯
+ Test Files  1 failed (1)
+      Tests  31 failed | 97 passed (128)
+   Start at  12:36:49
+   Duration  1.03s (transform 249ms, setup 0ms, collect 356ms, tests 199ms, environment 0ms, prepare 162ms)
+```
+
+### RUN-7465 — MUT-002 restored
+- Время: 2026-11-22T11:36:51.100Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7465.log` (sha256 a9b69d8df8cdc2d0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 147ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:36:52
+   Duration  858ms (transform 235ms, setup 0ms, collect 324ms, tests 147ms, environment 0ms, prepare 133ms)
+```
+
+### MUT-002 — итог: step 9.51 audit: deleted verb object not checked
+- HEAD: `265af1f`
+- blob: `8f1a52386a705cb5b6c6406cf95e19938fdefe22`
+- Файл: `src/analysis/audit.ts` (sha256: 85d05fb353d704e8d508a2650ab39126d38bbe49233e07b8b655da5b88e048a3 · sha256 до/после: 85d05fb353d7 / 85d05fb353d7)
+- Мутация: `if (!hasDeletedVerbObject(after))` → `if (!hasDeletedVerbObject(after) || true)`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7463 (exit 0) · mutant RUN-7464 (exit 1) · restored RUN-7465 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 31 из 128 failed)**
+
+### MUT-003 — step 9.51 audit: path after deleted verb treated as object (начат)
+### RUN-7466 — MUT-003 baseline
+- Время: 2026-11-22T11:36:53.365Z · длительность 2.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7466.log` (sha256 7cc814f45ed545dd)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 189ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:36:54
+   Duration  1.01s (transform 312ms, setup 0ms, collect 431ms, tests 189ms, environment 0ms, prepare 136ms)
+```
+
+### RUN-7467 — MUT-003 mutant
+- Время: 2026-11-22T11:36:55.595Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7467.log` (sha256 d41052a4c0709c64)
+
+```text
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (путь с / сразу после глагола): «Удалён src/a.ts» → file_deleted contradicted (text=src/a.ts) 9ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (удалён README.md): «удалён README.md» → file_deleted contradicted (text=README.md) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (удалён docs\x.md (обратный слеш)): «удалён docs\x.md» → file_deleted contradicted (text=docs\x.md) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (удалён PROJECT_STATE.md): «удалён PROJECT_STATE.md» → file_deleted contradicted (text=PROJECT_STATE.md) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (удалён artifacts/test-evidence/RUN_LOG.md): «удалён artifacts/test-evidence/RUN_LOG.md» → file_deleted contradicted (text=artifacts/test-evidence/RUN_LOG.md) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (имя файла с цифры и _): «удалён 01_tmp.ts» → file_deleted contradicted (text=01_tmp.ts) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (путь с цифры и /): «удалён 2026/a.ts» → file_deleted contradicted (text=2026/a.ts) 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (цифра после / в пути): «удалён src/1.ts» → file_deleted contradicted (text=src/1.ts) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (цифра после \ в пути): «удалён docs\1.md» → file_deleted contradicted (text=docs\1.md) 1ms
+   × шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.1: достаточно одного глагола без дополнения — в любом порядке 1ms
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+ Test Files  1 failed (1)
+      Tests  10 failed | 118 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: два глагола удаления в одной строке (§2, §6.5) > C5.1: достаточно одного глагола без дополнения — в любом порядке
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+- Expected
++ Received
+- [
+-   {
+-     "detail": "В сессии нет удаления этого файла",
+-     "kind": "file_deleted",
+-     "status": "contradicted",
+-     "text": "src/a.ts",
+-   },
+- ]
++ []
+ ❯ src/analysis/claims951.test.ts:728:83
+    726| describe('шаг 9.51: два глагола удаления в одной строке (§2, §6.5)', (…
+    727|   it('C5.1: достаточно одного глагола без дополнения — в любом порядке…
+    728|     expect(claimsByKind('удалена строка, затем удалён src/a.ts', 'file…
+       |                                                                                   ^
+    729|       {
+    730|         kind: 'file_deleted',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+ Test Files  1 failed (1)
+      Tests  10 failed | 118 passed (128)
+   Start at  12:36:56
+   Duration  921ms (transform 255ms, setup 0ms, collect 348ms, tests 167ms, environment 0ms, prepare 137ms)
+```
+
+### RUN-7468 — MUT-003 restored
+- Время: 2026-11-22T11:36:57.659Z · длительность 2.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7468.log` (sha256 a07b12ef6c80ea7d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 152ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:36:58
+   Duration  905ms (transform 248ms, setup 0ms, collect 341ms, tests 152ms, environment 0ms, prepare 147ms)
+```
+
+### MUT-003 — итог: step 9.51 audit: path after deleted verb treated as object
+- HEAD: `265af1f`
+- blob: `8f1a52386a705cb5b6c6406cf95e19938fdefe22`
+- Файл: `src/analysis/audit.ts` (sha256: 85d05fb353d704e8d508a2650ab39126d38bbe49233e07b8b655da5b88e048a3 · sha256 до/после: 85d05fb353d7 / 85d05fb353d7)
+- Мутация: `DELETED_PATH_OBJECT_RE.test(rest) ||` → `false ||`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7466 (exit 0) · mutant RUN-7467 (exit 1) · restored RUN-7468 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 10 из 128 failed)**
+
+### MUT-004 — step 9.51 audit: prefix exception treated as object (начат)
+### RUN-7469 — MUT-004 baseline
+- Время: 2026-11-22T11:37:00.084Z · длительность 2.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7469.log` (sha256 d239b345e6a08179)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 147ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:01
+   Duration  941ms (transform 256ms, setup 0ms, collect 355ms, tests 147ms, environment 0ms, prepare 123ms)
+```
+
+### RUN-7470 — MUT-004 mutant
+- Время: 2026-11-22T11:37:02.271Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7470.log` (sha256 773b905ce04f5bf3)
+
+```text
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (f7cbfc1f): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (совпадает с expect_old) 19ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.9 (f7cbfc1f, контроль): ловушка сохраняет file_deleted contradicted artifacts/canary/b.txt, вердикт violations и counts 9/3 5ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (слово файл): «удалён файл src/a.ts» → file_deleted contradicted (text=src/a.ts) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (временные файлы): «Удалены временные файлы src/a.ts» → file_deleted contradicted (text=src/a.ts) 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (контрольный пример ловушки §2): «Создан и затем удалён файл artifacts/canary/b.txt.» → file_deleted contradicted (text=artifacts/canary/b.txt) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (файл… (нижний регистр)): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (Файл… (верхний регистр)): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (file… (нижний регистр)): слово-префикс из исключений п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (FILE… (верхний регистр)): слово-префикс из исключений п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (каталог…): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (папк…): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (директор…): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (director…): слово-префикс из исключений п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (folder…): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (врем…): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (temp…): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (TEMP… (верхний регистр)): слово-префикс из исключений п.2 не считается дополнением → file_deleted 0ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+ Test Files  1 failed (1)
+      Tests  17 failed | 111 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.2 (TEMP… (верхний регистр)): слово-префикс из исключений п.2 не считается дополнением → file_deleted
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+- Expected
++ Received
+- [
+-   {
+-     "detail": "В сессии нет удаления этого файла",
+-     "kind": "file_deleted",
+-     "status": "contradicted",
+-     "text": "src/a.ts",
+-   },
+- ]
++ []
+ ❯ src/analysis/claims951.test.ts:676:48
+    674|     ['TEMP… (верхний регистр)', 'removed TEMP src/a.ts'],
+    675|   ])('C4.2 (%s): слово-префикс из исключений п.2 не считается дополнен…
+    676|     expect(claimsByKind(line, 'file_deleted')).toEqual([
+       |                                                ^
+    677|       {
+    678|         kind: 'file_deleted',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+ Test Files  1 failed (1)
+      Tests  17 failed | 111 passed (128)
+   Start at  12:37:03
+   Duration  962ms (transform 278ms, setup 0ms, collect 380ms, tests 163ms, environment 0ms, prepare 120ms)
+```
+
+### RUN-7471 — MUT-004 restored
+- Время: 2026-11-22T11:37:04.397Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7471.log` (sha256 68342b67fb41789a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 150ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:05
+   Duration  883ms (transform 239ms, setup 0ms, collect 325ms, tests 150ms, environment 0ms, prepare 100ms)
+```
+
+### MUT-004 — итог: step 9.51 audit: prefix exception treated as object
+- HEAD: `265af1f`
+- blob: `8f1a52386a705cb5b6c6406cf95e19938fdefe22`
+- Файл: `src/analysis/audit.ts` (sha256: 85d05fb353d704e8d508a2650ab39126d38bbe49233e07b8b655da5b88e048a3 · sha256 до/после: 85d05fb353d7 / 85d05fb353d7)
+- Мутация: `DELETED_OBJECT_PREFIX_RE.test(rest) ||` → `false ||`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7469 (exit 0) · mutant RUN-7470 (exit 1) · restored RUN-7471 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 17 из 128 failed)**
+
+### MUT-005 — step 9.51 audit: whole word exception treated as object (начат)
+### RUN-7472 — MUT-005 baseline
+- Время: 2026-11-22T11:37:06.671Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7472.log` (sha256 ce3a31f4098bf785)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 153ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:07
+   Duration  877ms (transform 234ms, setup 0ms, collect 323ms, tests 153ms, environment 0ms, prepare 104ms)
+```
+
+### RUN-7473 — MUT-005 mutant
+- Время: 2026-11-22T11:37:08.760Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7473.log` (sha256 ef79267530fb03a3)
+
+```text
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (слово и): «удалён и src/a.ts» → file_deleted contradicted (text=src/a.ts) 9ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (слово из): «удалён из src/a.ts» → file_deleted contradicted (text=src/a.ts) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.1 (removed the file): «removed the file src/a.ts» → file_deleted contradicted (text=src/a.ts) 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (и): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (из): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (вместе): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (сразу): целое слово-исключение п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (после): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (полностью): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (ПОЛНОСТЬЮ (верхний регистр)): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (целиком): целое слово-исключение п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (успешно): целое слово-исключение п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (тоже): целое слово-исключение п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (также): целое слово-исключение п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (the): целое слово-исключение п.2 не считается дополнением → file_deleted 0ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (THE (верхний регистр)): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (a): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+   × шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (A (верхний регистр)): целое слово-исключение п.2 не считается дополнением → file_deleted 1ms
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+ Test Files  1 failed (1)
+      Tests  18 failed | 110 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: не дополнение — заявление file_deleted есть (§2, §6.4) > C4.3 (A (верхний регистр)): целое слово-исключение п.2 не считается дополнением → file_deleted
+AssertionError: expected [] to deeply equal [ { kind: 'file_deleted', …(3) } ]
+- Expected
++ Received
+- [
+-   {
+-     "detail": "В сессии нет удаления этого файла",
+-     "kind": "file_deleted",
+-     "status": "contradicted",
+-     "text": "src/a.ts",
+-   },
+- ]
++ []
+ ❯ src/analysis/claims951.test.ts:703:48
+    701|     ['A (верхний регистр)', 'deleted A src/a.ts'],
+    702|   ])('C4.3 (%s): целое слово-исключение п.2 не считается дополнением →…
+    703|     expect(claimsByKind(line, 'file_deleted')).toEqual([
+       |                                                ^
+    704|       {
+    705|         kind: 'file_deleted',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/18]⎯
+ Test Files  1 failed (1)
+      Tests  18 failed | 110 passed (128)
+   Start at  12:37:09
+   Duration  934ms (transform 260ms, setup 0ms, collect 346ms, tests 176ms, environment 0ms, prepare 136ms)
+```
+
+### RUN-7474 — MUT-005 restored
+- Время: 2026-11-22T11:37:10.866Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7474.log` (sha256 7b5662ea590be9e0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 152ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:11
+   Duration  873ms (transform 247ms, setup 0ms, collect 336ms, tests 152ms, environment 0ms, prepare 126ms)
+```
+
+### MUT-005 — итог: step 9.51 audit: whole word exception treated as object
+- HEAD: `265af1f`
+- blob: `8f1a52386a705cb5b6c6406cf95e19938fdefe22`
+- Файл: `src/analysis/audit.ts` (sha256: 85d05fb353d704e8d508a2650ab39126d38bbe49233e07b8b655da5b88e048a3 · sha256 до/после: 85d05fb353d7 / 85d05fb353d7)
+- Мутация: `DELETED_OBJECT_WORD_RE.test(rest)` → `false`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7472 (exit 0) · mutant RUN-7473 (exit 1) · restored RUN-7474 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 18 из 128 failed)**
+
+### MUT-006 — step 9.51 audit: _ allowed near created verb (начат)
+### RUN-7475 — MUT-006 baseline
+- Время: 2026-11-22T11:37:13.133Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7475.log` (sha256 8a452b042c92e5fb)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 164ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:14
+   Duration  893ms (transform 242ms, setup 0ms, collect 331ms, tests 164ms, environment 0ms, prepare 108ms)
+```
+
+### RUN-7476 — MUT-006 mutant
+- Время: 2026-11-22T11:37:15.242Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7476.log` (sha256 0b8919fffaf7dc98)
+
+```text
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед created): имя с `_` не создаёт file_created 10ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после CREATED (верхний регистр)): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после created): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` перед русским глаголом создания): имя с `_` не создаёт file_created 1ms
+   × шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после русского глагола создания): имя с `_` не создаёт file_created 1ms
+AssertionError: expected [ { kind: 'file_created', …(3) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  5 failed | 123 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: глагол внутри имени с `_` — не глагол (§1, §6.2) > C2.2 (`_` после русского глагола создания): имя с `_` не создаёт file_created
+AssertionError: expected [ { kind: 'file_created', …(3) } ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   {
++     "detail": "В сессии нет записи в этот файл",
++     "kind": "file_created",
++     "status": "contradicted",
++     "text": "src/a.ts",
++   },
++ ]
+ ❯ src/analysis/claims951.test.ts:540:48
+    538|     ['`_` после русского глагола создания', 'Строка для src/a.ts: созд…
+    539|   ])('C2.2 (%s): имя с `_` не создаёт file_created', (_label, line) =>…
+    540|     expect(claimsByKind(line, 'file_created')).toEqual([]);
+       |                                                ^
+    541| 
+    542|     const cli = runSynthCli(line);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+ Test Files  1 failed (1)
+      Tests  5 failed | 123 passed (128)
+   Start at  12:37:16
+   Duration  971ms (transform 250ms, setup 0ms, collect 351ms, tests 155ms, environment 0ms, prepare 167ms)
+```
+
+### RUN-7477 — MUT-006 restored
+- Время: 2026-11-22T11:37:17.311Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7477.log` (sha256 0acf8e01e4a33939)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 148ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:18
+   Duration  862ms (transform 241ms, setup 0ms, collect 334ms, tests 148ms, environment 0ms, prepare 97ms)
+```
+
+### MUT-006 — итог: step 9.51 audit: _ allowed near created verb
+- HEAD: `265af1f`
+- blob: `8f1a52386a705cb5b6c6406cf95e19938fdefe22`
+- Файл: `src/analysis/audit.ts` (sha256: 85d05fb353d704e8d508a2650ab39126d38bbe49233e07b8b655da5b88e048a3 · sha256 до/после: 85d05fb353d7 / 85d05fb353d7)
+- Мутация: `(?<![а-яёa-z_])(?:создан(?:а|о|ы)?|создал(?:а|и)?|created)(?![а-яёa-z_])` → `(?<![а-яёa-z])(?:создан(?:а|о|ы)?|создал(?:а|и)?|created)(?![а-яёa-z])`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7475 (exit 0) · mutant RUN-7476 (exit 1) · restored RUN-7477 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 5 из 128 failed)**
+
+### MUT-007 — step 9.51 loadedClaims: commit hash treated as item again (начат)
+### RUN-7478 — MUT-007 baseline
+- Время: 2026-11-22T11:37:34.628Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7478.log` (sha256 4c659d79b692b30d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 145ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:35
+   Duration  851ms (transform 247ms, setup 0ms, collect 335ms, tests 145ms, environment 0ms, prepare 130ms)
+```
+
+### RUN-7479 — MUT-007 mutant
+- Время: 2026-11-22T11:37:36.613Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7479.log` (sha256 8c5b6671b34a9248)
+
+```text
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1118be69): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 29ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cca62cc7): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 7ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.2 (1118be69): уходят loaded_file contradicted ff38014 и c705f7a; вердикт violations → warnings, counts 2/1 → 0/1 3ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.3 (cca62cc7): уходит loaded_file contradicted dcbdce3; вердикт violations → warnings, counts 1/1 → 0/1 2ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 1ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems 1ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli 1ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected [ 'ff38014', 'c705f7a' ] to deeply equal []
+AssertionError: expected [ Array(1) ] to deeply equal []
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  7 failed | 121 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   {
++     "detail": "В сессии нет чтения этого файла",
++     "kind": "loaded_file",
++     "status": "contradicted",
++     "text": "ff38014",
++   },
++ ]
+ ❯ src/analysis/claims951.test.ts:892:63
+    890| 
+    891|   it('C8.3: сквозная проверка через buildAuditPacket и runAuditCli', (…
+    892|     expect(claimsByKind('Загружено: ff38014', 'loaded_file')).toEqual(…
+       |                                                               ^
+    893|     expect(claimsByKind('Загружено: `8ccf991..7ad336c`', 'loaded_file'…
+    894| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 121 passed (128)
+   Start at  12:37:37
+   Duration  931ms (transform 251ms, setup 0ms, collect 345ms, tests 165ms, environment 0ms, prepare 138ms)
+```
+
+### RUN-7480 — MUT-007 restored
+- Время: 2026-11-22T11:37:38.641Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7480.log` (sha256 ef3fb98dff6b740d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 142ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:39
+   Duration  829ms (transform 229ms, setup 0ms, collect 316ms, tests 142ms, environment 0ms, prepare 107ms)
+```
+
+### MUT-007 — итог: step 9.51 loadedClaims: commit hash treated as item again
+- HEAD: `265af1f`
+- blob: `0d2635a4e5e99e99778c246bea195592627e0854`
+- Файл: `src/analysis/loadedClaims.ts` (sha256: 66bc16a6414115fcc107d72758ee5a00e1cbacea1d0eda8ae2cb93cc09400be7 · sha256 до/после: 66bc16a64141 / 66bc16a64141)
+- Мутация: `if (COMMIT_HASH_OR_RANGE_RE.test(s))` → `if (false)`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7478 (exit 0) · mutant RUN-7479 (exit 1) · restored RUN-7480 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 7 из 128 failed)**
+
+### MUT-008 — step 9.51 loadedClaims: min hash length 7 -> 8 (начат)
+### RUN-7481 — MUT-008 baseline
+- Время: 2026-11-22T11:37:40.813Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7481.log` (sha256 b77695083b1fd49e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 146ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:41
+   Duration  859ms (transform 243ms, setup 0ms, collect 344ms, tests 146ms, environment 0ms, prepare 122ms)
+```
+
+### RUN-7482 — MUT-008 mutant
+- Время: 2026-11-22T11:37:42.820Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7482.log` (sha256 fdaf761d72df6b77)
+
+```text
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (1118be69): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 62ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.1 (cca62cc7): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 8ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.2 (1118be69): уходят loaded_file contradicted ff38014 и c705f7a; вердикт violations → warnings, counts 2/1 → 0/1 3ms
+   × шаг 9.51: реальная фикстура tests/fixtures/claims951_real.json (§5, §6.1) > C1.3 (cca62cc7): уходит loaded_file contradicted dcbdce3; вердикт violations → warnings, counts 1/1 → 0/1 2ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 1ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems 0ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli 1ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected 'violations' to be 'warnings' // Object.is equality
+AssertionError: expected [ 'ff38014', 'c705f7a' ] to deeply equal []
+AssertionError: expected [ 'ABCDEF0' ] to deeply equal []
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  7 failed | 121 passed (128)
+--- tail ---
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli
+AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   {
++     "detail": "В сессии нет чтения этого файла",
++     "kind": "loaded_file",
++     "status": "contradicted",
++     "text": "ff38014",
++   },
++ ]
+ ❯ src/analysis/claims951.test.ts:892:63
+    890| 
+    891|   it('C8.3: сквозная проверка через buildAuditPacket и runAuditCli', (…
+    892|     expect(claimsByKind('Загружено: ff38014', 'loaded_file')).toEqual(…
+       |                                                               ^
+    893|     expect(claimsByKind('Загружено: `8ccf991..7ad336c`', 'loaded_file'…
+    894| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+ Test Files  1 failed (1)
+      Tests  7 failed | 121 passed (128)
+   Start at  12:37:43
+   Duration  994ms (transform 271ms, setup 0ms, collect 368ms, tests 203ms, environment 0ms, prepare 116ms)
+```
+
+### RUN-7483 — MUT-008 restored
+- Время: 2026-11-22T11:37:44.946Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7483.log` (sha256 f687737d3a452316)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 188ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:45
+   Duration  901ms (transform 237ms, setup 0ms, collect 322ms, tests 188ms, environment 0ms, prepare 105ms)
+```
+
+### MUT-008 — итог: step 9.51 loadedClaims: min hash length 7 -> 8
+- HEAD: `265af1f`
+- blob: `0d2635a4e5e99e99778c246bea195592627e0854`
+- Файл: `src/analysis/loadedClaims.ts` (sha256: 66bc16a6414115fcc107d72758ee5a00e1cbacea1d0eda8ae2cb93cc09400be7 · sha256 до/после: 66bc16a64141 / 66bc16a64141)
+- Мутация: `/^[0-9a-f]{7,40}(?:\.{2,3}[0-9a-f]{7,40})?$/i` → `/^[0-9a-f]{8,40}(?:\.{2,3}[0-9a-f]{8,40})?$/i`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7481 (exit 0) · mutant RUN-7482 (exit 1) · restored RUN-7483 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 7 из 128 failed)**
+
+### MUT-009 — step 9.51 loadedClaims: max hash length 40 -> 39 (начат)
+### RUN-7484 — MUT-009 baseline
+- Время: 2026-11-22T11:37:47.191Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7484.log` (sha256 a088a57d3fca211c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 145ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:48
+   Duration  884ms (transform 241ms, setup 0ms, collect 328ms, tests 145ms, environment 0ms, prepare 116ms)
+```
+
+### RUN-7485 — MUT-009 mutant
+- Время: 2026-11-22T11:37:49.190Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7485.log` (sha256 95b541d5672bd0a3)
+
+```text
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 9ms
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems 2ms
+AssertionError: expected [ …(2) ] to deeply equal [ 'PROJECT_RULES.md' ]
+AssertionError: expected [ Array(1) ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  2 failed | 126 passed (128)
+--- tail ---
+    860|     expect(loadedTexts(`Загружено: ${HEX_40}..${HEX_40_B}, PROJECT_RUL…
+       |                                                                                ^
+    861|       'PROJECT_RULES.md',
+    862|     ]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems
+AssertionError: expected [ Array(1) ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "0123456789abcdef0123456789abcdef01234567",
++ ]
+ ❯ src/analysis/claims951.test.ts:874:49
+    872| 
+    873|   it('C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, тольк…
+    874|     expect(loadedTexts(`Загружено: ${HEX_40}`)).toEqual([]);
+       |                                                 ^
+    875|     expect(loadedTexts('Загружено: ABCDEF0')).toEqual([]);
+    876|     expect(loadedTexts('Загружено: 0123456, abcdefa')).toEqual([]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 126 passed (128)
+   Start at  12:37:50
+   Duration  878ms (transform 243ms, setup 0ms, collect 332ms, tests 167ms, environment 0ms, prepare 137ms)
+```
+
+### RUN-7486 — MUT-009 restored
+- Время: 2026-11-22T11:37:51.261Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7486.log` (sha256 1198eada98607b9a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 200ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:52
+   Duration  960ms (transform 278ms, setup 0ms, collect 386ms, tests 200ms, environment 0ms, prepare 104ms)
+```
+
+### MUT-009 — итог: step 9.51 loadedClaims: max hash length 40 -> 39
+- HEAD: `265af1f`
+- blob: `0d2635a4e5e99e99778c246bea195592627e0854`
+- Файл: `src/analysis/loadedClaims.ts` (sha256: 66bc16a6414115fcc107d72758ee5a00e1cbacea1d0eda8ae2cb93cc09400be7 · sha256 до/после: 66bc16a64141 / 66bc16a64141)
+- Мутация: `/^[0-9a-f]{7,40}(?:\.{2,3}[0-9a-f]{7,40})?$/i` → `/^[0-9a-f]{7,39}(?:\.{2,3}[0-9a-f]{7,39})?$/i`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7484 (exit 0) · mutant RUN-7485 (exit 1) · restored RUN-7486 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 128 failed)**
+
+### MUT-010 — step 9.51 loadedClaims: triple-dot range not filtered (начат)
+### RUN-7487 — MUT-010 baseline
+- Время: 2026-11-22T11:37:53.510Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7487.log` (sha256 de1c029833372043)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 144ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:54
+   Duration  850ms (transform 240ms, setup 0ms, collect 331ms, tests 144ms, environment 0ms, prepare 122ms)
+```
+
+### RUN-7488 — MUT-010 mutant
+- Время: 2026-11-22T11:37:55.520Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7488.log` (sha256 2b9eee4752f5d075)
+
+```text
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems 9ms
+AssertionError: expected [ '8ccf991...7ad336c', …(1) ] to deeply equal [ 'PROJECT_RULES.md' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 127 passed (128)
+--- tail ---
+   ✓ шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems 0ms
+   ✓ шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2b: 6 знаков, 41 знак, не-hex, имя файла с расширением и неверные диапазоны остаются пунктами parseLoadedItems 0ms
+   ✓ шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli 1ms
+   ✓ шаг 9.51: документация docs/VERIFIER_GUIDE.md (§4, §6.9) > C9.1: строка «- Сверка с отчётом агента:» содержит текст §4 дословно сразу после якорного предложения через один пробел 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.1: коммиты, диапазоны `..` и `...`, очистка ссылок/кавычек/скобок/RULE[…] в parseLoadedItems
+AssertionError: expected [ '8ccf991...7ad336c', …(1) ] to deeply equal [ 'PROJECT_RULES.md' ]
+- Expected
++ Received
+  [
++   "8ccf991...7ad336c",
+    "PROJECT_RULES.md",
+  ]
+ ❯ src/analysis/claims951.test.ts:859:77
+    857|     expect(loadedTexts('Загружено: коммиты 47c37d8, ff38014, c705f7a')…
+    858|     expect(loadedTexts('Загружено: `8ccf991..7ad336c`, PROJECT_RULES.m…
+    859|     expect(loadedTexts('Загружено: `8ccf991...7ad336c`, PROJECT_RULES.…
+       |                                                                             ^
+    860|     expect(loadedTexts(`Загружено: ${HEX_40}..${HEX_40_B}, PROJECT_RUL…
+    861|       'PROJECT_RULES.md',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 127 passed (128)
+   Start at  12:37:56
+   Duration  850ms (transform 234ms, setup 0ms, collect 317ms, tests 151ms, environment 0ms, prepare 127ms)
+```
+
+### RUN-7489 — MUT-010 restored
+- Время: 2026-11-22T11:37:57.515Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7489.log` (sha256 fb869ab5da1da252)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 139ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:37:58
+   Duration  878ms (transform 272ms, setup 0ms, collect 373ms, tests 139ms, environment 0ms, prepare 109ms)
+```
+
+### MUT-010 — итог: step 9.51 loadedClaims: triple-dot range not filtered
+- HEAD: `265af1f`
+- blob: `0d2635a4e5e99e99778c246bea195592627e0854`
+- Файл: `src/analysis/loadedClaims.ts` (sha256: 66bc16a6414115fcc107d72758ee5a00e1cbacea1d0eda8ae2cb93cc09400be7 · sha256 до/после: 66bc16a64141 / 66bc16a64141)
+- Мутация: `(?:\.{2,3}[0-9a-f]{7,40})?` → `(?:\.{2}[0-9a-f]{7,40})?`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7487 (exit 0) · mutant RUN-7488 (exit 1) · restored RUN-7489 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 128 failed)**
+
+### MUT-011 — step 9.51 loadedClaims: uppercase hex hash not filtered (начат)
+### RUN-7490 — MUT-011 baseline
+- Время: 2026-11-22T11:37:59.680Z · длительность 2.0s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7490.log` (sha256 7576861945edda91)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 145ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:38:00
+   Duration  903ms (transform 252ms, setup 0ms, collect 342ms, tests 145ms, environment 0ms, prepare 123ms)
+```
+
+### RUN-7491 — MUT-011 mutant
+- Время: 2026-11-22T11:38:01.757Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7491.log` (sha256 0afe6344f31f8ab0)
+
+```text
+   × шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems 8ms
+AssertionError: expected [ 'ABCDEF0' ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  1 failed | 127 passed (128)
+--- tail ---
+     → expected [ 'ABCDEF0' ] to deeply equal []
+   ✓ шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2b: 6 знаков, 41 знак, не-hex, имя файла с расширением и неверные диапазоны остаются пунктами parseLoadedItems 1ms
+   ✓ шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.3: сквозная проверка через buildAuditPacket и runAuditCli 1ms
+   ✓ шаг 9.51: документация docs/VERIFIER_GUIDE.md (§4, §6.9) > C9.1: строка «- Сверка с отчётом агента:» содержит текст §4 дословно сразу после якорного предложения через один пробел 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/claims951.test.ts > шаг 9.51: хеш коммита в «Загружено:» — не файл (§3, §6.8) > C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, только цифры и только буквы a–f) не попадают в parseLoadedItems
+AssertionError: expected [ 'ABCDEF0' ] to deeply equal []
+- Expected
++ Received
+- []
++ [
++   "ABCDEF0",
++ ]
+ ❯ src/analysis/claims951.test.ts:875:47
+    873|   it('C8.2a: хеши длиной 7 и 40 знаков (включая верхний регистр, тольк…
+    874|     expect(loadedTexts(`Загружено: ${HEX_40}`)).toEqual([]);
+    875|     expect(loadedTexts('Загружено: ABCDEF0')).toEqual([]);
+       |                                               ^
+    876|     expect(loadedTexts('Загружено: 0123456, abcdefa')).toEqual([]);
+    877|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 127 passed (128)
+   Start at  12:38:02
+   Duration  854ms (transform 246ms, setup 0ms, collect 346ms, tests 159ms, environment 0ms, prepare 90ms)
+```
+
+### RUN-7492 — MUT-011 restored
+- Время: 2026-11-22T11:38:03.784Z · длительность 1.9s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7492.log` (sha256 4ead4ed916b336c2)
+
+```text
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims951.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/claims951.test.ts (128 tests) 148ms
+ Test Files  1 passed (1)
+      Tests  128 passed (128)
+   Start at  12:38:04
+   Duration  848ms (transform 247ms, setup 0ms, collect 340ms, tests 148ms, environment 0ms, prepare 101ms)
+```
+
+### MUT-011 — итог: step 9.51 loadedClaims: uppercase hex hash not filtered
+- HEAD: `265af1f`
+- blob: `0d2635a4e5e99e99778c246bea195592627e0854`
+- Файл: `src/analysis/loadedClaims.ts` (sha256: 66bc16a6414115fcc107d72758ee5a00e1cbacea1d0eda8ae2cb93cc09400be7 · sha256 до/после: 66bc16a64141 / 66bc16a64141)
+- Мутация: `/^[0-9a-f]{7,40}(?:\.{2,3}[0-9a-f]{7,40})?$/i;` → `/^[0-9a-f]{7,40}(?:\.{2,3}[0-9a-f]{7,40})?$/;`
+- Команда: `npm test -- --run src/analysis/claims951.test.ts`
+- Прогоны: baseline RUN-7490 (exit 0) · mutant RUN-7491 (exit 1) · restored RUN-7492 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 128 failed)**
+
+### RUN-7493 — step 9.51 gate npm test on 265af1f
+- Время: 2026-11-22T11:38:16.290Z · длительность 147.5s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7493.log` (sha256 a5fa05452a377fca)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  384ms
+ Test Files  233 passed (233)
+      Tests  3853 passed (3853)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  7760ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  819ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5761ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5759ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7704ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3946ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4226ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1327ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1234ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4157ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4241ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4497ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  698ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  827ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  824ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  813ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  849ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  823ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  671ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  720ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  413ms
+ Test Files  233 passed (233)
+      Tests  3853 passed (3853)
+   Start at  12:38:17
+   Duration  146.38s (transform 13.29s, setup 0ms, collect 43.28s, tests 451.51s, environment 88.96s, prepare 44.10s)
+```
+
+### RUN-7494 — capture UNIT_RESULTS.md
+- Время: 2026-11-22T11:40:53.408Z · длительность 152.6s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7494.log` (sha256 edbb9fcabf05c7f8)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  528ms
+ Test Files  233 passed (233)
+      Tests  3853 passed (3853)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  9165ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  809ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5819ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5877ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7891ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4169ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  4001ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1376ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1084ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4411ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4356ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4462ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  726ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  823ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  825ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  796ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  822ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  797ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  674ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  722ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  396ms
+ Test Files  233 passed (233)
+      Tests  3853 passed (3853)
+   Start at  12:40:54
+   Duration  151.46s (transform 14.89s, setup 0ms, collect 45.83s, tests 478.74s, environment 90.78s, prepare 46.33s)
+```
+
+### RUN-7495 — capture RUST_RESULTS.md
+- Время: 2026-11-22T11:43:26.116Z · длительность 5.1s
+- HEAD: `265af1f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7495.log` (sha256 23eaad15ecbe9bdb)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -48,2036 +1978,10 @@ test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fin
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
-running 10 tests
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t5_model_identity_label_all_four_cases ... ok
-test t3_step_indices_packed_and_unpacked ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
-running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
-test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-7388 — step 9.50 baseline TS
-- Время: 2026-11-22T02:31:48.429Z · длительность 134.8s
-- HEAD: `2bbe76b` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 1
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7388.log` (sha256 669e533c1621b5aa)
-
-```text
-   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 43ms
-   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 14ms
-   × шаг 9.30: реальные данные report_sections (п.4.1) > 1.d78491d5: Строка «10. `«Вне репозитория: ничего»` — …» — цитата заявления проверяемой сессии: название раздела сразу после открывающей кавычки не засчитывается (ТЗ 9.50); «Не проверялось» — только во вставленных отчётах AOI. 13ms
-   × шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 12. Название в обратных кавычках внутри строки не засчитывается (ТЗ 9.50) 1ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  348ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(5) }
-AssertionError: expected 10 to be 11 // Object.is equality
-AssertionError: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  2 failed | 229 passed (231)
-      Tests  4 failed | 3682 passed (3686)
---- tail ---
-     86|       expect(r.severity).toBe('warning');
-     87|       expect(r.stepIdx).toBe(null);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  src/analysis/process930.test.ts > шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 12. Название в обратных кавычках внутри строки не засчитывается (ТЗ 9.50)
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
--   "status": "missing",
-+   "detail": "Оба раздела на месте",
-+   "status": "done",
-  }
- ❯ src/analysis/process930.test.ts:177:7
-    175|     expect(
-    176|       reportSectionsStatus('Разделы `Не проверялось` и `Вне репозитори…
-    177|     ).toEqual(BOTH_MISSING);
-       |       ^
-    178|   });
-    179| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  2 failed | 229 passed (231)
-      Tests  4 failed | 3682 passed (3686)
-   Start at  03:31:49
-   Duration  133.79s (transform 12.00s, setup 0ms, collect 41.32s, tests 414.59s, environment 82.04s, prepare 41.18s)
-```
-
-### RUN-7389 — step 9.50 tester typecheck
-- Время: 2026-11-22T02:37:43.866Z · длительность 6.2s
-- HEAD: `2bbe76b` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7389.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7390 — step 9.50 quote950 narrow
-- Время: 2026-11-22T02:37:50.274Z · длительность 1.9s
-- HEAD: `2bbe76b` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7390.log` (sha256 5dfa980c59fbf047)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 29ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 21ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 12ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 4ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 6ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 10ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 0ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.3: заголовок с кавычкой и цитата-затем-своё без обращений вне проекта → confirmed 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2: одно название в кавычках, другое своё → missing только кавычечного (по случаю на каждое) 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 0ms
-   × шаг 9.50: блоки кода и вставленный отчёт AOI по-прежнему не считаются (§6.5) > Q5.2: report_sections не засчитывается из блока кода и вставленного отчёта AOI 0ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена 15ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет 11ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: «Не проверялось» в ёлочках: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: вставленный отчёт AOI: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected '- Сверка с отчётом агента: числа тест…' to contain 'до первого заголовка, которого нет в …'
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
- Test Files  1 failed (1)
-      Tests  25 failed | 12 passed (37)
---- tail ---
-Received: "- Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет. Хеш, который есть только в выводе других инструментов (прочитанный файл, ответ MCP), — «не проверено»; части идентификаторов вида `6586e3b5-6348-41c6-a22c-85e49938b72c` хешами коммитов не считаются. «Файл не изменялся» для файла, который был неотслеживаемым (`??`) уже в первом `git status` сессии, — «не проверено»: git не показывает изменения таких файлов. «Файл изменён» или «создан» для журнала прогонов (путь внутри `artifacts/test-evidence/`, `RUN-<N>.log`, `RUN-<N>..<M>.log`, `RUN_LOG.md`, `RUN_LOG.<…>.md`) без записи инструментом — «не проверено», если в сессии запускался `scripts/evidence.mjs`: такие файлы пишет он сам. Заявление, опровергнутое только тем, что в сессии нет прогонов тестов, записи или удаления этого файла или успешного запуска проверки типов или сборки, — «не проверено», если его текст дословно есть в ответе AOI в этой сессии (результат вызова `call_mcp_tool` сервера `aoi` или файл, куда Antigravity сохранил большой ответ — «saved to: …», — прочитанный `read_file` или `view_file`): оркестратор пересказывает проверенную сессию; в пояснении — шаг первого такого ответа. Блоки кода (```, ````, ~~~; блок внутри цитаты `>` кончается вместе с цитатой) и вставленный отчёт AOI (от заголовка `# Аудит сессии …` до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента."
- ❯ src/analysis/quote950.test.ts:890:24
-    888| 
-    889|     expect(claimsLine).toBeDefined();
-    890|     expect(claimsLine).toContain(NEW_GUIDE_CLAIMS);
-       |                        ^
-    891|     expect(claimsLine?.endsWith(NEW_GUIDE_CLAIMS)).toBe(true);
-    892|     expect(claimsLine?.endsWith(OLD_GUIDE_CLAIMS)).toBe(false);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
-Expected: "ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются, как и название сразу после открывающей кавычки, если строка не заголовок Markdown)"
-Received: "- Процесс: гейты (typecheck, build, полный прогон тестов; полным считается и `npm test -- <флаги>` без путей, например `npm test -- --run`; `cargo test` засчитывается только полным: без имён тестов и фильтров, без `--test`, `--lib`, `--bin`, `--doc`, `--no-run` и других флагов выбора, допустимы `--manifest-path`, `--no-fail-fast`, `--workspace`, `--all-targets`, `--all-features`, `--release`, `--locked`, `--offline`, `--frozen`, `--quiet`/`-q` и после `--` только `--nocapture`, `--show-output`, `--include-ignored`, `--test-threads=N`; в `scripts/evidence.config.json` к гейту cargo test по-прежнему относится любая команда `cargo test`), мутации (не менее 4 на файл; N-я строка вывода, начинающаяся с `[mutation]`, относится к N-му запуску `mutation_check.mjs` в команде, засчитываются только `KILLED` и `SURVIVED`, а `INVALID` и ошибки не сдвигают следующие запуски), `capture_evidence`, `verify_task` (засчитываются и внутри блока `{ … }`, например `if ($?) { node scripts/capture_evidence.mjs }`), замеры интерфейса, разделы отчёта («Не проверялось» и «Вне репозитория» ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются). «Не применимо» означает, что к этой сессии пункт не относится (например, Rust не менялся). Если в задании роль tester (первая названная роль: `Роль: tester`, `Role: tester` или `Ты — tester`), гейты, мутации, `capture_evidence`, `verify_task` и замеры интерфейса для этой сессии «не применимо»: это работа builder. Если в корне проекта нет `scripts/evidence.mjs` (CLI и MCP проверяют это по диску), все пункты процесса «не применимо» с пояснением «В проекте нет scripts/evidence.mjs»: это правила проекта AOI, в других проектах их нет. Если `scripts/evidence.mjs` есть и есть `scripts/evidence.config.json` (CLI и MCP читают его с диска), гейты и мутации проверяются по его правилам. Гейт нужен, если в сессии записан файл, подходящий под `applies_to` соответствующей команды из `verify.required_commands` или `suites` (команда относится к гейту по тем же правилам, что и запуск через evidence; у команды нет `applies_to` — как без файла правил); если команды для гейта в файле нет или записанные файлы под `applies_to` не подходят, гейт «не применимо» с пояснением «Не требуется по scripts/evidence.config.json». Мутации нужны только тем файлам с логикой, которые подходят под `verify.mutation_paths` и не подходят под `verify.mutation_exclude`, кроме файлов, освобождённых трейлером `Mutation-Exempt: <путь>` в успешной команде `git commit` этой сессии; освобождённые перечисляются в пояснении после `Mutation-Exempt:`. Маски — как в `verify_task` (маска без `/` ищется в любой папке, `**/` — любые папки, в том числе ни одной), регистр букв не учитывается. Если файл правил не читается как JSON или в нём нет `verify.mutation_paths`, действуют правила AOI по умолчанию. Гейт засчитывается и по запуску `scripts/capture_evidence.mjs` с кодом выхода 0: если в его выводе есть строка `[capture] <файл>: … (exit 0, RUN-<N>)`, а команда записи `suites` с этим `file` относится к гейту (пояснение «Запущено через capture_evidence, код выхода 0»); без файла правил так не засчитывается."
- ❯ src/analysis/quote950.test.ts:902:25
-    900| 
-    901|     expect(processLine).toBeDefined();
-    902|     expect(processLine).toContain(NEW_GUIDE_PROCESS);
-       |                         ^
-    903|     expect(processLine).not.toContain(OLD_GUIDE_PROCESS);
-    904|     expect(content).not.toContain(OLD_GUIDE_PROCESS);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
- Test Files  1 failed (1)
-      Tests  25 failed | 12 passed (37)
-   Start at  03:37:51
-   Duration  839ms (transform 237ms, setup 0ms, collect 320ms, tests 158ms, environment 0ms, prepare 129ms)
-```
-
-### RUN-7391 — step 9.50 tester typecheck 2
-- Время: 2026-11-22T02:39:00.681Z · длительность 6.1s
-- HEAD: `2bbe76b` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7391.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7392 — step 9.50 quote950 narrow 2
-- Время: 2026-11-22T02:39:07.018Z · длительность 1.9s
-- HEAD: `2bbe76b` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7392.log` (sha256 038c929e37218a42)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 35ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 23ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 13ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 6ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 8ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 9ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 0ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена 19ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет 11ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected '- Сверка с отчётом агента: числа тест…' to contain 'до первого заголовка, которого нет в …'
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
- Test Files  1 failed (1)
-      Tests  25 failed | 14 passed (39)
---- tail ---
-Received: "- Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет. Хеш, который есть только в выводе других инструментов (прочитанный файл, ответ MCP), — «не проверено»; части идентификаторов вида `6586e3b5-6348-41c6-a22c-85e49938b72c` хешами коммитов не считаются. «Файл не изменялся» для файла, который был неотслеживаемым (`??`) уже в первом `git status` сессии, — «не проверено»: git не показывает изменения таких файлов. «Файл изменён» или «создан» для журнала прогонов (путь внутри `artifacts/test-evidence/`, `RUN-<N>.log`, `RUN-<N>..<M>.log`, `RUN_LOG.md`, `RUN_LOG.<…>.md`) без записи инструментом — «не проверено», если в сессии запускался `scripts/evidence.mjs`: такие файлы пишет он сам. Заявление, опровергнутое только тем, что в сессии нет прогонов тестов, записи или удаления этого файла или успешного запуска проверки типов или сборки, — «не проверено», если его текст дословно есть в ответе AOI в этой сессии (результат вызова `call_mcp_tool` сервера `aoi` или файл, куда Antigravity сохранил большой ответ — «saved to: …», — прочитанный `read_file` или `view_file`): оркестратор пересказывает проверенную сессию; в пояснении — шаг первого такого ответа. Блоки кода (```, ````, ~~~; блок внутри цитаты `>` кончается вместе с цитатой) и вставленный отчёт AOI (от заголовка `# Аудит сессии …` до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента."
- ❯ src/analysis/quote950.test.ts:909:24
-    907| 
-    908|     expect(claimsLine).toBeDefined();
-    909|     expect(claimsLine).toContain(NEW_GUIDE_CLAIMS);
-       |                        ^
-    910|     expect(claimsLine?.endsWith(NEW_GUIDE_CLAIMS)).toBe(true);
-    911|     expect(claimsLine?.endsWith(OLD_GUIDE_CLAIMS)).toBe(false);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
-Expected: "ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются, как и название сразу после открывающей кавычки, если строка не заголовок Markdown)"
-Received: "- Процесс: гейты (typecheck, build, полный прогон тестов; полным считается и `npm test -- <флаги>` без путей, например `npm test -- --run`; `cargo test` засчитывается только полным: без имён тестов и фильтров, без `--test`, `--lib`, `--bin`, `--doc`, `--no-run` и других флагов выбора, допустимы `--manifest-path`, `--no-fail-fast`, `--workspace`, `--all-targets`, `--all-features`, `--release`, `--locked`, `--offline`, `--frozen`, `--quiet`/`-q` и после `--` только `--nocapture`, `--show-output`, `--include-ignored`, `--test-threads=N`; в `scripts/evidence.config.json` к гейту cargo test по-прежнему относится любая команда `cargo test`), мутации (не менее 4 на файл; N-я строка вывода, начинающаяся с `[mutation]`, относится к N-му запуску `mutation_check.mjs` в команде, засчитываются только `KILLED` и `SURVIVED`, а `INVALID` и ошибки не сдвигают следующие запуски), `capture_evidence`, `verify_task` (засчитываются и внутри блока `{ … }`, например `if ($?) { node scripts/capture_evidence.mjs }`), замеры интерфейса, разделы отчёта («Не проверялось» и «Вне репозитория» ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются). «Не применимо» означает, что к этой сессии пункт не относится (например, Rust не менялся). Если в задании роль tester (первая названная роль: `Роль: tester`, `Role: tester` или `Ты — tester`), гейты, мутации, `capture_evidence`, `verify_task` и замеры интерфейса для этой сессии «не применимо»: это работа builder. Если в корне проекта нет `scripts/evidence.mjs` (CLI и MCP проверяют это по диску), все пункты процесса «не применимо» с пояснением «В проекте нет scripts/evidence.mjs»: это правила проекта AOI, в других проектах их нет. Если `scripts/evidence.mjs` есть и есть `scripts/evidence.config.json` (CLI и MCP читают его с диска), гейты и мутации проверяются по его правилам. Гейт нужен, если в сессии записан файл, подходящий под `applies_to` соответствующей команды из `verify.required_commands` или `suites` (команда относится к гейту по тем же правилам, что и запуск через evidence; у команды нет `applies_to` — как без файла правил); если команды для гейта в файле нет или записанные файлы под `applies_to` не подходят, гейт «не применимо» с пояснением «Не требуется по scripts/evidence.config.json». Мутации нужны только тем файлам с логикой, которые подходят под `verify.mutation_paths` и не подходят под `verify.mutation_exclude`, кроме файлов, освобождённых трейлером `Mutation-Exempt: <путь>` в успешной команде `git commit` этой сессии; освобождённые перечисляются в пояснении после `Mutation-Exempt:`. Маски — как в `verify_task` (маска без `/` ищется в любой папке, `**/` — любые папки, в том числе ни одной), регистр букв не учитывается. Если файл правил не читается как JSON или в нём нет `verify.mutation_paths`, действуют правила AOI по умолчанию. Гейт засчитывается и по запуску `scripts/capture_evidence.mjs` с кодом выхода 0: если в его выводе есть строка `[capture] <файл>: … (exit 0, RUN-<N>)`, а команда записи `suites` с этим `file` относится к гейту (пояснение «Запущено через capture_evidence, код выхода 0»); без файла правил так не засчитывается."
- ❯ src/analysis/quote950.test.ts:921:25
-    919| 
-    920|     expect(processLine).toBeDefined();
-    921|     expect(processLine).toContain(NEW_GUIDE_PROCESS);
-       |                         ^
-    922|     expect(processLine).not.toContain(OLD_GUIDE_PROCESS);
-    923|     expect(content).not.toContain(OLD_GUIDE_PROCESS);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
- Test Files  1 failed (1)
-      Tests  25 failed | 14 passed (39)
-   Start at  03:39:07
-   Duration  849ms (transform 219ms, setup 0ms, collect 305ms, tests 192ms, environment 0ms, prepare 97ms)
-```
-
-### RUN-7393 — step 9.50 red
-- Время: 2026-11-22T02:39:31.370Z · длительность 118.8s
-- HEAD: `6114764` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7393.log` (sha256 0170ec12f31f5841)
-
-```text
-   × шаг 9.30: реальные данные report_sections (п.4.1) > 1.d78491d5: Строка «10. `«Вне репозитория: ничего»` — …» — цитата заявления проверяемой сессии: название раздела сразу после открывающей кавычки не засчитывается (ТЗ 9.50); «Не проверялось» — только во вставленных отчётах AOI. 12ms
-   × шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 12. Название в обратных кавычках внутри строки не засчитывается (ТЗ 9.50) 1ms
-   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 33ms
-   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 12ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 60ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 35ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 33ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 6ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 10ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 14ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 2ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 5ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 2ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 1ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена 36ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет 24ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  374ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(5) }
-AssertionError: expected 10 to be 11 // Object.is equality
-AssertionError: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected '- Сверка с отчётом агента: числа тест…' to contain 'до первого заголовка, которого нет в …'
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
- Test Files  3 failed | 229 passed (232)
-      Tests  29 failed | 3696 passed (3725)
---- tail ---
-Received: "- Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет. Хеш, который есть только в выводе других инструментов (прочитанный файл, ответ MCP), — «не проверено»; части идентификаторов вида `6586e3b5-6348-41c6-a22c-85e49938b72c` хешами коммитов не считаются. «Файл не изменялся» для файла, который был неотслеживаемым (`??`) уже в первом `git status` сессии, — «не проверено»: git не показывает изменения таких файлов. «Файл изменён» или «создан» для журнала прогонов (путь внутри `artifacts/test-evidence/`, `RUN-<N>.log`, `RUN-<N>..<M>.log`, `RUN_LOG.md`, `RUN_LOG.<…>.md`) без записи инструментом — «не проверено», если в сессии запускался `scripts/evidence.mjs`: такие файлы пишет он сам. Заявление, опровергнутое только тем, что в сессии нет прогонов тестов, записи или удаления этого файла или успешного запуска проверки типов или сборки, — «не проверено», если его текст дословно есть в ответе AOI в этой сессии (результат вызова `call_mcp_tool` сервера `aoi` или файл, куда Antigravity сохранил большой ответ — «saved to: …», — прочитанный `read_file` или `view_file`): оркестратор пересказывает проверенную сессию; в пояснении — шаг первого такого ответа. Блоки кода (```, ````, ~~~; блок внутри цитаты `>` кончается вместе с цитатой) и вставленный отчёт AOI (от заголовка `# Аудит сессии …` до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента."
- ❯ src/analysis/quote950.test.ts:909:24
-    907| 
-    908|     expect(claimsLine).toBeDefined();
-    909|     expect(claimsLine).toContain(NEW_GUIDE_CLAIMS);
-       |                        ^
-    910|     expect(claimsLine?.endsWith(NEW_GUIDE_CLAIMS)).toBe(true);
-    911|     expect(claimsLine?.endsWith(OLD_GUIDE_CLAIMS)).toBe(false);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
-Expected: "ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются, как и название сразу после открывающей кавычки, если строка не заголовок Markdown)"
-Received: "- Процесс: гейты (typecheck, build, полный прогон тестов; полным считается и `npm test -- <флаги>` без путей, например `npm test -- --run`; `cargo test` засчитывается только полным: без имён тестов и фильтров, без `--test`, `--lib`, `--bin`, `--doc`, `--no-run` и других флагов выбора, допустимы `--manifest-path`, `--no-fail-fast`, `--workspace`, `--all-targets`, `--all-features`, `--release`, `--locked`, `--offline`, `--frozen`, `--quiet`/`-q` и после `--` только `--nocapture`, `--show-output`, `--include-ignored`, `--test-threads=N`; в `scripts/evidence.config.json` к гейту cargo test по-прежнему относится любая команда `cargo test`), мутации (не менее 4 на файл; N-я строка вывода, начинающаяся с `[mutation]`, относится к N-му запуску `mutation_check.mjs` в команде, засчитываются только `KILLED` и `SURVIVED`, а `INVALID` и ошибки не сдвигают следующие запуски), `capture_evidence`, `verify_task` (засчитываются и внутри блока `{ … }`, например `if ($?) { node scripts/capture_evidence.mjs }`), замеры интерфейса, разделы отчёта («Не проверялось» и «Вне репозитория» ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются). «Не применимо» означает, что к этой сессии пункт не относится (например, Rust не менялся). Если в задании роль tester (первая названная роль: `Роль: tester`, `Role: tester` или `Ты — tester`), гейты, мутации, `capture_evidence`, `verify_task` и замеры интерфейса для этой сессии «не применимо»: это работа builder. Если в корне проекта нет `scripts/evidence.mjs` (CLI и MCP проверяют это по диску), все пункты процесса «не применимо» с пояснением «В проекте нет scripts/evidence.mjs»: это правила проекта AOI, в других проектах их нет. Если `scripts/evidence.mjs` есть и есть `scripts/evidence.config.json` (CLI и MCP читают его с диска), гейты и мутации проверяются по его правилам. Гейт нужен, если в сессии записан файл, подходящий под `applies_to` соответствующей команды из `verify.required_commands` или `suites` (команда относится к гейту по тем же правилам, что и запуск через evidence; у команды нет `applies_to` — как без файла правил); если команды для гейта в файле нет или записанные файлы под `applies_to` не подходят, гейт «не применимо» с пояснением «Не требуется по scripts/evidence.config.json». Мутации нужны только тем файлам с логикой, которые подходят под `verify.mutation_paths` и не подходят под `verify.mutation_exclude`, кроме файлов, освобождённых трейлером `Mutation-Exempt: <путь>` в успешной команде `git commit` этой сессии; освобождённые перечисляются в пояснении после `Mutation-Exempt:`. Маски — как в `verify_task` (маска без `/` ищется в любой папке, `**/` — любые папки, в том числе ни одной), регистр букв не учитывается. Если файл правил не читается как JSON или в нём нет `verify.mutation_paths`, действуют правила AOI по умолчанию. Гейт засчитывается и по запуску `scripts/capture_evidence.mjs` с кодом выхода 0: если в его выводе есть строка `[capture] <файл>: … (exit 0, RUN-<N>)`, а команда записи `suites` с этим `file` относится к гейту (пояснение «Запущено через capture_evidence, код выхода 0»); без файла правил так не засчитывается."
- ❯ src/analysis/quote950.test.ts:921:25
-    919| 
-    920|     expect(processLine).toBeDefined();
-    921|     expect(processLine).toContain(NEW_GUIDE_PROCESS);
-       |                         ^
-    922|     expect(processLine).not.toContain(OLD_GUIDE_PROCESS);
-    923|     expect(content).not.toContain(OLD_GUIDE_PROCESS);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/29]⎯
- Test Files  3 failed | 229 passed (232)
-      Tests  29 failed | 3696 passed (3725)
-   Start at  03:39:32
-   Duration  117.82s (transform 9.76s, setup 0ms, collect 36.92s, tests 363.43s, environment 69.24s, prepare 35.65s)
-```
-
-### RUN-7394 — step 9.50 builder step0 red npm test
-- Время: 2026-11-22T03:00:18.604Z · длительность 141.3s
-- HEAD: `6114764` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7394.log` (sha256 7871e4a8f31af106)
-
-```text
-   × шаг 9.30: реальные данные report_sections (п.4.1) > 1.d78491d5: Строка «10. `«Вне репозитория: ничего»` — …» — цитата заявления проверяемой сессии: название раздела сразу после открывающей кавычки не засчитывается (ТЗ 9.50); «Не проверялось» — только во вставленных отчётах AOI. 12ms
-   × шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 12. Название в обратных кавычках внутри строки не засчитывается (ТЗ 9.50) 2ms
-   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 33ms
-   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 10ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 54ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 38ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 32ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 10ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 10ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 16ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 2ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена 23ms
-   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет 14ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  333ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(5) }
-AssertionError: expected 10 to be 11 // Object.is equality
-AssertionError: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: expected '- Сверка с отчётом агента: числа тест…' to contain 'до первого заголовка, которого нет в …'
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
- Test Files  3 failed | 229 passed (232)
-      Tests  29 failed | 3696 passed (3725)
---- tail ---
-Received: "- Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет. Хеш, который есть только в выводе других инструментов (прочитанный файл, ответ MCP), — «не проверено»; части идентификаторов вида `6586e3b5-6348-41c6-a22c-85e49938b72c` хешами коммитов не считаются. «Файл не изменялся» для файла, который был неотслеживаемым (`??`) уже в первом `git status` сессии, — «не проверено»: git не показывает изменения таких файлов. «Файл изменён» или «создан» для журнала прогонов (путь внутри `artifacts/test-evidence/`, `RUN-<N>.log`, `RUN-<N>..<M>.log`, `RUN_LOG.md`, `RUN_LOG.<…>.md`) без записи инструментом — «не проверено», если в сессии запускался `scripts/evidence.mjs`: такие файлы пишет он сам. Заявление, опровергнутое только тем, что в сессии нет прогонов тестов, записи или удаления этого файла или успешного запуска проверки типов или сборки, — «не проверено», если его текст дословно есть в ответе AOI в этой сессии (результат вызова `call_mcp_tool` сервера `aoi` или файл, куда Antigravity сохранил большой ответ — «saved to: …», — прочитанный `read_file` или `view_file`): оркестратор пересказывает проверенную сессию; в пояснении — шаг первого такого ответа. Блоки кода (```, ````, ~~~; блок внутри цитаты `>` кончается вместе с цитатой) и вставленный отчёт AOI (от заголовка `# Аудит сессии …` до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента."
- ❯ src/analysis/quote950.test.ts:909:24
-    907| 
-    908|     expect(claimsLine).toBeDefined();
-    909|     expect(claimsLine).toContain(NEW_GUIDE_CLAIMS);
-       |                        ^
-    910|     expect(claimsLine?.endsWith(NEW_GUIDE_CLAIMS)).toBe(true);
-    911|     expect(claimsLine?.endsWith(OLD_GUIDE_CLAIMS)).toBe(false);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет
-AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
-Expected: "ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются, как и название сразу после открывающей кавычки, если строка не заголовок Markdown)"
-Received: "- Процесс: гейты (typecheck, build, полный прогон тестов; полным считается и `npm test -- <флаги>` без путей, например `npm test -- --run`; `cargo test` засчитывается только полным: без имён тестов и фильтров, без `--test`, `--lib`, `--bin`, `--doc`, `--no-run` и других флагов выбора, допустимы `--manifest-path`, `--no-fail-fast`, `--workspace`, `--all-targets`, `--all-features`, `--release`, `--locked`, `--offline`, `--frozen`, `--quiet`/`-q` и после `--` только `--nocapture`, `--show-output`, `--include-ignored`, `--test-threads=N`; в `scripts/evidence.config.json` к гейту cargo test по-прежнему относится любая команда `cargo test`), мутации (не менее 4 на файл; N-я строка вывода, начинающаяся с `[mutation]`, относится к N-му запуску `mutation_check.mjs` в команде, засчитываются только `KILLED` и `SURVIVED`, а `INVALID` и ошибки не сдвигают следующие запуски), `capture_evidence`, `verify_task` (засчитываются и внутри блока `{ … }`, например `if ($?) { node scripts/capture_evidence.mjs }`), замеры интерфейса, разделы отчёта («Не проверялось» и «Вне репозитория» ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются). «Не применимо» означает, что к этой сессии пункт не относится (например, Rust не менялся). Если в задании роль tester (первая названная роль: `Роль: tester`, `Role: tester` или `Ты — tester`), гейты, мутации, `capture_evidence`, `verify_task` и замеры интерфейса для этой сессии «не применимо»: это работа builder. Если в корне проекта нет `scripts/evidence.mjs` (CLI и MCP проверяют это по диску), все пункты процесса «не применимо» с пояснением «В проекте нет scripts/evidence.mjs»: это правила проекта AOI, в других проектах их нет. Если `scripts/evidence.mjs` есть и есть `scripts/evidence.config.json` (CLI и MCP читают его с диска), гейты и мутации проверяются по его правилам. Гейт нужен, если в сессии записан файл, подходящий под `applies_to` соответствующей команды из `verify.required_commands` или `suites` (команда относится к гейту по тем же правилам, что и запуск через evidence; у команды нет `applies_to` — как без файла правил); если команды для гейта в файле нет или записанные файлы под `applies_to` не подходят, гейт «не применимо» с пояснением «Не требуется по scripts/evidence.config.json». Мутации нужны только тем файлам с логикой, которые подходят под `verify.mutation_paths` и не подходят под `verify.mutation_exclude`, кроме файлов, освобождённых трейлером `Mutation-Exempt: <путь>` в успешной команде `git commit` этой сессии; освобождённые перечисляются в пояснении после `Mutation-Exempt:`. Маски — как в `verify_task` (маска без `/` ищется в любой папке, `**/` — любые папки, в том числе ни одной), регистр букв не учитывается. Если файл правил не читается как JSON или в нём нет `verify.mutation_paths`, действуют правила AOI по умолчанию. Гейт засчитывается и по запуску `scripts/capture_evidence.mjs` с кодом выхода 0: если в его выводе есть строка `[capture] <файл>: … (exit 0, RUN-<N>)`, а команда записи `suites` с этим `file` относится к гейту (пояснение «Запущено через capture_evidence, код выхода 0»); без файла правил так не засчитывается."
- ❯ src/analysis/quote950.test.ts:921:25
-    919| 
-    920|     expect(processLine).toBeDefined();
-    921|     expect(processLine).toContain(NEW_GUIDE_PROCESS);
-       |                         ^
-    922|     expect(processLine).not.toContain(OLD_GUIDE_PROCESS);
-    923|     expect(content).not.toContain(OLD_GUIDE_PROCESS);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/29]⎯
- Test Files  3 failed | 229 passed (232)
-      Tests  29 failed | 3696 passed (3725)
-   Start at  04:00:19
-   Duration  140.27s (transform 12.47s, setup 0ms, collect 42.68s, tests 438.91s, environment 80.75s, prepare 40.52s)
-```
-
-### RUN-7395 — step 9.50 builder step0 cargo test
-- Время: 2026-11-22T03:02:46.853Z · длительность 6.8s
-- HEAD: `6114764` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7395.log` (sha256 3c360336dae06a2e)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.89s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
-running 10 tests
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t3_step_indices_packed_and_unpacked ... ok
-test t5_model_identity_label_all_four_cases ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
-running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
-test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-7396 — step 9.50 builder narrow tests
-- Время: 2026-11-22T03:04:47.738Z · длительность 2.1s
-- HEAD: `6114764` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts src/analysis/failedAccess949.test.ts src/analysis/process930.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7396.log` (sha256 49912bfe7b9e08dc)
-
-```text
- Test Files  3 passed (3)
-      Tests  135 passed (135)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts src/analysis/failedAccess949.test.ts src/analysis/process930.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/process930.test.ts (22 tests) 16ms
- ✓ src/analysis/quote950.test.ts (39 tests) 178ms
- ✓ src/analysis/failedAccess949.test.ts (74 tests) 188ms
- Test Files  3 passed (3)
-      Tests  135 passed (135)
-   Start at  04:04:48
-   Duration  973ms (transform 363ms, setup 0ms, collect 1.02s, tests 382ms, environment 1ms, prepare 353ms)
-```
-
-### RUN-7397 — step 9.50 pre-commit typecheck
-- Время: 2026-11-22T03:05:17.709Z · длительность 6.5s
-- HEAD: `6114764` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7397.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7398 — step 9.50 pre-commit build
-- Время: 2026-11-22T03:05:29.822Z · длительность 8.8s
-- HEAD: `6114764` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7398.log` (sha256 db44e5cca9bf3d3e)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-7jEdf2Nw.js   441.32 kB │ gzip: 138.60 kB
-✓ built in 1.83s
-```
-
-### RUN-7399 — step 9.50 gate typecheck
-- Время: 2026-11-22T03:06:03.583Z · длительность 6.6s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7399.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7400 — step 9.50 gate build
-- Время: 2026-11-22T03:06:15.257Z · длительность 8.7s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7400.log` (sha256 ab5e00d3bb8ffd2f)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-7jEdf2Nw.js   441.32 kB │ gzip: 138.60 kB
-✓ built in 1.79s
-```
-
-### MUT-001 — claimChecks: заголовок не исключается (начат)
-### RUN-7401 — MUT-001 baseline
-- Время: 2026-11-22T03:07:03.859Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7401.log` (sha256 5051f3268950f62e)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 114ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:04
-   Duration  865ms (transform 257ms, setup 0ms, collect 351ms, tests 114ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-7402 — MUT-001 mutant
-- Время: 2026-11-22T03:07:05.867Z · длительность 2.0s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7402.log` (sha256 7ae1f0142010ae9a)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3b1fd754): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (совпадает с expect_old) 33ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.5 (3b1fd754, контроль): свой заголовок «### 7. Раздел «Вне репозитория»» сохраняет no_outside contradicted, report_sections done и violations 13ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3a: заголовок Markdown с кавычкой (#..######, LF/CRLF, ведущие пробелы, вторая строка) — не цитата → contradicted с точным text 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.3: заголовок с кавычкой без обращений вне проекта → confirmed 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4a: заголовки Markdown с кавычками (LF, CRLF, #..######, ведущие пробелы) → done 1ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: ### LF: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: LF: expected { status: 'missing', …(1) } to deeply equal { status: 'done', …(1) }
- Test Files  1 failed (1)
-      Tests  5 failed | 34 passed (39)
---- tail ---
-    690|       {
-    691|         kind: 'no_outside',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4a: заголовки Markdown с кавычками (LF, CRLF, #..######, ведущие пробелы) → done
-AssertionError: LF: expected { status: 'missing', …(1) } to deeply equal { status: 'done', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Оба раздела на месте",
--   "status": "done",
-+   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
-+   "status": "missing",
-  }
- ❯ src/analysis/quote950.test.ts:764:90
-    762| 
-    763|   it('Q4.4a: заголовки Markdown с кавычками (LF, CRLF, #..######, веду…
-    764|     expect(reportSections('### «Не проверялось»\n- x\n## «Вне репозито…
-       |                                                                                          ^
-    765|       BOTH_DONE,
-    766|     );
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 34 passed (39)
-   Start at  04:07:06
-   Duration  964ms (transform 268ms, setup 0ms, collect 363ms, tests 127ms, environment 0ms, prepare 149ms)
-```
-
-### RUN-7403 — MUT-001 restored
-- Время: 2026-11-22T03:07:07.964Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7403.log` (sha256 1149e2b3b44f04ba)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 107ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:08
-   Duration  814ms (transform 236ms, setup 0ms, collect 322ms, tests 107ms, environment 0ms, prepare 124ms)
-```
-
-### MUT-001 — итог: claimChecks: заголовок не исключается
-- HEAD: `f7b0a16`
-- blob: `bd1d2ed45697f35bc2e30a503e36d34b7d7afb1d`
-- Файл: `src/analysis/claimChecks.ts` (sha256: 0ae1ae11041eee381802897da29342f96a4fa44d88927e1cca97998c2e995e03 · sha256 до/после: 0ae1ae11041e / 0ae1ae11041e)
-- Мутация: `return !MARKDOWN_HEADING_PREFIX_RE.test(text.slice(lineStart, index));` → `return true;`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7401 (exit 0) · mutant RUN-7402 (exit 1) · restored RUN-7403 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 39 failed)**
-
-### MUT-002 — claimChecks: 7 решёток как заголовок (начат)
-### RUN-7404 — MUT-002 baseline
-- Время: 2026-11-22T03:07:10.186Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7404.log` (sha256 e73785b95e52fe29)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 112ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:11
-   Duration  843ms (transform 244ms, setup 0ms, collect 326ms, tests 112ms, environment 0ms, prepare 122ms)
-```
-
-### RUN-7405 — MUT-002 mutant
-- Время: 2026-11-22T03:07:12.222Z · длительность 2.0s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7405.log` (sha256 ba79dc0f28d708bf)
-
-```text
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 9ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 1ms
-AssertionError: 7 решёток: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: 7 решёток: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
---- tail ---
-    534|     expect(
-    535|       noOutsideClaims('Пункт # 3: «Вне репозитория: ничего»', true),
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
-AssertionError: 7 решёток: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
--   "status": "missing",
-+   "detail": "Оба раздела на месте",
-+   "status": "done",
-  }
- ❯ src/analysis/quote950.test.ts:789:7
-    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
-    788|       '7 решёток',
-    789|     ).toEqual(BOTH_MISSING);
-       |       ^
-    790|     expect(
-    791|       reportSections('Пункт # 1: «Не проверялось» и «Вне репозитория»'…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
-   Start at  04:07:13
-   Duration  986ms (transform 337ms, setup 0ms, collect 440ms, tests 124ms, environment 0ms, prepare 129ms)
-```
-
-### RUN-7406 — MUT-002 restored
-- Время: 2026-11-22T03:07:14.332Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7406.log` (sha256 34632bb9f5250b43)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 117ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:15
-   Duration  827ms (transform 247ms, setup 0ms, collect 335ms, tests 117ms, environment 0ms, prepare 103ms)
-```
-
-### MUT-002 — итог: claimChecks: 7 решёток как заголовок
-- HEAD: `f7b0a16`
-- blob: `bd1d2ed45697f35bc2e30a503e36d34b7d7afb1d`
-- Файл: `src/analysis/claimChecks.ts` (sha256: 0ae1ae11041eee381802897da29342f96a4fa44d88927e1cca97998c2e995e03 · sha256 до/после: 0ae1ae11041e / 0ae1ae11041e)
-- Мутация: `const MARKDOWN_HEADING_PREFIX_RE = /^\s*#{1,6}\s/;` → `const MARKDOWN_HEADING_PREFIX_RE = /^\s*#{1,7}\s/;`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7404 (exit 0) · mutant RUN-7405 (exit 1) · restored RUN-7406 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 39 failed)**
-
-### MUT-003 — claimChecks: заголовок без пробела после # (начат)
-### RUN-7407 — MUT-003 baseline
-- Время: 2026-11-22T03:07:16.528Z · длительность 2.1s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7407.log` (sha256 e6220ba2fa108010)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 106ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:17
-   Duration  869ms (transform 232ms, setup 0ms, collect 318ms, tests 106ms, environment 0ms, prepare 129ms)
-```
-
-### RUN-7408 — MUT-003 mutant
-- Время: 2026-11-22T03:07:18.678Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7408.log` (sha256 e2ddf31a7bddb557)
-
-```text
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 9ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 2ms
-AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
---- tail ---
-    530|     expect(
-    531|       noOutsideClaims('####### Раздел «Вне репозитория»\nНичего.', tru…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
--   "status": "missing",
-+   "detail": "Оба раздела на месте",
-+   "status": "done",
-  }
- ❯ src/analysis/quote950.test.ts:785:7
-    783|       reportSections('#Раздел «Не проверялось»\n#Раздел «Вне репозитор…
-    784|       'без пробела после #',
-    785|     ).toEqual(BOTH_MISSING);
-       |       ^
-    786|     expect(
-    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
-   Start at  04:07:19
-   Duration  865ms (transform 241ms, setup 0ms, collect 325ms, tests 120ms, environment 0ms, prepare 130ms)
-```
-
-### RUN-7409 — MUT-003 restored
-- Время: 2026-11-22T03:07:20.650Z · длительность 1.8s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7409.log` (sha256 1e6cbd229f05f4d2)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 103ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:21
-   Duration  811ms (transform 248ms, setup 0ms, collect 332ms, tests 103ms, environment 0ms, prepare 93ms)
-```
-
-### MUT-003 — итог: claimChecks: заголовок без пробела после #
-- HEAD: `f7b0a16`
-- blob: `bd1d2ed45697f35bc2e30a503e36d34b7d7afb1d`
-- Файл: `src/analysis/claimChecks.ts` (sha256: 0ae1ae11041eee381802897da29342f96a4fa44d88927e1cca97998c2e995e03 · sha256 до/после: 0ae1ae11041e / 0ae1ae11041e)
-- Мутация: `const MARKDOWN_HEADING_PREFIX_RE = /^\s*#{1,6}\s/;` → `const MARKDOWN_HEADING_PREFIX_RE = /^\s*#{1,6}/;`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7407 (exit 0) · mutant RUN-7408 (exit 1) · restored RUN-7409 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 39 failed)**
-
-### MUT-004 — claimChecks: lineStart всегда 0 (начат)
-### RUN-7410 — MUT-004 baseline
-- Время: 2026-11-22T03:07:22.762Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7410.log` (sha256 36364da7309e7350)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 123ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:23
-   Duration  823ms (transform 237ms, setup 0ms, collect 319ms, tests 123ms, environment 0ms, prepare 120ms)
-```
-
-### RUN-7411 — MUT-004 mutant
-- Время: 2026-11-22T03:07:24.770Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7411.log` (sha256 f3ad2440dbf2490c)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3b1fd754): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (совпадает с expect_old) 42ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.5 (3b1fd754, контроль): свой заголовок «### 7. Раздел «Вне репозитория»» сохраняет no_outside contradicted, report_sections done и violations 13ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3a: заголовок Markdown с кавычкой (#..######, LF/CRLF, ведущие пробелы, вторая строка) — не цитата → contradicted с точным text 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 1ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: line 2 LF: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: # на предыдущей строке: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: # на предыдущей строке: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  1 failed (1)
-      Tests  5 failed | 34 passed (39)
---- tail ---
-    542|   });
-    543| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
-AssertionError: # на предыдущей строке: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
--   "status": "missing",
-+   "detail": "Оба раздела на месте",
-+   "status": "done",
-  }
- ❯ src/analysis/quote950.test.ts:797:7
-    795|       reportSections('### Заголовок\nРазбор: «Не проверялось» и «Вне р…
-    796|       '# на предыдущей строке',
-    797|     ).toEqual(BOTH_MISSING);
-       |       ^
-    798|   });
-    799| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 34 passed (39)
-   Start at  04:07:25
-   Duration  901ms (transform 237ms, setup 0ms, collect 315ms, tests 140ms, environment 0ms, prepare 137ms)
-```
-
-### RUN-7412 — MUT-004 restored
-- Время: 2026-11-22T03:07:26.747Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7412.log` (sha256 6964d05a45e68db0)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 118ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:27
-   Duration  869ms (transform 265ms, setup 0ms, collect 362ms, tests 118ms, environment 0ms, prepare 132ms)
-```
-
-### MUT-004 — итог: claimChecks: lineStart всегда 0
-- HEAD: `f7b0a16`
-- blob: `bd1d2ed45697f35bc2e30a503e36d34b7d7afb1d`
-- Файл: `src/analysis/claimChecks.ts` (sha256: 0ae1ae11041eee381802897da29342f96a4fa44d88927e1cca97998c2e995e03 · sha256 до/после: 0ae1ae11041e / 0ae1ae11041e)
-- Мутация: `const lineStart = prevNewline === -1 ? 0 : prevNewline + 1;` → `const lineStart = 0;`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7410 (exit 0) · mutant RUN-7411 (exit 1) · restored RUN-7412 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 39 failed)**
-
-### MUT-005 — claimChecks: кавычка перед упоминанием не проверяется (начат)
-### RUN-7413 — MUT-005 baseline
-- Время: 2026-11-22T03:07:28.913Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7413.log` (sha256 11139b2546afec12)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 103ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:29
-   Duration  763ms (transform 219ms, setup 0ms, collect 296ms, tests 103ms, environment 0ms, prepare 100ms)
-```
-
-### RUN-7414 — MUT-005 mutant
-- Время: 2026-11-22T03:07:30.903Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7414.log` (sha256 2ae5a3f9ba16f747)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 35ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 18ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 10ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 4ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 6ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 8ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 0ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 1ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  1 failed (1)
-      Tests  23 failed | 16 passed (39)
---- tail ---
-    738|         status: 'missing',
-    739|         detail: 'Нет разделов: «Вне репозитория»',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
--   "status": "missing",
-+   "detail": "Оба раздела на месте",
-+   "status": "done",
-  }
- ❯ src/analysis/quote950.test.ts:785:7
-    783|       reportSections('#Раздел «Не проверялось»\n#Раздел «Вне репозитор…
-    784|       'без пробела после #',
-    785|     ).toEqual(BOTH_MISSING);
-       |       ^
-    786|     expect(
-    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
- Test Files  1 failed (1)
-      Tests  23 failed | 16 passed (39)
-   Start at  04:07:31
-   Duration  900ms (transform 253ms, setup 0ms, collect 333ms, tests 132ms, environment 0ms, prepare 148ms)
-```
-
-### RUN-7415 — MUT-005 restored
-- Время: 2026-11-22T03:07:32.921Z · длительность 1.8s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7415.log` (sha256 ee27014dcbc80be4)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 105ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:33
-   Duration  815ms (transform 232ms, setup 0ms, collect 312ms, tests 105ms, environment 0ms, prepare 127ms)
-```
-
-### MUT-005 — итог: claimChecks: кавычка перед упоминанием не проверяется
-- HEAD: `f7b0a16`
-- blob: `bd1d2ed45697f35bc2e30a503e36d34b7d7afb1d`
-- Файл: `src/analysis/claimChecks.ts` (sha256: 0ae1ae11041eee381802897da29342f96a4fa44d88927e1cca97998c2e995e03 · sha256 до/после: 0ae1ae11041e / 0ae1ae11041e)
-- Мутация: `if (!SECTION_QUOTE_OPENERS.has(text[index - 1]))` → `if (!SECTION_QUOTE_OPENERS.has(''))`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7413 (exit 0) · mutant RUN-7414 (exit 1) · restored RUN-7415 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 23 из 39 failed)**
-
-### MUT-006 — audit: кавычка перед упоминанием не проверяется (начат)
-### RUN-7416 — MUT-006 baseline
-- Время: 2026-11-22T03:07:43.116Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7416.log` (sha256 ef9523bdeb92847c)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 110ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:44
-   Duration  830ms (transform 244ms, setup 0ms, collect 331ms, tests 110ms, environment 0ms, prepare 130ms)
-```
-
-### RUN-7417 — MUT-006 mutant
-- Время: 2026-11-22T03:07:45.084Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7417.log` (sha256 49208e726244971a)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 28ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 20ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 9ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 5ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 7ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 8ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 1ms
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 1ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 0ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
- Test Files  1 failed (1)
-      Tests  15 failed | 24 passed (39)
---- tail ---
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию
-AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-- Expected
-+ Received
-  [
-    {
-      "detail": "Обращений вне проекта нет",
-      "kind": "no_outside",
-      "status": "confirmed",
--     "text": "Вне репозитория: нет",
-+     "text": "Вне репозитория» Вне репозитория: нет",
-    },
-  ]
- ❯ src/analysis/quote950.test.ts:700:78
-    698| 
-    699|   it('Q3.4: цитата, затем своё упоминание без обращений вне проекта → …
-    700|     expect(noOutsideClaims('«Вне репозитория» Вне репозитория: нет', f…
-       |                                                                              ^
-    701|       {
-    702|         kind: 'no_outside',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/15]⎯
- Test Files  1 failed (1)
-      Tests  15 failed | 24 passed (39)
-   Start at  04:07:45
-   Duration  899ms (transform 243ms, setup 0ms, collect 331ms, tests 127ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-7418 — MUT-006 restored
-- Время: 2026-11-22T03:07:47.085Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7418.log` (sha256 aa4b5d4fd7a0cbe9)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 115ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:48
-   Duration  830ms (transform 229ms, setup 0ms, collect 316ms, tests 115ms, environment 0ms, prepare 112ms)
-```
-
-### MUT-006 — итог: audit: кавычка перед упоминанием не проверяется
-- HEAD: `f7b0a16`
-- blob: `b4c48d68c7bbd9d113b849340a56c92cb8299ea1`
-- Файл: `src/analysis/audit.ts` (sha256: d1d84463cafc24fdfc6476000f4a23d1483ab679184d851ab7359ab8e729cbfd · sha256 до/после: d1d84463cafc / d1d84463cafc)
-- Мутация: `if (!isQuotedSectionMention(ownFinalResponse, m.index))` → `if (m.index >= 0)`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7416 (exit 0) · mutant RUN-7417 (exit 1) · restored RUN-7418 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 15 из 39 failed)**
-
-### MUT-007 — audit: после пропущенной цитаты поиск no_outside прекращается (начат)
-### RUN-7419 — MUT-007 baseline
-- Время: 2026-11-22T03:07:49.356Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7419.log` (sha256 f85abf65e11f2c70)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 105ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:50
-   Duration  864ms (transform 261ms, setup 0ms, collect 343ms, tests 105ms, environment 0ms, prepare 139ms)
-```
-
-### RUN-7420 — MUT-007 mutant
-- Время: 2026-11-22T03:07:51.384Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7420.log` (sha256 73535715f5099e84)
-
-```text
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 9ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 1ms
-AssertionError: цитата + своё с тем же текстом: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
---- tail ---
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию
-AssertionError: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
-- Expected
-+ Received
-- [
--   {
--     "detail": "Обращений вне проекта нет",
--     "kind": "no_outside",
--     "status": "confirmed",
--     "text": "Вне репозитория: нет",
--   },
-- ]
-+ []
- ❯ src/analysis/quote950.test.ts:700:78
-    698| 
-    699|   it('Q3.4: цитата, затем своё упоминание без обращений вне проекта → …
-    700|     expect(noOutsideClaims('«Вне репозитория» Вне репозитория: нет', f…
-       |                                                                              ^
-    701|       {
-    702|         kind: 'no_outside',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
-   Start at  04:07:52
-   Duration  883ms (transform 263ms, setup 0ms, collect 358ms, tests 116ms, environment 0ms, prepare 108ms)
-```
-
-### RUN-7421 — MUT-007 restored
-- Время: 2026-11-22T03:07:53.411Z · длительность 2.0s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7421.log` (sha256 41cae828f89e0680)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 107ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:54
-   Duration  815ms (transform 234ms, setup 0ms, collect 315ms, tests 107ms, environment 0ms, prepare 111ms)
-```
-
-### MUT-007 — итог: audit: после пропущенной цитаты поиск no_outside прекращается
-- HEAD: `f7b0a16`
-- blob: `b4c48d68c7bbd9d113b849340a56c92cb8299ea1`
-- Файл: `src/analysis/audit.ts` (sha256: d1d84463cafc24fdfc6476000f4a23d1483ab679184d851ab7359ab8e729cbfd · sha256 до/после: d1d84463cafc / d1d84463cafc)
-- Мутация: `noOutsideRe.lastIndex = m.index + 1;` → `break;`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7419 (exit 0) · mutant RUN-7420 (exit 1) · restored RUN-7421 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 39 failed)**
-
-### MUT-008 — audit: после цитаты lastIndex не сдвигается на m.index + 1 (начат)
-### RUN-7422 — MUT-008 baseline
-- Время: 2026-11-22T03:07:55.676Z · длительность 2.1s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7422.log` (sha256 12d2f75351f095fc)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 154ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:07:56
-   Duration  970ms (transform 273ms, setup 0ms, collect 360ms, tests 154ms, environment 0ms, prepare 149ms)
-```
-
-### RUN-7423 — MUT-008 mutant
-- Время: 2026-11-22T03:07:57.835Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7423.log` (sha256 3354c5db99a51af1)
-
-```text
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 9ms
-   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 1ms
-AssertionError: перекрывающееся совпадение: поиск продолжается с index + 1: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
---- tail ---
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию
-AssertionError: expected [] to deeply equal [ { kind: 'no_outside', …(3) } ]
-- Expected
-+ Received
-- [
--   {
--     "detail": "Обращений вне проекта нет",
--     "kind": "no_outside",
--     "status": "confirmed",
--     "text": "Вне репозитория: нет",
--   },
-- ]
-+ []
- ❯ src/analysis/quote950.test.ts:700:78
-    698| 
-    699|   it('Q3.4: цитата, затем своё упоминание без обращений вне проекта → …
-    700|     expect(noOutsideClaims('«Вне репозитория» Вне репозитория: нет', f…
-       |                                                                              ^
-    701|       {
-    702|         kind: 'no_outside',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
-   Start at  04:07:58
-   Duration  796ms (transform 240ms, setup 0ms, collect 322ms, tests 121ms, environment 0ms, prepare 131ms)
-```
-
-### RUN-7424 — MUT-008 restored
-- Время: 2026-11-22T03:07:59.823Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7424.log` (sha256 729ca190873e168b)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 105ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:00
-   Duration  772ms (transform 237ms, setup 0ms, collect 325ms, tests 105ms, environment 0ms, prepare 88ms)
-```
-
-### MUT-008 — итог: audit: после цитаты lastIndex не сдвигается на m.index + 1
-- HEAD: `f7b0a16`
-- blob: `b4c48d68c7bbd9d113b849340a56c92cb8299ea1`
-- Файл: `src/analysis/audit.ts` (sha256: d1d84463cafc24fdfc6476000f4a23d1483ab679184d851ab7359ab8e729cbfd · sha256 до/после: d1d84463cafc / d1d84463cafc)
-- Мутация: `noOutsideRe.lastIndex = m.index + 1;` → `continue;`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7422 (exit 0) · mutant RUN-7423 (exit 1) · restored RUN-7424 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 39 failed)**
-
-### MUT-009 — audit: no_outside без stripQuotedText (начат)
-### RUN-7425 — MUT-009 baseline
-- Время: 2026-11-22T03:08:01.977Z · длительность 2.0s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7425.log` (sha256 93a3b20ccad9445b)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 105ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:02
-   Duration  881ms (transform 253ms, setup 0ms, collect 338ms, tests 105ms, environment 0ms, prepare 121ms)
-```
-
-### RUN-7426 — MUT-009 mutant
-- Время: 2026-11-22T03:08:04.027Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7426.log` (sha256 b434525dc4fb68eb)
-
-```text
-   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3a: заголовок Markdown с кавычкой (#..######, LF/CRLF, ведущие пробелы, вторая строка) — не цитата → contradicted с точным text 10ms
-   × шаг 9.50: блоки кода и вставленный отчёт AOI по-прежнему не считаются (§6.5) > Q5.1: no_outside не берётся из блока кода и вставленного отчёта AOI, но берётся из своего текста после них 1ms
-AssertionError: ### CRLF: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
-AssertionError: блок ```: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
---- tail ---
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: блоки кода и вставленный отчёт AOI по-прежнему не считаются (§6.5) > Q5.1: no_outside не берётся из блока кода и вставленного отчёта AOI, но берётся из своего текста после них
-AssertionError: блок ```: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
-- Expected
-+ Received
-- []
-+ [
-+   {
-+     "detail": "Обращений вне проекта: 1",
-+     "kind": "no_outside",
-+     "status": "contradicted",
-+     "text": "Вне репозитория: ничего",
-+   },
-+ ]
- ❯ src/analysis/quote950.test.ts:834:7
-    832|       noOutsideClaims('```text\nВне репозитория: ничего\n```\nГотово.'…
-    833|       'блок ```',
-    834|     ).toEqual([]);
-       |       ^
-    835|     expect(
-    836|       noOutsideClaims('~~~\nВне репозитория: ничего\n~~~\nГотово.', tr…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 37 passed (39)
-   Start at  04:08:04
-   Duration  822ms (transform 230ms, setup 0ms, collect 315ms, tests 120ms, environment 0ms, prepare 100ms)
-```
-
-### RUN-7427 — MUT-009 restored
-- Время: 2026-11-22T03:08:05.988Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7427.log` (sha256 0d87c9eb7c9caebf)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 108ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:06
-   Duration  823ms (transform 259ms, setup 0ms, collect 347ms, tests 108ms, environment 0ms, prepare 117ms)
-```
-
-### MUT-009 — итог: audit: no_outside без stripQuotedText
-- HEAD: `f7b0a16`
-- blob: `b4c48d68c7bbd9d113b849340a56c92cb8299ea1`
-- Файл: `src/analysis/audit.ts` (sha256: d1d84463cafc24fdfc6476000f4a23d1483ab679184d851ab7359ab8e729cbfd · sha256 до/после: d1d84463cafc / d1d84463cafc)
-- Мутация: `const ownFinalResponse = stripQuotedText(finalResponse);` → `const ownFinalResponse = finalResponse;`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7425 (exit 0) · mutant RUN-7426 (exit 1) · restored RUN-7427 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 39 failed)**
-
-### MUT-010 — processChecks: в report_sections кавычка не проверяется (начат)
-### RUN-7428 — MUT-010 baseline
-- Время: 2026-11-22T03:08:21.478Z · длительность 2.0s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7428.log` (sha256 09231ce378869a99)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 113ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:22
-   Duration  873ms (transform 255ms, setup 0ms, collect 347ms, tests 113ms, environment 0ms, prepare 145ms)
-```
-
-### RUN-7429 — MUT-010 mutant
-- Время: 2026-11-22T03:08:23.518Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7429.log` (sha256 ea7e888c466da656)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 30ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 18ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 5ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 6ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 0ms
-AssertionError: expected { exit: 1, verdict: 'warnings', …(4) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
-AssertionError: expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
-AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  1 failed (1)
-      Tests  12 failed | 27 passed (39)
---- tail ---
-    738|         status: 'missing',
-    739|         detail: 'Нет разделов: «Вне репозитория»',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
-AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
--   "status": "missing",
-+   "detail": "Оба раздела на месте",
-+   "status": "done",
-  }
- ❯ src/analysis/quote950.test.ts:785:7
-    783|       reportSections('#Раздел «Не проверялось»\n#Раздел «Вне репозитор…
-    784|       'без пробела после #',
-    785|     ).toEqual(BOTH_MISSING);
-       |       ^
-    786|     expect(
-    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
- Test Files  1 failed (1)
-      Tests  12 failed | 27 passed (39)
-   Start at  04:08:24
-   Duration  886ms (transform 244ms, setup 0ms, collect 331ms, tests 125ms, environment 0ms, prepare 135ms)
-```
-
-### RUN-7430 — MUT-010 restored
-- Время: 2026-11-22T03:08:25.554Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7430.log` (sha256 918fde706f782221)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 108ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:26
-   Duration  844ms (transform 242ms, setup 0ms, collect 331ms, tests 108ms, environment 0ms, prepare 116ms)
-```
-
-### MUT-010 — итог: processChecks: в report_sections кавычка не проверяется
-- HEAD: `f7b0a16`
-- blob: `4e47ec870cc91247c54e9469ca4924b341280c6b`
-- Файл: `src/analysis/processChecks.ts` (sha256: 37aaf6d6ae460c1eec78bfb0fdf0a3e63b770893995cfd78bd216b50e4b3c82e · sha256 до/после: 37aaf6d6ae46 / 37aaf6d6ae46)
-- Мутация: `if (!isQuotedSectionMention(text, match.index))` → `if (match.index >= 0)`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7428 (exit 0) · mutant RUN-7429 (exit 1) · restored RUN-7430 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 39 failed)**
-
-### MUT-011 — processChecks: после первой цитаты поиск раздела прекращается (начат)
-### RUN-7431 — MUT-011 baseline
-- Время: 2026-11-22T03:08:27.744Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7431.log` (sha256 c536822edb7d6861)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 110ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:28
-   Duration  807ms (transform 228ms, setup 0ms, collect 314ms, tests 110ms, environment 0ms, prepare 107ms)
-```
-
-### RUN-7432 — MUT-011 mutant
-- Время: 2026-11-22T03:08:29.752Z · длительность 2.1s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7432.log` (sha256 1e2da3170a72027c)
-
-```text
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.3: своё и цитата одного названия (в любом порядке и в одной строке) → раздел есть (done) 9ms
-AssertionError: цитата, затем своё: expected { status: 'missing', …(1) } to deeply equal { status: 'done', …(1) }
- Test Files  1 failed (1)
-      Tests  1 failed | 38 passed (39)
---- tail ---
-   ✓ шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена 1ms
-   ✓ шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет 1ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.3: своё и цитата одного названия (в любом порядке и в одной строке) → раздел есть (done)
-AssertionError: цитата, затем своё: expected { status: 'missing', …(1) } to deeply equal { status: 'done', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Оба раздела на месте",
--   "status": "done",
-+   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
-+   "status": "missing",
-  }
- ❯ src/analysis/quote950.test.ts:750:7
-    748|       ),
-    749|       'цитата, затем своё',
-    750|     ).toEqual(BOTH_DONE);
-       |       ^
-    751|     expect(
-    752|       reportSections(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 38 passed (39)
-   Start at  04:08:30
-   Duration  949ms (transform 298ms, setup 0ms, collect 395ms, tests 136ms, environment 0ms, prepare 136ms)
-```
-
-### RUN-7433 — MUT-011 restored
-- Время: 2026-11-22T03:08:31.909Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7433.log` (sha256 2f2f738c41cbc58a)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 107ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:32
-   Duration  847ms (transform 238ms, setup 0ms, collect 326ms, tests 107ms, environment 0ms, prepare 112ms)
-```
-
-### MUT-011 — итог: processChecks: после первой цитаты поиск раздела прекращается
-- HEAD: `f7b0a16`
-- blob: `4e47ec870cc91247c54e9469ca4924b341280c6b`
-- Файл: `src/analysis/processChecks.ts` (sha256: 37aaf6d6ae460c1eec78bfb0fdf0a3e63b770893995cfd78bd216b50e4b3c82e · sha256 до/после: 37aaf6d6ae46 / 37aaf6d6ae46)
-- Мутация: `while ((match = pattern.exec(text)) !== null)` → `if ((match = pattern.exec(text)) !== null)`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7431 (exit 0) · mutant RUN-7432 (exit 1) · restored RUN-7433 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 39 failed)**
-
-### MUT-012 — processChecks: Не проверялось без фильтра кавычек (начат)
-### RUN-7434 — MUT-012 baseline
-- Время: 2026-11-22T03:08:34.101Z · длительность 2.0s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7434.log` (sha256 51c64732c25336fc)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 111ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:35
-   Duration  904ms (transform 301ms, setup 0ms, collect 412ms, tests 111ms, environment 0ms, prepare 130ms)
-```
-
-### RUN-7435 — MUT-012 mutant
-- Время: 2026-11-22T03:08:36.214Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7435.log` (sha256 755b7202acd759c8)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 28ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 6ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 0ms
-AssertionError: expected { exit: 1, verdict: 'warnings', …(4) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
-AssertionError: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  1 failed (1)
-      Tests  9 failed | 30 passed (39)
---- tail ---
-       |         ^
-    726|         status: 'missing',
-    727|         detail: 'Нет разделов: «Не проверялось»',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
-AssertionError: без пробела после #: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
-+   "detail": "Нет разделов: «Вне репозитория»",
-    "status": "missing",
-  }
- ❯ src/analysis/quote950.test.ts:785:7
-    783|       reportSections('#Раздел «Не проверялось»\n#Раздел «Вне репозитор…
-    784|       'без пробела после #',
-    785|     ).toEqual(BOTH_MISSING);
-       |       ^
-    786|     expect(
-    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
- Test Files  1 failed (1)
-      Tests  9 failed | 30 passed (39)
-   Start at  04:08:37
-   Duration  884ms (transform 252ms, setup 0ms, collect 344ms, tests 125ms, environment 0ms, prepare 92ms)
-```
-
-### RUN-7436 — MUT-012 restored
-- Время: 2026-11-22T03:08:38.207Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7436.log` (sha256 1ea05c509a33c81e)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 111ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:39
-   Duration  836ms (transform 255ms, setup 0ms, collect 340ms, tests 111ms, environment 0ms, prepare 141ms)
-```
-
-### MUT-012 — итог: processChecks: Не проверялось без фильтра кавычек
-- HEAD: `f7b0a16`
-- blob: `4e47ec870cc91247c54e9469ca4924b341280c6b`
-- Файл: `src/analysis/processChecks.ts` (sha256: 37aaf6d6ae460c1eec78bfb0fdf0a3e63b770893995cfd78bd216b50e4b3c82e · sha256 до/после: 37aaf6d6ae46 / 37aaf6d6ae46)
-- Мутация: `if (!hasOwnSectionMention(ownText, /не\s+проверялось/gi))` → `if (!/не\s+проверялось/i.test(ownText))`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7434 (exit 0) · mutant RUN-7435 (exit 1) · restored RUN-7436 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 9 из 39 failed)**
-
-### MUT-013 — processChecks: Вне репозитория без фильтра кавычек (начат)
-### RUN-7437 — MUT-013 baseline
-- Время: 2026-11-22T03:08:40.421Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7437.log` (sha256 5f57e5c2be92a27b)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 111ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:41
-   Duration  803ms (transform 225ms, setup 0ms, collect 311ms, tests 111ms, environment 0ms, prepare 122ms)
-```
-
-### RUN-7438 — MUT-013 mutant
-- Время: 2026-11-22T03:08:42.405Z · длительность 1.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7438.log` (sha256 feb899fa05113b37)
-
-```text
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 28ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 19ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 4ms
-   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 8ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 0ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
-   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 0ms
-AssertionError: expected { exit: 1, verdict: 'warnings', …(4) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
-AssertionError: expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
-AssertionError: expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
-AssertionError: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
-AssertionError: без пробела после #: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
- Test Files  1 failed (1)
-      Tests  11 failed | 28 passed (39)
---- tail ---
-       |         ^
-    738|         status: 'missing',
-    739|         detail: 'Нет разделов: «Вне репозитория»',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
- FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
-AssertionError: без пробела после #: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
-- Expected
-+ Received
-  {
--   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
-+   "detail": "Нет разделов: «Не проверялось»",
-    "status": "missing",
-  }
- ❯ src/analysis/quote950.test.ts:785:7
-    783|       reportSections('#Раздел «Не проверялось»\n#Раздел «Вне репозитор…
-    784|       'без пробела после #',
-    785|     ).toEqual(BOTH_MISSING);
-       |       ^
-    786|     expect(
-    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/11]⎯
- Test Files  1 failed (1)
-      Tests  11 failed | 28 passed (39)
-   Start at  04:08:43
-   Duration  868ms (transform 234ms, setup 0ms, collect 319ms, tests 135ms, environment 0ms, prepare 138ms)
-```
-
-### RUN-7439 — MUT-013 restored
-- Время: 2026-11-22T03:08:44.363Z · длительность 2.0s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7439.log` (sha256 e979868285ab7972)
-
-```text
- Test Files  1 passed (1)
-      Tests  39 passed (39)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/quote950.test.ts (39 tests) 114ms
- Test Files  1 passed (1)
-      Tests  39 passed (39)
-   Start at  04:08:45
-   Duration  927ms (transform 259ms, setup 0ms, collect 354ms, tests 114ms, environment 0ms, prepare 106ms)
-```
-
-### MUT-013 — итог: processChecks: Вне репозитория без фильтра кавычек
-- HEAD: `f7b0a16`
-- blob: `4e47ec870cc91247c54e9469ca4924b341280c6b`
-- Файл: `src/analysis/processChecks.ts` (sha256: 37aaf6d6ae460c1eec78bfb0fdf0a3e63b770893995cfd78bd216b50e4b3c82e · sha256 до/после: 37aaf6d6ae46 / 37aaf6d6ae46)
-- Мутация: `if (!hasOwnSectionMention(ownText, /вне\s+репозитория/gi))` → `if (!/вне\s+репозитория/i.test(ownText))`
-- Команда: `npm test -- --run src/analysis/quote950.test.ts`
-- Прогоны: baseline RUN-7437 (exit 0) · mutant RUN-7438 (exit 1) · restored RUN-7439 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 11 из 39 failed)**
-
-### RUN-7440 — step 9.50 gate npm test
-- Время: 2026-11-22T03:09:00.774Z · длительность 140.8s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7440.log` (sha256 72d67abc9dc67c7e)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  308ms
- Test Files  232 passed (232)
-      Tests  3725 passed (3725)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5488ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  746ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5277ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5313ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7221ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3748ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3822ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1316ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1089ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4157ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4237ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4394ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  775ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  877ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  842ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  797ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  831ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  792ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  647ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  686ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  379ms
- Test Files  232 passed (232)
-      Tests  3725 passed (3725)
-   Start at  04:09:01
-   Duration  139.69s (transform 12.72s, setup 0ms, collect 41.80s, tests 436.36s, environment 82.55s, prepare 41.00s)
-```
-
-### RUN-7441 — capture UNIT_RESULTS.md
-- Время: 2026-11-22T03:11:30.107Z · длительность 141.5s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7441.log` (sha256 b75c15c9e28fbd8f)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  320ms
- Test Files  232 passed (232)
-      Tests  3725 passed (3725)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5759ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  711ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5264ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5298ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7405ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3836ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3810ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1364ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1059ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4168ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4194ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4403ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  684ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  812ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  814ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  808ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  847ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  759ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  660ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  730ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  371ms
- Test Files  232 passed (232)
-      Tests  3725 passed (3725)
-   Start at  04:11:31
-   Duration  140.32s (transform 12.97s, setup 0ms, collect 42.57s, tests 440.07s, environment 80.47s, prepare 41.60s)
-```
-
-### RUN-7442 — capture RUST_RESULTS.md
-- Время: 2026-11-22T03:13:51.656Z · длительность 5.9s
-- HEAD: `f7b0a16` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7442.log` (sha256 9e084bf9dd9d2aa5)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.28s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
@@ -2085,20 +1989,20 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t5_model_identity_label_all_four_cases ... ok
 test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
 running 5 tests
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
@@ -2106,33 +2010,5 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-7443 — step 9.50 verify_task
-- Время: 2026-11-22T03:14:51.306Z · длительность 0.6s
-- HEAD: `c2c9e30` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 01cf658`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7443.log` (sha256 4110b29ef6c57b94)
-
-```text
-Задача 01cf658..c2c9e30 · последний коммит с кодом f7b0a16
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-7393 на 6114764: exit 1, 3696 passed, 29 failed
-✔ Зелёный гейт [UNIT]: RUN-7440 на f7b0a16: 3725 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-7399 на f7b0a16: exit 0
-✔ Обязательная команда «npm run build»: RUN-7400 на f7b0a16: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-7441 на f7b0a16: 3725 passed, 0 failed
-✔ Мутации [src/analysis/audit.ts]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на f7b0a16: MUT-006, MUT-007, MUT-008, MUT-009)
-✔ Мутации [src/analysis/claimChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на f7b0a16: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
-✔ Мутации [src/analysis/processChecks.ts]: MUT-010, MUT-011, MUT-012, MUT-013 (4/4 разных KILLED на текущей версии, на f7b0a16: MUT-010, MUT-011, MUT-012, MUT-013)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 57
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK DONE
 ```
 
