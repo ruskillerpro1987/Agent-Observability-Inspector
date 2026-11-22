@@ -513,7 +513,7 @@ fn s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory() {
 fn s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset() {
     let dir = TempDir::new("valid_bounds");
     let id_len_1 = "Z";
-    let id_len_100 = format!("A_{}-{}", "9".repeat(48), "b".repeat(48));
+    let id_len_100 = format!("A_{}-{}", "9".repeat(48), "b".repeat(49));
     assert_eq!(id_len_100.len(), 100);
     let id_missing_valid = "Az09_-valid";
 

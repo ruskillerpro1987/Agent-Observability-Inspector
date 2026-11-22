@@ -635,7 +635,9 @@ describe('§5.12: loadOrchestratorReview — граничные случаи, д
     ];
 
     for (const [label, response] of badFirstResponses) {
-      const err = await caught(loadOrchestratorReview(parentTwo, async () => response));
+      const loader = vi.fn<SubagentLoader>(async () => response);
+      const err = await caught(loadOrchestratorReview(parentTwo, loader));
+      expect(loader, `first call invoked: ${label}`).toHaveBeenCalledTimes(1);
       expect(err, `first call: ${label}`).toBeInstanceOf(Error);
     }
 
@@ -668,12 +670,12 @@ describe('§5.12: loadOrchestratorReview — граничные случаи, д
 
     for (const [label, secondResp] of badSecondResponses) {
       let callNum = 0;
-      const err = await caught(
-        loadOrchestratorReview(parentMediator, async () => {
-          callNum += 1;
-          return callNum === 1 ? [medWithTwoDelegates] : secondResp;
-        }),
-      );
+      const loader = vi.fn<SubagentLoader>(async () => {
+        callNum += 1;
+        return callNum === 1 ? [medWithTwoDelegates] : secondResp;
+      });
+      const err = await caught(loadOrchestratorReview(parentMediator, loader));
+      expect(loader, `second call invoked: ${label}`).toHaveBeenCalledTimes(2);
       expect(err, `second call: ${label}`).toBeInstanceOf(Error);
     }
   });
