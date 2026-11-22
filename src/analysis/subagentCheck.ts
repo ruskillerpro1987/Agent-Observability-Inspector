@@ -886,6 +886,11 @@ function findTestRunAtStep(
   return ctx.facts.test_runs.find((r) => r.child_step_idx === stepIdx);
 }
 
+function isStepOutputTruncated(ctx: ChildContext, stepIdx: number): boolean {
+  const output = ctx.outputs.find((o) => o.idx === stepIdx);
+  return output !== undefined && TRUNCATED_OUTPUT_RE.test(output.text);
+}
+
 /** Оценивает заявление command/test_run по найденному запуску команды в контексте сессии. */
 function evaluateMatchedCommandClaim(
   claim: ExtractedClaim,
@@ -913,9 +918,28 @@ function evaluateMatchedCommandClaim(
     };
   }
 
-  const ok = matchedRun.passed === claim.passed && matchedRun.failed === claim.failed;
+  if (matchedRun.passed === claim.passed && matchedRun.failed === claim.failed) {
+    return {
+      status: 'confirmed',
+      detail: `Прогон: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
+    };
+  }
+
+  if (
+    claim.passed !== undefined &&
+    claim.failed !== undefined &&
+    claim.passed >= matchedRun.passed &&
+    claim.failed >= matchedRun.failed &&
+    isStepOutputTruncated(ctx, matchedCmd.child_step_idx)
+  ) {
+    return {
+      status: 'unverified',
+      detail: `Вывод команды обрезан; в видимой части: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
+    };
+  }
+
   return {
-    status: ok ? 'confirmed' : 'contradicted',
+    status: 'contradicted',
     detail: `Прогон: ${matchedRun.passed} passed, ${matchedRun.failed} failed`,
   };
 }
