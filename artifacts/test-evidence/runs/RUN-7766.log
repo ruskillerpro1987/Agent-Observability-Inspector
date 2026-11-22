@@ -1,0 +1,81 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents101c.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/subagents/subagents101c.test.tsx (37 tests | 1 failed) 1070ms
+   ✓ §7.1: summary и recount (§2.2, §2.3) > T7.1.1: summary и recount всех 6 случаев реальной фикстуры совпадают дословно 4ms
+   ✓ §7.1: summary и recount (§2.2, §2.3) > T7.1.2: summaryLine по произвольным числам (включая нули и ненулевые errors) 0ms
+   ✓ §7.1: summary и recount (§2.2, §2.3) > T7.1.3: recountLine — шаги без повторов, числовая сортировка по возрастанию, не-AOI не считаются 0ms
+   ✓ §7.2: aoiResultText (§2.4) > T7.2.1: все 5 исходов и приоритет result перед saved_to 0ms
+   ✓ §7.3: диапазоны вызова AOI п.2.5 через actions > T7.3.1: все 4 варианта (from+to, только from, только to, оба null), включая нулевой шаг 1ms
+   ✓ §7.4: common — общие действия оркестратора (§2.9) > T7.4.1: реальные случаи fbb4319e и 7363ff4a 0ms
+   ✓ §7.4: common — общие действия оркестратора (§2.9) > T7.4.2: фильтрация common (чужой id, audit_session, list_subagents, пустой user и question без текста) 0ms
+   ✓ §7.5: linking (§2.9) > T7.5.1: d82a58f5 (no_ids), пусто у fbb4319e, и непривязанные отчёты с null/не-null полями 1ms
+   ✓ §7.6: подписи-константы, заголовки карточек и attention (§2.1, §2.6–§2.8) > T7.6.1: подписи-константы из заготовки (7 вердиктов, 12 сигналов, 5 источников, 3 метки, ошибка чтения) 1ms
+   ✓ §7.6: подписи-константы, заголовки карточек и attention (§2.1, §2.6–§2.8) > T7.6.2: заголовки и attention реальных случаев 99115745, 27ab49d8, fbb4319e, 7363ff4a 1ms
+   ✓ §7.6: подписи-константы, заголовки карточек и attention (§2.1, §2.6–§2.8) > T7.6.3: attention=needs_attention, роль null, повтор кода сигнала, сигнал=вердикт, все 7 вердиктов и 12 сигналов 1ms
+   ✓ §7.7: карточки сабов fbb4319e целиком (§2.10) > T7.7.1: карточка первого саба fbb4319e (info, task, reports, aoi, файлы, команды, весь actions) 1ms
+   ✓ §7.7: карточки сабов fbb4319e целиком (§2.10) > T7.7.2: второй саб fbb4319e — «0 из 1», несколько шагов записи и подмена «…: нет» 0ms
+   ✓ §7.8: 99115745 (§2.10) > T7.8.1: заявления S2 (✘), упавшая команда S3, сигнал/источник S4 (stepIdx 18), actions S2 с get_steps 0ms
+   ✓ §7.9: 27ab49d8 и саб без отчётов (§2.10) > T7.9.1: источники text/none, «Действий по этому сабу нет», повторы сигналов в aoi и отсутствие after-report без отчётов 1ms
+   ✓ §7.10: not_found через buildOrchestratorReview (§2.10) > T7.10.1: первый саб 99115745 = not_found → заголовок, aoi, пустые списки, заявления ?, summary 14ms
+   ✓ §7.11: error через buildOrchestratorReview (§2.10) > T7.11.1: второй саб 99115745 = error ("db: locked") → заголовок, aoi из 1 строки, claims [], source/content есть, нет read-count, summary 6ms
+   ✓ §7.12: граничные случаи карточек (§2.10) > T7.12.1: kill до отчёта (нет отчётов / отчёт на шаге == kill / > kill) и после отчёта (< kill) 1ms
+   ✓ §7.12: граничные случаи карточек (§2.10) > T7.12.2: bad_block и раздельные источники по отчётам через buildOrchestratorReview 8ms
+   ✓ §7.12: граничные случаи карточек (§2.10) > T7.12.3: строка коммита, модели/завершение из child, type_name null, команда без кода → —, пустой detail 1ms
+   ✓ §7.13: чистота buildSubagentsView (§2.9) > T7.13.1: buildSubagentsView не мутирует входной OrchestratorReview 3ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.1: idle и loading показывают только status «Загрузка баз сабов…» внутри региона 110ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.2: error показывает alert с сообщением и кнопку «Повторить», клик вызывает onRetry один раз 16ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.3: success на 99115745 — шапка, разделы, 4 карточки, клики по шагам, строки без шага, h4, списки и заявления 96ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.4: d82a58f5 — задание null («— нет —»), «Общие действия» → «— нет —», «Предупреждения связывания» есть 18ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.5: fbb4319e — «Текст» у сообщения сабу и вопроса, «Задание саба», «Записанные файлы (1)», «Команды (5)» 50ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.6: пустые состояния — «Сабов нет», «Отчётов нет», пустое задание саба и финальный ответ null 19ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.1: вкладка скрыта (нет subagents / все 3 списка пусты) и видна (только problems / только unlinked_reports / сабы) 37ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.2: загрузка только после клика «Сабы», без повторной загрузки при возврате, другая сессия → новая загрузка 139ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.3: ids без повторов в порядке связей при дубле связи в details 35ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.4: source — {}, { nearDb } для открытого файла этой сессии и {} для файла другой сессии 59ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.5: ошибка IpcCommandError + «Повторить» → успех; ответ загрузчика не по порядку id → alert SubagentLoader response mismatch 63ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.6: клик по шагу обновляет selectedStepIdx и оставляет вкладку «Сабы»; React.StrictMode делает одну загрузку 112ms
+   ✓ §7.16: useOrchestratorReview (§3) > T7.16.1: idle без active, loading до ответа при active=true, затем success; повторный false→true не перезагружает 15ms
+   ✓ §7.16: useOrchestratorReview (§3) > T7.16.2: retry во время загрузки — более ранний ответ, пришедший позже, игнорируется; ответ после unmount игнорируется 17ms
+   ✓ §7.16: useOrchestratorReview (§3) > T7.16.3: details.subagents === undefined → idle без вызовов; ошибка не-Error → String(err); StrictMode на монтировании → одна загрузка 231ms
+   × §7.17: App.css — правила вкладки «Сабы» (§6) > T7.17.1: .layout > section > .subagents-panel, pre, ul, button.audit-row и .subagent-card (обычная и data-attention) 7ms
+     → expected '\n  margin: 0 0 12px;\n  padding: 4px…' to match /margin\s*:\s*0\s+0\s+6px/
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/subagents/subagents101c.test.tsx > §7.17: App.css — правила вкладки «Сабы» (§6) > T7.17.1: .layout > section > .subagents-panel, pre, ul, button.audit-row и .subagent-card (обычная и data-attention)
+AssertionError: expected '\n  margin: 0 0 12px;\n  padding: 4px…' to match /margin\s*:\s*0\s+0\s+6px/
+
+- Expected: 
+/margin\s*:\s*0\s+0\s+6px/
+
++ Received: 
+"
+  margin: 0 0 12px;
+  padding: 4px 8px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 4px;
+  background: var(--aoi-bg-panel);
+  overflow-wrap: anywhere;
+"
+
+ ❯ src/components/subagents/subagents101c.test.tsx:2032:18
+    2030| 
+    2031|     const card = rule('.subagent-card');
+    2032|     expect(card).toMatch(/margin\s*:\s*0\s+0\s+6px/);
+       |                  ^
+    2033|     expect(card).toMatch(/padding\s*:\s*4px\s+8px/);
+    2034|     expect(card).toMatch(/border\s*:\s*1px\s+solid\s+var\(--aoi-border…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 36 passed (37)
+   Start at  00:08:06
+   Duration  2.76s (transform 395ms, setup 0ms, collect 643ms, tests 1.07s, environment 706ms, prepare 84ms)
+
