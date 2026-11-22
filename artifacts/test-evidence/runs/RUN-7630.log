@@ -1,0 +1,188 @@
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:52:
+ impl TempDir {
+     fn new(tag: &str) -> Self {
+         let n = COUNTER.fetch_add(1, Ordering::SeqCst);
+-        let dir = std::env::temp_dir().join(format!(
+-            "agi_sub101b_{}_{}_{}",
+-            std::process::id(),
+-            tag,
+-            n
+-        ));
++        let dir =
++            std::env::temp_dir().join(format!("agi_sub101b_{}_{}_{}", std::process::id(), tag, n));
+         let _ = fs::remove_dir_all(&dir);
+         fs::create_dir_all(&dir).expect("mkdir temp");
+         Self(dir)
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:268:
+             "{expected_id} subagents mismatch"
+         );
+         assert!(
+-            session.subagents.subagents.iter().all(|l| l.child.is_none()),
++            session
++                .subagents
++                .subagents
++                .iter()
++                .all(|l| l.child.is_none()),
+             "{expected_id} must not populate child summaries"
+         );
+     }
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:275:
+ 
+     // Сам оркестратор 7363ff4a: у его 5 связей child должен остаться None
+-    let parent_loads = load_subagent_sessions_from(&ids_vec(&[PARENT]), &source)
+-        .expect("load parent from Roots");
++    let parent_loads =
++        load_subagent_sessions_from(&ids_vec(&[PARENT]), &source).expect("load parent from Roots");
+     assert_eq!(parent_loads.len(), 1);
+     let p_item = &parent_loads[0];
+     assert_eq!(p_item.id, PARENT);
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:371:
+     ]);
+ 
+     for (label, source) in [
+-        ("Roots", SubagentSource::Roots(vec![root.path().to_path_buf()])),
+         (
++            "Roots",
++            SubagentSource::Roots(vec![root.path().to_path_buf()]),
++        ),
++        (
+             "NearDb",
+             SubagentSource::NearDb(flat.path().join(format!("{PARENT}.db"))),
+         ),
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:379:
+     ] {
+-        let loads = load_subagent_sessions_from(&req, &source)
+-            .unwrap_or_else(|e| panic!("{label}: {e:?}"));
++        let loads =
++            load_subagent_sessions_from(&req, &source).unwrap_or_else(|e| panic!("{label}: {e:?}"));
+         assert_eq!(loads.len(), req.len(), "{label} length");
+         let got_ids: Vec<&str> = loads.iter().map(|d| d.id.as_str()).collect();
+         assert_eq!(
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:471:
+     req.push(SUBS[0].to_string());
+ 
+     for (label, source) in [
++        ("NearDb", SubagentSource::NearDb(inner.join("parent.db"))),
+         (
+-            "NearDb",
+-            SubagentSource::NearDb(inner.join("parent.db")),
+-        ),
+-        (
+             "Roots",
+             SubagentSource::Roots(vec![root.path().to_path_buf()]),
+         ),
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:482:
+     ] {
+-        let loads = load_subagent_sessions_from(&req, &source)
+-            .unwrap_or_else(|e| panic!("{label}: {e:?}"));
++        let loads =
++            load_subagent_sessions_from(&req, &source).unwrap_or_else(|e| panic!("{label}: {e:?}"));
+         assert_eq!(loads.len(), req.len(), "{label} count");
+ 
+         for (item, &bad_id) in loads.iter().zip(invalid_cases.iter()) {
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:675:
+ 
+     let prepare = |dir: &Path| {
+         copy_real_db(SUBS[0], &dir.join(format!("{}.db", SUBS[0])));
+-        fs::write(dir.join("not-sqlite.db"), b"definitely not a sqlite database")
+-            .expect("write garbage");
++        fs::write(
++            dir.join("not-sqlite.db"),
++            b"definitely not a sqlite database",
++        )
++        .expect("write garbage");
+         make_synthetic_db(
+             &dir.join("wrong-id.db"),
+             "different-cascade-42",
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:706:
+     ]);
+ 
+     for (label, source) in [
+-        ("Roots", SubagentSource::Roots(vec![root.path().to_path_buf()])),
++        (
++            "Roots",
++            SubagentSource::Roots(vec![root.path().to_path_buf()]),
++        ),
+         ("NearDb", SubagentSource::NearDb(flat.path().join("p.db"))),
+     ] {
+-        let loads = load_subagent_sessions_from(&req, &source)
+-            .unwrap_or_else(|e| panic!("{label}: {e:?}"));
++        let loads =
++            load_subagent_sessions_from(&req, &source).unwrap_or_else(|e| panic!("{label}: {e:?}"));
+         assert_eq!(loads.len(), 5, "{label} count");
+ 
+         // 1. не-SQLite → db
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:786:
+     assert!(!missing.exists());
+ 
+     // Пустой ids при несуществующем корне → Ok([]) без сканирования
+-    let empty_roots = load_subagent_sessions_from(
+-        &[],
+-        &SubagentSource::Roots(vec![missing.clone()]),
+-    )
+-    .expect("empty ids must succeed even with missing root");
++    let empty_roots =
++        load_subagent_sessions_from(&[], &SubagentSource::Roots(vec![missing.clone()]))
++            .expect("empty ids must succeed even with missing root");
+     assert!(empty_roots.is_empty());
+ 
+     // Пустой ids при несуществующем NearDb → Ok([])
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:797:
+-    let empty_near = load_subagent_sessions_from(
+-        &[],
+-        &SubagentSource::NearDb(missing.join("p.db")),
+-    )
+-    .expect("empty ids must succeed with missing NearDb");
++    let empty_near =
++        load_subagent_sessions_from(&[], &SubagentSource::NearDb(missing.join("p.db")))
++            .expect("empty ids must succeed with missing NearDb");
+     assert!(empty_near.is_empty());
+ 
+     // Непустой ids при несуществующем корне → Err(root_not_found), как у load_session_details_from_roots
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:805:
+-    let expected_err =
+-        load_session_details_from_roots(std::slice::from_ref(&missing), "valid-id")
+-            .expect_err("reference load_session_details_from_roots error");
++    let expected_err = load_session_details_from_roots(std::slice::from_ref(&missing), "valid-id")
++        .expect_err("reference load_session_details_from_roots error");
+     let got_err = load_subagent_sessions_from(
+         &ids_vec(&["valid-id"]),
+         &SubagentSource::Roots(vec![missing.clone()]),
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:830:
+     );
+     let dup_err = load_subagent_sessions_from(
+         &ids_vec(&["dup-1"]),
+-        &SubagentSource::Roots(vec![
+-            dup_a.path().to_path_buf(),
+-            dup_b.path().to_path_buf(),
+-        ]),
++        &SubagentSource::Roots(vec![dup_a.path().to_path_buf(), dup_b.path().to_path_buf()]),
+     )
+     .expect_err("duplicate session across roots must fail");
+     assert_eq!(dup_err.code.as_deref(), Some("duplicate_session"));
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:872:
+         sorted_keys(&items[0]["session"]),
+         vec!["cascade_id", "steps", "subagents"]
+     );
+-    let sess_roundtrip: SubagentSessionDto =
+-        serde_json::from_value(items[0]["session"].clone()).expect("deserialize SubagentSessionDto");
++    let sess_roundtrip: SubagentSessionDto = serde_json::from_value(items[0]["session"].clone())
++        .expect("deserialize SubagentSessionDto");
+     assert_eq!(Some(sess_roundtrip), loads[0].session);
+ 
+     // not_found: оба session и error присутствуют и равны null
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:918:
+     let handlers_block = &after_open[..gh_end];
+     let handlers: Vec<&str> = handlers_block
+         .lines()
+-        .map(|l| l.split("//").next().unwrap_or("").trim().trim_end_matches(','))
++        .map(|l| {
++            l.split("//")
++                .next()
++                .unwrap_or("")
++                .trim()
++                .trim_end_matches(',')
++        })
+         .filter(|l| !l.is_empty())
+         .collect();
+ 

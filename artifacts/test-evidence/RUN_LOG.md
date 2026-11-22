@@ -1,2102 +1,289 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-22T18:05:55.559Z, HEAD `ec054a3`
+> Сессия начата 2026-11-22T19:42:16.537Z, HEAD `d788b0f`
 
-### RUN-7562 — step 10.1-A baseline typecheck
-- Время: 2026-11-22T18:07:02.369Z · длительность 6.7s
-- HEAD: `9635574` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+### RUN-7626 — step 10.1-B baseline typecheck
+- Время: 2026-11-22T19:43:16.482Z · длительность 6.3s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7562.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7626.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-7563 — step 10.1-A baseline cargo test
-- Время: 2026-11-22T18:07:15.712Z · длительность 5.0s
-- HEAD: `9635574` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
+### RUN-7627 — step 10.1-B baseline npm test
+- Время: 2026-11-22T19:43:23.020Z · длительность 132.3s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7627.log` (sha256 6054d9416852572d)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  306ms
+ Test Files  237 passed (237)
+      Tests  4029 passed (4029)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  14091ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  950ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5416ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4911ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6715ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3607ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3583ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1347ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1299ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4186ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4167ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4245ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  727ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  763ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  770ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  787ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  825ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  772ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  630ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  653ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  418ms
+ Test Files  237 passed (237)
+      Tests  4029 passed (4029)
+   Start at  20:43:23
+   Duration  131.24s (transform 10.91s, setup 0ms, collect 41.52s, tests 405.21s, environment 83.51s, prepare 40.76s)
+```
+
+### RUN-7628 — step 10.1-B baseline cargo test
+- Время: 2026-11-22T19:45:35.568Z · длительность 47.6s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7563.log` (sha256 68cdf2240d564e18)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7628.log` (sha256 b70316d5f5637c49)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
-running 10 tests
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t3_step_indices_packed_and_unpacked ... ok
-test t5_model_identity_label_all_four_cases ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
-running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
-test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-7564 — step 10.1-A baseline npm test
-- Время: 2026-11-22T18:07:26.741Z · длительность 158.4s
-- HEAD: `9635574` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 1
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7564.log` (sha256 ce96b87d8e5d820f)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  332ms
- Test Files  235 passed (235)
-      Tests  3984 passed (3984)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  5337ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  956ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5718ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5706ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7741ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3924ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3960ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1422ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1144ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4392ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4450ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4586ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  750ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  902ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  815ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  856ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  878ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  812ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  658ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  730ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  390ms
- Test Files  235 passed (235)
-      Tests  3984 passed (3984)
-   Start at  19:07:27
-   Duration  157.30s (transform 16.08s, setup 0ms, collect 48.83s, tests 487.50s, environment 100.48s, prepare 46.20s)
-```
-
-### RUN-7565 — step 10.1-A tester typecheck
-- Время: 2026-11-22T18:16:02.276Z · длительность 7.9s
-- HEAD: `9635574` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7565.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7566 — step 10.1-A red
-- Время: 2026-11-22T18:17:11.821Z · длительность 194.9s
-- HEAD: `8fffe11` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7566.log` (sha256 5595a0f71b012178)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (fbb4319e): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 11ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (fbb4319e): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 1ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (99115745): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 1ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (99115745): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (7363ff4a): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (7363ff4a): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (27ab49d8): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (27ab49d8): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (16d2fec1): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (16d2fec1): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (d82a58f5): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 2ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (d82a58f5): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.1: subagentNeedsAttention для null и каждого вердикта с сигналами и без 1ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.2: summarizeSubagentChecks([]) — нули и точный порядок ключей §1.2 (JSON.stringify) 0ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.3: ошибка чтения (check: null) — errors/needs_attention +1, не влияет на by_verdict/by_signal/with_signals, порядок ключей 1ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.4: повтор кода сигнала у одного саба считается один раз; у разных сабов суммируется; порядок первого появления 0ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.5: problem_claims берёт только не-confirmed заявления из всех отчётов с шагами отчёта и точным порядком ключей 2ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.6: все семь вердиктов в одном списке считаются в by_verdict и attention корректно 1ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.1: вызывает summarizeSubagentChecks один раз с записями в порядке сабов и check: null при ошибке чтения 33ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.2: checkAllSubagentsTool возвращает именно результат summarizeSubagentChecks (sentinel-проверка) 21ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.3: на реальной фикстуре 99115745 checkAllSubagentsTool вызывает summarizeSubagentChecks и даёт summary = expect 27ms
-   × §7.4: reportClaimSources (§2) > T4.1: без отчётов возвращает [] (с контрактом и без контракта) 6ms
-   × §7.4: reportClaimSources (§2) > T4.2: все пять значений по отдельности (block, bad_block, no_block, text, none) 1ms
-   × §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без) 0ms
-   × §7.5: neededDelegateIds (§3) > T5.1: на реальной фикстуре 16d2fec1 возвращает id сабов посредников по порядку 1ms
-   × §7.5: neededDelegateIds (§3) > T5.2: порядок, без повторов (первое появление), пропуск error/not_found/отсутствующих и нестроковых conversation_id 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.1: состояния loaded / not_found (явный и без записи) / error; check = checkSubagent 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.2: сабы посредников из children влияют на check (случай 16d2fec1 с ними и без них — разные check) 0ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.2b: невалидные связи посредников (нестроковый id, нецелый call_step_idx, нет ok в children) пропускаются 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.3: last_report_step_idx при отчётах не по порядку и при отсутствии отчётов 0ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.4: aoi_checked_after_last_report — положительные и каждое отрицательное условие отдельно 2ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.5: orchestrator_read_files — после запуска, только удачные, нормализация (слэши/регистр/file:// и file:///), view_file AbsolutePath, самое раннее чтение 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.1: события user — все UserPrompt, кроме первого (включая user_prompt: null → "") 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.2: aoi — регистр ServerName, Arguments (объект / JSON-строка / битый JSON / массив / примитив), from/to целые vs нецелые 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.3: aoi sub_ids — все три правила (target_id, target_path без регистра, check_all_subagents/list_subagents с call_step_idx < шага, чужой id → []) 0ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.4: aoi result (missing/error/ok), saved_to и saved_read_step_idx (только удачное чтение строго после вызова) 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.5: command — exit_code из поля и из текста (parseExitCodeFromText), отсутствие результата, sub_ids без учёта регистра 0ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.6: question — с текстом и без текста (пустой массив, не объект, не строка, нет questions) 0ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.7: порядок событий при шагах не по порядку; порядок внутри шага; прочие инструменты событий не дают 0ms
-   × §7.8: task и final_response (§4.1) > T8.1: task — user_prompt первого UserPrompt по idx; null при отсутствии или user_prompt: null 0ms
-   × §7.8: task и final_response (§4.1) > T8.2: final_response — последний непробельный ответ по idx; пробельные и пустые игнорируются; нет → null 0ms
-   × §7.9: входные данные не изменяются (§4, §5) > T9.1: buildOrchestratorReview, neededDelegateIds, reportClaimSources, summarizeSubagentChecks и subagentNeedsAttention не мутируют входы 3ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  394ms
-AssertionError: expected "spy" to be called 1 times, but got 0 times
-AssertionError: expected "spy" to be called 1 times, but got 0 times
-AssertionError: expected "spy" to be called 1 times, but got 0 times
- Test Files  1 failed | 235 passed (236)
-      Tests  42 failed | 3985 passed (4027)
---- tail ---
-Error: CONTRACT-STUB 10.1-A: buildOrchestratorReview не реализована
- ❯ Module.buildOrchestratorReview src/analysis/orchestratorReview.ts:87:9
-     85|   _children: ReadonlyMap<string, ChildLoad>,
-     86| ): OrchestratorReview {
-     87|   throw new Error('CONTRACT-STUB 10.1-A: buildOrchestratorReview не ре…
-       |         ^
-     88| }
-     89| 
- ❯ src/analysis/orchestrator101.test.ts:1862:31
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/42]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.9: входные данные не изменяются (§4, §5) > T9.1: buildOrchestratorReview, neededDelegateIds, reportClaimSources, summarizeSubagentChecks и subagentNeedsAttention не мутируют входы
-Error: CONTRACT-STUB 10.1-A: buildOrchestratorReview не реализована
- ❯ Module.buildOrchestratorReview src/analysis/orchestratorReview.ts:87:9
-     85|   _children: ReadonlyMap<string, ChildLoad>,
-     86| ): OrchestratorReview {
-     87|   throw new Error('CONTRACT-STUB 10.1-A: buildOrchestratorReview не ре…
-       |         ^
-     88| }
-     89| 
- ❯ src/analysis/orchestrator101.test.ts:1904:5
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/42]⎯
- Test Files  1 failed | 235 passed (236)
-      Tests  42 failed | 3985 passed (4027)
-   Start at  19:17:12
-   Duration  193.79s (transform 21.56s, setup 0ms, collect 59.93s, tests 589.19s, environment 122.05s, prepare 51.84s)
-```
-
-### RUN-7567 — step 10.1-A builder step0 cargo test
-- Время: 2026-11-22T18:28:25.327Z · длительность 5.6s
-- HEAD: `8fffe11` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7567.log` (sha256 8bcc0875b7775122)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
-test t3_step_indices_packed_and_unpacked ... ok
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
 test t5_model_identity_label_all_four_cases ... ok
+test t3_step_indices_packed_and_unpacked ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
 running 5 tests
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-7568 — step 10.1-A builder step0 npm test
-- Время: 2026-11-22T18:28:42.007Z · длительность 178.3s
-- HEAD: `8fffe11` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7568.log` (sha256 4cd41d1bb9d8bfb3)
+### RUN-7629 — step 10.1-B tester typecheck
+- Время: 2026-11-22T19:51:47.335Z · длительность 6.4s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
+- Команда: `npm run typecheck`
+- Код выхода: **2**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7629.log` (sha256 22f45b25e50268bd)
 
 ```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (fbb4319e): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 10ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (fbb4319e): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 1ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (99115745): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (99115745): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (7363ff4a): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (7363ff4a): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 1ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (27ab49d8): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (27ab49d8): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (16d2fec1): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (16d2fec1): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (d82a58f5): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 0ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (d82a58f5): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 0ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.1: subagentNeedsAttention для null и каждого вердикта с сигналами и без 2ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.2: summarizeSubagentChecks([]) — нули и точный порядок ключей §1.2 (JSON.stringify) 1ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.3: ошибка чтения (check: null) — errors/needs_attention +1, не влияет на by_verdict/by_signal/with_signals, порядок ключей 1ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.4: повтор кода сигнала у одного саба считается один раз; у разных сабов суммируется; порядок первого появления 1ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.5: problem_claims берёт только не-confirmed заявления из всех отчётов с шагами отчёта и точным порядком ключей 0ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.6: все семь вердиктов в одном списке считаются в by_verdict и attention корректно 1ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.1: вызывает summarizeSubagentChecks один раз с записями в порядке сабов и check: null при ошибке чтения 26ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.2: checkAllSubagentsTool возвращает именно результат summarizeSubagentChecks (sentinel-проверка) 16ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.3: на реальной фикстуре 99115745 checkAllSubagentsTool вызывает summarizeSubagentChecks и даёт summary = expect 17ms
-   × §7.4: reportClaimSources (§2) > T4.1: без отчётов возвращает [] (с контрактом и без контракта) 3ms
-   × §7.4: reportClaimSources (§2) > T4.2: все пять значений по отдельности (block, bad_block, no_block, text, none) 1ms
-   × §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без) 0ms
-   × §7.5: neededDelegateIds (§3) > T5.1: на реальной фикстуре 16d2fec1 возвращает id сабов посредников по порядку 1ms
-   × §7.5: neededDelegateIds (§3) > T5.2: порядок, без повторов (первое появление), пропуск error/not_found/отсутствующих и нестроковых conversation_id 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.1: состояния loaded / not_found (явный и без записи) / error; check = checkSubagent 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.2: сабы посредников из children влияют на check (случай 16d2fec1 с ними и без них — разные check) 0ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.2b: невалидные связи посредников (нестроковый id, нецелый call_step_idx, нет ok в children) пропускаются 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.3: last_report_step_idx при отчётах не по порядку и при отсутствии отчётов 0ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.4: aoi_checked_after_last_report — положительные и каждое отрицательное условие отдельно 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.5: orchestrator_read_files — после запуска, только удачные, нормализация (слэши/регистр/file:// и file:///), view_file AbsolutePath, самое раннее чтение 17ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.1: события user — все UserPrompt, кроме первого (включая user_prompt: null → "") 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.2: aoi — регистр ServerName, Arguments (объект / JSON-строка / битый JSON / массив / примитив), from/to целые vs нецелые 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.3: aoi sub_ids — все три правила (target_id, target_path без регистра, check_all_subagents/list_subagents с call_step_idx < шага, чужой id → []) 2ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.4: aoi result (missing/error/ok), saved_to и saved_read_step_idx (только удачное чтение строго после вызова) 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.5: command — exit_code из поля и из текста (parseExitCodeFromText), отсутствие результата, sub_ids без учёта регистра 1ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.6: question — с текстом и без текста (пустой массив, не объект, не строка, нет questions) 0ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.7: порядок событий при шагах не по порядку; порядок внутри шага; прочие инструменты событий не дают 0ms
-   × §7.8: task и final_response (§4.1) > T8.1: task — user_prompt первого UserPrompt по idx; null при отсутствии или user_prompt: null 0ms
-   × §7.8: task и final_response (§4.1) > T8.2: final_response — последний непробельный ответ по idx; пробельные и пустые игнорируются; нет → null 1ms
-   × §7.9: входные данные не изменяются (§4, §5) > T9.1: buildOrchestratorReview, neededDelegateIds, reportClaimSources, summarizeSubagentChecks и subagentNeedsAttention не мутируют входы 4ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  363ms
-AssertionError: expected "spy" to be called 1 times, but got 0 times
-AssertionError: expected "spy" to be called 1 times, but got 0 times
-AssertionError: expected "spy" to be called 1 times, but got 0 times
- Test Files  1 failed | 235 passed (236)
-      Tests  42 failed | 3985 passed (4027)
---- tail ---
-Error: CONTRACT-STUB 10.1-A: buildOrchestratorReview не реализована
- ❯ Module.buildOrchestratorReview src/analysis/orchestratorReview.ts:87:9
-     85|   _children: ReadonlyMap<string, ChildLoad>,
-     86| ): OrchestratorReview {
-     87|   throw new Error('CONTRACT-STUB 10.1-A: buildOrchestratorReview не ре…
-       |         ^
-     88| }
-     89| 
- ❯ src/analysis/orchestrator101.test.ts:1862:31
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/42]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.9: входные данные не изменяются (§4, §5) > T9.1: buildOrchestratorReview, neededDelegateIds, reportClaimSources, summarizeSubagentChecks и subagentNeedsAttention не мутируют входы
-Error: CONTRACT-STUB 10.1-A: buildOrchestratorReview не реализована
- ❯ Module.buildOrchestratorReview src/analysis/orchestratorReview.ts:87:9
-     85|   _children: ReadonlyMap<string, ChildLoad>,
-     86| ): OrchestratorReview {
-     87|   throw new Error('CONTRACT-STUB 10.1-A: buildOrchestratorReview не ре…
-       |         ^
-     88| }
-     89| 
- ❯ src/analysis/orchestrator101.test.ts:1904:5
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[32/42]⎯
- Test Files  1 failed | 235 passed (236)
-      Tests  42 failed | 3985 passed (4027)
-   Start at  19:28:42
-   Duration  177.13s (transform 17.02s, setup 0ms, collect 52.67s, tests 538.98s, environment 103.86s, prepare 51.62s)
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+src/services/orchestratorReviewLoader.test.ts(504,23): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/services/orchestratorReviewLoader.test.ts(550,23): error TS7006: Parameter 'id' implicitly has an 'any' type.
+src/services/orchestratorReviewLoader.test.ts(598,23): error TS7006: Parameter 'id' implicitly has an 'any' type.
 ```
 
-### RUN-7569 — step 10.1-A pre-commit typecheck
-- Время: 2026-11-22T18:33:39.571Z · длительность 8.6s
-- HEAD: `8fffe11` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
+### RUN-7630 — step 10.1-B tester cargo fmt
+- Время: 2026-11-22T19:51:54.017Z · длительность 0.7s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7630.log` (sha256 85aef4cb6d668a8a)
+
+```text
+     assert_eq!(dup_err.code.as_deref(), Some("duplicate_session"));
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:872:
+         sorted_keys(&items[0]["session"]),
+         vec!["cascade_id", "steps", "subagents"]
+     );
+-    let sess_roundtrip: SubagentSessionDto =
+-        serde_json::from_value(items[0]["session"].clone()).expect("deserialize SubagentSessionDto");
++    let sess_roundtrip: SubagentSessionDto = serde_json::from_value(items[0]["session"].clone())
++        .expect("deserialize SubagentSessionDto");
+     assert_eq!(Some(sess_roundtrip), loads[0].session);
+     // not_found: оба session и error присутствуют и равны null
+Diff in \\?\F:\AI\Antigravity\src-tauri\tests\subagent_sessions101_test.rs:918:
+     let handlers_block = &after_open[..gh_end];
+     let handlers: Vec<&str> = handlers_block
+         .lines()
+-        .map(|l| l.split("//").next().unwrap_or("").trim().trim_end_matches(','))
++        .map(|l| {
++            l.split("//")
++                .next()
++                .unwrap_or("")
++                .trim()
++                .trim_end_matches(',')
++        })
+         .filter(|l| !l.is_empty())
+         .collect();
+```
+
+### RUN-7631 — step 10.1-B tester cargo clippy
+- Время: 2026-11-22T19:51:54.853Z · длительность 7.6s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7631.log` (sha256 18d4bdaf123a0bf9)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 7.39s
+```
+
+### RUN-7632 — step 10.1-B tester typecheck
+- Время: 2026-11-22T19:52:21.876Z · длительность 6.3s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7569.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7632.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-7570 — step 10.1-A pre-commit orchestrator101 test
-- Время: 2026-11-22T18:33:57.575Z · длительность 2.3s
-- HEAD: `8fffe11` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
+### RUN-7633 — step 10.1-B tester cargo fmt
+- Время: 2026-11-22T19:52:28.426Z · длительность 0.5s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7570.log` (sha256 e945ed61c0c27112)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7633.log` (sha256 e3b0c44298fc1c14)
 
 ```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 112ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:33:58
-   Duration  1.08s (transform 389ms, setup 0ms, collect 488ms, tests 112ms, environment 0ms, prepare 147ms)
+
 ```
 
-### RUN-7571 — step 10.1-A pre-commit related tests
-- Время: 2026-11-22T18:34:15.933Z · длительность 9.0s
-- HEAD: `8fffe11` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents src/analysis/subagentCheck tests/sessions_contract.test.ts`
+### RUN-7634 — step 10.1-B tester cargo clippy
+- Время: 2026-11-22T19:52:29.080Z · длительность 0.9s
+- HEAD: `83e2546` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 3
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7571.log` (sha256 124f1b5e9ddb0bdd)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7634.log` (sha256 6b9e09709038f6e6)
 
 ```text
- Test Files  46 passed (46)
-      Tests  463 passed (463)
---- tail ---
- ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 52ms
- ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 30ms
- ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 34ms
- ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 71ms
- ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 33ms
- ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 37ms
- ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 45ms
- ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 32ms
- ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 37ms
- ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 34ms
- ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 24ms
- ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 33ms
- ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 27ms
- ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 22ms
- ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 19ms
- ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 21ms
- ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 22ms
- ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 18ms
- ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 13ms
- ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 14ms
- ✓ tests/sessions_contract.test.ts (9 tests) 9ms
- Test Files  46 passed (46)
-      Tests  463 passed (463)
-   Start at  19:34:16
-   Duration  7.73s (transform 6.52s, setup 0ms, collect 13.53s, tests 4.18s, environment 13ms, prepare 11.07s)
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.80s
 ```
 
-### RUN-7572 — step 10.1-A pre-commit build
-- Время: 2026-11-22T18:35:18.519Z · длительность 9.8s
-- HEAD: `8fffe11` · изменённых отслеживаемых файлов: 5 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7572.log` (sha256 61bf065d493050ee)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-DX5nGSgc.js   442.59 kB │ gzip: 139.09 kB
-✓ built in 1.99s
-```
-
-### RUN-7573 — step 10.1-A gate typecheck
-- Время: 2026-11-22T18:36:16.220Z · длительность 8.3s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7573.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7574 — step 10.1-A gate build
-- Время: 2026-11-22T18:36:24.727Z · длительность 9.7s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7574.log` (sha256 c2b6f7e2377318cd)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 88 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                   0.41 kB │ gzip:   0.28 kB
-dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-DX5nGSgc.js   442.59 kB │ gzip: 139.09 kB
-✓ built in 1.98s
-```
-
-### MUT-001 — orchestratorReview: sub_ids check_all_subagents boundary (начат)
-### RUN-7575 — MUT-001 baseline
-- Время: 2026-11-22T18:36:53.177Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7575.log` (sha256 d6a01904f07ec231)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 114ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:36:54
-   Duration  976ms (transform 344ms, setup 0ms, collect 438ms, tests 114ms, environment 0ms, prepare 117ms)
-```
-
-### RUN-7576 — MUT-001 mutant
-- Время: 2026-11-22T18:36:55.361Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7576.log` (sha256 a619622547eb4b01)
-
-```text
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.3: aoi sub_ids — все три правила (target_id, target_path без регистра, check_all_subagents/list_subagents с call_step_idx < шага, чужой id → []) 12ms
-AssertionError: expected [ [ 'sub-late' ], …(5) ] to deeply equal [ [ 'sub-late' ], …(5) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 42 passed (43)
---- tail ---
-      "sub-early",
-    ],
-    [
-      "sub-early",
-+     "sub-same-step",
-    ],
-    [
-      "sub-early",
-+     "sub-same-step",
-    ],
-    [],
-    [],
-  ]
- ❯ src/analysis/orchestrator101.test.ts:1500:45
-    1498|     const review = buildOrchestratorReview(parent, new Map());
-    1499|     const aoiEvents = review.events.filter((e) => e.kind === 'aoi');
-    1500|     expect(aoiEvents.map((e) => e.sub_ids)).toEqual([
-       |                                             ^
-    1501|       ['sub-late'],
-    1502|       ['sub-early'],
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 42 passed (43)
-   Start at  19:36:56
-   Duration  998ms (transform 380ms, setup 0ms, collect 473ms, tests 120ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-7577 — MUT-001 restored
-- Время: 2026-11-22T18:36:57.540Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7577.log` (sha256 124e0f02d922599c)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 105ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:36:58
-   Duration  968ms (transform 343ms, setup 0ms, collect 441ms, tests 105ms, environment 0ms, prepare 125ms)
-```
-
-### MUT-001 — итог: orchestratorReview: sub_ids check_all_subagents boundary
-- HEAD: `39267c8`
-- blob: `31f038edfc4339e6e6ccdd72c43ae10bdea79d1f`
-- Файл: `src/analysis/orchestratorReview.ts` (sha256: 1d3ac3eb0c7af385a65e2997accddbae43502bb6ee2b1f0cb48e270eb2fa9611 · sha256 до/после: 1d3ac3eb0c7a / 1d3ac3eb0c7a)
-- Мутация: `const matchesAll = isParentAllTool && link.call_step_idx < stepIdx;` → `const matchesAll = isParentAllTool && link.call_step_idx <= stepIdx;`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7575 (exit 0) · mutant RUN-7576 (exit 1) · restored RUN-7577 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 43 failed)**
-
-### MUT-002 — orchestratorReview: saved_read_step_idx only after call (начат)
-### RUN-7578 — MUT-002 baseline
-- Время: 2026-11-22T18:36:59.925Z · длительность 2.4s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7578.log` (sha256 f90da9a6eafdf687)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 124ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:01
-   Duration  1.12s (transform 364ms, setup 0ms, collect 479ms, tests 124ms, environment 0ms, prepare 177ms)
-```
-
-### RUN-7579 — MUT-002 mutant
-- Время: 2026-11-22T18:37:02.385Z · длительность 2.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7579.log` (sha256 478c3a8c5472631d)
-
-```text
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.4: aoi result (missing/error/ok), saved_to и saved_read_step_idx (только удачное чтение строго после вызова) 13ms
-AssertionError: expected [ { kind: 'aoi', …(11) }, …(4) ] to deeply equal [ { kind: 'aoi', …(11) }, …(4) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 42 passed (43)
---- tail ---
-@@ -2,11 +2,11 @@
-    {
-      "from": null,
-      "kind": "aoi",
-      "result": "ok",
-      "result_step_idx": 12,
--     "saved_read_step_idx": 20,
-+     "saved_read_step_idx": 4,
-      "saved_to": "C:/tmp/s11/output1.txt",
-      "step_idx": 10,
-      "sub_ids": [],
-      "target_id": "s1",
-      "target_path": null,
- ❯ src/analysis/orchestrator101.test.ts:1602:27
-    1600| 
-    1601|     const review = buildOrchestratorReview(parent, new Map());
-    1602|     expect(review.events).toEqual([
-       |                           ^
-    1603|       {
-    1604|         kind: 'aoi',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 42 passed (43)
-   Start at  19:37:03
-   Duration  1.02s (transform 333ms, setup 0ms, collect 425ms, tests 120ms, environment 0ms, prepare 156ms)
-```
-
-### RUN-7580 — MUT-002 restored
-- Время: 2026-11-22T18:37:04.663Z · длительность 2.0s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7580.log` (sha256 80ab0335e2238184)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 112ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:05
-   Duration  885ms (transform 313ms, setup 0ms, collect 407ms, tests 112ms, environment 0ms, prepare 100ms)
-```
-
-### MUT-002 — итог: orchestratorReview: saved_read_step_idx only after call
-- HEAD: `39267c8`
-- blob: `31f038edfc4339e6e6ccdd72c43ae10bdea79d1f`
-- Файл: `src/analysis/orchestratorReview.ts` (sha256: 1d3ac3eb0c7af385a65e2997accddbae43502bb6ee2b1f0cb48e270eb2fa9611 · sha256 до/после: 1d3ac3eb0c7a / 1d3ac3eb0c7a)
-- Мутация: `findEarliestReadStepAfter(successfulReads, stepIdx, normalizeComparePath(savedTo))` → `findEarliestReadStepAfter(successfulReads, -1, normalizeComparePath(savedTo))`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7578 (exit 0) · mutant RUN-7579 (exit 1) · restored RUN-7580 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 43 failed)**
-
-### MUT-003 — orchestratorReview: aoi_checked_after_last_report strict > (начат)
-### RUN-7581 — MUT-003 baseline
-- Время: 2026-11-22T18:37:06.997Z · длительность 2.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7581.log` (sha256 73a23d5f87ce750f)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 147ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:08
-   Duration  970ms (transform 307ms, setup 0ms, collect 401ms, tests 147ms, environment 0ms, prepare 146ms)
-```
-
-### RUN-7582 — MUT-003 mutant
-- Время: 2026-11-22T18:37:09.255Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7582.log` (sha256 587bb4040fa54d99)
-
-```text
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.4: aoi_checked_after_last_report — положительные и каждое отрицательное условие отдельно 10ms
-AssertionError: expected true to be false // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 42 passed (43)
---- tail ---
-   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.5: command — exit_code из поля и из текста (parseExitCodeFromText), отсутствие результата, sub_ids без учёта регистра 0ms
-   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.6: question — с текстом и без текста (пустой массив, не объект, не строка, нет questions) 0ms
-   ✓ §7.7: события events в buildOrchestratorReview (§4.3) > T7.7: порядок событий при шагах не по порядку; порядок внутри шага; прочие инструменты событий не дают 0ms
-   ✓ §7.8: task и final_response (§4.1) > T8.1: task — user_prompt первого UserPrompt по idx; null при отсутствии или user_prompt: null 0ms
-   ✓ §7.8: task и final_response (§4.1) > T8.2: final_response — последний непробельный ответ по idx; пробельные и пустые игнорируются; нет → null 0ms
-   ✓ §7.9: входные данные не изменяются (§4, §5) > T9.1: buildOrchestratorReview, neededDelegateIds, reportClaimSources, summarizeSubagentChecks и subagentNeedsAttention не мутируют входы 6ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.4: aoi_checked_after_last_report — положительные и каждое отрицательное условие отдельно
-AssertionError: expected true to be false // Object.is equality
-- Expected
-+ Received
-- false
-+ true
- ❯ src/analysis/orchestrator101.test.ts:1177:7
-    1175|         new Map(),
-    1176|       ).subs[0].aoi_checked_after_last_report,
-    1177|     ).toBe(false);
-       |       ^
-    1178| 
-    1179|     expect(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 42 passed (43)
-   Start at  19:37:10
-   Duration  1.01s (transform 377ms, setup 0ms, collect 462ms, tests 114ms, environment 0ms, prepare 144ms)
-```
-
-### RUN-7583 — MUT-003 restored
-- Время: 2026-11-22T18:37:11.413Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7583.log` (sha256 7fb22525aa6ad4cf)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 99ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:12
-   Duration  858ms (transform 291ms, setup 0ms, collect 377ms, tests 99ms, environment 0ms, prepare 116ms)
-```
-
-### MUT-003 — итог: orchestratorReview: aoi_checked_after_last_report strict >
-- HEAD: `39267c8`
-- blob: `31f038edfc4339e6e6ccdd72c43ae10bdea79d1f`
-- Файл: `src/analysis/orchestratorReview.ts` (sha256: 1d3ac3eb0c7af385a65e2997accddbae43502bb6ee2b1f0cb48e270eb2fa9611 · sha256 до/после: 1d3ac3eb0c7a / 1d3ac3eb0c7a)
-- Мутация: `event.step_idx > lastReportStepIdx` → `event.step_idx >= lastReportStepIdx`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7581 (exit 0) · mutant RUN-7582 (exit 1) · restored RUN-7583 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 43 failed)**
-
-### MUT-004 — orchestratorReview: path normalization case-insensitivity (начат)
-### RUN-7584 — MUT-004 baseline
-- Время: 2026-11-22T18:37:13.492Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7584.log` (sha256 147a7e71a196e776)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 106ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:14
-   Duration  800ms (transform 283ms, setup 0ms, collect 369ms, tests 106ms, environment 0ms, prepare 105ms)
-```
-
-### RUN-7585 — MUT-004 mutant
-- Время: 2026-11-22T18:37:15.413Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7585.log` (sha256 4735d3f053beef5f)
-
-```text
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.5: orchestrator_read_files — после запуска, только удачные, нормализация (слэши/регистр/file:// и file:///), view_file AbsolutePath, самое раннее чтение 13ms
-   × §7.7: события events в buildOrchestratorReview (§4.3) > T7.4: aoi result (missing/error/ok), saved_to и saved_read_step_idx (только удачное чтение строго после вызова) 3ms
-AssertionError: expected [ { …(2) } ] to deeply equal [ { …(2) }, { …(2) }, { …(2) } ]
-AssertionError: expected [ { kind: 'aoi', …(11) }, …(4) ] to deeply equal [ { kind: 'aoi', …(11) }, …(4) ]
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
---- tail ---
-@@ -2,11 +2,11 @@
-    {
-      "from": null,
-      "kind": "aoi",
-      "result": "ok",
-      "result_step_idx": 12,
--     "saved_read_step_idx": 20,
-+     "saved_read_step_idx": 25,
-      "saved_to": "C:/tmp/s11/output1.txt",
-      "step_idx": 10,
-      "sub_ids": [],
-      "target_id": "s1",
-      "target_path": null,
- ❯ src/analysis/orchestrator101.test.ts:1602:27
-    1600| 
-    1601|     const review = buildOrchestratorReview(parent, new Map());
-    1602|     expect(review.events).toEqual([
-       |                           ^
-    1603|       {
-    1604|         kind: 'aoi',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
-   Start at  19:37:16
-   Duration  860ms (transform 310ms, setup 0ms, collect 406ms, tests 119ms, environment 0ms, prepare 93ms)
-```
-
-### RUN-7586 — MUT-004 restored
-- Время: 2026-11-22T18:37:17.303Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7586.log` (sha256 9868e6397a485374)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 99ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:18
-   Duration  809ms (transform 299ms, setup 0ms, collect 390ms, tests 99ms, environment 0ms, prepare 103ms)
-```
-
-### MUT-004 — итог: orchestratorReview: path normalization case-insensitivity
-- HEAD: `39267c8`
-- blob: `31f038edfc4339e6e6ccdd72c43ae10bdea79d1f`
-- Файл: `src/analysis/orchestratorReview.ts` (sha256: 1d3ac3eb0c7af385a65e2997accddbae43502bb6ee2b1f0cb48e270eb2fa9611 · sha256 до/после: 1d3ac3eb0c7a / 1d3ac3eb0c7a)
-- Мутация: `raw.replace(/^file:\/\/\/?/i, '').replace(/\\/g, '/').toLowerCase()` → `raw.replace(/^file:\/\/\/?/i, '').replace(/\\/g, '/')`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7584 (exit 0) · mutant RUN-7585 (exit 1) · restored RUN-7586 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 43 failed)**
-
-### MUT-005 — subagentSummary: signal counted once per subagent (начат)
-### RUN-7587 — MUT-005 baseline
-- Время: 2026-11-22T18:37:33.808Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7587.log` (sha256 4f805c96e6d08bcb)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 109ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:34
-   Duration  845ms (transform 306ms, setup 0ms, collect 396ms, tests 109ms, environment 0ms, prepare 108ms)
-```
-
-### RUN-7588 — MUT-005 mutant
-- Время: 2026-11-22T18:37:35.724Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7588.log` (sha256 cd31f93c5ddf8ec9)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (27ab49d8): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 23ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.4: повтор кода сигнала у одного саба считается один раз; у разных сабов суммируется; порядок первого появления 1ms
-AssertionError: expected { …(8) } to deeply equal { …(8) }
-AssertionError: expected 4 to be 2 // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
---- tail ---
-    264|       const review = buildOrchestratorReview(parent, children);
-    265| 
-    266|       expect(review).toEqual(c.expect);
-       |                      ^
-    267|       expect(JSON.stringify(review)).toBe(JSON.stringify(c.expect));
-    268|     });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.4: повтор кода сигнала у одного саба считается один раз; у разных сабов суммируется; порядок первого появления
-AssertionError: expected 4 to be 2 // Object.is equality
-- Expected
-+ Received
-- 2
-+ 4
- ❯ src/analysis/orchestrator101.test.ts:443:47
-    441|     expect(summary.needs_attention).toBe(2);
-    442|     expect(summary.attention_ids).toEqual(['sub-dup-1', 'sub-dup-2']);
-    443|     expect(summary.by_signal.suspicious_code).toBe(2);
-       |                                               ^
-    444|     expect(summary.by_signal.repeat_loop).toBe(1);
-    445|     expect(summary.by_verdict.no_claims).toBe(2);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
-   Start at  19:37:36
-   Duration  862ms (transform 298ms, setup 0ms, collect 382ms, tests 120ms, environment 0ms, prepare 107ms)
-```
-
-### RUN-7589 — MUT-005 restored
-- Время: 2026-11-22T18:37:37.636Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7589.log` (sha256 eea49cc2efa891f6)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 106ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:38
-   Duration  826ms (transform 294ms, setup 0ms, collect 381ms, tests 106ms, environment 0ms, prepare 92ms)
-```
-
-### MUT-005 — итог: subagentSummary: signal counted once per subagent
-- HEAD: `39267c8`
-- blob: `7eb3e5b48b208b9fad9603ce762c4f924097e8f4`
-- Файл: `src/analysis/subagentSummary.ts` (sha256: 64075d87baf1b17c00607c8c7f6ce4c234cd17a8e536865e675cd70d84dfb61f · sha256 до/после: 64075d87baf1 / 64075d87baf1)
-- Мутация: `for (const code of seenSignals) {` → `for (const { code } of check.signals) {`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7587 (exit 0) · mutant RUN-7588 (exit 1) · restored RUN-7589 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 43 failed)**
-
-### MUT-006 — subagentSummary: read error counter (начат)
-### RUN-7590 — MUT-006 baseline
-- Время: 2026-11-22T18:37:39.796Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7590.log` (sha256 244978738f4dd5ea)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 99ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:40
-   Duration  868ms (transform 341ms, setup 0ms, collect 434ms, tests 99ms, environment 0ms, prepare 114ms)
-```
-
-### RUN-7591 — MUT-006 mutant
-- Время: 2026-11-22T18:37:41.808Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7591.log` (sha256 7d54c1d9e01580cc)
-
-```text
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.3: ошибка чтения (check: null) — errors/needs_attention +1, не влияет на by_verdict/by_signal/with_signals, порядок ключей 9ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.1: вызывает summarizeSubagentChecks один раз с записями в порядке сабов и check: null при ошибке чтения 2ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.1: состояния loaded / not_found (явный и без записи) / error; check = checkSubagent 3ms
-AssertionError: expected +0 to be 1 // Object.is equality
-AssertionError: expected +0 to be 1 // Object.is equality
-AssertionError: expected +0 to be 1 // Object.is equality
- Test Files  1 failed (1)
-      Tests  3 failed | 40 passed (43)
---- tail ---
-    637|     const summary = outcome.payload.summary as SubagentsSummary;
-    638|     expect(summary.total).toBe(3);
-    639|     expect(summary.errors).toBe(1);
-       |                            ^
-    640|     expect(summary.needs_attention).toBe(2);
-    641|     expect(summary.attention_ids).toEqual(['mcp-sub-err', 'mcp-sub-mis…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.1: состояния loaded / not_found (явный и без записи) / error; check = checkSubagent
-AssertionError: expected +0 to be 1 // Object.is equality
-- Expected
-+ Received
-- 1
-+ 0
- ❯ src/analysis/orchestrator101.test.ts:965:35
-    963|     expect(review.subs[3].orchestrator_read_files).toEqual([]);
-    964| 
-    965|     expect(review.summary.errors).toBe(1);
-       |                                   ^
-    966|     expect(review.summary.by_verdict.confirmed).toBe(1);
-    967|     expect(review.summary.by_verdict.no_child).toBe(2);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 40 passed (43)
-   Start at  19:37:42
-   Duration  839ms (transform 293ms, setup 0ms, collect 381ms, tests 108ms, environment 0ms, prepare 118ms)
-```
-
-### RUN-7592 — MUT-006 restored
-- Время: 2026-11-22T18:37:43.723Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7592.log` (sha256 098cd19fd207d54f)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 97ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:44
-   Duration  814ms (transform 291ms, setup 0ms, collect 377ms, tests 97ms, environment 0ms, prepare 100ms)
-```
-
-### MUT-006 — итог: subagentSummary: read error counter
-- HEAD: `39267c8`
-- blob: `7eb3e5b48b208b9fad9603ce762c4f924097e8f4`
-- Файл: `src/analysis/subagentSummary.ts` (sha256: 64075d87baf1b17c00607c8c7f6ce4c234cd17a8e536865e675cd70d84dfb61f · sha256 до/после: 64075d87baf1 / 64075d87baf1)
-- Мутация: `errors += 1;` → `errors += 0;`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7590 (exit 0) · mutant RUN-7591 (exit 1) · restored RUN-7592 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 43 failed)**
-
-### MUT-007 — subagentSummary: subagentNeedsAttention single signal (начат)
-### RUN-7593 — MUT-007 baseline
-- Время: 2026-11-22T18:37:45.912Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7593.log` (sha256 3d1ed32d2e653edf)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 97ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:46
-   Duration  890ms (transform 345ms, setup 0ms, collect 437ms, tests 97ms, environment 0ms, prepare 94ms)
-```
-
-### RUN-7594 — MUT-007 mutant
-- Время: 2026-11-22T18:37:47.917Z · длительность 1.8s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7594.log` (sha256 3e4a26025101a3b4)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (7363ff4a): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 35ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (d82a58f5): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 2ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.1: subagentNeedsAttention для null и каждого вердикта с сигналами и без 2ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.4: повтор кода сигнала у одного саба считается один раз; у разных сабов суммируется; порядок первого появления 1ms
-AssertionError: expected { …(8) } to deeply equal { …(8) }
-AssertionError: expected false to be true // Object.is equality
-AssertionError: expected 1 to be 2 // Object.is equality
- Test Files  1 failed (1)
-      Tests  4 failed | 39 passed (43)
---- tail ---
-    319|       detail: 'Последний прогон: 2 passed, 1 failed',
-    320|     };
-    321|     expect(subagentNeedsAttention(makeCheck({ verdict: 'confirmed', si…
-       |                                                                                                  ^
-    322|       true,
-    323|     );
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.4: повтор кода сигнала у одного саба считается один раз; у разных сабов суммируется; порядок первого появления
-AssertionError: expected 1 to be 2 // Object.is equality
-- Expected
-+ Received
-- 2
-+ 1
- ❯ src/analysis/orchestrator101.test.ts:441:37
-    439|     expect(summary.total).toBe(3);
-    440|     expect(summary.with_signals).toBe(2);
-    441|     expect(summary.needs_attention).toBe(2);
-       |                                     ^
-    442|     expect(summary.attention_ids).toEqual(['sub-dup-1', 'sub-dup-2']);
-    443|     expect(summary.by_signal.suspicious_code).toBe(2);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 39 passed (43)
-   Start at  19:37:48
-   Duration  829ms (transform 283ms, setup 0ms, collect 369ms, tests 125ms, environment 0ms, prepare 122ms)
-```
-
-### RUN-7595 — MUT-007 restored
-- Время: 2026-11-22T18:37:49.839Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7595.log` (sha256 e8b5c036944ace34)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 102ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:50
-   Duration  829ms (transform 287ms, setup 0ms, collect 372ms, tests 102ms, environment 0ms, prepare 87ms)
-```
-
-### MUT-007 — итог: subagentSummary: subagentNeedsAttention single signal
-- HEAD: `39267c8`
-- blob: `7eb3e5b48b208b9fad9603ce762c4f924097e8f4`
-- Файл: `src/analysis/subagentSummary.ts` (sha256: 64075d87baf1b17c00607c8c7f6ce4c234cd17a8e536865e675cd70d84dfb61f · sha256 до/после: 64075d87baf1 / 64075d87baf1)
-- Мутация: `return ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0;` → `return ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 1;`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7593 (exit 0) · mutant RUN-7594 (exit 1) · restored RUN-7595 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 43 failed)**
-
-### MUT-008 — subagentSummary: problem_claims includes unverified (начат)
-### RUN-7596 — MUT-008 baseline
-- Время: 2026-11-22T18:37:51.974Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7596.log` (sha256 2330d9c7f2955608)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 95ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:52
-   Duration  881ms (transform 341ms, setup 0ms, collect 443ms, tests 95ms, environment 0ms, prepare 87ms)
-```
-
-### RUN-7597 — MUT-008 mutant
-- Время: 2026-11-22T18:37:53.953Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7597.log` (sha256 391dad427762be14)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (fbb4319e): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 55ms
-   × §7.2: summarizeSubagentChecks и subagentNeedsAttention (§1) > T2.5: problem_claims берёт только не-confirmed заявления из всех отчётов с шагами отчёта и точным порядком ключей 1ms
-AssertionError: expected { …(8) } to deeply equal { …(8) }
-AssertionError: expected [ { id: 'sub-multi', …(5) } ] to deeply equal [ { id: 'sub-multi', …(5) } ]
-    527|       error: false,
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
---- tail ---
--         "child_step_idx": null,
--         "detail": "Хеш есть в выводе команд",
--         "kind": "commit",
--         "report_child_step_idx": null,
--         "report_parent_step_idx": 28,
--         "status": "unverified",
--         "text": "abcdef1",
--       },
-      ],
-      "role": "Builder",
-      "signals": [],
-      "verdict": "contradicted",
-    },
- ❯ src/analysis/orchestrator101.test.ts:529:31
-    527|       error: false,
-    528|     };
-    529|     expect(summary.attention).toEqual([expectedAttn]);
-       |                               ^
-    530|     expect(JSON.stringify(summary.attention[0])).toBe(JSON.stringify(e…
-    531|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
-   Start at  19:37:54
-   Duration  891ms (transform 306ms, setup 0ms, collect 401ms, tests 139ms, environment 0ms, prepare 114ms)
-```
-
-### RUN-7598 — MUT-008 restored
-- Время: 2026-11-22T18:37:55.960Z · длительность 1.9s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7598.log` (sha256 c835e42f3f2358b7)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 99ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:37:56
-   Duration  906ms (transform 351ms, setup 0ms, collect 448ms, tests 99ms, environment 0ms, prepare 110ms)
-```
-
-### MUT-008 — итог: subagentSummary: problem_claims includes unverified
-- HEAD: `39267c8`
-- blob: `7eb3e5b48b208b9fad9603ce762c4f924097e8f4`
-- Файл: `src/analysis/subagentSummary.ts` (sha256: 64075d87baf1b17c00607c8c7f6ce4c234cd17a8e536865e675cd70d84dfb61f · sha256 до/после: 64075d87baf1 / 64075d87baf1)
-- Мутация: `claim.status !== 'confirmed'` → `claim.status === 'contradicted'`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7596 (exit 0) · mutant RUN-7597 (exit 1) · restored RUN-7598 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 43 failed)**
-
-### MUT-009 — subagentCheck: reportClaimSources block branch (начат)
-### RUN-7599 — MUT-009 baseline
-- Время: 2026-11-22T18:38:13.255Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7599.log` (sha256 4faf4a96c7dc5cb0)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 111ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:14
-   Duration  943ms (transform 339ms, setup 0ms, collect 438ms, tests 111ms, environment 0ms, prepare 138ms)
-```
-
-### RUN-7600 — MUT-009 mutant
-- Время: 2026-11-22T18:38:15.452Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7600.log` (sha256 8c0f690a04ba75b9)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (fbb4319e): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 53ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (99115745): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 14ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (16d2fec1): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 6ms
-   × §7.4: reportClaimSources (§2) > T4.2: все пять значений по отдельности (block, bad_block, no_block, text, none) 2ms
-   × §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без) 1ms
-   × §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.1: состояния loaded / not_found (явный и без записи) / error; check = checkSubagent 2ms
-AssertionError: expected { …(8) } to deeply equal { …(8) }
-AssertionError: expected [ 'text' ] to deeply equal [ 'block' ]
-AssertionError: expected [ 'text', 'bad_block', 'text', 'none' ] to deeply equal [ Array(4) ]
-AssertionError: expected [ 'text' ] to deeply equal [ 'block' ]
- Test Files  1 failed (1)
-      Tests  6 failed | 37 passed (43)
---- tail ---
-    792|     expect(reportClaimSources(linkInput('Без контракта', reports))).to…
-       |                                                                     ^
-    793|       'block',
-    794|       'bad_block',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.6: сабы ReviewSub в buildOrchestratorReview (§4.2) > T6.1: состояния loaded / not_found (явный и без записи) / error; check = checkSubagent
-AssertionError: expected [ 'text' ] to deeply equal [ 'block' ]
-- Expected
-+ Received
-  [
--   "block",
-+   "text",
-  ]
- ❯ src/analysis/orchestrator101.test.ts:942:43
-    940|     expect(review.subs[0].check).toEqual(checkSubagent(linkLoaded, loa…
-    941|     expect(review.subs[0].needs_attention).toBe(false);
-    942|     expect(review.subs[0].report_sources).toEqual(['block']);
-       |                                           ^
-    943| 
-    944|     // explicit not_found
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
- Test Files  1 failed (1)
-      Tests  6 failed | 37 passed (43)
-   Start at  19:38:16
-   Duration  967ms (transform 311ms, setup 0ms, collect 406ms, tests 161ms, environment 0ms, prepare 113ms)
-```
-
-### RUN-7601 — MUT-009 restored
-- Время: 2026-11-22T18:38:17.597Z · длительность 2.7s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7601.log` (sha256 5936b2424dd7e930)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 137ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:18
-   Duration  1.44s (transform 565ms, setup 0ms, collect 689ms, tests 137ms, environment 0ms, prepare 187ms)
-```
-
-### MUT-009 — итог: subagentCheck: reportClaimSources block branch
-- HEAD: `39267c8`
-- blob: `4c9f4d4ee2d28e35ea7e03abba523439d08a7904`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: 119242dc091d1d6395facad6196ba57f0ff579313b3184b43d7d648efa2da00d · sha256 до/после: 119242dc091d / 119242dc091d)
-- Мутация: `return 'block';` → `return 'text';`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7599 (exit 0) · mutant RUN-7600 (exit 1) · restored RUN-7601 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 43 failed)**
-
-### MUT-010 — subagentCheck: reportClaimSources bad_block branch (начат)
-### RUN-7602 — MUT-010 baseline
-- Время: 2026-11-22T18:38:20.697Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7602.log` (sha256 a64c99da95d05a18)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 109ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:21
-   Duration  935ms (transform 318ms, setup 0ms, collect 416ms, tests 109ms, environment 0ms, prepare 147ms)
-```
-
-### RUN-7603 — MUT-010 mutant
-- Время: 2026-11-22T18:38:22.897Z · длительность 2.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7603.log` (sha256 8568caa7021d21c3)
-
-```text
-   × §7.4: reportClaimSources (§2) > T4.2: все пять значений по отдельности (block, bad_block, no_block, text, none) 11ms
-   × §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без) 1ms
-AssertionError: expected [ 'no_block' ] to deeply equal [ 'bad_block' ]
-AssertionError: expected [ 'block', 'no_block', 'text', 'none' ] to deeply equal [ Array(4) ]
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
---- tail ---
-    753|     ]);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без)
-AssertionError: expected [ 'block', 'no_block', 'text', 'none' ] to deeply equal [ Array(4) ]
-- Expected
-+ Received
-  [
-    "block",
--   "bad_block",
-+   "no_block",
-    "text",
-    "none",
-  ]
- ❯ src/analysis/orchestrator101.test.ts:792:69
-    790|       makeReport(40, 'Просто текст без заявлений'),
-    791|     ];
-    792|     expect(reportClaimSources(linkInput('Без контракта', reports))).to…
-       |                                                                     ^
-    793|       'block',
-    794|       'bad_block',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 41 passed (43)
-   Start at  19:38:23
-   Duration  1.07s (transform 343ms, setup 0ms, collect 456ms, tests 126ms, environment 0ms, prepare 122ms)
-```
-
-### RUN-7604 — MUT-010 restored
-- Время: 2026-11-22T18:38:25.144Z · длительность 2.0s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7604.log` (sha256 eff7ecf5d3dfd155)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 105ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:26
-   Duration  889ms (transform 328ms, setup 0ms, collect 428ms, tests 105ms, environment 0ms, prepare 110ms)
-```
-
-### MUT-010 — итог: subagentCheck: reportClaimSources bad_block branch
-- HEAD: `39267c8`
-- blob: `4c9f4d4ee2d28e35ea7e03abba523439d08a7904`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: 119242dc091d1d6395facad6196ba57f0ff579313b3184b43d7d648efa2da00d · sha256 до/после: 119242dc091d / 119242dc091d)
-- Мутация: `return 'bad_block';` → `return 'no_block';`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7602 (exit 0) · mutant RUN-7603 (exit 1) · restored RUN-7604 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 43 failed)**
-
-### MUT-011 — subagentCheck: reportClaimSources no_block branch (начат)
-### RUN-7605 — MUT-011 baseline
-- Время: 2026-11-22T18:38:27.380Z · длительность 2.0s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7605.log` (sha256 c19334f678d8d639)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 110ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:28
-   Duration  902ms (transform 311ms, setup 0ms, collect 407ms, tests 110ms, environment 0ms, prepare 132ms)
-```
-
-### RUN-7606 — MUT-011 mutant
-- Время: 2026-11-22T18:38:29.468Z · длительность 2.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7606.log` (sha256 b9dc28e167b990fe)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (99115745): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 32ms
-   × §7.4: reportClaimSources (§2) > T4.2: все пять значений по отдельности (block, bad_block, no_block, text, none) 1ms
-   × §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без) 1ms
-AssertionError: expected { …(8) } to deeply equal { …(8) }
-AssertionError: expected [ 'none' ] to deeply equal [ 'no_block' ]
-AssertionError: expected [ Array(4) ] to deeply equal [ 'block', 'bad_block', …(2) ]
- Test Files  1 failed (1)
-      Tests  3 failed | 40 passed (43)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без)
-AssertionError: expected [ Array(4) ] to deeply equal [ 'block', 'bad_block', …(2) ]
-- Expected
-+ Received
-  [
-    "block",
-    "bad_block",
--   "no_block",
--   "no_block",
-+   "none",
-+   "none",
-  ]
- ❯ src/analysis/orchestrator101.test.ts:798:77
-    796|       'none',
-    797|     ]);
-    798|     expect(reportClaimSources(linkInput('Нужен блок aoi-report', repor…
-       |                                                                             ^
-    799|       'block',
-    800|       'bad_block',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 40 passed (43)
-   Start at  19:38:30
-   Duration  1.05s (transform 339ms, setup 0ms, collect 447ms, tests 168ms, environment 0ms, prepare 107ms)
-```
-
-### RUN-7607 — MUT-011 restored
-- Время: 2026-11-22T18:38:31.764Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7607.log` (sha256 12f5333b526cabdd)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 111ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:32
-   Duration  997ms (transform 340ms, setup 0ms, collect 434ms, tests 111ms, environment 0ms, prepare 154ms)
-```
-
-### MUT-011 — итог: subagentCheck: reportClaimSources no_block branch
-- HEAD: `39267c8`
-- blob: `4c9f4d4ee2d28e35ea7e03abba523439d08a7904`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: 119242dc091d1d6395facad6196ba57f0ff579313b3184b43d7d648efa2da00d · sha256 до/после: 119242dc091d / 119242dc091d)
-- Мутация: `return 'no_block';` → `return 'none';`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7605 (exit 0) · mutant RUN-7606 (exit 1) · restored RUN-7607 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 43 failed)**
-
-### MUT-012 — subagentCheck: reportClaimSources text vs none (начат)
-### RUN-7608 — MUT-012 baseline
-- Время: 2026-11-22T18:38:34.260Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7608.log` (sha256 f75c02cff70fc283)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 106ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:35
-   Duration  918ms (transform 310ms, setup 0ms, collect 404ms, tests 106ms, environment 0ms, prepare 157ms)
-```
-
-### RUN-7609 — MUT-012 mutant
-- Время: 2026-11-22T18:38:36.478Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7609.log` (sha256 0d012b8e12850f27)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (7363ff4a): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 36ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (27ab49d8): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 17ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.1 (d82a58f5): buildOrchestratorReview совпадает с expect по значениям и порядку ключей 3ms
-   × §7.4: reportClaimSources (§2) > T4.2: все пять значений по отдельности (block, bad_block, no_block, text, none) 1ms
-   × §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без) 1ms
-AssertionError: expected { …(8) } to deeply equal { …(8) }
-AssertionError: expected [ 'none' ] to deeply equal [ 'text' ]
-AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
- Test Files  1 failed (1)
-      Tests  5 failed | 38 passed (43)
---- tail ---
-    773|       reportClaimSources(linkInput('Сделай задачу', [makeReport(5, 'Сд…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.4: reportClaimSources (§2) > T4.3: несколько отчётов в одном списке сохраняют порядок (с контрактом и без)
-AssertionError: expected [ Array(4) ] to deeply equal [ Array(4) ]
-- Expected
-+ Received
-  [
-    "block",
-    "bad_block",
--   "text",
-    "none",
-+   "text",
-  ]
- ❯ src/analysis/orchestrator101.test.ts:792:69
-    790|       makeReport(40, 'Просто текст без заявлений'),
-    791|     ];
-    792|     expect(reportClaimSources(linkInput('Без контракта', reports))).to…
-       |                                                                     ^
-    793|       'block',
-    794|       'bad_block',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 38 passed (43)
-   Start at  19:38:37
-   Duration  973ms (transform 313ms, setup 0ms, collect 411ms, tests 153ms, environment 0ms, prepare 103ms)
-```
-
-### RUN-7610 — MUT-012 restored
-- Время: 2026-11-22T18:38:38.674Z · длительность 2.5s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7610.log` (sha256 66db31effca9c493)
-
-```text
- Test Files  1 passed (1)
-      Tests  43 passed (43)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 127ms
- Test Files  1 passed (1)
-      Tests  43 passed (43)
-   Start at  19:38:39
-   Duration  1.25s (transform 416ms, setup 0ms, collect 530ms, tests 127ms, environment 0ms, prepare 143ms)
-```
-
-### MUT-012 — итог: subagentCheck: reportClaimSources text vs none
-- HEAD: `39267c8`
-- blob: `4c9f4d4ee2d28e35ea7e03abba523439d08a7904`
-- Файл: `src/analysis/subagentCheck.ts` (sha256: 119242dc091d1d6395facad6196ba57f0ff579313b3184b43d7d648efa2da00d · sha256 до/после: 119242dc091d / 119242dc091d)
-- Мутация: `return extractReportClaims(report.content).length > 0 ? 'text' : 'none';` → `return extractReportClaims(report.content).length > 0 ? 'none' : 'text';`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts`
-- Прогоны: baseline RUN-7608 (exit 0) · mutant RUN-7609 (exit 1) · restored RUN-7610 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 43 failed)**
-
-### MUT-013 — mcpSubagents: summary via summarizeSubagentChecks (начат)
-### RUN-7611 — MUT-013 baseline
-- Время: 2026-11-22T18:38:55.145Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7611.log` (sha256 e126c7ddb3d23ee2)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 68ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 126ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:38:56
-   Duration  945ms (transform 361ms, setup 0ms, collect 834ms, tests 194ms, environment 0ms, prepare 247ms)
-```
-
-### RUN-7612 — MUT-013 mutant
-- Время: 2026-11-22T18:38:57.299Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7612.log` (sha256 6a444db6446c975d)
-
-```text
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 63ms
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > саб без базы с отчётом → no_child, саб без базы без отчёта → no_report 4ms
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict 2ms
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 9ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (fbb4319e): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 28ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (99115745): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 9ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (7363ff4a): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 4ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (27ab49d8): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 9ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (16d2fec1): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 4ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (d82a58f5): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 1ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.1: вызывает summarizeSubagentChecks один раз с записями в порядке сабов и check: null при ошибке чтения 2ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.3: на реальной фикстуре 99115745 checkAllSubagentsTool вызывает summarizeSubagentChecks и даёт summary = expect 3ms
-AssertionError: expected { …(5) } to deeply equal { …(5) }
-AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 2, needs_attention: 2, …(6) }
-AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 4, needs_attention: 4, …(6) }
-AssertionError: expected { …(5) } to deeply equal { …(5) }
-AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 2, needs_attention: 1, …(6) }
-AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 4, needs_attention: 3, …(6) }
-AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 5, needs_attention: 1, …(6) }
-AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 6, needs_attention: 4, …(6) }
-AssertionError: expected { Object (total, needs_attention, ...) } to deeply equal { total: 1, needs_attention: 1, …(6) }
-AssertionError: expected [] to deeply equal [ { id: 'mcp-sub-ok', …(1) }, …(2) ]
-AssertionError: expected [] to deeply equal [ …(4) ]
- Test Files  2 failed (2)
-      Tests  12 failed | 39 passed (51)
---- tail ---
-    630|       { id: 'mcp-sub-err', role: 'BrokenDB' },
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
- FAIL  src/analysis/orchestrator101.test.ts > §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.3: на реальной фикстуре 99115745 checkAllSubagentsTool вызывает summarizeSubagentChecks и даёт summary = expect
-AssertionError: expected [] to deeply equal [ …(4) ]
-- Expected
-+ Received
-- [
--   "aa276cad-b809-471b-ae06-ff9451c2de96",
--   "1113c47e-fc8f-43b0-aece-699d1fd533b7",
--   "2e63b300-bb2e-4b7d-9013-fec018b2eebf",
--   "91d11989-e585-4ced-bfc6-576f90c6c43d",
-- ]
-+ []
- ❯ src/analysis/orchestrator101.test.ts:710:51
-    708| 
-    709|     expect(spy).toHaveBeenCalledTimes(1);
-    710|     expect(spy.mock.calls[0][0].map((e) => e.id)).toEqual(
-       |                                                   ^
-    711|       FIXTURE.sessions[c.parent].subagents.subagents.map((s) => s.conv…
-    712|     );
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
- Test Files  2 failed (2)
-      Tests  12 failed | 39 passed (51)
-   Start at  19:38:58
-   Duration  977ms (transform 390ms, setup 0ms, collect 826ms, tests 243ms, environment 0ms, prepare 303ms)
-```
-
-### RUN-7613 — MUT-013 restored
-- Время: 2026-11-22T18:38:59.520Z · длительность 2.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7613.log` (sha256 a21b6e3b9559666b)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 73ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 132ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:39:00
-   Duration  1.11s (transform 484ms, setup 0ms, collect 890ms, tests 205ms, environment 0ms, prepare 369ms)
-```
-
-### MUT-013 — итог: mcpSubagents: summary via summarizeSubagentChecks
-- HEAD: `39267c8`
-- blob: `f130d91ecadf7edf925a1cc5f9ae5f1951710280`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: c7f13ae981a637423be6aab86d27ffee3eda92594b1db67e2c1fec3c22593a6c · sha256 до/после: c7f13ae981a6 / c7f13ae981a6)
-- Мутация: `summary: summarizeSubagentChecks(summaryEntries),` → `summary: summarizeSubagentChecks([]),`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Прогоны: baseline RUN-7611 (exit 0) · mutant RUN-7612 (exit 1) · restored RUN-7613 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 51 failed)**
-
-### MUT-014 — mcpSubagents: childSteps passed to checkSubagent (начат)
-### RUN-7614 — MUT-014 baseline
-- Время: 2026-11-22T18:39:02.061Z · длительность 2.0s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7614.log` (sha256 1ed6d7e10455f24f)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 83ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 143ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:39:02
-   Duration  944ms (transform 433ms, setup 0ms, collect 816ms, tests 226ms, environment 1ms, prepare 218ms)
-```
-
-### RUN-7615 — MUT-014 mutant
-- Время: 2026-11-22T18:39:04.155Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7615.log` (sha256 0bcb4a1f0e852e95)
-
-```text
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 40ms
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > равенство с check_subagent: для каждого из 4 сабов subagent и check равны checkSubagentTool (и при max_chars: 20000) 24ms
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict 2ms
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 71ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (fbb4319e): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 63ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (99115745): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 10ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (7363ff4a): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 4ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (27ab49d8): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 8ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (16d2fec1): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 3ms
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (d82a58f5): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 2ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.1: вызывает summarizeSubagentChecks один раз с записями в порядке сабов и check: null при ошибке чтения 3ms
-   × §7.3: MCP checkAllSubagentsTool использует summarizeSubagentChecks (§1.3) > T3.3: на реальной фикстуре 99115745 checkAllSubagentsTool вызывает summarizeSubagentChecks и даёт summary = expect 4ms
-AssertionError: expected { …(5) } to deeply equal { …(5) }
-AssertionError: expected { …(7) } to deeply equal { …(7) }
-AssertionError: expected { total: 4, needs_attention: 4, …(6) } to deeply equal { total: 4, needs_attention: 4, …(6) }
-AssertionError: expected { …(5) } to deeply equal { …(5) }
-AssertionError: expected { total: 2, needs_attention: 2, …(6) } to deeply equal { total: 2, needs_attention: 1, …(6) }
-AssertionError: expected { total: 4, needs_attention: 4, …(6) } to deeply equal { total: 4, needs_attention: 3, …(6) }
-AssertionError: expected { total: 5, needs_attention: 5, …(6) } to deeply equal { total: 5, needs_attention: 1, …(6) }
-AssertionError: expected { total: 6, needs_attention: 6, …(6) } to deeply equal { total: 6, needs_attention: 4, …(6) }
-AssertionError: expected { total: 1, needs_attention: 1, …(6) } to deeply equal { total: 1, needs_attention: 1, …(6) }
-AssertionError: expected 'no_child' to be 'confirmed' // Object.is equality
-AssertionError: expected { total: 4, needs_attention: 4, …(6) } to deeply equal { total: 4, needs_attention: 3, …(6) }
- Test Files  2 failed (2)
-      Tests  12 failed | 39 passed (51)
---- tail ---
-+     "no_child": 3,
-      "no_claims": 0,
-      "no_report": 0,
-      "not_accepted": 1,
-      "unverified": 0,
-    },
-    "errors": 0,
--   "needs_attention": 3,
-+   "needs_attention": 4,
-    "total": 4,
--   "with_signals": 1,
-+   "with_signals": 4,
-  }
- ❯ src/analysis/orchestrator101.test.ts:713:37
-    711|       FIXTURE.sessions[c.parent].subagents.subagents.map((s) => s.conv…
-    712|     );
-    713|     expect(outcome.payload.summary).toEqual(c.expect.summary);
-       |                                     ^
-    714|     expect(JSON.stringify(outcome.payload.summary)).toBe(JSON.stringif…
-    715|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
- Test Files  2 failed (2)
-      Tests  12 failed | 39 passed (51)
-   Start at  19:39:05
-   Duration  1.04s (transform 465ms, setup 0ms, collect 888ms, tests 345ms, environment 0ms, prepare 242ms)
-```
-
-### RUN-7616 — MUT-014 restored
-- Время: 2026-11-22T18:39:06.336Z · длительность 2.0s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7616.log` (sha256 03bad48a15fa19e8)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 58ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 114ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:39:07
-   Duration  920ms (transform 437ms, setup 0ms, collect 812ms, tests 171ms, environment 0ms, prepare 257ms)
-```
-
-### MUT-014 — итог: mcpSubagents: childSteps passed to checkSubagent
-- HEAD: `39267c8`
-- blob: `f130d91ecadf7edf925a1cc5f9ae5f1951710280`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: c7f13ae981a637423be6aab86d27ffee3eda92594b1db67e2c1fec3c22593a6c · sha256 до/после: c7f13ae981a6 / c7f13ae981a6)
-- Мутация: `childLoaded.status === 'ok' ? (childLoaded.session.steps as DecodedStep[]) : null;` → `null;`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Прогоны: baseline RUN-7614 (exit 0) · mutant RUN-7615 (exit 1) · restored RUN-7616 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 51 failed)**
-
-### MUT-015 — mcpSubagents: delegates passed to checkSubagent (начат)
-### RUN-7617 — MUT-015 baseline
-- Время: 2026-11-22T18:39:08.621Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7617.log` (sha256 71cefe0927c2d2e9)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 73ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 131ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:39:09
-   Duration  991ms (transform 422ms, setup 0ms, collect 872ms, tests 204ms, environment 0ms, prepare 322ms)
-```
-
-### RUN-7618 — MUT-015 mutant
-- Время: 2026-11-22T18:39:10.791Z · длительность 2.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7618.log` (sha256 76a32105b50aa041)
-
-```text
-   × §7.1: реальная фикстура tests/fixtures/orchestrator101_real.json > T1.2 (16d2fec1): checkAllSubagentsTool даёт masked_secrets=0, truncated_strings=0, summary и check как в сводке 19ms
-AssertionError: expected { total: 2, needs_attention: 2, …(6) } to deeply equal { total: 2, needs_attention: 1, …(6) }
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 50 passed (51)
---- tail ---
-      "no_child": 0,
-      "no_claims": 0,
-      "no_report": 0,
-      "not_accepted": 0,
--     "unverified": 0,
-+     "unverified": 2,
-    },
-    "errors": 0,
--   "needs_attention": 1,
-+   "needs_attention": 2,
-    "total": 2,
-    "with_signals": 0,
-  }
- ❯ src/analysis/orchestrator101.test.ts:284:39
-    282|       expect(outcome.payload.masked_secrets).toBe(0);
-    283|       expect(outcome.payload.truncated_strings).toBe(0);
-    284|       expect(outcome.payload.summary).toEqual(review.summary);
-       |                                       ^
-    285|       expect(JSON.stringify(outcome.payload.summary)).toBe(JSON.string…
-    286| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 50 passed (51)
-   Start at  19:39:11
-   Duration  1.13s (transform 499ms, setup 0ms, collect 971ms, tests 215ms, environment 0ms, prepare 309ms)
-```
-
-### RUN-7619 — MUT-015 restored
-- Время: 2026-11-22T18:39:13.165Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7619.log` (sha256 29f4fcbb1dc0b291)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 73ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 142ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:39:14
-   Duration  959ms (transform 441ms, setup 0ms, collect 855ms, tests 215ms, environment 0ms, prepare 204ms)
-```
-
-### MUT-015 — итог: mcpSubagents: delegates passed to checkSubagent
-- HEAD: `39267c8`
-- blob: `f130d91ecadf7edf925a1cc5f9ae5f1951710280`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: c7f13ae981a637423be6aab86d27ffee3eda92594b1db67e2c1fec3c22593a6c · sha256 до/после: c7f13ae981a6 / c7f13ae981a6)
-- Мутация: `childLoaded.status === 'ok' ? await loadDelegates(childLoaded.session, dir, reader) : [];` → `[];`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Прогоны: baseline RUN-7617 (exit 0) · mutant RUN-7618 (exit 1) · restored RUN-7619 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 51 failed)**
-
-### MUT-016 — mcpSubagents: child load error message preserved (начат)
-### RUN-7620 — MUT-016 baseline
-- Время: 2026-11-22T18:39:15.597Z · длительность 2.1s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7620.log` (sha256 7a9fe0a32068cfb1)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 59ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 114ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:39:16
-   Duration  919ms (transform 416ms, setup 0ms, collect 810ms, tests 172ms, environment 0ms, prepare 241ms)
-```
-
-### RUN-7621 — MUT-016 mutant
-- Время: 2026-11-22T18:39:17.772Z · длительность 2.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7621.log` (sha256 7c6dfc87ff06cb9b)
-
-```text
-   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict 7ms
-AssertionError: expected null to be 'Не удалось прочитать сессию sub-read-…' // Object.is equality
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 50 passed (51)
---- tail ---
-     → expected null to be 'Не удалось прочитать сессию sub-read-…' // Object.is equality
-   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > сабов нет → total: 0, шесть нулей в by_verdict, errors: 0, subagents: [] 0ms
-   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > секрет маскируется (masked_secrets > 0), длинная строка обрезается по max_chars (truncated_strings > 0), входные данные не мутируются 1ms
-   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки аргументов и оркестратора совпадают с check_subagent 1ms
-   ✓ checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 5ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 216ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/mcpSubagents.all.test.ts > checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > ошибки отдельных сабов (readSession бросает, неожиданный формат, fileExists бросает) не прерывают остальных и не входят в by_verdict
-AssertionError: expected null to be 'Не удалось прочитать сессию sub-read-…' // Object.is equality
-- Expected: 
-"Не удалось прочитать сессию sub-read-throws: corrupt child sqlite"
-+ Received: 
-null
- ❯ src/analysis/mcpSubagents.all.test.ts:430:27
-    428|     }>;
-    429|     expect(subs[0].check).toBeNull();
-    430|     expect(subs[0].error).toBe('Не удалось прочитать сессию sub-read-t…
-       |                           ^
-    431|     expect(subs[1].check).toBeNull();
-    432|     expect(subs[1].error).toBe('Неожиданный формат данных сессии sub-b…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 1 passed (2)
-      Tests  1 failed | 50 passed (51)
-   Start at  19:39:18
-   Duration  1.12s (transform 534ms, setup 0ms, collect 941ms, tests 295ms, environment 0ms, prepare 271ms)
-```
-
-### RUN-7622 — MUT-016 restored
-- Время: 2026-11-22T18:39:20.079Z · длительность 2.3s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7622.log` (sha256 0c0cf47093f18378)
-
-```text
- Test Files  2 passed (2)
-      Tests  51 passed (51)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 76ms
- ✓ src/analysis/orchestrator101.test.ts (43 tests) 136ms
- Test Files  2 passed (2)
-      Tests  51 passed (51)
-   Start at  19:39:20
-   Duration  1.15s (transform 602ms, setup 0ms, collect 1.10s, tests 211ms, environment 0ms, prepare 222ms)
-```
-
-### MUT-016 — итог: mcpSubagents: child load error message preserved
-- HEAD: `39267c8`
-- blob: `f130d91ecadf7edf925a1cc5f9ae5f1951710280`
-- Файл: `src/analysis/mcpSubagents.ts` (sha256: c7f13ae981a637423be6aab86d27ffee3eda92594b1db67e2c1fec3c22593a6c · sha256 до/после: c7f13ae981a6 / c7f13ae981a6)
-- Мутация: `error: childLoaded.message,` → `error: null,`
-- Команда: `npm test -- --run src/analysis/orchestrator101.test.ts src/analysis/mcpSubagents.all.test.ts`
-- Прогоны: baseline RUN-7620 (exit 0) · mutant RUN-7621 (exit 1) · restored RUN-7622 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 51 failed)**
-
-### RUN-7623 — capture UNIT_RESULTS.md
-- Время: 2026-11-22T18:39:43.082Z · длительность 154.2s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-7635 — step 10.1-B red npm test
+- Время: 2026-11-22T19:52:59.850Z · длительность 135.2s
+- HEAD: `3ce5b56` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7623.log` (sha256 f971207989c05dcd)
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7635.log` (sha256 87d685012474d3d9)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  359ms
- Test Files  236 passed (236)
-      Tests  4027 passed (4027)
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null} 9ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 1ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L3: ошибки {code, message}, строка, Error и прочие формы нормализуются в IpcCommandError 5ms
+   × §5.11: toChildLoad (orchestratorReviewLoader.ts) > C1: три согласованные формы (ok, not_found, error) преобразуются точно по §3.2 1ms
+   × §5.11: toChildLoad (orchestratorReviewLoader.ts) > C2: каждое несогласованное сочетание и неизвестный статус бросают Error с id и статусом 4ms
+     → ok с session: null и error: null: message must include id: expected 'CONTRACT-STUB 10.1-B: toChildLoad не …' to contain 'bad-ok-null'
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (fbb4319e): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (99115745): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (7363ff4a): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (27ab49d8): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (16d2fec1): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (d82a58f5): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R2: пустой список сабов — loader не вызывается вообще 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R3: первый вызов дедуплицирует conversation_id с сохранением порядка первого появления 0ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R4: сабы посредника, уже загруженные в первом вызове (ok/not_found/error), во второй вызов не попадают 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R6: отказ loader (на первом и на втором вызове) не перехватывается 4ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R7: error саба → state: error, error = "<code>: <message>", check: null; без второго вызова для error-посредника 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader 1ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  302ms
+AssertionError: объект {code, message}: expected Error: CONTRACT-STUB 10.1-B: loadSubagent… to be an instance of IpcCommandError
+AssertionError: ok с session: null и error: null: message must include id: expected 'CONTRACT-STUB 10.1-B: toChildLoad не …' to contain 'bad-ok-null'
+AssertionError: expected Error: CONTRACT-STUB 10.1-B: loadOrchestr… to be IpcCommandError: root missing { …(1) } // Object.is equality
+ Test Files  1 failed | 237 passed (238)
+      Tests  17 failed | 4030 passed (4047)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  7870ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  782ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  6651ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5841ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  8159ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4143ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3964ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1378ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1125ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4433ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4412ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4636ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  715ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  842ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  842ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  875ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  888ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  875ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  710ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  763ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  402ms
- Test Files  236 passed (236)
-      Tests  4027 passed (4027)
-   Start at  19:39:44
-   Duration  153.15s (transform 12.60s, setup 0ms, collect 43.96s, tests 483.52s, environment 90.44s, prepare 45.94s)
+Error: CONTRACT-STUB 10.1-B: loadOrchestratorReview не реализована
+ ❯ Module.loadOrchestratorReview src/services/orchestratorReviewLoader.ts:37:9
+     35|   _loader: SubagentLoader,
+     36| ): Promise<OrchestratorReview> {
+     37|   throw new Error('CONTRACT-STUB 10.1-B: loadOrchestratorReview не реа…
+       |         ^
+     38| }
+     39| 
+ ❯ src/services/orchestratorReviewLoader.test.ts:736:26
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader
+Error: CONTRACT-STUB 10.1-B: loadOrchestratorReview не реализована
+ ❯ Module.loadOrchestratorReview src/services/orchestratorReviewLoader.ts:37:9
+     35|   _loader: SubagentLoader,
+     36| ): Promise<OrchestratorReview> {
+     37|   throw new Error('CONTRACT-STUB 10.1-B: loadOrchestratorReview не реа…
+       |         ^
+     38| }
+     39| 
+ ❯ src/services/orchestratorReviewLoader.test.ts:781:26
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+ Test Files  1 failed | 237 passed (238)
+      Tests  17 failed | 4030 passed (4047)
+   Start at  20:53:00
+   Duration  134.10s (transform 12.85s, setup 0ms, collect 44.09s, tests 417.14s, environment 82.80s, prepare 43.04s)
 ```
 
-### RUN-7624 — capture RUST_RESULTS.md
-- Время: 2026-11-22T18:42:17.414Z · длительность 5.4s
-- HEAD: `39267c8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-7636 — step 10.1-B red cargo test
+- Время: 2026-11-22T19:55:15.346Z · длительность 8.2s
+- HEAD: `3ce5b56` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7624.log` (sha256 2042ec339cb024e9)
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7636.log` (sha256 9075fa6aa8bb5ab7)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
@@ -2104,45 +291,68 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.77s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.65s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... FAILED
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... FAILED
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... FAILED
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... FAILED
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... FAILED
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... FAILED
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... FAILED
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... FAILED
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... FAILED
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... FAILED
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... FAILED
+thread 's6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found' (2768) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's3b_boundary_valid_ids_length_1_and_100_and_allowed_charset' (4640) panicked at tests\subagent_sessions101_test.rs:517:5:
+thread 's8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache' (11876) panicked at tests\subagent_sessions101_test.rs:929:5:
+thread 's1b_roots_multiple_roots_and_descriptor_only_session_without_db' (20944) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's1_roots_real_subagents_and_parent_match_open_session_db_with_child_none' (20552) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent' (8704) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's7_json_shape_exact_keys_null_fields_and_roundtrip' (9436) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's2_preserves_order_and_duplicates_and_reports_unknown_as_not_found' (12204) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only' (24848) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's3_invalid_ids_rejected_in_both_modes_and_never_escape_directory' (17740) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's5_db_read_errors_return_per_item_error_without_breaking_siblings' (31732) panicked at src\interfaces\session_ipc.rs:386:5:
+test result: FAILED. 0 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
 --- tail ---
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
-test t5_model_identity_label_all_four_cases ... ok
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t5_model_identity_label_all_four_cases ... ok
 test t3_step_indices_packed_and_unpacked ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
@@ -2157,35 +367,1840 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+    `--test subagent_sessions101_test`
 ```
 
-### RUN-7625 — step 10.1-A verify_task
-- Время: 2026-11-22T18:43:36.835Z · длительность 0.7s
-- HEAD: `d33ca49` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base ec054a3`
+### RUN-7637 — step 10.1-B tester fix typecheck
+- Время: 2026-11-22T19:56:32.152Z · длительность 6.4s
+- HEAD: `3ce5b56` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7625.log` (sha256 3830b855373c9d3f)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7637.log` (sha256 0683456be1c7d093)
 
 ```text
-Задача ec054a3..d33ca49 · последний коммит с кодом 39267c8
-✔ Роли (check_roles): ROLES OK, 5 коммитов
-✔ Красный гейт [UNIT]: RUN-7566 на 8fffe11: exit 1, 3985 passed, 42 failed
-✔ Зелёный гейт [UNIT]: RUN-7623 на 39267c8: 4027 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-7573 на 39267c8: exit 0
-✔ Обязательная команда «npm run build»: RUN-7574 на 39267c8: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-7623 на 39267c8: 4027 passed, 0 failed
-✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-013, MUT-014, MUT-015, MUT-016)
-✔ Мутации [src/analysis/orchestratorReview.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-001, MUT-002, MUT-003, MUT-004)
-✔ Мутации [src/analysis/subagentCheck.ts]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-009, MUT-010, MUT-011, MUT-012)
-✔ Мутации [src/analysis/subagentSummary.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 39267c8: MUT-005, MUT-006, MUT-007, MUT-008)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 63
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ мутации для src/types/sessions.ts не требуются по трейлеру Mutation-Exempt: только типы, удалена строка CONTRACT-STUB — аудитор проверяет обоснование
-TASK DONE
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
 ```
+
+### RUN-7638 — step 10.1-B tester fix cargo fmt
+- Время: 2026-11-22T19:56:38.772Z · длительность 0.5s
+- HEAD: `3ce5b56` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7638.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-7639 — step 10.1-B tester fix cargo clippy
+- Время: 2026-11-22T19:56:39.398Z · длительность 0.9s
+- HEAD: `3ce5b56` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7639.log` (sha256 71829aa4186813b1)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.74s
+```
+
+### RUN-7640 — step 10.1-B red npm test
+- Время: 2026-11-22T19:56:54.584Z · длительность 119.1s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7640.log` (sha256 2422a9605a3f2955)
+
+```text
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null} 9ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 1ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L3: ошибки {code, message}, строка, Error и прочие формы нормализуются в IpcCommandError 5ms
+   × §5.11: toChildLoad (orchestratorReviewLoader.ts) > C1: три согласованные формы (ok, not_found, error) преобразуются точно по §3.2 1ms
+   × §5.11: toChildLoad (orchestratorReviewLoader.ts) > C2: каждое несогласованное сочетание и неизвестный статус бросают Error с id и статусом 4ms
+     → ok с session: null и error: null: message must include id: expected 'CONTRACT-STUB 10.1-B: toChildLoad не …' to contain 'bad-ok-null'
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (fbb4319e): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (99115745): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (7363ff4a): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (27ab49d8): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (16d2fec1): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (d82a58f5): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R2: пустой список сабов — loader не вызывается вообще 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R3: первый вызов дедуплицирует conversation_id с сохранением порядка первого появления 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R4: сабы посредника, уже загруженные в первом вызове (ok/not_found/error), во второй вызов не попадают 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R5: неверный ответ loader (длина, порядок, чужой id) → Error на первом И на втором вызове 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R6: отказ loader (на первом и на втором вызове) не перехватывается 4ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R7: error саба → state: error, error = "<code>: <message>", check: null; без второго вызова для error-посредника 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader 1ms
+AssertionError: объект {code, message}: expected Error: CONTRACT-STUB 10.1-B: loadSubagent… to be an instance of IpcCommandError
+AssertionError: ok с session: null и error: null: message must include id: expected 'CONTRACT-STUB 10.1-B: toChildLoad не …' to contain 'bad-ok-null'
+AssertionError: first call invoked: короче (пустой): expected "spy" to be called 1 times, but got 0 times
+AssertionError: expected Error: CONTRACT-STUB 10.1-B: loadOrchestr… to be IpcCommandError: root missing { …(1) } // Object.is equality
+ Test Files  1 failed | 237 passed (238)
+      Tests  18 failed | 4029 passed (4047)
+--- tail ---
+Error: CONTRACT-STUB 10.1-B: loadOrchestratorReview не реализована
+ ❯ Module.loadOrchestratorReview src/services/orchestratorReviewLoader.ts:37:9
+     35|   _loader: SubagentLoader,
+     36| ): Promise<OrchestratorReview> {
+     37|   throw new Error('CONTRACT-STUB 10.1-B: loadOrchestratorReview не реа…
+       |         ^
+     38| }
+     39| 
+ ❯ src/services/orchestratorReviewLoader.test.ts:738:26
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader
+Error: CONTRACT-STUB 10.1-B: loadOrchestratorReview не реализована
+ ❯ Module.loadOrchestratorReview src/services/orchestratorReviewLoader.ts:37:9
+     35|   _loader: SubagentLoader,
+     36| ): Promise<OrchestratorReview> {
+     37|   throw new Error('CONTRACT-STUB 10.1-B: loadOrchestratorReview не реа…
+       |         ^
+     38| }
+     39| 
+ ❯ src/services/orchestratorReviewLoader.test.ts:783:26
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+ Test Files  1 failed | 237 passed (238)
+      Tests  18 failed | 4029 passed (4047)
+   Start at  20:56:55
+   Duration  118.01s (transform 10.53s, setup 0ms, collect 38.13s, tests 365.77s, environment 68.45s, prepare 36.05s)
+```
+
+### RUN-7641 — step 10.1-B red cargo test
+- Время: 2026-11-22T19:58:53.897Z · длительность 7.3s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7641.log` (sha256 e2e227b2e8849aa9)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... FAILED
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... FAILED
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... FAILED
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... FAILED
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... FAILED
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... FAILED
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... FAILED
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... FAILED
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... FAILED
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... FAILED
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... FAILED
+thread 's6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found' (31328) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's1b_roots_multiple_roots_and_descriptor_only_session_without_db' (34580) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's1_roots_real_subagents_and_parent_match_open_session_db_with_child_none' (27568) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache' (22216) panicked at tests\subagent_sessions101_test.rs:929:5:
+thread 's7_json_shape_exact_keys_null_fields_and_roundtrip' (35060) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent' (27500) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's2_preserves_order_and_duplicates_and_reports_unknown_as_not_found' (26868) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only' (33696) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's3b_boundary_valid_ids_length_1_and_100_and_allowed_charset' (3108) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's3_invalid_ids_rejected_in_both_modes_and_never_escape_directory' (8364) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's5_db_read_errors_return_per_item_error_without_breaking_siblings' (16260) panicked at src\interfaces\session_ipc.rs:386:5:
+test result: FAILED. 0 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+--- tail ---
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+    `--test subagent_sessions101_test`
+```
+
+### RUN-7642 — step 10.1-B builder red npm test
+- Время: 2026-11-22T20:16:59.993Z · длительность 139.0s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7642.log` (sha256 aca03eb2c24ce75e)
+
+```text
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null} 9ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 1ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L3: ошибки {code, message}, строка, Error и прочие формы нормализуются в IpcCommandError 5ms
+   × §5.11: toChildLoad (orchestratorReviewLoader.ts) > C1: три согласованные формы (ok, not_found, error) преобразуются точно по §3.2 1ms
+   × §5.11: toChildLoad (orchestratorReviewLoader.ts) > C2: каждое несогласованное сочетание и неизвестный статус бросают Error с id и статусом 7ms
+     → ok с session: null и error: null: message must include id: expected 'CONTRACT-STUB 10.1-B: toChildLoad не …' to contain 'bad-ok-null'
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (fbb4319e): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (99115745): результат = expect, точные вызовы loader 1ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (7363ff4a): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (27ab49d8): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (16d2fec1): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (d82a58f5): результат = expect, точные вызовы loader 0ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R2: пустой список сабов — loader не вызывается вообще 0ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R3: первый вызов дедуплицирует conversation_id с сохранением порядка первого появления 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R4: сабы посредника, уже загруженные в первом вызове (ok/not_found/error), во второй вызов не попадают 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R5: неверный ответ loader (длина, порядок, чужой id) → Error на первом И на втором вызове 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R6: отказ loader (на первом и на втором вызове) не перехватывается 6ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R7: error саба → state: error, error = "<code>: <message>", check: null; без второго вызова для error-посредника 1ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader 1ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  341ms
+AssertionError: объект {code, message}: expected Error: CONTRACT-STUB 10.1-B: loadSubagent… to be an instance of IpcCommandError
+AssertionError: ok с session: null и error: null: message must include id: expected 'CONTRACT-STUB 10.1-B: toChildLoad не …' to contain 'bad-ok-null'
+AssertionError: first call invoked: короче (пустой): expected "spy" to be called 1 times, but got 0 times
+AssertionError: expected Error: CONTRACT-STUB 10.1-B: loadOrchestr… to be IpcCommandError: root missing { …(1) } // Object.is equality
+ Test Files  1 failed | 237 passed (238)
+      Tests  18 failed | 4029 passed (4047)
+--- tail ---
+Error: CONTRACT-STUB 10.1-B: loadOrchestratorReview не реализована
+ ❯ Module.loadOrchestratorReview src/services/orchestratorReviewLoader.ts:37:9
+     35|   _loader: SubagentLoader,
+     36| ): Promise<OrchestratorReview> {
+     37|   throw new Error('CONTRACT-STUB 10.1-B: loadOrchestratorReview не реа…
+       |         ^
+     38| }
+     39| 
+ ❯ src/services/orchestratorReviewLoader.test.ts:738:26
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/18]⎯
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader
+Error: CONTRACT-STUB 10.1-B: loadOrchestratorReview не реализована
+ ❯ Module.loadOrchestratorReview src/services/orchestratorReviewLoader.ts:37:9
+     35|   _loader: SubagentLoader,
+     36| ): Promise<OrchestratorReview> {
+     37|   throw new Error('CONTRACT-STUB 10.1-B: loadOrchestratorReview не реа…
+       |         ^
+     38| }
+     39| 
+ ❯ src/services/orchestratorReviewLoader.test.ts:783:26
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/18]⎯
+ Test Files  1 failed | 237 passed (238)
+      Tests  18 failed | 4029 passed (4047)
+   Start at  21:17:00
+   Duration  137.99s (transform 15.68s, setup 0ms, collect 46.86s, tests 420.92s, environment 82.82s, prepare 42.43s)
+```
+
+### RUN-7643 — step 10.1-B builder red cargo test
+- Время: 2026-11-22T20:19:27.850Z · длительность 4.9s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7643.log` (sha256 34e1c325f99c95d4)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... FAILED
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... FAILED
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... FAILED
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... FAILED
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... FAILED
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... FAILED
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... FAILED
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... FAILED
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... FAILED
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... FAILED
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... FAILED
+thread 's6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found' (15796) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's1b_roots_multiple_roots_and_descriptor_only_session_without_db' (23752) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's1_roots_real_subagents_and_parent_match_open_session_db_with_child_none' (3860) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache' (2856) panicked at tests\subagent_sessions101_test.rs:929:5:
+thread 's7_json_shape_exact_keys_null_fields_and_roundtrip' (31536) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent' (25828) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's2_preserves_order_and_duplicates_and_reports_unknown_as_not_found' (23480) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only' (4712) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's3b_boundary_valid_ids_length_1_and_100_and_allowed_charset' (8428) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's3_invalid_ids_rejected_in_both_modes_and_never_escape_directory' (31520) panicked at src\interfaces\session_ipc.rs:386:5:
+thread 's5_db_read_errors_return_per_item_error_without_breaking_siblings' (35476) panicked at src\interfaces\session_ipc.rs:386:5:
+test result: FAILED. 0 passed; 11 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+--- tail ---
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+    `--test subagent_sessions101_test`
+```
+
+### RUN-7644 — step 10.1-B pre-commit typecheck
+- Время: 2026-11-22T20:20:30.915Z · длительность 6.0s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7644.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7645 — step 10.1-B pre-commit loader test
+- Время: 2026-11-22T20:20:37.070Z · длительность 1.9s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7645.log` (sha256 cb3192389e9b466b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 60ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:20:37
+   Duration  875ms (transform 271ms, setup 0ms, collect 408ms, tests 60ms, environment 0ms, prepare 100ms)
+```
+
+### RUN-7646 — step 10.1-B pre-commit cargo fmt
+- Время: 2026-11-22T20:20:46.157Z · длительность 0.5s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7646.log` (sha256 5cb6076b60ab928f)
+
+```text
+                 .iter()
+                 .map(|id| {
+                     if !is_valid_subagent_id(id) {
+-                        return subagent_error(id, "invalid_id", format!("invalid session id: {id}"));
++                        return subagent_error(
++                            id,
++                            "invalid_id",
++                            format!("invalid session id: {id}"),
++                        );
+                     }
+                     match graph.sessions.get(id).and_then(|s| s.db_path.as_deref()) {
+                         Some(db_path) => load_single_subagent_db(id, db_path),
+Diff in \\?\F:\AI\Antigravity\src-tauri\src\interfaces\session_ipc.rs:492:
+                 .iter()
+                 .map(|id| {
+                     if !is_valid_subagent_id(id) {
+-                        return subagent_error(id, "invalid_id", format!("invalid session id: {id}"));
++                        return subagent_error(
++                            id,
++                            "invalid_id",
++                            format!("invalid session id: {id}"),
++                        );
+                     }
+                     let Some(dir) = parent_dir else {
+                         return subagent_not_found(id);
+```
+
+### RUN-7647 — step 10.1-B pre-commit cargo clippy
+- Время: 2026-11-22T20:20:46.780Z · длительность 4.8s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7647.log` (sha256 d4008ccf2ed48b20)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.68s
+```
+
+### RUN-7648 — step 10.1-B pre-commit rust subagent_sessions101
+- Время: 2026-11-22T20:20:51.793Z · длительность 15.1s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7648.log` (sha256 3306a47eaf424713)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 14.64s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+```
+
+### RUN-7649 — step 10.1-B pre-commit cargo fmt recheck
+- Время: 2026-11-22T20:21:43.826Z · длительность 0.5s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7649.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-7650 — step 10.1-B pre-commit build
+- Время: 2026-11-22T20:21:52.004Z · длительность 8.7s
+- HEAD: `a9b44ab` · изменённых отслеживаемых файлов: 4 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7650.log` (sha256 3eea5e4325649d12)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-DX5nGSgc.js   442.59 kB │ gzip: 139.09 kB
+✓ built in 1.86s
+```
+
+### RUN-7651 — step 10.1-B gate typecheck
+- Время: 2026-11-22T20:22:25.182Z · длительность 6.6s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7651.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7652 — step 10.1-B gate build
+- Время: 2026-11-22T20:22:31.908Z · длительность 8.6s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7652.log` (sha256 29f8491cac136559)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-DX5nGSgc.js   442.59 kB │ gzip: 139.09 kB
+✓ built in 1.74s
+```
+
+### RUN-7653 — step 10.1-B gate cargo fmt
+- Время: 2026-11-22T20:22:40.664Z · длительность 0.5s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7653.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-7654 — step 10.1-B gate cargo clippy
+- Время: 2026-11-22T20:22:41.277Z · длительность 4.2s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7654.log` (sha256 f93c8fc624b353e1)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.03s
+```
+
+### RUN-7655 — capture UNIT_RESULTS.md
+- Время: 2026-11-22T20:22:53.104Z · длительность 133.4s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7655.log` (sha256 ba869000470ebc0b)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  329ms
+ Test Files  238 passed (238)
+      Tests  4047 passed (4047)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  10056ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  899ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5106ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5243ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7246ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3951ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3782ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1328ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1030ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4204ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3931ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4105ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  674ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  828ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  768ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  744ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  752ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  810ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  637ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  657ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  363ms
+ Test Files  238 passed (238)
+      Tests  4047 passed (4047)
+   Start at  21:22:53
+   Duration  132.35s (transform 13.14s, setup 0ms, collect 42.99s, tests 414.82s, environment 77.78s, prepare 41.22s)
+```
+
+### RUN-7656 — capture RUST_RESULTS.md
+- Время: 2026-11-22T20:25:06.543Z · длительность 46.3s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7656.log` (sha256 0d194a8cb4b1a1ce)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-001 — session_ipc empty ids skip discovery (начат)
+### RUN-7657 — MUT-001 baseline
+- Время: 2026-11-22T20:26:08.105Z · длительность 0.8s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7657.log` (sha256 c2009cced0946ad8)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+```
+
+### RUN-7658 — MUT-001 mutant
+- Время: 2026-11-22T20:26:09.033Z · длительность 8.6s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7658.log` (sha256 55aab86f7bcb0668)
+
+```text
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... FAILED
+thread 's6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found' (24848) panicked at tests\subagent_sessions101_test.rs:797:14:
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.21s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... FAILED
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+failures:
+---- s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found stdout ----
+thread 's6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found' (24848) panicked at tests\subagent_sessions101_test.rs:797:14:
+empty ids must succeed even with missing root: IpcError { message: "discovery root not found: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_sub101b_definitely_missing_22864", code: Some("root_not_found") }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+```
+
+### RUN-7659 — MUT-001 restored
+- Время: 2026-11-22T20:26:17.694Z · длительность 9.1s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7659.log` (sha256 4c4f6961066869be)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.66s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+```
+
+### MUT-001 — итог: session_ipc empty ids skip discovery
+- HEAD: `a4ab40f`
+- blob: `1f6e252c24d929525d8e845929349964fd047ad8`
+- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: fa7a57e5e5af8ee2743cbf47efb38b0b6d8e033e219f10176016015ab51a749a · sha256 до/после: fa7a57e5e5af / fa7a57e5e5af)
+- Мутация: `if ids.is_empty() {` → `if ids.len() > usize::MAX {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Прогоны: baseline RUN-7657 (exit 0) · mutant RUN-7658 (exit 101) · restored RUN-7659 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 11 failed)**
+
+### MUT-002 — session_ipc id validation (начат)
+### RUN-7660 — MUT-002 baseline
+- Время: 2026-11-22T20:26:27.003Z · длительность 1.0s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7660.log` (sha256 49d9f1842c60f9ef)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.48s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+```
+
+### RUN-7661 — MUT-002 mutant
+- Время: 2026-11-22T20:26:28.056Z · длительность 8.4s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7661.log` (sha256 a3c7877f32867ec6)
+
+```text
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... FAILED
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... FAILED
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... FAILED
+thread 's7_json_shape_exact_keys_null_fields_and_roundtrip' (11640) panicked at tests\subagent_sessions101_test.rs:885:5:
+thread 's3_invalid_ids_rejected_in_both_modes_and_never_escape_directory' (1144) panicked at tests\subagent_sessions101_test.rs:488:13:
+  left: SubagentLoadDto { id: "../x", status: "ok", session: Some(SubagentSessionDto { cascade_id: "../x", steps: [], subagents: SubagentLinks { subagents: [], problems: [], unlinked_reports: [] } }), error: None }
+ right: SubagentLoadDto { id: "../x", status: "error", session: None, error: Some(ChildError { code: "invalid_id", message: "invalid session id: ../x" }) }
+thread 's4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent' (23280) panicked at tests\subagent_sessions101_test.rs:644:9:
+  left: [SubagentLoadDto { id: "valid-sub", status: "not_found", session: None, error: None }, SubagentLoadDto { id: "../escape", status: "not_found", session: None, error: None }]
+ right: [SubagentLoadDto { id: "valid-sub", status: "not_found", session: None, error: None }, SubagentLoadDto { id: "../escape", status: "error", session: None, error: Some(ChildError { code: "invalid_id", message: "invalid session id: ../escape" }) }]
+test result: FAILED. 8 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+--- tail ---
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+failures:
+---- s7_json_shape_exact_keys_null_fields_and_roundtrip stdout ----
+thread 's7_json_shape_exact_keys_null_fields_and_roundtrip' (11640) panicked at tests\subagent_sessions101_test.rs:885:5:
+assertion `left == right` failed
+  left: String("not_found")
+ right: String("error")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory stdout ----
+thread 's3_invalid_ids_rejected_in_both_modes_and_never_escape_directory' (1144) panicked at tests\subagent_sessions101_test.rs:488:13:
+assertion `left == right` failed: NearDb invalid id "../x"
+  left: SubagentLoadDto { id: "../x", status: "ok", session: Some(SubagentSessionDto { cascade_id: "../x", steps: [], subagents: SubagentLinks { subagents: [], problems: [], unlinked_reports: [] } }), error: None }
+ right: SubagentLoadDto { id: "../x", status: "error", session: None, error: Some(ChildError { code: "invalid_id", message: "invalid session id: ../x" }) }
+---- s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent stdout ----
+thread 's4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent' (23280) panicked at tests\subagent_sessions101_test.rs:644:9:
+assertion `left == right` failed
+  left: [SubagentLoadDto { id: "valid-sub", status: "not_found", session: None, error: None }, SubagentLoadDto { id: "../escape", status: "not_found", session: None, error: None }]
+ right: [SubagentLoadDto { id: "valid-sub", status: "not_found", session: None, error: None }, SubagentLoadDto { id: "../escape", status: "error", session: None, error: Some(ChildError { code: "invalid_id", message: "invalid session id: ../escape" }) }]
+failures:
+    s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory
+    s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent
+    s7_json_shape_exact_keys_null_fields_and_roundtrip
+test result: FAILED. 8 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+```
+
+### RUN-7662 — MUT-002 restored
+- Время: 2026-11-22T20:26:36.551Z · длительность 7.9s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7662.log` (sha256 e276b35e1054aa4f)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.52s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+```
+
+### MUT-002 — итог: session_ipc id validation
+- HEAD: `a4ab40f`
+- blob: `1f6e252c24d929525d8e845929349964fd047ad8`
+- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: fa7a57e5e5af8ee2743cbf47efb38b0b6d8e033e219f10176016015ab51a749a · sha256 до/после: fa7a57e5e5af / fa7a57e5e5af)
+- Мутация: `b.is_ascii_alphanumeric() || b == b'-' || b == b'_'` → `b.is_ascii_alphanumeric() || b == b'-' || b == b'_' || b == b'.' || b == b'/'`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Прогоны: baseline RUN-7660 (exit 0) · mutant RUN-7661 (exit 101) · restored RUN-7662 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 11 failed)**
+
+### MUT-003 — session_ipc identity_mismatch (начат)
+### RUN-7663 — MUT-003 baseline
+- Время: 2026-11-22T20:26:44.761Z · длительность 0.9s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7663.log` (sha256 44e3264caf14ccfc)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+```
+
+### RUN-7664 — MUT-003 mutant
+- Время: 2026-11-22T20:26:45.738Z · длительность 7.9s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7664.log` (sha256 a88bf3b3a8092330)
+
+```text
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... FAILED
+thread 's5_db_read_errors_return_per_item_error_without_breaking_siblings' (10596) panicked at tests\subagent_sessions101_test.rs:735:9:
+  left: SubagentLoadDto { id: "wrong-id", status: "ok", session: Some(SubagentSessionDto { cascade_id: "wrong-id", steps: [], subagents: SubagentLinks { subagents: [], problems: [], unlinked_reports: [] } }), error: None }
+ right: SubagentLoadDto { id: "wrong-id", status: "error", session: None, error: Some(ChildError { code: "identity_mismatch", message: "database of session wrong-id reports cascade_id different-cascade-42" }) }
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.52s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... FAILED
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+failures:
+---- s5_db_read_errors_return_per_item_error_without_breaking_siblings stdout ----
+thread 's5_db_read_errors_return_per_item_error_without_breaking_siblings' (10596) panicked at tests\subagent_sessions101_test.rs:735:9:
+assertion `left == right` failed: Roots[1]
+  left: SubagentLoadDto { id: "wrong-id", status: "ok", session: Some(SubagentSessionDto { cascade_id: "wrong-id", steps: [], subagents: SubagentLinks { subagents: [], problems: [], unlinked_reports: [] } }), error: None }
+ right: SubagentLoadDto { id: "wrong-id", status: "error", session: None, error: Some(ChildError { code: "identity_mismatch", message: "database of session wrong-id reports cascade_id different-cascade-42" }) }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    s5_db_read_errors_return_per_item_error_without_breaking_siblings
+test result: FAILED. 10 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+```
+
+### RUN-7665 — MUT-003 restored
+- Время: 2026-11-22T20:26:53.739Z · длительность 8.3s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7665.log` (sha256 2c11893360cae89d)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.83s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.35s
+```
+
+### MUT-003 — итог: session_ipc identity_mismatch
+- HEAD: `a4ab40f`
+- blob: `1f6e252c24d929525d8e845929349964fd047ad8`
+- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: fa7a57e5e5af8ee2743cbf47efb38b0b6d8e033e219f10176016015ab51a749a · sha256 до/после: fa7a57e5e5af / fa7a57e5e5af)
+- Мутация: `if raw.trajectory_meta.cascade_id != id {` → `if raw.trajectory_meta.cascade_id != id && id.is_empty() {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Прогоны: baseline RUN-7663 (exit 0) · mutant RUN-7664 (exit 101) · restored RUN-7665 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 11 failed)**
+
+### MUT-004 — session_ipc near_db missing file not_found (начат)
+### RUN-7666 — MUT-004 baseline
+- Время: 2026-11-22T20:27:02.264Z · длительность 1.0s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7666.log` (sha256 dd4b360cf300237a)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.44s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+```
+
+### RUN-7667 — MUT-004 mutant
+- Время: 2026-11-22T20:27:03.299Z · длительность 8.3s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7667.log` (sha256 7ebf264c7a597913)
+
+```text
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... FAILED
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... FAILED
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... FAILED
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... FAILED
+thread 's7_json_shape_exact_keys_null_fields_and_roundtrip' (35640) panicked at tests\subagent_sessions101_test.rs:879:5:
+thread 's3b_boundary_valid_ids_length_1_and_100_and_allowed_charset' (21260) panicked at tests\subagent_sessions101_test.rs:549:5:
+  left: SubagentLoadDto { id: "Az09_-valid", status: "error", session: None, error: Some(ChildError { code: "db", message: "database file not found: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_sub101b_21568_valid_bounds_5\\Az09_-valid.db" }) }
+ right: SubagentLoadDto { id: "Az09_-valid", status: "not_found", session: None, error: None }
+thread 's2_preserves_order_and_duplicates_and_reports_unknown_as_not_found' (34552) panicked at tests\subagent_sessions101_test.rs:407:13:
+  left: SubagentLoadDto { id: "missing-alpha", status: "error", session: None, error: Some(ChildError { code: "db", message: "database file not found: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_sub101b_21568_order_near_11\\missing-alpha.db" }) }
+ right: SubagentLoadDto { id: "missing-alpha", status: "not_found", session: None, error: None }
+thread 's4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent' (18436) panicked at tests\subagent_sessions101_test.rs:597:5:
+  left: SubagentLoadDto { id: "no-such-file", status: "error", session: None, error: Some(ChildError { code: "db", message: "database file not found: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_sub101b_21568_near_db_4\\no-such-file.db" }) }
+ right: SubagentLoadDto { id: "no-such-file", status: "not_found", session: None, error: None }
+test result: FAILED. 7 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+--- tail ---
+  left: String("error")
+ right: String("not_found")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset stdout ----
+thread 's3b_boundary_valid_ids_length_1_and_100_and_allowed_charset' (21260) panicked at tests\subagent_sessions101_test.rs:549:5:
+assertion `left == right` failed
+  left: SubagentLoadDto { id: "Az09_-valid", status: "error", session: None, error: Some(ChildError { code: "db", message: "database file not found: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_sub101b_21568_valid_bounds_5\\Az09_-valid.db" }) }
+ right: SubagentLoadDto { id: "Az09_-valid", status: "not_found", session: None, error: None }
+---- s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found stdout ----
+thread 's2_preserves_order_and_duplicates_and_reports_unknown_as_not_found' (34552) panicked at tests\subagent_sessions101_test.rs:407:13:
+assertion `left == right` failed: NearDb[1] not_found
+  left: SubagentLoadDto { id: "missing-alpha", status: "error", session: None, error: Some(ChildError { code: "db", message: "database file not found: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_sub101b_21568_order_near_11\\missing-alpha.db" }) }
+ right: SubagentLoadDto { id: "missing-alpha", status: "not_found", session: None, error: None }
+---- s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent stdout ----
+thread 's4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent' (18436) panicked at tests\subagent_sessions101_test.rs:597:5:
+assertion `left == right` failed
+  left: SubagentLoadDto { id: "no-such-file", status: "error", session: None, error: Some(ChildError { code: "db", message: "database file not found: C:\\Users\\Admin\\AppData\\Local\\Temp\\agi_sub101b_21568_near_db_4\\no-such-file.db" }) }
+ right: SubagentLoadDto { id: "no-such-file", status: "not_found", session: None, error: None }
+failures:
+    s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found
+    s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset
+    s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent
+    s7_json_shape_exact_keys_null_fields_and_roundtrip
+test result: FAILED. 7 passed; 4 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.92s
+error: test failed, to rerun pass `--test subagent_sessions101_test`
+```
+
+### RUN-7668 — MUT-004 restored
+- Время: 2026-11-22T20:27:11.666Z · длительность 7.6s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7668.log` (sha256 ea881f5067e36f1d)
+
+```text
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.16s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+```
+
+### MUT-004 — итог: session_ipc near_db missing file not_found
+- HEAD: `a4ab40f`
+- blob: `1f6e252c24d929525d8e845929349964fd047ad8`
+- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: fa7a57e5e5af8ee2743cbf47efb38b0b6d8e033e219f10176016015ab51a749a · sha256 до/после: fa7a57e5e5af / fa7a57e5e5af)
+- Мутация: `if !candidate.is_file() {` → `if !candidate.is_file() && id.is_empty() {`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test subagent_sessions101_test`
+- Прогоны: baseline RUN-7666 (exit 0) · mutant RUN-7667 (exit 101) · restored RUN-7668 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 11 failed)**
+
+### MUT-005 — orchestratorReviewLoader dedup firstIds (начат)
+### RUN-7669 — MUT-005 baseline
+- Время: 2026-11-22T20:27:38.314Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7669.log` (sha256 755d35d11ab631ed)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 60ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:39
+   Duration  774ms (transform 254ms, setup 0ms, collect 356ms, tests 60ms, environment 0ms, prepare 106ms)
+```
+
+### RUN-7670 — MUT-005 mutant
+- Время: 2026-11-22T20:27:40.138Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7670.log` (sha256 8de4fd6cc10945f9)
+
+```text
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R3: первый вызов дедуплицирует conversation_id с сохранением порядка первого появления 9ms
+AssertionError: expected [ [ 'sub-b', 'sub-a', 'sub-b', …(2) ] ] to deeply equal [ [ 'sub-b', 'sub-a', 'sub-c' ] ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R3: первый вызов дедуплицирует conversation_id с сохранением порядка первого появления
+AssertionError: expected [ [ 'sub-b', 'sub-a', 'sub-b', …(2) ] ] to deeply equal [ [ 'sub-b', 'sub-a', 'sub-c' ] ]
+- Expected
++ Received
+  [
+    [
+      "sub-b",
+      "sub-a",
++     "sub-b",
+      "sub-c",
++     "sub-a",
+    ],
+  ]
+ ❯ src/services/orchestratorReviewLoader.test.ts:509:19
+    507|     const review = await loadOrchestratorReview(parent, loader);
+    508| 
+    509|     expect(calls).toEqual([['sub-b', 'sub-a', 'sub-c']]);
+       |                   ^
+    510|     expect(review.subs.map((s) => [s.id, s.state])).toEqual([
+    511|       ['sub-b', 'loaded'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:27:40
+   Duration  741ms (transform 254ms, setup 0ms, collect 346ms, tests 69ms, environment 0ms, prepare 112ms)
+```
+
+### RUN-7671 — MUT-005 restored
+- Время: 2026-11-22T20:27:41.922Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7671.log` (sha256 bbf5d3a57a19fcf2)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 61ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:42
+   Duration  705ms (transform 244ms, setup 0ms, collect 331ms, tests 61ms, environment 0ms, prepare 103ms)
+```
+
+### MUT-005 — итог: orchestratorReviewLoader dedup firstIds
+- HEAD: `a4ab40f`
+- blob: `da95477d5868605608fe7c2d276deaa094a905da`
+- Файл: `src/services/orchestratorReviewLoader.ts` (sha256: 896620b246c1773f455ab55d9203214276f376cacb598c1f886d8e2a84ec1196 · sha256 до/после: 896620b246c1 / 896620b246c1)
+- Мутация: `if (!seen.has(link.conversation_id)) {` → `if (seen.size >= 0) {`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7669 (exit 0) · mutant RUN-7670 (exit 1) · restored RUN-7671 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-006 — orchestratorReviewLoader response id check (начат)
+### RUN-7672 — MUT-006 baseline
+- Время: 2026-11-22T20:27:43.893Z · длительность 1.8s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7672.log` (sha256 a3d5c7b955608422)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 85ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:44
+   Duration  752ms (transform 249ms, setup 0ms, collect 338ms, tests 85ms, environment 0ms, prepare 95ms)
+```
+
+### RUN-7673 — MUT-006 mutant
+- Время: 2026-11-22T20:27:45.813Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7673.log` (sha256 792f80a944238bff)
+
+```text
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R5: неверный ответ loader (длина, порядок, чужой id) → Error на первом И на втором вызове 4ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
+   ✓ §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (d82a58f5): результат = expect, точные вызовы loader 1ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R2: пустой список сабов — loader не вызывается вообще 0ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R3: первый вызов дедуплицирует conversation_id с сохранением порядка первого появления 0ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R4: сабы посредника, уже загруженные в первом вызове (ok/not_found/error), во второй вызов не попадают 2ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R5: неверный ответ loader (длина, порядок, чужой id) → Error на первом И на втором вызове 4ms
+     → promise did not reject
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R6: отказ loader (на первом и на втором вызове) не перехватывается 1ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R7: error саба → state: error, error = "<code>: <message>", check: null; без второго вызова для error-посредника 1ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader 2ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R5: неверный ответ loader (длина, порядок, чужой id) → Error на первом И на втором вызове
+Error: promise did not reject
+ ❯ caught src/services/orchestratorReviewLoader.test.ts:61:9
+     59|     return e;
+     60|   }
+     61|   throw new Error('promise did not reject');
+       |         ^
+     62| }
+     63| 
+ ❯ src/services/orchestratorReviewLoader.test.ts:639:19
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:27:46
+   Duration  739ms (transform 245ms, setup 0ms, collect 340ms, tests 65ms, environment 0ms, prepare 95ms)
+```
+
+### RUN-7674 — MUT-006 restored
+- Время: 2026-11-22T20:27:47.589Z · длительность 1.8s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7674.log` (sha256 ec318891eaf9d7e4)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 65ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:48
+   Duration  859ms (transform 260ms, setup 0ms, collect 348ms, tests 65ms, environment 0ms, prepare 175ms)
+```
+
+### MUT-006 — итог: orchestratorReviewLoader response id check
+- HEAD: `a4ab40f`
+- blob: `da95477d5868605608fe7c2d276deaa094a905da`
+- Файл: `src/services/orchestratorReviewLoader.ts` (sha256: 896620b246c1773f455ab55d9203214276f376cacb598c1f886d8e2a84ec1196 · sha256 до/после: 896620b246c1 / 896620b246c1)
+- Мутация: `if (item.id !== ids[i]) {` → `if (ids.length < 0 && item.id !== ids[i]) {`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7672 (exit 0) · mutant RUN-7673 (exit 1) · restored RUN-7674 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-007 — orchestratorReviewLoader second call missing only (начат)
+### RUN-7675 — MUT-007 baseline
+- Время: 2026-11-22T20:27:49.665Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7675.log` (sha256 c72bb34ccaae9437)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 64ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:50
+   Duration  725ms (transform 238ms, setup 0ms, collect 326ms, tests 64ms, environment 0ms, prepare 94ms)
+```
+
+### RUN-7676 — MUT-007 mutant
+- Время: 2026-11-22T20:27:51.451Z · длительность 1.8s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7676.log` (sha256 33fefbc94a5f6c2a)
+
+```text
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R4: сабы посредника, уже загруженные в первом вызове (ok/not_found/error), во второй вызов не попадают 9ms
+AssertionError: expected [ Array(2) ] to deeply equal [ Array(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
++ Received
+@@ -4,8 +4,11 @@
+      "shared-ok",
+      "shared-nf",
+      "shared-err",
+    ],
+    [
++     "shared-ok",
++     "shared-nf",
++     "shared-err",
+      "del-fresh",
+    ],
+  ]
+ ❯ src/services/orchestratorReviewLoader.test.ts:579:26
+    577| 
+    578|     const reviewPartial = await loadOrchestratorReview(parentPartial, …
+    579|     expect(callsPartial).toEqual([
+       |                          ^
+    580|       ['med-1', 'shared-ok', 'shared-nf', 'shared-err'],
+    581|       ['del-fresh'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:27:52
+   Duration  779ms (transform 242ms, setup 0ms, collect 326ms, tests 77ms, environment 0ms, prepare 112ms)
+```
+
+### RUN-7677 — MUT-007 restored
+- Время: 2026-11-22T20:27:53.399Z · длительность 1.6s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7677.log` (sha256 2625870ea3fbb663)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 73ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:54
+   Duration  696ms (transform 240ms, setup 0ms, collect 331ms, tests 73ms, environment 0ms, prepare 87ms)
+```
+
+### MUT-007 — итог: orchestratorReviewLoader second call missing only
+- HEAD: `a4ab40f`
+- blob: `da95477d5868605608fe7c2d276deaa094a905da`
+- Файл: `src/services/orchestratorReviewLoader.ts` (sha256: 896620b246c1773f455ab55d9203214276f376cacb598c1f886d8e2a84ec1196 · sha256 до/после: 896620b246c1 / 896620b246c1)
+- Мутация: `.filter((id) => !children.has(id))` → `.filter((id) => Boolean(id))`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7675 (exit 0) · mutant RUN-7676 (exit 1) · restored RUN-7677 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-008 — orchestratorReviewLoader toChildLoad error text (начат)
+### RUN-7678 — MUT-008 baseline
+- Время: 2026-11-22T20:27:55.296Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7678.log` (sha256 b5a361c78468e0fb)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 66ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:56
+   Duration  679ms (transform 241ms, setup 0ms, collect 330ms, tests 66ms, environment 0ms, prepare 90ms)
+```
+
+### RUN-7679 — MUT-008 mutant
+- Время: 2026-11-22T20:27:57.083Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7679.log` (sha256 18c2816e3e194d2a)
+
+```text
+   × §5.11: toChildLoad (orchestratorReviewLoader.ts) > C1: три согласованные формы (ok, not_found, error) преобразуются точно по §3.2 8ms
+   × §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R7: error саба → state: error, error = "<code>: <message>", check: null; без второго вызова для error-посредника 2ms
+AssertionError: expected { status: 'error', …(1) } to deeply equal { status: 'error', …(1) }
+    312|       error: { code: 'identity_mismatch', message: 'database of sessio…
+AssertionError: expected 'database of session sub-broken report…' to be 'identity_mismatch: database of sessio…' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+--- tail ---
+  }
+ ❯ src/services/orchestratorReviewLoader.test.ts:314:20
+    312|       error: { code: 'identity_mismatch', message: 'database of sessio…
+    313|     });
+    314|     expect(errRes).toEqual({
+       |                    ^
+    315|       status: 'error',
+    316|       message: 'identity_mismatch: database of session sub-3 reports c…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R7: error саба → state: error, error = "<code>: <message>", check: null; без второго вызова для error-посредника
+AssertionError: expected 'database of session sub-broken report…' to be 'identity_mismatch: database of sessio…' // Object.is equality
+Expected: "identity_mismatch: database of session sub-broken reports cascade_id X"
+Received: "database of session sub-broken reports cascade_id X"
+ ❯ src/services/orchestratorReviewLoader.test.ts:742:34
+    740|     expect(loader).toHaveBeenCalledTimes(1);
+    741|     expect(review.subs[0].state).toBe('error');
+    742|     expect(review.subs[0].error).toBe(
+       |                                  ^
+    743|       'identity_mismatch: database of session sub-broken reports casca…
+    744|     );
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  21:27:57
+   Duration  724ms (transform 233ms, setup 0ms, collect 321ms, tests 72ms, environment 0ms, prepare 89ms)
+```
+
+### RUN-7680 — MUT-008 restored
+- Время: 2026-11-22T20:27:58.905Z · длительность 1.6s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7680.log` (sha256 216386bca06c04ae)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 60ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:27:59
+   Duration  652ms (transform 222ms, setup 0ms, collect 306ms, tests 60ms, environment 0ms, prepare 94ms)
+```
+
+### MUT-008 — итог: orchestratorReviewLoader toChildLoad error text
+- HEAD: `a4ab40f`
+- blob: `da95477d5868605608fe7c2d276deaa094a905da`
+- Файл: `src/services/orchestratorReviewLoader.ts` (sha256: 896620b246c1773f455ab55d9203214276f376cacb598c1f886d8e2a84ec1196 · sha256 до/после: 896620b246c1 / 896620b246c1)
+- Мутация: `${item.error.code}: ${item.error.message}` → `${item.error.message}`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7678 (exit 0) · mutant RUN-7679 (exit 1) · restored RUN-7680 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 18 failed)**
+
+### MUT-009 — ipcClient loadSubagentSessions command name (начат)
+### RUN-7681 — MUT-009 baseline
+- Время: 2026-11-22T20:28:00.795Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7681.log` (sha256 454d5574179c949c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 61ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:01
+   Duration  658ms (transform 222ms, setup 0ms, collect 308ms, tests 61ms, environment 0ms, prepare 95ms)
+```
+
+### RUN-7682 — MUT-009 mutant
+- Время: 2026-11-22T20:28:02.542Z · длительность 1.8s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7682.log` (sha256 bc5a84b565001698)
+
+```text
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null} 10ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 2ms
+AssertionError: expected [ 'load_subagent_session', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+AssertionError: expected [ 'load_subagent_session', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+--- tail ---
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций
+AssertionError: expected [ 'load_subagent_session', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+- Expected
++ Received
+@@ -1,7 +1,7 @@
+  [
+-   "load_subagent_sessions",
++   "load_subagent_session",
+    {
+      "ids": [],
+      "nearDb": null,
+      "roots": null,
+    },
+ ❯ src/services/orchestratorReviewLoader.test.ts:199:38
+    197|     invokeMock.mockResolvedValueOnce([]);
+    198|     await loadSubagentSessions([], {});
+    199|     expect(invokeMock.mock.calls[0]).toEqual([
+       |                                      ^
+    200|       'load_subagent_sessions',
+    201|       { ids: [], roots: null, nearDb: null },
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  21:28:03
+   Duration  839ms (transform 272ms, setup 0ms, collect 366ms, tests 70ms, environment 0ms, prepare 130ms)
+```
+
+### RUN-7683 — MUT-009 restored
+- Время: 2026-11-22T20:28:04.426Z · длительность 1.6s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7683.log` (sha256 42de8f1da954b123)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 59ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:05
+   Duration  676ms (transform 217ms, setup 0ms, collect 295ms, tests 59ms, environment 0ms, prepare 90ms)
+```
+
+### MUT-009 — итог: ipcClient loadSubagentSessions command name
+- HEAD: `a4ab40f`
+- blob: `5af43ab3e918d5c96ca04df794194576c4c51e81`
+- Файл: `src/services/ipcClient.ts` (sha256: 96907fb3b8e1abf4e10fe8756b69a946eba775cef47bb2a9c073b6ddb0387cb7 · sha256 до/после: 96907fb3b8e1 / 96907fb3b8e1)
+- Мутация: `invoke<SubagentLoad[]>('load_subagent_sessions', {` → `invoke<SubagentLoad[]>('load_subagent_session', {`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7681 (exit 0) · mutant RUN-7682 (exit 1) · restored RUN-7683 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 18 failed)**
+
+### MUT-010 — ipcClient loadSubagentSessions ids param (начат)
+### RUN-7684 — MUT-010 baseline
+- Время: 2026-11-22T20:28:06.301Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7684.log` (sha256 cc69ec5d5c31dd06)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 55ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:07
+   Duration  645ms (transform 222ms, setup 0ms, collect 298ms, tests 55ms, environment 0ms, prepare 91ms)
+```
+
+### RUN-7685 — MUT-010 mutant
+- Время: 2026-11-22T20:28:08.061Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7685.log` (sha256 c20d7fc2f4d73ba7)
+
+```text
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null} 17ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 2ms
+AssertionError: expected [ 'load_subagent_sessions', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+AssertionError: expected [ 'load_subagent_sessions', …(1) ] to deeply equal [ 'load_subagent_sessions', { …(3) } ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+--- tail ---
+    "load_subagent_sessions",
+    {
+-     "ids": [
+-       "a",
+-       "a",
+-       " ../x ",
+-     ],
++     "ids": [],
+      "nearDb": null,
+      "roots": [
+        "C:\\r1",
+        "D:\\r2",
+      ],
+ ❯ src/services/orchestratorReviewLoader.test.ts:207:38
+    205|     invokeMock.mockResolvedValueOnce([]);
+    206|     await loadSubagentSessions(['a', 'a', ' ../x '], { roots: ['C:\\r1…
+    207|     expect(invokeMock.mock.calls[1]).toEqual([
+       |                                      ^
+    208|       'load_subagent_sessions',
+    209|       { ids: ['a', 'a', ' ../x '], roots: ['C:\\r1', 'D:\\r2'], nearDb…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  21:28:08
+   Duration  741ms (transform 235ms, setup 0ms, collect 322ms, tests 80ms, environment 0ms, prepare 97ms)
+```
+
+### RUN-7686 — MUT-010 restored
+- Время: 2026-11-22T20:28:09.861Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7686.log` (sha256 c12e84b5e4e83a99)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 56ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:10
+   Duration  714ms (transform 231ms, setup 0ms, collect 318ms, tests 56ms, environment 0ms, prepare 101ms)
+```
+
+### MUT-010 — итог: ipcClient loadSubagentSessions ids param
+- HEAD: `a4ab40f`
+- blob: `5af43ab3e918d5c96ca04df794194576c4c51e81`
+- Файл: `src/services/ipcClient.ts` (sha256: 96907fb3b8e1abf4e10fe8756b69a946eba775cef47bb2a9c073b6ddb0387cb7 · sha256 до/после: 96907fb3b8e1 / 96907fb3b8e1)
+- Мутация: `      ids,` → `      ids: [],`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7684 (exit 0) · mutant RUN-7685 (exit 1) · restored RUN-7686 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 18 failed)**
+
+### MUT-011 — ipcClient loadSubagentSessions roots default null (начат)
+### RUN-7687 — MUT-011 baseline
+- Время: 2026-11-22T20:28:11.819Z · длительность 1.9s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7687.log` (sha256 d29364134537a112)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 61ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:12
+   Duration  791ms (transform 266ms, setup 0ms, collect 354ms, tests 61ms, environment 0ms, prepare 105ms)
+```
+
+### RUN-7688 — MUT-011 mutant
+- Время: 2026-11-22T20:28:13.763Z · длительность 1.9s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7688.log` (sha256 8772c6f7d630e009)
+
+```text
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null} 11ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 2ms
+AssertionError: expected [ 'load_subagent_sessions', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+AssertionError: expected [ 'load_subagent_sessions', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+--- tail ---
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций
+AssertionError: expected [ 'load_subagent_sessions', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+- Expected
++ Received
+  [
+    "load_subagent_sessions",
+    {
+      "ids": [],
+      "nearDb": null,
+-     "roots": null,
++     "roots": [],
+    },
+  ]
+ ❯ src/services/orchestratorReviewLoader.test.ts:199:38
+    197|     invokeMock.mockResolvedValueOnce([]);
+    198|     await loadSubagentSessions([], {});
+    199|     expect(invokeMock.mock.calls[0]).toEqual([
+       |                                      ^
+    200|       'load_subagent_sessions',
+    201|       { ids: [], roots: null, nearDb: null },
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  21:28:14
+   Duration  798ms (transform 263ms, setup 0ms, collect 356ms, tests 77ms, environment 0ms, prepare 115ms)
+```
+
+### RUN-7689 — MUT-011 restored
+- Время: 2026-11-22T20:28:15.710Z · длительность 1.8s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7689.log` (sha256 2dfca588e66344c7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 64ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:16
+   Duration  692ms (transform 227ms, setup 0ms, collect 314ms, tests 64ms, environment 0ms, prepare 90ms)
+```
+
+### MUT-011 — итог: ipcClient loadSubagentSessions roots default null
+- HEAD: `a4ab40f`
+- blob: `5af43ab3e918d5c96ca04df794194576c4c51e81`
+- Файл: `src/services/ipcClient.ts` (sha256: 96907fb3b8e1abf4e10fe8756b69a946eba775cef47bb2a9c073b6ddb0387cb7 · sha256 до/после: 96907fb3b8e1 / 96907fb3b8e1)
+- Мутация: `roots: source.roots ?? null,` → `roots: source.roots ?? [],`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7687 (exit 0) · mutant RUN-7688 (exit 1) · restored RUN-7689 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 18 failed)**
+
+### MUT-012 — ipcClient loadSubagentSessions nearDb nullish coalescing (начат)
+### RUN-7690 — MUT-012 baseline
+- Время: 2026-11-22T20:28:17.716Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7690.log` (sha256 d7eee1b34c46fe49)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 67ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:18
+   Duration  693ms (transform 227ms, setup 0ms, collect 307ms, tests 67ms, environment 0ms, prepare 90ms)
+```
+
+### RUN-7691 — MUT-012 mutant
+- Время: 2026-11-22T20:28:19.481Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7691.log` (sha256 65556a33bf00bc9b)
+
+```text
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 8ms
+AssertionError: expected { ids: [ 'b' ], roots: null, …(1) } to deeply equal { ids: [ 'b' ], roots: null, …(1) }
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций
+AssertionError: expected { ids: [ 'b' ], roots: null, …(1) } to deeply equal { ids: [ 'b' ], roots: null, …(1) }
+- Expected
++ Received
+  {
+    "ids": [
+      "b",
+    ],
+-   "nearDb": "",
++   "nearDb": null,
+    "roots": null,
+  }
+ ❯ src/services/orchestratorReviewLoader.test.ts:231:41
+    229|     invokeMock.mockResolvedValueOnce([]);
+    230|     await loadSubagentSessions(['b'], { nearDb: '' });
+    231|     expect(invokeMock.mock.calls[4][1]).toEqual({ ids: ['b'], roots: n…
+       |                                         ^
+    232| 
+    233|     invokeMock.mockResolvedValueOnce([]);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  21:28:20
+   Duration  778ms (transform 242ms, setup 0ms, collect 328ms, tests 68ms, environment 0ms, prepare 98ms)
+```
+
+### RUN-7692 — MUT-012 restored
+- Время: 2026-11-22T20:28:21.290Z · длительность 1.7s
+- HEAD: `a4ab40f` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7692.log` (sha256 8af8fc507a9c9620)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 60ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  21:28:22
+   Duration  750ms (transform 237ms, setup 0ms, collect 322ms, tests 60ms, environment 0ms, prepare 106ms)
+```
+
+### MUT-012 — итог: ipcClient loadSubagentSessions nearDb nullish coalescing
+- HEAD: `a4ab40f`
+- blob: `5af43ab3e918d5c96ca04df794194576c4c51e81`
+- Файл: `src/services/ipcClient.ts` (sha256: 96907fb3b8e1abf4e10fe8756b69a946eba775cef47bb2a9c073b6ddb0387cb7 · sha256 до/после: 96907fb3b8e1 / 96907fb3b8e1)
+- Мутация: `nearDb: source.nearDb ?? null,` → `nearDb: source.nearDb || null,`
+- Команда: `npm test -- --run src/services/orchestratorReviewLoader.test.ts`
+- Прогоны: baseline RUN-7690 (exit 0) · mutant RUN-7691 (exit 1) · restored RUN-7692 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
 

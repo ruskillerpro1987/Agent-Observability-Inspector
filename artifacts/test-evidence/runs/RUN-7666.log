@@ -1,0 +1,18 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.44s
+     Running tests\subagent_sessions101_test.rs (src-tauri\target\debug\deps\subagent_sessions101_test-bf52af9e46a7aa2e.exe)
+
+running 11 tests
+test s1b_roots_multiple_roots_and_descriptor_only_session_without_db ... ok
+test s7_json_shape_exact_keys_null_fields_and_roundtrip ... ok
+test s8_tauri_command_registered_in_lib_rs_and_does_not_touch_session_cache ... ok
+test s3b_boundary_valid_ids_length_1_and_100_and_allowed_charset ... ok
+test s6_empty_ids_skips_discovery_while_non_empty_propagates_root_not_found ... ok
+test s2_preserves_order_and_duplicates_and_reports_unknown_as_not_found ... ok
+test s3_invalid_ids_rejected_in_both_modes_and_never_escape_directory ... ok
+test s4_near_db_loads_siblings_ignores_anchor_existence_and_handles_missing_parent ... ok
+test s9_fixture_originals_have_no_wal_shm_and_temp_copies_are_read_only ... ok
+test s1_roots_real_subagents_and_parent_match_open_session_db_with_child_none ... ok
+test s5_db_read_errors_return_per_item_error_without_breaking_siblings ... ok
+
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
+

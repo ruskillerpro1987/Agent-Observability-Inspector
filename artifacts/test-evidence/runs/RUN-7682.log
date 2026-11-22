@@ -1,0 +1,89 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/orchestratorReviewLoader.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/services/orchestratorReviewLoader.test.ts (18 tests | 2 failed) 70ms
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null} 10ms
+     → expected [ 'load_subagent_session', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+   × §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций 2ms
+     → expected [ 'load_subagent_session', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+   ✓ §5.10: loadSubagentSessions (ipcClient.ts) > L3: ошибки {code, message}, строка, Error и прочие формы нормализуются в IpcCommandError 1ms
+   ✓ §5.11: toChildLoad (orchestratorReviewLoader.ts) > C1: три согласованные формы (ok, not_found, error) преобразуются точно по §3.2 0ms
+   ✓ §5.11: toChildLoad (orchestratorReviewLoader.ts) > C2: каждое несогласованное сочетание и неизвестный статус бросают Error с id и статусом 1ms
+   ✓ §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (fbb4319e): результат = expect, точные вызовы loader 22ms
+   ✓ §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (99115745): результат = expect, точные вызовы loader 6ms
+   ✓ §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (7363ff4a): результат = expect, точные вызовы loader 12ms
+   ✓ §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (27ab49d8): результат = expect, точные вызовы loader 4ms
+   ✓ §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (16d2fec1): результат = expect, точные вызовы loader 2ms
+   ✓ §5.12: loadOrchestratorReview на фикстуре 10.1-A (все 6 случаев) > R1 (d82a58f5): результат = expect, точные вызовы loader 1ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R2: пустой список сабов — loader не вызывается вообще 0ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R3: первый вызов дедуплицирует conversation_id с сохранением порядка первого появления 1ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R4: сабы посредника, уже загруженные в первом вызове (ok/not_found/error), во второй вызов не попадают 2ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R5: неверный ответ loader (длина, порядок, чужой id) → Error на первом И на втором вызове 2ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R6: отказ loader (на первом и на втором вызове) не перехватывается 0ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R7: error саба → state: error, error = "<code>: <message>", check: null; без второго вызова для error-посредника 0ms
+   ✓ §5.12: loadOrchestratorReview — граничные случаи, дедупликация, валидация и ошибки > R8: child.db_found: false не мешает загрузке саба через loader 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.10: loadSubagentSessions (ipcClient.ts) > L1: без source — команда load_subagent_sessions, ровно три ключа {ids, roots: null, nearDb: null}
+AssertionError: expected [ 'load_subagent_session', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  [
+-   "load_subagent_sessions",
++   "load_subagent_session",
+    {
+      "ids": [
+        "s-1",
+        "s-2",
+      ],
+
+ ❯ src/services/orchestratorReviewLoader.test.ts:183:38
+    181| 
+    182|     expect(invokeMock).toHaveBeenCalledTimes(1);
+    183|     expect(invokeMock.mock.calls[0]).toEqual([
+       |                                      ^
+    184|       'load_subagent_sessions',
+    185|       { ids: ['s-1', 's-2'], roots: null, nearDb: null },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/services/orchestratorReviewLoader.test.ts > §5.10: loadSubagentSessions (ipcClient.ts) > L2: передача roots, nearDb, пустых значений и сохранность ids без модификаций
+AssertionError: expected [ 'load_subagent_session', …(1) ] to deeply equal [ 'load_subagent_sessions', …(1) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  [
+-   "load_subagent_sessions",
++   "load_subagent_session",
+    {
+      "ids": [],
+      "nearDb": null,
+      "roots": null,
+    },
+
+ ❯ src/services/orchestratorReviewLoader.test.ts:199:38
+    197|     invokeMock.mockResolvedValueOnce([]);
+    198|     await loadSubagentSessions([], {});
+    199|     expect(invokeMock.mock.calls[0]).toEqual([
+       |                                      ^
+    200|       'load_subagent_sessions',
+    201|       { ids: [], roots: null, nearDb: null },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  21:28:03
+   Duration  839ms (transform 272ms, setup 0ms, collect 366ms, tests 70ms, environment 0ms, prepare 130ms)
+
