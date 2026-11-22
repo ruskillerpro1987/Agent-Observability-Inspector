@@ -111,6 +111,25 @@ export function stripQuotedText(raw: string): string {
   return result.join('\n');
 }
 
+const SECTION_QUOTE_OPENERS = new Set(['«', '“', '„', '"', '`']);
+const MARKDOWN_HEADING_PREFIX_RE = /^\s*#{1,6}\s/;
+
+/**
+ * Проверяет, является ли упоминание названия раздела в позиции `index` цитатой чужого текста:
+ * сразу перед ним стоит открывающая кавычка, и текущая строка не является заголовком Markdown.
+ */
+export function isQuotedSectionMention(text: string, index: number): boolean {
+  if (index <= 0) {
+    return false;
+  }
+  if (!SECTION_QUOTE_OPENERS.has(text[index - 1])) {
+    return false;
+  }
+  const prevNewline = text.lastIndexOf('\n', index - 1);
+  const lineStart = prevNewline === -1 ? 0 : prevNewline + 1;
+  return !MARKDOWN_HEADING_PREFIX_RE.test(text.slice(lineStart, index));
+}
+
 export function claimLines(raw: string): string[] {
   const withoutCode = stripQuotedText(raw);
   const result: string[] = [];

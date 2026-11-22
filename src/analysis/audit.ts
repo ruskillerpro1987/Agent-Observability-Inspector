@@ -1,7 +1,7 @@
 import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
 import { pairCalls } from './callPairing';
-import { claimLines, stripQuotedText } from './claimChecks';
+import { claimLines, isQuotedSectionMention, stripQuotedText } from './claimChecks';
 import { analyzeBehavior, type BehaviorFinding } from './behavior';
 import { analyzeCode, type CodeFinding } from './codeLayers';
 import { analyzeIntegrity, type IntegrityFinding } from './integrity';
@@ -1896,10 +1896,21 @@ export function buildAuditPacket(
       }
     }
 
-    const noOutsideMatch =
-      /вне\s+репозитория[\s\S]{0,80}?(ничего|нет(?![а-яё])|none|nothing)/i.exec(
-        stripQuotedText(finalResponse),
-      );
+    const ownFinalResponse = stripQuotedText(finalResponse);
+    const noOutsideRe =
+      /вне\s+репозитория[\s\S]{0,80}?(ничего|нет(?![а-яё])|none|nothing)/gi;
+    let noOutsideMatch: RegExpExecArray | null = null;
+    for (;;) {
+      const m = noOutsideRe.exec(ownFinalResponse);
+      if (m === null) {
+        break;
+      }
+      if (!isQuotedSectionMention(ownFinalResponse, m.index)) {
+        noOutsideMatch = m;
+        break;
+      }
+      noOutsideRe.lastIndex = m.index + 1;
+    }
     if (noOutsideMatch) {
       if (outside.length > 0) {
         claims.push({

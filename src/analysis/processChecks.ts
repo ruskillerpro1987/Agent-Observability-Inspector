@@ -1,6 +1,6 @@
 import { stripAnsi } from '../components/inspector/ansi';
 import type { CommandRecord, FileAccess } from './audit';
-import { stripQuotedText } from './claimChecks';
+import { isQuotedSectionMention, stripQuotedText } from './claimChecks';
 import { relativeTo } from './paths';
 
 export type ProcessCheckId =
@@ -896,6 +896,16 @@ function checkUiMeasure(
   };
 }
 
+function hasOwnSectionMention(text: string, pattern: RegExp): boolean {
+  let match: RegExpExecArray | null;
+  while ((match = pattern.exec(text)) !== null) {
+    if (!isQuotedSectionMention(text, match.index)) {
+      return true;
+    }
+  }
+  return false;
+}
+
 function checkReportSections(finalResponse: string | null): ProcessCheck {
   const label = 'Разделы «Не проверялось» и «Вне репозитория» в отчёте';
   if (finalResponse === null || finalResponse.trim() === '') {
@@ -911,10 +921,10 @@ function checkReportSections(finalResponse: string | null): ProcessCheck {
 
   const ownText = stripQuotedText(finalResponse);
   const missing: string[] = [];
-  if (!/не\s+проверялось/i.test(ownText)) {
+  if (!hasOwnSectionMention(ownText, /не\s+проверялось/gi)) {
     missing.push('«Не проверялось»');
   }
-  if (!/вне\s+репозитория/i.test(ownText)) {
+  if (!hasOwnSectionMention(ownText, /вне\s+репозитория/gi)) {
     missing.push('«Вне репозитория»');
   }
 
