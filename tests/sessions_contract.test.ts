@@ -72,6 +72,8 @@ const detailsKeys: Record<keyof SessionDetails, true> = {
   workspace_uri: true,
   // Шаг 9.47 (верификатор): правила из блока <user_rules> базы сессии; в типе необязательное.
   session_rules: true,
+  // Шаг 10.1-A (верификатор): связи оркестратора с сабами (subagent_links.rs); в типе необязательное.
+  subagents: true,
 };
 
 const sorted = (o: object): string[] => Object.keys(o).sort();
@@ -114,7 +116,7 @@ describe('sessions contract', () => {
 
   it('C7: ключи SessionDetails зафиксированы', () => {
     expect(sorted(detailsKeys)).toEqual(
-      ['cascade_id', 'parent_cascade_id', 'parent_missing', 'session_rules', 'step_count', 'steps', 'telemetry', 'trajectory', 'workspace_uri'],
+      ['cascade_id', 'parent_cascade_id', 'parent_missing', 'session_rules', 'step_count', 'steps', 'subagents', 'telemetry', 'trajectory', 'workspace_uri'],
     );
   });
 
