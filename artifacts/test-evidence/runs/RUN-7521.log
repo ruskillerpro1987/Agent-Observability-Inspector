@@ -1,0 +1,104 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims953.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/claims953.test.ts (36 tests | 3 failed) 70ms
+   ✓ шаг 9.53: реальная фикстура tests/fixtures/subagents/claims953_real.json (§3, §4.1) > T1.1 (tester_truncated_cargo): checkSubagent даёт expect; отличия от expect_old — ровно два test_run --no-fail-fast и вердикт 25ms
+   ✓ шаг 9.53: реальная фикстура tests/fixtures/subagents/claims953_real.json (§3, §4.1) > T1.2 (verifier_control): checkSubagent даёт expect, и expect полностью совпадает с expect_old (verdict confirmed) 4ms
+   ✓ шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 271/1 → unverified на шаге результата 6 1ms
+   ✓ шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 16/1 (граница failed = видимому) → unverified на шаге результата 6 1ms
+   ✓ шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 15/2 (граница passed = видимому) → unverified на шаге результата 6 1ms
+   ✓ шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 271/1 → unverified на шаге результата 6 1ms
+   ✓ шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 16/1 (граница failed = видимому) → unverified на шаге результата 6 0ms
+   ✓ шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 15/2 (граница passed = видимому) → unverified на шаге результата 6 0ms
+   ✓ шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.3: регистр маркеров не влияет (верхний регистр), нулевая граница (0) и совпадение команды по хвосту после `;` тоже дают unverified 3ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, passed меньше (14/1)) → contradicted с detail «Прогон: 15 passed, 1 failed» 1ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (<truncated N lines>, passed меньше (14/1)) → contradicted с detail «Прогон: 15 passed, 1 failed» 1ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, failed меньше (300/0)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (<truncated N lines>, failed меньше (300/0)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, passed меньше и failed больше (14/2)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, оба меньше (14/0)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — точное совпадение (§1, §4.4) > T4 (output was truncated): 15/1 при видимых 15/1 → confirmed 0ms
+   ✓ шаг 9.53: обрезанный вывод — точное совпадение (§1, §4.4) > T4 (<truncated N lines>): 15/1 при видимых 15/1 → confirmed 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.1: без маркера обрезки заявление 271/1 при видимых 15/1 → contradicted 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.1: без маркера обрезки заявление 16/1 при видимых 15/1 → contradicted 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.1: без маркера обрезки заявление 15/2 при видимых 15/1 → contradicted 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.2: строка output truncated (без was) не входит в TRUNCATED_OUTPUT_RE → contradicted 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.2: строка <truncated many lines> (не число) не входит в TRUNCATED_OUTPUT_RE → contradicted 0ms
+   × шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.1: другая команда до (шаг 2) или после (шаг 8) обрезана, а найденная тестовая (шаг 6) нет → contradicted 9ms
+     → expected 'unverified' to be 'contradicted' // Object.is equality
+   × шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.2: ранний запуск той же команды (шаг 2) обрезан, а последний запуск (шаг 6) нет → contradicted 1ms
+     → expected 'unverified' to be 'contradicted' // Object.is equality
+   × шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.3: read_file содержит «output was truncated», а сама тестовая команда нет → contradicted 1ms
+     → expected 'unverified' to be 'contradicted' // Object.is equality
+   ✓ шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.4: найденная тестовая команда (шаг 6) обрезана, а более поздняя команда (шаг 8) не обрезана → unverified на шаге 6 0ms
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (output was truncated, 271/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 10ms
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (<truncated N lines>, 271/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 0ms
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (output was truncated, 16/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 0ms
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (<truncated N lines>, 15/2): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 0ms
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.2: у делегата обрезанный вывод, но заявление меньше видимого (14/1, 300/0) → contradicted, а точное (15/1) → confirmed 1ms
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.3: обрезан вывод у посредника на том же номере шага (6) и у другой команды делегата (8), но не у тестовой команды делегата (6) → contradicted 1ms
+   ✓ шаг 9.53: command с неверным кодом выхода и инвариант раннего запуска 9.24 (§1, §4.8) > T8.1 (output was truncated): command с неверным exit_code при обрезанном выводе → contradicted (напрямую и через посредника) 1ms
+   ✓ шаг 9.53: command с неверным кодом выхода и инвариант раннего запуска 9.24 (§1, §4.8) > T8.1 (<truncated N lines>): command с неверным exit_code при обрезанном выводе → contradicted (напрямую и через посредника) 0ms
+   ✓ шаг 9.53: command с неверным кодом выхода и инвариант раннего запуска 9.24 (§1, §4.8) > T8.2: правило раннего запуска 9.24 сверяет только contradicted и не перепроверяет unverified по обрезанному последнему прогону 0ms
+   ✓ шаг 9.53: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.1: другая команда до (шаг 2) или после (шаг 8) обрезана, а найденная тестовая (шаг 6) нет → contradicted
+AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
+
+Expected: "contradicted"
+Received: "unverified"
+
+ ❯ src/analysis/claims953.test.ts:614:33
+    612|       ),
+    613|     });
+    614|     expect(beforeOther.verdict).toBe('contradicted');
+       |                                 ^
+    615|     expect(beforeOther.reports[0].claims[0]).toEqual({
+    616|       kind: 'test_run',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.2: ранний запуск той же команды (шаг 2) обрезан, а последний запуск (шаг 6) нет → contradicted
+AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
+
+Expected: "contradicted"
+Received: "unverified"
+
+ ❯ src/analysis/claims953.test.ts:663:25
+    661|     });
+    662| 
+    663|     expect(out.verdict).toBe('contradicted');
+       |                         ^
+    664|     expect(out.reports[0].claims[0]).toEqual({
+    665|       kind: 'test_run',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.3: read_file содержит «output was truncated», а сама тестовая команда нет → contradicted
+AssertionError: expected 'unverified' to be 'contradicted' // Object.is equality
+
+Expected: "contradicted"
+Received: "unverified"
+
+ ❯ src/analysis/claims953.test.ts:687:25
+    685|     });
+    686| 
+    687|     expect(out.verdict).toBe('contradicted');
+       |                         ^
+    688|     expect(out.reports[0].claims[0]).toEqual({
+    689|       kind: 'test_run',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 33 passed (36)
+   Start at  15:19:17
+   Duration  847ms (transform 272ms, setup 0ms, collect 353ms, tests 70ms, environment 0ms, prepare 132ms)
+

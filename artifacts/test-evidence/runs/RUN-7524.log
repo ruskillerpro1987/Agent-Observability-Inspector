@@ -1,0 +1,222 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/claims953.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/claims953.test.ts (36 tests | 14 failed) 76ms
+   × шаг 9.53: реальная фикстура tests/fixtures/subagents/claims953_real.json (§3, §4.1) > T1.1 (tester_truncated_cargo): checkSubagent даёт expect; отличия от expect_old — ровно два test_run --no-fail-fast и вердикт 39ms
+     → expected { …(7) } to deeply equal { …(7) }
+   ✓ шаг 9.53: реальная фикстура tests/fixtures/subagents/claims953_real.json (§3, §4.1) > T1.2 (verifier_control): checkSubagent даёт expect, и expect полностью совпадает с expect_old (verdict confirmed) 5ms
+   × шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 271/1 → unverified на шаге результата 6 2ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 16/1 (граница failed = видимому) → unverified на шаге результата 6 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 15/2 (граница passed = видимому) → unverified на шаге результата 6 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 271/1 → unverified на шаге результата 6 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 16/1 (граница failed = видимому) → unverified на шаге результата 6 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 15/2 (граница passed = видимому) → unverified на шаге результата 6 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.3: регистр маркеров не влияет (верхний регистр), нулевая граница (0) и совпадение команды по хвосту после `;` тоже дают unverified 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, passed меньше (14/1)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (<truncated N lines>, passed меньше (14/1)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, failed меньше (300/0)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (<truncated N lines>, failed меньше (300/0)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, passed меньше и failed больше (14/2)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — заявление меньше видимого (§1, §4.3) > T3 (output was truncated, оба меньше (14/0)) → contradicted с detail «Прогон: 15 passed, 1 failed» 0ms
+   ✓ шаг 9.53: обрезанный вывод — точное совпадение (§1, §4.4) > T4 (output was truncated): 15/1 при видимых 15/1 → confirmed 0ms
+   ✓ шаг 9.53: обрезанный вывод — точное совпадение (§1, §4.4) > T4 (<truncated N lines>): 15/1 при видимых 15/1 → confirmed 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.1: без маркера обрезки заявление 271/1 при видимых 15/1 → contradicted 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.1: без маркера обрезки заявление 16/1 при видимых 15/1 → contradicted 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.1: без маркера обрезки заявление 15/2 при видимых 15/1 → contradicted 0ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.2: строка output truncated (без was) не входит в TRUNCATED_OUTPUT_RE → contradicted 1ms
+   ✓ шаг 9.53: необрезанный вывод — числа не совпали (§1, §4.5) > T5.2: строка <truncated many lines> (не число) не входит в TRUNCATED_OUTPUT_RE → contradicted 0ms
+   ✓ шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.1: другая команда до (шаг 2) или после (шаг 8) обрезана, а найденная тестовая (шаг 6) нет → contradicted 1ms
+   ✓ шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.2: ранний запуск той же команды (шаг 2) обрезан, а последний запуск (шаг 6) нет → contradicted 0ms
+   ✓ шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.3: read_file содержит «output was truncated», а сама тестовая команда нет → contradicted 1ms
+   × шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.4: найденная тестовая команда (шаг 6) обрезана, а более поздняя команда (шаг 8) не обрезана → unverified на шаге 6 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (output was truncated, 271/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 12ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (<truncated N lines>, 271/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 1ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (output was truncated, 16/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 0ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   × шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (<truncated N lines>, 15/2): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …» 0ms
+     → expected 'contradicted' to be 'unverified' // Object.is equality
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.2: у делегата обрезанный вывод, но заявление меньше видимого (14/1, 300/0) → contradicted, а точное (15/1) → confirmed 1ms
+   ✓ шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.3: обрезан вывод у посредника на том же номере шага (6) и у другой команды делегата (8), но не у тестовой команды делегата (6) → contradicted 0ms
+   ✓ шаг 9.53: command с неверным кодом выхода и инвариант раннего запуска 9.24 (§1, §4.8) > T8.1 (output was truncated): command с неверным exit_code при обрезанном выводе → contradicted (напрямую и через посредника) 2ms
+   ✓ шаг 9.53: command с неверным кодом выхода и инвариант раннего запуска 9.24 (§1, §4.8) > T8.1 (<truncated N lines>): command с неверным exit_code при обрезанном выводе → contradicted (напрямую и через посредника) 0ms
+   × шаг 9.53: command с неверным кодом выхода и инвариант раннего запуска 9.24 (§1, §4.8) > T8.2: правило раннего запуска 9.24 сверяет только contradicted и не перепроверяет unverified по обрезанному последнему прогону 1ms
+     → expected 'confirmed' to be 'unverified' // Object.is equality
+   ✓ шаг 9.53: документация docs/VERIFIER_GUIDE.md (§2, §4.9) > T9.1: строка про check_subagent содержит текст §2 дословно на месте старой фразы 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: реальная фикстура tests/fixtures/subagents/claims953_real.json (§3, §4.1) > T1.1 (tester_truncated_cargo): checkSubagent даёт expect; отличия от expect_old — ровно два test_run --no-fail-fast и вердикт
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+
+- Expected
++ Received
+
+@@ -285,11 +285,11 @@
+          },
+          {
+            "child_step_idx": 30,
+            "detail": "Вывод команды обрезан; в видимой части: 54 passed, 0 failed",
+            "kind": "test_run",
+-           "status": "unverified",
++           "status": "contradicted",
+            "text": "cd src-tauri; cargo test --no-fail-fast: 271 passed, 1 failed",
+          },
+          {
+            "child_step_idx": 26,
+            "detail": "Прогон: 3 passed, 0 failed",
+@@ -306,11 +306,11 @@
+          },
+          {
+            "child_step_idx": 30,
+            "detail": "Вывод команды обрезан; в видимой части: 54 passed, 0 failed",
+            "kind": "test_run",
+-           "status": "unverified",
++           "status": "contradicted",
+            "text": "cd src-tauri; cargo test --no-fail-fast: 274 passed, 1 failed",
+          },
+        ],
+        "content": "Загружено: testing-modes, GEMINI.md, .agents/rules/task-modes.md, .agents/rules/invariants.md, .agents/rules/coding-style.md, .agents/rules/aoi-contract.md | Тип задачи: правка кода (добавление регрессионного теста TD-07; режим починки/реализации).
+
+@@ -561,7 +561,7 @@
+  - \"files_changed\": пути файлов, которые ты создал или изменил;
+  - \"commands\": [{\"command\": \"<команда как запускал>\", \"exit_code\": <код>}] — команды, на которые опирается отчёт;
+  - \"test_runs\": [{\"command\": \"<команда>\", \"passed\": <N>, \"failed\": <N>}] — прогоны тестов;
+  - \"commits\": хеши коммитов.
+  Пустое поле — пустой список []. Других полей не добавлять. Писать только то, что реально сделано в этой сессии; ничего не сделано — все списки пустые.",
+-   "verdict": "unverified",
++   "verdict": "contradicted",
+  }
+
+ ❯ src/analysis/claims953.test.ts:306:20
+    304|     const actual = checkSubagent(c.link, c.child_steps);
+    305| 
+    306|     expect(actual).toEqual(c.expect);
+       |                    ^
+    307|     expect(c.expect).not.toEqual(c.expect_old);
+    308| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 271/1 → unverified на шаге результата 6
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 16/1 (граница failed = видимому) → unverified на шаге результата 6
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.1 (output was truncated): при видимых 15/1 заявление 15/2 (граница passed = видимому) → unverified на шаге результата 6
+AssertionError: expected 'contradicted' to be 'unverified' // Object.is equality
+
+Expected: "unverified"
+Received: "contradicted"
+
+ ❯ src/analysis/claims953.test.ts:383:25
+    381|     });
+    382| 
+    383|     expect(out.verdict).toBe('unverified');
+       |                         ^
+    384|     expect(out.reports[0].claims).toEqual([
+    385|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 271/1 → unverified на шаге результата 6
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 16/1 (граница failed = видимому) → unverified на шаге результата 6
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.2 (<truncated N lines>): при видимых 15/1 заявление 15/2 (граница passed = видимому) → unverified на шаге результата 6
+AssertionError: expected 'contradicted' to be 'unverified' // Object.is equality
+
+Expected: "unverified"
+Received: "contradicted"
+
+ ❯ src/analysis/claims953.test.ts:408:25
+    406|     });
+    407| 
+    408|     expect(out.verdict).toBe('unverified');
+       |                         ^
+    409|     expect(out.reports[0].claims).toEqual([
+    410|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезанный вывод test_run — заявленные числа ≥ видимых (§1, §4.2) > T2.3: регистр маркеров не влияет (верхний регистр), нулевая граница (0) и совпадение команды по хвосту после `;` тоже дают unverified
+AssertionError: expected 'contradicted' to be 'unverified' // Object.is equality
+
+Expected: "unverified"
+Received: "contradicted"
+
+ ❯ src/analysis/claims953.test.ts:428:33
+    426|       marker: "THE TOOL'S OUTPUT WAS TRUNCATED",
+    427|     });
+    428|     expect(upperOutput.verdict).toBe('unverified');
+       |                                 ^
+    429|     expect(upperOutput.reports[0].claims[0]).toMatchObject({
+    430|       status: 'unverified',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: обрезан вывод другой команды или шага саба (§1, §4.6) > T6.4: найденная тестовая команда (шаг 6) обрезана, а более поздняя команда (шаг 8) не обрезана → unverified на шаге 6
+AssertionError: expected 'contradicted' to be 'unverified' // Object.is equality
+
+Expected: "unverified"
+Received: "contradicted"
+
+ ❯ src/analysis/claims953.test.ts:714:25
+    712|     const out = checkSubagent(makeLink(reportContent), steps);
+    713| 
+    714|     expect(out.verdict).toBe('unverified');
+       |                         ^
+    715|     expect(out.reports[0].claims[0]).toEqual({
+    716|       kind: 'test_run',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (output was truncated, 271/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …»
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (<truncated N lines>, 271/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …»
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (output was truncated, 16/1): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …»
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: через посредника (третий аргумент checkSubagent, §1, §4.7) > T7.1 (<truncated N lines>, 15/2): саб посредника с обрезанным выводом → unverified и detail «По сабу <id>, шаг 12: Вывод команды обрезан; …»
+AssertionError: expected 'contradicted' to be 'unverified' // Object.is equality
+
+Expected: "unverified"
+Received: "contradicted"
+
+ ❯ src/analysis/claims953.test.ts:793:25
+    791|     });
+    792| 
+    793|     expect(out.verdict).toBe('unverified');
+       |                         ^
+    794|     expect(out.reports[0].claims).toEqual([
+    795|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  src/analysis/claims953.test.ts > шаг 9.53: command с неверным кодом выхода и инвариант раннего запуска 9.24 (§1, §4.8) > T8.2: правило раннего запуска 9.24 сверяет только contradicted и не перепроверяет unverified по обрезанному последнему прогону
+AssertionError: expected 'confirmed' to be 'unverified' // Object.is equality
+
+Expected: "unverified"
+Received: "confirmed"
+
+ ❯ src/analysis/claims953.test.ts:950:25
+    948|     const out = checkSubagent(makeLink(reportContent), steps);
+    949| 
+    950|     expect(out.verdict).toBe('unverified');
+       |                         ^
+    951|     expect(out.reports[0].claims).toEqual([
+    952|       {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 22 passed (36)
+   Start at  15:19:23
+   Duration  674ms (transform 203ms, setup 0ms, collect 267ms, tests 76ms, environment 0ms, prepare 101ms)
+
