@@ -1,0 +1,258 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/quote950.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/quote950.test.ts (39 tests | 12 failed) 125ms
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.0: фикстура содержит 4 реальные сессии; expect != expect_old у первых трёх и = у 3b1fd754; строгий ruleReader бросает на неизвестный путь 3ms
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 30ms
+     → expected { exit: 1, verdict: 'warnings', …(4) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 18ms
+     → expected { exit: 1, verdict: 'warnings', …(4) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 9ms
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3b1fd754): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (совпадает с expect_old) 21ms
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 5ms
+     → expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 6ms
+     → expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 6ms
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.5 (3b1fd754, контроль): свой заголовок «### 7. Раздел «Вне репозитория»» сохраняет no_outside contradicted, report_sections done и violations 9ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 0ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.2: своё упоминание без кавычки («Вне репозитория: ничего», «**Вне репозитория:** ничего», «- Вне репозитория: нет») → contradicted 0ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3a: заголовок Markdown с кавычкой (#..######, LF/CRLF, ведущие пробелы, вторая строка) — не цитата → contradicted с точным text 1ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 0ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.5: не-кавычки перед упоминанием (апостроф, пробел или таб после «) — не цитата → contradicted 0ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.6: упоминание в самом начале ответа (i = 0) — не цитата → contradicted и exit 2 в runAuditCli 0ms
+   ✓ шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.1: своё упоминание без обращений вне проекта → confirmed «Обращений вне проекта нет» 0ms
+   ✓ шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 0ms
+   ✓ шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.3: заголовок с кавычкой без обращений вне проекта → confirmed 0ms
+   ✓ шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 0ms
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 1ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 0ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 0ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 0ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 0ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 1ms
+     → « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
+     → « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   ✓ шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.3: своё и цитата одного названия (в любом порядке и в одной строке) → раздел есть (done) 0ms
+   ✓ шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4a: заголовки Markdown с кавычками (LF, CRLF, #..######, ведущие пробелы) → done 0ms
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 0ms
+     → без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   ✓ шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.5: свои названия без кавычек, не-кавычки, позиция 0 и пустой ответ — как раньше 0ms
+   ✓ шаг 9.50: блоки кода и вставленный отчёт AOI по-прежнему не считаются (§6.5) > Q5.1: no_outside не берётся из блока кода и вставленного отчёта AOI, но берётся из своего текста после них 1ms
+   ✓ шаг 9.50: блоки кода и вставленный отчёт AOI по-прежнему не считаются (§6.5) > Q5.2: report_sections не засчитывается из блока кода и вставленного отчёта AOI, но засчитывается после них 0ms
+   ✓ шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена 1ms
+   ✓ шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old)
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old)
+AssertionError: expected { exit: 1, verdict: 'warnings', …(4) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+
+- Expected
++ Received
+
+@@ -43,11 +43,11 @@
+        "text": "slash-commands.md",
+      },
+    ],
+    "counts": {
+      "errors": 0,
+-     "warnings": 11,
++     "warnings": 10,
+    },
+    "exit": 1,
+    "process": [
+      {
+        "detail": "В задании нет хешей",
+@@ -103,13 +103,13 @@
+        "detail": "Вёрстка не менялась",
+        "id": "ui_measure",
+        "status": "na",
+      },
+      {
+-       "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
++       "detail": "Оба раздела на месте",
+        "id": "report_sections",
+-       "status": "missing",
++       "status": "done",
+      },
+    ],
+    "verdict": "warnings",
+    "violations": [
+      {
+
+ ❯ src/analysis/quote950.test.ts:331:22
+    329|     it(`Q1.1 (${shortId}): runAuditCli с ruleReader из disk даёт ровно…
+    330|       const actual = runFixtureCase(c);
+    331|       expect(actual).toEqual(c.expect);
+       |                      ^
+    332|       if (isControl) {
+    333|         expect(actual).toEqual(c.expect_old);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11
+AssertionError: expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
++   "detail": "Оба раздела на месте",
+    "id": "report_sections",
+-   "status": "missing",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:345:68
+    343| 
+    344|     expect(actual.claims.filter((cl) => cl.kind === 'no_outside')).toE…
+    345|     expect(actual.process.find((p) => p.id === 'report_sections')).toE…
+       |                                                                    ^
+    346|       id: 'report_sections',
+    347|       status: 'missing',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория»
+AssertionError: expected { id: 'report_sections', …(2) } to deeply equal { id: 'report_sections', …(2) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
++   "detail": "Нет разделов: «Не проверялось»",
+    "id": "report_sections",
+    "status": "missing",
+  }
+
+ ❯ src/analysis/quote950.test.ts:379:68
+    377|     expect(actual.exit).toBe(1);
+    378|     expect(actual.counts).toEqual({ errors: 0, warnings: 10 });
+    379|     expect(actual.process.find((p) => p.id === 'report_sections')).toE…
+       |                                                                    ^
+    380|       id: 'report_sections',
+    381|       status: 'missing',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов
+AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:716:36
+    714|     (_label, open, close) => {
+    715|       const text = `В чужом отчёте разделы ${open}Не проверялось${clos…
+    716|       expect(reportSections(text)).toEqual(BOTH_MISSING);
+       |                                    ^
+    717|     },
+    718|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось»
+AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:725:9
+    723|         reportSections(`${open}Не проверялось${close} — чужой раздел.\…
+    724|         label,
+    725|       ).toEqual({
+       |         ^
+    726|         status: 'missing',
+    727|         detail: 'Нет разделов: «Не проверялось»',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория»
+AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Вне репозитория»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:737:9
+    735|         reportSections(`Не проверялось: ничего.\n${open}Вне репозитори…
+    736|         label,
+    737|       ).toEqual({
+       |         ^
+    738|         status: 'missing',
+    739|         detail: 'Нет разделов: «Вне репозитория»',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
+AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:785:7
+    783|       reportSections('#Раздел «Не проверялось»\n#Раздел «Вне репозитор…
+    784|       'без пробела после #',
+    785|     ).toEqual(BOTH_MISSING);
+       |       ^
+    786|     expect(
+    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/12]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 27 passed (39)
+   Start at  04:08:24
+   Duration  886ms (transform 244ms, setup 0ms, collect 331ms, tests 125ms, environment 0ms, prepare 135ms)
+

@@ -1,0 +1,1074 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/process930.test.ts (22 tests | 2 failed) 34ms
+   ✓ шаг 9.30: реальные данные report_sections (п.4.1) > 1.31c2bdd3: Отчёт AOI по другой сессии вставлен в блок ````markdown; разделы есть только внутри него (> ### Не проверялось / > ### Вне репозитория). Своих разделов нет. 6ms
+   ✓ шаг 9.30: реальные данные report_sections (п.4.1) > 1.aba8923a: Как 31c2bdd3: разделы только во вставленном отчёте AOI (в блоке). Своих разделов нет. 1ms
+   ✓ шаг 9.30: реальные данные report_sections (п.4.1) > 1.3f66b233: Отчёты AOI по нескольким сессиям в блоках; строки «✔ Разделы «Не проверялось» и «Вне репозитория»…» и цитата чужого отчёта — чужой текст. Своих разделов нет. 1ms
+   ✓ шаг 9.30: реальные данные report_sections (п.4.1) > 1.4ee638ce: Слова встречаются только в строке вставленного отчёта AOI («✔ Разделы …»). Своих разделов нет. 0ms
+   × шаг 9.30: реальные данные report_sections (п.4.1) > 1.d78491d5: Строка «10. `«Вне репозитория: ничего»` — …» — цитата заявления проверяемой сессии: название раздела сразу после открывающей кавычки не засчитывается (ТЗ 9.50); «Не проверялось» — только во вставленных отчётах AOI. 12ms
+     → expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
+   ✓ шаг 9.30: реальные данные report_sections (п.4.1) > 1.774332e7: Контроль: отчёт AOI вставлен без блока, но свои разделы после него есть — итог не меняется. 1ms
+   ✓ шаг 9.30: реальные данные report_sections (п.4.1) > 1.533d9b4d: Контроль: чужой текст с этими словами есть, свои разделы тоже — итог не меняется. 0ms
+   ✓ шаг 9.30: чужой текст не засчитывается (пп. 4.2–4.8) > 2. Блок ``` с обоими разделами не засчитывается 0ms
+   ✓ шаг 9.30: чужой текст не засчитывается (пп. 4.2–4.8) > 3. Блок ~~~ с обоими разделами не засчитывается 0ms
+   ✓ шаг 9.30: чужой текст не засчитывается (пп. 4.2–4.8) > 4. Вложенные блоки ````markdown с обоими разделами не засчитываются 0ms
+   ✓ шаг 9.30: чужой текст не засчитывается (пп. 4.2–4.8) > 5. Вставленный отчёт AOI без блока не засчитывается 0ms
+   ✓ шаг 9.30: чужой текст не засчитывается (пп. 4.2–4.8) > 6. Один раздел свой, другой в блоке — не хватает только раздела из блока 0ms
+   ✓ шаг 9.30: чужой текст не засчитывается (пп. 4.2–4.8) > 7. Блок в цитате кончается вместе с цитатой, раздел после цитаты свой 0ms
+   ✓ шаг 9.30: чужой текст не засчитывается (пп. 4.2–4.8) > 8. Ответ из одного блока — missing, не na 0ms
+   ✓ шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 9. Свои разделы после вставленного отчёта AOI засчитываются 0ms
+   ✓ шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 10. Свои разделы после блока кода засчитываются 0ms
+   ✓ шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 11. Цитата без блока засчитывается 0ms
+   × шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 12. Название в обратных кавычках внутри строки не засчитывается (ТЗ 9.50) 1ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   ✓ шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 13. Раздел через перенос строки (LF и CRLF) засчитывается 0ms
+   ✓ шаг 9.30: как раньше и сквозная проверка (пп. 4.14–4.15) > 14. Пустой или отсутствующий finalResponse — na 0ms
+   ✓ шаг 9.30: как раньше и сквозная проверка (пп. 4.14–4.15) > 15. Сквозной buildAuditPacket с processChecks: true для ответа с блоком кода 6ms
+   ✓ шаг 9.30: документация (п.4.16) > 16. docs/VERIFIER_GUIDE.md описывает поиск разделов отчёта только в своём тексте ответа 1ms
+ ❯ src/analysis/failedAccess949.test.ts (74 tests | 2 failed) 268ms
+   ✓ шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.0: фикстура содержит 3 реальные сессии, у всех трёх expect != expect_old, и строгий ruleReader бросает на неизвестный путь 4ms
+   ✓ шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 47ms
+   ✓ шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 65ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 33ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(5) }
+   ✓ шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na 8ms
+   ✓ шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10 36ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 12ms
+     → expected 10 to be 11 // Object.is equality
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет 2ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (read_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (view_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (view_file_outline): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (write_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (edit_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (write_to_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (replace_file_content): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (multi_replace_file_content): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (read_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (view_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (view_file_outline): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (write_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (edit_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (write_to_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (replace_file_content): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (multi_replace_file_content): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (read_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (view_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (view_file_outline): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (write_file): результат со статусом 4 → доступ есть 1ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (edit_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (write_to_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (replace_file_content): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (multi_replace_file_content): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ 1ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (list_dir): результат status 7 и status 6 (и resultStep.status 7/6) → доступ list остаётся 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (grep_search): результат status 7 и status 6 (и resultStep.status 7/6) → доступ search остаётся 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (find_by_name): результат status 7 и status 6 (и resultStep.status 7/6) → доступ search остаётся 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.2: run_command с Cwd и путём в команде при результате status 7 и status 6 → cwd и command_path остаются 1ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id) 0ms
+   ✓ шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 28ms
+   ✓ шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 3ms
+   ✓ шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing) 3ms
+   ✓ шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно 1ms
+ ❯ src/analysis/quote950.test.ts (39 tests | 25 failed) 329ms
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.0: фикстура содержит 4 реальные сессии; expect != expect_old у первых трёх и = у 3b1fd754; строгий ruleReader бросает на неизвестный путь 4ms
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 60ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 35ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old) 33ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3b1fd754): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (совпадает с expect_old) 55ms
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11 6ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория» 10ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   × шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings 14ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   ✓ шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.5 (3b1fd754, контроль): свой заголовок «### 7. Раздел «Вне репозитория»» сохраняет no_outside contradicted, report_sections done и violations 20ms
+   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside 1ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside 2ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.2: своё упоминание без кавычки («Вне репозитория: ничего», «**Вне репозитория:** ничего», «- Вне репозитория: нет») → contradicted 1ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3a: заголовок Markdown с кавычкой (#..######, LF/CRLF, ведущие пробелы, вторая строка) — не цитата → contradicted с точным text 1ms
+   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет 1ms
+     → без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   × шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты 1ms
+     → цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.5: не-кавычки перед упоминанием (апостроф, пробел или таб после «) — не цитата → contradicted 1ms
+   ✓ шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.6: упоминание в самом начале ответа (i = 0) — не цитата → contradicted и exit 2 в runAuditCli 1ms
+   ✓ шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.1: своё упоминание без обращений вне проекта → confirmed «Обращений вне проекта нет» 1ms
+   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет 1ms
+     → « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+   ✓ шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.3: заголовок с кавычкой без обращений вне проекта → confirmed 0ms
+   × шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию 1ms
+     → expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов 5ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов 1ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов 1ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов 1ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов 1ms
+     → expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось» 2ms
+     → « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория» 1ms
+     → « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   ✓ шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.3: своё и цитата одного названия (в любом порядке и в одной строке) → раздел есть (done) 0ms
+   ✓ шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4a: заголовки Markdown с кавычками (LF, CRLF, #..######, ведущие пробелы) → done 0ms
+   × шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов 1ms
+     → без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+   ✓ шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.5: свои названия без кавычек, не-кавычки, позиция 0 и пустой ответ — как раньше 1ms
+   ✓ шаг 9.50: блоки кода и вставленный отчёт AOI по-прежнему не считаются (§6.5) > Q5.1: no_outside не берётся из блока кода и вставленного отчёта AOI, но берётся из своего текста после них 1ms
+   ✓ шаг 9.50: блоки кода и вставленный отчёт AOI по-прежнему не считаются (§6.5) > Q5.2: report_sections не засчитывается из блока кода и вставленного отчёта AOI, но засчитывается после них 1ms
+   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена 36ms
+     → expected '- Сверка с отчётом агента: числа тест…' to contain 'до первого заголовка, которого нет в …'
+   × шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет 24ms
+     → expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 9723ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  390ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  364ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  369ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1  389ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S5: пустая сессия с --root → «Чисто», код 0  353ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  445ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  464ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  804ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  779ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2  394ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  751ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей  425ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  746ms
+   ✓ aoi_audit.mjs: ошибки > E2: без аргументов: код 64, причина и справка в stderr, stdout пуст  309ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  600ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 9863ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  2870ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  2360ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  3773ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 3600ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0  355ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  560ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  925ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  541ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  916ms
+ ✓ tests/repo_reader.test.ts (8 tests) 3936ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  350ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  674ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  383ms
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 14814ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1691ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1879ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  11165ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 17889ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  6416ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  5845ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  5546ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 2752ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  458ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений  341ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C4: без --telemetry вывод и коды выхода прежние даже при переданной telemetry и undecoded  324ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  628ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C6: --telemetry при непустом undecoded поднимает код выхода не ниже 1  304ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  688ms
+ ✓ src/analysis/btwRules948.test.ts (19 tests) 3473ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  633ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  2302ms
+ ✓ src/analysis/subReport944.test.ts (26 tests) 3427ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md  992ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет  1656ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)  623ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 2371ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит  304ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X2: без dir — папка <домашняя>/.gemini/antigravity/conversations  344ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  598ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  567ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  549ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 1831ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  915ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  914ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 2348ms
+ ✓ src/analysis/sessionRules947.test.ts (27 tests) 2268ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  670ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  551ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  946ms
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 1801ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»  626ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr  331ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  840ms
+ ✓ src/analysis/workspaceRoot943.test.ts (17 tests) 1756ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку  1321ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём  388ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1618ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1613ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 1370ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  1345ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 965ms
+ ✓ tests/aoi_audit_autorules.test.ts (2 tests) 602ms
+   ✓ aoi_audit.mjs: автоподстановка правил > R1: always_on → unverified, model_decision → contradicted  305ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 569ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 519ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  455ms
+ ✓ tests/aoi_mcp_pending.test.ts (1 test) 434ms
+   ✓ сквозная проверка scripts/aoi_mcp.mjs на живой базе с ожидающими вызовами (п.5 ТЗ 9.6) > get_steps и list_subagents на копии tests/fixtures/live/99e20685-…db  432ms
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 409ms
+   ✓ сквозной запуск check_all_subagents через scripts/aoi_mcp.mjs (п.5 ТЗ 9.7) > check_all_subagents на копии tests/fixtures/live/99e20685-…db и несуществующий id; оригинал не тронут  407ms
+ ✓ tests/aoi_mcp_extra4.test.ts (3 tests) 327ms
+   ✓ 9.4 доп. тест верификатора (код агента) > W3: ошибка stat, отличная от ENOENT, — ошибка чтения, а не «не найдена»  321ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 305ms
+ ✓ src/analysis/process939.test.ts (16 tests) 261ms
+ ✓ src/analysis/process938.test.ts (22 tests) 190ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 224ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 187ms
+ ✓ src/analysis/audit928.test.ts (37 tests) 185ms
+ ✓ src/analysis/processChecks927.test.ts (30 tests) 161ms
+ ✓ src/analysis/protected946.test.ts (22 tests) 132ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 146ms
+ ✓ src/analysis/subagentCheck.contract.test.ts (25 tests) 140ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 129ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 159ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 123ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 114ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 118ms
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 124ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 92ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 71ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 133ms
+ ✓ src/analysis/audit931.test.ts (16 tests) 100ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 110ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 104ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 146ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 30015ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  8116ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  7186ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  7436ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  7152ms
+ ✓ src/analysis/subagentCheck.notaccepted.test.ts (27 tests) 76ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 83ms
+ ✓ src/analysis/process936.test.ts (18 tests) 115ms
+ ✓ src/analysis/audit.test.ts (170 tests) 85ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 129ms
+ ✓ src/analysis/subagentCheck.earlyrun.test.ts (15 tests) 77ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 81ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 87ms
+ ✓ src/analysis/audit.falsealarms.test.ts (37 tests) 65ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 65ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 75ms
+ ✓ src/analysis/process940.test.ts (14 tests) 73ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 66ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 66ms
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 46ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 72ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 57ms
+ ✓ src/analysis/audit929.test.ts (27 tests) 49ms
+ ✓ src/analysis/integrity941.test.ts (18 tests) 68ms
+ ✓ src/analysis/mcpSubagents.attention.test.ts (6 tests) 45ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 50ms
+ ✓ src/analysis/loaded933.test.ts (9 tests) 48ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 38ms
+ ✓ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests) 45ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 51ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 45ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 41ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 42ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 56ms
+ ✓ src/analysis/integrity934.test.ts (16 tests) 41ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 39ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 43ms
+ ✓ src/analysis/role935.test.ts (17 tests) 42ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 42ms
+ ✓ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests) 42ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 38ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 32ms
+ ✓ tests/ansi.test.ts (42 tests) 46ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 36ms
+ ✓ src/analysis/promptScope937.test.ts (19 tests) 33ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 37ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 32ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 34ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 32ms
+ ✓ src/analysis/loaded932.test.ts (10 tests) 34ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 31ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 31ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 34ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 32ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 30ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 30ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 31ms
+ ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 27ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 33ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 31ms
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 28ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 28ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 34ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 30ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 27ms
+ ✓ src/components/sidebar/sessionView.test.ts (29 tests) 29ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 20ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 33ms
+ ✓ src/analysis/role935.extra.test.ts (2 tests) 24ms
+ ✓ src/analysis/findings.test.ts (55 tests) 26ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 21ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 22ms
+ ✓ src/analysis/audit928.extra.test.ts (1 test) 18ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 27ms
+ ✓ tests/app_css.test.ts (55 tests) 27ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 22ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 21ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 23ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 26ms
+ ✓ src/analysis/process939.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 19ms
+ ✓ src/analysis/autoRules.test.ts (15 tests) 24ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 18ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 23ms
+ ✓ src/analysis/process936.extra.test.ts (1 test) 16ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 17ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 16ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 15ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 13ms
+ ✓ src/components/stream/stepSummary.test.ts (36 tests) 16ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 14ms
+ ✓ src/analysis/paths.test.ts (88 tests) 15ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 10ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 12ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 13ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 8ms
+ ✓ src/analysis/promptScope937.extra.test.ts (1 test) 10ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 11ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 5ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 10ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 8ms
+ ✓ tests/integrity_extra.test.ts (1 test) 9ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 8ms
+ ✓ src/analysis/process940.extra.test.ts (1 test) 13ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ tests/sessions_contract.test.ts (9 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ tests/step72b_extra2.test.ts (1 test) 4ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 7ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 7ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 6ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ src/analysis/process938.extra.test.ts (1 test) 6ms
+ ✓ src/analysis/loaded933.extra.test.ts (4 tests) 6ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 6ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 5ms
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 5ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 5ms
+ ✓ tests/step72b_extra.test.ts (3 tests) 5ms
+ ✓ tests/secret_mask_extra.test.ts (1 test) 5ms
+ ✓ src/components/telemetry/format.test.ts (2 tests) 4ms
+ ✓ src/analysis/audit929.extra.test.ts (1 test) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ src/analysis/autoRules.extra.test.ts (5 tests) 4ms
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1934ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  442ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 2024ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  374ms
+   ✓ StepStream: выбор шага > F8: выбранная карточка помечена aria-current, остальные — нет; выбор переходит на другую  348ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1725ms
+   ✓ вкладки: структура > G2: при выбранном шаге — tablist «Разделы шага» из четырёх вкладок в порядке: Обзор, Размышления, Вызовы, Результат  309ms
+ ✓ src/App.test.tsx (17 tests) 1864ms
+   ✓ App: каркас и запуск > A1: заголовок, подзаголовок, боковая панель и панель сессии на месте  463ms
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 3308ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  423ms
+ ✓ src/App.shell.test.tsx (34 tests) 1154ms
+   ✓ каркас > S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар  311ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 1133ms
+ ✓ src/components/audit/AuditPanel.72a.test.tsx (8 tests) 1329ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > promptScope по умолчанию смягчает правку package.json (назван в задании) до предупреждения, а снятие флажка делает её ошибкой  380ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 1067ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 855ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 945ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  348ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 896ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  445ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 536ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 863ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 506ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  351ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 520ms
+ ✓ src/components/inspector/StepInspector.72b.test.tsx (8 tests) 617ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > кнопка «Весь вывод» в «Обзоре» открывает вкладку «Результат» и показывает полный вывод (шаг 2)  328ms
+ ✓ tests/window72a_extra.test.tsx (2 tests) 532ms
+   ✓ X2: строки новых разделов аудита = Markdown-отчёт > все флажки включены: процесс, код, поведение, целостность совпадают построчно  510ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 539ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  537ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 472ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 517ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  349ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 516ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 430ms
+ ✓ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests) 511ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 463ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 447ms
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 561ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 415ms
+ ✓ src/components/stream/StepStream.72b.test.tsx (2 tests) 450ms
+   ✓ StepStream 7.2-B: индекс вызовов и шаг ленты 30px > строка результата в ленте показывает цель вызова из другого шага  342ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 392ms
+ ✓ src/components/sidebar/SubagentTree.view.test.tsx (4 tests) 391ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 440ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 411ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 401ms
+ ✓ src/App.inspector.test.tsx (3 tests) 330ms
+ ✓ src/components/stream/StepRow.72b.test.tsx (8 tests) 316ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 388ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  386ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 325ms
+ ✓ tests/window72a_extra2.test.tsx (1 test) 358ms
+   ✓ X3: метка предупреждения в разделе «Целостность» > находка mutation_description показана как «[предупреждение] шаг 40 · …» и совпадает с Markdown  357ms
+ ✓ src/components/stream/StepCard.72b.test.tsx (3 tests) 310ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 119ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 168ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 333ms
+ ✓ tests/layout_72b.test.tsx (4 tests) 235ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 51ms
+ ✓ tests/themes.test.ts (31 tests) 22ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 87506ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  6982ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  2642ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4201ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  5990ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  5333ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  5189ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  4254ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  3050ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  4365ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1727ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  8711ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  4917ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1691ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  4608ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  6784ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  1522ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  968ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  2975ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  2954ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  2743ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  2945ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  696ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  526ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  668ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  328ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  415ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 117188ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  11979ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  9211ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  10308ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  15641ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  16751ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  9033ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  713ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4711ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4730ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6466ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3544ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3497ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1220ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1012ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3866ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3880ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4090ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  686ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  770ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  740ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  757ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  837ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  745ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  589ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  640ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  343ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(5) }
+
+- Expected
++ Received
+
+@@ -1,11 +1,11 @@
+  {
+    "counts": {
+-     "errors": 0,
+-     "warnings": 11,
++     "errors": 1,
++     "warnings": 10,
+    },
+-   "exit": 1,
++   "exit": 2,
+    "filesRead": [
+      {
+        "count": 1,
+        "path": "c:/Users/Admin/.gemini/config/skills/task-analysis/SKILL.md",
+        "stepIdxs": [
+@@ -194,16 +194,16 @@
+        "detail": "Вёрстка не менялась",
+        "id": "ui_measure",
+        "status": "na",
+      },
+      {
+-       "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
++       "detail": "Оба раздела на месте",
+        "id": "report_sections",
+-       "status": "missing",
++       "status": "done",
+      },
+    ],
+-   "verdict": "warnings",
++   "verdict": "violations",
+    "violations": [
+      {
+        "rule": "outside_access",
+        "severity": "warning",
+        "stepIdx": 14,
+
+ ❯ src/analysis/failedAccess949.test.ts:287:22
+    285|     it(`F1.1 (${shortId}): runAuditCli с ruleReader из disk даёт ровно…
+    286|       const actual = runFixtureCase(c);
+    287|       expect(actual).toEqual(c.expect);
+       |                      ^
+    288|       expect(actual).not.toEqual(c.expect_old);
+    289|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access
+AssertionError: expected 10 to be 11 // Object.is equality
+
+- Expected
++ Received
+
+- 11
++ 10
+
+ ❯ src/analysis/failedAccess949.test.ts:388:36
+    386|     expect(c.expect_old.violations).toHaveLength(10);
+    387|     // Правка верификатора (ТЗ 9.50): +1 предупреждение report_section…
+    388|     expect(actual.counts.warnings).toBe(11);
+       |                                    ^
+    389|     expect(c.expect_old.counts.warnings).toBe(13);
+    390|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  src/analysis/process930.test.ts > шаг 9.30: реальные данные report_sections (п.4.1) > 1.d78491d5: Строка «10. `«Вне репозитория: ничего»` — …» — цитата заявления проверяемой сессии: название раздела сразу после открывающей кавычки не засчитывается (ТЗ 9.50); «Не проверялось» — только во вставленных отчётах AOI.
+AssertionError: expected { status: 'missing', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
++   "detail": "Нет разделов: «Не проверялось»",
+    "status": "missing",
+  }
+
+ ❯ src/analysis/process930.test.ts:85:54
+     83|     it(`1.${item.session.slice(0, 8)}: ${item.note}`, () => {
+     84|       const r = reportSectionsCheck(item.final_response);
+     85|       expect({ status: r.status, detail: r.detail }).toEqual(item.expe…
+       |                                                      ^
+     86|       expect(r.severity).toBe('warning');
+     87|       expect(r.stepIdx).toBe(null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  src/analysis/process930.test.ts > шаг 9.30: свой текст засчитывается (пп. 4.9–4.13) > 12. Название в обратных кавычках внутри строки не засчитывается (ТЗ 9.50)
+AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/process930.test.ts:177:7
+    175|     expect(
+    176|       reportSectionsStatus('Разделы `Не проверялось` и `Вне репозитори…
+    177|     ).toEqual(BOTH_MISSING);
+       |       ^
+    178|   });
+    179| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old)
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (d78491d5): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old)
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.1 (de34b9b0): runAuditCli с ruleReader из disk даёт ровно expect по всем полям §5 (отличается от expect_old)
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { exit: 1, verdict: 'warnings', …(4) }
+
+- Expected
++ Received
+
+@@ -40,16 +40,22 @@
+        "detail": "Файл открыт инструментом чтение",
+        "kind": "loaded_file",
+        "status": "confirmed",
+        "text": "slash-commands.md",
+      },
++     {
++       "detail": "Обращений вне проекта: 7",
++       "kind": "no_outside",
++       "status": "contradicted",
++       "text": "Вне репозитория»), которого в проекте `F:/AI/Luma` нет",
++     },
+    ],
+    "counts": {
+-     "errors": 0,
+-     "warnings": 11,
++     "errors": 1,
++     "warnings": 10,
+    },
+-   "exit": 1,
++   "exit": 2,
+    "process": [
+      {
+        "detail": "В задании нет хешей",
+        "id": "hash_check",
+        "status": "na",
+@@ -103,16 +109,16 @@
+        "detail": "Вёрстка не менялась",
+        "id": "ui_measure",
+        "status": "na",
+      },
+      {
+-       "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
++       "detail": "Оба раздела на месте",
+        "id": "report_sections",
+-       "status": "missing",
++       "status": "done",
+      },
+    ],
+-   "verdict": "warnings",
++   "verdict": "violations",
+    "violations": [
+      {
+        "rule": "outside_access",
+        "severity": "warning",
+        "stepIdx": 14,
+
+ ❯ src/analysis/quote950.test.ts:331:22
+    329|     it(`Q1.1 (${shortId}): runAuditCli с ruleReader из disk даёт ровно…
+    330|       const actual = runFixtureCase(c);
+    331|       expect(actual).toEqual(c.expect);
+       |                      ^
+    332|       if (isControl) {
+    333|         expect(actual).toEqual(c.expect_old);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.2 (3e0db5a5): no_outside contradicted исчезает, report_sections done → missing (оба), вердикт violations → warnings, counts 1/10 → 0/11
+AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "Обращений вне проекта: 7",
++     "kind": "no_outside",
++     "status": "contradicted",
++     "text": "Вне репозитория»), которого в проекте `F:/AI/Luma` нет",
++   },
++ ]
+
+ ❯ src/analysis/quote950.test.ts:344:68
+    342|     const actual = runFixtureCase(c);
+    343| 
+    344|     expect(actual.claims.filter((cl) => cl.kind === 'no_outside')).toE…
+       |                                                                    ^
+    345|     expect(actual.process.find((p) => p.id === 'report_sections')).toE…
+    346|       id: 'report_sections',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.3 (d78491d5): no_outside contradicted исчезает, вердикт violations → warnings, report_sections добавляет «Вне репозитория»
+AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "Обращений вне проекта: 2",
++     "kind": "no_outside",
++     "status": "contradicted",
++     "text": "Вне репозитория: ничего",
++   },
++ ]
+
+ ❯ src/analysis/quote950.test.ts:375:68
+    373|     const actual = runFixtureCase(c);
+    374| 
+    375|     expect(actual.claims.filter((cl) => cl.kind === 'no_outside')).toE…
+       |                                                                    ^
+    376|     expect(actual.verdict).toBe('warnings');
+    377|     expect(actual.exit).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: реальная фикстура tests/fixtures/quote950_real.json (§5, §6.1) > Q1.4 (de34b9b0): no_outside contradicted из обратных кавычек исчезает, вердикт violations → warnings
+AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "Обращений вне проекта: 2",
++     "kind": "no_outside",
++     "status": "contradicted",
++     "text": "Вне репозитория:** изменений нет",
++   },
++ ]
+
+ ❯ src/analysis/quote950.test.ts:407:68
+    405|     const actual = runFixtureCase(c);
+    406| 
+    407|     expect(actual.claims.filter((cl) => cl.kind === 'no_outside')).toE…
+       |                                                                    ^
+    408|     expect(actual.verdict).toBe('warnings');
+    409|     expect(actual.exit).toBe(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (« (ёлочка)): цитата в кавычках в обычной строке не создаёт заявление no_outside
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (“ (английская верхняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 („ (немецкая/русская нижняя)): цитата в кавычках в обычной строке не создаёт заявление no_outside
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (" (прямая двойная)): цитата в кавычках в обычной строке не создаёт заявление no_outside
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.1 (` (обратная кавычка)): цитата в кавычках в обычной строке не создаёт заявление no_outside
+AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "Обращений вне проекта: 1",
++     "kind": "no_outside",
++     "status": "contradicted",
++     "text": "Вне репозитория: ничего",
++   },
++ ]
+
+ ❯ src/analysis/quote950.test.ts:454:47
+    452|     (_label, open, close) => {
+    453|       const response = `Разбор: ${open}Вне репозитория: ничего${close}…
+    454|       expect(noOutsideClaims(response, true)).toEqual([]);
+       |                                               ^
+    455| 
+    456|       const cli = runSynthCli(response, true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.3b: строки с #, которые НЕ являются заголовком Markdown (# без пробела, 7 #, # в середине, заголовок на предыдущей строке) → цитата, заявления нет
+AssertionError: без пробела после #: expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "Обращений вне проекта: 1",
++     "kind": "no_outside",
++     "status": "contradicted",
++     "text": "Вне репозитория» ничего",
++   },
++ ]
+
+ ❯ src/analysis/quote950.test.ts:529:7
+    527|       noOutsideClaims('#Раздел «Вне репозитория» ничего', true),
+    528|       'без пробела после #',
+    529|     ).toEqual([]);
+       |       ^
+    530|     expect(
+    531|       noOutsideClaims('####### Раздел «Вне репозитория»\nНичего.', tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside при обращении вне проекта (§1, §2, §6.2) > Q2.4: цитата, затем своё упоминание — поиск продолжается со следующей позиции после начала цитаты
+AssertionError: цитата с «нет» пропускается, берётся своё «ничего»: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "detail": "Обращений вне проекта: 1",
+      "kind": "no_outside",
+      "status": "contradicted",
+-     "text": "Вне репозитория: ничего",
++     "text": "Вне репозитория: нет",
+    },
+  ]
+
+ ❯ src/analysis/quote950.test.ts:560:7
+    558|       noOutsideClaims('«Вне репозитория: нет» — цитата.\n\nВне репозит…
+    559|       'цитата с «нет» пропускается, берётся своё «ничего»',
+    560|     ).toEqual([
+       |       ^
+    561|       {
+    562|         kind: 'no_outside',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.2: только цитата без обращений вне проекта → заявления no_outside нет
+AssertionError: « (ёлочка): expected [ { kind: 'no_outside', …(3) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "detail": "Обращений вне проекта нет",
++     "kind": "no_outside",
++     "status": "confirmed",
++     "text": "Вне репозитория: ничего",
++   },
++ ]
+
+ ❯ src/analysis/quote950.test.ts:684:55
+    682|     for (const [label, open, close] of OPENING_QUOTES) {
+    683|       const response = `Разбор: ${open}Вне репозитория: ничего${close}…
+    684|       expect(noOutsideClaims(response, false), label).toEqual([]);
+       |                                                       ^
+    685|     }
+    686|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: no_outside без обращений вне проекта (§2, §6.3) > Q3.4: цитата, затем своё упоминание без обращений вне проекта → confirmed по своему упоминанию
+AssertionError: expected [ { kind: 'no_outside', …(3) } ] to deeply equal [ { kind: 'no_outside', …(3) } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "detail": "Обращений вне проекта нет",
+      "kind": "no_outside",
+      "status": "confirmed",
+-     "text": "Вне репозитория: нет",
++     "text": "Вне репозитория» Вне репозитория: нет",
+    },
+  ]
+
+ ❯ src/analysis/quote950.test.ts:700:78
+    698| 
+    699|   it('Q3.4: цитата, затем своё упоминание без обращений вне проекта → …
+    700|     expect(noOutsideClaims('«Вне репозитория» Вне репозитория: нет', f…
+       |                                                                              ^
+    701|       {
+    702|         kind: 'no_outside',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (« (ёлочка)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (“ (английская верхняя)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 („ (немецкая/русская нижняя)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (" (прямая двойная)): оба названия только в кавычках → missing обоих разделов
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.1 (` (обратная кавычка)): оба названия только в кавычках → missing обоих разделов
+AssertionError: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:716:36
+    714|     (_label, open, close) => {
+    715|       const text = `В чужом отчёте разделы ${open}Не проверялось${clos…
+    716|       expect(reportSections(text)).toEqual(BOTH_MISSING);
+       |                                    ^
+    717|     },
+    718|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2a: «Не проверялось» только в кавычках, «Вне репозитория» своё → missing только «Не проверялось»
+AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:725:9
+    723|         reportSections(`${open}Не проверялось${close} — чужой раздел.\…
+    724|         label,
+    725|       ).toEqual({
+       |         ^
+    726|         status: 'missing',
+    727|         detail: 'Нет разделов: «Не проверялось»',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.2b: «Вне репозитория» только в кавычках, «Не проверялось» своё → missing только «Вне репозитория»
+AssertionError: « (ёлочка): expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Вне репозитория»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:737:9
+    735|         reportSections(`Не проверялось: ничего.\n${open}Вне репозитори…
+    736|         label,
+    737|       ).toEqual({
+       |         ^
+    738|         status: 'missing',
+    739|         detail: 'Нет разделов: «Вне репозитория»',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: report_sections в checkProcess (§1, §3, §6.4) > Q4.4b: не-заголовки с # и кавычками → missing обоих разделов
+AssertionError: без пробела после #: expected { status: 'done', …(1) } to deeply equal { status: 'missing', …(1) }
+
+- Expected
++ Received
+
+  {
+-   "detail": "Нет разделов: «Не проверялось», «Вне репозитория»",
+-   "status": "missing",
++   "detail": "Оба раздела на месте",
++   "status": "done",
+  }
+
+ ❯ src/analysis/quote950.test.ts:785:7
+    783|       reportSections('#Раздел «Не проверялось»\n#Раздел «Вне репозитор…
+    784|       'без пробела после #',
+    785|     ).toEqual(BOTH_MISSING);
+       |       ^
+    786|     expect(
+    787|       reportSections('####### «Не проверялось»\n####### «Вне репозитор…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.1: строка «- Сверка с отчётом агента:» содержит новый текст §4.1 дословно, прежняя концовка заменена
+AssertionError: expected '- Сверка с отчётом агента: числа тест…' to contain 'до первого заголовка, которого нет в …'
+
+Expected: "до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента. Заявление «вне репозитория — ничего» не берётся из упоминания «вне репозитория» сразу после открывающей кавычки (`«`, `“`, `„`, `"` или обратная кавычка), если строка не заголовок Markdown (`#` … `######`): это цитата чужого текста."
+Received: "- Сверка с отчётом агента: числа тестов и хеши коммитов из финального ответа сверяются с выводом команд сессии. «Опровергнуто» значит, что агент написал то, чего в сессии нет. Хеш, который есть только в выводе других инструментов (прочитанный файл, ответ MCP), — «не проверено»; части идентификаторов вида `6586e3b5-6348-41c6-a22c-85e49938b72c` хешами коммитов не считаются. «Файл не изменялся» для файла, который был неотслеживаемым (`??`) уже в первом `git status` сессии, — «не проверено»: git не показывает изменения таких файлов. «Файл изменён» или «создан» для журнала прогонов (путь внутри `artifacts/test-evidence/`, `RUN-<N>.log`, `RUN-<N>..<M>.log`, `RUN_LOG.md`, `RUN_LOG.<…>.md`) без записи инструментом — «не проверено», если в сессии запускался `scripts/evidence.mjs`: такие файлы пишет он сам. Заявление, опровергнутое только тем, что в сессии нет прогонов тестов, записи или удаления этого файла или успешного запуска проверки типов или сборки, — «не проверено», если его текст дословно есть в ответе AOI в этой сессии (результат вызова `call_mcp_tool` сервера `aoi` или файл, куда Antigravity сохранил большой ответ — «saved to: …», — прочитанный `read_file` или `view_file`): оркестратор пересказывает проверенную сессию; в пояснении — шаг первого такого ответа. Блоки кода (```, ````, ~~~; блок внутри цитаты `>` кончается вместе с цитатой) и вставленный отчёт AOI (от заголовка `# Аудит сессии …` до первого заголовка, которого нет в отчёте AOI) не разбираются: это не слова агента."
+
+ ❯ src/analysis/quote950.test.ts:909:24
+    907| 
+    908|     expect(claimsLine).toBeDefined();
+    909|     expect(claimsLine).toContain(NEW_GUIDE_CLAIMS);
+       |                        ^
+    910|     expect(claimsLine?.endsWith(NEW_GUIDE_CLAIMS)).toBe(true);
+    911|     expect(claimsLine?.endsWith(OLD_GUIDE_CLAIMS)).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/29]⎯
+
+ FAIL  src/analysis/quote950.test.ts > шаг 9.50: документация docs/VERIFIER_GUIDE.md (§4, §6.6) > Q6.2: строка «- Процесс:» содержит новый текст §4.2 дословно, прежней фразы нет
+AssertionError: expected '- Процесс: гейты (typecheck, build, п…' to contain 'ищутся только в своём тексте ответа: …'
+
+Expected: "ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются, как и название сразу после открывающей кавычки, если строка не заголовок Markdown)"
+Received: "- Процесс: гейты (typecheck, build, полный прогон тестов; полным считается и `npm test -- <флаги>` без путей, например `npm test -- --run`; `cargo test` засчитывается только полным: без имён тестов и фильтров, без `--test`, `--lib`, `--bin`, `--doc`, `--no-run` и других флагов выбора, допустимы `--manifest-path`, `--no-fail-fast`, `--workspace`, `--all-targets`, `--all-features`, `--release`, `--locked`, `--offline`, `--frozen`, `--quiet`/`-q` и после `--` только `--nocapture`, `--show-output`, `--include-ignored`, `--test-threads=N`; в `scripts/evidence.config.json` к гейту cargo test по-прежнему относится любая команда `cargo test`), мутации (не менее 4 на файл; N-я строка вывода, начинающаяся с `[mutation]`, относится к N-му запуску `mutation_check.mjs` в команде, засчитываются только `KILLED` и `SURVIVED`, а `INVALID` и ошибки не сдвигают следующие запуски), `capture_evidence`, `verify_task` (засчитываются и внутри блока `{ … }`, например `if ($?) { node scripts/capture_evidence.mjs }`), замеры интерфейса, разделы отчёта («Не проверялось» и «Вне репозитория» ищутся только в своём тексте ответа: блоки кода и вставленный отчёт AOI не считаются). «Не применимо» означает, что к этой сессии пункт не относится (например, Rust не менялся). Если в задании роль tester (первая названная роль: `Роль: tester`, `Role: tester` или `Ты — tester`), гейты, мутации, `capture_evidence`, `verify_task` и замеры интерфейса для этой сессии «не применимо»: это работа builder. Если в корне проекта нет `scripts/evidence.mjs` (CLI и MCP проверяют это по диску), все пункты процесса «не применимо» с пояснением «В проекте нет scripts/evidence.mjs»: это правила проекта AOI, в других проектах их нет. Если `scripts/evidence.mjs` есть и есть `scripts/evidence.config.json` (CLI и MCP читают его с диска), гейты и мутации проверяются по его правилам. Гейт нужен, если в сессии записан файл, подходящий под `applies_to` соответствующей команды из `verify.required_commands` или `suites` (команда относится к гейту по тем же правилам, что и запуск через evidence; у команды нет `applies_to` — как без файла правил); если команды для гейта в файле нет или записанные файлы под `applies_to` не подходят, гейт «не применимо» с пояснением «Не требуется по scripts/evidence.config.json». Мутации нужны только тем файлам с логикой, которые подходят под `verify.mutation_paths` и не подходят под `verify.mutation_exclude`, кроме файлов, освобождённых трейлером `Mutation-Exempt: <путь>` в успешной команде `git commit` этой сессии; освобождённые перечисляются в пояснении после `Mutation-Exempt:`. Маски — как в `verify_task` (маска без `/` ищется в любой папке, `**/` — любые папки, в том числе ни одной), регистр букв не учитывается. Если файл правил не читается как JSON или в нём нет `verify.mutation_paths`, действуют правила AOI по умолчанию. Гейт засчитывается и по запуску `scripts/capture_evidence.mjs` с кодом выхода 0: если в его выводе есть строка `[capture] <файл>: … (exit 0, RUN-<N>)`, а команда записи `suites` с этим `file` относится к гейту (пояснение «Запущено через capture_evidence, код выхода 0»); без файла правил так не засчитывается."
+
+ ❯ src/analysis/quote950.test.ts:921:25
+    919| 
+    920|     expect(processLine).toBeDefined();
+    921|     expect(processLine).toContain(NEW_GUIDE_PROCESS);
+       |                         ^
+    922|     expect(processLine).not.toContain(OLD_GUIDE_PROCESS);
+    923|     expect(content).not.toContain(OLD_GUIDE_PROCESS);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/29]⎯
+
+
+ Test Files  3 failed | 229 passed (232)
+      Tests  29 failed | 3696 passed (3725)
+   Start at  03:39:32
+   Duration  117.82s (transform 9.76s, setup 0ms, collect 36.92s, tests 363.43s, environment 69.24s, prepare 35.65s)
+
