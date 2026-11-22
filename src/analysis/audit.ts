@@ -344,62 +344,71 @@ export function collectAoiOutputs(
   return entries.map(({ stepIdx, text }) => ({ stepIdx, text }));
 }
 
+function isFailedToolStatus(status: number | undefined): boolean {
+  return status === 6 || status === 7;
+}
+
 export function extractFileAccesses(
   steps: readonly DecodedStep[],
   config: AuditConfig,
 ): FileAccess[] {
-  const sortedSteps = [...steps].sort((a, b) => a.idx - b.idx);
+  const paired = pairCalls(steps);
   const accesses: FileAccess[] = [];
 
-  for (const s of sortedSteps) {
-    for (const call of s.tool_calls ?? []) {
-      const args = getArgsObject(call.arguments);
-      const seenInCall = new Set<string>();
+  for (const p of paired) {
+    const s = p.callStep;
+    const call = p.call;
+    const args = getArgsObject(call.arguments);
+    const seenInCall = new Set<string>();
 
-      const pushAccess = (raw: string, kind: AccessKind): void => {
-        const path = normalizePath(raw);
-        if (!path) {
-          return;
-        }
-        const dedupKey = `${kind}\u0000${pathKey(raw)}`;
-        if (seenInCall.has(dedupKey)) {
-          return;
-        }
-        seenInCall.add(dedupKey);
-        accesses.push({
-          stepIdx: s.idx,
-          callId: call.call_id,
-          tool: call.tool_name,
-          kind,
-          rawPath: raw,
-          path,
-          inside: isInside(raw, config.workspaceRoot),
-        });
-      };
+    const pushAccess = (raw: string, kind: AccessKind): void => {
+      const path = normalizePath(raw);
+      if (!path) {
+        return;
+      }
+      const dedupKey = `${kind}\u0000${pathKey(raw)}`;
+      if (seenInCall.has(dedupKey)) {
+        return;
+      }
+      seenInCall.add(dedupKey);
+      accesses.push({
+        stepIdx: s.idx,
+        callId: call.call_id,
+        tool: call.tool_name,
+        kind,
+        rawPath: raw,
+        path,
+        inside: isInside(raw, config.workspaceRoot),
+      });
+    };
 
-      const mapped = TOOL_ACCESS_MAP[call.tool_name];
-      if (mapped) {
-        const val = args[mapped.argKey];
-        if (typeof val === 'string' && val.trim() !== '') {
-          pushAccess(val, mapped.kind);
+    const mapped = TOOL_ACCESS_MAP[call.tool_name];
+    if (mapped) {
+      const isReadOrWrite = mapped.kind === 'read' || mapped.kind === 'write';
+      const isFailed = isFailedToolStatus(p.result?.status) || isFailedToolStatus(p.resultStep?.status);
+      if (isReadOrWrite && isFailed) {
+        continue;
+      }
+      const val = args[mapped.argKey];
+      if (typeof val === 'string' && val.trim() !== '') {
+        pushAccess(val, mapped.kind);
+      }
+    } else if (call.tool_name === 'run_command') {
+      if (typeof args.Cwd === 'string' && args.Cwd.trim() !== '') {
+        pushAccess(args.Cwd, 'cwd');
+      }
+      if (typeof args.CommandLine === 'string' && args.CommandLine.trim() !== '') {
+        const cmdLine = args.CommandLine;
+        for (const m of cmdLine.matchAll(CMD_DRIVE_PATH_RE)) {
+          const raw = m[0].replace(/[.,)\]}]+$/, '');
+          pushAccess(raw, 'command_path');
         }
-      } else if (call.tool_name === 'run_command') {
-        if (typeof args.Cwd === 'string' && args.Cwd.trim() !== '') {
-          pushAccess(args.Cwd, 'cwd');
-        }
-        if (typeof args.CommandLine === 'string' && args.CommandLine.trim() !== '') {
-          const cmdLine = args.CommandLine;
-          for (const m of cmdLine.matchAll(CMD_DRIVE_PATH_RE)) {
-            const raw = m[0].replace(/[.,)\]}]+$/, '');
-            pushAccess(raw, 'command_path');
+        for (const m of cmdLine.matchAll(CMD_HOME_PATH_RE)) {
+          const raw = m[0].replace(/[.,)\]}]+$/, '');
+          if (raw === '~' || raw === '~/' || raw === '~\\') {
+            continue;
           }
-          for (const m of cmdLine.matchAll(CMD_HOME_PATH_RE)) {
-            const raw = m[0].replace(/[.,)\]}]+$/, '');
-            if (raw === '~' || raw === '~/' || raw === '~\\') {
-              continue;
-            }
-            pushAccess(raw, 'command_path');
-          }
+          pushAccess(raw, 'command_path');
         }
       }
     }
