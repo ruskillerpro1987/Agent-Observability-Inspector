@@ -2,6 +2,7 @@ import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
 import type { SessionDetails, SessionList } from '../types/sessions';
 import { parseTimeTravelSnapshot, type TimeTravelSnapshot } from '../types/timetravel';
+import type { SubagentLoad } from './orchestratorReviewLoader';
 
 export interface SystemStatus {
   app_version: string;
@@ -99,6 +100,14 @@ export async function openSessionDb(path: string): Promise<SessionDetails> {
   } catch (err: unknown) {
     throw normalizeIpcError(err);
   }
+}
+
+/** CONTRACT-STUB 10.1-B: базы сабов для экрана «Проверка оркестратора» (команда load_subagent_sessions); тело пишет builder. */
+export async function loadSubagentSessions(
+  _ids: string[],
+  _source: { roots?: string[]; nearDb?: string | null } = {},
+): Promise<SubagentLoad[]> {
+  throw new Error('CONTRACT-STUB 10.1-B: loadSubagentSessions не реализована');
 }
 
 export async function pickSessionDbPath(): Promise<string | null> {

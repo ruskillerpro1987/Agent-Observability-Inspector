@@ -12,7 +12,7 @@ use crate::engine::extras_decoder::{decode_extras, SessionExtras};
 use crate::engine::session_rules::{extract_session_rules, SessionRules};
 use crate::engine::step_decoder::decode_steps;
 use crate::engine::subagent_links::{
-    link_subagents, missing_child_summary, summarize_child_db, SubagentLinks,
+    link_subagents, missing_child_summary, summarize_child_db, ChildError, SubagentLinks,
 };
 use crate::engine::summaries::{
     read_conversation_summaries, ConversationInfo, SUMMARIES_FILE_NAME,
@@ -348,6 +348,42 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
         extras,
         subagents,
     })
+}
+
+// CONTRACT-STUB 10.1-B: типы и сигнатура объявлены orchestrator; тело и команду Tauri пишет builder (ТЗ п.1).
+
+/// Сессия саба для экрана «Проверка оркестратора»: шаги и связи с его сабами
+/// (`child` у связей не заполняется — базы сабов следующего уровня не открываются).
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct SubagentSessionDto {
+    pub cascade_id: String,
+    pub steps: Vec<DecodedStep>,
+    pub subagents: SubagentLinks,
+}
+
+/// Итог загрузки одной базы саба: `status` — `ok`, `not_found` или `error`.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
+pub struct SubagentLoadDto {
+    pub id: String,
+    pub status: String,
+    pub session: Option<SubagentSessionDto>,
+    pub error: Option<ChildError>,
+}
+
+/// Где искать базы сабов: корни Antigravity (одно сканирование) или папка открытого файла `.db`.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum SubagentSource {
+    Roots(Vec<PathBuf>),
+    NearDb(PathBuf),
+}
+
+/// Загружает базы сабов по списку id — по одному ответу на каждый id в том же порядке.
+/// Кэш открытой сессии (`LoadedSessionCache`) не трогает.
+pub fn load_subagent_sessions_from(
+    _ids: &[String],
+    _source: &SubagentSource,
+) -> Result<Vec<SubagentLoadDto>, IpcError> {
+    todo!("CONTRACT-STUB 10.1-B: load_subagent_sessions_from не реализована")
 }
 
 #[tauri::command]
