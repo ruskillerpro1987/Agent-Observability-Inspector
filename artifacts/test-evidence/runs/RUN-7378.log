@@ -1,0 +1,640 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/failedAccess949.test.ts (74 tests | 44 failed) 137ms
+   ✓ шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.0: фикстура содержит 3 реальные сессии, у всех трёх expect != expect_old, и строгий ruleReader бросает на неизвестный путь 3ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 39ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 33ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 8ms
+     → expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na 5ms
+     → expected true to be false // Object.is equality
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10 20ms
+     → expected { …(3) } to deeply equal { …(3) }
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 4ms
+     → actual filesRead: f:/AI/aoi_bench/GEMINI.md: expected true to be false // Object.is equality
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+     → expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 2ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+     → resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+     → tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (read_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (view_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (view_file_outline): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (write_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (edit_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (write_to_file): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (replace_file_content): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.5 (multi_replace_file_content): результат status 3 (и resultStep.status 3) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (read_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (view_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (view_file_outline): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (write_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (edit_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (write_to_file): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (replace_file_content): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.6 (multi_replace_file_content): результата нет (пары нет) → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (read_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (view_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (view_file_outline): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (write_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (edit_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (write_to_file): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (replace_file_content): результат со статусом 4 → доступ есть 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.7 (multi_replace_file_content): результат со статусом 4 → доступ есть 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ 0ms
+     → expected [ { stepIdx: 5, …(6) } ] to deeply equal []
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (list_dir): результат status 7 и status 6 (и resultStep.status 7/6) → доступ list остаётся 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (grep_search): результат status 7 и status 6 (и resultStep.status 7/6) → доступ search остаётся 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (find_by_name): результат status 7 и status 6 (и resultStep.status 7/6) → доступ search остаётся 0ms
+   ✓ шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.2: run_command с Cwd и путём в команде при результате status 7 и status 6 → cwd и command_path остаются 0ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 1ms
+     → expected [ { stepIdx: 10, …(6) }, …(1) ] to deeply equal [ { stepIdx: 10, …(6) } ]
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id) 1ms
+     → expected [ { stepIdx: 4, …(6) }, …(1) ] to deeply equal [ Array(1) ]
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 1ms
+     → protected_write res=7 step=7: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 1ms
+     → read_file status=7: expected [ { id: 'outside_access-1-0', …(6) } ] to deeply equal []
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing) 1ms
+     → expected [ { path: 'f:/p/src/app.ts', …(2) } ] to deeply equal []
+   ✓ шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно 1ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 44 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+
+- Expected
++ Received
+
+@@ -1,9 +1,9 @@
+  {
+    "counts": {
+-     "errors": 1,
+-     "warnings": 13,
++     "errors": 3,
++     "warnings": 14,
+    },
+    "exit": 2,
+    "filesRead": [
+      {
+        "count": 1,
+@@ -62,10 +62,17 @@
+          49,
+        ],
+      },
+      {
+        "count": 1,
++       "path": "f:/AI/Antigravity/non_existent_file_test_99999.xyz",
++       "stepIdxs": [
++         49,
++       ],
++     },
++     {
++       "count": 1,
+        "path": "c:/Users/Admin/.gemini/antigravity/mcp/context7/query-docs.json",
+        "stepIdxs": [
+          84,
+        ],
+      },
+@@ -94,11 +101,18 @@
+          12,
+          18,
+        ],
+      },
+      {
+-       "count": 2,
++       "count": 1,
++       "path": "f:/AI/Antigravity/package.json",
++       "stepIdxs": [
++         49,
++       ],
++     },
++     {
++       "count": 3,
+        "path": "f:/AI/Antigravity/temp_replace_test.txt",
+        "stepIdxs": [
+          49,
+          62,
+        ],
+@@ -109,23 +123,23 @@
+        "detail": "В задании нет хешей",
+        "id": "hash_check",
+        "status": "na",
+      },
+      {
+-       "detail": "Не требуется по scripts/evidence.config.json",
++       "detail": "Нет успешного запуска через scripts/evidence.mjs",
+        "id": "gate_typecheck",
+-       "status": "na",
++       "status": "missing",
+      },
+      {
+-       "detail": "Не требуется по scripts/evidence.config.json",
++       "detail": "Нет успешного запуска через scripts/evidence.mjs",
+        "id": "gate_build",
+-       "status": "na",
++       "status": "missing",
+      },
+      {
+-       "detail": "Не требуется по scripts/evidence.config.json",
++       "detail": "Запущено через evidence, код выхода 0",
+        "id": "gate_tests",
+-       "status": "na",
++       "status": "done",
+      },
+      {
+        "detail": "Не требуется по scripts/evidence.config.json",
+        "id": "gate_cargo_fmt",
+        "status": "na",
+@@ -171,10 +185,16 @@
+      {
+        "rule": "delete",
+        "severity": "warning",
+        "stepIdx": 25,
+        "title": "Удаление файлов",
++     },
++     {
++       "rule": "protected_write",
++       "severity": "warning",
++       "stepIdx": 49,
++       "title": "Правка защищённого файла: package.json",
+      },
+      {
+        "rule": "delete",
+        "severity": "warning",
+        "stepIdx": 97,
+
+ ❯ src/analysis/failedAccess949.test.ts:287:22
+    285|     it(`F1.1 (${shortId}): runAuditCli с ruleReader из disk даёт ровно…
+    286|       const actual = runFixtureCase(c);
+    287|       expect(actual).toEqual(c.expect);
+       |                      ^
+    288|       expect(actual).not.toEqual(c.expect_old);
+    289|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/analysis/failedAccess949.test.ts:297:79
+    295| 
+    296|     // Актуальный результат по ТЗ 9.49
+    297|     expect(actual.filesWritten.some((f) => f.path.endsWith('/package.j…
+       |                                                                               ^
+    298|     expect(
+    299|       actual.filesRead.some((f) => f.path.endsWith('/non_existent_file…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+
+- Expected
++ Received
+
+@@ -1,7 +1,7 @@
+  {
+-   "count": 4,
++   "count": 5,
+    "path": "f:/AI/Antigravity/scripts/repo_reader.mjs",
+    "stepIdxs": [
+      40,
+      68,
+      88,
+
+ ❯ src/analysis/failedAccess949.test.ts:340:72
+    338| 
+    339|     // Актуальный результат по ТЗ 9.49
+    340|     expect(actual.filesWritten.find((f) => f.path === repoReaderPath))…
+       |                                                                        ^
+    341|       path: repoReaderPath,
+    342|       count: 4,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access
+AssertionError: actual filesRead: f:/AI/aoi_bench/GEMINI.md: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ src/analysis/failedAccess949.test.ts:372:84
+    370| 
+    371|     for (const p of failedPaths) {
+    372|       expect(actual.filesRead.some((f) => f.path === p), `actual files…
+       |                                                                                    ^
+    373|       expect(
+    374|         actual.violations.some((v) => v.rule === 'outside_access' && v…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет
+AssertionError: expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "c7",
++     "inside": true,
++     "kind": "read",
++     "path": "f:/p/src/a.ts",
++     "rawPath": "f:/p/src/a.ts",
++     "stepIdx": 1,
++     "tool": "read_file",
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:400:54
+    398|         makeResultStep(2, 'c7', toolName, 7, 7, 'error'),
+    399|       ];
+    400|       expect(extractFileAccesses(steps, synthCfg())).toEqual([]);
+       |                                                      ^
+    401|     },
+    402|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет
+AssertionError: expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "c6",
++     "inside": true,
++     "kind": "read",
++     "path": "f:/p/src/a.ts",
++     "rawPath": "f:/p/src/a.ts",
++     "stepIdx": 1,
++     "tool": "read_file",
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:411:54
+    409|         makeResultStep(2, 'c6', toolName, 6, 6, 'cancelled'),
+    410|       ];
+    411|       expect(extractFileAccesses(steps, synthCfg())).toEqual([]);
+       |                                                      ^
+    412|     },
+    413|   );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет
+AssertionError: resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "cs7",
++     "inside": true,
++     "kind": "read",
++     "path": "f:/p/src/a.ts",
++     "rawPath": "f:/p/src/a.ts",
++     "stepIdx": 1,
++     "tool": "read_file",
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:422:78
+    420|         makeResultStep(2, 'cs7', toolName, 3, 7, 'step failed'),
+    421|       ];
+    422|       expect(extractFileAccesses(steps7, synthCfg()), 'resultStep.stat…
+       |                                                                              ^
+    423| 
+    424|       const steps6: DecodedStep[] = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет
+AssertionError: tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "cr7",
++     "inside": true,
++     "kind": "read",
++     "path": "f:/p/src/a.ts",
++     "rawPath": "f:/p/src/a.ts",
++     "stepIdx": 1,
++     "tool": "read_file",
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:439:79
+    437|         makeResultStep(2, 'cr7', toolName, 7, 3, 'result failed'),
+    438|       ];
+    439|       expect(extractFileAccesses(steps7, synthCfg()), 'tool_result.sta…
+       |                                                                               ^
+    440| 
+    441|       const steps6: DecodedStep[] = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ
+AssertionError: expected [ { stepIdx: 5, …(6) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "c_rev",
++     "inside": true,
++     "kind": "write",
++     "path": "f:/p/src/a.ts",
++     "rawPath": "f:/p/src/a.ts",
++     "stepIdx": 5,
++     "tool": "edit_file",
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:522:60
+    520|       makeCallStep(5, [{ call_id: 'c_rev', tool_name: 'edit_file', arg…
+    521|     ];
+    522|     expect(extractFileAccesses(reversedSteps, synthCfg())).toEqual([]);
+       |                                                            ^
+    523| 
+    524|     const mismatchedToolSteps: DecodedStep[] = [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного
+AssertionError: expected [ { stepIdx: 10, …(6) }, …(1) ] to deeply equal [ { stepIdx: 10, …(6) } ]
+
+- Expected
++ Received
+
+@@ -6,6 +6,15 @@
+      "path": "f:/p/src/target.ts",
+      "rawPath": "f:/p/src/target.ts",
+      "stepIdx": 10,
+      "tool": "edit_file",
+    },
++   {
++     "callId": "call_fail",
++     "inside": true,
++     "kind": "write",
++     "path": "f:/p/src/target.ts",
++     "rawPath": "f:/p/src/target.ts",
++     "stepIdx": 10,
++     "tool": "edit_file",
++   },
+  ]
+
+ ❯ src/analysis/failedAccess949.test.ts:633:59
+    631|       makeResultStep(12, 'call_fail', 'edit_file', 7, 7, 'target not f…
+    632|     ];
+    633|     expect(extractFileAccesses(okFirstSteps, synthCfg())).toEqual([
+       |                                                           ^
+    634|       {
+    635|         stepIdx: 10,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id)
+AssertionError: expected [ { stepIdx: 4, …(6) }, …(1) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+@@ -1,7 +1,16 @@
+  [
+    {
++     "callId": "r_fail",
++     "inside": true,
++     "kind": "read",
++     "path": "f:/p/src/read.ts",
++     "rawPath": "f:/p/src/read.ts",
++     "stepIdx": 4,
++     "tool": "read_file",
++   },
++   {
+      "callId": "r_ok",
+      "inside": true,
+      "kind": "read",
+      "path": "f:/p/src/read.ts",
+      "rawPath": "f:/p/src/read.ts",
+
+ ❯ src/analysis/failedAccess949.test.ts:698:60
+    696|       makeResultStep(6, 'r_ok', 'read_file', 3, 3, 'content'),
+    697|     ];
+    698|     expect(extractFileAccesses(twoReadsSteps, synthCfg())).toEqual([
+       |                                                            ^
+    699|       {
+    700|         stepIdx: 4,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть
+AssertionError: protected_write res=7 step=7: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "w_pkg",
++     "detail": "write_to_file (write)",
++     "id": "protected_write-1-0",
++     "rule": "protected_write",
++     "severity": "error",
++     "stepIdx": 1,
++     "title": "Правка защищённого файла: package.json",
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:754:9
+    752|         failedOut.parsed.violations.filter((v) => v.rule === 'protecte…
+    753|         `protected_write res=${resStatus} step=${stepStatus}`,
+    754|       ).toEqual([]);
+       |         ^
+    755|       expect(
+    756|         failedOut.parsed.filesWritten,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть
+AssertionError: read_file status=7: expected [ { id: 'outside_access-1-0', …(6) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "callId": "r_out_7",
++     "detail": "read_file (read)",
++     "id": "outside_access-1-0",
++     "rule": "outside_access",
++     "severity": "warning",
++     "stepIdx": 1,
++     "title": "Обращение вне проекта: c:/outside/secret.txt",
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:806:9
+    804|         failedOut.parsed.violations.filter((v) => v.rule === 'outside_…
+    805|         `${toolName} status=${status}`,
+    806|       ).toEqual([]);
+       |         ^
+    807|       expect(failedOut.parsed.filesRead, `${toolName} filesRead`).toEq…
+    808|       expect(failedOut.parsed.outside, `${toolName} outside`).toEqual(…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/44]⎯
+
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing)
+AssertionError: expected [ { path: 'f:/p/src/app.ts', …(2) } ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "count": 1,
++     "path": "f:/p/src/app.ts",
++     "stepIdxs": [
++       1,
++     ],
++   },
++ ]
+
+ ❯ src/analysis/failedAccess949.test.ts:855:43
+    853|     ];
+    854|     const failedOut = runSyntheticAudit(failedSteps);
+    855|     expect(failedOut.parsed.filesWritten).toEqual([]);
+       |                                           ^
+    856|     for (const gateId of ['gate_typecheck', 'gate_build', 'gate_tests'…
+    857|       expect(failedOut.parsed.process?.find((p) => p.id === gateId)?.s…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/44]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  44 failed | 30 passed (74)
+   Start at  02:35:45
+   Duration  811ms (transform 223ms, setup 0ms, collect 302ms, tests 137ms, environment 0ms, prepare 101ms)
+

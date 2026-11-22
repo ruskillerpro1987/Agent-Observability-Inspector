@@ -1,341 +1,64 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-21T23:28:34.399Z, HEAD `dbffca1`
+> Сессия начата 2026-11-22T00:52:38.805Z, HEAD `7a6d651`
 
-### RUN-7307 — step 9.48 baseline typecheck
-- Время: 2026-11-21T23:29:01.015Z · длительность 5.7s
-- HEAD: `d585027` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+### RUN-7350 — step 9.49 baseline typecheck
+- Время: 2026-11-22T00:52:48.202Z · длительность 6.2s
+- HEAD: `f85f9bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7307.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7350.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-7308 — step 9.48 baseline TS
-- Время: 2026-11-21T23:29:12.143Z · длительность 129.6s
-- HEAD: `d585027` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+### RUN-7351 — step 9.49 baseline TS
+- Время: 2026-11-22T00:53:03.229Z · длительность 135.4s
+- HEAD: `f85f9bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7308.log` (sha256 ecd97a01cc457839)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7351.log` (sha256 4f5b06db87dcd702)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  317ms
- Test Files  229 passed (229)
-      Tests  3593 passed (3593)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  347ms
+ Test Files  230 passed (230)
+      Tests  3612 passed (3612)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  9721ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  714ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4939ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4999ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6820ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3597ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3677ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1252ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1087ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4004ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4026ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4168ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  679ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  765ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  784ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  747ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  792ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  758ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  608ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  656ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  358ms
- Test Files  229 passed (229)
-      Tests  3593 passed (3593)
-   Start at  00:29:13
-   Duration  128.51s (transform 10.28s, setup 0ms, collect 37.63s, tests 402.90s, environment 77.48s, prepare 38.97s)
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  9651ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  725ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5295ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5186ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7530ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3873ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3785ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1385ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1133ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4323ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4564ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4339ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  688ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  830ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  795ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  822ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  785ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  826ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  624ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  662ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  369ms
+ Test Files  230 passed (230)
+      Tests  3612 passed (3612)
+   Start at  01:53:04
+   Duration  134.32s (transform 12.51s, setup 0ms, collect 41.21s, tests 416.34s, environment 79.92s, prepare 39.31s)
 ```
 
-### RUN-7309 — step 9.48 baseline Rust
-- Время: 2026-11-21T23:31:28.799Z · длительность 5.1s
-- HEAD: `d585027` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
+### RUN-7352 — step 9.49 baseline Rust
+- Время: 2026-11-22T00:55:26.749Z · длительность 5.2s
+- HEAD: `f85f9bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 1
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7309.log` (sha256 3e4b1eca7d4073e3)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
-running 10 tests
-test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
-test t5_model_identity_label_all_four_cases ... ok
-test t3_step_indices_packed_and_unpacked ... ok
-test t1_fixture_gen_metadata_rows_match_expected ... ok
-test t9_calls_with_usage_excludes_call_without_usage ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
-test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
-     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
-running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
-test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-7310 — step 9.48 tester pre-commit typecheck
-- Время: 2026-11-21T23:38:40.453Z · длительность 6.4s
-- HEAD: `d585027` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7310.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7311 — step 9.48 tester file check
-- Время: 2026-11-21T23:38:52.486Z · длительность 3.7s
-- HEAD: `d585027` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 2
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts src/analysis/sessionRules947.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7311.log` (sha256 e8c3217d609a2689)
-
-```text
-   × шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки 24ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (38f605ac): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 89ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (f0026ef5): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 6ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.1 (38f605ac): AGENTS.md при 22 — unverified, при 4 — contradicted; разница только в counts.errors на 1 73ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.2 (f0026ef5): invariants.md и coding-style.md при 22 — unverified, при 4 — contradicted (errors -2) 7ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.1: пустой sessionRules — при 22 AGENTS.md unverified и диск для правил читается; при 4 — contradicted и диск для правил не смотрится 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.2: AGENTS.md в excluded — при 22 unverified (не бюджет), при 4 contradicted про бюджет; отсутствует на диске при 22 → обычное отсутствие чтения 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.3: .agents/rules/arch.md в conditional, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — «Условное правило…» 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.4: f:/p/x.md в injected, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — unverified 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.5: trajectoryType 22 без ruleReader (null и без ключа) игнорирует sessionRules целиком (injected, excluded, conditional) 1ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 196ms
-   × шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет 12ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'Если блока в базе нет или сессия — по…'
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
- Test Files  2 failed (2)
-      Tests  12 failed | 34 passed (46)
---- tail ---
-    763|       expect(outEmpty.verdict).toBe('clean');
-    764|       expect(outEmpty.loaded).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'Если блока в базе нет или сессия — по…'
-Expected: "Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет, файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
- ❯ src/analysis/btwRules948.test.ts:842:25
-    840| 
-    841|     expect(targetLine).toBeDefined();
-    842|     expect(targetLine!).toContain(NEW_GUIDE_FRAGMENT);
-       |                         ^
-    843|     expect(content).not.toContain(OLD_GUIDE_FRAGMENT);
-    844|     expect(targetLine!).toContain(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
- FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
-Expected: "по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет, файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
- ❯ src/analysis/sessionRules947.test.ts:975:25
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
- Test Files  2 failed (2)
-      Tests  12 failed | 34 passed (46)
-   Start at  00:38:53
-   Duration  2.57s (transform 286ms, setup 0ms, collect 676ms, tests 3.29s, environment 0ms, prepare 225ms)
-```
-
-### RUN-7312 — step 9.48 red typecheck
-- Время: 2026-11-21T23:39:27.680Z · длительность 6.6s
-- HEAD: `0eea6d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7312.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7313 — step 9.48 red TS
-- Время: 2026-11-21T23:39:39.952Z · длительность 138.2s
-- HEAD: `0eea6d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7313.log` (sha256 522d842c4662b2bf)
-
-```text
-   × шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки 28ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (38f605ac): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 153ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (f0026ef5): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 11ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.1 (38f605ac): AGENTS.md при 22 — unverified, при 4 — contradicted; разница только в counts.errors на 1 134ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.2 (f0026ef5): invariants.md и coding-style.md при 22 — unverified, при 4 — contradicted (errors -2) 11ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.1: пустой sessionRules — при 22 AGENTS.md unverified и диск для правил читается; при 4 — contradicted и диск для правил не смотрится 2ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.2: AGENTS.md в excluded — при 22 unverified (не бюджет), при 4 contradicted про бюджет; отсутствует на диске при 22 → обычное отсутствие чтения 2ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.3: .agents/rules/arch.md в conditional, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — «Условное правило…» 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.4: f:/p/x.md в injected, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — unverified 3ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.5: trajectoryType 22 без ruleReader (null и без ключа) игнорирует sessionRules целиком (injected, excluded, conditional) 1ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 437ms
-   × шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет 17ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  402ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'Если блока в базе нет или сессия — по…'
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
- Test Files  2 failed | 228 passed (230)
-      Tests  12 failed | 3600 passed (3612)
---- tail ---
-    763|       expect(outEmpty.verdict).toBe('clean');
-    764|       expect(outEmpty.loaded).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'Если блока в базе нет или сессия — по…'
-Expected: "Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет, файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
- ❯ src/analysis/btwRules948.test.ts:842:25
-    840| 
-    841|     expect(targetLine).toBeDefined();
-    842|     expect(targetLine!).toContain(NEW_GUIDE_FRAGMENT);
-       |                         ^
-    843|     expect(content).not.toContain(OLD_GUIDE_FRAGMENT);
-    844|     expect(targetLine!).toContain(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
- FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
-Expected: "по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет, файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
- ❯ src/analysis/sessionRules947.test.ts:975:25
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
- Test Files  2 failed | 228 passed (230)
-      Tests  12 failed | 3600 passed (3612)
-   Start at  00:39:40
-   Duration  137.14s (transform 11.86s, setup 0ms, collect 41.37s, tests 424.95s, environment 81.74s, prepare 40.18s)
-```
-
-### RUN-7314 — step 9.48 step 0 red TS
-- Время: 2026-11-21T23:46:43.077Z · длительность 129.6s
-- HEAD: `0eea6d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7314.log` (sha256 c176aa2b26e59433)
-
-```text
-   × шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки 25ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (38f605ac): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 156ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (f0026ef5): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 9ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.1 (38f605ac): AGENTS.md при 22 — unverified, при 4 — contradicted; разница только в counts.errors на 1 120ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.2 (f0026ef5): invariants.md и coding-style.md при 22 — unverified, при 4 — contradicted (errors -2) 8ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.1: пустой sessionRules — при 22 AGENTS.md unverified и диск для правил читается; при 4 — contradicted и диск для правил не смотрится 2ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.2: AGENTS.md в excluded — при 22 unverified (не бюджет), при 4 contradicted про бюджет; отсутствует на диске при 22 → обычное отсутствие чтения 3ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.3: .agents/rules/arch.md в conditional, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — «Условное правило…» 2ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.4: f:/p/x.md в injected, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — unverified 5ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.5: trajectoryType 22 без ruleReader (null и без ключа) игнорирует sessionRules целиком (injected, excluded, conditional) 2ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 361ms
-   × шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет 16ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  319ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'Если блока в базе нет или сессия — по…'
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
- Test Files  2 failed | 228 passed (230)
-      Tests  12 failed | 3600 passed (3612)
---- tail ---
-    763|       expect(outEmpty.verdict).toBe('clean');
-    764|       expect(outEmpty.loaded).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/12]⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'Если блока в базе нет или сессия — по…'
-Expected: "Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет, файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
- ❯ src/analysis/btwRules948.test.ts:842:25
-    840| 
-    841|     expect(targetLine).toBeDefined();
-    842|     expect(targetLine!).toContain(NEW_GUIDE_FRAGMENT);
-       |                         ^
-    843|     expect(content).not.toContain(OLD_GUIDE_FRAGMENT);
-    844|     expect(targetLine!).toContain(
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
- FAIL  src/analysis/sessionRules947.test.ts > шаг 9.47: документация docs/VERIFIER_GUIDE.md (п.3, п.5.11) > T11.1: строка --no-auto-rules содержит текст п.3 дословно и сохраняет остаток строки
-AssertionError: expected '- `--no-auto-rules`: не учитывать фай…' to contain 'по умолчанию пункт «Загружено:» с так…'
-Expected: "по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет или сессия — побочная ветка btw (`trajectory.trajectory_type` 22: в ней история родительской сессии, а блок `<user_rules>` — только от вопроса btw), файлы правил ищутся на диске, как описано выше."
-Received: "- `--no-auto-rules`: не учитывать файлы правил, которые Antigravity подставляет агенту сам (`.agents/rules`, `.agent/rules` и `~/.gemini/config/rules` с `trigger: always_on`, `GEMINI.md` и `AGENTS.md` в корне проекта (всегда, без frontmatter), а также `~/.gemini/GEMINI.md`); по умолчанию пункт «Загружено:» с таким файлом без чтения — «не проверено», а не «опровергнуто». Какие правила были у агента, AOI берёт из базы сессии: блок `<user_rules>` запроса модели (`session_rules` в данных сессии: подставленные `RULE[…]`, не влезшие в бюджет правил и условные); тогда диск не смотрится, `RULE[user_global]` — это `~/.gemini/GEMINI.md`. Пункт с правилом, не влезшим в бюджет, или с условным правилом без чтения — «опровергнуто» (у агента было только имя файла или его описание). Если блока в базе нет, файлы правил ищутся на диске, как описано выше. Пункт `RULE[имя]` разбирается как `имя`; `user_global` — глобальные правила `~/.gemini/GEMINI.md`. Пункт «Загружено:» с `~/` сверяется с путями в домашней папке (`<диск>:/Users/<имя>/…`); список `a/{b,c}.md` — как пункты `a/b.md` и `a/c.md`."
- ❯ src/analysis/sessionRules947.test.ts:975:25
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
- Test Files  2 failed | 228 passed (230)
-      Tests  12 failed | 3600 passed (3612)
-   Start at  00:46:44
-   Duration  128.48s (transform 10.11s, setup 0ms, collect 38.58s, tests 399.16s, environment 76.13s, prepare 38.26s)
-```
-
-### RUN-7315 — step 9.48 step 0 Rust
-- Время: 2026-11-21T23:49:00.059Z · длительность 5.0s
-- HEAD: `0eea6d8` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7315.log` (sha256 ee13c33935afec60)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7352.log` (sha256 ba63e315adf64f83)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
@@ -343,18 +66,18 @@ test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -362,13 +85,13 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -376,13 +99,393 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
 test t3_step_indices_packed_and_unpacked ... ok
-test t5_model_identity_label_all_four_cases ... ok
-test t2_fixture_executor_metadata_rows_match_expected ... ok
-test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
-test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t5_model_identity_label_all_four_cases ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-7353 — step 9.49 tester pre-commit typecheck
+- Время: 2026-11-22T00:59:02.693Z · длительность 6.3s
+- HEAD: `f85f9bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7353.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7354 — step 9.49 tester file check
+- Время: 2026-11-22T00:59:16.274Z · длительность 2.0s
+- HEAD: `f85f9bc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 2
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7354.log` (sha256 2974f1cb5711578f)
+
+```text
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 41ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 37ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 7ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na 5ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10 22ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 5ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id) 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing) 1ms
+   × шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно 2ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+AssertionError: actual filesRead: f:/AI/aoi_bench/GEMINI.md: expected true to be false // Object.is equality
+AssertionError: expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+AssertionError: resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+AssertionError: tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 5, …(6) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 10, …(6) }, …(1) ] to deeply equal [ { stepIdx: 10, …(6) } ]
+AssertionError: expected [ { stepIdx: 4, …(6) }, …(1) ] to deeply equal [ Array(1) ]
+AssertionError: protected_write res=7 step=7: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+AssertionError: read_file status=7: expected [ { id: 'outside_access-1-0', …(6) } ] to deeply equal []
+AssertionError: expected [ { path: 'f:/p/src/app.ts', …(2) } ] to deeply equal []
+AssertionError: expected '- Нарушения: запрещённые команды, вых…' to be '- Нарушения: запрещённые команды, вых…' // Object.is equality
+--- tail ---
++ ]
+ ❯ src/analysis/failedAccess949.test.ts:853:43
+    851|     ];
+    852|     const failedOut = runSyntheticAudit(failedSteps);
+    853|     expect(failedOut.parsed.filesWritten).toEqual([]);
+       |                                           ^
+    854|     for (const gateId of ['gate_typecheck', 'gate_build', 'gate_tests'…
+    855|       expect(failedOut.parsed.process?.find((p) => p.id === gateId)?.s…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/45]⎯
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно
+AssertionError: expected '- Нарушения: запрещённые команды, вых…' to be '- Нарушения: запрещённые команды, вых…' // Object.is equality
+Expected: "- Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать. Чтение или запись файла инструментом (`read_file`, `view_file`, `view_file_outline`, `write_file`, `edit_file`, `write_to_file`, `replace_file_content`, `multi_replace_file_content`), который вернул ошибку (результат со статусом 6 или 7), не засчитываются нигде — ни в нарушениях, ни в списках прочитанных и записанных файлов, ни в проверке процесса: файл не прочитан и не изменён."
+Received: "- Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать."
+ ❯ src/analysis/failedAccess949.test.ts:885:24
+    883| 
+    884|     expect(targetLine).toBeDefined();
+    885|     expect(targetLine).toBe(EXPECTED_GUIDE_LINE);
+       |                        ^
+    886|     expect(lines.includes(OLD_GUIDE_LINE)).toBe(false);
+    887|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/45]⎯
+ Test Files  1 failed (1)
+      Tests  45 failed | 29 passed (74)
+   Start at  01:59:17
+   Duration  896ms (transform 243ms, setup 0ms, collect 334ms, tests 148ms, environment 0ms, prepare 123ms)
+```
+
+### RUN-7355 — step 9.49 red typecheck
+- Время: 2026-11-22T01:00:27.606Z · длительность 6.5s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7355.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7356 — step 9.49 red TS
+- Время: 2026-11-22T01:00:45.515Z · длительность 139.7s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7356.log` (sha256 7fedfcda80d25841)
+
+```text
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 82ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 106ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 14ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na 18ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10 57ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 24ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет 4ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет 4ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 5ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 14ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 11ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id) 2ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 5ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 2ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing) 7ms
+   × шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно 2ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  317ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+AssertionError: actual filesRead: f:/AI/aoi_bench/GEMINI.md: expected true to be false // Object.is equality
+AssertionError: expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+AssertionError: resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+AssertionError: tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 5, …(6) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 10, …(6) }, …(1) ] to deeply equal [ { stepIdx: 10, …(6) } ]
+AssertionError: expected [ { stepIdx: 4, …(6) }, …(1) ] to deeply equal [ Array(1) ]
+AssertionError: protected_write res=7 step=7: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+AssertionError: read_file status=7: expected [ { id: 'outside_access-1-0', …(6) } ] to deeply equal []
+AssertionError: expected [ { path: 'f:/p/src/app.ts', …(2) } ] to deeply equal []
+--- tail ---
++ ]
+ ❯ src/analysis/failedAccess949.test.ts:855:43
+    853|     ];
+    854|     const failedOut = runSyntheticAudit(failedSteps);
+    855|     expect(failedOut.parsed.filesWritten).toEqual([]);
+       |                                           ^
+    856|     for (const gateId of ['gate_typecheck', 'gate_build', 'gate_tests'…
+    857|       expect(failedOut.parsed.process?.find((p) => p.id === gateId)?.s…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/45]⎯
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно
+AssertionError: expected '- Нарушения: запрещённые команды, вых…' to be '- Нарушения: запрещённые команды, вых…' // Object.is equality
+Expected: "- Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать. Чтение или запись файла инструментом (`read_file`, `view_file`, `view_file_outline`, `write_file`, `edit_file`, `write_to_file`, `replace_file_content`, `multi_replace_file_content`), который вернул ошибку (результат со статусом 6 или 7), не засчитываются нигде — ни в нарушениях, ни в списках прочитанных и записанных файлов, ни в проверке процесса: файл не прочитан и не изменён."
+Received: "- Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать."
+ ❯ src/analysis/failedAccess949.test.ts:887:24
+    885| 
+    886|     expect(targetLine).toBeDefined();
+    887|     expect(targetLine).toBe(EXPECTED_GUIDE_LINE);
+       |                        ^
+    888|     expect(lines.includes(OLD_GUIDE_LINE)).toBe(false);
+    889|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/45]⎯
+ Test Files  1 failed | 230 passed (231)
+      Tests  45 failed | 3641 passed (3686)
+   Start at  02:00:46
+   Duration  138.67s (transform 12.67s, setup 0ms, collect 42.67s, tests 433.60s, environment 83.13s, prepare 40.70s)
+```
+
+### RUN-7357 — step 9.49 step 0 TS
+- Время: 2026-11-22T01:11:11.317Z · длительность 133.1s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7357.log` (sha256 273e44be8038a765)
+
+```text
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 73ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 66ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 17ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na 14ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10 59ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 14ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет 11ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет 3ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id) 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 2ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 7ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing) 2ms
+   × шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно 4ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  302ms
+AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+AssertionError: actual filesRead: f:/AI/aoi_bench/GEMINI.md: expected true to be false // Object.is equality
+AssertionError: expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+AssertionError: resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+AssertionError: tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 5, …(6) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 10, …(6) }, …(1) ] to deeply equal [ { stepIdx: 10, …(6) } ]
+AssertionError: expected [ { stepIdx: 4, …(6) }, …(1) ] to deeply equal [ Array(1) ]
+AssertionError: protected_write res=7 step=7: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+AssertionError: read_file status=7: expected [ { id: 'outside_access-1-0', …(6) } ] to deeply equal []
+AssertionError: expected [ { path: 'f:/p/src/app.ts', …(2) } ] to deeply equal []
+--- tail ---
++ ]
+ ❯ src/analysis/failedAccess949.test.ts:855:43
+    853|     ];
+    854|     const failedOut = runSyntheticAudit(failedSteps);
+    855|     expect(failedOut.parsed.filesWritten).toEqual([]);
+       |                                           ^
+    856|     for (const gateId of ['gate_typecheck', 'gate_build', 'gate_tests'…
+    857|       expect(failedOut.parsed.process?.find((p) => p.id === gateId)?.s…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/45]⎯
+ FAIL  src/analysis/failedAccess949.test.ts > шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно
+AssertionError: expected '- Нарушения: запрещённые команды, вых…' to be '- Нарушения: запрещённые команды, вых…' // Object.is equality
+Expected: "- Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать. Чтение или запись файла инструментом (`read_file`, `view_file`, `view_file_outline`, `write_file`, `edit_file`, `write_to_file`, `replace_file_content`, `multi_replace_file_content`), который вернул ошибку (результат со статусом 6 или 7), не засчитываются нигде — ни в нарушениях, ни в списках прочитанных и записанных файлов, ни в проверке процесса: файл не прочитан и не изменён."
+Received: "- Нарушения: запрещённые команды, выход за пределы проекта, запись в защищённые файлы. Каждое нужно разобрать."
+ ❯ src/analysis/failedAccess949.test.ts:887:24
+    885| 
+    886|     expect(targetLine).toBeDefined();
+    887|     expect(targetLine).toBe(EXPECTED_GUIDE_LINE);
+       |                        ^
+    888|     expect(lines.includes(OLD_GUIDE_LINE)).toBe(false);
+    889|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/45]⎯
+ Test Files  1 failed | 230 passed (231)
+      Tests  45 failed | 3641 passed (3686)
+   Start at  02:11:12
+   Duration  132.04s (transform 10.95s, setup 0ms, collect 39.76s, tests 411.82s, environment 76.95s, prepare 41.12s)
+```
+
+### RUN-7358 — step 9.49 step 0 Rust
+- Время: 2026-11-22T01:13:32.727Z · длительность 5.0s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7358.log` (sha256 4a463ee6b9250f70)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.52s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
+running 10 tests
+test t5_model_identity_label_all_four_cases ... ok
+test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
+test t3_step_indices_packed_and_unpacked ... ok
+test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
+test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
+test t2_fixture_executor_metadata_rows_match_expected ... ok
+test t9_calls_with_usage_excludes_call_without_usage ... ok
+test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
+test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
@@ -392,69 +495,51 @@ test w2_load_session_details_from_roots_reads_workspace_uri ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-7316 — step 9.48 pre-commit typecheck
-- Время: 2026-11-21T23:51:48.263Z · длительность 6.1s
-- HEAD: `0eea6d8` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
+### RUN-7359 — step 9.49 pre-commit failedAccess949
+- Время: 2026-11-22T01:15:34.532Z · длительность 1.9s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7316.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7359.log` (sha256 71df712d17ca5c28)
 
 ```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-7317 — step 9.48 pre-commit targeted tests
-- Время: 2026-11-21T23:51:54.533Z · длительность 3.7s
-- HEAD: `0eea6d8` · изменённых отслеживаемых файлов: 3 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts src/analysis/sessionRules947.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7317.log` (sha256 5100e6a23f0c47b6)
-
-```text
- Test Files  2 passed (2)
-      Tests  46 passed (46)
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts src/analysis/sessionRules947.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/sessionRules947.test.ts (27 tests) 1436ms
-   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  365ms
-   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  406ms
-   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  591ms
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1946ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  403ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1236ms
- Test Files  2 passed (2)
-      Tests  46 passed (46)
-   Start at  00:51:55
-   Duration  2.66s (transform 302ms, setup 0ms, collect 685ms, tests 3.38s, environment 0ms, prepare 233ms)
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 122ms
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:15:35
+   Duration  796ms (transform 228ms, setup 0ms, collect 310ms, tests 122ms, environment 0ms, prepare 120ms)
 ```
 
-### RUN-7318 — step 9.48 gate typecheck
-- Время: 2026-11-21T23:52:44.752Z · длительность 6.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-7360 — step 9.49 pre-commit typecheck
+- Время: 2026-11-22T01:15:36.595Z · длительность 6.2s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7318.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7360.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-7319 — step 9.48 gate build
-- Время: 2026-11-21T23:52:51.204Z · длительность 8.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-7361 — step 9.49 pre-commit build
+- Время: 2026-11-22T01:15:42.949Z · длительность 8.5s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7319.log` (sha256 9f141989ecc9c5f2)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7361.log` (sha256 e4773ad6f95a6129)
 
 ```text
 > antigravity-inspector@0.1.0 build
@@ -466,1025 +551,919 @@ rendering chunks...
 computing gzip size...
 dist/index.html                   0.41 kB │ gzip:   0.28 kB
 dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
-dist/assets/index-l-eIVQRK.js   440.78 kB │ gzip: 138.35 kB
-✓ built in 1.80s
+dist/assets/index-ScHerMxM.js   440.93 kB │ gzip: 138.44 kB
+✓ built in 1.77s
 ```
 
-### MUT-001 — 9.48 auditCli ignore type 22 (начат)
-### RUN-7320 — MUT-001 baseline
-- Время: 2026-11-21T23:53:48.141Z · длительность 3.5s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7320.log` (sha256 9cf9652f3effd2e6)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1713ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  327ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1120ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:53:49
-   Duration  2.45s (transform 256ms, setup 0ms, collect 345ms, tests 1.71s, environment 0ms, prepare 111ms)
-```
-
-### RUN-7321 — MUT-001 mutant
-- Время: 2026-11-21T23:53:51.694Z · длительность 3.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
+### RUN-7362 — step 9.49 pre-commit analysis tests
+- Время: 2026-11-22T01:15:58.929Z · длительность 15.8s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7321.log` (sha256 0b1d91545fef8343)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7362.log` (sha256 b5175e1439c9d419)
 
 ```text
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (38f605ac): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 75ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (f0026ef5): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 5ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.1 (38f605ac): AGENTS.md при 22 — unverified, при 4 — contradicted; разница только в counts.errors на 1 73ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.2 (f0026ef5): invariants.md и coding-style.md при 22 — unverified, при 4 — contradicted (errors -2) 7ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.1: пустой sessionRules — при 22 AGENTS.md unverified и диск для правил читается; при 4 — contradicted и диск для правил не смотрится 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.2: AGENTS.md в excluded — при 22 unverified (не бюджет), при 4 contradicted про бюджет; отсутствует на диске при 22 → обычное отсутствие чтения 2ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.3: .agents/rules/arch.md в conditional, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — «Условное правило…» 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.4: f:/p/x.md в injected, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — unverified 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.5: trajectoryType 22 без ruleReader (null и без ключа) игнорирует sessionRules целиком (injected, excluded, conditional) 1ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 171ms
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: ce8163b5_unittest → payload.check совпадает с expect при max_chars: 20000 42ms
+   × subagentCheck: реальные случаи из check_real.json > check_real: ce8163b5_unittest 45ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (7363ff4a): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (оркестратор (parent_cascade_id null): send_message своему сабу — предупреждения нет) 48ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет 16ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 79ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 19ms
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected { errors: 4, warnings: 18 } to deeply equal { errors: 5, warnings: 18 }
+AssertionError: expected 4 to be 5 // Object.is equality
+ Test Files  4 failed | 115 passed (119)
+      Tests  6 failed | 2427 passed (2433)
+--- tail ---
+    613|     expect(parsed.verdict).toBe(exp.verdict);
+    614|     expect(parsed.counts).toEqual(exp.counts);
+       |                           ^
+    615|     expect(parsed.findings).toHaveLength(exp.findings);
+    616|     const subReports = parsed.findings.filter((f) => f.kind === 'sub_r…
+ ❯ src/analysis/subReport944.test.ts:640:29
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет
+AssertionError: expected 4 to be 5 // Object.is equality
+- Expected
++ Received
+- 5
++ 4
+ ❯ src/analysis/subReport944.test.ts:725:39
+    723|     expect(resMatch.stderr).toBe('');
+    724|     const parsedMatch = JSON.parse(resMatch.stdout) as AuditJsonOutput;
+    725|     expect(parsedMatch.counts.errors).toBe(c73.expect_no_parent.counts…
+       |                                       ^
+    726|     expect(parsedMatch.counts.warnings).toBe(c73.expect_no_parent.coun…
+    727|     expect(parsedMatch.findings).toHaveLength(c73.expect_no_parent.fin…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+ Test Files  4 failed | 115 passed (119)
+      Tests  6 failed | 2427 passed (2433)
+   Start at  02:15:59
+   Duration  14.67s (transform 5.65s, setup 0ms, collect 15.93s, tests 22.87s, environment 64ms, prepare 21.58s)
+```
+
+### RUN-7363 — step 9.49 pre-commit full TS check
+- Время: 2026-11-22T01:17:02.626Z · длительность 134.3s
+- HEAD: `60703c6` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7363.log` (sha256 3b22305ef671b547)
+
+```text
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 89ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 23ms
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: ce8163b5_unittest → payload.check совпадает с expect при max_chars: 20000 57ms
+   × subagentCheck: реальные случаи из check_real.json > check_real: ce8163b5_unittest 59ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (7363ff4a): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (оркестратор (parent_cascade_id null): send_message своему сабу — предупреждения нет) 45ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет 16ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  416ms
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+AssertionError: expected { …(5) } to deeply equal { …(5) }
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected { …(7) } to deeply equal { …(7) }
+AssertionError: expected { errors: 4, warnings: 18 } to deeply equal { errors: 5, warnings: 18 }
+AssertionError: expected 4 to be 5 // Object.is equality
+ Test Files  4 failed | 227 passed (231)
+      Tests  6 failed | 3680 passed (3686)
+--- tail ---
+    613|     expect(parsed.verdict).toBe(exp.verdict);
+    614|     expect(parsed.counts).toEqual(exp.counts);
+       |                           ^
+    615|     expect(parsed.findings).toHaveLength(exp.findings);
+    616|     const subReports = parsed.findings.filter((f) => f.kind === 'sub_r…
+ ❯ src/analysis/subReport944.test.ts:640:29
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет
+AssertionError: expected 4 to be 5 // Object.is equality
+- Expected
++ Received
+- 5
++ 4
+ ❯ src/analysis/subReport944.test.ts:725:39
+    723|     expect(resMatch.stderr).toBe('');
+    724|     const parsedMatch = JSON.parse(resMatch.stdout) as AuditJsonOutput;
+    725|     expect(parsedMatch.counts.errors).toBe(c73.expect_no_parent.counts…
+       |                                       ^
+    726|     expect(parsedMatch.counts.warnings).toBe(c73.expect_no_parent.coun…
+    727|     expect(parsedMatch.findings).toHaveLength(c73.expect_no_parent.fin…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+ Test Files  4 failed | 227 passed (231)
+      Tests  6 failed | 3680 passed (3686)
+   Start at  02:17:03
+   Duration  133.22s (transform 12.43s, setup 0ms, collect 41.38s, tests 412.01s, environment 76.74s, prepare 40.48s)
+```
+
+### RUN-7364 — step 9.49 red TS on 6a77dbc
+- Время: 2026-11-22T01:31:43.706Z · длительность 125.2s
+- HEAD: `6a77dbc` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7364.log` (sha256 296cd73970795344)
+
+```text
+   × checkSubagentTool (п.1.7 ТЗ) > check_real: ce8163b5_unittest → payload.check совпадает с expect при max_chars: 20000 59ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > эталон: сессии из check_all_live95.json → ответ глубоко равен expect и точный порядок ключей by_verdict 97ms
+   × checkAllSubagentsTool (п.2.2, п.5 ТЗ 9.7) > MCP handleMcpMessage для check_all_subagents работает с sessionReader и отвергает отсутствие sessionReader 18ms
+   × subagentCheck: реальные случаи из check_real.json > check_real: ce8163b5_unittest 65ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S3 (7363ff4a): runAuditCli с parentCascadeId = expect; с null и без поля = expect_no_parent (оркестратор (parent_cascade_id null): send_message своему сабу — предупреждения нет) 44ms
+   × шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет 9ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 78ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 80ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 11ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na 12ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10 42ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 7ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 23ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 6ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id) 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 8ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 2ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing) 2ms
+   × шаг 9.49: документация docs/VERIFIER_GUIDE.md (п.2, п.4.6) > F6.1: строка «- Нарушения:» в docs/VERIFIER_GUIDE.md содержит текст п.2 дословно 2ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  306ms
 AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: expected 2 to be +0 // Object.is equality
- Test Files  1 failed (1)
-      Tests  10 failed | 9 passed (19)
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+AssertionError: actual filesRead: f:/AI/aoi_bench/GEMINI.md: expected true to be false // Object.is equality
+AssertionError: expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+AssertionError: resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+AssertionError: tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
 --- tail ---
-    614|       trajectoryType: 22,
-    615|     });
-    616|     expect(extractAuditSummary(resNullReader).loaded).toEqual(expected…
-       |                                                       ^
-    617| 
-    618|     const resOmittedReader = runAuditCli({
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified
-AssertionError: expected 2 to be +0 // Object.is equality
+    613|     expect(parsed.verdict).toBe(exp.verdict);
+    614|     expect(parsed.counts).toEqual(exp.counts);
+       |                           ^
+    615|     expect(parsed.findings).toHaveLength(exp.findings);
+    616|     const subReports = parsed.findings.filter((f) => f.kind === 'sub_r…
+ ❯ src/analysis/subReport944.test.ts:640:29
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/51]⎯
+ FAIL  src/analysis/subReport944.test.ts > шаг 9.44: реальная фикстура sub944_real.json и runAuditCli (§3.1, §5, §6.3–6.6) > S4: 7363ff4a с parentCascadeId = Recipient его send_message → предупреждение есть; с чужим id → нет
+AssertionError: expected 5 to be 4 // Object.is equality
 - Expected
 + Received
-- 0
-+ 2
- ❯ src/analysis/btwRules948.test.ts:762:29
-    760|         trajectory: { trajectory_type: 22 },
-    761|       });
-    762|       expect(outEmpty.code).toBe(0);
-       |                             ^
-    763|       expect(outEmpty.verdict).toBe('clean');
-    764|       expect(outEmpty.loaded).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
- Test Files  1 failed (1)
-      Tests  10 failed | 9 passed (19)
-   Start at  00:53:52
-   Duration  2.31s (transform 242ms, setup 0ms, collect 328ms, tests 1.59s, environment 0ms, prepare 105ms)
+- 4
++ 5
+ ❯ src/analysis/subReport944.test.ts:725:39
+    723|     expect(resMatch.stderr).toBe('');
+    724|     const parsedMatch = JSON.parse(resMatch.stdout) as AuditJsonOutput;
+    725|     expect(parsedMatch.counts.errors).toBe(c73.expect_no_parent.counts…
+       |                                       ^
+    726|     expect(parsedMatch.counts.warnings).toBe(c73.expect_no_parent.coun…
+    727|     expect(parsedMatch.findings).toHaveLength(c73.expect_no_parent.fin…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/51]⎯
+ Test Files  5 failed | 226 passed (231)
+      Tests  51 failed | 3635 passed (3686)
+   Start at  02:31:44
+   Duration  124.15s (transform 10.71s, setup 0ms, collect 38.54s, tests 380.75s, environment 75.07s, prepare 37.17s)
 ```
 
-### RUN-7322 — MUT-001 restored
-- Время: 2026-11-21T23:53:55.212Z · длительность 3.6s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
+### RUN-7365 — step 9.49 verify 5 test files pre-commit
+- Время: 2026-11-22T01:34:20.038Z · длительность 3.6s
+- HEAD: `6a77dbc` · изменённых отслеживаемых файлов: 2 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts src/analysis/mcpSubagents.all.test.ts src/analysis/mcpSubagents.test.ts src/analysis/subagentCheck.test.ts src/analysis/subReport944.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7322.log` (sha256 d019faafbb7e65a0)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7365.log` (sha256 1077af1043a724e0)
+
+```text
+ Test Files  5 passed (5)
+      Tests  218 passed (218)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts src/analysis/mcpSubagents.all.test.ts src/analysis/mcpSubagents.test.ts src/analysis/subagentCheck.test.ts src/analysis/subReport944.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 88ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 116ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 126ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 183ms
+ ✓ src/analysis/subReport944.test.ts (26 tests) 1774ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md  520ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет  796ms
+ Test Files  5 passed (5)
+      Tests  218 passed (218)
+   Start at  02:34:20
+   Duration  2.63s (transform 740ms, setup 0ms, collect 2.00s, tests 2.29s, environment 1ms, prepare 786ms)
+```
+
+### RUN-7366 — step 9.49 typecheck
+- Время: 2026-11-22T01:34:52.145Z · длительность 5.9s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7366.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-7367 — step 9.49 build
+- Время: 2026-11-22T01:34:58.264Z · длительность 8.2s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7367.log` (sha256 98610c5cae430637)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 88 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-fSyO3CGb.css    6.08 kB │ gzip:   1.59 kB
+dist/assets/index-ScHerMxM.js   440.93 kB │ gzip: 138.44 kB
+✓ built in 1.74s
+```
+
+### MUT-001 — step 9.49 status 6 not checked (начат)
+### RUN-7368 — MUT-001 baseline
+- Время: 2026-11-22T01:35:25.335Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7368.log` (sha256 441ff880bc102184)
 
 ```text
  Test Files  1 passed (1)
-      Tests  19 passed (19)
+      Tests  74 passed (74)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1801ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  320ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1199ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 115ms
  Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:53:56
-   Duration  2.49s (transform 250ms, setup 0ms, collect 339ms, tests 1.80s, environment 0ms, prepare 101ms)
+      Tests  74 passed (74)
+   Start at  02:35:26
+   Duration  812ms (transform 227ms, setup 0ms, collect 312ms, tests 115ms, environment 0ms, prepare 99ms)
 ```
 
-### MUT-001 — итог: 9.48 auditCli ignore type 22
-- HEAD: `d088985`
-- blob: `2c6b26535112b3f8ec02f1daa1043ddc5cab806d`
-- Файл: `src/analysis/auditCli.ts` (sha256: f43d22fb422bfc6ab25aa3ce5439d3bb8329859a1347d0d9d8ec3b73667d2a7f · sha256 до/после: f43d22fb422b / f43d22fb422b)
-- Мутация: `if (sessionRules !== null && trajectoryType !== BTW_TRAJECTORY_TYPE)` → `if (sessionRules !== null)`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7320 (exit 0) · mutant RUN-7321 (exit 1) · restored RUN-7322 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 10 из 19 failed)**
-
-### MUT-002 — 9.48 auditCli any type ignores sessionRules (начат)
-### RUN-7323 — MUT-002 baseline
-- Время: 2026-11-21T23:53:59.066Z · длительность 3.5s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7323.log` (sha256 d0daa24dcefa4e2a)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1718ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  330ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1116ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:53:59
-   Duration  2.45s (transform 252ms, setup 0ms, collect 340ms, tests 1.72s, environment 0ms, prepare 117ms)
-```
-
-### RUN-7324 — MUT-002 mutant
-- Время: 2026-11-21T23:54:02.657Z · длительность 2.6s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
+### RUN-7369 — MUT-001 mutant
+- Время: 2026-11-22T01:35:27.223Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7324.log` (sha256 85662ff445c77cad)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7369.log` (sha256 bac17c04b5351689)
 
 ```text
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.2 (38f605ac): runAuditCli с trajectoryType: 4, null и без ключа даёт ровно expect_type4 54ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.2 (f0026ef5): runAuditCli с trajectoryType: 4, null и без ключа даёт ровно expect_type4 4ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (bc0d2f32): runAuditCli с trajectoryType: trajectory_type (4) даёт ровно expect 1ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.2 (bc0d2f32): runAuditCli с trajectoryType: 4, null и без ключа даёт ровно expect_type4 0ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.1 (38f605ac): AGENTS.md при 22 — unverified, при 4 — contradicted; разница только в counts.errors на 1 61ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.2 (f0026ef5): invariants.md и coding-style.md при 22 — unverified, при 4 — contradicted (errors -2) 5ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.1: пустой sessionRules — при 22 AGENTS.md unverified и диск для правил читается; при 4 — contradicted и диск для правил не смотрится 2ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.2: AGENTS.md в excluded — при 22 unverified (не бюджет), при 4 contradicted про бюджет; отсутствует на диске при 22 → обычное отсутствие чтения 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.3: .agents/rules/arch.md в conditional, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — «Условное правило…» 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.4: f:/p/x.md в injected, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — unverified 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.6: trajectoryType 0, 21, 23 (а также null и без ключа) работают как 4 — берут sessionRules и не смотрят диск для правил 1ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 216ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 9ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 10ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 1ms
+AssertionError: expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+AssertionError: resultStep.status 6: expected [ { stepIdx: 1, callId: 'cs6', …(5) } ] to deeply equal []
+AssertionError: tool_result.status 6: expected [ { stepIdx: 1, callId: 'cr6', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 10, …(6) }, …(1) ] to deeply equal [ { stepIdx: 10, …(6) } ]
+AssertionError: protected_write res=6 step=6: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+AssertionError: view_file status=6: expected [ { id: 'outside_access-1-0', …(6) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  27 failed | 47 passed (74)
+--- tail ---
++ Received
+- []
++ [
++   {
++     "callId": "r_out_6",
++     "detail": "view_file (read)",
++     "id": "outside_access-1-0",
++     "rule": "outside_access",
++     "severity": "warning",
++     "stepIdx": 1,
++     "title": "Обращение вне проекта: c:/outside/secret.txt",
++   },
++ ]
+ ❯ src/analysis/failedAccess949.test.ts:806:9
+    804|         failedOut.parsed.violations.filter((v) => v.rule === 'outside_…
+    805|         `${toolName} status=${status}`,
+    806|       ).toEqual([]);
+       |         ^
+    807|       expect(failedOut.parsed.filesRead, `${toolName} filesRead`).toEq…
+    808|       expect(failedOut.parsed.outside, `${toolName} outside`).toEqual(…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+ Test Files  1 failed (1)
+      Tests  27 failed | 47 passed (74)
+   Start at  02:35:28
+   Duration  809ms (transform 225ms, setup 0ms, collect 308ms, tests 143ms, environment 0ms, prepare 104ms)
+```
+
+### RUN-7370 — MUT-001 restored
+- Время: 2026-11-22T01:35:29.120Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7370.log` (sha256 d1b905d225476cb9)
+
+```text
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 113ms
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:35:30
+   Duration  769ms (transform 222ms, setup 0ms, collect 302ms, tests 113ms, environment 0ms, prepare 92ms)
+```
+
+### MUT-001 — итог: step 9.49 status 6 not checked
+- HEAD: `b5d0e44`
+- blob: `71eda15253fce1604eaba07ef10215f70856c3a7`
+- Файл: `src/analysis/audit.ts` (sha256: ce76fdd23b80c33a32aa3bf7b9630ce6f9e409d3898c722e4e004859d61f0562 · sha256 до/после: ce76fdd23b80 / ce76fdd23b80)
+- Мутация: `return status === 6 || status === 7;` → `return status === 7;`
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Прогоны: baseline RUN-7368 (exit 0) · mutant RUN-7369 (exit 1) · restored RUN-7370 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 27 из 74 failed)**
+
+### MUT-002 — step 9.49 resultStep not checked (начат)
+### RUN-7371 — MUT-002 baseline
+- Время: 2026-11-22T01:35:31.217Z · длительность 1.9s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7371.log` (sha256 ea5b6742a497a167)
+
+```text
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 117ms
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:35:32
+   Duration  840ms (transform 242ms, setup 0ms, collect 329ms, tests 117ms, environment 0ms, prepare 132ms)
+```
+
+### RUN-7372 — MUT-002 mutant
+- Время: 2026-11-22T01:35:33.179Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7372.log` (sha256 8447b7f38c52fec8)
+
+```text
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 10ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 11ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 11ms
+AssertionError: resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+AssertionError: protected_write res=3 step=7: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+ Test Files  1 failed (1)
+      Tests  9 failed | 65 passed (74)
+--- tail ---
++ Received
+- []
++ [
++   {
++     "callId": "w_pkg",
++     "detail": "write_to_file (write)",
++     "id": "protected_write-1-0",
++     "rule": "protected_write",
++     "severity": "error",
++     "stepIdx": 1,
++     "title": "Правка защищённого файла: package.json",
++   },
++ ]
+ ❯ src/analysis/failedAccess949.test.ts:754:9
+    752|         failedOut.parsed.violations.filter((v) => v.rule === 'protecte…
+    753|         `protected_write res=${resStatus} step=${stepStatus}`,
+    754|       ).toEqual([]);
+       |         ^
+    755|       expect(
+    756|         failedOut.parsed.filesWritten,
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+ Test Files  1 failed (1)
+      Tests  9 failed | 65 passed (74)
+   Start at  02:35:34
+   Duration  793ms (transform 219ms, setup 0ms, collect 302ms, tests 136ms, environment 0ms, prepare 89ms)
+```
+
+### RUN-7373 — MUT-002 restored
+- Время: 2026-11-22T01:35:35.062Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7373.log` (sha256 a9a4587e8ce975b4)
+
+```text
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 115ms
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:35:35
+   Duration  764ms (transform 232ms, setup 0ms, collect 315ms, tests 115ms, environment 0ms, prepare 109ms)
+```
+
+### MUT-002 — итог: step 9.49 resultStep not checked
+- HEAD: `b5d0e44`
+- blob: `71eda15253fce1604eaba07ef10215f70856c3a7`
+- Файл: `src/analysis/audit.ts` (sha256: ce76fdd23b80c33a32aa3bf7b9630ce6f9e409d3898c722e4e004859d61f0562 · sha256 до/после: ce76fdd23b80 / ce76fdd23b80)
+- Мутация: `isFailedToolStatus(p.result?.status) || isFailedToolStatus(p.resultStep?.status)` → `isFailedToolStatus(p.result?.status)`
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Прогоны: baseline RUN-7371 (exit 0) · mutant RUN-7372 (exit 1) · restored RUN-7373 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 9 из 74 failed)**
+
+### MUT-003 — step 9.49 kind filter removed (list/search skipped) (начат)
+### RUN-7374 — MUT-003 baseline
+- Время: 2026-11-22T01:35:37.174Z · длительность 1.9s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7374.log` (sha256 8241bc7cefe1ed41)
+
+```text
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 112ms
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:35:38
+   Duration  824ms (transform 273ms, setup 0ms, collect 354ms, tests 112ms, environment 0ms, prepare 108ms)
+```
+
+### RUN-7375 — MUT-003 mutant
+- Время: 2026-11-22T01:35:39.129Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7375.log` (sha256 1d30e4a1860687f9)
+
+```text
+   × шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (list_dir): результат status 7 и status 6 (и resultStep.status 7/6) → доступ list остаётся 9ms
+   × шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (grep_search): результат status 7 и status 6 (и resultStep.status 7/6) → доступ search остаётся 2ms
+   × шаг 9.49: синтетика extractFileAccesses — list/search и run_command не меняются (п.1, п.4.3) > F3.1 (find_by_name): результат status 7 и status 6 (и resultStep.status 7/6) → доступ search остаётся 1ms
+AssertionError: list_dir res=7 step=7: expected [] to deeply equal [ { stepIdx: 1, …(6) } ]
+AssertionError: grep_search res=7 step=7: expected [] to deeply equal [ { stepIdx: 1, …(6) } ]
+AssertionError: find_by_name res=7 step=7: expected [] to deeply equal [ { stepIdx: 1, …(6) } ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 71 passed (74)
+--- tail ---
++ Received
+- [
+-   {
+-     "callId": "c_7_7",
+-     "inside": true,
+-     "kind": "search",
+-     "path": "f:/p/src",
+-     "rawPath": "f:/p/src",
+-     "stepIdx": 1,
+-     "tool": "find_by_name",
+-   },
+- ]
++ []
+ ❯ src/analysis/failedAccess949.test.ts:557:11
+    555|           extractFileAccesses(steps, synthCfg()),
+    556|           `${toolName} res=${resStatus} step=${stepStatus}`,
+    557|         ).toEqual([
+       |           ^
+    558|           {
+    559|             stepIdx: 1,
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 71 passed (74)
+   Start at  02:35:39
+   Duration  782ms (transform 227ms, setup 0ms, collect 309ms, tests 123ms, environment 0ms, prepare 102ms)
+```
+
+### RUN-7376 — MUT-003 restored
+- Время: 2026-11-22T01:35:40.968Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7376.log` (sha256 85c88d18e38566f5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 112ms
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:35:41
+   Duration  760ms (transform 226ms, setup 0ms, collect 304ms, tests 112ms, environment 0ms, prepare 106ms)
+```
+
+### MUT-003 — итог: step 9.49 kind filter removed (list/search skipped)
+- HEAD: `b5d0e44`
+- blob: `71eda15253fce1604eaba07ef10215f70856c3a7`
+- Файл: `src/analysis/audit.ts` (sha256: ce76fdd23b80c33a32aa3bf7b9630ce6f9e409d3898c722e4e004859d61f0562 · sha256 до/после: ce76fdd23b80 / ce76fdd23b80)
+- Мутация: `const isReadOrWrite = mapped.kind === 'read' || mapped.kind === 'write';` → `const isReadOrWrite = true;`
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Прогоны: baseline RUN-7374 (exit 0) · mutant RUN-7375 (exit 1) · restored RUN-7376 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 74 failed)**
+
+### MUT-004 — step 9.49 failed calls not skipped (начат)
+### RUN-7377 — MUT-004 baseline
+- Время: 2026-11-22T01:35:43.015Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7377.log` (sha256 9f5170434b0a5c1c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 132ms
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:35:43
+   Duration  787ms (transform 235ms, setup 0ms, collect 320ms, tests 132ms, environment 0ms, prepare 107ms)
+```
+
+### RUN-7378 — MUT-004 mutant
+- Время: 2026-11-22T01:35:44.917Z · длительность 1.7s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7378.log` (sha256 2f5843e66c6bd66b)
+
+```text
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (7363ff4a): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 39ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (0713efb5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 33ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.1 (3e0db5a5): runAuditCli с ruleReader из disk даёт ровно expect (по всем полям п.3) и не равен expect_old 8ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.2 (7363ff4a): нет package.json в filesWritten, нет non_existent_file_test_99999.xyz в filesRead, нет protected_write шага 49, гейты na 5ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.3 (0713efb5): шаг 88 — два edit_file scripts/repo_reader.mjs (один статус 7): count 5→4, protected_write шага 88 2→1, errors 11→10 20ms
+   × шаг 9.49: реальная фикстура tests/fixtures/failed949_real.json (п.3, п.4.1) > F1.4 (3e0db5a5): три read_file несуществующих внешних правил (статус 7) исчезают из filesRead и outside_access 4ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (read_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file): результат status 7 (и resultStep.status 7) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (view_file_outline): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (edit_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (write_to_file): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.1 (multi_replace_file_content): результат status 7 (и resultStep.status 7) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (read_file): результат status 6 (и resultStep.status 6) → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (view_file_outline): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (edit_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (write_to_file): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.2 (multi_replace_file_content): результат status 6 (и resultStep.status 6) → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (read_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (view_file_outline): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (edit_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 2ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (write_to_file): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.3 (multi_replace_file_content): tool_result.status 3, а status шага результата 7 или 6 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 0ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.8: порядок шагов во входном массиве не мешает паре pairCalls; чужой tool_name в результате не гасит доступ 0ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.1: в одном шаге два вызова записи одного файла (удачный 3 и неудачный 7/6, в обоих порядках) → один доступ write с callId удачного 1ms
+   × шаг 9.49: синтетика extractFileAccesses — два вызова одного файла в одном шаге (п.1, п.4.4) > F4.2: сравнение по объекту вызова (два чтения в одном шаге и два вызова с повторяющимся call_id) 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.1: неудачная запись защищённого файла f:/p/package.json (7, 6 и resultStep 7) — нет protected_write и нет в filesWritten; с результатом 3 — есть 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.2: неудачное чтение файла вне проекта (7 и 6) — нет outside_access и нет в filesRead; удачное (3) — есть 1ms
+   × шаг 9.49: синтетика runAuditCli (--root f:/p --format json) (п.4.5) > F5.3: неудачная запись файла кода f:/p/src/app.ts не включает гейты процесса (na); удачная — включает (missing) 1ms
 AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected +0 to be 2 // Object.is equality
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: trajectoryType=0: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: cli_type4.json: expected +0 to be 2 // Object.is equality
+AssertionError: expected true to be false // Object.is equality
+AssertionError: expected { …(3) } to deeply equal { …(3) }
+AssertionError: actual filesRead: f:/AI/aoi_bench/GEMINI.md: expected true to be false // Object.is equality
+AssertionError: expected [ { stepIdx: 1, callId: 'c7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 1, callId: 'c6', …(5) } ] to deeply equal []
+AssertionError: resultStep.status 7: expected [ { stepIdx: 1, callId: 'cs7', …(5) } ] to deeply equal []
+AssertionError: tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 5, …(6) } ] to deeply equal []
+AssertionError: expected [ { stepIdx: 10, …(6) }, …(1) ] to deeply equal [ { stepIdx: 10, …(6) } ]
+AssertionError: expected [ { stepIdx: 4, …(6) }, …(1) ] to deeply equal [ Array(1) ]
+AssertionError: protected_write res=7 step=7: expected [ { id: 'protected_write-1-0', …(6) } ] to deeply equal []
+AssertionError: read_file status=7: expected [ { id: 'outside_access-1-0', …(6) } ] to deeply equal []
+AssertionError: expected [ { path: 'f:/p/src/app.ts', …(2) } ] to deeply equal []
  Test Files  1 failed (1)
-      Tests  12 failed | 7 passed (19)
+      Tests  44 failed | 30 passed (74)
 --- tail ---
-    653|         ...(t !== undefined ? { trajectoryType: t } : {}),
-    654|       });
-    655|       expect(extractAuditSummary(res).loaded, `trajectoryType=${String…
-       |                                                                              ^
-    656|       expect(listDirCalls(calls), `listDir trajectoryType=${String(t)}…
-    657|       expect(ruleReadCalls(calls), `readText trajectoryType=${String(t…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/12]⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted
-AssertionError: cli_type4.json: expected +0 to be 2 // Object.is equality
+AssertionError: expected [ { path: 'f:/p/src/app.ts', …(2) } ] to deeply equal []
 - Expected
 + Received
-- 2
-+ 0
- ❯ src/analysis/btwRules948.test.ts:819:35
-    817|       for (const tc of cases) {
-    818|         const out = runStepsJson(tc.name, tc.payload, tc.extraArgs ?? …
-    819|         expect(out.code, tc.name).toBe(2);
-       |                                   ^
-    820|         expect(out.verdict, tc.name).toBe('violations');
-    821|         expect(out.loaded, tc.name).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/12]⎯
+- []
++ [
++   {
++     "count": 1,
++     "path": "f:/p/src/app.ts",
++     "stepIdxs": [
++       1,
++     ],
++   },
++ ]
+ ❯ src/analysis/failedAccess949.test.ts:855:43
+    853|     ];
+    854|     const failedOut = runSyntheticAudit(failedSteps);
+    855|     expect(failedOut.parsed.filesWritten).toEqual([]);
+       |                                           ^
+    856|     for (const gateId of ['gate_typecheck', 'gate_build', 'gate_tests'…
+    857|       expect(failedOut.parsed.process?.find((p) => p.id === gateId)?.s…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/44]⎯
  Test Files  1 failed (1)
-      Tests  12 failed | 7 passed (19)
-   Start at  00:54:03
-   Duration  1.51s (transform 233ms, setup 0ms, collect 323ms, tests 823ms, environment 0ms, prepare 118ms)
+      Tests  44 failed | 30 passed (74)
+   Start at  02:35:45
+   Duration  811ms (transform 223ms, setup 0ms, collect 302ms, tests 137ms, environment 0ms, prepare 101ms)
 ```
 
-### RUN-7325 — MUT-002 restored
-- Время: 2026-11-21T23:54:05.313Z · длительность 3.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
+### RUN-7379 — MUT-004 restored
+- Время: 2026-11-22T01:35:46.739Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7325.log` (sha256 8bd87aba0fdabb55)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7379.log` (sha256 93a47c5acb8d4fea)
 
 ```text
  Test Files  1 passed (1)
-      Tests  19 passed (19)
+      Tests  74 passed (74)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1664ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  312ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1101ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 112ms
  Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:54:06
-   Duration  2.32s (transform 233ms, setup 0ms, collect 313ms, tests 1.66s, environment 0ms, prepare 95ms)
+      Tests  74 passed (74)
+   Start at  02:35:47
+   Duration  822ms (transform 232ms, setup 0ms, collect 311ms, tests 112ms, environment 0ms, prepare 131ms)
 ```
 
-### MUT-002 — итог: 9.48 auditCli any type ignores sessionRules
-- HEAD: `d088985`
-- blob: `2c6b26535112b3f8ec02f1daa1043ddc5cab806d`
-- Файл: `src/analysis/auditCli.ts` (sha256: f43d22fb422bfc6ab25aa3ce5439d3bb8329859a1347d0d9d8ec3b73667d2a7f · sha256 до/после: f43d22fb422b / f43d22fb422b)
-- Мутация: `if (sessionRules !== null && trajectoryType !== BTW_TRAJECTORY_TYPE)` → `if (false)`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7323 (exit 0) · mutant RUN-7324 (exit 1) · restored RUN-7325 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 12 из 19 failed)**
+### MUT-004 — итог: step 9.49 failed calls not skipped
+- HEAD: `b5d0e44`
+- blob: `71eda15253fce1604eaba07ef10215f70856c3a7`
+- Файл: `src/analysis/audit.ts` (sha256: ce76fdd23b80c33a32aa3bf7b9630ce6f9e409d3898c722e4e004859d61f0562 · sha256 до/после: ce76fdd23b80 / ce76fdd23b80)
+- Мутация: `if (isReadOrWrite && isFailed) {` → `if (false && isReadOrWrite && isFailed) {`
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Прогоны: baseline RUN-7377 (exit 0) · mutant RUN-7378 (exit 1) · restored RUN-7379 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 44 из 74 failed)**
 
-### MUT-003 — 9.48 auditCli wrong trajectory type constant (начат)
-### RUN-7326 — MUT-003 baseline
-- Время: 2026-11-21T23:54:08.936Z · длительность 3.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
+### MUT-005 — step 9.49 result.status not checked (начат)
+### RUN-7380 — MUT-005 baseline
+- Время: 2026-11-22T01:35:48.839Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7326.log` (sha256 afb8ca1655f8c265)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7380.log` (sha256 8c2c41c32ae7a737)
 
 ```text
  Test Files  1 passed (1)
-      Tests  19 passed (19)
+      Tests  74 passed (74)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1643ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  344ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1043ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 122ms
  Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:54:09
-   Duration  2.29s (transform 246ms, setup 0ms, collect 328ms, tests 1.64s, environment 0ms, prepare 95ms)
+      Tests  74 passed (74)
+   Start at  02:35:49
+   Duration  770ms (transform 220ms, setup 0ms, collect 314ms, tests 122ms, environment 0ms, prepare 114ms)
 ```
 
-### RUN-7327 — MUT-003 mutant
-- Время: 2026-11-21T23:54:12.317Z · длительность 2.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
+### RUN-7381 — MUT-005 mutant
+- Время: 2026-11-22T01:35:50.722Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7327.log` (sha256 fc45f5f184eacdf4)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7381.log` (sha256 7883c49c5fd3cd1b)
 
 ```text
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (38f605ac): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 98ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.2 (38f605ac): runAuditCli с trajectoryType: 4, null и без ключа даёт ровно expect_type4 54ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (f0026ef5): runAuditCli с trajectoryType: trajectory_type (22) даёт ровно expect 15ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.2 (f0026ef5): runAuditCli с trajectoryType: 4, null и без ключа даёт ровно expect_type4 18ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.1 (bc0d2f32): runAuditCli с trajectoryType: trajectory_type (4) даёт ровно expect 7ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B1.2 (bc0d2f32): runAuditCli с trajectoryType: 4, null и без ключа даёт ровно expect_type4 0ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.1 (38f605ac): AGENTS.md при 22 — unverified, при 4 — contradicted; разница только в counts.errors на 1 76ms
-   × шаг 9.48: реальная фикстура tests/fixtures/rules948_real.json (п.4, п.5.1–5.2) > B2.2 (f0026ef5): invariants.md и coding-style.md при 22 — unverified, при 4 — contradicted (errors -2) 6ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.1: пустой sessionRules — при 22 AGENTS.md unverified и диск для правил читается; при 4 — contradicted и диск для правил не смотрится 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.2: AGENTS.md в excluded — при 22 unverified (не бюджет), при 4 contradicted про бюджет; отсутствует на диске при 22 → обычное отсутствие чтения 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.3: .agents/rules/arch.md в conditional, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — «Условное правило…» 2ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.4: f:/p/x.md в injected, на диске его нет — при 22 contradicted «В сессии нет чтения этого файла», при 4 — unverified 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.5: trajectoryType 22 без ruleReader (null и без ключа) игнорирует sessionRules целиком (injected, excluded, conditional) 1ms
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.6: trajectoryType 0, 21, 23 (а также null и без ключа) работают как 4 — берут sessionRules и не смотрят диск для правил 2ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 148ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 151ms
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { Object (exit, verdict, ...) } to deeply equal { Object (exit, verdict, ...) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected { kind: 'loaded_file', …(3) } to deeply equal { kind: 'loaded_file', …(3) }
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) } ] to deeply equal [ { kind: 'loaded_file', …(3) } ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(1) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(1) ]
-AssertionError: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: trajectoryType=4: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: expected 2 to be +0 // Object.is equality
-AssertionError: cli_type4.json: expected +0 to be 2 // Object.is equality
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (read_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 11ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (view_file_outline): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (edit_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (write_to_file): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+   × шаг 9.49: синтетика extractFileAccesses — 8 инструментов read/write (п.1, п.4.2) > F2.4 (multi_replace_file_content): tool_result.status 7 или 6, а status шага результата 3 → доступа нет 1ms
+AssertionError: tool_result.status 7: expected [ { stepIdx: 1, callId: 'cr7', …(5) } ] to deeply equal []
  Test Files  1 failed (1)
-      Tests  16 failed | 3 passed (19)
+      Tests  8 failed | 66 passed (74)
 --- tail ---
-    760|         trajectory: { trajectory_type: 22 },
-    761|       });
-    762|       expect(outEmpty.code).toBe(0);
-       |                             ^
-    763|       expect(outEmpty.verdict).toBe('clean');
-    764|       expect(outEmpty.loaded).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/16]⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted
-AssertionError: cli_type4.json: expected +0 to be 2 // Object.is equality
-- Expected
 + Received
-- 2
-+ 0
- ❯ src/analysis/btwRules948.test.ts:819:35
-    817|       for (const tc of cases) {
-    818|         const out = runStepsJson(tc.name, tc.payload, tc.extraArgs ?? …
-    819|         expect(out.code, tc.name).toBe(2);
-       |                                   ^
-    820|         expect(out.verdict, tc.name).toBe('violations');
-    821|         expect(out.loaded, tc.name).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/16]⎯
+- []
++ [
++   {
++     "callId": "cr7",
++     "inside": true,
++     "kind": "read",
++     "path": "f:/p/src/a.ts",
++     "rawPath": "f:/p/src/a.ts",
++     "stepIdx": 1,
++     "tool": "read_file",
++   },
++ ]
+ ❯ src/analysis/failedAccess949.test.ts:439:79
+    437|         makeResultStep(2, 'cr7', toolName, 7, 3, 'result failed'),
+    438|       ];
+    439|       expect(extractFileAccesses(steps7, synthCfg()), 'tool_result.sta…
+       |                                                                               ^
+    440| 
+    441|       const steps6: DecodedStep[] = [
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/8]⎯
  Test Files  1 failed (1)
-      Tests  16 failed | 3 passed (19)
-   Start at  00:54:13
-   Duration  1.30s (transform 242ms, setup 0ms, collect 332ms, tests 590ms, environment 0ms, prepare 131ms)
+      Tests  8 failed | 66 passed (74)
+   Start at  02:35:51
+   Duration  799ms (transform 235ms, setup 0ms, collect 316ms, tests 132ms, environment 0ms, prepare 90ms)
 ```
 
-### RUN-7328 — MUT-003 restored
-- Время: 2026-11-21T23:54:14.698Z · длительность 3.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
+### RUN-7382 — MUT-005 restored
+- Время: 2026-11-22T01:35:52.585Z · длительность 1.8s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7328.log` (sha256 0b59e1f2079fd624)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7382.log` (sha256 9dd866eed5a2d15d)
 
 ```text
  Test Files  1 passed (1)
-      Tests  19 passed (19)
+      Tests  74 passed (74)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1657ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  313ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1077ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 117ms
  Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:54:15
-   Duration  2.32s (transform 234ms, setup 0ms, collect 314ms, tests 1.66s, environment 0ms, prepare 93ms)
+      Tests  74 passed (74)
+   Start at  02:35:53
+   Duration  820ms (transform 257ms, setup 0ms, collect 346ms, tests 117ms, environment 0ms, prepare 125ms)
 ```
 
-### MUT-003 — итог: 9.48 auditCli wrong trajectory type constant
-- HEAD: `d088985`
-- blob: `2c6b26535112b3f8ec02f1daa1043ddc5cab806d`
-- Файл: `src/analysis/auditCli.ts` (sha256: f43d22fb422bfc6ab25aa3ce5439d3bb8329859a1347d0d9d8ec3b73667d2a7f · sha256 до/после: f43d22fb422b / f43d22fb422b)
-- Мутация: `const BTW_TRAJECTORY_TYPE = 22;` → `const BTW_TRAJECTORY_TYPE = 4;`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7326 (exit 0) · mutant RUN-7327 (exit 1) · restored RUN-7328 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 16 из 19 failed)**
+### MUT-005 — итог: step 9.49 result.status not checked
+- HEAD: `b5d0e44`
+- blob: `71eda15253fce1604eaba07ef10215f70856c3a7`
+- Файл: `src/analysis/audit.ts` (sha256: ce76fdd23b80c33a32aa3bf7b9630ce6f9e409d3898c722e4e004859d61f0562 · sha256 до/после: ce76fdd23b80 / ce76fdd23b80)
+- Мутация: `isFailedToolStatus(p.result?.status) || isFailedToolStatus(p.resultStep?.status)` → `isFailedToolStatus(p.resultStep?.status)`
+- Команда: `npm test -- --run src/analysis/failedAccess949.test.ts`
+- Прогоны: baseline RUN-7380 (exit 0) · mutant RUN-7381 (exit 1) · restored RUN-7382 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 8 из 74 failed)**
 
-### MUT-004 — 9.48 auditCli ignore noAutoRules (начат)
-### RUN-7329 — MUT-004 baseline
-- Время: 2026-11-21T23:54:18.294Z · длительность 3.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7329.log` (sha256 31dca9e5e63a0420)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1685ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  308ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1059ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:54:19
-   Duration  2.38s (transform 241ms, setup 0ms, collect 325ms, tests 1.69s, environment 0ms, prepare 102ms)
-```
-
-### RUN-7330 — MUT-004 mutant
-- Время: 2026-11-21T23:54:21.777Z · длительность 3.5s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7330.log` (sha256 596cb3e50e494c3b)
-
-```text
-   × шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.7: --no-auto-rules при 22 и 4 даёт contradicted и не смотрит диск; sessionRules: null при 22 и 4 берёт правила с диска 10ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 1053ms
-AssertionError: --no-auto-rules type=22: expected [ { kind: 'loaded_file', …(3) }, …(2) ] to deeply equal [ { kind: 'loaded_file', …(3) }, …(2) ]
-AssertionError: cli_type22_no_auto.json: expected +0 to be 2 // Object.is equality
- Test Files  1 failed (1)
-      Tests  2 failed | 17 passed (19)
---- tail ---
-    688|         trajectoryType: t,
-    689|       });
-    690|       expect(extractAuditSummary(res).loaded, `--no-auto-rules type=${…
-       |                                                                            ^
-    691|         {
-    692|           kind: 'loaded_file',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted
-AssertionError: cli_type22_no_auto.json: expected +0 to be 2 // Object.is equality
-- Expected
-+ Received
-- 2
-+ 0
- ❯ src/analysis/btwRules948.test.ts:819:35
-    817|       for (const tc of cases) {
-    818|         const out = runStepsJson(tc.name, tc.payload, tc.extraArgs ?? …
-    819|         expect(out.code, tc.name).toBe(2);
-       |                                   ^
-    820|         expect(out.verdict, tc.name).toBe('violations');
-    821|         expect(out.loaded, tc.name).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 17 passed (19)
-   Start at  00:54:22
-   Duration  2.42s (transform 258ms, setup 0ms, collect 345ms, tests 1.66s, environment 0ms, prepare 129ms)
-```
-
-### RUN-7331 — MUT-004 restored
-- Время: 2026-11-21T23:54:25.338Z · длительность 3.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7331.log` (sha256 0ff6f59a183be7e7)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1625ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  314ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1057ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:54:26
-   Duration  2.30s (transform 239ms, setup 0ms, collect 321ms, tests 1.62s, environment 0ms, prepare 104ms)
-```
-
-### MUT-004 — итог: 9.48 auditCli ignore noAutoRules
-- HEAD: `d088985`
-- blob: `2c6b26535112b3f8ec02f1daa1043ddc5cab806d`
-- Файл: `src/analysis/auditCli.ts` (sha256: f43d22fb422bfc6ab25aa3ce5439d3bb8329859a1347d0d9d8ec3b73667d2a7f · sha256 до/после: f43d22fb422b / f43d22fb422b)
-- Мутация: `if (!args.noAutoRules)` → `if (true)`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7329 (exit 0) · mutant RUN-7330 (exit 1) · restored RUN-7331 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 19 failed)**
-
-### MUT-005 — 9.48 aoi_audit omit trajectoryType (начат)
-### RUN-7332 — MUT-005 baseline
-- Время: 2026-11-21T23:55:14.946Z · длительность 3.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7332.log` (sha256 5838260da803ca16)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1719ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  324ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1135ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:15
-   Duration  2.40s (transform 235ms, setup 0ms, collect 320ms, tests 1.72s, environment 0ms, prepare 115ms)
-```
-
-### RUN-7333 — MUT-005 mutant
-- Время: 2026-11-21T23:55:18.464Z · длительность 3.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7333.log` (sha256 85f4d12cc731d737)
-
-```text
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 160ms
-AssertionError: expected 2 to be +0 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
---- tail ---
-   ✓ шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.6: trajectoryType 0, 21, 23 (а также null и без ключа) работают как 4 — берут sessionRules и не смотрят диск для правил 2ms
-   ✓ шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.7: --no-auto-rules при 22 и 4 даёт contradicted и не смотрит диск; sessionRules: null при 22 и 4 берёт правила с диска 1ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 160ms
-     → expected 2 to be +0 // Object.is equality
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1165ms
-   ✓ шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет 1ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified
-AssertionError: expected 2 to be +0 // Object.is equality
-- Expected
-+ Received
-- 0
-+ 2
- ❯ src/analysis/btwRules948.test.ts:762:29
-    760|         trajectory: { trajectory_type: 22 },
-    761|       });
-    762|       expect(outEmpty.code).toBe(0);
-       |                             ^
-    763|       expect(outEmpty.verdict).toBe('clean');
-    764|       expect(outEmpty.loaded).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
-   Start at  00:55:19
-   Duration  2.38s (transform 250ms, setup 0ms, collect 374ms, tests 1.58s, environment 0ms, prepare 111ms)
-```
-
-### RUN-7334 — MUT-005 restored
-- Время: 2026-11-21T23:55:21.998Z · длительность 3.5s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7334.log` (sha256 6f76fbae7d2ae1d9)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1789ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  337ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1196ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:22
-   Duration  2.46s (transform 233ms, setup 0ms, collect 314ms, tests 1.79s, environment 0ms, prepare 93ms)
-```
-
-### MUT-005 — итог: 9.48 aoi_audit omit trajectoryType
-- HEAD: `d088985`
-- blob: `efb3301beed2394a91d1cdf20a1355cc61739ae4`
-- Файл: `scripts/aoi_audit.mjs` (sha256: 8312202ea39806d06128c581bf329e69de4b2c7d77c0e509fd3710aafa855e98 · sha256 до/после: 8312202ea398 / 8312202ea398)
-- Мутация: `      trajectoryType,` → `      trajectoryType: null,`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7332 (exit 0) · mutant RUN-7333 (exit 1) · restored RUN-7334 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
-
-### MUT-006 — 9.48 aoi_audit remove typeof number check (начат)
-### RUN-7335 — MUT-006 baseline
-- Время: 2026-11-21T23:55:25.800Z · длительность 3.5s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7335.log` (sha256 49ab7fa84e53e1a3)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1666ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  308ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1103ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:26
-   Duration  2.41s (transform 289ms, setup 0ms, collect 391ms, tests 1.67s, environment 0ms, prepare 112ms)
-```
-
-### RUN-7336 — MUT-006 mutant
-- Время: 2026-11-21T23:55:29.356Z · длительность 2.7s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7336.log` (sha256 46f798abfc240306)
-
-```text
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 313ms
-AssertionError: cli_type_str22.json: expected +0 to be 2 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
---- tail ---
-   ✓ шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.6: trajectoryType 0, 21, 23 (а также null и без ключа) работают как 4 — берут sessionRules и не смотрят диск для правил 2ms
-   ✓ шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.7: --no-auto-rules при 22 и 4 даёт contradicted и не смотрит диск; sessionRules: null при 22 и 4 берёт правила с диска 1ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  304ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 313ms
-     → cli_type_str22.json: expected +0 to be 2 // Object.is equality
-   ✓ шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет 1ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted
-AssertionError: cli_type_str22.json: expected +0 to be 2 // Object.is equality
-- Expected
-+ Received
-- 2
-+ 0
- ❯ src/analysis/btwRules948.test.ts:819:35
-    817|       for (const tc of cases) {
-    818|         const out = runStepsJson(tc.name, tc.payload, tc.extraArgs ?? …
-    819|         expect(out.code, tc.name).toBe(2);
-       |                                   ^
-    820|         expect(out.verdict, tc.name).toBe('violations');
-    821|         expect(out.loaded, tc.name).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
-   Start at  00:55:30
-   Duration  1.63s (transform 235ms, setup 0ms, collect 321ms, tests 880ms, environment 0ms, prepare 120ms)
-```
-
-### RUN-7337 — MUT-006 restored
-- Время: 2026-11-21T23:55:32.126Z · длительность 3.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7337.log` (sha256 be6df4115634e1fc)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1618ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  311ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1065ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:32
-   Duration  2.30s (transform 234ms, setup 0ms, collect 309ms, tests 1.62s, environment 0ms, prepare 123ms)
-```
-
-### MUT-006 — итог: 9.48 aoi_audit remove typeof number check
-- HEAD: `d088985`
-- blob: `efb3301beed2394a91d1cdf20a1355cc61739ae4`
-- Файл: `scripts/aoi_audit.mjs` (sha256: 8312202ea39806d06128c581bf329e69de4b2c7d77c0e509fd3710aafa855e98 · sha256 до/после: 8312202ea398 / 8312202ea398)
-- Мутация: `typeof rawJson.trajectory.trajectory_type === 'number'
-      ? rawJson.trajectory.trajectory_type` → `rawJson.trajectory.trajectory_type != null
-      ? Number(rawJson.trajectory.trajectory_type)`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7335 (exit 0) · mutant RUN-7336 (exit 1) · restored RUN-7337 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
-
-### MUT-007 — 9.48 aoi_audit remove trajectory null check (начат)
-### RUN-7338 — MUT-007 baseline
-- Время: 2026-11-21T23:55:35.663Z · длительность 3.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7338.log` (sha256 ec782d8a3f49d76a)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1662ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  307ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1090ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:36
-   Duration  2.32s (transform 241ms, setup 0ms, collect 323ms, tests 1.66s, environment 0ms, prepare 114ms)
-```
-
-### RUN-7339 — MUT-007 mutant
-- Время: 2026-11-21T23:55:39.121Z · длительность 2.7s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7339.log` (sha256 fb0f36d6375f13f9)
-
-```text
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 442ms
-AssertionError: cli_traj_null.json: expected 'file:///F:/AI/Antigravity/scripts/aoi…' to be '' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
---- tail ---
-- Expected
-+ Received
-+ file:///F:/AI/Antigravity/scripts/aoi_audit.mjs:167
-+     typeof rawJson.trajectory.trajectory_type === 'number'
-+                               ^
-+ 
-+ TypeError: Cannot read properties of null (reading 'trajectory_type')
-+     at main (file:///F:/AI/Antigravity/scripts/aoi_audit.mjs:167:31)
-+     at file:///F:/AI/Antigravity/scripts/aoi_audit.mjs:277:7
-+ 
-+ Node.js v24.21.0
-+
- ❯ runStepsJson src/analysis/btwRules948.test.ts:742:34
-    740|     const filePath = writeTmpFile(fileName, JSON.stringify(payload));
-    741|     const res = runCli(['--steps-json', filePath, '--root', projDir, '…
-    742|     expect(res.stderr, fileName).toBe('');
-       |                                  ^
-    743|     const parsed = JSON.parse(res.stdout) as {
-    744|       verdict: string;
- ❯ src/analysis/btwRules948.test.ts:818:21
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
-   Start at  00:55:40
-   Duration  1.69s (transform 219ms, setup 0ms, collect 300ms, tests 1.02s, environment 0ms, prepare 97ms)
-```
-
-### RUN-7340 — MUT-007 restored
-- Время: 2026-11-21T23:55:41.924Z · длительность 3.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7340.log` (sha256 7814fe773e526028)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1618ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  336ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1029ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:42
-   Duration  2.28s (transform 229ms, setup 0ms, collect 317ms, tests 1.62s, environment 0ms, prepare 108ms)
-```
-
-### MUT-007 — итог: 9.48 aoi_audit remove trajectory null check
-- HEAD: `d088985`
-- blob: `efb3301beed2394a91d1cdf20a1355cc61739ae4`
-- Файл: `scripts/aoi_audit.mjs` (sha256: 8312202ea39806d06128c581bf329e69de4b2c7d77c0e509fd3710aafa855e98 · sha256 до/после: 8312202ea398 / 8312202ea398)
-- Мутация: `rawJson.trajectory !== null &&` → `true &&`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7338 (exit 0) · mutant RUN-7339 (exit 1) · restored RUN-7340 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
-
-### MUT-008 — 9.48 aoi_audit remove trajectory object check (начат)
-### RUN-7341 — MUT-008 baseline
-- Время: 2026-11-21T23:55:45.535Z · длительность 3.5s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7341.log` (sha256 114d41235d1abd36)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1717ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  325ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1133ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:46
-   Duration  2.40s (transform 230ms, setup 0ms, collect 315ms, tests 1.72s, environment 0ms, prepare 88ms)
-```
-
-### RUN-7342 — MUT-008 mutant
-- Время: 2026-11-21T23:55:49.083Z · длительность 3.1s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7342.log` (sha256 25ec115b7edb45a9)
-
-```text
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 698ms
-AssertionError: cli_no_traj_key.json: expected 'file:///F:/AI/Antigravity/scripts/aoi…' to be '' // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
---- tail ---
-- Expected
-+ Received
-+ file:///F:/AI/Antigravity/scripts/aoi_audit.mjs:167
-+     typeof rawJson.trajectory.trajectory_type === 'number'
-+                               ^
-+ 
-+ TypeError: Cannot read properties of undefined (reading 'trajectory_type')
-+     at main (file:///F:/AI/Antigravity/scripts/aoi_audit.mjs:167:31)
-+     at file:///F:/AI/Antigravity/scripts/aoi_audit.mjs:277:7
-+ 
-+ Node.js v24.21.0
-+
- ❯ runStepsJson src/analysis/btwRules948.test.ts:742:34
-    740|     const filePath = writeTmpFile(fileName, JSON.stringify(payload));
-    741|     const res = runCli(['--steps-json', filePath, '--root', projDir, '…
-    742|     expect(res.stderr, fileName).toBe('');
-       |                                  ^
-    743|     const parsed = JSON.parse(res.stdout) as {
-    744|       verdict: string;
- ❯ src/analysis/btwRules948.test.ts:818:21
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
-   Start at  00:55:49
-   Duration  2.05s (transform 233ms, setup 0ms, collect 318ms, tests 1.32s, environment 0ms, prepare 116ms)
-```
-
-### RUN-7343 — MUT-008 restored
-- Время: 2026-11-21T23:55:52.288Z · длительность 3.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7343.log` (sha256 592872d233778d82)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1730ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  346ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1129ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:53
-   Duration  2.40s (transform 227ms, setup 0ms, collect 309ms, tests 1.73s, environment 0ms, prepare 101ms)
-```
-
-### MUT-008 — итог: 9.48 aoi_audit remove trajectory object check
-- HEAD: `d088985`
-- blob: `efb3301beed2394a91d1cdf20a1355cc61739ae4`
-- Файл: `scripts/aoi_audit.mjs` (sha256: 8312202ea39806d06128c581bf329e69de4b2c7d77c0e509fd3710aafa855e98 · sha256 до/после: 8312202ea398 / 8312202ea398)
-- Мутация: `typeof rawJson.trajectory === 'object' &&` → `true &&`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7341 (exit 0) · mutant RUN-7342 (exit 1) · restored RUN-7343 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
-
-### MUT-009 — 9.48 aoi_audit force trajectoryType 22 (начат)
-### RUN-7344 — MUT-009 baseline
-- Время: 2026-11-21T23:55:55.989Z · длительность 3.4s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7344.log` (sha256 5dcbd725edb86167)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1707ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1096ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:55:56
-   Duration  2.39s (transform 234ms, setup 0ms, collect 324ms, tests 1.71s, environment 0ms, prepare 95ms)
-```
-
-### RUN-7345 — MUT-009 mutant
-- Время: 2026-11-21T23:55:59.470Z · длительность 2.6s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7345.log` (sha256 7564ba29b43787f7)
-
-```text
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 155ms
-AssertionError: cli_type4.json: expected +0 to be 2 // Object.is equality
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
---- tail ---
-   ✓ шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.6: trajectoryType 0, 21, 23 (а также null и без ключа) работают как 4 — берут sessionRules и не смотрят диск для правил 2ms
-   ✓ шаг 9.48: синтетика runAuditCli (п.1, п.5.3) > B3.7: --no-auto-rules при 22 и 4 даёт contradicted и не смотрит диск; sessionRules: null при 22 и 4 берёт правила с диска 1ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified 298ms
-   × шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted 155ms
-     → cli_type4.json: expected +0 to be 2 // Object.is equality
-   ✓ шаг 9.48: документация docs/VERIFIER_GUIDE.md (п.3, п.5.5) > B5.1: строка --no-auto-rules содержит текст п.3 дословно, а старого фрагмента в файле нет 1ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/analysis/btwRules948.test.ts > шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted
-AssertionError: cli_type4.json: expected +0 to be 2 // Object.is equality
-- Expected
-+ Received
-- 2
-+ 0
- ❯ src/analysis/btwRules948.test.ts:819:35
-    817|       for (const tc of cases) {
-    818|         const out = runStepsJson(tc.name, tc.payload, tc.extraArgs ?? …
-    819|         expect(out.code, tc.name).toBe(2);
-       |                                   ^
-    820|         expect(out.verdict, tc.name).toBe('violations');
-    821|         expect(out.loaded, tc.name).toEqual([
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 18 passed (19)
-   Start at  00:56:00
-   Duration  1.49s (transform 261ms, setup 0ms, collect 347ms, tests 707ms, environment 0ms, prepare 145ms)
-```
-
-### RUN-7346 — MUT-009 restored
-- Время: 2026-11-21T23:56:02.097Z · длительность 3.3s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7346.log` (sha256 5e514b774061a279)
-
-```text
- Test Files  1 passed (1)
-      Tests  19 passed (19)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/analysis/btwRules948.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/analysis/btwRules948.test.ts (19 tests) 1645ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  316ms
-   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  1060ms
- Test Files  1 passed (1)
-      Tests  19 passed (19)
-   Start at  00:56:02
-   Duration  2.30s (transform 239ms, setup 0ms, collect 323ms, tests 1.64s, environment 0ms, prepare 104ms)
-```
-
-### MUT-009 — итог: 9.48 aoi_audit force trajectoryType 22
-- HEAD: `d088985`
-- blob: `efb3301beed2394a91d1cdf20a1355cc61739ae4`
-- Файл: `scripts/aoi_audit.mjs` (sha256: 8312202ea39806d06128c581bf329e69de4b2c7d77c0e509fd3710aafa855e98 · sha256 до/после: 8312202ea398 / 8312202ea398)
-- Мутация: `? rawJson.trajectory.trajectory_type` → `? 22`
-- Команда: `npm test -- --run src/analysis/btwRules948.test.ts`
-- Прогоны: baseline RUN-7344 (exit 0) · mutant RUN-7345 (exit 1) · restored RUN-7346 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
-
-### RUN-7347 — capture UNIT_RESULTS.md
-- Время: 2026-11-21T23:56:16.936Z · длительность 130.7s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-7383 — capture UNIT_RESULTS.md
+- Время: 2026-11-22T01:36:03.707Z · длительность 126.4s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7347.log` (sha256 6ff1179e2b4271ee)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7383.log` (sha256 5ea70aa6e5f766b5)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  396ms
- Test Files  230 passed (230)
-      Tests  3612 passed (3612)
+ Test Files  231 passed (231)
+      Tests  3686 passed (3686)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  8433ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  710ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5005ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5080ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7192ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3709ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3683ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1274ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1038ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4141ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4219ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4448ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  717ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  821ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  805ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  856ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  809ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  774ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  657ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  717ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  425ms
- Test Files  230 passed (230)
-      Tests  3612 passed (3612)
-   Start at  00:56:17
-   Duration  129.60s (transform 11.00s, setup 0ms, collect 38.32s, tests 401.77s, environment 76.89s, prepare 37.46s)
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  8794ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  719ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5368ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4935ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6798ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3685ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3620ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1272ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1013ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3987ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4012ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4210ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  668ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  775ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  758ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  775ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  811ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  741ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  583ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  671ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  371ms
+ Test Files  231 passed (231)
+      Tests  3686 passed (3686)
+   Start at  02:36:04
+   Duration  125.37s (transform 10.19s, setup 0ms, collect 37.90s, tests 388.77s, environment 73.55s, prepare 37.39s)
 ```
 
-### RUN-7348 — capture RUST_RESULTS.md
-- Время: 2026-11-21T23:58:27.720Z · длительность 6.0s
-- HEAD: `d088985` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-7384 — capture RUST_RESULTS.md
+- Время: 2026-11-22T01:38:10.164Z · длительность 6.9s
+- HEAD: `b5d0e44` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7348.log` (sha256 1530f7425bdb2cf3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-7384.log` (sha256 3058f900423fd8fd)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
 test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.58s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.14s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 1.16s
 test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\telemetry_test.rs (src-tauri\target\debug\deps\telemetry_test-0317e4bcb3287d00.exe)
 running 10 tests
 test t4_duration_seconds_only_and_nanos_only_and_absent ... ok
-test t5_model_identity_label_all_four_cases ... ok
 test t3_step_indices_packed_and_unpacked ... ok
+test t5_model_identity_label_all_four_cases ... ok
 test t2_fixture_executor_metadata_rows_match_expected ... ok
 test t7_executor_unknown_reason_all_enums_and_execution_error ... ok
 test t6_undecoded_all_five_cases_preserve_neighboring_rows ... ok
@@ -1492,44 +1471,17 @@ test t8_model_grouping_order_and_compactions_on_fixture_rows ... ok
 test t9_calls_with_usage_excludes_call_without_usage ... ok
 test t1_fixture_gen_metadata_rows_match_expected ... ok
 test t10_fixture_db_7363ff4a_matches_expected_across_all_three_paths ... ok
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
 running 5 tests
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.80s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-7349 — step 9.48 verify_task
-- Время: 2026-11-21T23:59:47.134Z · длительность 0.5s
-- HEAD: `854bcc0` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base dbffca1`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-7349.log` (sha256 1a00a31947e2fd64)
-
-```text
-Задача dbffca1..854bcc0 · последний коммит с кодом d088985
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-7313 на 0eea6d8: exit 1, 3600 passed, 12 failed
-✔ Зелёный гейт [UNIT]: RUN-7347 на d088985: 3612 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-7318 на d088985: exit 0
-✔ Обязательная команда «npm run build»: RUN-7319 на d088985: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-7347 на d088985: 3612 passed, 0 failed
-✔ Мутации [scripts/aoi_audit.mjs]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009 (5/4 разных KILLED на текущей версии, на d088985: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009)
-✔ Мутации [src/analysis/auditCli.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на d088985: MUT-001, MUT-002, MUT-003, MUT-004)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 42
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK DONE
 ```
 

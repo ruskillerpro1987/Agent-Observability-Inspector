@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/failedAccess949.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 122ms
+
+ Test Files  1 passed (1)
+      Tests  74 passed (74)
+   Start at  02:35:49
+   Duration  770ms (transform 220ms, setup 0ms, collect 314ms, tests 122ms, environment 0ms, prepare 114ms)
+
