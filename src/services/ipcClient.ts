@@ -102,12 +102,20 @@ export async function openSessionDb(path: string): Promise<SessionDetails> {
   }
 }
 
-/** CONTRACT-STUB 10.1-B: базы сабов для экрана «Проверка оркестратора» (команда load_subagent_sessions); тело пишет builder. */
+/** Базы сабов для экрана «Проверка оркестратора» (команда load_subagent_sessions). */
 export async function loadSubagentSessions(
-  _ids: string[],
-  _source: { roots?: string[]; nearDb?: string | null } = {},
+  ids: string[],
+  source: { roots?: string[]; nearDb?: string | null } = {},
 ): Promise<SubagentLoad[]> {
-  throw new Error('CONTRACT-STUB 10.1-B: loadSubagentSessions не реализована');
+  try {
+    return await invoke<SubagentLoad[]>('load_subagent_sessions', {
+      ids,
+      roots: source.roots ?? null,
+      nearDb: source.nearDb ?? null,
+    });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
+  }
 }
 
 export async function pickSessionDbPath(): Promise<string | null> {

@@ -13,6 +13,7 @@ pub fn run() {
             interfaces::session_ipc::list_antigravity_sessions,
             interfaces::session_ipc::load_session_details,
             interfaces::session_ipc::open_session_db,
+            interfaces::session_ipc::load_subagent_sessions,
             interfaces::timetravel_ipc::get_timetravel_snapshot
         ])
         .setup(|_app| Ok(()))

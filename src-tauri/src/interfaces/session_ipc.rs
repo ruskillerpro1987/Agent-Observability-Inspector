@@ -350,8 +350,6 @@ pub fn open_session_db_from_path(path: &str) -> Result<SessionDetailsDto, IpcErr
     })
 }
 
-// CONTRACT-STUB 10.1-B: типы и сигнатура объявлены orchestrator; тело и команду Tauri пишет builder (ТЗ п.1).
-
 /// Сессия саба для экрана «Проверка оркестратора»: шаги и связи с его сабами
 /// (`child` у связей не заполняется — базы сабов следующего уровня не открываются).
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq)]
@@ -377,13 +375,145 @@ pub enum SubagentSource {
     NearDb(PathBuf),
 }
 
+fn is_valid_subagent_id(id: &str) -> bool {
+    (1..=100).contains(&id.len())
+        && id
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || b == b'-' || b == b'_')
+}
+
+fn subagent_not_found(id: &str) -> SubagentLoadDto {
+    SubagentLoadDto {
+        id: id.to_string(),
+        status: "not_found".to_string(),
+        session: None,
+        error: None,
+    }
+}
+
+fn subagent_error(id: &str, code: &str, message: impl Into<String>) -> SubagentLoadDto {
+    SubagentLoadDto {
+        id: id.to_string(),
+        status: "error".to_string(),
+        session: None,
+        error: Some(ChildError {
+            code: code.to_string(),
+            message: message.into(),
+        }),
+    }
+}
+
+fn load_single_subagent_db(id: &str, db_path: &Path) -> SubagentLoadDto {
+    let raw = match read_session_db(db_path) {
+        Ok(raw) => raw,
+        Err(e) => return subagent_error(id, "db", e.to_string()),
+    };
+
+    if raw.trajectory_meta.cascade_id != id {
+        return subagent_error(
+            id,
+            "identity_mismatch",
+            format!(
+                "database of session {id} reports cascade_id {}",
+                raw.trajectory_meta.cascade_id
+            ),
+        );
+    }
+
+    let identity = match read_session_identity(db_path) {
+        Ok(identity) => identity,
+        Err(e) => return subagent_error(id, "identity", e.to_string()),
+    };
+
+    let steps = match decode_steps(&raw.steps) {
+        Ok(steps) => steps,
+        Err(e) => return subagent_error(id, "step_decode", e.to_string()),
+    };
+
+    let extras = match decode_extras(&raw.steps) {
+        Ok(extras) => extras,
+        Err(e) => return subagent_error(id, "step_decode", e.to_string()),
+    };
+
+    let subagents = link_subagents(
+        &steps,
+        &extras.messages,
+        identity.parent_cascade_id.as_deref(),
+    );
+
+    SubagentLoadDto {
+        id: id.to_string(),
+        status: "ok".to_string(),
+        session: Some(SubagentSessionDto {
+            cascade_id: id.to_string(),
+            steps,
+            subagents,
+        }),
+        error: None,
+    }
+}
+
 /// Загружает базы сабов по списку id — по одному ответу на каждый id в том же порядке.
 /// Кэш открытой сессии (`LoadedSessionCache`) не трогает.
 pub fn load_subagent_sessions_from(
-    _ids: &[String],
-    _source: &SubagentSource,
+    ids: &[String],
+    source: &SubagentSource,
 ) -> Result<Vec<SubagentLoadDto>, IpcError> {
-    todo!("CONTRACT-STUB 10.1-B: load_subagent_sessions_from не реализована")
+    if ids.is_empty() {
+        return Ok(Vec::new());
+    }
+
+    match source {
+        SubagentSource::Roots(roots) => {
+            let graph = discover_sessions_with(
+                roots,
+                &DiscoveryOptions {
+                    identity: IdentityMode::Skip,
+                },
+            )
+            .map_err(|e| IpcError::new(discovery_error_code(&e), e.to_string()))?;
+
+            Ok(ids
+                .iter()
+                .map(|id| {
+                    if !is_valid_subagent_id(id) {
+                        return subagent_error(
+                            id,
+                            "invalid_id",
+                            format!("invalid session id: {id}"),
+                        );
+                    }
+                    match graph.sessions.get(id).and_then(|s| s.db_path.as_deref()) {
+                        Some(db_path) => load_single_subagent_db(id, db_path),
+                        None => subagent_not_found(id),
+                    }
+                })
+                .collect())
+        }
+        SubagentSource::NearDb(path) => {
+            let parent_dir = path.parent();
+            Ok(ids
+                .iter()
+                .map(|id| {
+                    if !is_valid_subagent_id(id) {
+                        return subagent_error(
+                            id,
+                            "invalid_id",
+                            format!("invalid session id: {id}"),
+                        );
+                    }
+                    let Some(dir) = parent_dir else {
+                        return subagent_not_found(id);
+                    };
+                    let candidate = dir.join(format!("{id}.db"));
+                    if !candidate.is_file() {
+                        return subagent_not_found(id);
+                    }
+                    load_single_subagent_db(id, &candidate)
+                })
+                .collect())
+        }
+    }
 }
 
 #[tauri::command]
@@ -426,4 +556,23 @@ pub async fn open_session_db(
         .map_err(|e| IpcError::new("internal", e.to_string()))??;
     remember_session(&cache, &dto.cascade_id, &dto.steps)?;
     Ok(dto)
+}
+
+#[tauri::command]
+pub async fn load_subagent_sessions(
+    app: tauri::AppHandle,
+    ids: Vec<String>,
+    roots: Option<Vec<String>>,
+    near_db: Option<String>,
+) -> Result<Vec<SubagentLoadDto>, IpcError> {
+    let source = match near_db {
+        Some(path) if !path.trim().is_empty() => SubagentSource::NearDb(PathBuf::from(path)),
+        _ => {
+            let home = app.path().home_dir().ok();
+            SubagentSource::Roots(resolve_roots(roots, home)?)
+        }
+    };
+    tauri::async_runtime::spawn_blocking(move || load_subagent_sessions_from(&ids, &source))
+        .await
+        .map_err(|e| IpcError::new("internal", e.to_string()))?
 }
