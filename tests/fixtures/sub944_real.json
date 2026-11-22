@@ -1454,7 +1454,7 @@
     "exit": 2,
     "verdict": "violations",
     "counts": {
-     "errors": 5,
+     "errors": 4,
      "warnings": 18
     },
     "findings": 10,
@@ -1464,7 +1464,7 @@
     "exit": 2,
     "verdict": "violations",
     "counts": {
-     "errors": 5,
+     "errors": 4,
      "warnings": 18
     },
     "findings": 10,
