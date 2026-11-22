@@ -1148,7 +1148,11 @@ describe('§7.12: граничные случаи карточек (§2.10)', ()
 
     expect(cardBad.reports[0].source).toBe('Блок aoi-report с ошибкой: заявления не разобраны');
     expect(cardBad.reports[0].claims).toEqual([]);
-    expect(cardBad.title).toBe('aa276cad · S1 · отчёт не принят · блок aoi-report с ошибкой');
+    // Правка верификатора: текст отчёта изменён только в копии родителя, в сессии саба его нет —
+    // checkSubagent добавляет сигнал report_not_in_child раньше bad_report_block (§2.7, §2.8).
+    expect(cardBad.title).toBe(
+      'aa276cad · S1 · отчёт не принят · отчёта нет в сессии саба, блок aoi-report с ошибкой',
+    );
     expect(cardBad.aoi.some((r) => r.text.startsWith('Сигнал: блок aoi-report с ошибкой'))).toBe(true);
 
     // SYNTHETIC-FIXTURE: копия родительской сессии fbb4319e — второй отчёт первого саба заменён текстом без блока, спецификация: step_10.1c1_tz.md §2.10, §7.12
