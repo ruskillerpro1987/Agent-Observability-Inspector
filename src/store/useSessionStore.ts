@@ -63,8 +63,9 @@ function toStoreError(err: unknown): StoreError {
 
 /** Путь к базе сессии id в той же папке, что и база path (как Path::parent().join в Rust). */
 export function siblingDbPath(path: string, id: string): string {
-  // CONTRACT-STUB: 10.1-C2 — builder реализует (ТЗ п.2.2)
-  throw new Error(`CONTRACT-STUB: siblingDbPath(${path}, ${id})`);
+  const sepIdx = Math.max(path.lastIndexOf('/'), path.lastIndexOf('\\'));
+  const dir = sepIdx === -1 ? '' : path.slice(0, sepIdx + 1);
+  return `${dir}${id}.db`;
 }
 
 export const useSessionStore = create<SessionState>()((set, get) => ({
@@ -119,6 +120,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       detailsStatus: 'loading',
       detailsError: null,
       selectedStepIdx: null,
+      openView: 'stream',
     });
     try {
       const details = await loadSessionDetails(id, roots);
@@ -163,6 +165,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       detailsStatus: 'loading',
       detailsError: null,
       selectedStepIdx: null,
+      openView: 'stream',
     });
     try {
       const details = await openSessionDb(path);
@@ -189,9 +192,63 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
   },
 
   openLinkedSession: async (id: string, target: SessionTarget) => {
-    // CONTRACT-STUB: 10.1-C2 — builder реализует (ТЗ п.2.3); заготовка ничего не делает
-    void id;
-    void target;
+    const { openedFile, details: currentDetails, requestEpoch } = get();
+    const filePath =
+      openedFile !== null &&
+      currentDetails !== null &&
+      openedFile.cascadeId === currentDetails.cascade_id
+        ? siblingDbPath(openedFile.path, id)
+        : null;
+    const epoch = requestEpoch + 1;
+    set({
+      requestEpoch: epoch,
+      selectedId: id,
+      openedFile: null,
+      details: null,
+      detailsStatus: 'loading',
+      detailsError: null,
+      selectedStepIdx: null,
+      openView: 'stream',
+    });
+    try {
+      const details =
+        filePath !== null ? await openSessionDb(filePath) : await loadSessionDetails(id);
+      if (get().requestEpoch !== epoch) {
+        return;
+      }
+      if (details.cascade_id !== id) {
+        set({
+          details: null,
+          detailsStatus: 'error',
+          detailsError: {
+            message: `session response mismatch: requested ${id}, got ${details.cascade_id}`,
+            code: 'response_mismatch',
+          },
+        });
+        return;
+      }
+      const selectedStepIdx =
+        target.stepIdx !== null && details.steps.some((s) => s.idx === target.stepIdx)
+          ? target.stepIdx
+          : null;
+      set({
+        openedFile: filePath !== null ? { path: filePath, cascadeId: id } : null,
+        details,
+        detailsStatus: 'success',
+        detailsError: null,
+        selectedStepIdx,
+        openView: target.view,
+      });
+    } catch (err: unknown) {
+      if (get().requestEpoch !== epoch) {
+        return;
+      }
+      set({
+        details: null,
+        detailsStatus: 'error',
+        detailsError: toStoreError(err),
+      });
+    }
   },
 
   selectStep: (idx: number | null) => {
@@ -218,6 +275,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       detailsStatus: 'idle',
       detailsError: null,
       selectedStepIdx: null,
+      openView: 'stream',
     });
   },
 
@@ -234,6 +292,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
       detailsError: null,
       requestEpoch: get().requestEpoch + 1,
       selectedStepIdx: null,
+      openView: 'stream',
     });
   },
 }));

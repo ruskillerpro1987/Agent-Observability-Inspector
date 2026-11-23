@@ -1,5 +1,5 @@
 import React, { useMemo, useState } from 'react';
-import { useSessionStore } from '../../store/useSessionStore';
+import { useSessionStore, type SessionView } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
 import { FilesPanel } from '../diff/FilesPanel';
@@ -8,23 +8,43 @@ import { SubagentsPanel } from '../subagents/SubagentsPanel';
 import { useOrchestratorReview } from '../subagents/useOrchestratorReview';
 import { TelemetryHeader } from '../telemetry/TelemetryHeader';
 
-function parentLabel(details: SessionDetails): string {
-  if (details.parent_cascade_id === null) {
+function renderParentValue(details: SessionDetails): React.ReactNode {
+  const parentId = details.parent_cascade_id;
+  if (parentId === null) {
     return 'нет';
   }
   if (details.parent_missing) {
-    return `${details.parent_cascade_id} (не найдена)`;
+    return `${parentId} (не найдена)`;
   }
-  return details.parent_cascade_id;
+  return (
+    <button
+      type="button"
+      className="session-jump"
+      title="Открыть родительскую сессию"
+      onClick={() => {
+        void useSessionStore
+          .getState()
+          .openLinkedSession(parentId, { stepIdx: null, view: 'subagents' });
+      }}
+    >
+      {parentId}
+    </button>
+  );
 }
 
 function SessionContent({ details }: { details: SessionDetails }): React.JSX.Element {
-  const [view, setView] = useState<'stream' | 'audit' | 'files' | 'subagents'>('stream');
   const hasSubagentsTab =
     details.subagents !== undefined &&
     (details.subagents.subagents.length > 0 ||
       details.subagents.problems.length > 0 ||
       details.subagents.unlinked_reports.length > 0);
+  const [view, setView] = useState<SessionView>(() => {
+    const initial = useSessionStore.getState().openView;
+    if (initial === 'subagents' && !hasSubagentsTab) {
+      return 'stream';
+    }
+    return initial;
+  });
   const { state: reviewState, retry: retryReview } = useOrchestratorReview(
     details,
     view === 'subagents',
@@ -57,7 +77,7 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
         <dt>Шагов</dt>
         <dd>{details.step_count}</dd>
         <dt>Родительская сессия</dt>
-        <dd>{parentLabel(details)}</dd>
+        <dd>{renderParentValue(details)}</dd>
       </dl>
       <TelemetryHeader
         telemetry={details.telemetry}

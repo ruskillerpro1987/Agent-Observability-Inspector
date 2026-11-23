@@ -187,9 +187,36 @@ export function subTitle(sub: ReviewSub): string {
 
 /** Шаги саба у строк карточки: отчёты, сигналы, упавшие команды, прогоны тестов, коммиты (только с номером шага). */
 export function subStepLinks(sub: ReviewSub): Record<string, number> {
-  // CONTRACT-STUB: 10.1-C2 — builder реализует (ТЗ п.5.1)
-  void sub;
-  return {};
+  const { check } = sub;
+  if (check === null) {
+    return {};
+  }
+  const links: Record<string, number> = {};
+  for (let i = 0; i < check.reports.length; i += 1) {
+    const step = check.reports[i].child_step_idx;
+    if (step !== null) {
+      links[`report-${i}`] = step;
+    }
+  }
+  for (let i = 0; i < check.signals.length; i += 1) {
+    const step = check.signals[i].child_step_idx;
+    if (step !== null) {
+      links[`signal-${i}`] = step;
+    }
+  }
+  if (check.facts !== null) {
+    const { facts } = check;
+    for (let i = 0; i < facts.failed_commands.length; i += 1) {
+      links[`failed-${i}`] = facts.failed_commands[i].child_step_idx;
+    }
+    for (let i = 0; i < facts.test_runs.length; i += 1) {
+      links[`tests-${i}`] = facts.test_runs[i].child_step_idx;
+    }
+    for (let i = 0; i < facts.commits.length; i += 1) {
+      links[`commit-${i}`] = facts.commits[i].child_step_idx;
+    }
+  }
+  return links;
 }
 
 function buildSubCardView(sub: ReviewSub, events: readonly OrchestratorEvent[]): SubCardView {
@@ -232,6 +259,15 @@ function buildSubCardView(sub: ReviewSub, events: readonly OrchestratorEvent[]):
       long: null,
     },
   ];
+
+  if (sub.delegate_count !== null && sub.delegate_count > 0) {
+    info.push({
+      key: 'delegates',
+      text: `Посредник: своих сабов ${sub.delegate_count}`,
+      stepIdx: null,
+      long: null,
+    });
+  }
 
   if (link.kill_step_idx !== null) {
     const k = link.kill_step_idx;
@@ -460,9 +496,8 @@ function buildSubCardView(sub: ReviewSub, events: readonly OrchestratorEvent[]):
     filesRead,
     commands,
     actions,
-    // CONTRACT-STUB: 10.1-C2 — builder заменяет (ТЗ п.5.2)
-    openable: false,
-    subSteps: {},
+    openable: sub.state === 'loaded',
+    subSteps: subStepLinks(sub),
   };
 }
 

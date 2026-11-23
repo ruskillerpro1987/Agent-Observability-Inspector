@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { useSessionStore } from '../../store/useSessionStore';
 import {
   buildSubagentsView,
   type ReviewRow,
@@ -12,17 +13,29 @@ export interface SubagentsPanelProps {
   onSelectStep: (idx: number) => void;
 }
 
+function openSubSession(subId: string, stepIdx: number | null): void {
+  void useSessionStore.getState().openLinkedSession(subId, { stepIdx, view: 'stream' });
+}
+
 function ReviewRows({
   rows,
   onSelectStep,
+  subSteps,
+  onOpenSubStep,
 }: {
   rows: readonly ReviewRow[];
   onSelectStep: (idx: number) => void;
+  subSteps?: Readonly<Record<string, number>>;
+  onOpenSubStep?: (stepIdx: number) => void;
 }): React.JSX.Element {
   return (
     <ul>
       {rows.map((row) => {
         const { stepIdx } = row;
+        const subStepIdx =
+          subSteps !== undefined && Object.prototype.hasOwnProperty.call(subSteps, row.key)
+            ? subSteps[row.key]
+            : undefined;
         return (
           <li key={row.key}>
             {stepIdx !== null ? (
@@ -35,6 +48,15 @@ function ReviewRows({
               </button>
             ) : (
               <span className="audit-row">{row.text}</span>
+            )}
+            {subStepIdx !== undefined && onOpenSubStep !== undefined && (
+              <button
+                type="button"
+                className="session-jump"
+                onClick={() => onOpenSubStep(subStepIdx)}
+              >
+                {`Открыть шаг саба ${subStepIdx}`}
+              </button>
             )}
             {row.long !== null && (
               <details>
@@ -80,12 +102,25 @@ function SubCard({
   card: SubCardView;
   onSelectStep: (idx: number) => void;
 }): React.JSX.Element {
+  const handleOpenSubStep = (stepIdx: number) => {
+    openSubSession(card.id, stepIdx);
+  };
+
   return (
     <details
       className="subagent-card"
       data-attention={card.attention ? 'true' : 'false'}
     >
       <summary>{card.title}</summary>
+      {card.openable && (
+        <button
+          type="button"
+          className="session-jump"
+          onClick={() => openSubSession(card.id, null)}
+        >
+          Открыть сессию саба
+        </button>
+      )}
       <h4>Саб</h4>
       <ReviewRows rows={card.info} onSelectStep={onSelectStep} />
       <details>
@@ -98,7 +133,12 @@ function SubCard({
       ) : (
         card.reports.map((report) => (
           <div key={report.key} className="subagent-report">
-            <ReviewRows rows={[report.heading]} onSelectStep={onSelectStep} />
+            <ReviewRows
+              rows={[report.heading]}
+              onSelectStep={onSelectStep}
+              subSteps={card.subSteps}
+              onOpenSubStep={handleOpenSubStep}
+            />
             <p>{report.source}</p>
             <details>
               <summary>Текст отчёта</summary>
@@ -117,7 +157,12 @@ function SubCard({
         ))
       )}
       <h4>Что нашёл AOI</h4>
-      <ReviewRows rows={card.aoi} onSelectStep={onSelectStep} />
+      <ReviewRows
+        rows={card.aoi}
+        onSelectStep={onSelectStep}
+        subSteps={card.subSteps}
+        onOpenSubStep={handleOpenSubStep}
+      />
       <StringListDetails label="Записанные файлы" items={card.filesWritten} />
       <StringListDetails label="Прочитанные файлы" items={card.filesRead} />
       <StringListDetails label="Команды" items={card.commands} />

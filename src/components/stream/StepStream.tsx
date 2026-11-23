@@ -1,4 +1,4 @@
-import React, { useMemo, useRef } from 'react';
+import React, { useEffect, useMemo, useRef } from 'react';
 import { useVirtualizer } from '@tanstack/react-virtual';
 import type { DecodedStep } from '../../types/domain';
 import { useSessionStore } from '../../store/useSessionStore';
@@ -24,6 +24,16 @@ export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
     overscan: OVERSCAN,
     getItemKey: (index: number) => steps[index].idx,
   });
+
+  useEffect(() => {
+    if (selectedStepIdx === null) {
+      return;
+    }
+    const index = steps.findIndex((s) => s.idx === selectedStepIdx);
+    if (index !== -1) {
+      virtualizer.scrollToIndex(index, { align: 'auto' });
+    }
+  }, [selectedStepIdx, steps, virtualizer]);
 
   if (steps.length === 0) {
     return <p>В сессии нет шагов</p>;

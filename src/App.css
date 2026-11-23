@@ -443,3 +443,15 @@ button.audit-row:hover {
   border-left: 3px solid var(--aoi-cancelled);
 }
 
+.session-jump {
+  margin: 2px 4px;
+  padding: 1px 6px;
+  font-size: 12px;
+  border: 1px solid var(--aoi-border);
+  border-radius: 3px;
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}
+

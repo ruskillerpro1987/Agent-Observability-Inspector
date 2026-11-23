@@ -373,20 +373,24 @@ export function buildOrchestratorReview(
     let state: ReviewSubState;
     let error: string | null;
     let check: SubagentCheck | null;
+    let delegateCount: number | null;
 
     if (loaded && loaded.status === 'error') {
       state = 'error';
       error = loaded.message;
       check = null;
+      delegateCount = null;
     } else if (loaded && loaded.status === 'ok') {
       state = 'loaded';
       error = null;
       const delegates = collectDelegates(loaded.subagents, children);
       check = checkSubagent(link, loaded.steps, delegates);
+      delegateCount = loaded.subagents.subagents.length;
     } else {
       state = 'not_found';
       error = null;
       check = checkSubagent(link, null, []);
+      delegateCount = null;
     }
 
     const reportSources = reportClaimSources(link);
@@ -435,8 +439,7 @@ export function buildOrchestratorReview(
       last_report_step_idx: lastReportStepIdx,
       aoi_checked_after_last_report: aoiCheckedAfterLastReport,
       orchestrator_read_files: orchestratorReadFiles,
-      // CONTRACT-STUB: 10.1-C2 — builder заменяет (ТЗ п.1)
-      delegate_count: null,
+      delegate_count: delegateCount,
     };
   });
 
