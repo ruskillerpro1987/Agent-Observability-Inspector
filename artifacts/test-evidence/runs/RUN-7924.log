@@ -1,0 +1,41 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demoMain80.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/demo/demoMain80.test.tsx (5 tests | 1 failed) 1158ms
+   × 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.8: заголовок вкладки, listStatus === "success" и видны названия 4 корневых сессий 7ms
+     → expected '' to be 'AOI — демо (записанные сессии)' // Object.is equality
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.9: режим списка — 99115745 → «Сабы» → сводка, 4 заголовка карточек по порядку и 11 кнопок .session-jump 249ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.10: 16d2fec1 → «Сабы» → сводка и «Посредник: своих сабов 1» у обеих карточек 61ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.11: 7363ff4a → «Файлы» → видны «tests: шаг 40, код 0» и «typecheck: не запускался» 57ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.12: режим файла — «Открыть файл .db» → 99115745 → «Сабы» → у второй карточки «Открыть шаг саба 3» → 1113c47e 169ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/demo/demoMain80.test.tsx > 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.8: заголовок вкладки, listStatus === "success" и видны названия 4 корневых сессий
+AssertionError: expected '' to be 'AOI — демо (записанные сессии)' // Object.is equality
+
+- Expected
++ Received
+
+- AOI — демо (записанные сессии)
+
+ ❯ src/demo/demoMain80.test.tsx:37:28
+     35|   it('8.8: заголовок вкладки, listStatus === "success" и видны названи…
+     36|     expect(demoMainExports['DEMO_TITLE']).toBe(EXPECTED_TITLE);
+     37|     expect(document.title).toBe(EXPECTED_TITLE);
+       |                            ^
+     38| 
+     39|     await waitFor(() => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  12:38:14
+   Duration  2.38s (transform 459ms, setup 0ms, collect 197ms, tests 1.16s, environment 718ms, prepare 95ms)
+

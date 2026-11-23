@@ -1,0 +1,111 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo80.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/demo/demo80.test.ts (26 tests | 2 failed) 199ms
+   ✓ 8.1: данные фикстуры tests/fixtures/demo/aoi_demo.json > 8.1: формат, dir, dialog_id, 12 сессий, 4 корня, согласованность ключей и точек снимков 8ms
+   ✓ 8.2: скрытие содержимого файлов правил и навыков в aoi_demo.json > 8.2: все чтения файлов правил/навыков скрыты пометкой, список совпадает с redaction.steps (17), в снимках их нет 5ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: возвращает исходный объект без копирования и без мутации при валидных данных 12ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: данные не объект» для null, массива, строки, числа, undefined 1ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: неизвестный формат данных <format>» 11ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: нет папки dir» для пустой строки и не-строк 17ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибки «демо: нет sessions», «демо: нет snapshots», «демо: нет list» для null, массива, строки 41ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: dialog_id не из sessions» для не-строки, отсутствующего id и constructor/toString 18ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: нет снимков сессии <id>» при отсутствии своего свойства в snapshots (в т.ч. ключ прототипа) 6ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: list_antigravity_sessions — ответ, roots (null, нет, массив) и не-объектный payload 3ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: load_session_details — ответ, roots, несуществующая сессия и constructor/__proto__ 4ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: open_session_db — точный путь и все отклонённые варианты пути 4ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: plugin:dialog|open → путь → open_session_db этого пути возвращает оркестратора 99115745 4ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: неизвестная команда бросает ровно строку "Command <cmd> not found" 8ms
+   ✓ 8.5: load_subagent_sessions (§3.4) > 8.5: смешанный список в порядке запроса, формат session и обнуление child у посредника a8eb3a39 без мутации данных 3ms
+   ✓ 8.5: load_subagent_sessions (§3.4) > 8.5: проверка допустимости id (длина 1, 100, 101, A_b-9, a.b, constructor, __proto__) 3ms
+   ✓ 8.5: load_subagent_sessions (§3.4) > 8.5: режимы nearDb (своя папка, с /, чужая папка, подпапка, без разделителя, пробелы) и проверка roots 4ms
+   × 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: все 70 контрольных случаев snapshot_golden.json совпадают по шапке, gates, файлам, sha256, длине, патчам и конфликтам 14ms
+     → expected [] to deeply equal [ Array(1) ]
+   ✓ 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: кэш loadedId — до загрузки, другая сессия, неизменность при ошибках и load_subagent_sessions, смена через open_session_db и load_session_details 4ms
+   ✓ 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: граничные stepIdx (first_idx, last_idx) и ошибки out_of_range (-1, last_idx+1, 1.5, "3", null, NaN) 4ms
+   × 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: восстановление по 3 точкам с set/removed (снятие и возврат файла), порядок запросов назад/вперёд и неизменяемость данных 6ms
+     → expected { step_idx: 2, files: {}, …(1) } to deeply equal { step_idx: 2, files: { …(2) }, …(1) }
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: src/demo/index.html соответствует §5 ТЗ 1ms
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: package.json содержит скрипт demo (§6) и неизменённый build 0ms
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: src/demo/demoMain.ts вызывает mockIPC до динамического import("../main") и экспортирует DEMO_TITLE 1ms
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: программа не знает о демо — в index.html, vite.config.ts, src/main.tsx, src/services/ipcClient.ts нет demo и mocks 1ms
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: программа не знает о демо — ни один src/**/*.ts(x) вне src/demo/ (кроме тестов) не импортирует demo/ и @tauri-apps/api/mocks 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/demo/demo80.test.ts > 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: все 70 контрольных случаев snapshot_golden.json совпадают по шапке, gates, файлам, sha256, длине, патчам и конфликтам
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json",
+- ]
++ []
+
+ ❯ src/demo/demo80.test.ts:745:26
+    743|       const actualKeys = Object.keys(res.snapshot.files).sort();
+    744|       const expectedKeys = Object.keys(c.files).sort();
+    745|       expect(actualKeys).toEqual(expectedKeys);
+       |                          ^
+    746| 
+    747|       for (const fileKey of expectedKeys) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/demo/demo80.test.ts > 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: восстановление по 3 точкам с set/removed (снятие и возврат файла), порядок запросов назад/вперёд и неизменяемость данных
+AssertionError: expected { step_idx: 2, files: {}, …(1) } to deeply equal { step_idx: 2, files: { …(2) }, …(1) }
+
+- Expected
++ Received
+
+@@ -1,26 +1,7 @@
+  {
+-   "files": {
+-     "src/a.ts": {
+-       "completeness": "Full",
+-       "conflicts": [],
+-       "content": "export const a = 1;
+- ",
+-       "deleted": false,
+-       "partial_patches": [],
+-       "path": "src/a.ts",
+-     },
+-     "src/b.ts": {
+-       "completeness": "Full",
+-       "conflicts": [],
+-       "content": "export const b = 1;
+- ",
+-       "deleted": false,
+-       "partial_patches": [],
+-       "path": "src/b.ts",
+-     },
+-   },
++   "files": {},
+    "gates": {
+      "build": null,
+      "cargo_test": null,
+      "tests": null,
+      "typecheck": null,
+
+ ❯ src/demo/demo80.test.ts:1023:25
+    1021|     // Ровно на точке 0 (2) и после неё / до точки 1 (5)
+    1022|     const s2 = snap(2);
+    1023|     expect(s2.snapshot).toEqual({
+       |                         ^
+    1024|       step_idx: 2,
+    1025|       files: { 'src/a.ts': fileA1, 'src/b.ts': fileB1 },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 24 passed (26)
+   Start at  12:37:56
+   Duration  607ms (transform 75ms, setup 0ms, collect 105ms, tests 199ms, environment 0ms, prepare 96ms)
+

@@ -1,0 +1,75 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo80.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/demo/demo80.test.ts (26 tests | 1 failed) 212ms
+   ✓ 8.1: данные фикстуры tests/fixtures/demo/aoi_demo.json > 8.1: формат, dir, dialog_id, 12 сессий, 4 корня, согласованность ключей и точек снимков 8ms
+   ✓ 8.2: скрытие содержимого файлов правил и навыков в aoi_demo.json > 8.2: все чтения файлов правил/навыков скрыты пометкой, список совпадает с redaction.steps (17), в снимках их нет 4ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: возвращает исходный объект без копирования и без мутации при валидных данных 11ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: данные не объект» для null, массива, строки, числа, undefined 1ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: неизвестный формат данных <format>» 10ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: нет папки dir» для пустой строки и не-строк 17ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибки «демо: нет sessions», «демо: нет snapshots», «демо: нет list» для null, массива, строки 39ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: dialog_id не из sessions» для не-строки, отсутствующего id и constructor/toString 18ms
+   ✓ 8.3: parseDemoData и createDemoBackend — валидация данных (§2) > 8.3: ошибка «демо: нет снимков сессии <id>» при отсутствии своего свойства в snapshots (в т.ч. ключ прототипа) 7ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: list_antigravity_sessions — ответ, roots (null, нет, массив) и не-объектный payload 4ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: load_session_details — ответ, roots, несуществующая сессия и constructor/__proto__ 3ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: open_session_db — точный путь и все отклонённые варианты пути 3ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: plugin:dialog|open → путь → open_session_db этого пути возвращает оркестратора 99115745 3ms
+   ✓ 8.4: команды list_antigravity_sessions, load_session_details, open_session_db, plugin:dialog|open, неизвестная команда > 8.4: неизвестная команда бросает ровно строку "Command <cmd> not found" 3ms
+   ✓ 8.5: load_subagent_sessions (§3.4) > 8.5: смешанный список в порядке запроса, формат session и обнуление child у посредника a8eb3a39 без мутации данных 3ms
+   ✓ 8.5: load_subagent_sessions (§3.4) > 8.5: проверка допустимости id (длина 1, 100, 101, A_b-9, a.b, constructor, __proto__) 3ms
+   ✓ 8.5: load_subagent_sessions (§3.4) > 8.5: режимы nearDb (своя папка, с /, чужая папка, подпапка, без разделителя, пробелы) и проверка roots 3ms
+   ✓ 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: все 70 контрольных случаев snapshot_golden.json совпадают по шапке, gates, файлам, sha256, длине, патчам и конфликтам 32ms
+   ✓ 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: кэш loadedId — до загрузки, другая сессия, неизменность при ошибках и load_subagent_sessions, смена через open_session_db и load_session_details 3ms
+   ✓ 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: граничные stepIdx (first_idx, last_idx) и ошибки out_of_range (-1, last_idx+1, 1.5, "3", null, NaN) 6ms
+   ✓ 8.6: get_timetravel_snapshot (§3.5, §3.6) > 8.6: восстановление по 3 точкам с set/removed (снятие и возврат файла), порядок запросов назад/вперёд и неизменяемость данных 4ms
+   × 8.7: файлы стенда и изоляция основной программы > 8.7: src/demo/index.html соответствует §5 ТЗ 10ms
+     → expected '<!doctype html>\n<html lang="ru">\n  …' to contain '<script type="module" src="./demoMain…'
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: package.json содержит скрипт demo (§6) и неизменённый build 0ms
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: src/demo/demoMain.ts вызывает mockIPC до динамического import("../main") и экспортирует DEMO_TITLE 1ms
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: программа не знает о демо — в index.html, vite.config.ts, src/main.tsx, src/services/ipcClient.ts нет demo и mocks 1ms
+   ✓ 8.7: файлы стенда и изоляция основной программы > 8.7: программа не знает о демо — ни один src/**/*.ts(x) вне src/demo/ (кроме тестов) не импортирует demo/ и @tauri-apps/api/mocks 11ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/demo/demo80.test.ts > 8.7: файлы стенда и изоляция основной программы > 8.7: src/demo/index.html соответствует §5 ТЗ
+AssertionError: expected '<!doctype html>\n<html lang="ru">\n  …' to contain '<script type="module" src="./demoMain…'
+
+- Expected
++ Received
+
+- <script type="module" src="./demoMain.ts"></script>
++ <!doctype html>
++ <html lang="ru">
++   <head>
++     <meta charset="UTF-8" />
++     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
++     <title>AOI — демо (записанные сессии)</title>
++   </head>
++   <body>
++     <div id="root"></div>
++     <script type="module" src="./main.ts"></script>
++   </body>
++ </html>
++
+
+ ❯ src/demo/demo80.test.ts:1104:18
+    1102|     expect(html).toContain('<title>AOI — демо (записанные сессии)</tit…
+    1103|     expect(html).toContain('<div id="root"></div>');
+    1104|     expect(html).toContain('<script type="module" src="./demoMain.ts">…
+       |                  ^
+    1105|     expect(html).toBe(expected);
+    1106|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 25 passed (26)
+   Start at  12:39:06
+   Duration  614ms (transform 74ms, setup 0ms, collect 100ms, tests 212ms, environment 0ms, prepare 89ms)
+
