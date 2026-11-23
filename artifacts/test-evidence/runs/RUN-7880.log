@@ -1,0 +1,12 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.evaluate: Error: Missing elements: streamBtn=true, list=true, card=false, parentBtn=true
+    at eval (eval at evaluate (:302:30), <anonymous>:9:13)
+    at UtilityScript.evaluate (<anonymous>:304:16)
+    at UtilityScript.<anonymous> (<anonymous>:1:44)
+    at runScenario (C:\Users\Admin\.gemini\antigravity\brain\ebff4fc4-2b9d-4fd1-a2e2-67d37ebdd76c\scratch\measure_101c2.mjs:245:39)
+    at async file:///C:/Users/Admin/.gemini/antigravity/brain/ebff4fc4-2b9d-4fd1-a2e2-67d37ebdd76c/scratch/measure_101c2.mjs:320:18
+
+Node.js v24.21.0

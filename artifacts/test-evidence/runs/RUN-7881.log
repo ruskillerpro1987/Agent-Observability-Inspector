@@ -1,0 +1,15 @@
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.waitFor: Timeout 30000ms exceeded.
+Call log:
+  - waiting for getByRole('heading', { name: 'Сессия fbb4319e', level: 2 }) to be visible
+    63 × locator resolved to hidden <h2>Сессия fbb4319e</h2>
+
+    at runScenario (C:\Users\Admin\.gemini\antigravity\brain\ebff4fc4-2b9d-4fd1-a2e2-67d37ebdd76c\scratch\measure_101c2.mjs:150:74)
+    at async file:///C:/Users/Admin/.gemini/antigravity/brain/ebff4fc4-2b9d-4fd1-a2e2-67d37ebdd76c/scratch/measure_101c2.mjs:320:18 {
+  name: 'TimeoutError'
+}
+
+Node.js v24.21.0

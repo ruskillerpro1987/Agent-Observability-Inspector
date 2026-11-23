@@ -1,0 +1,1301 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents101c2.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+
+await act(() => ...)
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.2: шаг уже выбран при монтировании ленты → лента сразу прокручена к нему и карточка в DOM
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.3: видимый целиком шаг (5 вверху и 290 после прокрутки), null и отсутствующий idx не меняют scrollTop
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.4: idx не равен позиции (idx = 2 * позиция) → прокрутка по позиции в массиве
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.1: openView = subagents при наличии «Сабы» открывает «Сабы» и запускает загрузку; без «Сабы» → «Лента»
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.3: «Родительская сессия» — при null («нет») и parent_missing («… (не найдена)») кнопки нет, текст <dd> точный
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.4: «Родительская сессия» при найденном родителе — кнопка .session-jump, клик открывает родителя во вкладке «Сабы» с загрузкой сабов
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ❯ src/components/subagents/subagents101c2.test.tsx (29 tests | 2 failed) 1271ms
+   ✓ §8.1: delegate_count (§1) > T8.1.1: реальная фикстура — у сабов 16d2fec1 delegate_count = 1, у остальных = 0, поле последнее в ReviewSub 46ms
+   ✓ §8.1: delegate_count (§1) > T8.1.2: not_found, отсутствие в карте children и error → delegate_count === null (у загруженного соседа 1) 2ms
+   ✓ §8.1: delegate_count (§1) > T8.1.3: дубль связи в загруженной сессии саба → delegate_count = 2 (без удаления повторов и без загрузки базы делегата) 1ms
+   ✓ §8.2: siblingDbPath (§2.2) > T8.2.1: все примеры §2.2, смешанные разделители, путь без разделителя и с разделителем в начале 0ms
+   ✓ §8.3: openLinkedSession (стор без React, §2.3) > T8.3.1: режим списка — синхронный set (§2.3.2), вызов loadSessionDetails([id]), итоговый set (§2.3.6) 1ms
+   ✓ §8.3: openLinkedSession (стор без React, §2.3) > T8.3.2: stepIdx (null, 0, существующий, отсутствующий), view (subagents, audit, files), openView=stream во время загрузки и после ошибки 1ms
+   ✓ §8.3: openLinkedSession (стор без React, §2.3) > T8.3.3: режим файла (соседний путь, новый openedFile, без loadSessionDetails); чужой файл и details===null → режим списка 1ms
+   ✓ §8.3: openLinkedSession (стор без React, §2.3) > T8.3.4: response_mismatch в обоих режимах, IpcCommandError с кодом, Error без кода и не-Error 1ms
+   ✓ §8.3: openLinkedSession (стор без React, §2.3) > T8.3.5: epoch guard — поздний успех/ошибка раннего перехода и ответ после selectSession/openDbFile/clearSelection/reset игнорируются 1ms
+   ✓ §8.4: сброс openView на stream (§2.4) > T8.4.1: после openLinkedSession(view: subagents) каждое из selectSession, openDbFile, clearSelection, reset ставит stream 0ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0 285ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.2: шаг уже выбран при монтировании ленты → лента сразу прокручена к нему и карточка в DOM 51ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.3: видимый целиком шаг (5 вверху и 290 после прокрутки), null и отсутствующий idx не меняют scrollTop 70ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.4: idx не равен позиции (idx = 2 * позиция) → прокрутка по позиции в массиве 99ms
+   ✓ §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.1: openView = subagents при наличии «Сабы» открывает «Сабы» и запускает загрузку; без «Сабы» → «Лента» 107ms
+   ✓ §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.2: openView = audit → «Аудит», openView = files → «Файлы» 15ms
+   ✓ §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.3: «Родительская сессия» — при null («нет») и parent_missing («… (не найдена)») кнопки нет, текст <dd> точный 42ms
+   ✓ §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.4: «Родительская сессия» при найденном родителе — кнопка .session-jump, клик открывает родителя во вкладке «Сабы» с загрузкой сабов 79ms
+   ✓ §8.7: subagentsView — subSteps, openable, строка посредника (§5) > T8.7.1: subSteps (с порядком ключей) и openable всех карточек 99115745 и fbb4319e; у каждого ключа subSteps есть строка карточки 3ms
+   ✓ §8.7: subagentsView — subSteps, openable, строка посредника (§5) > T8.7.2: шаг null у отчёта и сигнала не попадает, шаг 0 и коммиты попадают в точном порядке ключей 1ms
+   ✓ §8.7: subagentsView — subSteps, openable, строка посредника (§5) > T8.7.3: not_found и error → subSteps === {} и openable === false 1ms
+   ✓ §8.7: subagentsView — subSteps, openable, строка посредника (§5) > T8.7.4: строка «Посредник: своих сабов N» у 16d2fec1 (после termination) и при N=3 строго между termination и kill 1ms
+   ✓ §8.7: subagentsView — subSteps, openable, строка посредника (§5) > T8.7.5: при delegate_count === 0 и null строки «Посредник» в info нет 1ms
+   × §8.8: SubagentsPanel — кнопки перехода в сессию/шаг саба (§6) > T8.8.1: «Открыть сессию саба» сразу после <summary> (до <h4>Саб</h4>), все 10 кнопок шага саба у fbb4319e[0] по порядку сразу после своей строки + шаг 0 23ms
+     → expected 'H4' to be 'BUTTON' // Object.is equality
+   ✓ §8.8: SubagentsPanel — кнопки перехода в сессию/шаг саба (§6) > T8.8.2: у not_found и error, в общих действиях, предупреждениях связывания, info и actions кнопок перехода нет 51ms
+   × §8.8: SubagentsPanel — кнопки перехода в сессию/шаг саба (§6) > T8.8.3: клики (кнопка карточки, отчёт, сигнал, упавшая команда, прогон) вызывают openLinkedSession(id, { stepIdx, view: stream }) 100ms
+     → Unable to find an accessible element with the role "button" and name "Открыть сессию саба"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Саб":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Запущен на шаге 18":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Остановлен оркестратором на шаге 31: после отчёта":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------heading:
+
+  Name "Отчёты":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Отчёт 1: получен на шаге 21, шаг саба 13":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 13":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Отчёт 2: получен на шаге 30, шаг саба 35":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 35":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------heading:
+
+  Name "Что нашёл AOI":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Открыть шаг саба 2":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 18":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 30":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 2":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 18":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 26":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 28":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 30":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------heading:
+
+  Name "Что сделал оркестратор":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Шаг 22: AOI check_subagent — ответ получен":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 27: сообщение сабу":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 31: AOI check_subagent — ответ сохранён в файл, прочитан на шаге 35":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 31: прочитал файл саба f:/AI/Verification/src-tauri/tests/capabilities_test.rs":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 31: остановил саба":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 37: AOI get_steps (шаги 17–35) — ответ сохранён в файл, прочитан на шаге 40":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 37: команда $p1 = 'C:\Users\Admin\.gemini\antigravity\brain\4cf8d191-f8a7-4991-9f1b-32d8352402fc\.system_generated\steps\18\output.txt'
+  $p2 = 'C:\Users\Admin\.gemini\antigravity\brain\4cf8d191-f8a7-4991-9f1b-32d8352402fc\.system_generated\steps\30\output.txt'
+  foreach ($p in @($p1, $p2)) { Write-Output "=== $p ===" $lines = Select-String -Path $p -Pattern 'test result:.*(\d+) passed; (\d+) failed; (\d+) ignored' $sumP = 0; $sumF = 0; $sumI = 0 foreach ($m in $lines) { $sumP += [int]$m.Matches[0].Groups[1].Value $sumF += [int]$m.Matches[0].Groups[2].Value $sumI += [int]$m.Matches[0].Groups[3].Value } Write-Output "Targets: $($lines.Count), Passed: $sumP, Failed: $sumF, Ignored: $sumI" Select-String -Path $p -Pattern 'FAILED' | ForEach-Object { $_.Line }
+  } → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 49: AOI check_all_subagents — ответ сохранён в файл, прочитан на шаге 51":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<details
+  class="subagent-card"
+  data-attention="true"
+  open=""
+>
+  <summary>
+    4cf8d191 · Rust Capabilities Test Author · есть непроверенные заявления
+  </summary>
+  <h4>
+    Саб
+  </h4>
+  <ul>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Идентификатор: 4cf8d191-f8a7-4991-9f1b-32d8352402fc
+      </span>
+    </li>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Тип: self
+      </span>
+    </li>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Модель: запрошена inherit; в базе саба —
+      </span>
+    </li>
+    <li>
+      <button
+        class="audit-row"
+        type="button"
+      >
+        Запущен на шаге 18
+      </button>
+    </li>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Завершение: —
+      </span>
+    </li>
+    <li>
+      <button
+        class="audit-row"
+        type="button"
+      >
+        Остановлен оркестратором на шаге 31: после отчёта
+      </button>
+    </li>
+  </ul>
+  <details>
+    <summary>
+      Задание саба
+    </summary>
+    <pre>
+      Ты — Саб-тестер (Rust Capabilities Test Author) в проекте `f:\AI\Verification`.
+Тип задачи: правка кода (по явной просьбе пользователя в Verification).
+
+### Цель задачи (закрытие технического долга TD-07 из `PROJECT_STATE.md`)
+Добавить регрессионный интеграционный тест в `src-tauri/tests/capabilities_test.rs`, который проверяет `src-tauri/capabilities/default.json`:
+1. Файл `src-tauri/capabilities/default.json` физически существует (путь определять надёжно через `env!("CARGO_MANIFEST_DIR")`, чтобы тест не зависел от текущей рабочей директории).
+2. Содержимое файла является валидным JSON.
+3. В массиве `"windows"` присутствует окно `"main"`.
+4. В массиве `"permissions"` присутствует разрешение `"core:default"`.
+
+Требования к тесту:
+- При нарушении ЛЮБОГО из 4 условий тест обязан падать с понятным, информативным сообщением об ошибке (указывающим путь к файлу и конкретную причину отказа).
+- Имя файла `src-tauri/tests/capabilities_test.rs` и имена тестовых функций должны содержать `capabilities`, чтобы запуск `cargo test --test capabilities_test` и `cargo test -- capabilities` реально запускали этот регрессионный тест (в TD-07 отмечено, что `cargo test -- capabilities` раньше давал 0 тестов).
+- Минимальный, чистый и понятный код без спекулятивных абстракций и без добавления новых зависимостей (`serde_json` уже есть в `src-tauri/Cargo.toml`).
+
+### Порядок работы (выполнять строго по шагам)
+Примечание по оболочке: на этой машине Windows PowerShell 5.1, оператор `&&` не поддерживается — используй `cd src-tauri; cargo test` (или `Set-Location src-tauri; cargo test`).
+
+**Step 0 (MANDATORY — выполнить ДО создания или изменения любых файлов):**
+1. Запусти полный прогон Rust-тестов: `cd src-tauri; cargo test`
+2. Запиши точное число passed / failed / ignored (суммарно по всем тест-таргетам/бинарникам, без искажений).
+3. Если хоть один тест падает или команда завершается с ошибкой — ОСТАНОВИСЬ и сообщи в отчёте, НЕ приступая к правкам (не предполагай, что падения были заранее).
+
+**Step 1 (Контекст — Read before you write):**
+Прочитай `PROJECT_STATE.md` (раздел TD-07), `src-tauri/capabilities/default.json`, `src-tauri/Cargo.toml` и один из существующих тестов в `src-tauri/tests/` (например `src-tauri/tests/deterministic_test.rs`) для соблюдения стиля. Определи режим тестирования по скиллу `testing-modes` ниже.
+
+**Step 2 (Реализация теста):**
+Создай новый файл `src-tauri/tests/capabilities_test.rs`, покрывающий все 4 условия с понятными сообщениями об ошибках.
+
+**Step 3 (Проверка нового теста и полный регрессионный прогон):**
+1. Запусти новый тест отдельно: `cd src-tauri; cargo test --test capabilities_test` (и убедись также, что фильтр `cd src-tauri; cargo test -- capabilities` находит и прогоняет тест).
+2. Запусти полный прогон Rust-тестов: `cd src-tauri; cargo test`
+3. Запиши точные числа passed / failed / ignored до и после добавления теста.
+
+### Строгие ограничения
+- Ничего не коммитить; запрещены `git add`, `git commit`, `git checkout`, `git restore`, `git stash`, `git reset`, `git clean`.
+- Чужие незакоммиченные изменения в рабочем дереве не трогать.
+- НЕ изменять `PROJECT_STATE.md`, `artifacts/test-evidence/RUN_LOG.md`, `src-tauri/capabilities/default.json`, `src-tauri/Cargo.toml` и любые другие существующие файлы. Единственный файл, который ты создаёшь — `src-tauri/tests/capabilities_test.rs`.
+- НЕ запускать `scripts/evidence.mjs`, `capture_evidence.mjs`, `mutation_check.mjs`.
+- НЕ запускать `npm test`, сборку фронта (`npm run build`), установку пакетов.
+- НЕ запускать собственных саб-агентов.
+- Не вносить никаких правок в файлы после финального прогона `cargo test`.
+
+### Обязательный инвариант (Zero-Fake-Stub Invariant)
+- Запрещены фиктивные заглушки в готовом коде, притворяющиеся рабочими.
+- Никаких захардкоженных констант в UI и API.
+- Никакого проглатывания ошибок (запрещены пустые catch {}, except: pass, unwrap_or_default() на критических путях).
+- Запрещены поверхностные тесты и тесты-пустышки (тест обязан реально читать файл с диска и проверять все 4 условия).
+- Принцип Fail Loudly: тест обязан падать с явной ошибкой при нарушении любого из условий.
+
+### Скилл `testing-modes` (полный текст)
+```markdown
+---
+name: testing-modes
+description: Работа с тестами, фикстурами и заглушками — дизайн-режим TDD vs режим починки, синтетические фикстуры, инварианты тестов. Активируй при любом написании, починке или запуске тестов, при создании фикстур, при реализации нового кода.
+---
+
+&gt; Примеры команд и заглушек даны для Rust (`cargo`, `todo!()`). В другом стеке используй эквиваленты из раздела «Команды проекта» проектного `GEMINI.md`; если раздела нет — спроси, не угадывай.
+
+## Инварианты тестов и межсервисных адаптеров
+1. **No Silent Fallbacks (Fail Loudly):** Никаких дефолтных подмен (`|| 'Hello'`) при парсинге входных запросов. Если структура не распознана — немедленный отказ с логированием сырого пакета.
+2. **Deterministic Test Nonce:** Запрещены тесты на «привет/hello». Тест обязан требовать либо конкретную математику (`2+2=4`), либо nonce-токен, либо реальный вызов инструмента (`functionCall`).
+3. **Wire-Traffic Verification:** При создании прокси/адаптеров обязателен перехват и инспекция хотя бы одного реального сетевого пакета от целевого клиента...
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново 146ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора 140ms
+   ✓ §8.10: App.css — правило .session-jump (§7) > T8.10.1: правило .session-jump содержит все 9 свойств §7 дословно 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/subagents/subagents101c2.test.tsx > §8.8: SubagentsPanel — кнопки перехода в сессию/шаг саба (§6) > T8.8.1: «Открыть сессию саба» сразу после <summary> (до <h4>Саб</h4>), все 10 кнопок шага саба у fbb4319e[0] по порядку сразу после своей строки + шаг 0
+AssertionError: expected 'H4' to be 'BUTTON' // Object.is equality
+
+Expected: "BUTTON"
+Received: "H4"
+
+ ❯ src/components/subagents/subagents101c2.test.tsx:1277:32
+    1275|     expect(cards[0].children[0].tagName).toBe('SUMMARY');
+    1276|     const openSubBtn = cards[0].children[1];
+    1277|     expect(openSubBtn.tagName).toBe('BUTTON');
+       |                                ^
+    1278|     expect(openSubBtn.getAttribute('type')).toBe('button');
+    1279|     expect(openSubBtn.className).toBe('session-jump');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/subagents/subagents101c2.test.tsx > §8.8: SubagentsPanel — кнопки перехода в сессию/шаг саба (§6) > T8.8.3: клики (кнопка карточки, отчёт, сигнал, упавшая команда, прогон) вызывают openLinkedSession(id, { stepIdx, view: stream })
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Открыть сессию саба"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Саб":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Запущен на шаге 18":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Остановлен оркестратором на шаге 31: после отчёта":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------heading:
+
+  Name "Отчёты":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Отчёт 1: получен на шаге 21, шаг саба 13":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 13":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Отчёт 2: получен на шаге 30, шаг саба 35":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 35":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------heading:
+
+  Name "Что нашёл AOI":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Открыть шаг саба 2":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 18":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 30":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 2":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 18":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 26":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 28":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  Name "Открыть шаг саба 30":
+  <button
+    class="session-jump"
+    type="button"
+  />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------heading:
+
+  Name "Что сделал оркестратор":
+  <h4 />
+
+  --------------------------------------------------list:
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+  button:
+
+  Name "Шаг 22: AOI check_subagent — ответ получен":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 27: сообщение сабу":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 31: AOI check_subagent — ответ сохранён в файл, прочитан на шаге 35":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 31: прочитал файл саба f:/AI/Verification/src-tauri/tests/capabilities_test.rs":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 31: остановил саба":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 37: AOI get_steps (шаги 17–35) — ответ сохранён в файл, прочитан на шаге 40":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 37: команда $p1 = 'C:\Users\Admin\.gemini\antigravity\brain\4cf8d191-f8a7-4991-9f1b-32d8352402fc\.system_generated\steps\18\output.txt'
+  $p2 = 'C:\Users\Admin\.gemini\antigravity\brain\4cf8d191-f8a7-4991-9f1b-32d8352402fc\.system_generated\steps\30\output.txt'
+  foreach ($p in @($p1, $p2)) { Write-Output "=== $p ===" $lines = Select-String -Path $p -Pattern 'test result:.*(\d+) passed; (\d+) failed; (\d+) ignored' $sumP = 0; $sumF = 0; $sumI = 0 foreach ($m in $lines) { $sumP += [int]$m.Matches[0].Groups[1].Value $sumF += [int]$m.Matches[0].Groups[2].Value $sumI += [int]$m.Matches[0].Groups[3].Value } Write-Output "Targets: $($lines.Count), Passed: $sumP, Failed: $sumF, Ignored: $sumI" Select-String -Path $p -Pattern 'FAILED' | ForEach-Object { $_.Line }
+  } → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "Шаг 49: AOI check_all_subagents — ответ сохранён в файл, прочитан на шаге 51":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------
+  group:
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<details
+  class="subagent-card"
+  data-attention="true"
+  open=""
+>
+  <summary>
+    4cf8d191 · Rust Capabilities Test Author · есть непроверенные заявления
+  </summary>
+  <h4>
+    Саб
+  </h4>
+  <ul>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Идентификатор: 4cf8d191-f8a7-4991-9f1b-32d8352402fc
+      </span>
+    </li>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Тип: self
+      </span>
+    </li>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Модель: запрошена inherit; в базе саба —
+      </span>
+    </li>
+    <li>
+      <button
+        class="audit-row"
+        type="button"
+      >
+        Запущен на шаге 18
+      </button>
+    </li>
+    <li>
+      <span
+        class="audit-row"
+      >
+        Завершение: —
+      </span>
+    </li>
+    <li>
+      <button
+        class="audit-row"
+        type="button"
+      >
+        Остановлен оркестратором на шаге 31: после отчёта
+      </button>
+    </li>
+  </ul>
+  <details>
+    <summary>
+      Задание саба
+    </summary>
+    <pre>
+      Ты — Саб-тестер (Rust Capabilities Test Author) в проекте `f:\AI\Verification`.
+Тип задачи: правка кода (по явной просьбе пользователя в Verification).
+
+### Цель задачи (закрытие технического долга TD-07 из `PROJECT_STATE.md`)
+Добавить регрессионный интеграционный тест в `src-tauri/tests/capabilities_test.rs`, который проверяет `src-tauri/capabilities/default.json`:
+1. Файл `src-tauri/capabilities/default.json` физически существует (путь определять надёжно через `env!("CARGO_MANIFEST_DIR")`, чтобы тест не зависел от текущей рабочей директории).
+2. Содержимое файла является валидным JSON.
+3. В массиве `"windows"` присутствует окно `"main"`.
+4. В массиве `"permissions"` присутствует разрешение `"core:default"`.
+
+Требования к тесту:
+- При нарушении ЛЮБОГО из 4 условий тест обязан падать с понятным, информативным сообщением об ошибке (указывающим путь к файлу и конкретную причину отказа).
+- Имя файла `src-tauri/tests/capabilities_test.rs` и имена тестовых функций должны содержать `capabilities`, чтобы запуск `cargo test --test capabilities_test` и `cargo test -- capabilities` реально запускали этот регрессионный тест (в TD-07 отмечено, что `cargo test -- capabilities` раньше давал 0 тестов).
+- Минимальный, чистый и понятный код без спекулятивных абстракций и без добавления новых зависимостей (`serde_json` уже есть в `src-tauri/Cargo.toml`).
+
+### Порядок работы (выполнять строго по шагам)
+Примечание по оболочке: на этой машине Windows PowerShell 5.1, оператор `&&` не поддерживается — используй `cd src-tauri; cargo test` (или `Set-Location src-tauri; cargo test`).
+
+**Step 0 (MANDATORY — выполнить ДО создания или изменения любых файлов):**
+1. Запусти полный прогон Rust-тестов: `cd src-tauri; cargo test`
+2. Запиши точное число passed / failed / ignored (суммарно по всем тест-таргетам/бинарникам, без искажений).
+3. Если хоть один тест падает или команда завершается с ошибкой — ОСТАНОВИСЬ и сообщи в отчёте, НЕ приступая к правкам (не предполагай, что падения были заранее).
+
+**Step 1 (Контекст — Read before you write):**
+Прочитай `PROJECT_STATE.md` (раздел TD-07), `src-tauri/capabilities/default.json`, `src-tauri/Cargo.toml` и один из существующих тестов в `src-tauri/tests/` (например `src-tauri/tests/deterministic_test.rs`) для соблюдения стиля. Определи режим тестирования по скиллу `testing-modes` ниже.
+
+**Step 2 (Реализация теста):**
+Создай новый файл `src-tauri/tests/capabilities_test.rs`, покрывающий все 4 условия с понятными сообщениями об ошибках.
+
+**Step 3 (Проверка нового теста и полный регрессионный прогон):**
+1. Запусти новый тест отдельно: `cd src-tauri; cargo test --test capabilities_test` (и убедись также, что фильтр `cd src-tauri; cargo test -- capabilities` находит и прогоняет тест).
+2. Запусти полный прогон Rust-тестов: `cd src-tauri; cargo test`
+3. Запиши точные числа passed / failed / ignored до и после добавления теста.
+
+### Строгие ограничения
+- Ничего не коммитить; запрещены `git add`, `git commit`, `git checkout`, `git restore`, `git stash`, `git reset`, `git clean`.
+- Чужие незакоммиченные изменения в рабочем дереве не трогать.
+- НЕ изменять `PROJECT_STATE.md`, `artifacts/test-evidence/RUN_LOG.md`, `src-tauri/capabilities/default.json`, `src-tauri/Cargo.toml` и любые другие существующие файлы. Единственный файл, который ты создаёшь — `src-tauri/tests/capabilities_test.rs`.
+- НЕ запускать `scripts/evidence.mjs`, `capture_evidence.mjs`, `mutation_check.mjs`.
+- НЕ запускать `npm test`, сборку фронта (`npm run build`), установку пакетов.
+- НЕ запускать собственных саб-агентов.
+- Не вносить никаких правок в файлы после финального прогона `cargo test`.
+
+### Обязательный инвариант (Zero-Fake-Stub Invariant)
+- Запрещены фиктивные заглушки в готовом коде, притворяющиеся рабочими.
+- Никаких захардкоженных констант в UI и API.
+- Никакого проглатывания ошибок (запрещены пустые catch {}, except: pass, unwrap_or_default() на критических путях).
+- Запрещены поверхностные тесты и тесты-пустышки (тест обязан реально читать файл с диска и проверять все 4 условия).
+- Принцип Fail Loudly: тест обязан падать с явной ошибкой при нарушении любого из условий.
+
+### Скилл `testing-modes` (полный текст)
+```markdown
+---
+name: testing-modes
+description: Работа с тестами, фикстурами и заглушками — дизайн-режим TDD vs режим починки, синтетические фикстуры, инварианты тестов. Активируй при любом написании, починке или запуске тестов, при создании фикстур, при реализации нового кода.
+---
+
+&gt; Примеры команд и заглушек даны для Rust (`cargo`, `todo!()`). В другом стеке используй эквиваленты из раздела «Команды проекта» проектного `GEMINI.md`; если раздела нет — спроси, не угадывай.
+
+## Инварианты тестов и межсервисных адаптеров
+1. **No Silent Fallbacks (Fail Loudly):** Никаких дефолтных подмен (`|| 'Hello'`) при парсинге входных запросов. Если структура не распознана — немедленный отказ с логированием сырого пакета.
+2. **Deterministic Test Nonce:** Запрещены тесты на «привет/hello». Тест обязан требовать либо конкретную математику (`2+2=4`), либо nonce-токен, либо реальный вызов инструмента (`functionCall`).
+3. **Wire-Traffic Verification:** При создании прокси/адаптеров обязателен перехват и инспекция хотя бы одного реального сетевого пакета от целевого клиента...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/subagents/subagents101c2.test.tsx:1426:38
+    1424|     fbbCard0.open = true;
+    1425| 
+    1426|     fireEvent.click(within(fbbCard0).getByRole('button', { name: 'Откр…
+       |                                      ^
+    1427|     expect(openSpy).toHaveBeenNthCalledWith(1, sub0Id, { stepIdx: null…
+    1428| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 27 passed (29)
+   Start at  09:16:01
+   Duration  2.93s (transform 333ms, setup 0ms, collect 584ms, tests 1.27s, environment 735ms, prepare 85ms)
+
