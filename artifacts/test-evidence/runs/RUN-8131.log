@@ -1,0 +1,406 @@
+{
+  "browser": "Chrome",
+  "url": "http://localhost:1431/src/demo/index.html",
+  "results": {
+    "dark": {
+      "theme": "dark",
+      "s1_audit": {
+        "verdictTop": 343.59,
+        "verdictBottom": 362.44,
+        "panelTop": 330.59,
+        "panelBottom": 766.61,
+        "verdictVisibleWithoutScroll": true,
+        "verdictIsFirstChild": true,
+        "verdictText": "Вердикт: Нарушения",
+        "settingsOpen": false,
+        "settingsBg": "rgb(30, 32, 37)",
+        "settingsBorder": "solid 1px",
+        "panelClientHeight": 436,
+        "panelScrollHeight": 2888
+      },
+      "s2_stream_open": {
+        "streamTop": 330.59,
+        "streamHeight": 436.02,
+        "streamClientHeight": 436,
+        "streamScrollHeight": 3090,
+        "toggleText": "Скрыть сведения",
+        "toggleAriaExpanded": "true",
+        "togglePosition": "absolute",
+        "toggleTop": 51,
+        "toggleRight": 780,
+        "hasDl": true,
+        "hasTelemetry": true
+      },
+      "s2_stream_hidden": {
+        "streamTop": 115.69,
+        "streamHeight": 650.92,
+        "streamClientHeight": 651,
+        "streamScrollHeight": 3090,
+        "toggleText": "Показать сведения",
+        "toggleAriaExpanded": "false",
+        "togglePosition": "absolute",
+        "toggleTop": 51,
+        "toggleRight": 780,
+        "hasDl": false,
+        "hasTelemetry": false
+      },
+      "s2_after_switch_75424907": {
+        "streamTop": 115.69,
+        "streamHeight": 650.92,
+        "streamClientHeight": 651,
+        "streamScrollHeight": 2790,
+        "toggleText": "Показать сведения",
+        "toggleAriaExpanded": "false",
+        "togglePosition": "absolute",
+        "toggleTop": 51,
+        "toggleRight": 780,
+        "hasDl": false,
+        "hasTelemetry": false
+      },
+      "s3_files": {
+        "panelClientHeight": 436,
+        "panelScrollHeight": 1803,
+        "panelClientWidth": 440,
+        "panelScrollWidth": 440,
+        "panelOverflowY": "auto",
+        "scrollTopAfterSet600": 600,
+        "panelTop": 330.59,
+        "toolbarTop": 330.59,
+        "toolbarHeight": 62.78,
+        "topDeltaPx": 0,
+        "stickyAligned": true,
+        "toolbarPosition": "sticky",
+        "toolbarBg": "rgb(23, 24, 28)"
+      },
+      "s4_viewports": {
+        "1280x800": {
+          "page": {
+            "scrollWidth": 1280,
+            "clientWidth": 1280,
+            "scrollHeight": 800,
+            "clientHeight": 800,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "row",
+          "layoutOverflowY": "hidden",
+          "resizeHandleDisplay": "block",
+          "left": {
+            "width": 320,
+            "top": 39,
+            "height": 739.61
+          },
+          "section": {
+            "width": 472,
+            "top": 39,
+            "height": 739.61
+          },
+          "right": {
+            "width": 480,
+            "top": 39,
+            "height": 739.61
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        },
+        "960x700": {
+          "page": {
+            "scrollWidth": 960,
+            "clientWidth": 960,
+            "scrollHeight": 700,
+            "clientHeight": 700,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "row",
+          "layoutOverflowY": "hidden",
+          "resizeHandleDisplay": "block",
+          "left": {
+            "width": 234.28,
+            "top": 39,
+            "height": 639.61
+          },
+          "section": {
+            "width": 360,
+            "top": 39,
+            "height": 639.61
+          },
+          "right": {
+            "width": 357.72,
+            "top": 39,
+            "height": 639.61
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        },
+        "683x700": {
+          "page": {
+            "scrollWidth": 683,
+            "clientWidth": 683,
+            "scrollHeight": 700,
+            "clientHeight": 700,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "column",
+          "layoutOverflowY": "auto",
+          "resizeHandleDisplay": "none",
+          "left": {
+            "width": 683,
+            "top": 65,
+            "height": 276.11
+          },
+          "section": {
+            "width": 683,
+            "top": 341.11,
+            "height": 521.56
+          },
+          "right": {
+            "width": 683,
+            "top": 862.67,
+            "height": 81.78
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        },
+        "320x640": {
+          "page": {
+            "scrollWidth": 320,
+            "clientWidth": 320,
+            "scrollHeight": 640,
+            "clientHeight": 640,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "column",
+          "layoutOverflowY": "auto",
+          "resizeHandleDisplay": "none",
+          "left": {
+            "width": 320,
+            "top": 119.78,
+            "height": 224.47
+          },
+          "section": {
+            "width": 320,
+            "top": 344.25,
+            "height": 424
+          },
+          "right": {
+            "width": 320,
+            "top": 768.25,
+            "height": 81.78
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    "light": {
+      "theme": "light",
+      "s1_audit": {
+        "verdictTop": 343.59,
+        "verdictBottom": 362.44,
+        "panelTop": 330.59,
+        "panelBottom": 766.61,
+        "verdictVisibleWithoutScroll": true,
+        "verdictIsFirstChild": true,
+        "verdictText": "Вердикт: Нарушения",
+        "settingsOpen": false,
+        "settingsBg": "rgb(247, 248, 250)",
+        "settingsBorder": "solid 1px",
+        "panelClientHeight": 436,
+        "panelScrollHeight": 2888
+      },
+      "s2_stream_open": {
+        "streamTop": 330.59,
+        "streamHeight": 436.02,
+        "streamClientHeight": 436,
+        "streamScrollHeight": 3090,
+        "toggleText": "Скрыть сведения",
+        "toggleAriaExpanded": "true",
+        "togglePosition": "absolute",
+        "toggleTop": 51,
+        "toggleRight": 780,
+        "hasDl": true,
+        "hasTelemetry": true
+      },
+      "s2_stream_hidden": {
+        "streamTop": 115.69,
+        "streamHeight": 650.92,
+        "streamClientHeight": 651,
+        "streamScrollHeight": 3090,
+        "toggleText": "Показать сведения",
+        "toggleAriaExpanded": "false",
+        "togglePosition": "absolute",
+        "toggleTop": 51,
+        "toggleRight": 780,
+        "hasDl": false,
+        "hasTelemetry": false
+      },
+      "s2_after_switch_75424907": {
+        "streamTop": 115.69,
+        "streamHeight": 650.92,
+        "streamClientHeight": 651,
+        "streamScrollHeight": 2790,
+        "toggleText": "Показать сведения",
+        "toggleAriaExpanded": "false",
+        "togglePosition": "absolute",
+        "toggleTop": 51,
+        "toggleRight": 780,
+        "hasDl": false,
+        "hasTelemetry": false
+      },
+      "s3_files": {
+        "panelClientHeight": 436,
+        "panelScrollHeight": 1803,
+        "panelClientWidth": 440,
+        "panelScrollWidth": 440,
+        "panelOverflowY": "auto",
+        "scrollTopAfterSet600": 600,
+        "panelTop": 330.59,
+        "toolbarTop": 330.59,
+        "toolbarHeight": 62.78,
+        "topDeltaPx": 0,
+        "stickyAligned": true,
+        "toolbarPosition": "sticky",
+        "toolbarBg": "rgb(238, 240, 243)"
+      },
+      "s4_viewports": {
+        "1280x800": {
+          "page": {
+            "scrollWidth": 1280,
+            "clientWidth": 1280,
+            "scrollHeight": 800,
+            "clientHeight": 800,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "row",
+          "layoutOverflowY": "hidden",
+          "resizeHandleDisplay": "block",
+          "left": {
+            "width": 320,
+            "top": 39,
+            "height": 739.61
+          },
+          "section": {
+            "width": 472,
+            "top": 39,
+            "height": 739.61
+          },
+          "right": {
+            "width": 480,
+            "top": 39,
+            "height": 739.61
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        },
+        "960x700": {
+          "page": {
+            "scrollWidth": 960,
+            "clientWidth": 960,
+            "scrollHeight": 700,
+            "clientHeight": 700,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "row",
+          "layoutOverflowY": "hidden",
+          "resizeHandleDisplay": "block",
+          "left": {
+            "width": 234.28,
+            "top": 39,
+            "height": 639.61
+          },
+          "section": {
+            "width": 360,
+            "top": 39,
+            "height": 639.61
+          },
+          "right": {
+            "width": 357.72,
+            "top": 39,
+            "height": 639.61
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        },
+        "683x700": {
+          "page": {
+            "scrollWidth": 683,
+            "clientWidth": 683,
+            "scrollHeight": 700,
+            "clientHeight": 700,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "column",
+          "layoutOverflowY": "auto",
+          "resizeHandleDisplay": "none",
+          "left": {
+            "width": 683,
+            "top": 65,
+            "height": 276.11
+          },
+          "section": {
+            "width": 683,
+            "top": 341.11,
+            "height": 521.56
+          },
+          "right": {
+            "width": 683,
+            "top": 862.67,
+            "height": 81.78
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        },
+        "320x640": {
+          "page": {
+            "scrollWidth": 320,
+            "clientWidth": 320,
+            "scrollHeight": 640,
+            "clientHeight": 640,
+            "noHorizontalScroll": true
+          },
+          "layoutFlexDirection": "column",
+          "layoutOverflowY": "auto",
+          "resizeHandleDisplay": "none",
+          "left": {
+            "width": 320,
+            "top": 119.78,
+            "height": 224.47
+          },
+          "section": {
+            "width": 320,
+            "top": 344.25,
+            "height": 424
+          },
+          "right": {
+            "width": 320,
+            "top": 768.25,
+            "height": 81.78
+          },
+          "sidebarOverflowCount": 0,
+          "sidebarOverflows": [],
+          "sessionHeaderOverflowCount": 0,
+          "sessionHeaderOverflows": []
+        }
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  }
+}

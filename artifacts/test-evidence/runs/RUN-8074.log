@@ -1,0 +1,34 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit src/components/diff src/components/session
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 392ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 627ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида  351ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 735ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  467ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 1046ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 862ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  461ms
+ ✓ src/components/audit/AuditPanel.72a.test.tsx (8 tests) 1291ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > promptScope по умолчанию смягчает правку package.json (назван в задании) до предупреждения, а снятие флажка делает её ошибкой  397ms
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 3386ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  482ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 564ms
+   ✓ SessionPane: вкладка «Файлы» (B7) > S1: третья кнопка «Файлы» в группе «Вид сессии» с aria-pressed  372ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 449ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 494ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 302ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 446ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  443ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 85ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 351ms
+
+ Test Files  14 passed (14)
+      Tests  115 passed (115)
+   Start at  20:31:04
+   Duration  7.17s (transform 1.84s, setup 0ms, collect 8.34s, tests 11.03s, environment 20.24s, prepare 2.22s)
+

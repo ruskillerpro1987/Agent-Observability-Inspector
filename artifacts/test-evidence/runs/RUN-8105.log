@@ -1,0 +1,147 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.layout82.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.layout82.test.tsx (11 tests | 7 failed) 408ms
+   × Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание» 176ms
+     → expected false to be true // Object.is equality
+   × Разметка 8.2 — 4.1: AuditPanel с корнем > ошибки настроек ul.audit-errors выводятся после details.audit-settings и перед «Задание» 45ms
+     → expected false to be true // Object.is equality
+   × Разметка 8.2 — 4.2: AuditPanel без корня > details.audit-settings открыт первым ребёнком, последний ребёнок — статус «…укажите его в поле выше.», вердикта и кнопок нет 6ms
+     → expected false to be true // Object.is equality
+   × Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > с корнем: стереть корень → тот же элемент поля, вердикта нет; ввести обратно → тот же элемент поля, вердикт первым ребёнком 28ms
+     → expected null not to be null
+   × Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > без корня: ввести корень → тот же элемент details, остаётся открытым, стоит ребёнком [3], вердикт первым ребёнком 6ms
+     → expected false to be true // Object.is equality
+   × Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > с корнем: открыть через open = true и перерисовать → открыт (тот же элемент); закрыть и перерисовать → закрыт 27ms
+     → expected null not to be null
+   × Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > без корня: закрыть через open = false и перерисовать → остаётся закрытым (тот же элемент) 5ms
+     → expected null not to be null
+   ✓ Разметка 8.2 — 4.5: сведения сессии в SessionPane > по умолчанию: ребёнок [1] — button с классом ровно session-info-toggle, type="button", aria-expanded="true", «Скрыть сведения»; видны dl и «Телеметрия модели» 9ms
+   ✓ Разметка 8.2 — 4.5: сведения сессии в SessionPane > щелчок скрывает dl и телеметрию (первые три ребёнка: H2, BUTTON.session-info-toggle, DIV.view-switch); повторный щелчок возвращает их 16ms
+   ✓ Разметка 8.2 — 4.5: сведения сессии в SessionPane > скрытые сведения остаются скрытыми после переключения на «Аудит» и после смены сессии в хранилище 56ms
+   ✓ Разметка 8.2 — 4.6: закреплённая панель кнопок FilesPanel > первый ребёнок .files-panel — div.files-toolbar с .timetravel-bar и [role="radiogroup"]; «С шага…» добавляет селект «Базовый шаг» третьим ребёнком; тело вне обёртки 34ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание»
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/App.layout82.test.tsx:130:59
+    128|     const settings = kids[3] as HTMLDetailsElement;
+    129|     expect(settings.tagName).toBe('DETAILS');
+    130|     expect(settings.classList.contains('audit-settings')).toBe(true);
+       |                                                           ^
+    131|     expect(settings.open).toBe(false);
+    132|     expect(settings.hasAttribute('open')).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.1: AuditPanel с корнем > ошибки настроек ul.audit-errors выводятся после details.audit-settings и перед «Задание»
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/App.layout82.test.tsx:163:58
+    161|     const kids = [...panel.children];
+    162|     expect(kids[3].tagName).toBe('DETAILS');
+    163|     expect(kids[3].classList.contains('audit-settings')).toBe(true);
+       |                                                          ^
+    164|     expect(kids[4].tagName).toBe('UL');
+    165|     expect(kids[4].classList.contains('audit-errors')).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.2: AuditPanel без корня > details.audit-settings открыт первым ребёнком, последний ребёнок — статус «…укажите его в поле выше.», вердикта и кнопок нет
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/App.layout82.test.tsx:182:59
+    180|     const settings = kids[0] as HTMLDetailsElement;
+    181|     expect(settings.tagName).toBe('DETAILS');
+    182|     expect(settings.classList.contains('audit-settings')).toBe(true);
+       |                                                           ^
+    183|     expect(settings.open).toBe(true);
+    184|     expect(settings.children).toHaveLength(2);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > с корнем: стереть корень → тот же элемент поля, вердикта нет; ввести обратно → тот же элемент поля, вердикт первым ребёнком
+AssertionError: expected null not to be null
+ ❯ src/App.layout82.test.tsx:206:31
+    204|     const panel = screen.getByRole('region', { name: 'Аудит сессии' });
+    205|     const detailsBefore = panel.querySelector('details.audit-settings'…
+    206|     expect(detailsBefore).not.toBeNull();
+       |                               ^
+    207| 
+    208|     const inputBefore = screen.getByLabelText('Корень проекта') as HTM…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > без корня: ввести корень → тот же элемент details, остаётся открытым, стоит ребёнком [3], вердикт первым ребёнком
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ src/App.layout82.test.tsx:233:65
+    231|     expect(detailsBefore).not.toBeNull();
+    232|     expect(detailsBefore!.tagName).toBe('DETAILS');
+    233|     expect(detailsBefore!.classList.contains('audit-settings')).toBe(t…
+       |                                                                 ^
+    234|     expect(detailsBefore!.open).toBe(true);
+    235| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > с корнем: открыть через open = true и перерисовать → открыт (тот же элемент); закрыть и перерисовать → закрыт
+AssertionError: expected null not to be null
+ ❯ src/App.layout82.test.tsx:254:25
+    252|     const panel = screen.getByRole('region', { name: 'Аудит сессии' });
+    253|     const details = panel.querySelector('details.audit-settings') as H…
+    254|     expect(details).not.toBeNull();
+       |                         ^
+    255|     expect(details!.open).toBe(false);
+    256| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > без корня: закрыть через open = false и перерисовать → остаётся закрытым (тот же элемент)
+AssertionError: expected null not to be null
+ ❯ src/App.layout82.test.tsx:277:25
+    275|     const panel = screen.getByRole('region', { name: 'Аудит сессии' });
+    276|     const details = panel.querySelector('details.audit-settings') as H…
+    277|     expect(details).not.toBeNull();
+       |                         ^
+    278|     expect(details!.open).toBe(true);
+    279| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 4 passed (11)
+   Start at  20:36:26
+   Duration  2.34s (transform 344ms, setup 0ms, collect 598ms, tests 408ms, environment 887ms, prepare 162ms)
+

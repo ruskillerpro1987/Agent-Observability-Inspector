@@ -1,0 +1,52 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css82.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css82.test.ts (18 tests | 1 failed) 15ms
+   ✓ App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > section: position: relative, flex: 1 1 0%, min-width: 360px и сохранённые свойства колонки 2ms
+   ✓ App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .panel по-прежнему имеет flex: 0 0 auto 0ms
+   ✓ App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > .panel следует после .panel и задаёт flex-shrink: 1 и min-width: 160px 1ms
+   ✓ App.css 8.2 — 4.7: кнопка сведений сессии (п.2.2) > .session-info-toggle: position: absolute, top: 12px, right: 16px, padding: 1px 8px, font-size: 11px 0ms
+   ✓ App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-head: flex-wrap: wrap при сохранении остальных свойств 0ms
+   ✓ App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-controls select: min-width: 0 0ms
+   ✓ App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar > section[aria-label="Открытый файл"] и > p: колонка с переносом длинного пути 0ms
+   ✓ App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings: отступы, рамка, скругление и фон панели 0ms
+   ✓ App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings > summary, [open] > summary и > .audit-form 0ms
+   ✓ App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar: position: sticky, top: 0, z-index: 1, flex с переносом, нижняя граница и фон --aoi-bg 0ms
+   ✓ App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar > .timetravel-bar и > [role="radiogroup"] убирают нижний отступ 0ms
+   ✓ App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > в файле ровно один @media-блок (max-width: 759px) в конце файла, и все правила с условием лежат в нём 0ms
+   ✓ App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout: flex-direction: column и overflow-y: auto (отдельно от верхнего уровня) 0ms
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > .panel: flex: 0 0 auto, width: auto !important, min-width: 0, max-height: 45% 6ms
+     → expected 'auto' to be 'auto !important' // Object.is equality
+   ✓ App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media [data-panel="left"] и [data-panel="right"]: горизонтальные границы вместо боковых 0ms
+   ✓ App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .resize-handle: display: none (верхнеуровневая ручка не скрыта) 0ms
+   ✓ App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > section: flex: 0 0 auto, min-width: 0, height: 85%, min-height: 320px 0ms
+   ✓ App.css 8.2 — 4.9: уникальность правил на каждом уровне > нет двух правил с одинаковым списком селекторов на верхнем уровне и отдельно внутри @media 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > .panel: flex: 0 0 auto, width: auto !important, min-width: 0, max-height: 45%
+AssertionError: expected 'auto' to be 'auto !important' // Object.is equality
+
+Expected: "auto !important"
+Received: "auto"
+
+ ❯ tests/app_css82.test.ts:455:28
+    453|     const d = getRule('.layout > .panel', NARROW_MEDIA).decls;
+    454|     expect(d.get('flex')).toBe('0 0 auto');
+    455|     expect(d.get('width')).toBe('auto !important');
+       |                            ^
+    456|     expect(d.get('min-width')).toBe('0');
+    457|     expect(d.get('max-height')).toBe('45%');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  20:35:48
+   Duration  383ms (transform 46ms, setup 0ms, collect 53ms, tests 15ms, environment 0ms, prepare 94ms)
+

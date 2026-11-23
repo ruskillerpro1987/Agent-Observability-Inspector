@@ -1,0 +1,157 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css82.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css82.test.ts (18 tests | 6 failed) 24ms
+   ✓ App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > section: position: relative, flex: 1 1 0%, min-width: 360px и сохранённые свойства колонки 3ms
+   ✓ App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .panel по-прежнему имеет flex: 0 0 auto 0ms
+   ✓ App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > .panel следует после .panel и задаёт flex-shrink: 1 и min-width: 160px 1ms
+   ✓ App.css 8.2 — 4.7: кнопка сведений сессии (п.2.2) > .session-info-toggle: position: absolute, top: 12px, right: 16px, padding: 1px 8px, font-size: 11px 0ms
+   ✓ App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-head: flex-wrap: wrap при сохранении остальных свойств 0ms
+   ✓ App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-controls select: min-width: 0 0ms
+   ✓ App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar > section[aria-label="Открытый файл"] и > p: колонка с переносом длинного пути 1ms
+   ✓ App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings: отступы, рамка, скругление и фон панели 0ms
+   ✓ App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings > summary, [open] > summary и > .audit-form 1ms
+   ✓ App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar: position: sticky, top: 0, z-index: 1, flex с переносом, нижняя граница и фон --aoi-bg 1ms
+   ✓ App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar > .timetravel-bar и > [role="radiogroup"] убирают нижний отступ 0ms
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > в файле ровно один @media-блок (max-width: 759px) в конце файла, и все правила с условием лежат в нём 8ms
+     → expected '(max-width: 600px)' to be '(max-width: 759px)' // Object.is equality
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout: flex-direction: column и overflow-y: auto (отдельно от верхнего уровня) 3ms
+     → Ожидалось ровно одно правило ".layout" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > .panel: flex: 0 0 auto, width: auto !important, min-width: 0, max-height: 45% 1ms
+     → Ожидалось ровно одно правило ".layout > .panel" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media [data-panel="left"] и [data-panel="right"]: горизонтальные границы вместо боковых 1ms
+     → Ожидалось ровно одно правило "[data-panel="left"]" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .resize-handle: display: none (верхнеуровневая ручка не скрыта) 1ms
+     → Ожидалось ровно одно правило ".resize-handle" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > section: flex: 0 0 auto, min-width: 0, height: 85%, min-height: 320px 1ms
+     → Ожидалось ровно одно правило ".layout > section" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   ✓ App.css 8.2 — 4.9: уникальность правил на каждом уровне > нет двух правил с одинаковым списком селекторов на верхнем уровне и отдельно внутри @media 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > в файле ровно один @media-блок (max-width: 759px) в конце файла, и все правила с условием лежат в нём
+AssertionError: expected '(max-width: 600px)' to be '(max-width: 759px)' // Object.is equality
+
+Expected: "(max-width: 759px)"
+Received: "(max-width: 600px)"
+
+ ❯ tests/app_css82.test.ts:429:45
+    427|   it('в файле ровно один @media-блок (max-width: 759px) в конце файла,…
+    428|     expect(parsed.mediaBlocks).toHaveLength(1);
+    429|     expect(parsed.mediaBlocks[0].condition).toBe(NARROW_MEDIA);
+       |                                             ^
+    430| 
+    431|     const mediaRules = parsed.rules.filter((r) => r.media !== null);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout: flex-direction: column и overflow-y: auto (отдельно от верхнего уровня)
+AssertionError: Ожидалось ровно одно правило ".layout" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:443:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > .panel: flex: 0 0 auto, width: auto !important, min-width: 0, max-height: 45%
+AssertionError: Ожидалось ровно одно правило ".layout > .panel" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:453:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media [data-panel="left"] и [data-panel="right"]: горизонтальные границы вместо боковых
+AssertionError: Ожидалось ровно одно правило "[data-panel="left"]" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:461:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .resize-handle: display: none (верхнеуровневая ручка не скрыта)
+AssertionError: Ожидалось ровно одно правило ".resize-handle" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:471:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > section: flex: 0 0 auto, min-width: 0, height: 85%, min-height: 320px
+AssertionError: Ожидалось ровно одно правило ".layout > section" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:479:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 12 passed (18)
+   Start at  20:35:44
+   Duration  415ms (transform 54ms, setup 0ms, collect 62ms, tests 24ms, environment 0ms, prepare 126ms)
+

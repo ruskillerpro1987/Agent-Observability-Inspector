@@ -1,0 +1,79 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.layout82.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.layout82.test.tsx (11 tests | 3 failed) 526ms
+   ✓ Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание» 278ms
+   ✓ Разметка 8.2 — 4.1: AuditPanel с корнем > ошибки настроек ul.audit-errors выводятся после details.audit-settings и перед «Задание» 41ms
+   ✓ Разметка 8.2 — 4.2: AuditPanel без корня > details.audit-settings открыт первым ребёнком, последний ребёнок — статус «…укажите его в поле выше.», вердикта и кнопок нет 7ms
+   ✓ Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > с корнем: стереть корень → тот же элемент поля, вердикта нет; ввести обратно → тот же элемент поля, вердикт первым ребёнком 46ms
+   ✓ Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > без корня: ввести корень → тот же элемент details, остаётся открытым, стоит ребёнком [3], вердикт первым ребёнком 15ms
+   ✓ Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > с корнем: открыть через open = true и перерисовать → открыт (тот же элемент); закрыть и перерисовать → закрыт 40ms
+   ✓ Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > без корня: закрыть через open = false и перерисовать → остаётся закрытым (тот же элемент) 7ms
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > по умолчанию: ребёнок [1] — button с классом ровно session-info-toggle, type="button", aria-expanded="true", «Скрыть сведения»; видны dl и «Телеметрия модели» 11ms
+     → expected 'false' to be 'true' // Object.is equality
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > щелчок скрывает dl и телеметрию (первые три ребёнка: H2, BUTTON.session-info-toggle, DIV.view-switch); повторный щелчок возвращает их 11ms
+     → expected 'true' to be 'false' // Object.is equality
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > скрытые сведения остаются скрытыми после переключения на «Аудит» и после смены сессии в хранилище 36ms
+     → expected 'true' to be 'false' // Object.is equality
+   ✓ Разметка 8.2 — 4.6: закреплённая панель кнопок FilesPanel > первый ребёнок .files-panel — div.files-toolbar с .timetravel-bar и [role="radiogroup"]; «С шага…» добавляет селект «Базовый шаг» третьим ребёнком; тело вне обёртки 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.5: сведения сессии в SessionPane > по умолчанию: ребёнок [1] — button с классом ровно session-info-toggle, type="button", aria-expanded="true", «Скрыть сведения»; видны dl и «Телеметрия модели»
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ src/App.layout82.test.tsx:301:50
+    299|     expect(toggle.className).toBe('session-info-toggle');
+    300|     expect(toggle.getAttribute('type')).toBe('button');
+    301|     expect(toggle.getAttribute('aria-expanded')).toBe('true');
+       |                                                  ^
+    302|     expect(toggle.textContent).toBe('Скрыть сведения');
+    303| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.5: сведения сессии в SessionPane > щелчок скрывает dl и телеметрию (первые три ребёнка: H2, BUTTON.session-info-toggle, DIV.view-switch); повторный щелчок возвращает их
+AssertionError: expected 'true' to be 'false' // Object.is equality
+
+Expected: "false"
+Received: "true"
+
+ ❯ src/App.layout82.test.tsx:321:50
+    319| 
+    320|     expect(toggle.textContent).toBe('Показать сведения');
+    321|     expect(toggle.getAttribute('aria-expanded')).toBe('false');
+       |                                                  ^
+    322|     expect(pane.querySelector('dl')).toBeNull();
+    323|     expect(screen.queryByRole('region', { name: 'Телеметрия модели' })…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.5: сведения сессии в SessionPane > скрытые сведения остаются скрытыми после переключения на «Аудит» и после смены сессии в хранилище
+AssertionError: expected 'true' to be 'false' // Object.is equality
+
+Expected: "false"
+Received: "true"
+
+ ❯ src/App.layout82.test.tsx:350:57
+    348|     fireEvent.click(screen.getByRole('button', { name: 'Аудит' }));
+    349|     const toggleInAudit = screen.getByRole('button', { name: 'Показать…
+    350|     expect(toggleInAudit.getAttribute('aria-expanded')).toBe('false');
+       |                                                         ^
+    351|     expect(pane.querySelector('dl')).toBeNull();
+    352|     expect(screen.queryByRole('region', { name: 'Телеметрия модели' })…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  20:37:08
+   Duration  2.29s (transform 363ms, setup 0ms, collect 620ms, tests 526ms, environment 787ms, prepare 125ms)
+

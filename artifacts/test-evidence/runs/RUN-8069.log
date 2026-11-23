@@ -1,0 +1,1250 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css82.test.ts src/App.layout82.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css82.test.ts (18 tests | 16 failed) 34ms
+   × App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > section: position: relative, flex: 1 1 0%, min-width: 360px и сохранённые свойства колонки 11ms
+     → expected undefined to be 'relative' // Object.is equality
+   ✓ App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .panel по-прежнему имеет flex: 0 0 auto 1ms
+   × App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > .panel следует после .panel и задаёт flex-shrink: 1 и min-width: 160px 8ms
+     → Ожидалось ровно одно правило ".layout > .panel" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.7: кнопка сведений сессии (п.2.2) > .session-info-toggle: position: absolute, top: 12px, right: 16px, padding: 1px 8px, font-size: 11px 1ms
+     → Ожидалось ровно одно правило ".session-info-toggle" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-head: flex-wrap: wrap при сохранении остальных свойств 1ms
+     → expected undefined to be 'wrap' // Object.is equality
+   × App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-controls select: min-width: 0 1ms
+     → Ожидалось ровно одно правило ".sidebar-controls select" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar > section[aria-label="Открытый файл"] и > p: колонка с переносом длинного пути 1ms
+     → Ожидалось ровно одно правило ".sidebar > section[aria-label="Открытый файл"]" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings: отступы, рамка, скругление и фон панели 1ms
+     → Ожидалось ровно одно правило ".audit-settings" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings > summary, [open] > summary и > .audit-form 1ms
+     → Ожидалось ровно одно правило ".audit-settings > summary" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar: position: sticky, top: 0, z-index: 1, flex с переносом, нижняя граница и фон --aoi-bg 1ms
+     → Ожидалось ровно одно правило ".files-toolbar" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar > .timetravel-bar и > [role="radiogroup"] убирают нижний отступ 1ms
+     → Ожидалось ровно одно правило ".files-toolbar > .timetravel-bar" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > в файле ровно один @media-блок (max-width: 759px) в конце файла, и все правила с условием лежат в нём 1ms
+     → expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout: flex-direction: column и overflow-y: auto (отдельно от верхнего уровня) 1ms
+     → Ожидалось ровно одно правило ".layout" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > .panel: flex: 0 0 auto, width: auto !important, min-width: 0, max-height: 45% 2ms
+     → Ожидалось ровно одно правило ".layout > .panel" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media [data-panel="left"] и [data-panel="right"]: горизонтальные границы вместо боковых 1ms
+     → Ожидалось ровно одно правило "[data-panel="left"]" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .resize-handle: display: none (верхнеуровневая ручка не скрыта) 1ms
+     → Ожидалось ровно одно правило ".resize-handle" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > section: flex: 0 0 auto, min-width: 0, height: 85%, min-height: 320px 1ms
+     → Ожидалось ровно одно правило ".layout > section" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+   ✓ App.css 8.2 — 4.9: уникальность правил на каждом уровне > нет двух правил с одинаковым списком селекторов на верхнем уровне и отдельно внутри @media 1ms
+ ❯ src/App.layout82.test.tsx (11 tests | 11 failed) 553ms
+   × Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание» 270ms
+     → expected 'DIV' to be 'P' // Object.is equality
+   × Разметка 8.2 — 4.1: AuditPanel с корнем > ошибки настроек ul.audit-errors выводятся после details.audit-settings и перед «Задание» 75ms
+     → expected 'P' to be 'DETAILS' // Object.is equality
+   × Разметка 8.2 — 4.2: AuditPanel без корня > details.audit-settings открыт первым ребёнком, последний ребёнок — статус «…укажите его в поле выше.», вердикта и кнопок нет 10ms
+     → expected 'DIV' to be 'DETAILS' // Object.is equality
+   × Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > с корнем: стереть корень → тот же элемент поля, вердикта нет; ввести обратно → тот же элемент поля, вердикт первым ребёнком 52ms
+     → expected null not to be null
+   × Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > без корня: ввести корень → тот же элемент details, остаётся открытым, стоит ребёнком [3], вердикт первым ребёнком 10ms
+     → expected 'DIV' to be 'DETAILS' // Object.is equality
+   × Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > с корнем: открыть через open = true и перерисовать → открыт (тот же элемент); закрыть и перерисовать → закрыт 46ms
+     → expected null not to be null
+   × Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > без корня: закрыть через open = false и перерисовать → остаётся закрытым (тот же элемент) 6ms
+     → expected null not to be null
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > по умолчанию: ребёнок [1] — button с классом ровно session-info-toggle, type="button", aria-expanded="true", «Скрыть сведения»; видны dl и «Телеметрия модели» 8ms
+     → expected 'DL' to be 'BUTTON' // Object.is equality
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > щелчок скрывает dl и телеметрию (первые три ребёнка: H2, BUTTON.session-info-toggle, DIV.view-switch); повторный щелчок возвращает их 40ms
+     → Unable to find an accessible element with the role "button" and name "Скрыть сведения"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          traj-7363ff4a
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > скрытые сведения остаются скрытыми после переключения на «Аудит» и после смены сессии в хранилище 21ms
+     → Unable to find an accessible element with the role "button" and name "Скрыть сведения"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          traj-7363ff4a
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+   × Разметка 8.2 — 4.6: закреплённая панель кнопок FilesPanel > первый ребёнок .files-panel — div.files-toolbar с .timetravel-bar и [role="radiogroup"]; «С шага…» добавляет селект «Базовый шаг» третьим ребёнком; тело вне обёртки 13ms
+     → expected  to have a length of 1 but got +0
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 27 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание»
+AssertionError: expected 'DIV' to be 'P' // Object.is equality
+
+Expected: "P"
+Received: "DIV"
+
+ ❯ src/App.layout82.test.tsx:113:29
+    111| 
+    112|     // [0] p.audit-verdict с role="status"
+    113|     expect(kids[0].tagName).toBe('P');
+       |                             ^
+    114|     expect(kids[0].classList.contains('audit-verdict')).toBe(true);
+    115|     expect(kids[0].getAttribute('role')).toBe('status');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.1: AuditPanel с корнем > ошибки настроек ul.audit-errors выводятся после details.audit-settings и перед «Задание»
+AssertionError: expected 'P' to be 'DETAILS' // Object.is equality
+
+Expected: "DETAILS"
+Received: "P"
+
+ ❯ src/App.layout82.test.tsx:162:29
+    160| 
+    161|     const kids = [...panel.children];
+    162|     expect(kids[3].tagName).toBe('DETAILS');
+       |                             ^
+    163|     expect(kids[3].classList.contains('audit-settings')).toBe(true);
+    164|     expect(kids[4].tagName).toBe('UL');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.2: AuditPanel без корня > details.audit-settings открыт первым ребёнком, последний ребёнок — статус «…укажите его в поле выше.», вердикта и кнопок нет
+AssertionError: expected 'DIV' to be 'DETAILS' // Object.is equality
+
+Expected: "DETAILS"
+Received: "DIV"
+
+ ❯ src/App.layout82.test.tsx:181:30
+    179| 
+    180|     const settings = kids[0] as HTMLDetailsElement;
+    181|     expect(settings.tagName).toBe('DETAILS');
+       |                              ^
+    182|     expect(settings.classList.contains('audit-settings')).toBe(true);
+    183|     expect(settings.open).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > с корнем: стереть корень → тот же элемент поля, вердикта нет; ввести обратно → тот же элемент поля, вердикт первым ребёнком
+AssertionError: expected null not to be null
+ ❯ src/App.layout82.test.tsx:206:31
+    204|     const panel = screen.getByRole('region', { name: 'Аудит сессии' });
+    205|     const detailsBefore = panel.querySelector('details.audit-settings'…
+    206|     expect(detailsBefore).not.toBeNull();
+       |                               ^
+    207| 
+    208|     const inputBefore = screen.getByLabelText('Корень проекта') as HTM…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.3: поле и блок настроек не пересоздаются > без корня: ввести корень → тот же элемент details, остаётся открытым, стоит ребёнком [3], вердикт первым ребёнком
+AssertionError: expected 'DIV' to be 'DETAILS' // Object.is equality
+
+Expected: "DETAILS"
+Received: "DIV"
+
+ ❯ src/App.layout82.test.tsx:232:36
+    230|     const detailsBefore = panel.firstElementChild as HTMLDetailsElemen…
+    231|     expect(detailsBefore).not.toBeNull();
+    232|     expect(detailsBefore!.tagName).toBe('DETAILS');
+       |                                    ^
+    233|     expect(detailsBefore!.classList.contains('audit-settings')).toBe(t…
+    234|     expect(detailsBefore!.open).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > с корнем: открыть через open = true и перерисовать → открыт (тот же элемент); закрыть и перерисовать → закрыт
+AssertionError: expected null not to be null
+ ❯ src/App.layout82.test.tsx:254:25
+    252|     const panel = screen.getByRole('region', { name: 'Аудит сессии' });
+    253|     const details = panel.querySelector('details.audit-settings') as H…
+    254|     expect(details).not.toBeNull();
+       |                         ^
+    255|     expect(details!.open).toBe(false);
+    256| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.4: открытое состояние details.audit-settings не сбрасывается перерисовкой > без корня: закрыть через open = false и перерисовать → остаётся закрытым (тот же элемент)
+AssertionError: expected null not to be null
+ ❯ src/App.layout82.test.tsx:277:25
+    275|     const panel = screen.getByRole('region', { name: 'Аудит сессии' });
+    276|     const details = panel.querySelector('details.audit-settings') as H…
+    277|     expect(details).not.toBeNull();
+       |                         ^
+    278|     expect(details!.open).toBe(true);
+    279| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.5: сведения сессии в SessionPane > по умолчанию: ребёнок [1] — button с классом ровно session-info-toggle, type="button", aria-expanded="true", «Скрыть сведения»; видны dl и «Телеметрия модели»
+AssertionError: expected 'DL' to be 'BUTTON' // Object.is equality
+
+Expected: "BUTTON"
+Received: "DL"
+
+ ❯ src/App.layout82.test.tsx:298:28
+    296| 
+    297|     const toggle = pane.children[1] as HTMLButtonElement;
+    298|     expect(toggle.tagName).toBe('BUTTON');
+       |                            ^
+    299|     expect(toggle.className).toBe('session-info-toggle');
+    300|     expect(toggle.getAttribute('type')).toBe('button');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.5: сведения сессии в SessionPane > щелчок скрывает dl и телеметрию (первые три ребёнка: H2, BUTTON.session-info-toggle, DIV.view-switch); повторный щелчок возвращает их
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Скрыть сведения"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          traj-7363ff4a
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.layout82.test.tsx:317:27
+    315|     const pane = screen.getByRole('region', { name: 'Выбранная сессия'…
+    316| 
+    317|     const toggle = screen.getByRole('button', { name: 'Скрыть сведения…
+       |                           ^
+    318|     fireEvent.click(toggle);
+    319| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.5: сведения сессии в SessionPane > скрытые сведения остаются скрытыми после переключения на «Аудит» и после смены сессии в хранилище
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Скрыть сведения"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          traj-7363ff4a
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.layout82.test.tsx:346:28
+    344|     const pane = screen.getByRole('region', { name: 'Выбранная сессия'…
+    345| 
+    346|     fireEvent.click(screen.getByRole('button', { name: 'Скрыть сведени…
+       |                            ^
+    347| 
+    348|     fireEvent.click(screen.getByRole('button', { name: 'Аудит' }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/27]⎯
+
+ FAIL  src/App.layout82.test.tsx > Разметка 8.2 — 4.6: закреплённая панель кнопок FilesPanel > первый ребёнок .files-panel — div.files-toolbar с .timetravel-bar и [role="radiogroup"]; «С шага…» добавляет селект «Базовый шаг» третьим ребёнком; тело вне обёртки
+AssertionError: expected  to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/App.layout82.test.tsx:381:57
+    379|     expect(panel).not.toBeNull();
+    380| 
+    381|     expect(document.querySelectorAll('.files-toolbar')).toHaveLength(1…
+       |                                                         ^
+    382| 
+    383|     const toolbar = panel!.firstElementChild as HTMLElement | null;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > section: position: relative, flex: 1 1 0%, min-width: 360px и сохранённые свойства колонки
+AssertionError: expected undefined to be 'relative' // Object.is equality
+
+- Expected: 
+"relative"
+
++ Received: 
+undefined
+
+ ❯ tests/app_css82.test.ts:309:31
+    307|   it('.layout > section: position: relative, flex: 1 1 0%, min-width: …
+    308|     const d = getRule('.layout > section').decls;
+    309|     expect(d.get('position')).toBe('relative');
+       |                               ^
+    310|     expect(d.get('display')).toBe('flex');
+    311|     expect(d.get('flex-direction')).toBe('column');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: средняя колонка и боковые панели (п.2.1) > .layout > .panel следует после .panel и задаёт flex-shrink: 1 и min-width: 160px
+AssertionError: Ожидалось ровно одно правило ".layout > .panel" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:330:25
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: кнопка сведений сессии (п.2.2) > .session-info-toggle: position: absolute, top: 12px, right: 16px, padding: 1px 8px, font-size: 11px
+AssertionError: Ожидалось ровно одно правило ".session-info-toggle" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:339:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-head: flex-wrap: wrap при сохранении остальных свойств
+AssertionError: expected undefined to be 'wrap' // Object.is equality
+
+- Expected: 
+"wrap"
+
++ Received: 
+undefined
+
+ ❯ tests/app_css82.test.ts:352:32
+    350|     const d = getRule('.sidebar-head').decls;
+    351|     expect(d.get('display')).toBe('flex');
+    352|     expect(d.get('flex-wrap')).toBe('wrap');
+       |                                ^
+    353|     expect(d.get('align-items')).toBe('center');
+    354|     expect(d.get('gap')).toBe('6px');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar-controls select: min-width: 0
+AssertionError: Ожидалось ровно одно правило ".sidebar-controls select" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:358:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: боковая панель на узком окне (п.2.3) > .sidebar > section[aria-label="Открытый файл"] и > p: колонка с переносом длинного пути
+AssertionError: Ожидалось ровно одно правило ".sidebar > section[aria-label="Открытый файл"]" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:363:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings: отступы, рамка, скругление и фон панели
+AssertionError: Ожидалось ровно одно правило ".audit-settings" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:379:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: настройки аудита (п.2.4) > .audit-settings > summary, [open] > summary и > .audit-form
+AssertionError: Ожидалось ровно одно правило ".audit-settings > summary" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:388:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar: position: sticky, top: 0, z-index: 1, flex с переносом, нижняя граница и фон --aoi-bg
+AssertionError: Ожидалось ровно одно правило ".files-toolbar" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:402:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.7: закреплённая панель кнопок «Файлов» (п.2.5) > .files-toolbar > .timetravel-bar и > [role="radiogroup"] убирают нижний отступ
+AssertionError: Ожидалось ровно одно правило ".files-toolbar > .timetravel-bar" на уровне: верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:417:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > в файле ровно один @media-блок (max-width: 759px) в конце файла, и все правила с условием лежат в нём
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/app_css82.test.ts:428:32
+    426| describe('App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2…
+    427|   it('в файле ровно один @media-блок (max-width: 759px) в конце файла,…
+    428|     expect(parsed.mediaBlocks).toHaveLength(1);
+       |                                ^
+    429|     expect(parsed.mediaBlocks[0].condition).toBe(NARROW_MEDIA);
+    430| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout: flex-direction: column и overflow-y: auto (отдельно от верхнего уровня)
+AssertionError: Ожидалось ровно одно правило ".layout" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:443:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > .panel: flex: 0 0 auto, width: auto !important, min-width: 0, max-height: 45%
+AssertionError: Ожидалось ровно одно правило ".layout > .panel" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:453:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media [data-panel="left"] и [data-panel="right"]: горизонтальные границы вместо боковых
+AssertionError: Ожидалось ровно одно правило "[data-panel="left"]" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:461:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .resize-handle: display: none (верхнеуровневая ручка не скрыта)
+AssertionError: Ожидалось ровно одно правило ".resize-handle" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:471:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/27]⎯
+
+ FAIL  tests/app_css82.test.ts > App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > @media .layout > section: flex: 0 0 auto, min-width: 0, height: 85%, min-height: 320px
+AssertionError: Ожидалось ровно одно правило ".layout > section" на уровне: @media (max-width: 759px): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getRule tests/app_css82.test.ts:302:5
+    300|     matches,
+    301|     `Ожидалось ровно одно правило "${selectorKey}" на уровне: ${scopeL…
+    302|   ).toHaveLength(1);
+       |     ^
+    303|   return matches[0];
+    304| }
+ ❯ tests/app_css82.test.ts:479:15
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/27]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  27 failed | 2 passed (29)
+   Start at  18:29:21
+   Duration  3.05s (transform 523ms, setup 0ms, collect 920ms, tests 587ms, environment 1.15s, prepare 286ms)
+
