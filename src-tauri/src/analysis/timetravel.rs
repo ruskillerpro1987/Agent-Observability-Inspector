@@ -504,7 +504,18 @@ fn parse_numbered_lines(
     Some(content_lines)
 }
 
+fn strip_read_file_timestamps(raw_text: &str) -> Option<&str> {
+    let (line1, after1) = raw_text.split_once('\n')?;
+    let (line2, rest) = after1.split_once('\n')?;
+    if line1.starts_with("Created At: ") && line2.starts_with("Completed At: ") {
+        Some(rest)
+    } else {
+        None
+    }
+}
+
 fn parse_read_file_full_text(raw_text: &str) -> Option<String> {
+    let raw_text = strip_read_file_timestamps(raw_text).unwrap_or(raw_text);
     let (text, trailing_nl) = if let Some(stripped) = raw_text.strip_suffix(NO_NEWLINE_MARKER) {
         (stripped, false)
     } else {

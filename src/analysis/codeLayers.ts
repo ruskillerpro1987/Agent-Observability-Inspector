@@ -266,8 +266,25 @@ function parseNumberedLines(
   return contentLines;
 }
 
+function stripReadFileTimestamps(rawText: string): string | null {
+  const firstNl = rawText.indexOf('\n');
+  if (firstNl === -1) {
+    return null;
+  }
+  const secondNl = rawText.indexOf('\n', firstNl + 1);
+  if (secondNl === -1) {
+    return null;
+  }
+  const line1 = rawText.slice(0, firstNl);
+  const line2 = rawText.slice(firstNl + 1, secondNl);
+  if (line1.startsWith('Created At: ') && line2.startsWith('Completed At: ')) {
+    return rawText.slice(secondNl + 1);
+  }
+  return null;
+}
+
 function parseReadFileFullText(rawText: string): string | null {
-  let text = rawText;
+  let text = stripReadFileTimestamps(rawText) ?? rawText;
   let trailingNewline = true;
   if (text.endsWith(NO_NEWLINE_MARKER)) {
     trailingNewline = false;
