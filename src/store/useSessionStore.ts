@@ -19,6 +19,15 @@ export interface OpenedFile {
   cascadeId: string;
 }
 
+/** Вкладка сессии в средней панели. */
+export type SessionView = 'stream' | 'audit' | 'files' | 'subagents';
+
+/** Куда открыть связанную сессию: шаг (или null) и вкладка. */
+export interface SessionTarget {
+  stepIdx: number | null;
+  view: SessionView;
+}
+
 export interface SessionState {
   list: SessionList | null;
   listStatus: RequestStatus;
@@ -31,10 +40,12 @@ export interface SessionState {
   detailsError: StoreError | null;
   requestEpoch: number;
   selectedStepIdx: number | null;
+  openView: SessionView;
 
   loadSessions: (roots?: string[]) => Promise<void>;
   selectSession: (id: string, roots?: string[]) => Promise<void>;
   openDbFile: (path: string) => Promise<void>;
+  openLinkedSession: (id: string, target: SessionTarget) => Promise<void>;
   selectStep: (idx: number | null) => void;
   clearSelection: () => void;
   reset: () => void;
@@ -50,6 +61,12 @@ function toStoreError(err: unknown): StoreError {
   return { message: String(err), code: null };
 }
 
+/** Путь к базе сессии id в той же папке, что и база path (как Path::parent().join в Rust). */
+export function siblingDbPath(path: string, id: string): string {
+  // CONTRACT-STUB: 10.1-C2 — builder реализует (ТЗ п.2.2)
+  throw new Error(`CONTRACT-STUB: siblingDbPath(${path}, ${id})`);
+}
+
 export const useSessionStore = create<SessionState>()((set, get) => ({
   list: null,
   listStatus: 'idle',
@@ -62,6 +79,7 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
   detailsError: null,
   requestEpoch: 0,
   selectedStepIdx: null,
+  openView: 'stream',
 
   loadSessions: async (roots?: string[]) => {
     const epoch = get().listEpoch + 1;
@@ -168,6 +186,12 @@ export const useSessionStore = create<SessionState>()((set, get) => ({
         detailsError: toStoreError(err),
       });
     }
+  },
+
+  openLinkedSession: async (id: string, target: SessionTarget) => {
+    // CONTRACT-STUB: 10.1-C2 — builder реализует (ТЗ п.2.3); заготовка ничего не делает
+    void id;
+    void target;
   },
 
   selectStep: (idx: number | null) => {

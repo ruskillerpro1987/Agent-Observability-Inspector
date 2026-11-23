@@ -41,6 +41,10 @@ export interface SubCardView {
   filesRead: string[];
   commands: string[];
   actions: ReviewRow[];
+  /** База саба загружена: можно открыть его сессию. */
+  openable: boolean;
+  /** Ключ строки карточки → шаг саба для перехода в его сессию. */
+  subSteps: Record<string, number>;
 }
 
 /** Всё, что показывает вкладка «Сабы». */
@@ -179,6 +183,13 @@ export function subTitle(sub: ReviewSub): string {
     parts.push(signals.join(', '));
   }
   return parts.join(' · ');
+}
+
+/** Шаги саба у строк карточки: отчёты, сигналы, упавшие команды, прогоны тестов, коммиты (только с номером шага). */
+export function subStepLinks(sub: ReviewSub): Record<string, number> {
+  // CONTRACT-STUB: 10.1-C2 — builder реализует (ТЗ п.5.1)
+  void sub;
+  return {};
 }
 
 function buildSubCardView(sub: ReviewSub, events: readonly OrchestratorEvent[]): SubCardView {
@@ -449,6 +460,9 @@ function buildSubCardView(sub: ReviewSub, events: readonly OrchestratorEvent[]):
     filesRead,
     commands,
     actions,
+    // CONTRACT-STUB: 10.1-C2 — builder заменяет (ТЗ п.5.2)
+    openable: false,
+    subSteps: {},
   };
 }
 

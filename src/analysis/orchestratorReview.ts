@@ -41,6 +41,8 @@ export interface ReviewSub {
   last_report_step_idx: number | null;
   aoi_checked_after_last_report: boolean;
   orchestrator_read_files: { path: string; step_idx: number }[];
+  /** Число своих сабов у саба (посредник, если > 0); null, если база саба не загружена. */
+  delegate_count: number | null;
 }
 
 export type AoiCallResult = 'ok' | 'error' | 'missing';
@@ -433,6 +435,8 @@ export function buildOrchestratorReview(
       last_report_step_idx: lastReportStepIdx,
       aoi_checked_after_last_report: aoiCheckedAfterLastReport,
       orchestrator_read_files: orchestratorReadFiles,
+      // CONTRACT-STUB: 10.1-C2 — builder заменяет (ТЗ п.1)
+      delegate_count: null,
     };
   });
 
