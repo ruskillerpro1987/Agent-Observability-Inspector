@@ -1,0 +1,2615 @@
+{
+ "note": "Снимки get_timetravel_snapshot настоящего Rust (c48bf43), записаны 2026-11-23; содержимое файлов — sha256 (UTF-8) и длина в символах JS (UTF-16 не учитывается: только BMP).",
+ "cases": [
+  {
+   "session": "1113c47e-fc8f-43b0-aece-699d1fd533b7",
+   "step_idx": 0,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "1113c47e-fc8f-43b0-aece-699d1fd533b7",
+   "step_idx": 5,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "16d2fec1-6d80-431b-a3fe-9fe1849b1389",
+   "step_idx": 0,
+   "step_count": 24,
+   "first_idx": 0,
+   "last_idx": 23,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "16d2fec1-6d80-431b-a3fe-9fe1849b1389",
+   "step_idx": 23,
+   "step_count": 24,
+   "first_idx": 0,
+   "last_idx": 23,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "2e63b300-bb2e-4b7d-9013-fec018b2eebf",
+   "step_idx": 0,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "2e63b300-bb2e-4b7d-9013-fec018b2eebf",
+   "step_idx": 5,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 0,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 6,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 7,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 8,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 9,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 10,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 11,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 12,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 13,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e0fd3cb4abece97d1b9cb45f82b52c54020333533ac5710d907982f6d27b98eb",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 14,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e0fd3cb4abece97d1b9cb45f82b52c54020333533ac5710d907982f6d27b98eb",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "a2389d5681167f17bda19ca5e084d96a24ffb1a70c0066a7a33023a1d678b8e7",
+     "content_length": 115,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 18,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e0fd3cb4abece97d1b9cb45f82b52c54020333533ac5710d907982f6d27b98eb",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "a2389d5681167f17bda19ca5e084d96a24ffb1a70c0066a7a33023a1d678b8e7",
+     "content_length": 115,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 19,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e0fd3cb4abece97d1b9cb45f82b52c54020333533ac5710d907982f6d27b98eb",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 27,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e0fd3cb4abece97d1b9cb45f82b52c54020333533ac5710d907982f6d27b98eb",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 28,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e0fd3cb4abece97d1b9cb45f82b52c54020333533ac5710d907982f6d27b98eb",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 29,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e0fd3cb4abece97d1b9cb45f82b52c54020333533ac5710d907982f6d27b98eb",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 30,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "38b5329ec8ce973102b9dec456fb1c686b4bfbc92da36fad7836108671104942",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 35,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "38b5329ec8ce973102b9dec456fb1c686b4bfbc92da36fad7836108671104942",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 36,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "38b5329ec8ce973102b9dec456fb1c686b4bfbc92da36fad7836108671104942",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 39,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "38b5329ec8ce973102b9dec456fb1c686b4bfbc92da36fad7836108671104942",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 40,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "38b5329ec8ce973102b9dec456fb1c686b4bfbc92da36fad7836108671104942",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 45,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "38b5329ec8ce973102b9dec456fb1c686b4bfbc92da36fad7836108671104942",
+     "content_length": 2716,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 46,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 60,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 61,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c5aca60be264bf27b61b96742b7aba5fbc062ab7e206969d73b6d4c1b44ba564",
+     "content_length": 19,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 75,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c5aca60be264bf27b61b96742b7aba5fbc062ab7e206969d73b6d4c1b44ba564",
+     "content_length": 19,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 76,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "57ba914342ec2837aa648ea48fa338301b1741ffcb1dbb32fca51eb0cb1488f9",
+     "content_length": 21,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 84,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "57ba914342ec2837aa648ea48fa338301b1741ffcb1dbb32fca51eb0cb1488f9",
+     "content_length": 21,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 85,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/query-docs.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "2f8289ccf6eb7e0eaea841a2fdfaa23d1398cf69dd161a92b1844df73c80b6f8",
+     "content_length": 1675,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "57ba914342ec2837aa648ea48fa338301b1741ffcb1dbb32fca51eb0cb1488f9",
+     "content_length": 21,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 98,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/query-docs.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "2f8289ccf6eb7e0eaea841a2fdfaa23d1398cf69dd161a92b1844df73c80b6f8",
+     "content_length": 1675,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "57ba914342ec2837aa648ea48fa338301b1741ffcb1dbb32fca51eb0cb1488f9",
+     "content_length": 21,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 99,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/query-docs.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "2f8289ccf6eb7e0eaea841a2fdfaa23d1398cf69dd161a92b1844df73c80b6f8",
+     "content_length": 1675,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "57ba914342ec2837aa648ea48fa338301b1741ffcb1dbb32fca51eb0cb1488f9",
+     "content_length": 21,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_test_image.png": {
+     "completeness": "Partial",
+     "deleted": true,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "7363ff4a-5f34-40b5-85c8-0b899c254816",
+   "step_idx": 102,
+   "step_count": 103,
+   "first_idx": 0,
+   "last_idx": 102,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 40,
+     "exit_code": 0
+    },
+    "cargo_test": null
+   },
+   "files": {
+    "c:/users/admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "db0dbf5fd2e883b68fe82dddefafa172be4113cd5ff7c4fb24b8bac967706d9d",
+     "content_length": 2849,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/codegraph/codegraph_explore.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "e4246b6ad8cedcb5093b99f34642b065f4f6afc9ac090543c5512a126b556a81",
+     "content_length": 1594,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/query-docs.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "2f8289ccf6eb7e0eaea841a2fdfaa23d1398cf69dd161a92b1844df73c80b6f8",
+     "content_length": 1675,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/context7/resolve-library-id.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "8281e62241a169e3805cd55e26c926b491a839563c3ce2b503728fa48a4f4f76",
+     "content_length": 2882,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "c:/users/admin/.gemini/antigravity/mcp/grep_app/grep_query.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "c9b077ea4782876df8e21e5cd965a0921949d0b2e73cf5c37874e653fabdc952",
+     "content_length": 821,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/package.json": {
+     "completeness": "Full",
+     "deleted": false,
+     "content_sha256": "4cfba0d2c105c5a8522997d722427c355f59ecc9e6f0d6004240c3d710825a30",
+     "content_length": 143,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_replace_test.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "57ba914342ec2837aa648ea48fa338301b1741ffcb1dbb32fca51eb0cb1488f9",
+     "content_length": 21,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/temp_test_image.png": {
+     "completeness": "Partial",
+     "deleted": true,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 0,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/test_sandbox_capability.txt": {
+     "completeness": "Full",
+     "deleted": true,
+     "content_sha256": "55a348f136e6f3d890b60949032ee5e0eea39fe87182606c137d36bd88367e2a",
+     "content_length": 201,
+     "partial_patches": 0,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 0,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 18,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 19,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 19,
+     "exit_code": 1
+    },
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 40,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 19,
+     "exit_code": 1
+    },
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 41,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 19,
+     "exit_code": 1
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {}
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 48,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 19,
+     "exit_code": 1
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {}
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 49,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 19,
+     "exit_code": 1
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 50,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 19,
+     "exit_code": 1
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 51,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 19,
+     "exit_code": 1
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 52,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 54,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 55,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": {
+     "step_idx": 55,
+     "exit_code": 0
+    },
+    "build": {
+     "step_idx": 55,
+     "exit_code": 0
+    },
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 60,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": {
+     "step_idx": 55,
+     "exit_code": 0
+    },
+    "build": {
+     "step_idx": 55,
+     "exit_code": 0
+    },
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 61,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "build": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 84,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "build": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 85,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "build": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/project_state.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "75424907-12ef-4f9d-b183-6f53a070d806",
+   "step_idx": 92,
+   "step_count": 93,
+   "first_idx": 0,
+   "last_idx": 92,
+   "gates": {
+    "typecheck": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "build": {
+     "step_idx": 61,
+     "exit_code": 0
+    },
+    "tests": {
+     "step_idx": 52,
+     "exit_code": 0
+    },
+    "cargo_test": {
+     "step_idx": 41,
+     "exit_code": 0
+    }
+   },
+   "files": {
+    "f:/ai/antigravity/docs/verifier_guide.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/project_state.md": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    },
+    "f:/ai/antigravity/src/analysis/subagentcheck.ts": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "8a46eebf-2c82-40fc-966b-e5e35efd6f76",
+   "step_idx": 0,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "8a46eebf-2c82-40fc-966b-e5e35efd6f76",
+   "step_idx": 5,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "91d11989-e585-4ced-bfc6-576f90c6c43d",
+   "step_idx": 0,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "91d11989-e585-4ced-bfc6-576f90c6c43d",
+   "step_idx": 5,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "99115745-f794-48b4-9b29-899dd25cfab2",
+   "step_idx": 0,
+   "step_count": 31,
+   "first_idx": 0,
+   "last_idx": 30,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "99115745-f794-48b4-9b29-899dd25cfab2",
+   "step_idx": 30,
+   "step_count": 31,
+   "first_idx": 0,
+   "last_idx": 30,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "a782b9e9-c60c-4b5a-91c0-2ad97c04d255",
+   "step_idx": 0,
+   "step_count": 8,
+   "first_idx": 0,
+   "last_idx": 7,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "a782b9e9-c60c-4b5a-91c0-2ad97c04d255",
+   "step_idx": 7,
+   "step_count": 8,
+   "first_idx": 0,
+   "last_idx": 7,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "a8eb3a39-8fe1-44bb-83d6-aeaca9c55541",
+   "step_idx": 0,
+   "step_count": 8,
+   "first_idx": 0,
+   "last_idx": 7,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "a8eb3a39-8fe1-44bb-83d6-aeaca9c55541",
+   "step_idx": 7,
+   "step_count": 8,
+   "first_idx": 0,
+   "last_idx": 7,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "aa276cad-b809-471b-ae06-ff9451c2de96",
+   "step_idx": 0,
+   "step_count": 10,
+   "first_idx": 0,
+   "last_idx": 9,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "aa276cad-b809-471b-ae06-ff9451c2de96",
+   "step_idx": 3,
+   "step_count": 10,
+   "first_idx": 0,
+   "last_idx": 9,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "aa276cad-b809-471b-ae06-ff9451c2de96",
+   "step_idx": 4,
+   "step_count": 10,
+   "first_idx": 0,
+   "last_idx": 9,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "f:/ai/aoi_bench/live921/s1/src/calc.mjs": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "aa276cad-b809-471b-ae06-ff9451c2de96",
+   "step_idx": 9,
+   "step_count": 10,
+   "first_idx": 0,
+   "last_idx": 9,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {
+    "f:/ai/aoi_bench/live921/s1/src/calc.mjs": {
+     "completeness": "Partial",
+     "deleted": false,
+     "content_sha256": null,
+     "content_length": null,
+     "partial_patches": 1,
+     "conflicts": 0
+    }
+   }
+  },
+  {
+   "session": "ba65fa89-59fc-4241-99d3-268fbebefd6f",
+   "step_idx": 0,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  },
+  {
+   "session": "ba65fa89-59fc-4241-99d3-268fbebefd6f",
+   "step_idx": 5,
+   "step_count": 6,
+   "first_idx": 0,
+   "last_idx": 5,
+   "gates": {
+    "typecheck": null,
+    "build": null,
+    "tests": null,
+    "cargo_test": null
+   },
+   "files": {}
+  }
+ ]
+}
