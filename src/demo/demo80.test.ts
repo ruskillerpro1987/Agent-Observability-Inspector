@@ -721,7 +721,7 @@ describe('8.5: load_subagent_sessions (§3.4)', () => {
 describe('8.6: get_timetravel_snapshot (§3.5, §3.6)', () => {
   it('8.6: все 70 контрольных случаев snapshot_golden.json совпадают по шапке, gates, файлам, sha256, длине, патчам и конфликтам', () => {
     const golden = loadGolden();
-    expect(golden.cases).toHaveLength(70);
+    expect(golden.cases).toHaveLength(97);
 
     const backend = createDemoBackend(freshDemoData());
 

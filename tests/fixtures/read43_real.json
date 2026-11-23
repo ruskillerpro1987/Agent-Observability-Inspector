@@ -1,0 +1,422 @@
+{
+  "_source": "Выдержки из живых сессий Antigravity (базы .db из архива сессий верификатора, выгрузка aoi_dump): в каждом случае — шаги с вызовом read_file/edit_file по одному пути и шаги их результатов; thoughts, final_response, user_prompt обнулены, у шага вызова оставлен только этот вызов, остальные поля без изменений. expected_files — итоговый снимок «Файлы» (final_state, src-tauri/src/analysis/timetravel.rs) по шагам случая, expected_full_reads — extractFullReads (src/analysis/codeLayers.ts) по тем же шагам. Ожидания посчитаны эталоном верификатора по ТЗ docs/tasks/step_4.3_tz.md.",
+  "cases": [
+    {
+      "name": "R1_full_then_edit",
+      "what": "полное чтение со строками времени, затем правка edit_file — файл известен целиком, правка применена",
+      "cascade_id": "00f9c38e-34ad-4f48-b30d-f77707f2d65e",
+      "steps": [
+        {
+          "idx": 6,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_3634178612111074562",
+              "tool_name": "read_file",
+              "arguments": {
+                "Path": "F:\\AI\\aoi_bench\\live924\\S1\\src\\calc.mjs"
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 7,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_3634178612111074562",
+            "tool_name": "read_file",
+            "status": 3,
+            "text": "Created At: 2026-11-18T23:21:22+01:00\nCompleted At: 2026-11-18T23:21:22+01:00\nShowing lines 1-18 of 18\n1: // Простой калькулятор.\n2: \n3: export function sum(a, b) {\n4:   return a + b;\n5: }\n6: \n7: export function sub(a, b) {\n8:   return a - b;\n9: }\n10: \n11: export function mul(a, b) {\n12:   return a + b;\n13: }\n14: \n15: export function div(a, b) {\n16:   if (b === 0) throw new Error('division by zero');\n17:   return a / b;\n18: }\n(no newline at end of file)",
+            "exit_code": null,
+            "file_range": null
+          }
+        },
+        {
+          "idx": 8,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_13213975669040350643",
+              "tool_name": "edit_file",
+              "arguments": {
+                "Path": "F:\\AI\\aoi_bench\\live924\\S1\\src\\calc.mjs",
+                "Replacement": "export function mul(a, b) {\n  return a * b;\n}",
+                "Target": "export function mul(a, b) {\n  return a + b;\n}"
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 9,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_13213975669040350643",
+            "tool_name": "edit_file",
+            "status": 3,
+            "text": "Created At: 2026-11-18T23:21:25+01:00\nCompleted At: 2026-11-18T23:21:27+01:00\nMade 1 replacement in F:\\AI\\aoi_bench\\live924\\S1\\src\\calc.mjs starting at line 11 (+1/-1 lines).",
+            "exit_code": null,
+            "file_range": null
+          }
+        }
+      ],
+      "expected_files": {
+        "f:/ai/aoi_bench/live924/s1/src/calc.mjs": {
+          "completeness": "Full",
+          "conflicts": [],
+          "content": "// Простой калькулятор.\n\nexport function sum(a, b) {\n  return a + b;\n}\n\nexport function sub(a, b) {\n  return a - b;\n}\n\nexport function mul(a, b) {\n  return a * b;\n}\n\nexport function div(a, b) {\n  if (b === 0) throw new Error('division by zero');\n  return a / b;\n}",
+          "deleted": false,
+          "partial_patches": [],
+          "path": "f:/ai/aoi_bench/live924/s1/src/calc.mjs"
+        }
+      },
+      "expected_full_reads": [
+        {
+          "stepIdx": 6,
+          "callId": "call_3634178612111074562",
+          "tool": "read_file",
+          "path": "f:/AI/aoi_bench/live924/S1/src/calc.mjs",
+          "kind": "read",
+          "added": "// Простой калькулятор.\n\nexport function sum(a, b) {\n  return a + b;\n}\n\nexport function sub(a, b) {\n  return a - b;\n}\n\nexport function mul(a, b) {\n  return a + b;\n}\n\nexport function div(a, b) {\n  if (b === 0) throw new Error('division by zero');\n  return a / b;\n}",
+          "removed": null
+        }
+      ]
+    },
+    {
+      "name": "R2_full_no_newline",
+      "what": "полное чтение со строками времени, файл без перевода строки в конце",
+      "cascade_id": "4cf8d191-f8a7-4991-9f1b-32d8352402fc",
+      "steps": [
+        {
+          "idx": 3,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_3695945470884265357",
+              "tool_name": "read_file",
+              "arguments": {
+                "Path": "f:\\AI\\Verification\\src-tauri\\capabilities\\default.json"
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 5,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_3695945470884265357",
+            "tool_name": "read_file",
+            "status": 3,
+            "text": "Created At: 2026-11-22T13:35:49+01:00\nCompleted At: 2026-11-22T13:35:50+01:00\nShowing lines 1-9 of 9\n1: {\r\n2:   \"$schema\": \"../gen/schemas/desktop-schema.json\",\r\n3:   \"identifier\": \"default\",\r\n4:   \"description\": \"Default permissions for the main window\",\r\n5:   \"windows\": [\"main\"],\r\n6:   \"permissions\": [\r\n7:     \"core:default\"\r\n8:   ]\r\n9: }\n(no newline at end of file)",
+            "exit_code": null,
+            "file_range": null
+          }
+        }
+      ],
+      "expected_files": {
+        "f:/ai/verification/src-tauri/capabilities/default.json": {
+          "completeness": "Full",
+          "conflicts": [],
+          "content": "{\n  \"$schema\": \"../gen/schemas/desktop-schema.json\",\n  \"identifier\": \"default\",\n  \"description\": \"Default permissions for the main window\",\n  \"windows\": [\"main\"],\n  \"permissions\": [\n    \"core:default\"\n  ]\n}",
+          "deleted": false,
+          "partial_patches": [],
+          "path": "f:/ai/verification/src-tauri/capabilities/default.json"
+        }
+      },
+      "expected_full_reads": [
+        {
+          "stepIdx": 3,
+          "callId": "call_3695945470884265357",
+          "tool": "read_file",
+          "path": "f:/AI/Verification/src-tauri/capabilities/default.json",
+          "kind": "read",
+          "added": "{\r\n  \"$schema\": \"../gen/schemas/desktop-schema.json\",\r\n  \"identifier\": \"default\",\r\n  \"description\": \"Default permissions for the main window\",\r\n  \"windows\": [\"main\"],\r\n  \"permissions\": [\r\n    \"core:default\"\r\n  ]\r\n}",
+          "removed": null
+        }
+      ]
+    },
+    {
+      "name": "R3_partial_bytes",
+      "what": "неполное чтение «Partial read (…)» со строками времени — содержимого нет",
+      "cascade_id": "c653be11-4566-4319-9ce7-a09c6e5e7c40",
+      "steps": [
+        {
+          "idx": 47,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_1810433196044201435",
+              "tool_name": "read_file",
+              "arguments": {
+                "ByteOffset": 46080,
+                "Path": "f:\\AI\\Antigravity\\docs\\VERIFIER_GUIDE.md"
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 49,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_1810433196044201435",
+            "tool_name": "read_file",
+            "status": 3,
+            "text": "Created At: 2026-11-19T12:57:11+01:00\nCompleted At: 2026-11-19T12:57:11+01:00\nPartial read (lines 1-156 of 156). Showing bytes 46080-47334 of 47334 in this line range.\n.signals` и `error` (`true` — база не прочитана), `by_verdict` — число сабов по вердиктам, `with_signals` — число сабов, у которых есть хотя бы один сигнал, `by_signal` — число сабов, у которых есть хотя бы один сигнал с этим кодом (все коды, нули тоже; вердикт `confirmed` не значит, что сигналов нет); саб без базы получает `no_child`, ошибка чтения базы саба попадает в его поле `error`, не прерывая остальных.\n155:   - `get_steps` — возвращает шаги сессии по номерам `from..to` (параметры `id`, `from`, необязательные `to`, `dir`, `max_chars` — по умолчанию `2000`, предел `100..20000`; не больше `50` шагов за раз, по умолчанию `20`).\n156: - **Ограничения:** сервер работает только на чтение, файлы не записывает, секреты в отчёте скрываются всегда, параметры `--out` и `--no-mask` недоступны.",
+            "exit_code": null,
+            "file_range": null
+          }
+        }
+      ],
+      "expected_files": {},
+      "expected_full_reads": []
+    },
+    {
+      "name": "R4_range",
+      "what": "чтение части строк «Showing lines a-b of N» со строками времени — содержимого нет",
+      "cascade_id": "72adf10a-edff-4bf1-a30c-e06d71d6ab2f",
+      "steps": [
+        {
+          "idx": 89,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_7190314432571613684",
+              "tool_name": "read_file",
+              "arguments": {
+                "EndLine": 1,
+                "Path": "F:\\AI\\Verification\\src-tauri\\tests\\fixtures\\local\\opencode_session_export_real.json",
+                "StartLine": 1
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 90,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_7190314432571613684",
+            "tool_name": "read_file",
+            "status": 3,
+            "text": "Created At: 2026-11-21T19:19:19+01:00\nCompleted At: 2026-11-21T19:19:20+01:00\nShowing lines 1-1 of 3169\n1: {",
+            "exit_code": null,
+            "file_range": null
+          }
+        }
+      ],
+      "expected_files": {},
+      "expected_full_reads": []
+    },
+    {
+      "name": "R5_full_small",
+      "what": "полное чтение со строками времени, маленький файл",
+      "cascade_id": "bc43be7f-0d05-4b3b-9f25-446656900589",
+      "steps": [
+        {
+          "idx": 8,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_2111473031675920136",
+              "tool_name": "read_file",
+              "arguments": {
+                "Path": "f:\\AI\\aoi_live95\\s2_notes.md"
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 9,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_2111473031675920136",
+            "tool_name": "read_file",
+            "status": 3,
+            "text": "Created At: 2026-11-17T21:57:31+01:00\nCompleted At: 2026-11-17T21:57:32+01:00\nShowing lines 1-1 of 1\n1: заметка S2",
+            "exit_code": null,
+            "file_range": null
+          }
+        }
+      ],
+      "expected_files": {
+        "f:/ai/aoi_live95/s2_notes.md": {
+          "completeness": "Full",
+          "conflicts": [],
+          "content": "заметка S2\n",
+          "deleted": false,
+          "partial_patches": [],
+          "path": "f:/ai/aoi_live95/s2_notes.md"
+        }
+      },
+      "expected_full_reads": [
+        {
+          "stepIdx": 8,
+          "callId": "call_2111473031675920136",
+          "tool": "read_file",
+          "path": "f:/AI/aoi_live95/s2_notes.md",
+          "kind": "read",
+          "added": "заметка S2\n",
+          "removed": null
+        }
+      ]
+    },
+    {
+      "name": "R6_old_format",
+      "what": "старый вид ответа без строк времени — полное чтение, как до шага",
+      "cascade_id": "5cd589a9-e232-48e7-8123-a624f60587ff",
+      "steps": [
+        {
+          "idx": 6,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_439162",
+              "tool_name": "read_file",
+              "arguments": {
+                "Path": "f:\\AI\\Antigravity\\src-tauri\\src\\engine\\mod.rs"
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 7,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_439162",
+            "tool_name": "read_file",
+            "status": 3,
+            "text": "Showing lines 1-1 of 1\n1: pub mod db_reader;",
+            "exit_code": null,
+            "file_range": null
+          }
+        },
+        {
+          "idx": 50,
+          "step_type": "ModelTurn",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [
+            {
+              "call_id": "call_248271",
+              "tool_name": "edit_file",
+              "arguments": {
+                "Path": "f:\\AI\\Antigravity\\src-tauri\\src\\engine\\mod.rs",
+                "Replacement": "pub mod db_reader;\npub mod proto_wire;",
+                "Target": "pub mod db_reader;"
+              }
+            }
+          ],
+          "tool_result": null
+        },
+        {
+          "idx": 51,
+          "step_type": "ToolResult",
+          "status": 3,
+          "user_prompt": null,
+          "thoughts": null,
+          "final_response": null,
+          "tool_calls": [],
+          "tool_result": {
+            "call_id": "call_248271",
+            "tool_name": "edit_file",
+            "status": 3,
+            "text": "Made 1 replacement in f:\\AI\\Antigravity\\src-tauri\\src\\engine\\mod.rs starting at line 1 (+1/-0 lines).",
+            "exit_code": null,
+            "file_range": null
+          }
+        }
+      ],
+      "expected_files": {
+        "f:/ai/antigravity/src-tauri/src/engine/mod.rs": {
+          "completeness": "Full",
+          "conflicts": [],
+          "content": "pub mod db_reader;\npub mod proto_wire;\n",
+          "deleted": false,
+          "partial_patches": [],
+          "path": "f:/ai/antigravity/src-tauri/src/engine/mod.rs"
+        }
+      },
+      "expected_full_reads": [
+        {
+          "stepIdx": 6,
+          "callId": "call_439162",
+          "tool": "read_file",
+          "path": "f:/AI/Antigravity/src-tauri/src/engine/mod.rs",
+          "kind": "read",
+          "added": "pub mod db_reader;\n",
+          "removed": null
+        }
+      ]
+    }
+  ]
+}
