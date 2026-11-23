@@ -1,0 +1,55 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.89s
+     Running tests\timetravel_read43_test.rs (src-tauri\target\debug\deps\timetravel_read43_test-dfc837a7240c22e8.exe)
+
+running 34 tests
+test p1_timestamps_full_read_matches_plain_across_bodies ... ok
+test p10_fixture_r5_full_small ... ok
+test p10_fixture_r2_full_no_newline ... ok
+test p10_fixture_r6_old_format ... ok
+test p10_fixture_r1_full_then_edit ... ok
+test p10_fixture_contains_all_six_cases ... ok
+test p10_fixture_r4_range ... ok
+test p10_fixture_r3_partial_bytes ... ok
+test p3_blank_line_before_timestamps ... ok
+test p3_blank_line_between_timestamps ... ok
+test p2_timestamps_full_read_with_no_newline_marker ... ok
+test p3_both_completed_at_is_not_stripped ... ok
+test p3_both_created_at_is_not_stripped ... ok
+test p3_leading_space_line1_only ... ok
+test p3_leading_space_line2_only ... ok
+test p3_missing_space_after_colon_line1_only ... ok
+test p3_missing_space_after_colon_line2_only ... ok
+test p3_only_completed_at_is_not_stripped ... ok
+test p3_only_created_at_is_not_stripped ... ok
+test p3_reversed_order_is_not_stripped ... ok
+test p3_timestamps_after_header_are_not_stripped ... ok
+test p3_wrong_case_line1_only ... ok
+test p3_wrong_case_line2_only ... ok
+test p3_wrong_name_line1_only ... ok
+test p3_two_pairs_in_a_row_are_not_stripped ... FAILED
+test p3_wrong_name_line2_only ... ok
+test p5_short_timestamp_responses_return_no_content_without_panic ... ok
+test p4_timestamp_values_empty_arbitrary_and_trailing_cr ... ok
+test p7b_content_lines_with_timestamp_prefixes_preserved_with_response_timestamps ... ok
+test p7a_content_lines_with_timestamp_prefixes_preserved_without_response_timestamps ... ok
+test p6_timestamps_before_non_full_or_error_responses_give_no_content ... ok
+test p8_view_file_plain_is_full_and_with_timestamps_is_rejected ... ok
+test p9_read_with_timestamps_then_edit_file_and_intermediate_snapshot ... ok
+test p1b_length_limit_applies_after_stripping_timestamps ... ok
+
+failures:
+
+---- p3_two_pairs_in_a_row_are_not_stripped stdout ----
+
+thread 'p3_two_pairs_in_a_row_are_not_stripped' (34108) panicked at tests\timetravel_read43_test.rs:149:5:
+two timestamp pairs in a row: expected empty files map, got {"f:/repo/case.rs": FileSnapshot { path: "f:/repo/case.rs", completeness: Full, content: Some("let alpha = 17;\nlet beta = 26;\n"), partial_patches: [], conflicts: [], deleted: false }}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    p3_two_pairs_in_a_row_are_not_stripped
+
+test result: FAILED. 33 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test timetravel_read43_test`

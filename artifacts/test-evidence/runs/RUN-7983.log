@@ -1,0 +1,324 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/read43.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/read43.test.ts (35 tests | 9 failed) 27ms
+   × шаг 4.3: полное чтение read_file со строками времени (§4 пп. 1–2) > P1a: строки времени + Showing lines 1-N of N дают тот же результат, что без строк времени (разные тела, пустая строка, CRLF) 10ms
+     → одна строка: expected [] to deeply equal [ { stepIdx: 1, callId: 'r1', …(5) } ]
+   × шаг 4.3: полное чтение read_file со строками времени (§4 пп. 1–2) > P1b: предел длины 2 000 000 знаков применяется к содержимому после отбрасывания строк времени 3ms
+     → expected [] to have a length of 1 but got +0
+   × шаг 4.3: полное чтение read_file со строками времени (§4 пп. 1–2) > P2: строки времени + (no newline at end of file) дают текст без завершающего перевода строки, как без строк времени 1ms
+     → одна строка без \n: expected [] to deeply equal [ { stepIdx: 1, callId: 'r1', …(5) } ]
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.1: только Created At не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.2: только Completed At не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.3: обратный порядок (Completed At, затем Created At) не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.4: обе строки Created At не отбрасываются 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.5: обе строки Completed At не отбрасываются 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.6: без пробела после двоеточия в первой строке (вторая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.7: без пробела после двоеточия во второй строке (первая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.8: другое имя первой строки (вторая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.9: другое имя второй строки (первая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.10: пробел или таб в начале первой строки (вторая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.11: пробел или таб в начале второй строки (первая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.12: другой регистр первой строки (вторая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.13: другой регистр второй строки (первая правильная) — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.14: пустая строка перед строками времени — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.15: пустая строка между строками времени — не отбрасывается 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.16: две пары строк времени подряд — повторно не отбрасываются 0ms
+   ✓ шаг 4.3: отклоняемые варианты строк времени (§4 п. 3) > P3.17: строки времени после заголовка Showing lines не отбрасываются 0ms
+   × шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P4: значение после префикса не проверяется — пустое, произвольное и с \r в конце строк времени 1ms
+     → пустые значения: expected [] to deeply equal [ Array(1) ]
+   ✓ шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P5: короткие ответы (одна строка времени, обе без продолжения, обе с \n) дают пустой список без исключений 0ms
+   ✓ шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P6: строки времени перед неполным чтением, Partial read, бинарным файлом, File is empty и ошибкой дают пустой список 0ms
+   ✓ шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P7a: строки файла вида «1: Created At: …» / «2: Completed At: …» сохраняются без строк времени ответа 0ms
+   × шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P7b: строки файла вида «1: Created At: …» / «2: Completed At: …» сохраняются со строками времени ответа 0ms
+     → expected [] to deeply equal [ Array(1) ]
+   ✓ шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P8: view_file — правильный полный ответ распознаётся, тот же ответ со строками времени перед ним — нет 1ms
+   × шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P9: полное чтение read_file со строками времени восстанавливает файл для const_return при узкой правке 4ms
+     → expected [] to deeply equal [ [ 5, 1, 'sq(…)' ] ]
+   ✓ шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.0: фикстура содержит все 6 ожидаемых случаев 0ms
+   × шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.1: R1_full_then_edit — extractFullReads совпадает с expected_full_reads 1ms
+     → expected [] to deeply equal [ { stepIdx: 6, …(6) } ]
+   × шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.2: R2_full_no_newline — extractFullReads совпадает с expected_full_reads 1ms
+     → expected [] to deeply equal [ { stepIdx: 3, …(6) } ]
+   ✓ шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.3: R3_partial_bytes — extractFullReads совпадает с expected_full_reads (пусто) 0ms
+   ✓ шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.4: R4_range — extractFullReads совпадает с expected_full_reads (пусто) 0ms
+   × шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.5: R5_full_small — extractFullReads совпадает с expected_full_reads 1ms
+     → expected [] to deeply equal [ { stepIdx: 8, …(6) } ]
+   ✓ шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.6: R6_old_format — extractFullReads совпадает с expected_full_reads (старый формат) 0ms
+   ✓ шаг 4.3: документация docs/VERIFIER_GUIDE.md (§4 п. 11) > P11: пункт const_return содержит дословную вставку п. 2 ТЗ после «Showing lines 1-N of N» 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: полное чтение read_file со строками времени (§4 пп. 1–2) > P1a: строки времени + Showing lines 1-N of N дают тот же результат, что без строк времени (разные тела, пустая строка, CRLF)
+AssertionError: одна строка: expected [] to deeply equal [ { stepIdx: 1, callId: 'r1', …(5) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "added": "export const factor = 43;
+- ",
+-     "callId": "r1",
+-     "kind": "read",
+-     "path": "f:/AI/Antigravity/src/lib/sample.ts",
+-     "removed": null,
+-     "stepIdx": 1,
+-     "tool": "read_file",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:163:36
+    161|       const stampedBlocks = extractFullReads(readSteps(stamped));
+    162| 
+    163|       expect(stampedBlocks, label).toEqual(plainBlocks);
+       |                                    ^
+    164|       expect(stampedBlocks, label).toEqual([
+    165|         {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: полное чтение read_file со строками времени (§4 пп. 1–2) > P1b: предел длины 2 000 000 знаков применяется к содержимому после отбрасывания строк времени
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/analysis/read43.test.ts:181:16
+    179|     const atLimit = withTs(`Showing lines 1-1 of 1\n1: ${'q'.repeat(1_…
+    180|     const ok = extractFullReads(readSteps(atLimit));
+    181|     expect(ok).toHaveLength(1);
+       |                ^
+    182|     expect(ok[0].added.length).toBe(2_000_000);
+    183| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: полное чтение read_file со строками времени (§4 пп. 1–2) > P2: строки времени + (no newline at end of file) дают текст без завершающего перевода строки, как без строк времени
+AssertionError: одна строка без \n: expected [] to deeply equal [ { stepIdx: 1, callId: 'r1', …(5) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "added": "const CODE = 403;",
+-     "callId": "r1",
+-     "kind": "read",
+-     "path": "f:/AI/Antigravity/src/lib/sample.ts",
+-     "removed": null,
+-     "stepIdx": 1,
+-     "tool": "read_file",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:211:36
+    209|       const stampedBlocks = extractFullReads(readSteps(withTs(plain)));
+    210| 
+    211|       expect(stampedBlocks, label).toEqual(plainBlocks);
+       |                                    ^
+    212|       expect(stampedBlocks.map((b) => b.added), label).toEqual([expect…
+    213|       expect(stampedBlocks[0].added.endsWith('\n'), label).toBe(false);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P4: значение после префикса не проверяется — пустое, произвольное и с \r в конце строк времени
+AssertionError: пустые значения: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "const alpha = 17;
+- const beta = 26;
+- ",
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:332:49
+    330|     for (const { label, text } of cases) {
+    331|       const blocks = extractFullReads(readSteps(text));
+    332|       expect(blocks.map((b) => b.added), label).toEqual([expected]);
+       |                                                 ^
+    333|     }
+    334|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P7b: строки файла вида «1: Created At: …» / «2: Completed At: …» сохраняются со строками времени ответа
+AssertionError: expected [] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+- [
+-   "Created At: 2026-01-02T03:04:05Z
+- Completed At: 2026-01-02T03:04:06Z
+- metric = 43
+- ",
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:384:75
+    382|       'Showing lines 1-3 of 3\n1: Created At: 2026-01-02T03:04:05Z\n2:…
+    383|     const expected = 'Created At: 2026-01-02T03:04:05Z\nCompleted At: …
+    384|     expect(extractFullReads(readSteps(withTs(body))).map((b) => b.adde…
+       |                                                                           ^
+    385|   });
+    386| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: значения времени, короткие и неполные ответы, содержимое и view_file (§4 пп. 4–8) > P9: полное чтение read_file со строками времени восстанавливает файл для const_return при узкой правке
+AssertionError: expected [] to deeply equal [ [ 5, 1, 'sq(…)' ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     5,
+-     1,
+-     "sq(…)",
+-   ],
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:486:85
+    484| 
+    485|     const findings = analyzeCode(steps).filter((f) => f.rule === 'cons…
+    486|     expect(findings.map((f) => [f.stepIdx, f.line, f.snippet.split(' в…
+       |                                                                                     ^
+    487|       [5, 1, 'sq(…)'],
+    488|     ]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.1: R1_full_then_edit — extractFullReads совпадает с expected_full_reads
+AssertionError: expected [] to deeply equal [ { stepIdx: 6, …(6) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "added": "// Простой калькулятор.
+-
+- export function sum(a, b) {
+-   return a + b;
+- }
+-
+- export function sub(a, b) {
+-   return a - b;
+- }
+-
+- export function mul(a, b) {
+-   return a + b;
+- }
+-
+- export function div(a, b) {
+-   if (b === 0) throw new Error('division by zero');
+-   return a / b;
+- }",
+-     "callId": "call_3634178612111074562",
+-     "kind": "read",
+-     "path": "f:/AI/aoi_bench/live924/S1/src/calc.mjs",
+-     "removed": null,
+-     "stepIdx": 6,
+-     "tool": "read_file",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:507:19
+    505|     const c = findFixtureCase('R1_full_then_edit');
+    506|     const reads = extractFullReads(c.steps);
+    507|     expect(reads).toEqual(c.expected_full_reads);
+       |                   ^
+    508|     expect(reads).toHaveLength(1);
+    509|     expect(reads[0].kind).toBe('read');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.2: R2_full_no_newline — extractFullReads совпадает с expected_full_reads
+AssertionError: expected [] to deeply equal [ { stepIdx: 3, …(6) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "added": "{
+-   \"$schema\": \"../gen/schemas/desktop-schema.json\",
+-   \"identifier\": \"default\",
+-   \"description\": \"Default permissions for the main window\",
+-   \"windows\": [\"main\"],
+-   \"permissions\": [
+-     \"core:default\"
+-   ]
+- }",
+-     "callId": "call_3695945470884265357",
+-     "kind": "read",
+-     "path": "f:/AI/Verification/src-tauri/capabilities/default.json",
+-     "removed": null,
+-     "stepIdx": 3,
+-     "tool": "read_file",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:516:19
+    514|     const c = findFixtureCase('R2_full_no_newline');
+    515|     const reads = extractFullReads(c.steps);
+    516|     expect(reads).toEqual(c.expected_full_reads);
+       |                   ^
+    517|     expect(reads).toHaveLength(1);
+    518|     expect(reads[0].kind).toBe('read');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/analysis/read43.test.ts > шаг 4.3: фикстура реальных сессий tests/fixtures/read43_real.json (§4 п. 10) > P10.5: R5_full_small — extractFullReads совпадает с expected_full_reads
+AssertionError: expected [] to deeply equal [ { stepIdx: 8, …(6) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "added": "заметка S2
+- ",
+-     "callId": "call_2111473031675920136",
+-     "kind": "read",
+-     "path": "f:/AI/aoi_live95/s2_notes.md",
+-     "removed": null,
+-     "stepIdx": 8,
+-     "tool": "read_file",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/read43.test.ts:539:19
+    537|     const c = findFixtureCase('R5_full_small');
+    538|     const reads = extractFullReads(c.steps);
+    539|     expect(reads).toEqual(c.expected_full_reads);
+       |                   ^
+    540|     expect(reads).toHaveLength(1);
+    541|     expect(reads[0].kind).toBe('read');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 26 passed (35)
+   Start at  14:25:09
+   Duration  531ms (transform 104ms, setup 0ms, collect 122ms, tests 27ms, environment 0ms, prepare 101ms)
+

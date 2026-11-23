@@ -1,0 +1,113 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.86s
+     Running tests\timetravel_read43_test.rs (src-tauri\target\debug\deps\timetravel_read43_test-dfc837a7240c22e8.exe)
+
+running 34 tests
+test p1_timestamps_full_read_matches_plain_across_bodies ... FAILED
+test p10_fixture_contains_all_six_cases ... ok
+test p10_fixture_r3_partial_bytes ... ok
+test p10_fixture_r4_range ... ok
+test p10_fixture_r5_full_small ... FAILED
+test p10_fixture_r2_full_no_newline ... FAILED
+test p10_fixture_r6_old_format ... ok
+test p10_fixture_r1_full_then_edit ... FAILED
+test p2_timestamps_full_read_with_no_newline_marker ... FAILED
+test p3_blank_line_before_timestamps ... ok
+test p3_blank_line_between_timestamps ... ok
+test p3_both_completed_at_is_not_stripped ... ok
+test p3_both_created_at_is_not_stripped ... ok
+test p3_leading_space_line1_only ... ok
+test p3_leading_space_line2_only ... ok
+test p3_missing_space_after_colon_line1_only ... ok
+test p3_missing_space_after_colon_line2_only ... ok
+test p3_only_completed_at_is_not_stripped ... ok
+test p3_only_created_at_is_not_stripped ... ok
+test p3_reversed_order_is_not_stripped ... ok
+test p3_timestamps_after_header_are_not_stripped ... ok
+test p3_two_pairs_in_a_row_are_not_stripped ... ok
+test p3_wrong_case_line1_only ... ok
+test p3_wrong_case_line2_only ... ok
+test p3_wrong_name_line1_only ... ok
+test p3_wrong_name_line2_only ... ok
+test p4_timestamp_values_empty_arbitrary_and_trailing_cr ... FAILED
+test p5_short_timestamp_responses_return_no_content_without_panic ... ok
+test p6_timestamps_before_non_full_or_error_responses_give_no_content ... ok
+test p7a_content_lines_with_timestamp_prefixes_preserved_without_response_timestamps ... ok
+test p7b_content_lines_with_timestamp_prefixes_preserved_with_response_timestamps ... FAILED
+test p8_view_file_plain_is_full_and_with_timestamps_is_rejected ... ok
+test p9_read_with_timestamps_then_edit_file_and_intermediate_snapshot ... FAILED
+test p1b_length_limit_applies_after_stripping_timestamps ... FAILED
+
+failures:
+
+---- p1_timestamps_full_read_matches_plain_across_bodies stdout ----
+
+thread 'p1_timestamps_full_read_matches_plain_across_bodies' (19440) panicked at tests\timetravel_read43_test.rs:209:9:
+assertion `left == right` failed: single line
+  left: {}
+ right: {"f:/repo/sample.rs": FileSnapshot { path: "f:/repo/sample.rs", completeness: Full, content: Some("export const factor = 43;\n"), partial_patches: [], conflicts: [], deleted: false }}
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- p10_fixture_r5_full_small stdout ----
+
+thread 'p10_fixture_r5_full_small' (9984) panicked at tests\timetravel_read43_test.rs:760:5:
+assertion `left == right` failed
+  left: {}
+ right: {"f:/ai/aoi_live95/s2_notes.md": FileSnapshot { path: "f:/ai/aoi_live95/s2_notes.md", completeness: Full, content: Some("заметка S2\n"), partial_patches: [], conflicts: [], deleted: false }}
+
+---- p10_fixture_r2_full_no_newline stdout ----
+
+thread 'p10_fixture_r2_full_no_newline' (35240) panicked at tests\timetravel_read43_test.rs:727:5:
+assertion `left == right` failed
+  left: {}
+ right: {"f:/ai/verification/src-tauri/capabilities/default.json": FileSnapshot { path: "f:/ai/verification/src-tauri/capabilities/default.json", completeness: Full, content: Some("{\n  \"$schema\": \"../gen/schemas/desktop-schema.json\",\n  \"identifier\": \"default\",\n  \"description\": \"Default permissions for the main window\",\n  \"windows\": [\"main\"],\n  \"permissions\": [\n    \"core:default\"\n  ]\n}"), partial_patches: [], conflicts: [], deleted: false }}
+
+---- p10_fixture_r1_full_then_edit stdout ----
+
+thread 'p10_fixture_r1_full_then_edit' (1216) panicked at tests\timetravel_read43_test.rs:712:5:
+assertion `left == right` failed
+  left: {"f:/ai/aoi_bench/live924/s1/src/calc.mjs": FileSnapshot { path: "f:/ai/aoi_bench/live924/s1/src/calc.mjs", completeness: Partial, content: None, partial_patches: [FilePatch { step_idx: 9, call_id: "call_13213975669040350643", tool: "edit_file", target: "export function mul(a, b) {\n  return a + b;\n}", replacement: "export function mul(a, b) {\n  return a * b;\n}" }], conflicts: [], deleted: false }}
+ right: {"f:/ai/aoi_bench/live924/s1/src/calc.mjs": FileSnapshot { path: "f:/ai/aoi_bench/live924/s1/src/calc.mjs", completeness: Full, content: Some("// Простой калькулятор.\n\nexport function sum(a, b) {\n  return a + b;\n}\n\nexport function sub(a, b) {\n  return a - b;\n}\n\nexport function mul(a, b) {\n  return a * b;\n}\n\nexport function div(a, b) {\n  if (b === 0) throw new Error('division by zero');\n  return a / b;\n}"), partial_patches: [], conflicts: [], deleted: false }}
+
+---- p2_timestamps_full_read_with_no_newline_marker stdout ----
+
+thread 'p2_timestamps_full_read_with_no_newline_marker' (17140) panicked at tests\timetravel_read43_test.rs:280:9:
+assertion `left == right` failed: single line no newline
+  left: {}
+ right: {"f:/repo/no_nl.rs": FileSnapshot { path: "f:/repo/no_nl.rs", completeness: Full, content: Some("const CODE: u32 = 403;"), partial_patches: [], conflicts: [], deleted: false }}
+
+---- p4_timestamp_values_empty_arbitrary_and_trailing_cr stdout ----
+
+thread 'p4_timestamp_values_empty_arbitrary_and_trailing_cr' (31976) panicked at tests\timetravel_read43_test.rs:493:32:
+empty timestamp values: file missing
+
+---- p7b_content_lines_with_timestamp_prefixes_preserved_with_response_timestamps stdout ----
+
+thread 'p7b_content_lines_with_timestamp_prefixes_preserved_with_response_timestamps' (33764) panicked at tests\timetravel_read43_test.rs:591:37:
+file must exist
+
+---- p9_read_with_timestamps_then_edit_file_and_intermediate_snapshot stdout ----
+
+thread 'p9_read_with_timestamps_then_edit_file_and_intermediate_snapshot' (24720) panicked at tests\timetravel_read43_test.rs:664:10:
+file must exist after stamped read_file
+
+---- p1b_length_limit_applies_after_stripping_timestamps stdout ----
+
+thread 'p1b_length_limit_applies_after_stripping_timestamps' (33772) panicked at tests\timetravel_read43_test.rs:241:10:
+file at 2_000_000 chars with timestamps must parse
+
+
+failures:
+    p10_fixture_r1_full_then_edit
+    p10_fixture_r2_full_no_newline
+    p10_fixture_r5_full_small
+    p1_timestamps_full_read_matches_plain_across_bodies
+    p1b_length_limit_applies_after_stripping_timestamps
+    p2_timestamps_full_read_with_no_newline_marker
+    p4_timestamp_values_empty_arbitrary_and_trailing_cr
+    p7b_content_lines_with_timestamp_prefixes_preserved_with_response_timestamps
+    p9_read_with_timestamps_then_edit_file_and_intermediate_snapshot
+
+test result: FAILED. 25 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test timetravel_read43_test`

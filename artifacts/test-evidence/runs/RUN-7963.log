@@ -1,0 +1,13 @@
+
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+
+vite v6.4.4 building for production...
+transforming...
+✓ 95 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.41 kB │ gzip:   0.28 kB
+dist/assets/index-tlXM0aaT.css    6.75 kB │ gzip:   1.68 kB
+dist/assets/index-CHmCSwmq.js   487.34 kB │ gzip: 152.10 kB
+✓ built in 1.67s
