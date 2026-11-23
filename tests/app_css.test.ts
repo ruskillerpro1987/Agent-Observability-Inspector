@@ -123,20 +123,22 @@ describe('App.css: центр — лента занимает остаток в�
 });
 
 describe('App.css: компактные карточки шагов в ленте (2.4-B1)', () => {
-  it('.step-row: курсор-рука, рамка и фон из токенов, цвет текста из токена', () => {
+  // Правка верификатора (шаг 8.1): строка ленты — строка списка без рамки и фона;
+  // наведение — фон elevated, выбор — подложка акцентного цвета и линия слева.
+  it('.step-row: курсор-рука, прозрачные рамка и фон, цвет текста из токена', () => {
     const r = rule('.step-row');
     expect(r).toMatch(/cursor\s*:\s*pointer/);
-    expect(r).toMatch(/border[^;]*var\(--aoi-border\)/);
-    expect(r).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-elevated\)/);
+    expect(r).toMatch(/border\s*:\s*1px\s+solid\s+transparent/);
+    expect(r).toMatch(/background(?:-color)?\s*:\s*transparent/);
     expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text\)/);
   });
-  it('.step-row:hover подсвечивает рамку акцентом', () => {
-    expect(rule('.step-row:hover')).toMatch(/border-color\s*:\s*var\(--aoi-accent\)/);
+  it('.step-row:hover подсвечивает фон токеном bg-elevated', () => {
+    expect(rule('.step-row:hover')).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-elevated\)/);
   });
-  it('.step-row--selected: рамка акцентом и другой фон (панели), чтобы выбор был виден', () => {
-    const r = rule('.step-row--selected');
-    expect(r).toMatch(/border-color\s*:\s*var\(--aoi-accent\)/);
-    expect(r).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-panel\)/);
+  it('.step-row--selected: подложка с акцентным цветом и линия акцентом слева, чтобы выбор был виден', () => {
+    const r = body('.step-row--selected');
+    expect(r).toMatch(/background(?:-color)?\s*:\s*color-mix\(in srgb,\s*var\(--aoi-accent\)\s+\d+%,\s*var\(--aoi-bg\)\)/);
+    expect(r).toMatch(/box-shadow\s*:\s*inset\s+3px\s+0\s+0\s+var\(--aoi-accent\)/);
   });
   const body = (sel: string): string =>
     [...css.matchAll(/([^{}]+)\{([^}]*)\}/g)]
@@ -256,10 +258,11 @@ describe('App.css: страница «Аудит» и переключатель
     expect(r).toMatch(/gap\s*:\s*\d+px/);
     expect(r).toMatch(/margin\s*:\s*0 0 \d+px/);
   });
-  it('выбранная кнопка вида выделена рамкой акцентного цвета и жирным', () => {
+  // Правка верификатора (шаг 8.1): переключатель вида — вкладки, как у инспектора.
+  it('выбранная кнопка вида выделена линией акцентного цвета снизу и основным цветом текста', () => {
     const r = rule('.view-switch button[aria-pressed="true"]');
-    expect(r).toMatch(/border-color\s*:\s*var\(--aoi-accent\)/);
-    expect(r).toMatch(/font-weight\s*:\s*(?:[6-9]00|bold)/);
+    expect(r).toMatch(/border-bottom-color\s*:\s*var\(--aoi-accent\)/);
+    expect(r).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text\)/);
   });
   it('.audit-panel — единственная прокручиваемая область: занимает остаток высоты секции, min-height 0, overflow auto', () => {
     const r = rule('.layout > section > .audit-panel');
