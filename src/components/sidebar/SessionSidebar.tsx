@@ -85,8 +85,8 @@ export function SessionSidebar(): React.JSX.Element {
   const hasFilter = query.trim() !== '' || project !== '';
 
   return (
-    <aside aria-label="Боковая панель сессий">
-      <div>
+    <aside className="sidebar" aria-label="Боковая панель сессий">
+      <div className="sidebar-head">
         <h2>Сессии</h2>
         <button
           type="button"

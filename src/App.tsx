@@ -76,7 +76,7 @@ export function App(): React.JSX.Element {
 
   return (
     <main className="container">
-      <header>
+      <header className="app-header">
         <h1>Agent Observability Inspector</h1>
         <p>Pure Antigravity Edition</p>
         <div className="header-controls">

@@ -134,6 +134,7 @@ export function SubagentTree({
             {hasChildren && (
               <button
                 type="button"
+                className="tree-toggle"
                 aria-label={isExpanded ? 'Свернуть' : 'Развернуть'}
                 onClick={(e) => {
                   e.stopPropagation();
@@ -145,6 +146,7 @@ export function SubagentTree({
             )}
             <button
               type="button"
+              className="tree-row"
               title={rawTitle !== '' ? `${rawTitle}\n${id}` : id}
               onClick={() => onSelect(id)}
             >
