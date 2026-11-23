@@ -1,8 +1,8 @@
-// CONTRACT-STUB: шаг 8.0 — заготовка, реализует builder по docs/tasks/step_8.0_tz.md.
 // Демо-стенд AOI (шаг 8.0): ответы команд Rust по записанным данным (tests/fixtures/demo/aoi_demo.json).
 // Подключается только в src/demo/demoMain.ts через mockIPC из @tauri-apps/api/mocks; в сборку программы не входит.
-import type { SessionDetails, SessionList } from '../types/sessions';
+import type { SessionDetails, SessionList, SubagentLinks } from '../types/sessions';
 import type { FileSnapshot, GateSummary } from '../types/timetravel';
+import type { SubagentLoad } from '../services/orchestratorReviewLoader';
 
 export const DEMO_FORMAT = 'aoi-demo/1';
 
@@ -46,14 +46,219 @@ export interface DemoCommandError {
 
 export type DemoHandler = (cmd: string, payload?: unknown) => unknown;
 
+const VALID_SESSION_ID_RE = /^[A-Za-z0-9_-]{1,100}$/;
+
+function isPlainObject(value: unknown): value is Record<string, unknown> {
+  return value !== null && typeof value === 'object' && !Array.isArray(value);
+}
+
+function hasOwn(obj: Record<string, unknown>, key: string): boolean {
+  return Object.prototype.hasOwnProperty.call(obj, key);
+}
+
+function throwCommandError(code: string, message: string): never {
+  const err: DemoCommandError = { code, message };
+  throw err;
+}
+
 /** Проверяет записанные данные и приводит их к DemoData; при ошибке — Error с текстом «демо: …». */
 export function parseDemoData(raw: unknown): DemoData {
-  void raw;
-  throw new Error('CONTRACT-STUB: parseDemoData не реализован (шаг 8.0)');
+  if (!isPlainObject(raw)) {
+    throw new Error('демо: данные не объект');
+  }
+  if (raw.format !== DEMO_FORMAT) {
+    throw new Error(`демо: неизвестный формат данных ${String(raw.format)}`);
+  }
+  if (typeof raw.dir !== 'string' || raw.dir.length === 0) {
+    throw new Error('демо: нет папки dir');
+  }
+  if (!isPlainObject(raw.sessions)) {
+    throw new Error('демо: нет sessions');
+  }
+  if (!isPlainObject(raw.snapshots)) {
+    throw new Error('демо: нет snapshots');
+  }
+  if (!isPlainObject(raw.list)) {
+    throw new Error('демо: нет list');
+  }
+  if (typeof raw.dialog_id !== 'string' || !hasOwn(raw.sessions, raw.dialog_id)) {
+    throw new Error('демо: dialog_id не из sessions');
+  }
+  for (const id of Object.keys(raw.sessions)) {
+    if (!hasOwn(raw.snapshots, id)) {
+      throw new Error(`демо: нет снимков сессии ${id}`);
+    }
+  }
+  return raw as unknown as DemoData;
 }
 
 /** Обработчик команд для mockIPC. Помнит загруженную сессию, как кэш Rust (одна сессия). */
 export function createDemoBackend(raw: unknown): DemoHandler {
-  void raw;
-  throw new Error('CONTRACT-STUB: createDemoBackend не реализован (шаг 8.0)');
+  const data = parseDemoData(raw);
+  let loadedId: string | null = null;
+  const dbPrefix = `${data.dir}\\`;
+
+  const hasSession = (id: string): boolean =>
+    hasOwn(data.sessions as unknown as Record<string, unknown>, id);
+
+  const rejectRoots = (args: Record<string, unknown>): void => {
+    if (args.roots !== undefined && args.roots !== null) {
+      throwCommandError('demo_roots', 'демо: свои папки сессий не поддерживаются');
+    }
+  };
+
+  return (cmd: string, payload?: unknown): unknown => {
+    const args: Record<string, unknown> = isPlainObject(payload) ? payload : {};
+
+    switch (cmd) {
+      case 'list_antigravity_sessions': {
+        rejectRoots(args);
+        return data.list;
+      }
+
+      case 'load_session_details': {
+        rejectRoots(args);
+        const sessionId = args.sessionId;
+        if (typeof sessionId === 'string' && hasSession(sessionId)) {
+          loadedId = sessionId;
+          return data.sessions[sessionId];
+        }
+        throwCommandError(
+          'session_not_found',
+          `session not found: ${typeof sessionId === 'string' ? sessionId : String(sessionId ?? '')}`,
+        );
+      }
+
+      case 'open_session_db': {
+        const filePath = args.path;
+        if (
+          typeof filePath === 'string' &&
+          filePath.startsWith(dbPrefix) &&
+          filePath.endsWith('.db')
+        ) {
+          const id = filePath.slice(dbPrefix.length, filePath.length - 3);
+          if (hasSession(id)) {
+            loadedId = id;
+            return data.sessions[id];
+          }
+        }
+        throwCommandError(
+          'file_not_found',
+          `database file not found: ${typeof filePath === 'string' ? filePath : String(filePath ?? '')}`,
+        );
+      }
+
+      case 'load_subagent_sessions': {
+        const nearDb = args.nearDb;
+        const nearDbMode = typeof nearDb === 'string' && nearDb.trim().length > 0;
+        let folderMatches = true;
+        if (nearDbMode) {
+          const sepIdx = Math.max(nearDb.lastIndexOf('\\'), nearDb.lastIndexOf('/'));
+          folderMatches = sepIdx >= 0 && nearDb.slice(0, sepIdx) === data.dir;
+        } else {
+          rejectRoots(args);
+        }
+
+        const ids = Array.isArray(args.ids) ? args.ids : [];
+        return ids.map((rawId): SubagentLoad => {
+          const id = String(rawId);
+          if (!VALID_SESSION_ID_RE.test(id)) {
+            return {
+              id,
+              status: 'error',
+              session: null,
+              error: { code: 'invalid_id', message: `invalid session id: ${id}` },
+            };
+          }
+          if (!folderMatches || !hasSession(id)) {
+            return { id, status: 'not_found', session: null, error: null };
+          }
+          const details = data.sessions[id];
+          const srcSubagents = details.subagents;
+          const subagents: SubagentLinks = srcSubagents
+            ? {
+                subagents: srcSubagents.subagents.map((link) => ({ ...link, child: null })),
+                problems: srcSubagents.problems,
+                unlinked_reports: srcSubagents.unlinked_reports,
+              }
+            : { subagents: [], problems: [], unlinked_reports: [] };
+          return {
+            id,
+            status: 'ok',
+            session: {
+              cascade_id: id,
+              steps: details.steps,
+              subagents,
+            },
+            error: null,
+          };
+        });
+      }
+
+      case 'get_timetravel_snapshot': {
+        const cascadeId =
+          typeof args.cascadeId === 'string' ? args.cascadeId : String(args.cascadeId ?? '');
+        if (loadedId === null) {
+          throwCommandError(
+            'session_not_loaded',
+            `no session is currently loaded in cache (requested '${cascadeId}')`,
+          );
+        }
+        if (loadedId !== cascadeId) {
+          throwCommandError(
+            'session_not_loaded',
+            `cached session is '${loadedId}', requested '${cascadeId}'`,
+          );
+        }
+        const snaps = data.snapshots[loadedId];
+        const stepIdx = args.stepIdx;
+        if (
+          typeof stepIdx !== 'number' ||
+          !Number.isInteger(stepIdx) ||
+          stepIdx < snaps.first_idx ||
+          stepIdx > snaps.last_idx
+        ) {
+          throwCommandError(
+            'out_of_range',
+            `step_idx ${String(stepIdx)} is out of range [${snaps.first_idx}..=${snaps.last_idx}]`,
+          );
+        }
+
+        const files: Record<string, FileSnapshot> = {};
+        let gates: GateSummary = { typecheck: null, build: null, tests: null, cargo_test: null };
+        for (const point of snaps.points) {
+          if (point.from_idx > stepIdx) {
+            break;
+          }
+          for (const removedPath of point.removed) {
+            delete files[removedPath];
+          }
+          for (const [filePath, fileSnap] of Object.entries(point.set)) {
+            files[filePath] = fileSnap;
+          }
+          gates = point.gates;
+        }
+
+        return {
+          cascade_id: loadedId,
+          step_count: snaps.step_count,
+          first_idx: snaps.first_idx,
+          last_idx: snaps.last_idx,
+          snapshot: {
+            step_idx: stepIdx,
+            files,
+            gates,
+          },
+        };
+      }
+
+      case 'plugin:dialog|open': {
+        return `${dbPrefix}${data.dialog_id}.db`;
+      }
+
+      default: {
+        throw `Command ${cmd} not found`;
+      }
+    }
+  };
 }

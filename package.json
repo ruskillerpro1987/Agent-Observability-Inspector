@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "demo": "vite --open /src/demo/index.html",
     "build": "tsc && vite build",
     "test": "node scripts/require_evidence.mjs && vitest",
     "typecheck": "tsc --noEmit",
