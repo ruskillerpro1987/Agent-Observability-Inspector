@@ -692,10 +692,13 @@ describe('§8.3: openLinkedSession (стор без React, §2.3)', () => {
     });
     expect(st().openView).toBe('stream');
 
-    // 6. Поздний ответ после clearSelection и после reset игнорируется
+    // 6. Поздний ответ после clearSelection и после reset игнорируется.
+    // Правка верификатора: после openDbFile открыт файл родителя → переход идёт через соседний файл (§2.3.1)
     const dClear = makeDeferred<SessionDetails>();
-    loadSessionDetailsMock.mockReturnValueOnce(dClear.promise);
+    openSessionDbMock.mockReturnValueOnce(dClear.promise);
     const pClear = st().openLinkedSession(sub0Id, { stepIdx: 35, view: 'subagents' });
+    expect(openSessionDbMock).toHaveBeenLastCalledWith(`F:\\archive\\${sub0Id}.db`);
+    expect(openSessionDbMock.mock.results.at(-1)?.value).toBe(dClear.promise);
     st().clearSelection();
     dClear.resolve(sub0Details);
     await pClear;
@@ -703,9 +706,11 @@ describe('§8.3: openLinkedSession (стор без React, §2.3)', () => {
     expect(st().details).toBeNull();
     expect(st().openView).toBe('stream');
 
+    // После clearSelection файла нет → режим списка
     const dReset = makeDeferred<SessionDetails>();
     loadSessionDetailsMock.mockReturnValueOnce(dReset.promise);
     const pReset = st().openLinkedSession(sub0Id, { stepIdx: 35, view: 'subagents' });
+    expect(loadSessionDetailsMock.mock.results.at(-1)?.value).toBe(dReset.promise);
     st().reset();
     dReset.reject(new Error('after reset'));
     await pReset;
@@ -724,6 +729,8 @@ describe('§8.4: сброс openView на stream (§2.4)', () => {
   const parentDetails = makeSessionDetails(parentSess);
 
   async function enterSubagentsView(): Promise<void> {
+    // Правка верификатора: после openDbFile открыт файл родителя (режим файла, §2.3.1) — переход по списку
+    useSessionStore.setState({ openedFile: null });
     loadSessionDetailsMock.mockResolvedValueOnce(parentDetails);
     await st().openLinkedSession(parentSess.cascade_id, { stepIdx: null, view: 'subagents' });
     expect(st().openView).toBe('subagents');
