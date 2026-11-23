@@ -713,9 +713,8 @@ describe('8.5: load_subagent_sessions (§3.4)', () => {
       );
     }
 
-    // Пустой список ids и отсутствие payload
+    // Пустой список ids (вызов без ids ТЗ не определяет — Rust отвечает ошибкой аргументов; правка верификатора)
     expect(backend('load_subagent_sessions', { ids: [], roots: null, nearDb: null })).toEqual([]);
-    expect(backend('load_subagent_sessions')).toEqual([]);
   });
 });
 
