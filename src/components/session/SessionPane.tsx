@@ -32,7 +32,17 @@ function renderParentValue(details: SessionDetails): React.ReactNode {
   );
 }
 
-function SessionContent({ details }: { details: SessionDetails }): React.JSX.Element {
+interface SessionContentProps {
+  details: SessionDetails;
+  infoOpen: boolean;
+  onToggleInfo: () => void;
+}
+
+function SessionContent({
+  details,
+  infoOpen,
+  onToggleInfo,
+}: SessionContentProps): React.JSX.Element {
   const hasSubagentsTab =
     details.subagents !== undefined &&
     (details.subagents.subagents.length > 0 ||
@@ -69,21 +79,33 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
   return (
     <>
       <h2>Сессия {details.cascade_id.slice(0, 8)}</h2>
-      <dl>
-        <dt>Идентификатор сессии</dt>
-        <dd>{details.cascade_id}</dd>
-        <dt>Траектория</dt>
-        <dd>{details.trajectory.trajectory_id}</dd>
-        <dt>Шагов</dt>
-        <dd>{details.step_count}</dd>
-        <dt>Родительская сессия</dt>
-        <dd>{renderParentValue(details)}</dd>
-      </dl>
-      <TelemetryHeader
-        telemetry={details.telemetry}
-        stepIdxs={stepIdxs}
-        onJumpToStep={handleJumpToStep}
-      />
+      <button
+        type="button"
+        className="session-info-toggle"
+        aria-expanded={infoOpen}
+        onClick={onToggleInfo}
+      >
+        {infoOpen ? 'Скрыть сведения' : 'Показать сведения'}
+      </button>
+      {infoOpen && (
+        <dl>
+          <dt>Идентификатор сессии</dt>
+          <dd>{details.cascade_id}</dd>
+          <dt>Траектория</dt>
+          <dd>{details.trajectory.trajectory_id}</dd>
+          <dt>Шагов</dt>
+          <dd>{details.step_count}</dd>
+          <dt>Родительская сессия</dt>
+          <dd>{renderParentValue(details)}</dd>
+        </dl>
+      )}
+      {infoOpen && (
+        <TelemetryHeader
+          telemetry={details.telemetry}
+          stepIdxs={stepIdxs}
+          onJumpToStep={handleJumpToStep}
+        />
+      )}
       <div className="view-switch" role="group" aria-label="Вид сессии">
         <button
           type="button"
@@ -138,6 +160,7 @@ function SessionContent({ details }: { details: SessionDetails }): React.JSX.Ele
 export function SessionPane(): React.JSX.Element {
   const details = useSessionStore((state) => state.details);
   const detailsStatus = useSessionStore((state) => state.detailsStatus);
+  const [infoOpen, setInfoOpen] = useState<boolean>(true);
 
   return (
     <section aria-label="Выбранная сессия">
@@ -147,7 +170,12 @@ export function SessionPane(): React.JSX.Element {
       {detailsStatus === 'loading' && <p role="status">Загрузка сессии…</p>}
       {detailsStatus === 'error' && <p>Сессия не загружена.</p>}
       {detailsStatus === 'success' && details !== null && (
-        <SessionContent key={details.cascade_id} details={details} />
+        <SessionContent
+          key={details.cascade_id}
+          details={details}
+          infoOpen={infoOpen}
+          onToggleInfo={() => setInfoOpen((open) => !open)}
+        />
       )}
     </section>
   );

@@ -311,40 +311,42 @@ export function FilesPanel({ cascadeId, stepIdxs }: FilesPanelProps): React.JSX.
 
   return (
     <div className="files-panel">
-      <TimeTravelBar stepIdxs={stepIdxs} currentIdx={currentIdx} onSelect={selectStep} />
-      <div role="radiogroup" aria-label="Сравнение">
-        <label>
-          <input
-            type="radio"
-            name={`compare-mode-${cascadeId}`}
-            checked={compareMode === 'prev'}
-            onChange={() => setCompareMode('prev')}
-          />
-          С предыдущим шагом
-        </label>
-        <label>
-          <input
-            type="radio"
-            name={`compare-mode-${cascadeId}`}
-            checked={compareMode === 'custom'}
-            onChange={() => setCompareMode('custom')}
-          />
-          С шага…
-        </label>
+      <div className="files-toolbar">
+        <TimeTravelBar stepIdxs={stepIdxs} currentIdx={currentIdx} onSelect={selectStep} />
+        <div role="radiogroup" aria-label="Сравнение">
+          <label>
+            <input
+              type="radio"
+              name={`compare-mode-${cascadeId}`}
+              checked={compareMode === 'prev'}
+              onChange={() => setCompareMode('prev')}
+            />
+            С предыдущим шагом
+          </label>
+          <label>
+            <input
+              type="radio"
+              name={`compare-mode-${cascadeId}`}
+              checked={compareMode === 'custom'}
+              onChange={() => setCompareMode('custom')}
+            />
+            С шага…
+          </label>
+        </div>
+        {compareMode === 'custom' && (
+          <select
+            aria-label="Базовый шаг"
+            value={String(effectiveCustomBaseIdx)}
+            onChange={(e) => setCustomBaseIdx(Number(e.target.value))}
+          >
+            {stepIdxs.map((idx) => (
+              <option key={idx} value={String(idx)}>
+                {idx}
+              </option>
+            ))}
+          </select>
+        )}
       </div>
-      {compareMode === 'custom' && (
-        <select
-          aria-label="Базовый шаг"
-          value={String(effectiveCustomBaseIdx)}
-          onChange={(e) => setCustomBaseIdx(Number(e.target.value))}
-        >
-          {stepIdxs.map((idx) => (
-            <option key={idx} value={String(idx)}>
-              {idx}
-            </option>
-          ))}
-        </select>
-      )}
       {renderBody()}
     </div>
   );

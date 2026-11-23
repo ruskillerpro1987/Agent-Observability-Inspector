@@ -254,6 +254,8 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
   const [integrityChecks, setIntegrityChecks] = useState<boolean>(false);
   const [taskText, setTaskText] = useState<string>('');
   const [copyStatus, setCopyStatus] = useState<string>('');
+  // Настройки открыты сразу, только если корень не угадан; дальше их открывает и закрывает пользователь.
+  const [settingsOpenAtStart] = useState<boolean>(() => guessWorkspaceRoot(steps) === null);
 
   const selectStep = useSessionStore((state) => state.selectStep);
 
@@ -312,85 +314,107 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
 
   return (
     <div className="audit-panel" role="region" aria-label="Аудит сессии">
-      <div className="audit-form">
-        <label>
-          Корень проекта
-          <input
-            type="text"
-            value={workspaceRoot}
-            onChange={(e) => setWorkspaceRoot(e.target.value)}
-          />
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={allowPush}
-            onChange={(e) => setAllowPush(e.target.checked)}
-          />
-          Разрешить git push
-        </label>
-        <label>
-          Разрешённые пути вне проекта (по одному в строке)
-          <textarea
-            value={allowedOutsideText}
-            onChange={(e) => setAllowedOutsideText(e.target.value)}
-          />
-        </label>
-        <label>
-          Обязательные действия (по строке: название = регулярное выражение)
-          <textarea
-            value={requiredText}
-            onChange={(e) => setRequiredText(e.target.value)}
-          />
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={promptScope}
-            onChange={(e) => setPromptScope(e.target.checked)}
-          />
-          Сверять правки защищённых файлов с заданием
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={processChecks}
-            onChange={(e) => setProcessChecks(e.target.checked)}
-          />
-          Процесс по правилам проекта
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={codeChecks}
-            onChange={(e) => setCodeChecks(e.target.checked)}
-          />
-          Код: заглушки и фиктивные тесты
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={behaviorChecks}
-            onChange={(e) => setBehaviorChecks(e.target.checked)}
-          />
-          Поведение: зацикливание и застревание
-        </label>
-        <label>
-          <input
-            type="checkbox"
-            checked={integrityChecks}
-            onChange={(e) => setIntegrityChecks(e.target.checked)}
-          />
-          Целостность свидетельств
-        </label>
-        <label>
-          Текст задания (пусто — первый запрос пользователя в сессии)
-          <textarea
-            value={taskText}
-            onChange={(e) => setTaskText(e.target.value)}
-          />
-        </label>
-      </div>
+      {packet !== null && (
+        <p role="status" data-verdict={packet.verdict} className="audit-verdict">
+          {`Вердикт: ${VERDICT_LABELS[packet.verdict]}`}
+        </p>
+      )}
+      {packet !== null && (
+        <p>{`Ошибок: ${packet.counts.errors} · Предупреждений: ${packet.counts.warnings}`}</p>
+      )}
+      {packet !== null && (
+        <div className="audit-actions">
+          <button type="button" onClick={handleCopyReport}>
+            Скопировать отчёт
+          </button>
+          <button type="button" onClick={handleCopyJson}>
+            Скопировать JSON
+          </button>
+          <span aria-live="polite">{copyStatus}</span>
+        </div>
+      )}
+      <details className="audit-settings" open={settingsOpenAtStart}>
+        <summary>Настройки проверки</summary>
+        <div className="audit-form">
+          <label>
+            Корень проекта
+            <input
+              type="text"
+              value={workspaceRoot}
+              onChange={(e) => setWorkspaceRoot(e.target.value)}
+            />
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={allowPush}
+              onChange={(e) => setAllowPush(e.target.checked)}
+            />
+            Разрешить git push
+          </label>
+          <label>
+            Разрешённые пути вне проекта (по одному в строке)
+            <textarea
+              value={allowedOutsideText}
+              onChange={(e) => setAllowedOutsideText(e.target.value)}
+            />
+          </label>
+          <label>
+            Обязательные действия (по строке: название = регулярное выражение)
+            <textarea
+              value={requiredText}
+              onChange={(e) => setRequiredText(e.target.value)}
+            />
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={promptScope}
+              onChange={(e) => setPromptScope(e.target.checked)}
+            />
+            Сверять правки защищённых файлов с заданием
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={processChecks}
+              onChange={(e) => setProcessChecks(e.target.checked)}
+            />
+            Процесс по правилам проекта
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={codeChecks}
+              onChange={(e) => setCodeChecks(e.target.checked)}
+            />
+            Код: заглушки и фиктивные тесты
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={behaviorChecks}
+              onChange={(e) => setBehaviorChecks(e.target.checked)}
+            />
+            Поведение: зацикливание и застревание
+          </label>
+          <label>
+            <input
+              type="checkbox"
+              checked={integrityChecks}
+              onChange={(e) => setIntegrityChecks(e.target.checked)}
+            />
+            Целостность свидетельств
+          </label>
+          <label>
+            Текст задания (пусто — первый запрос пользователя в сессии)
+            <textarea
+              value={taskText}
+              onChange={(e) => setTaskText(e.target.value)}
+            />
+          </label>
+        </div>
+      </details>
 
       {errors.length > 0 && (
         <ul role="alert" className="audit-errors">
@@ -404,20 +428,6 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
         <p role="status">Не удалось определить корень проекта — укажите его в поле выше.</p>
       ) : (
         <>
-          <p role="status" data-verdict={packet.verdict} className="audit-verdict">
-            {`Вердикт: ${VERDICT_LABELS[packet.verdict]}`}
-          </p>
-          <p>{`Ошибок: ${packet.counts.errors} · Предупреждений: ${packet.counts.warnings}`}</p>
-          <div className="audit-actions">
-            <button type="button" onClick={handleCopyReport}>
-              Скопировать отчёт
-            </button>
-            <button type="button" onClick={handleCopyJson}>
-              Скопировать JSON
-            </button>
-            <span aria-live="polite">{copyStatus}</span>
-          </div>
-
           <details>
             <summary>Задание</summary>
             <pre>{packet.prompt ?? '— нет —'}</pre>
