@@ -1,5 +1,5 @@
 {
- "_source": "Верификатор, шаг 10.1-A. sessions — дампы aoi_dump из архива сессий (aoi_dump на коде ec054a3), от дампа оставлены cascade_id, steps, subagents. У каждого шага каждой сессии thoughts обрезаны до 200 символов, tool_result.text и строки в tool_calls[].arguments — до 300, а у результатов чтения файлов правил (.agents/rules, GEMINI.md, AGENTS.md, PROJECT_RULES.md, SKILL.md, ~/.gemini кроме brain) текст заменён заглушкой «(содержимое файла правил опущено)» — каждая такая правка оставлена, только если не меняет expect (проверено пересчётом на полном и обрезанном дампе). cases[].sessions — сабы оркестратора и сабы посредников (neededDelegateIds), которые есть в архиве; сессии, которых нет в sessions, — базы нет (not_found). expect — buildOrchestratorReview(sessions[parent], children) по ТЗ 10.1-A, где children — Map id → { status: 'ok', steps, subagents } для всех cases[].sessions.",
+ "_source": "Верификатор, шаг 10.1-A. sessions — дампы aoi_dump из архива сессий (aoi_dump на коде ec054a3), от дампа оставлены cascade_id, steps, subagents. У каждого шага каждой сессии thoughts обрезаны до 200 символов, tool_result.text и строки в tool_calls[].arguments — до 300, а у результатов чтения файлов правил (.agents/rules, GEMINI.md, AGENTS.md, PROJECT_RULES.md, SKILL.md, ~/.gemini кроме brain) текст заменён заглушкой «(содержимое файла правил опущено)» — каждая такая правка оставлена, только если не меняет expect (проверено пересчётом на полном и обрезанном дампе). cases[].sessions — сабы оркестратора и сабы посредников (neededDelegateIds), которые есть в архиве; сессии, которых нет в sessions, — базы нет (not_found). expect — buildOrchestratorReview(sessions[parent], children) по ТЗ 10.1-A, где children — Map id → { status: 'ok', steps, subagents } для всех cases[].sessions. С шага 10.1-C2 в expect.subs[] добавлено поле delegate_count (ТЗ 10.1-C2), остальное expect не изменилось.",
  "sessions": {
   "fbb4319e-3659-4ada-b890-193eb071126a": {
    "cascade_id": "fbb4319e-3659-4ada-b890-193eb071126a",
@@ -9772,7 +9772,8 @@
         "path": "f:/AI/Verification/src-tauri/tests/capabilities_test.rs",
         "step_idx": 31
        }
-      ]
+      ],
+      "delegate_count": 0
      },
      {
       "id": "fd47b105-37de-4451-8d48-5eada333055b",
@@ -9950,7 +9951,8 @@
       "needs_attention": false,
       "last_report_step_idx": 45,
       "aoi_checked_after_last_report": true,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      }
     ],
     "events": [
@@ -10277,7 +10279,8 @@
       "needs_attention": false,
       "last_report_step_idx": 21,
       "aoi_checked_after_last_report": true,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "1113c47e-fc8f-43b0-aece-699d1fd533b7",
@@ -10365,7 +10368,8 @@
       "needs_attention": true,
       "last_report_step_idx": 17,
       "aoi_checked_after_last_report": true,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "2e63b300-bb2e-4b7d-9013-fec018b2eebf",
@@ -10451,7 +10455,8 @@
       "needs_attention": true,
       "last_report_step_idx": 19,
       "aoi_checked_after_last_report": true,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "91d11989-e585-4ced-bfc6-576f90c6c43d",
@@ -10531,7 +10536,8 @@
       "needs_attention": true,
       "last_report_step_idx": 18,
       "aoi_checked_after_last_report": true,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      }
     ],
     "events": [
@@ -10759,7 +10765,8 @@
       "needs_attention": false,
       "last_report_step_idx": 34,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "1641be95-b9a3-48c2-8b8f-2b57efce3ab5",
@@ -10831,7 +10838,8 @@
       "needs_attention": false,
       "last_report_step_idx": 31,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "f9c94f6c-6520-4766-a10f-9340f645b258",
@@ -10911,7 +10919,8 @@
       "needs_attention": false,
       "last_report_step_idx": 82,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "4e1543fd-4ce5-4034-8430-ae487152a9f7",
@@ -10984,7 +10993,8 @@
       "needs_attention": true,
       "last_report_step_idx": 81,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "809fe23d-dde9-4f82-b1d0-bb1fd5a48bff",
@@ -11050,7 +11060,8 @@
       "needs_attention": false,
       "last_report_step_idx": 83,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      }
     ],
     "events": [
@@ -11406,7 +11417,8 @@
       "needs_attention": false,
       "last_report_step_idx": 6,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "9d271fce-79f5-47a4-bd14-c69fcb4f669d",
@@ -11514,7 +11526,8 @@
       "needs_attention": true,
       "last_report_step_idx": 10,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "57c8e2a2-9f53-44cf-ad24-e66e5195411e",
@@ -11609,7 +11622,8 @@
       "needs_attention": true,
       "last_report_step_idx": 14,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "e3b07f65-1e0f-496e-919e-d7b9d637062c",
@@ -11709,7 +11723,8 @@
       "needs_attention": true,
       "last_report_step_idx": 18,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "277d07f8-596f-4ed9-aaa5-5222ca0faa51",
@@ -11782,7 +11797,8 @@
       "needs_attention": false,
       "last_report_step_idx": 22,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      },
      {
       "id": "dd3e2ce8-2f28-418d-afe4-b82347244010",
@@ -11875,7 +11891,8 @@
       "needs_attention": true,
       "last_report_step_idx": 26,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      }
     ],
     "events": []
@@ -12037,7 +12054,8 @@
       "needs_attention": false,
       "last_report_step_idx": 14,
       "aoi_checked_after_last_report": true,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 1
      },
      {
       "id": "a782b9e9-c60c-4b5a-91c0-2ad97c04d255",
@@ -12118,7 +12136,8 @@
       "needs_attention": true,
       "last_report_step_idx": 12,
       "aoi_checked_after_last_report": true,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 1
      }
     ],
     "events": [
@@ -12339,7 +12358,8 @@
       "needs_attention": true,
       "last_report_step_idx": 8,
       "aoi_checked_after_last_report": false,
-      "orchestrator_read_files": []
+      "orchestrator_read_files": [],
+      "delegate_count": 0
      }
     ],
     "events": []
