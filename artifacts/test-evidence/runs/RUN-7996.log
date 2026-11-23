@@ -1,0 +1,19 @@
+Задача 44c08a4..ed9a64d · последний коммит с кодом d3778a7
+✔ Роли (check_roles): ROLES OK, 5 коммитов
+✔ Красный гейт [UNIT]: RUN-7955 на 7a0597d: exit 1, 4171 passed, 10 failed
+✔ Красный гейт [RUST]: RUN-7954 на 7a0597d: exit 101, 405 passed, 9 failed
+✔ Зелёный гейт [UNIT]: RUN-7969 на d3778a7: 4181 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-7968 на d3778a7: 414 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-7964 на d3778a7: exit 0
+✔ Обязательная команда «npm run build»: RUN-7965 на d3778a7: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-7966 на d3778a7: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-7967 на d3778a7: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-7994 на d3778a7: 4181 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-7995 на d3778a7: 414 passed, 0 failed
+✔ Мутации [src-tauri/src/analysis/timetravel.rs]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на d3778a7: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/analysis/codeLayers.ts]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на d3778a7: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 49
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK DONE
