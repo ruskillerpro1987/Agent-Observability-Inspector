@@ -112,15 +112,19 @@ describe('SessionPane: структура для вёрстки с аудито�
     expect(p.querySelector('h2')?.parentElement).toBe(p);
     expect(p.querySelector('dl')?.parentElement).toBe(p);
   });
-  it('W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах', () => {
+  it('W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах; кнопка сведений — сразу после h2 (шаг 8.2)', () => {
     seed(A);
     render(<SessionPane />);
     for (const v of ['Лента', 'Аудит']) {
       fireEvent.click(btn(v));
-      const kids = [...pane().children].map((c) => c.tagName + (c.classList.contains('view-switch') ? '.view-switch' : ''));
-      expect(kids.slice(0, 4)).toEqual(['H2', 'DL', 'SECTION', 'DIV.view-switch']);
-      expect(kids).toHaveLength(5);
-      expect(pane().children[2].getAttribute('aria-label')).toBe('Телеметрия модели');
+      const mark = (c: Element) =>
+        c.tagName +
+        (c.classList.contains('view-switch') ? '.view-switch' : '') +
+        (c.classList.contains('session-info-toggle') ? '.session-info-toggle' : '');
+      const kids = [...pane().children].map(mark);
+      expect(kids.slice(0, 5)).toEqual(['H2', 'BUTTON.session-info-toggle', 'DL', 'SECTION', 'DIV.view-switch']);
+      expect(kids).toHaveLength(6);
+      expect(pane().children[3].getAttribute('aria-label')).toBe('Телеметрия модели');
     }
   });
   it('W3: в виде «Лента» лента — последний ребёнок, список ровно один, у секции нет встроенных размеров', () => {
