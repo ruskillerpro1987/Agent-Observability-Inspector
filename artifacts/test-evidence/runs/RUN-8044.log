@@ -1,0 +1,1490 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design81.test.tsx src/components/sidebar/SessionSidebar.test.tsx src/components/sidebar/SessionSidebar.view.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/App.design81.test.tsx (7 tests) 296ms
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests | 3 failed) 376ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > по умолчанию сортирует корни «Сначала новые» 166ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > смена сортировки на «Сначала старые» и «По названию» меняет порядок корней 42ms
+   × SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > поиск показывает «Найдено: N из M» и автоматически раскрывает предка совпавшего ребёнка 69ms
+     → Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+    class="sidebar"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессии":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Обновить список":
+  <button
+    aria-label="Обновить список"
+    type="button"
+  />
+
+  Name "Открыть файл .db":
+  <button
+    aria-label="Открыть файл .db"
+    type="button"
+  />
+
+  Name "Свернуть":
+  <button
+    aria-label="Свернуть"
+    class="tree-toggle"
+    type="button"
+  />
+
+  Name "Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <button
+    class="tree-row"
+    title="Яблоко старое
+  r-old001"
+    type="button"
+  />
+
+  Name "Иголка внутри01.01.1970 01:00 · ChildOnly · шагов: 3 · c-sub01Исследователь · research активен":
+  <button
+    class="tree-row"
+    title="Иголка внутри
+  c-sub01"
+    type="button"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "Поиск сессий":
+  <input
+    aria-label="Поиск сессий"
+    placeholder="Поиск: название, проект, id"
+    type="search"
+    value="иголка"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Сортировка":
+  <select
+    aria-label="Сортировка"
+  />
+
+  Name "Проект":
+  <select
+    aria-label="Проект"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Сначала новые":
+  <option
+    value="newest"
+  />
+
+  Name "Сначала старые":
+  <option
+    value="oldest"
+  />
+
+  Name "По названию":
+  <option
+    value="title"
+  />
+
+  Name "Все проекты":
+  <option
+    value=""
+  />
+
+  Name "Alpha":
+  <option
+    value="Alpha"
+  />
+
+  Name "Beta":
+  <option
+    value="Beta"
+  />
+
+  --------------------------------------------------
+  tree:
+
+  Name "Дерево сессий":
+  <ul
+    aria-label="Дерево сессий"
+    role="tree"
+  />
+
+  --------------------------------------------------
+  treeitem:
+
+  Name "▾ Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <li
+    aria-expanded="true"
+    aria-level="1"
+    aria-selected="false"
+    role="treeitem"
+    style="margin-left: 0px;"
+  />
+
+  Name "Иголка внутри01.01.1970 01:00 · ChildOnly · шагов: 3 · c-sub01Исследователь · research активен":
+  <li
+    aria-level="2"
+    aria-selected="false"
+    role="treeitem"
+    style="margin-left: 16px;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+      class="sidebar"
+    >
+      <div
+        class="sidebar-head"
+      >
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value="иголка"
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <ul
+        aria-label="Дерево сессий"
+        role="tree"
+      >
+        <li
+          aria-expanded="true"
+          aria-level="1"
+          aria-selected="false"
+          role="treeitem"
+          style="margin-left: 0px;"
+        >
+          <button
+            aria-label="Свернуть"
+            class="tree-toggle"
+            type="button"
+          >
+            ▾
+          </button>
+          <button
+            class="tree-row"
+            title="Яблоко старое
+r-old001"
+            type="button"
+          >
+            <span
+              class="session-title"
+            >
+              Яблоко старое
+            </span>
+            <span
+              class="session-meta"
+            >
+              01.01.1970 01:00 · Beta · шагов: 3 · r-old001
+            </span>
+          </button>
+        </li>
+        <li
+          aria-level="2"
+          aria-selected="false"
+          role="treeitem"
+          style="margin-left: 16px;"
+        >
+          <button
+            class="tree-row"
+            title="Иголка внутри
+c-sub01"
+            type="button"
+          >
+            <span
+              class="session-title"
+            >
+              Иголка внутри
+            </span>
+            <span
+              class="session-meta"
+            >
+              01.01.1970 01:00 · ChildOnly · шагов: 3 · c-sub01
+            </span>
+            <span>
+               
+              Исследователь
+               · 
+              research
+               
+              активен
+            </span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</body>
+   × SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > если список не пуст, но ничего не совпало — показывает «Ничего не найдено» и не рисует дерево 34ms
+     → Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+    class="sidebar"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессии":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Обновить список":
+  <button
+    aria-label="Обновить список"
+    type="button"
+  />
+
+  Name "Открыть файл .db":
+  <button
+    aria-label="Открыть файл .db"
+    type="button"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "Поиск сессий":
+  <input
+    aria-label="Поиск сессий"
+    placeholder="Поиск: название, проект, id"
+    type="search"
+    value="несуществующая строка 999"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Сортировка":
+  <select
+    aria-label="Сортировка"
+  />
+
+  Name "Проект":
+  <select
+    aria-label="Проект"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Сначала новые":
+  <option
+    value="newest"
+  />
+
+  Name "Сначала старые":
+  <option
+    value="oldest"
+  />
+
+  Name "По названию":
+  <option
+    value="title"
+  />
+
+  Name "Все проекты":
+  <option
+    value=""
+  />
+
+  Name "Alpha":
+  <option
+    value="Alpha"
+  />
+
+  Name "Beta":
+  <option
+    value="Beta"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+      class="sidebar"
+    >
+      <div
+        class="sidebar-head"
+      >
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value="несуществующая строка 999"
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <p>
+        Ничего не найдено
+      </p>
+    </aside>
+  </div>
+</body>
+   × SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > список проектов содержит только уникальные проекты корней (отсортированные по ru), и выбор проекта фильтрует список 42ms
+     → Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+    class="sidebar"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессии":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Обновить список":
+  <button
+    aria-label="Обновить список"
+    type="button"
+  />
+
+  Name "Открыть файл .db":
+  <button
+    aria-label="Открыть файл .db"
+    type="button"
+  />
+
+  Name "Развернуть":
+  <button
+    aria-label="Развернуть"
+    class="tree-toggle"
+    type="button"
+  />
+
+  Name "Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <button
+    class="tree-row"
+    title="Яблоко старое
+  r-old001"
+    type="button"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "Поиск сессий":
+  <input
+    aria-label="Поиск сессий"
+    placeholder="Поиск: название, проект, id"
+    type="search"
+    value=""
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Сортировка":
+  <select
+    aria-label="Сортировка"
+  />
+
+  Name "Проект":
+  <select
+    aria-label="Проект"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Сначала новые":
+  <option
+    value="newest"
+  />
+
+  Name "Сначала старые":
+  <option
+    value="oldest"
+  />
+
+  Name "По названию":
+  <option
+    value="title"
+  />
+
+  Name "Все проекты":
+  <option
+    value=""
+  />
+
+  Name "Alpha":
+  <option
+    value="Alpha"
+  />
+
+  Name "Beta":
+  <option
+    value="Beta"
+  />
+
+  --------------------------------------------------
+  tree:
+
+  Name "Дерево сессий":
+  <ul
+    aria-label="Дерево сессий"
+    role="tree"
+  />
+
+  --------------------------------------------------
+  treeitem:
+
+  Name "▸ Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <li
+    aria-expanded="false"
+    aria-level="1"
+    aria-selected="false"
+    role="treeitem"
+    style="margin-left: 0px;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+      class="sidebar"
+    >
+      <div
+        class="sidebar-head"
+      >
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value=""
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <ul
+        aria-label="Дерево сессий"
+        role="tree"
+      >
+        <li
+          aria-expanded="false"
+          aria-level="1"
+          aria-selected="false"
+          role="treeitem"
+          style="margin-left: 0px;"
+        >
+          <button
+            aria-label="Развернуть"
+            class="tree-toggle"
+            type="button"
+          >
+            ▸
+          </button>
+          <button
+            class="tree-row"
+            title="Яблоко старое
+r-old001"
+            type="button"
+          >
+            <span
+              class="session-title"
+            >
+              Яблоко старое
+            </span>
+            <span
+              class="session-meta"
+            >
+              01.01.1970 01:00 · Beta · шагов: 3 · r-old001
+            </span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</body>
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > выбранная сессия остаётся выбранной в сторе и после сброса фильтра снова подсвечена 22ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 505ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.view.test.tsx > SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > поиск показывает «Найдено: N из M» и автоматически раскрывает предка совпавшего ребёнка
+TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+    class="sidebar"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессии":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Обновить список":
+  <button
+    aria-label="Обновить список"
+    type="button"
+  />
+
+  Name "Открыть файл .db":
+  <button
+    aria-label="Открыть файл .db"
+    type="button"
+  />
+
+  Name "Свернуть":
+  <button
+    aria-label="Свернуть"
+    class="tree-toggle"
+    type="button"
+  />
+
+  Name "Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <button
+    class="tree-row"
+    title="Яблоко старое
+  r-old001"
+    type="button"
+  />
+
+  Name "Иголка внутри01.01.1970 01:00 · ChildOnly · шагов: 3 · c-sub01Исследователь · research активен":
+  <button
+    class="tree-row"
+    title="Иголка внутри
+  c-sub01"
+    type="button"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "Поиск сессий":
+  <input
+    aria-label="Поиск сессий"
+    placeholder="Поиск: название, проект, id"
+    type="search"
+    value="иголка"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Сортировка":
+  <select
+    aria-label="Сортировка"
+  />
+
+  Name "Проект":
+  <select
+    aria-label="Проект"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Сначала новые":
+  <option
+    value="newest"
+  />
+
+  Name "Сначала старые":
+  <option
+    value="oldest"
+  />
+
+  Name "По названию":
+  <option
+    value="title"
+  />
+
+  Name "Все проекты":
+  <option
+    value=""
+  />
+
+  Name "Alpha":
+  <option
+    value="Alpha"
+  />
+
+  Name "Beta":
+  <option
+    value="Beta"
+  />
+
+  --------------------------------------------------
+  tree:
+
+  Name "Дерево сессий":
+  <ul
+    aria-label="Дерево сессий"
+    role="tree"
+  />
+
+  --------------------------------------------------
+  treeitem:
+
+  Name "▾ Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <li
+    aria-expanded="true"
+    aria-level="1"
+    aria-selected="false"
+    role="treeitem"
+    style="margin-left: 0px;"
+  />
+
+  Name "Иголка внутри01.01.1970 01:00 · ChildOnly · шагов: 3 · c-sub01Исследователь · research активен":
+  <li
+    aria-level="2"
+    aria-selected="false"
+    role="treeitem"
+    style="margin-left: 16px;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+      class="sidebar"
+    >
+      <div
+        class="sidebar-head"
+      >
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value="иголка"
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <ul
+        aria-label="Дерево сессий"
+        role="tree"
+      >
+        <li
+          aria-expanded="true"
+          aria-level="1"
+          aria-selected="false"
+          role="treeitem"
+          style="margin-left: 0px;"
+        >
+          <button
+            aria-label="Свернуть"
+            class="tree-toggle"
+            type="button"
+          >
+            ▾
+          </button>
+          <button
+            class="tree-row"
+            title="Яблоко старое
+r-old001"
+            type="button"
+          >
+            <span
+              class="session-title"
+            >
+              Яблоко старое
+            </span>
+            <span
+              class="session-meta"
+            >
+              01.01.1970 01:00 · Beta · шагов: 3 · r-old001
+            </span>
+          </button>
+        </li>
+        <li
+          aria-level="2"
+          aria-selected="false"
+          role="treeitem"
+          style="margin-left: 16px;"
+        >
+          <button
+            class="tree-row"
+            title="Иголка внутри
+c-sub01"
+            type="button"
+          >
+            <span
+              class="session-title"
+            >
+              Иголка внутри
+            </span>
+            <span
+              class="session-meta"
+            >
+              01.01.1970 01:00 · ChildOnly · шагов: 3 · c-sub01
+            </span>
+            <span>
+               
+              Исследователь
+               · 
+              research
+               
+              активен
+            </span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx:97:19
+     95|     fireEvent.change(search, { target: { value: 'иголка' } });
+     96| 
+     97|     expect(screen.getByRole('status').textContent).toBe('Найдено: 1 из…
+       |                   ^
+     98|     expect(titlesInTree()).toEqual(['Яблоко старое', 'Иголка внутри']);
+     99| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.view.test.tsx > SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > если список не пуст, но ничего не совпало — показывает «Ничего не найдено» и не рисует дерево
+TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+    class="sidebar"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессии":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Обновить список":
+  <button
+    aria-label="Обновить список"
+    type="button"
+  />
+
+  Name "Открыть файл .db":
+  <button
+    aria-label="Открыть файл .db"
+    type="button"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "Поиск сессий":
+  <input
+    aria-label="Поиск сессий"
+    placeholder="Поиск: название, проект, id"
+    type="search"
+    value="несуществующая строка 999"
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Сортировка":
+  <select
+    aria-label="Сортировка"
+  />
+
+  Name "Проект":
+  <select
+    aria-label="Проект"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Сначала новые":
+  <option
+    value="newest"
+  />
+
+  Name "Сначала старые":
+  <option
+    value="oldest"
+  />
+
+  Name "По названию":
+  <option
+    value="title"
+  />
+
+  Name "Все проекты":
+  <option
+    value=""
+  />
+
+  Name "Alpha":
+  <option
+    value="Alpha"
+  />
+
+  Name "Beta":
+  <option
+    value="Beta"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+      class="sidebar"
+    >
+      <div
+        class="sidebar-head"
+      >
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value="несуществующая строка 999"
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <p>
+        Ничего не найдено
+      </p>
+    </aside>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx:112:19
+    110| 
+    111|     expect(screen.getByText('Ничего не найдено')).toBeTruthy();
+    112|     expect(screen.getByRole('status').textContent).toBe('Найдено: 0 из…
+       |                   ^
+    113|     expect(screen.queryByRole('tree')).toBeNull();
+    114|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/sidebar/SessionSidebar.view.test.tsx > SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > список проектов содержит только уникальные проекты корней (отсортированные по ru), и выбор проекта фильтрует список
+TestingLibraryElementError: Unable to find an accessible element with the role "status"
+
+Here are the accessible roles:
+
+  complementary:
+
+  Name "Боковая панель сессий":
+  <aside
+    aria-label="Боковая панель сессий"
+    class="sidebar"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессии":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Обновить список":
+  <button
+    aria-label="Обновить список"
+    type="button"
+  />
+
+  Name "Открыть файл .db":
+  <button
+    aria-label="Открыть файл .db"
+    type="button"
+  />
+
+  Name "Развернуть":
+  <button
+    aria-label="Развернуть"
+    class="tree-toggle"
+    type="button"
+  />
+
+  Name "Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <button
+    class="tree-row"
+    title="Яблоко старое
+  r-old001"
+    type="button"
+  />
+
+  --------------------------------------------------
+  searchbox:
+
+  Name "Поиск сессий":
+  <input
+    aria-label="Поиск сессий"
+    placeholder="Поиск: название, проект, id"
+    type="search"
+    value=""
+  />
+
+  --------------------------------------------------
+  combobox:
+
+  Name "Сортировка":
+  <select
+    aria-label="Сортировка"
+  />
+
+  Name "Проект":
+  <select
+    aria-label="Проект"
+  />
+
+  --------------------------------------------------
+  option:
+
+  Name "Сначала новые":
+  <option
+    value="newest"
+  />
+
+  Name "Сначала старые":
+  <option
+    value="oldest"
+  />
+
+  Name "По названию":
+  <option
+    value="title"
+  />
+
+  Name "Все проекты":
+  <option
+    value=""
+  />
+
+  Name "Alpha":
+  <option
+    value="Alpha"
+  />
+
+  Name "Beta":
+  <option
+    value="Beta"
+  />
+
+  --------------------------------------------------
+  tree:
+
+  Name "Дерево сессий":
+  <ul
+    aria-label="Дерево сессий"
+    role="tree"
+  />
+
+  --------------------------------------------------
+  treeitem:
+
+  Name "▸ Яблоко старое01.01.1970 01:00 · Beta · шагов: 3 · r-old001":
+  <li
+    aria-expanded="false"
+    aria-level="1"
+    aria-selected="false"
+    role="treeitem"
+    style="margin-left: 0px;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <aside
+      aria-label="Боковая панель сессий"
+      class="sidebar"
+    >
+      <div
+        class="sidebar-head"
+      >
+        <h2>
+          Сессии
+        </h2>
+        <button
+          aria-label="Обновить список"
+          type="button"
+        >
+          Обновить список
+        </button>
+        <button
+          aria-label="Открыть файл .db"
+          type="button"
+        >
+          Открыть .db…
+        </button>
+      </div>
+      <div
+        class="sidebar-controls"
+      >
+        <input
+          aria-label="Поиск сессий"
+          placeholder="Поиск: название, проект, id"
+          type="search"
+          value=""
+        />
+        <select
+          aria-label="Сортировка"
+        >
+          <option
+            value="newest"
+          >
+            Сначала новые
+          </option>
+          <option
+            value="oldest"
+          >
+            Сначала старые
+          </option>
+          <option
+            value="title"
+          >
+            По названию
+          </option>
+        </select>
+        <select
+          aria-label="Проект"
+        >
+          <option
+            value=""
+          >
+            Все проекты
+          </option>
+          <option
+            value="Alpha"
+          >
+            Alpha
+          </option>
+          <option
+            value="Beta"
+          >
+            Beta
+          </option>
+        </select>
+      </div>
+      <ul
+        aria-label="Дерево сессий"
+        role="tree"
+      >
+        <li
+          aria-expanded="false"
+          aria-level="1"
+          aria-selected="false"
+          role="treeitem"
+          style="margin-left: 0px;"
+        >
+          <button
+            aria-label="Развернуть"
+            class="tree-toggle"
+            type="button"
+          >
+            ▸
+          </button>
+          <button
+            class="tree-row"
+            title="Яблоко старое
+r-old001"
+            type="button"
+          >
+            <span
+              class="session-title"
+            >
+              Яблоко старое
+            </span>
+            <span
+              class="session-meta"
+            >
+              01.01.1970 01:00 · Beta · шагов: 3 · r-old001
+            </span>
+          </button>
+        </li>
+      </ul>
+    </aside>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/sidebar/SessionSidebar.view.test.tsx:130:19
+    128| 
+    129|     fireEvent.change(projectSelect, { target: { value: 'Beta' } });
+    130|     expect(screen.getByRole('status').textContent).toBe('Найдено: 2 из…
+       |                   ^
+    131|     expect(titlesInTree()).toEqual(['Яблоко старое']);
+    132|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  3 failed | 41 passed (44)
+   Start at  16:17:50
+   Duration  2.17s (transform 285ms, setup 0ms, collect 1.09s, tests 1.18s, environment 2.76s, prepare 365ms)
+

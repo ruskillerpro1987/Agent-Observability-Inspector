@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design81.test.tsx src/components/sidebar/SessionSidebar.test.tsx src/components/sidebar/SessionSidebar.view.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests) 269ms
+ ✓ src/App.design81.test.tsx (7 tests) 281ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 457ms
+
+ Test Files  3 passed (3)
+      Tests  44 passed (44)
+   Start at  16:17:34
+   Duration  2.04s (transform 299ms, setup 0ms, collect 1.04s, tests 1.01s, environment 2.72s, prepare 320ms)
+

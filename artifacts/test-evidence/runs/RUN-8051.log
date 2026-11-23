@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design81.test.tsx src/components/sidebar/SubagentTree.test.tsx src/components/sidebar/SubagentTree.view.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/sidebar/SubagentTree.view.test.tsx (4 tests) 207ms
+ ✓ src/App.design81.test.tsx (7 tests) 266ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 487ms
+
+ Test Files  3 passed (3)
+      Tests  42 passed (42)
+   Start at  16:18:24
+   Duration  2.04s (transform 316ms, setup 0ms, collect 949ms, tests 960ms, environment 2.57s, prepare 503ms)
+

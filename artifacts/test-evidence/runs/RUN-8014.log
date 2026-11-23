@@ -1,0 +1,76 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css.test.ts tests/app_css81.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/app_css.test.ts (55 tests) 28ms
+ ❯ tests/app_css81.test.ts (41 tests | 1 failed) 32ms
+   ✓ App.css 8.1 — 4.2: общие элементы управления (п.2.1) > button, input, select, textarea: font: inherit, font-size: 12px, color: var(--aoi-text) 3ms
+   ✓ App.css 8.1 — 4.2: общие элементы управления (п.2.1) > button: padding 3px 10px, рамка --aoi-border, скругление 4px, фон --aoi-bg-elevated, cursor: pointer 1ms
+   ✓ App.css 8.1 — 4.2: общие элементы управления (п.2.1) > наведение и отключённая кнопка заданы через :where(...) 1ms
+   ✓ App.css 8.1 — 4.2: общие элементы управления (п.2.1) > в файле нет селекторов, начинающихся с button:hover или button:disabled 1ms
+   ✓ App.css 8.1 — 4.2: общие элементы управления (п.2.1) > поля ввода input[type="text"], input[type="search"], select, textarea оформлены из токенов 0ms
+   ✓ App.css 8.1 — 4.2: общие элементы управления (п.2.1) > галочки, переключатели и ползунок используют accent-color: var(--aoi-accent) 0ms
+   ✓ App.css 8.1 — 4.2: общие элементы управления (п.2.1) > правила .header-controls button и .header-controls select удалены 0ms
+   ✓ App.css 8.1 — 4.3: шапка окна (п.2.2) > .app-header: одна строка flex с переносом, выравниванием по центру и padding: 6px 12px 0ms
+   ✓ App.css 8.1 — 4.3: шапка окна (п.2.2) > header h1 и header p: без отступов, h1 13px 0ms
+   ✓ App.css 8.1 — 4.3: шапка окна (п.2.2) > .header-controls: прижаты вправо (margin-left: auto) с переносом (flex-wrap: wrap) 0ms
+   ✓ App.css 8.1 — 4.3: шапка окна (п.2.2) > общее правило header сохранилось с flex: 0 0 auto 0ms
+   ✓ App.css 8.1 — 4.4: боковая панель (п.2.3) > .sidebar — flex-колонка с зазором и внутренними отступами 0ms
+   ✓ App.css 8.1 — 4.4: боковая панель (п.2.3) > .sidebar-head и .sidebar-head h2: заголовок 11px прописными приглушённым цветом 0ms
+   ✓ App.css 8.1 — 4.4: боковая панель (п.2.3) > .sidebar-controls: сетка 1fr 1fr, поле поиска занимает всю ширину (grid-column: 1 / -1) 0ms
+   ✓ App.css 8.1 — 4.4: боковая панель (п.2.3) > .sidebar [role="tree"]: список без маркеров и отступов 0ms
+   ✓ App.css 8.1 — 4.4: боковая панель (п.2.3) > .tree-row и .tree-row:hover: прозрачная строка по левому краю, при наведении --aoi-bg-elevated 1ms
+   ✓ App.css 8.1 — 4.4: боковая панель (п.2.3) > .session-title, .session-meta: в одну строку с многоточием; .session-title 13px цветом --aoi-text 0ms
+   ✓ App.css 8.1 — 4.4: боковая панель (п.2.3) > выбранная сессия в дереве: подложка color-mix 18% с bg-panel и линия inset 2px 0 0 --aoi-accent 0ms
+   ✓ App.css 8.1 — 4.5: шапка сессии (п.2.4) > .layout > section > dl: колонки max-content minmax(0, 1fr) и font-size: 12px 0ms
+   ✓ App.css 8.1 — 4.5: шапка сессии (п.2.4) > .layout > section > dl > dt и dd: подписи приглушённые, значения моноширинные в одну строку с многоточием 1ms
+   ✓ App.css 8.1 — 4.5: шапка сессии (п.2.4) > .telemetry-header: компактнее и шрифт 12px 0ms
+   ✓ App.css 8.1 — 4.6: вкладки сессии (п.2.5) > .view-switch: нижняя граница из токена --aoi-border 0ms
+   ✓ App.css 8.1 — 4.6: вкладки сессии (п.2.5) > .view-switch button: прозрачная вкладка без рамки, 2px прозрачная линия снизу, приглушённый текст 0ms
+   ✓ App.css 8.1 — 4.6: вкладки сессии (п.2.5) > .view-switch button[aria-pressed="true"]: акцентная линия снизу, основной цвет текста, без font-weight 0ms
+   ✓ App.css 8.1 — 4.7: лента шагов (п.2.6) > .step-row--selected, .step-row--selected:hover: подложка color-mix 18% с bg и линия inset 3px 0 0 --aoi-accent 0ms
+   ✓ App.css 8.1 — 4.7: лента шагов (п.2.6) > .step-row:hover подсвечивает фон и не задаёт border-color 0ms
+   × App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8) > прокрутка вкладки «Файлы»: .layout > section > .files-panel имеет flex: 1 1 0%, min-height: 0, overflow: auto 10ms
+     → expected 'hidden' to be 'auto' // Object.is equality
+   ✓ App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8) > .timetravel-bar: flex в строку с переносом 0ms
+   ✓ App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8) > .files-panel ul: списки без маркеров 0ms
+   ✓ App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8) > кнопка файла в «Файлы на шаге»: одна строка с многоточием, прозрачная, моноширинный шрифт 0ms
+   ✓ App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8) > .diff-lines: моноширинный шрифт и white-space: pre-wrap 0ms
+   ✓ App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8) > подсветка строк диффа add (ok 16%) и del (error 16%) через color-mix с bg 0ms
+   ✓ App.css 8.1 — 4.9: инспектор, аудит, сабы и строка состояния (п.2.7, 2.9, 2.10) > [data-panel="right"] > h2: прописными 11px приглушённым цветом 0ms
+   ✓ App.css 8.1 — 4.9: инспектор, аудит, сабы и строка состояния (п.2.7, 2.9, 2.10) > .resize-handle: прозрачная в покое, --aoi-focus при наведении и фокусе 0ms
+   ✓ App.css 8.1 — 4.9: инспектор, аудит, сабы и строка состояния (п.2.7, 2.9, 2.10) > .audit-row наследует шрифт (font: inherit) 0ms
+   ✓ App.css 8.1 — 4.9: инспектор, аудит, сабы и строка состояния (п.2.7, 2.9, 2.10) > .audit-form: подпись с галочкой в строку (flex-direction: row), textarea с min-height и resize: vertical 1ms
+   ✓ App.css 8.1 — 4.9: инспектор, аудит, сабы и строка состояния (п.2.7, 2.9, 2.10) > .audit-panel h3, .subagents-panel h3: font-size: 13px 0ms
+   ✓ App.css 8.1 — 4.9: инспектор, аудит, сабы и строка состояния (п.2.7, 2.9, 2.10) > .status-bar: без верхней рамки border-top и с компактными отступами 0ms
+   ✓ App.css 8.1 — 4.10: контраст подложек color-mix в обеих темах > в App.css ровно 4 color-mix(in srgb, ...), и все проходят пороги контраста (4.5 / 7 / 1.15) в тёмной и светлой темах 2ms
+   ✓ App.css 8.1 — 4.10: контраст подложек color-mix в обеих темах > расчёт контраста ломается от смены процента (18% → 30% роняет textMuted в светлой теме ниже 4.5; 18% → 1% роняет видимость ниже 1.15) 1ms
+   ✓ App.css 8.1 — 4.11: порядок и уникальность правил > в App.css нет двух верхнеуровневых правил с одинаковым списком селекторов 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css81.test.ts > App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8) > прокрутка вкладки «Файлы»: .layout > section > .files-panel имеет flex: 1 1 0%, min-height: 0, overflow: auto
+AssertionError: expected 'hidden' to be 'auto' // Object.is equality
+
+Expected: "auto"
+Received: "hidden"
+
+ ❯ tests/app_css81.test.ts:614:35
+    612|     expect(panel.get('flex')).toBe('1 1 0%');
+    613|     expect(panel.get('min-height')).toBe('0');
+    614|     expect(panel.get('overflow')).toBe('auto');
+       |                                   ^
+    615|   });
+    616| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 95 passed (96)
+   Start at  16:15:50
+   Duration  478ms (transform 159ms, setup 0ms, collect 232ms, tests 59ms, environment 0ms, prepare 219ms)
+
