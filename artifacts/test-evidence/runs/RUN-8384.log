@@ -1,0 +1,58 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/inspector/StepInspector.tabs85.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx (3 tests | 2 failed) 175ms
+   × StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > у каждой из 4 вкладок ровно 2 дочерних узла (значок и span.inspector-tab__label), точный outerHTML, title, textContent и доступное имя 130ms
+     → expected '<span class="inspector-tab__label">Об…' to be '<span class="codicon codicon-info aoi…' // Object.is equality
+   × StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > после щелчка «Результат» разметка всех четырёх вкладок сохраняется, aria-selected = false, false, false, true 29ms
+     → expected '<span class="inspector-tab__label">Об…' to be '<span class="codicon codicon-info aoi…' // Object.is equality
+   ✓ StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > элементов .inspector-tab__label в инспекторе ровно 4, все — прямые дети .inspector-tab 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/inspector/StepInspector.tabs85.test.tsx > StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > у каждой из 4 вкладок ровно 2 дочерних узла (значок и span.inspector-tab__label), точный outerHTML, title, textContent и доступное имя
+AssertionError: expected '<span class="inspector-tab__label">Об…' to be '<span class="codicon codicon-info aoi…' // Object.is equality
+
+Expected: "<span class="codicon codicon-info aoi-icon" aria-hidden="true"></span>"
+Received: "<span class="inspector-tab__label">Обзор</span>"
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:59:49
+     57|     const iconNode = btn.childNodes[0];
+     58|     expect(iconNode.nodeType).toBe(Node.ELEMENT_NODE);
+     59|     expect((iconNode as HTMLElement).outerHTML).toBe(
+       |                                                 ^
+     60|       `<span class="codicon codicon-${spec.icon} aoi-icon" aria-hidden…
+     61|     );
+ ❯ assertTabMarkup src/components/inspector/StepInspector.tabs85.test.tsx:39:17
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:84:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/inspector/StepInspector.tabs85.test.tsx > StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > после щелчка «Результат» разметка всех четырёх вкладок сохраняется, aria-selected = false, false, false, true
+AssertionError: expected '<span class="inspector-tab__label">Об…' to be '<span class="codicon codicon-info aoi…' // Object.is equality
+
+Expected: "<span class="codicon codicon-info aoi-icon" aria-hidden="true"></span>"
+Received: "<span class="inspector-tab__label">Обзор</span>"
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:59:49
+     57|     const iconNode = btn.childNodes[0];
+     58|     expect(iconNode.nodeType).toBe(Node.ELEMENT_NODE);
+     59|     expect((iconNode as HTMLElement).outerHTML).toBe(
+       |                                                 ^
+     60|       `<span class="codicon codicon-${spec.icon} aoi-icon" aria-hidden…
+     61|     );
+ ❯ assertTabMarkup src/components/inspector/StepInspector.tabs85.test.tsx:39:17
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:100:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  23:15:56
+   Duration  1.68s (transform 123ms, setup 0ms, collect 302ms, tests 175ms, environment 836ms, prepare 128ms)
+

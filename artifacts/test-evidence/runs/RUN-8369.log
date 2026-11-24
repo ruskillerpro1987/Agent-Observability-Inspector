@@ -1,0 +1,68 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css85.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css85.test.ts (8 tests | 2 failed) 22ms
+   ✓ App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > .inspector-tabs на верхнем уровне — одно правило, ровно 6 свойств п.2.1 в точном порядке 3ms
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container-блоков ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre 10ms
+     → expected [ '(max-width: 380px)', …(1) ] to deeply equal [ '(max-width: 359px)', …(1) ]
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 359px): ровно два правила п.2.2 с точными селекторами и порядком свойств 3ms
+     → expected [] to have a length of 1 but got +0
+   ✓ App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 214px): ровно два правила п.2.2 с точными селекторами и порядком свойств 1ms
+   ✓ App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > правил с inspector-tab__label ровно 2, оба внутри @container, без display и visibility 1ms
+   ✓ App.css 8.5 — 4.1: неизменяемые правила и целостность файла > .inspector-tab не меняется: ровно 7 свойств в точном порядке 0ms
+   ✓ App.css 8.5 — 4.1: неизменяемые правила и целостность файла > общее правило значка 8.4 не меняется: ровно 3 свойства в точном порядке 1ms
+   ✓ App.css 8.5 — 4.1: неизменяемые правила и целостность файла > целостность: 4 color-mix(, один @media (max-width: 759px) последним блоком файла, 7 правил с aoi-icon 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container-блоков ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre
+AssertionError: expected [ '(max-width: 380px)', …(1) ] to deeply equal [ '(max-width: 359px)', …(1) ]
+
+- Expected
++ Received
+
+  [
+-   "(max-width: 359px)",
++   "(max-width: 380px)",
+    "(max-width: 214px)",
+  ]
+
+ ❯ tests/app_css85.test.ts:440:60
+    438|     expect(parsed.containerBlocks).toHaveLength(2);
+    439|     expect(parsed.containerBlocks.map((b) => b.media)).toEqual([null, …
+    440|     expect(parsed.containerBlocks.map((b) => b.condition)).toEqual([
+       |                                                            ^
+    441|       '(max-width: 359px)',
+    442|       '(max-width: 214px)',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 359px): ровно два правила п.2.2 с точными селекторами и порядком свойств
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/app_css85.test.ts:458:20
+    456|       (b) => b.media === null && b.condition === '(max-width: 359px)',
+    457|     );
+    458|     expect(blocks).toHaveLength(1);
+       |                    ^
+    459| 
+    460|     const [block] = blocks;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  23:15:16
+   Duration  598ms (transform 69ms, setup 0ms, collect 81ms, tests 22ms, environment 0ms, prepare 135ms)
+

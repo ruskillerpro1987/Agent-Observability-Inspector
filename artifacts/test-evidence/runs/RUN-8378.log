@@ -1,0 +1,64 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/inspector/StepInspector.tabs85.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx (3 tests | 2 failed) 177ms
+   × StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > у каждой из 4 вкладок ровно 2 дочерних узла (значок и span.inspector-tab__label), точный outerHTML, title, textContent и доступное имя 125ms
+     → expected null to be 'Обзор' // Object.is equality
+   × StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > после щелчка «Результат» разметка всех четырёх вкладок сохраняется, aria-selected = false, false, false, true 30ms
+     → expected null to be 'Обзор' // Object.is equality
+   ✓ StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > элементов .inspector-tab__label в инспекторе ровно 4, все — прямые дети .inspector-tab 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/inspector/StepInspector.tabs85.test.tsx > StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > у каждой из 4 вкладок ровно 2 дочерних узла (значок и span.inspector-tab__label), точный outerHTML, title, textContent и доступное имя
+AssertionError: expected null to be 'Обзор' // Object.is equality
+
+- Expected: 
+"Обзор"
+
++ Received: 
+null
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:50:39
+     48|     expect(btn.tabIndex).toBe(expectedSelected[index] === 'true' ? 0 :…
+     49| 
+     50|     expect(btn.getAttribute('title')).toBe(spec.label);
+       |                                       ^
+     51|     expect(btn.textContent).toBe(spec.label);
+     52|     expect(screen.getByRole('tab', { name: spec.label })).toBe(btn);
+ ❯ assertTabMarkup src/components/inspector/StepInspector.tabs85.test.tsx:39:17
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:84:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/inspector/StepInspector.tabs85.test.tsx > StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > после щелчка «Результат» разметка всех четырёх вкладок сохраняется, aria-selected = false, false, false, true
+AssertionError: expected null to be 'Обзор' // Object.is equality
+
+- Expected: 
+"Обзор"
+
++ Received: 
+null
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:50:39
+     48|     expect(btn.tabIndex).toBe(expectedSelected[index] === 'true' ? 0 :…
+     49| 
+     50|     expect(btn.getAttribute('title')).toBe(spec.label);
+       |                                       ^
+     51|     expect(btn.textContent).toBe(spec.label);
+     52|     expect(screen.getByRole('tab', { name: spec.label })).toBe(btn);
+ ❯ assertTabMarkup src/components/inspector/StepInspector.tabs85.test.tsx:39:17
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:100:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  23:15:37
+   Duration  2.23s (transform 145ms, setup 0ms, collect 372ms, tests 177ms, environment 1.06s, prepare 156ms)
+

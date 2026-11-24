@@ -1,0 +1,223 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css85.test.ts src/components/inspector/StepInspector.tabs85.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css85.test.ts (8 tests | 6 failed) 18ms
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > .inspector-tabs на верхнем уровне — одно правило, ровно 6 свойств п.2.1 в точном порядке 11ms
+     → expected [ …(5) ] to deeply equal [ …(6) ]
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container-блоков ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre 3ms
+     → expected [] to have a length of 2 but got +0
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 359px): ровно два правила п.2.2 с точными селекторами и порядком свойств 1ms
+     → expected [] to have a length of 1 but got +0
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 214px): ровно два правила п.2.2 с точными селекторами и порядком свойств 1ms
+     → expected [] to have a length of 1 but got +0
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > правил с inspector-tab__label ровно 2, оба внутри @container, без display и visibility 1ms
+     → expected [] to have a length of 2 but got +0
+   ✓ App.css 8.5 — 4.1: неизменяемые правила и целостность файла > .inspector-tab не меняется: ровно 7 свойств в точном порядке 1ms
+   ✓ App.css 8.5 — 4.1: неизменяемые правила и целостность файла > общее правило значка 8.4 не меняется: ровно 3 свойства в точном порядке 0ms
+   × App.css 8.5 — 4.1: неизменяемые правила и целостность файла > целостность: 4 color-mix(, один @media (max-width: 759px) последним блоком файла, 7 правил с aoi-icon 1ms
+     → expected [ { media: null, …(6) }, …(4) ] to have a length of 7 but got 5
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx (3 tests | 3 failed) 156ms
+   × StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > у каждой из 4 вкладок ровно 2 дочерних узла (значок и span.inspector-tab__label), точный outerHTML, title, textContent и доступное имя 119ms
+     → expected null to be 'Обзор' // Object.is equality
+   × StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > после щелчка «Результат» разметка всех четырёх вкладок сохраняется, aria-selected = false, false, false, true 27ms
+     → expected null to be 'Обзор' // Object.is equality
+   × StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > элементов .inspector-tab__label в инспекторе ровно 4, все — прямые дети .inspector-tab 10ms
+     → expected [] to have a length of 4 but got +0
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > .inspector-tabs на верхнем уровне — одно правило, ровно 6 свойств п.2.1 в точном порядке
+AssertionError: expected [ …(5) ] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+@@ -17,10 +17,6 @@
+    },
+    {
+      "prop": "border-bottom",
+      "value": "1px solid var(--aoi-border)",
+    },
+-   {
+-     "prop": "container-type",
+-     "value": "inline-size",
+-   },
+  ]
+
+ ❯ tests/app_css85.test.ts:427:28
+    425|     expect(allTabsRules).toHaveLength(1);
+    426| 
+    427|     expect(rule.declsList).toEqual([
+       |                            ^
+    428|       { prop: 'display', value: 'flex' },
+    429|       { prop: 'flex-wrap', value: 'wrap' },
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container-блоков ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/app_css85.test.ts:438:36
+    436| 
+    437|   it('@container-блоков ровно два: (max-width: 359px) и (max-width: 21…
+    438|     expect(parsed.containerBlocks).toHaveLength(2);
+       |                                    ^
+    439|     expect(parsed.containerBlocks.map((b) => b.media)).toEqual([null, …
+    440|     expect(parsed.containerBlocks.map((b) => b.condition)).toEqual([
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 359px): ровно два правила п.2.2 с точными селекторами и порядком свойств
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/app_css85.test.ts:458:20
+    456|       (b) => b.media === null && b.condition === '(max-width: 359px)',
+    457|     );
+    458|     expect(blocks).toHaveLength(1);
+       |                    ^
+    459| 
+    460|     const [block] = blocks;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 214px): ровно два правила п.2.2 с точными селекторами и порядком свойств
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ tests/app_css85.test.ts:473:20
+    471|       (b) => b.media === null && b.condition === '(max-width: 214px)',
+    472|     );
+    473|     expect(blocks).toHaveLength(1);
+       |                    ^
+    474| 
+    475|     const [block] = blocks;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > правил с inspector-tab__label ровно 2, оба внутри @container, без display и visibility
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ tests/app_css85.test.ts:486:24
+    484|   it('правил с inspector-tab__label ровно 2, оба внутри @container, бе…
+    485|     const labelRules = parsed.rules.filter((r) => r.selectorKey.includ…
+    486|     expect(labelRules).toHaveLength(2);
+       |                        ^
+    487| 
+    488|     for (const rule of labelRules) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: неизменяемые правила и целостность файла > целостность: 4 color-mix(, один @media (max-width: 759px) последним блоком файла, 7 правил с aoi-icon
+AssertionError: expected [ { media: null, …(6) }, …(4) ] to have a length of 7 but got 5
+
+- Expected
++ Received
+
+- 7
++ 5
+
+ ❯ tests/app_css85.test.ts:537:25
+    535| 
+    536|     const withAoiIcon = parsed.rules.filter((r) => r.selectorKey.inclu…
+    537|     expect(withAoiIcon).toHaveLength(7);
+       |                         ^
+    538| 
+    539|     const codiconWithoutAoi = parsed.rules.filter(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/9]⎯
+
+ FAIL  src/components/inspector/StepInspector.tabs85.test.tsx > StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > у каждой из 4 вкладок ровно 2 дочерних узла (значок и span.inspector-tab__label), точный outerHTML, title, textContent и доступное имя
+AssertionError: expected null to be 'Обзор' // Object.is equality
+
+- Expected: 
+"Обзор"
+
++ Received: 
+null
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:50:39
+     48|     expect(btn.tabIndex).toBe(expectedSelected[index] === 'true' ? 0 :…
+     49| 
+     50|     expect(btn.getAttribute('title')).toBe(spec.label);
+       |                                       ^
+     51|     expect(btn.textContent).toBe(spec.label);
+     52|     expect(screen.getByRole('tab', { name: spec.label })).toBe(btn);
+ ❯ assertTabMarkup src/components/inspector/StepInspector.tabs85.test.tsx:39:17
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:84:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/9]⎯
+
+ FAIL  src/components/inspector/StepInspector.tabs85.test.tsx > StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > после щелчка «Результат» разметка всех четырёх вкладок сохраняется, aria-selected = false, false, false, true
+AssertionError: expected null to be 'Обзор' // Object.is equality
+
+- Expected: 
+"Обзор"
+
++ Received: 
+null
+
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:50:39
+     48|     expect(btn.tabIndex).toBe(expectedSelected[index] === 'true' ? 0 :…
+     49| 
+     50|     expect(btn.getAttribute('title')).toBe(spec.label);
+       |                                       ^
+     51|     expect(btn.textContent).toBe(spec.label);
+     52|     expect(screen.getByRole('tab', { name: spec.label })).toBe(btn);
+ ❯ assertTabMarkup src/components/inspector/StepInspector.tabs85.test.tsx:39:17
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:100:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/9]⎯
+
+ FAIL  src/components/inspector/StepInspector.tabs85.test.tsx > StepInspector 8.5 — 4.2: разметка вкладок для шага 1 из REAL_STEPS > элементов .inspector-tab__label в инспекторе ровно 4, все — прямые дети .inspector-tab
+AssertionError: expected [] to have a length of 4 but got +0
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ assertLabels src/components/inspector/StepInspector.tabs85.test.tsx:109:22
+    107|     const assertLabels = () => {
+    108|       const labels = Array.from(container.querySelectorAll('.inspector…
+    109|       expect(labels).toHaveLength(4);
+       |                      ^
+    110|       const directLabels = Array.from(
+    111|         container.querySelectorAll('.inspector-tab > .inspector-tab__l…
+ ❯ src/components/inspector/StepInspector.tabs85.test.tsx:121:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/9]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  9 failed | 2 passed (11)
+   Start at  22:57:24
+   Duration  1.60s (transform 146ms, setup 0ms, collect 327ms, tests 174ms, environment 841ms, prepare 203ms)
+
