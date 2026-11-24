@@ -448,6 +448,7 @@ aside {
   gap: 2px;
   margin-bottom: 8px;
   border-bottom: 1px solid var(--aoi-border);
+  container-type: inline-size;
 }
 
 .inspector-tab {
@@ -467,6 +468,36 @@ aside {
 
 .inspector-tab:hover {
   color: var(--aoi-text);
+}
+
+@container (max-width: 359px) {
+  .inspector-tab[aria-selected="false"] > .inspector-tab__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .inspector-tab[aria-selected="false"] > .codicon[class*='codicon-'].aoi-icon {
+    margin-right: 0;
+  }
+}
+
+@container (max-width: 214px) {
+  .inspector-tab > .inspector-tab__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .inspector-tab > .codicon[class*='codicon-'].aoi-icon {
+    margin-right: 0;
+  }
 }
 
 .inspector-pre {

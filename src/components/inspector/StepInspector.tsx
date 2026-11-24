@@ -256,9 +256,10 @@ export function StepInspector(): React.JSX.Element {
               tabIndex={selected ? 0 : -1}
               onClick={() => setActiveTab(t.id)}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
+              title={t.label}
             >
               <Icon name={INSPECTOR_TAB_ICONS[t.id]} />
-              {t.label}
+              <span className="inspector-tab__label">{t.label}</span>
             </button>
           );
         })}
