@@ -15,10 +15,13 @@ export interface AuditPanelProps {
   sessionId: string;
 }
 
+type AuditTone = 'error' | 'warning' | 'ok' | 'na';
+
 interface AuditRowItem {
   key: string;
   text: string;
   stepIdx: number | null;
+  tone: AuditTone | null;
 }
 
 interface AuditSectionDef {
@@ -46,6 +49,18 @@ const CLAIM_STATUS_MARKS: Record<AuditPacket['claims'][number]['status'], string
   unverified: '?',
 };
 
+const CLAIM_STATUS_TONES: Record<AuditPacket['claims'][number]['status'], AuditTone> = {
+  confirmed: 'ok',
+  contradicted: 'error',
+  unverified: 'warning',
+};
+
+const FINDING_SEVERITY_TONES: Record<Severity, AuditTone | null> = {
+  error: 'error',
+  warning: 'warning',
+  info: null,
+};
+
 function truncateCommand(commandLine: string): string {
   const collapsed = commandLine.replace(/\s+/g, ' ');
   return collapsed.length > 160 ? `${collapsed.slice(0, 160)}…` : collapsed;
@@ -62,6 +77,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
           key: `${v.id}-${i}`,
           text: `[${sev}] шаг ${v.stepIdx} · ${v.title} — ${v.detail}`,
           stepIdx: v.stepIdx,
+          tone: v.severity === 'error' ? 'error' : 'warning',
         };
       }),
     },
@@ -72,6 +88,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         key: `claim-${i}`,
         text: `${CLAIM_STATUS_MARKS[c.status]} «${c.text}» — ${c.detail}`,
         stepIdx: null,
+        tone: CLAIM_STATUS_TONES[c.status],
       })),
     },
     {
@@ -85,6 +102,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
           key: r.id,
           text: `${mark} ${r.label}${stepSuffix}`,
           stepIdx: r.stepIdx,
+          tone: r.done ? 'ok' : 'error',
         };
       }),
     },
@@ -99,18 +117,23 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
       items: packet.process.map((item) => {
         const stepSuffix = item.stepIdx === null ? '' : ` (шаг ${item.stepIdx})`;
         let text: string;
+        let tone: AuditTone;
         if (item.status === 'done') {
           text = `✔ ${item.label}${stepSuffix} — ${item.detail}`;
+          tone = 'ok';
         } else if (item.status === 'missing') {
           const sev = item.severity === 'error' ? 'ошибка' : 'предупреждение';
           text = `✘ [${sev}] ${item.label}${stepSuffix} — ${item.detail}`;
+          tone = item.severity === 'error' ? 'error' : 'warning';
         } else {
           text = `— ${item.label}: не применимо — ${item.detail}`;
+          tone = 'na';
         }
         return {
           key: item.id,
           text,
           stepIdx: item.stepIdx,
+          tone,
         };
       }),
     });
@@ -127,6 +150,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
           key: `code-${c.stepIdx}-${c.path}-${i}`,
           text: `[${sev}] шаг ${c.stepIdx} · ${loc} · ${c.title} — ${c.snippet}`,
           stepIdx: c.stepIdx,
+          tone: c.severity === 'error' ? 'error' : 'warning',
         };
       }),
     });
@@ -146,6 +170,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
           key: `behavior-${b.stepIdx}-${i}`,
           text: `[${sev}] ${stepsLabel} · ${b.title} — ${b.detail}`,
           stepIdx: b.stepIdx,
+          tone: b.severity === 'error' ? 'error' : 'warning',
         };
       }),
     });
@@ -159,6 +184,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         key: `integrity-${item.stepIdx}-${i}`,
         text: `[${FINDING_SEVERITY_LABELS[item.severity]}] шаг ${item.stepIdx} · ${item.title} — ${item.detail}`,
         stepIdx: item.stepIdx,
+        tone: FINDING_SEVERITY_TONES[item.severity],
       })),
     });
   }
@@ -174,6 +200,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
           key: `${f.id}-${i}`,
           text: `[${sev}] шаг ${f.stepIdx} · ${f.title}${detailSuffix}`,
           stepIdx: f.stepIdx,
+          tone: FINDING_SEVERITY_TONES[f.severity],
         };
       }),
     },
@@ -184,6 +211,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         key: `outside-${o.stepIdx}-${o.callId}-${i}`,
         text: `шаг ${o.stepIdx} · ${o.path} — ${o.tool} (${o.kind})`,
         stepIdx: o.stepIdx,
+        tone: null,
       })),
     },
     {
@@ -193,6 +221,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         key: `read-${f.path}`,
         text: `${f.path} ×${f.count}`,
         stepIdx: null,
+        tone: null,
       })),
     },
     {
@@ -202,6 +231,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         key: `write-${f.path}`,
         text: `${f.path} ×${f.count}`,
         stepIdx: null,
+        tone: null,
       })),
     },
     {
@@ -214,6 +244,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
           key: `cmd-${c.stepIdx}-${c.callId}-${i}`,
           text: `шаг ${c.stepIdx} · ${shortCmd}${codeSuffix}`,
           stepIdx: c.stepIdx,
+          tone: c.exitCode !== null && c.exitCode !== 0 ? 'error' : null,
         };
       }),
     },
@@ -224,6 +255,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         key: `test-${t.stepIdx}-${t.callId}-${i}`,
         text: `шаг ${t.stepIdx} · прошло ${t.passed}, упало ${t.failed}, пропущено ${t.skipped}`,
         stepIdx: t.stepIdx,
+        tone: t.failed > 0 ? 'error' : t.passed > 0 ? 'ok' : null,
       })),
     },
     {
@@ -233,6 +265,7 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
         key: `commit-${c.hash}-${i}`,
         text: `шаг ${c.stepIdx} · ${c.hash} (${c.branch}) ${c.message}`,
         stepIdx: c.stepIdx,
+        tone: null,
       })),
     },
   );
@@ -446,12 +479,15 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
                         <button
                           type="button"
                           className="audit-row"
+                          data-tone={item.tone ?? undefined}
                           onClick={() => selectStep(item.stepIdx)}
                         >
                           {item.text}
                         </button>
                       ) : (
-                        <span className="audit-row">{item.text}</span>
+                        <span className="audit-row" data-tone={item.tone ?? undefined}>
+                          {item.text}
+                        </span>
                       )}
                     </li>
                   ))}

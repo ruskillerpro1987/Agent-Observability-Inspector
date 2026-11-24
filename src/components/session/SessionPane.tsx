@@ -165,7 +165,7 @@ export function SessionPane(): React.JSX.Element {
   return (
     <section aria-label="Выбранная сессия">
       {detailsStatus === 'idle' && (
-        <p>Выберите сессию в списке слева или откройте файл .db</p>
+        <p className="empty-state">Выберите сессию в списке слева или откройте файл .db</p>
       )}
       {detailsStatus === 'loading' && <p role="status">Загрузка сессии…</p>}
       {detailsStatus === 'error' && <p>Сессия не загружена.</p>}

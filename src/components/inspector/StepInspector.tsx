@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react';
 import { useSessionStore } from '../../store/useSessionStore';
 import type { DecodedStep, ToolCallInfo, ToolResultInfo } from '../../types/domain';
-import { StepCard, statusLabel } from '../stream/StepCard';
+import { StepCard, exitCodeTone, statusLabel, statusTone } from '../stream/StepCard';
 import { formatArgument } from '../stream/stepFormat';
 import {
   buildCallIndex,
@@ -69,8 +69,14 @@ function renderToolResultSection(
       <p>
         Идентификатор вызова: <code>{res.call_id}</code>
       </p>
-      <p>Статус результата: {statusLabel(res.status)}</p>
-      {res.exit_code !== null && <p>Код выхода: {res.exit_code}</p>}
+      <p className="step-status" data-tone={statusTone(res.status)}>
+        Статус результата: {statusLabel(res.status)}
+      </p>
+      {res.exit_code !== null && (
+        <p className="step-status" data-tone={exitCodeTone(res.exit_code)}>
+          Код выхода: {res.exit_code}
+        </p>
+      )}
       {res.file_range !== null && (
         <p>
           Прочитано строк: {res.file_range.start_line}..{res.file_range.end_line} из{' '}
@@ -185,12 +191,12 @@ export function StepInspector(): React.JSX.Element {
   const results = useMemo(() => buildResultIndex(details?.steps ?? []), [details?.steps]);
 
   if (selectedStepIdx === null || !details) {
-    return <p>Подробности шага появятся здесь</p>;
+    return <p className="empty-state">Подробности шага появятся здесь</p>;
   }
 
   const step = details.steps.find((s) => s.idx === selectedStepIdx);
   if (!step) {
-    return <p>Подробности шага появятся здесь</p>;
+    return <p className="empty-state">Подробности шага появятся здесь</p>;
   }
 
   const handleTabKeyDown = (

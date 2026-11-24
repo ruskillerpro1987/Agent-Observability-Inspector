@@ -37,6 +37,22 @@ export function statusLabel(status: number): string {
   }
 }
 
+/** Тон пометки статуса шага или результата: ошибка (7), отмена (6), иначе без тона. */
+export function statusTone(status: number): 'error' | 'cancelled' | undefined {
+  if (status === 7) {
+    return 'error';
+  }
+  if (status === 6) {
+    return 'cancelled';
+  }
+  return undefined;
+}
+
+/** Тон кода выхода: любой ненулевой код — ошибка. */
+export function exitCodeTone(exitCode: number): 'error' | undefined {
+  return exitCode !== 0 ? 'error' : undefined;
+}
+
 const PRE_STYLE: React.CSSProperties = {
   whiteSpace: 'pre-wrap',
   overflowWrap: 'anywhere',
@@ -64,7 +80,9 @@ export function StepCard({
     <article className="step-card" aria-label={`Шаг ${step.idx}`} style={CARD_STYLE}>
       <header>
         <strong>Шаг {step.idx}</strong> · {stepTypeLabel(step.step_type)} ·{' '}
-        <span>Статус: {statusLabel(step.status)}</span>
+        <span className="step-status" data-tone={statusTone(step.status)}>
+          Статус: {statusLabel(step.status)}
+        </span>
       </header>
 
       {step.user_prompt !== null && (
@@ -117,9 +135,13 @@ export function StepCard({
           <p>
             Идентификатор вызова: <code>{step.tool_result.call_id}</code>
           </p>
-          <p>Статус результата: {statusLabel(step.tool_result.status)}</p>
+          <p className="step-status" data-tone={statusTone(step.tool_result.status)}>
+            Статус результата: {statusLabel(step.tool_result.status)}
+          </p>
           {step.tool_result.exit_code !== null && (
-            <p>Код выхода: {step.tool_result.exit_code}</p>
+            <p className="step-status" data-tone={exitCodeTone(step.tool_result.exit_code)}>
+              Код выхода: {step.tool_result.exit_code}
+            </p>
           )}
           {step.tool_result.file_range !== null && (
             <p>

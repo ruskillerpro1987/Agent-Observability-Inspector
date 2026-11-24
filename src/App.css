@@ -397,7 +397,11 @@ aside {
 
 .step-row__problem {
   flex: 0 0 auto;
+  padding: 0 6px;
+  border: 1px solid currentColor;
+  border-radius: 8px;
   font-size: 12px;
+  line-height: 16px;
 }
 
 .step-row__problem--error {
@@ -410,6 +414,31 @@ aside {
 
 .step-row:focus-visible {
   outline-offset: -2px;
+}
+
+.step-status[data-tone="error"] {
+  color: var(--aoi-error);
+  font-weight: 600;
+}
+
+.step-status[data-tone="cancelled"] {
+  color: var(--aoi-cancelled);
+  font-weight: 600;
+}
+
+.empty-state {
+  color: var(--aoi-text-muted);
+}
+
+.layout > section > .empty-state {
+  margin: auto;
+  max-width: 280px;
+  text-align: center;
+}
+
+[data-panel="right"] > .empty-state {
+  margin: 32px 0 0;
+  text-align: center;
 }
 
 .inspector-tabs {
@@ -558,6 +587,10 @@ aside {
 }
 
 .audit-verdict {
+  display: inline-block;
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 10px;
   font-weight: 600;
 }
 
@@ -587,7 +620,24 @@ aside {
   color: var(--aoi-text);
   background: transparent;
   border: none;
+  border-left: 3px solid transparent;
   padding: 2px 4px;
+}
+
+.audit-row[data-tone="error"] {
+  border-left-color: var(--aoi-error);
+}
+
+.audit-row[data-tone="warning"] {
+  border-left-color: var(--aoi-cancelled);
+}
+
+.audit-row[data-tone="ok"] {
+  border-left-color: var(--aoi-ok);
+}
+
+.audit-row[data-tone="na"] {
+  color: var(--aoi-text-muted);
 }
 
 button.audit-row {
@@ -780,14 +830,23 @@ button.audit-row:hover {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
+  direction: rtl;
   border-color: transparent;
   background: transparent;
   text-align: left;
   font-family: ui-monospace, Consolas, monospace;
 }
 
+.files-panel ul[aria-label="Файлы на шаге"] > li > button::before {
+  content: "\200E";
+}
+
 .files-panel ul[aria-label="Файлы на шаге"] > li > button:hover {
   background: var(--aoi-bg-elevated);
+}
+
+.files-panel h3 {
+  overflow-wrap: anywhere;
 }
 
 .files-panel ul[aria-label="Проверки"] {
