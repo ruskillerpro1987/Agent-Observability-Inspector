@@ -4324,3 +4324,37 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-8345 — step 8.4 verify_task
+- Время: 2026-11-24T13:41:29.738Z · длительность 0.8s
+- HEAD: `bd7e396` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base a35afcb`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8345.log` (sha256 ce7b9c1ac80f2c26)
+
+```text
+Задача a35afcb..bd7e396 · последний коммит с кодом cee6959
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-8221 на 33c4b32: exit 1, 4297 passed, 28 failed
+✔ Зелёный гейт [UNIT]: RUN-8232 на cee6959: 4325 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-8227 на cee6959: exit 0
+✔ Обязательная команда «npm run build»: RUN-8228 на cee6959: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-8343 на cee6959: 4325 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на cee6959: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/App.tsx]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на cee6959: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Мутации [src/components/audit/AuditPanel.tsx]: MUT-029, MUT-030, MUT-031, MUT-032 (4/4 разных KILLED на текущей версии, на cee6959: MUT-029, MUT-030, MUT-031, MUT-032)
+✔ Мутации [src/components/inspector/StepInspector.tsx]: MUT-021, MUT-022, MUT-023, MUT-024 (4/4 разных KILLED на текущей версии, на cee6959: MUT-021, MUT-022, MUT-023, MUT-024)
+✔ Мутации [src/components/session/SessionPane.tsx]: MUT-017, MUT-018, MUT-019, MUT-020 (4/4 разных KILLED на текущей версии, на cee6959: MUT-017, MUT-018, MUT-019, MUT-020)
+✔ Мутации [src/components/shell/Icon.tsx]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на cee6959: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/components/sidebar/SessionSidebar.tsx]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на cee6959: MUT-013, MUT-014, MUT-015, MUT-016)
+✔ Мутации [src/components/stream/StepRow.tsx]: MUT-025, MUT-026, MUT-027, MUT-028 (4/4 разных KILLED на текущей версии, на cee6959: MUT-025, MUT-026, MUT-027, MUT-028)
+✔ Мутации [src/components/subagents/SubagentsPanel.tsx]: MUT-033, MUT-034, MUT-035, MUT-036 (4/4 разных KILLED на текущей версии, на cee6959: MUT-033, MUT-034, MUT-035, MUT-036)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 127
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
