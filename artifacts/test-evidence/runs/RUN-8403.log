@@ -1,0 +1,89 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css85.test.ts tests/app_css86.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css86.test.ts (4 tests | 3 failed) 12ms
+   × App.css 8.6 — отступ вкладок при ширине строки ≤214px > D1 блок (max-width: 214px): ровно три правила — .inspector-tab, подпись, значок — в этом порядке 9ms
+     → expected [ …(2) ] to deeply equal [ '.inspector-tab', …(2) ]
+   × App.css 8.6 — отступ вкладок при ширине строки ≤214px > D2 правил .inspector-tab ровно два: верхнее (не меняется) и в блоке (max-width: 214px) 1ms
+     → expected [ null ] to deeply equal [ null, …(1) ]
+   ✓ App.css 8.6 — отступ вкладок при ширине строки ≤214px > D3 блок (max-width: 359px) и прочие @-блоки не меняются 0ms
+   × App.css 8.6 — отступ вкладок при ширине строки ≤214px > D4 других правил с padding внутри @container нет 1ms
+     → expected [] to deeply equal [ '.inspector-tab' ]
+ ✓ tests/app_css85.test.ts (8 tests) 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css86.test.ts > App.css 8.6 — отступ вкладок при ширине строки ≤214px > D1 блок (max-width: 214px): ровно три правила — .inspector-tab, подпись, значок — в этом порядке
+AssertionError: expected [ …(2) ] to deeply equal [ '.inspector-tab', …(2) ]
+
+- Expected
++ Received
+
+  [
+-   ".inspector-tab",
+    ".inspector-tab > .inspector-tab__label",
+    ".inspector-tab > .codicon[class*='codicon-'].aoi-icon",
+  ]
+
+ ❯ tests/app_css86.test.ts:70:38
+     68|   it('D1 блок (max-width: 214px): ровно три правила — .inspector-tab, …
+     69|     const inside = rules.filter((r) => r.at === C2);
+     70|     expect(inside.map((r) => r.sel)).toEqual([TAB, L2, I2]);
+       |                                      ^
+     71|     expect(inside[0].decls).toEqual(PAD);
+     72|     expect(inside[1].decls).toEqual(HIDE);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/app_css86.test.ts > App.css 8.6 — отступ вкладок при ширине строки ≤214px > D2 правил .inspector-tab ровно два: верхнее (не меняется) и в блоке (max-width: 214px)
+AssertionError: expected [ null ] to deeply equal [ null, …(1) ]
+
+- Expected
++ Received
+
+  [
+    null,
+-   "@container (max-width: 214px)",
+  ]
+
+ ❯ tests/app_css86.test.ts:76:65
+     74|   });
+     75|   it('D2 правил .inspector-tab ровно два: верхнее (не меняется) и в бл…
+     76|     expect(rules.filter((r) => r.sel === TAB).map((r) => r.at)).toEqua…
+       |                                                                 ^
+     77|     expect(one(TAB).decls).toEqual([
+     78|       ['padding', '4px 8px'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  tests/app_css86.test.ts > App.css 8.6 — отступ вкладок при ширине строки ≤214px > D4 других правил с padding внутри @container нет
+AssertionError: expected [] to deeply equal [ '.inspector-tab' ]
+
+- Expected
++ Received
+
+- [
+-   ".inspector-tab",
+- ]
++ []
+
+ ❯ tests/app_css86.test.ts:94:38
+     92|   it('D4 других правил с padding внутри @container нет', () => {
+     93|     const inCont = rules.filter((r) => r.at?.startsWith('@container') …
+     94|     expect(inCont.map((r) => r.sel)).toEqual([TAB]);
+       |                                      ^
+     95|   });
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  3 failed | 9 passed (12)
+   Start at  00:25:26
+   Duration  437ms (transform 73ms, setup 0ms, collect 112ms, tests 20ms, environment 0ms, prepare 229ms)
+
