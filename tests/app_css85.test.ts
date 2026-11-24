@@ -473,12 +473,14 @@ describe('App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1,
     expect(blocks).toHaveLength(1);
 
     const [block] = blocks;
-    expect(block.rules).toHaveLength(2);
-    expect(block.rules[0].selectorKey).toBe(SEL_TAB_ALL_LABEL);
-    expect(block.rules[0].declsList).toEqual(VISUALLY_HIDDEN_DECLS);
-    expect(block.rules[1].selectorKey).toBe(SEL_TAB_ALL_ICON);
-    expect(block.rules[1].declsList).toEqual([{ prop: 'margin-right', value: '0' }]);
-    expect(block.rules[0].order).toBeLessThan(block.rules[1].order);
+    // Шаг 8.6: в этом блоке есть ещё правило .inspector-tab (отступ) — его проверяет tests/app_css86.test.ts.
+    const labelIconRules = block.rules.filter((r) => r.selectorKey !== '.inspector-tab');
+    expect(labelIconRules).toHaveLength(2);
+    expect(labelIconRules[0].selectorKey).toBe(SEL_TAB_ALL_LABEL);
+    expect(labelIconRules[0].declsList).toEqual(VISUALLY_HIDDEN_DECLS);
+    expect(labelIconRules[1].selectorKey).toBe(SEL_TAB_ALL_ICON);
+    expect(labelIconRules[1].declsList).toEqual([{ prop: 'margin-right', value: '0' }]);
+    expect(labelIconRules[0].order).toBeLessThan(labelIconRules[1].order);
   });
 
   it('правил с inspector-tab__label ровно 2, оба внутри @container, без display и visibility', () => {
