@@ -1,0 +1,138 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.icons84.test.tsx src/App.verdict84.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.verdict84.test.tsx (3 tests | 3 failed) 276ms
+   × 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="clean" → значок pass, текст «Вердикт: Чисто» и ровно 2 дочерних узла 186ms
+     → verdict=clean: первый дочерний узел должен быть элементом <span>: expected 3 to be 1 // Object.is equality
+   × 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="warnings" → значок warning, текст «Вердикт: Предупреждения» и ровно 2 дочерних узла 45ms
+     → verdict=warnings: первый дочерний узел должен быть элементом <span>: expected 3 to be 1 // Object.is equality
+   × 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="violations" → значок error, текст «Вердикт: Нарушения» и ровно 2 дочерних узла 44ms
+     → verdict=violations: первый дочерний узел должен быть элементом <span>: expected 3 to be 1 // Object.is equality
+ ❯ src/App.icons84.test.tsx (12 tests | 2 failed) 1219ms
+   ✓ 5.4: компонент Icon > render(<Icon name="refresh" />) даёт точную разметку <span class="codicon codicon-refresh aoi-icon" aria-hidden="true"></span> 15ms
+   ✓ 5.4: компонент Icon > каждое имя из ICON_NAMES рендерится с точным классом, aria-hidden="true" и без детей 23ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки  378ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > stepTypeIcon: UserPrompt, ModelTurn, ToolResult, IncomingMessage и { Unknown: 9 } → question 0ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > PROBLEM_ICONS и INSPECTOR_TAB_ICONS точно соответствуют п.2.2 0ms
+   × 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня 160ms
+     → 7363ff4a-5f34-40b5-85c8-0b899c254816 verdict: первый дочерний узел должен быть элементом <span>, а не текстовым узлом: expected 3 to be 1 // Object.is equality
+   ✓ 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа и прежний текст кнопок и пустых состояний 26ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком и текстом; обратно — то же 62ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > 7363ff4a: «Скрыть/Показать сведения» (chevron-up / chevron-down) и вкладки вида (Лента, Аудит, Файлы, Сабы) 53ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > инспектор 7363ff4a: selectStep(53) → вкладки со значками info/lightbulb/tools/output и getByRole("tab", { name: "Результат" }); selectedStepIdx: 99999 → пустое состояние со значком info 23ms
+   × 5.7: всё окно на демо-данных (demoMain) > «Аудит» 7363ff4a: значок вердикта по data-verdict и значки кнопок копирования 53ms
+     → Аудит 7363ff4a verdict: первый дочерний узел должен быть элементом <span>, а не текстовым узлом: expected 3 to be 1 // Object.is equality
+   ✓ 5.7: всё окно на демо-данных (demoMain) > 99115745 → «Сабы»: 4 карточки, пары data-attention/значок (false/pass, true/warning ×3) и прежние заголовки 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня
+AssertionError: 7363ff4a-5f34-40b5-85c8-0b899c254816 verdict: первый дочерний узел должен быть элементом <span>, а не текстовым узлом: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:69:5
+     67|     first!.nodeType,
+     68|     `${prefix}первый дочерний узел должен быть элементом <span>, а не …
+     69|   ).toBe(Node.ELEMENT_NODE);
+       |     ^
+     70| 
+     71|   const span = first as HTMLElement;
+ ❯ src/App.icons84.test.tsx:265:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > «Аудит» 7363ff4a: значок вердикта по data-verdict и значки кнопок копирования
+AssertionError: Аудит 7363ff4a verdict: первый дочерний узел должен быть элементом <span>, а не текстовым узлом: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:69:5
+     67|     first!.nodeType,
+     68|     `${prefix}первый дочерний узел должен быть элементом <span>, а не …
+     69|   ).toBe(Node.ELEMENT_NODE);
+       |     ^
+     70| 
+     71|   const span = first as HTMLElement;
+ ❯ src/App.icons84.test.tsx:498:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/App.verdict84.test.tsx > 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="clean" → значок pass, текст «Вердикт: Чисто» и ровно 2 дочерних узла
+AssertionError: verdict=clean: первый дочерний узел должен быть элементом <span>: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ expectElementIcon src/App.verdict84.test.tsx:44:89
+     42|   const first = el.firstChild;
+     43|   expect(first, `${prefix}первый дочерний узел отсутствует`).not.toBeN…
+     44|   expect(first!.nodeType, `${prefix}первый дочерний узел должен быть э…
+       |                                                                                         ^
+     45|     Node.ELEMENT_NODE,
+     46|   );
+ ❯ src/App.verdict84.test.tsx:105:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/App.verdict84.test.tsx > 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="warnings" → значок warning, текст «Вердикт: Предупреждения» и ровно 2 дочерних узла
+AssertionError: verdict=warnings: первый дочерний узел должен быть элементом <span>: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ expectElementIcon src/App.verdict84.test.tsx:44:89
+     42|   const first = el.firstChild;
+     43|   expect(first, `${prefix}первый дочерний узел отсутствует`).not.toBeN…
+     44|   expect(first!.nodeType, `${prefix}первый дочерний узел должен быть э…
+       |                                                                                         ^
+     45|     Node.ELEMENT_NODE,
+     46|   );
+ ❯ src/App.verdict84.test.tsx:105:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/App.verdict84.test.tsx > 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="violations" → значок error, текст «Вердикт: Нарушения» и ровно 2 дочерних узла
+AssertionError: verdict=violations: первый дочерний узел должен быть элементом <span>: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ expectElementIcon src/App.verdict84.test.tsx:44:89
+     42|   const first = el.firstChild;
+     43|   expect(first, `${prefix}первый дочерний узел отсутствует`).not.toBeN…
+     44|   expect(first!.nodeType, `${prefix}первый дочерний узел должен быть э…
+       |                                                                                         ^
+     45|     Node.ELEMENT_NODE,
+     46|   );
+ ❯ src/App.verdict84.test.tsx:105:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  5 failed | 10 passed (15)
+   Start at  14:35:40
+   Duration  2.85s (transform 527ms, setup 0ms, collect 949ms, tests 1.49s, environment 1.54s, prepare 196ms)
+

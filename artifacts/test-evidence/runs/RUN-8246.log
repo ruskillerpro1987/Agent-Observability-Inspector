@@ -1,0 +1,231 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.icons84.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.icons84.test.tsx (12 tests | 10 failed) 840ms
+   × 5.4: компонент Icon > render(<Icon name="refresh" />) даёт точную разметку <span class="codicon codicon-refresh aoi-icon" aria-hidden="true"></span> 22ms
+     → expected '<span class="codicon codicon-refresh …' to be '<span class="codicon codicon-refresh …' // Object.is equality
+   × 5.4: компонент Icon > каждое имя из ICON_NAMES рендерится с точным классом, aria-hidden="true" и без детей 2ms
+     → Icon name="layout-sidebar-left": expected '<span class="codicon codicon-layout-s…' to be '<span class="codicon codicon-layout-s…' // Object.is equality
+   × 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки 21ms
+     → 7363ff4a-5f34-40b5-85c8-0b899c254816 шаг 0 .step-row__type: aria-hidden="true": expected null to be 'true' // Object.is equality
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > stepTypeIcon: UserPrompt, ModelTurn, ToolResult, IncomingMessage и { Unknown: 9 } → question 0ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > PROBLEM_ICONS и INSPECTOR_TAB_ICONS точно соответствуют п.2.2 0ms
+   × 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня 153ms
+     → 7363ff4a-5f34-40b5-85c8-0b899c254816 verdict: aria-hidden="true": expected null to be 'true' // Object.is equality
+   × 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа и прежний текст кнопок и пустых состояний 14ms
+     → Свернуть панель сессий: aria-hidden="true": expected null to be 'true' // Object.is equality
+   × 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком и текстом; обратно — то же 25ms
+     → Развернуть панель сессий: aria-hidden="true": expected null to be 'true' // Object.is equality
+   × 5.7: всё окно на демо-данных (demoMain) > 7363ff4a: «Скрыть/Показать сведения» (chevron-up / chevron-down) и вкладки вида (Лента, Аудит, Файлы, Сабы) 57ms
+     → инспектор без выбранного шага: aria-hidden="true": expected null to be 'true' // Object.is equality
+   × 5.7: всё окно на демо-данных (demoMain) > инспектор 7363ff4a: selectStep(53) → вкладки со значками info/lightbulb/tools/output и getByRole("tab", { name: "Результат" }); selectedStepIdx: 99999 → пустое состояние со значком info 28ms
+     → вкладка инспектора Обзор: aria-hidden="true": expected null to be 'true' // Object.is equality
+   × 5.7: всё окно на демо-данных (demoMain) > «Аудит» 7363ff4a: значок вердикта по data-verdict и значки кнопок копирования 59ms
+     → Аудит 7363ff4a verdict: aria-hidden="true": expected null to be 'true' // Object.is equality
+   × 5.7: всё окно на демо-данных (demoMain) > 99115745 → «Сабы»: 4 карточки, пары data-attention/значок (false/pass, true/warning ×3) и прежние заголовки 110ms
+     → карточка 0 значок: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 10 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.4: компонент Icon > render(<Icon name="refresh" />) даёт точную разметку <span class="codicon codicon-refresh aoi-icon" aria-hidden="true"></span>
+AssertionError: expected '<span class="codicon codicon-refresh …' to be '<span class="codicon codicon-refresh …' // Object.is equality
+
+Expected: "<span class="codicon codicon-refresh aoi-icon" aria-hidden="true"></span>"
+Received: "<span class="codicon codicon-refresh aoi-icon"></span>"
+
+ ❯ src/App.icons84.test.tsx:126:33
+    124|   it('render(<Icon name="refresh" />) даёт точную разметку <span class…
+    125|     const { container } = render(<Icon name="refresh" />);
+    126|     expect(container.innerHTML).toBe(
+       |                                 ^
+    127|       '<span class="codicon codicon-refresh aoi-icon" aria-hidden="tru…
+    128|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.4: компонент Icon > каждое имя из ICON_NAMES рендерится с точным классом, aria-hidden="true" и без детей
+AssertionError: Icon name="layout-sidebar-left": expected '<span class="codicon codicon-layout-s…' to be '<span class="codicon codicon-layout-s…' // Object.is equality
+
+Expected: "<span class="codicon codicon-layout-sidebar-left aoi-icon" aria-hidden="true"></span>"
+Received: "<span class="codicon codicon-layout-sidebar-left aoi-icon"></span>"
+
+ ❯ src/App.icons84.test.tsx:134:58
+    132|     for (const name of ICON_NAMES) {
+    133|       const { container, unmount } = render(<Icon name={name} />);
+    134|       expect(container.innerHTML, `Icon name="${name}"`).toBe(
+       |                                                          ^
+    135|         `<span class="codicon codicon-${name} aoi-icon" aria-hidden="t…
+    136|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки
+AssertionError: 7363ff4a-5f34-40b5-85c8-0b899c254816 шаг 0 .step-row__type: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:167:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня
+AssertionError: 7363ff4a-5f34-40b5-85c8-0b899c254816 verdict: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:265:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа и прежний текст кнопок и пустых состояний
+AssertionError: Свернуть панель сессий: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:347:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком и текстом; обратно — то же
+AssertionError: Развернуть панель сессий: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:387:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > 7363ff4a: «Скрыть/Показать сведения» (chevron-up / chevron-down) и вкладки вида (Лента, Аудит, Файлы, Сабы)
+AssertionError: инспектор без выбранного шага: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:420:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > инспектор 7363ff4a: selectStep(53) → вкладки со значками info/lightbulb/tools/output и getByRole("tab", { name: "Результат" }); selectedStepIdx: 99999 → пустое состояние со значком info
+AssertionError: вкладка инспектора Обзор: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:471:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > «Аудит» 7363ff4a: значок вердикта по data-verdict и значки кнопок копирования
+AssertionError: Аудит 7363ff4a verdict: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:498:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/10]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > 99115745 → «Сабы»: 4 карточки, пары data-attention/значок (false/pass, true/warning ×3) и прежние заголовки
+AssertionError: карточка 0 значок: aria-hidden="true": expected null to be 'true' // Object.is equality
+
+- Expected: 
+"true"
+
++ Received: 
+null
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:76:75
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+     76|   expect(span.getAttribute('aria-hidden'), `${prefix}aria-hidden="true…
+       |                                                                           ^
+     77|   expect(span.attributes, `${prefix}ровно 2 атрибута у значка`).toHave…
+     78|   expect(span.childNodes, `${prefix}у значка не должно быть дочерних у…
+ ❯ src/App.icons84.test.tsx:545:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/10]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  10 failed | 2 passed (12)
+   Start at  14:31:00
+   Duration  2.47s (transform 463ms, setup 0ms, collect 535ms, tests 840ms, environment 761ms, prepare 100ms)
+

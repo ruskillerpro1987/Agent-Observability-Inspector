@@ -1,0 +1,50 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.icons84.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.icons84.test.tsx (12 tests | 1 failed) 1223ms
+   ✓ 5.4: компонент Icon > render(<Icon name="refresh" />) даёт точную разметку <span class="codicon codicon-refresh aoi-icon" aria-hidden="true"></span> 15ms
+   ✓ 5.4: компонент Icon > каждое имя из ICON_NAMES рендерится с точным классом, aria-hidden="true" и без детей 16ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки 292ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > stepTypeIcon: UserPrompt, ModelTurn, ToolResult, IncomingMessage и { Unknown: 9 } → question 0ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > PROBLEM_ICONS и INSPECTOR_TAB_ICONS точно соответствуют п.2.2 0ms
+   ✓ 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня 257ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа и прежний текст кнопок и пустых состояний 21ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком и текстом; обратно — то же 56ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > 7363ff4a: «Скрыть/Показать сведения» (chevron-up / chevron-down) и вкладки вида (Лента, Аудит, Файлы, Сабы) 64ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > инспектор 7363ff4a: selectStep(53) → вкладки со значками info/lightbulb/tools/output и getByRole("tab", { name: "Результат" }); selectedStepIdx: 99999 → пустое состояние со значком info 21ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > «Аудит» 7363ff4a: значок вердикта по data-verdict и значки кнопок копирования 63ms
+   × 5.7: всё окно на демо-данных (demoMain) > 99115745 → «Сабы»: 4 карточки, пары data-attention/значок (false/pass, true/warning ×3) и прежние заголовки 102ms
+     → карточка 0 значок: первый дочерний узел должен быть элементом <span>, а не текстовым узлом: expected 3 to be 1 // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > 99115745 → «Сабы»: 4 карточки, пары data-attention/значок (false/pass, true/warning ×3) и прежние заголовки
+AssertionError: карточка 0 значок: первый дочерний узел должен быть элементом <span>, а не текстовым узлом: expected 3 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 3
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:69:5
+     67|     first!.nodeType,
+     68|     `${prefix}первый дочерний узел должен быть элементом <span>, а не …
+     69|   ).toBe(Node.ELEMENT_NODE);
+       |     ^
+     70| 
+     71|   const span = first as HTMLElement;
+ ❯ src/App.icons84.test.tsx:545:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 passed (12)
+   Start at  14:36:51
+   Duration  2.74s (transform 426ms, setup 0ms, collect 490ms, tests 1.22s, environment 726ms, prepare 102ms)
+

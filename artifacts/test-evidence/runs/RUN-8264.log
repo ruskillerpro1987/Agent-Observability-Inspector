@@ -1,0 +1,65 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.icons84.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.icons84.test.tsx (12 tests | 2 failed) 1374ms
+   ✓ 5.4: компонент Icon > render(<Icon name="refresh" />) даёт точную разметку <span class="codicon codicon-refresh aoi-icon" aria-hidden="true"></span> 16ms
+   ✓ 5.4: компонент Icon > каждое имя из ICON_NAMES рендерится с точным классом, aria-hidden="true" и без детей 20ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки  381ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > stepTypeIcon: UserPrompt, ModelTurn, ToolResult, IncomingMessage и { Unknown: 9 } → question 0ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > PROBLEM_ICONS и INSPECTOR_TAB_ICONS точно соответствуют п.2.2 0ms
+   ✓ 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня 284ms
+   × 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа и прежний текст кнопок и пустых состояний 20ms
+     → Свернуть панель сессий: точный class значка: expected 'codicon codicon-layout-sidebar-right …' to be 'codicon codicon-layout-sidebar-left a…' // Object.is equality
+   × 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком и текстом; обратно — то же 28ms
+     → Развернуть панель сессий: точный class значка: expected 'codicon codicon-layout-sidebar-right …' to be 'codicon codicon-layout-sidebar-left a…' // Object.is equality
+   ✓ 5.7: всё окно на демо-данных (demoMain) > 7363ff4a: «Скрыть/Показать сведения» (chevron-up / chevron-down) и вкладки вида (Лента, Аудит, Файлы, Сабы) 64ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > инспектор 7363ff4a: selectStep(53) → вкладки со значками info/lightbulb/tools/output и getByRole("tab", { name: "Результат" }); selectedStepIdx: 99999 → пустое состояние со значком info 35ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > «Аудит» 7363ff4a: значок вердикта по data-verdict и значки кнопок копирования 75ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > 99115745 → «Сабы»: 4 карточки, пары data-attention/значок (false/pass, true/warning ×3) и прежние заголовки 94ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа и прежний текст кнопок и пустых состояний
+AssertionError: Свернуть панель сессий: точный class значка: expected 'codicon codicon-layout-sidebar-right …' to be 'codicon codicon-layout-sidebar-left a…' // Object.is equality
+
+Expected: "codicon codicon-layout-sidebar-left aoi-icon"
+Received: "codicon codicon-layout-sidebar-right aoi-icon"
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:73:70
+     71|   const span = first as HTMLElement;
+     72|   expect(span.tagName, `${prefix}значок должен быть <span>`).toBe('SPA…
+     73|   expect(span.getAttribute('class'), `${prefix}точный class значка`).t…
+       |                                                                      ^
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+ ❯ src/App.icons84.test.tsx:347:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком и текстом; обратно — то же
+AssertionError: Развернуть панель сессий: точный class значка: expected 'codicon codicon-layout-sidebar-right …' to be 'codicon codicon-layout-sidebar-left a…' // Object.is equality
+
+Expected: "codicon codicon-layout-sidebar-left aoi-icon"
+Received: "codicon codicon-layout-sidebar-right aoi-icon"
+
+ ❯ expectElementIcon src/App.icons84.test.tsx:73:70
+     71|   const span = first as HTMLElement;
+     72|   expect(span.tagName, `${prefix}значок должен быть <span>`).toBe('SPA…
+     73|   expect(span.getAttribute('class'), `${prefix}точный class значка`).t…
+       |                                                                      ^
+     74|     `codicon codicon-${expectedName} aoi-icon`,
+     75|   );
+ ❯ src/App.icons84.test.tsx:387:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)
+   Start at  14:31:57
+   Duration  3.05s (transform 465ms, setup 0ms, collect 541ms, tests 1.37s, environment 790ms, prepare 88ms)
+

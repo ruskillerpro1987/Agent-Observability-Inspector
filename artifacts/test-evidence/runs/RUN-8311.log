@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.icons84.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/App.icons84.test.tsx (12 tests) 1276ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки  315ms
+
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+   Start at  14:35:04
+   Duration  2.86s (transform 432ms, setup 0ms, collect 488ms, tests 1.28s, environment 724ms, prepare 126ms)
+

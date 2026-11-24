@@ -1,0 +1,67 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css84.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css84.test.ts (8 tests | 2 failed) 15ms
+   × App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > общее правило значка .codicon[class*='codicon-'].aoi-icon: ровно 3 свойства в точном порядке 10ms
+     → Ожидалось ровно одно правило ".codicon[class*='codicon-'].aoi-icon" на верхнем уровне: expected [] to have a length of 1 but got +0
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > значок плашки .step-row__problem > .codicon[class*='codicon-'].aoi-icon: ровно 3 свойства в точном порядке 1ms
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > значок пустого состояния .empty-state > .codicon[class*='codicon-'].aoi-icon: ровно 4 свойства в точном порядке 0ms
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > значки карточек сабов: ровно color с токенами --aoi-ok и --aoi-cancelled 0ms
+   × App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > порядок правил блока значков и расположение перед @media (max-width: 759px) 1ms
+     → Ожидалось ровно одно правило ".codicon[class*='codicon-'].aoi-icon" на верхнем уровне: expected [] to have a length of 1 but got +0
+   ✓ App.css 8.4 — 5.8: боковая панель (п.3.2) > .sidebar-head h2: точный порядок свойств начиная с flex-basis: 100%, а .sidebar-head сохраняет flex-wrap: wrap 1ms
+   ✓ App.css 8.4 — 5.8: целостность файла > правил с aoi-icon ровно 5, правил с codicon без aoi-icon нет 0ms
+   ✓ App.css 8.4 — 5.8: целостность файла > ровно 4 вхождения color-mix( и нет двух правил с одинаковым списком селекторов на одном уровне 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css84.test.ts > App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > общее правило значка .codicon[class*='codicon-'].aoi-icon: ровно 3 свойства в точном порядке
+AssertionError: Ожидалось ровно одно правило ".codicon[class*='codicon-'].aoi-icon" на верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getTopRule tests/app_css84.test.ts:312:5
+    310|     matches,
+    311|     `Ожидалось ровно одно правило "${selectorKey}" на верхнем уровне`,
+    312|   ).toHaveLength(1);
+       |     ^
+    313|   return matches[0];
+    314| }
+ ❯ tests/app_css84.test.ts:324:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/app_css84.test.ts > App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > порядок правил блока значков и расположение перед @media (max-width: 759px)
+AssertionError: Ожидалось ровно одно правило ".codicon[class*='codicon-'].aoi-icon" на верхнем уровне: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ getTopRule tests/app_css84.test.ts:312:5
+    310|     matches,
+    311|     `Ожидалось ровно одно правило "${selectorKey}" на верхнем уровне`,
+    312|   ).toHaveLength(1);
+       |     ^
+    313|   return matches[0];
+    314| }
+ ❯ tests/app_css84.test.ts:358:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  14:30:39
+   Duration  378ms (transform 38ms, setup 0ms, collect 48ms, tests 15ms, environment 0ms, prepare 93ms)
+
