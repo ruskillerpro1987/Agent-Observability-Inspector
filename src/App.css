@@ -486,6 +486,10 @@ aside {
 }
 
 @container (max-width: 214px) {
+  .inspector-tab {
+    padding: 4px 6px;
+  }
+
   .inspector-tab > .inspector-tab__label {
     position: absolute;
     width: 1px;
