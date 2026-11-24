@@ -2876,3 +2876,33 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-8217 — step 8.3 verify_task
+- Время: 2026-11-24T05:41:43.390Z · длительность 0.6s
+- HEAD: `388f0f7` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base daadf6d`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8217.log` (sha256 21f6ac885b18bf11)
+
+```text
+Задача daadf6d..388f0f7 · последний коммит с кодом b5858e3
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-8139 на 62cfab4: exit 1, 4264 passed, 30 failed
+✔ Зелёный гейт [UNIT]: RUN-8150 на b5858e3: 4294 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-8145 на b5858e3: exit 0
+✔ Обязательная команда «npm run build»: RUN-8146 на b5858e3: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-8215 на b5858e3: 4294 passed, 0 failed
+✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на b5858e3: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Мутации [src/components/audit/AuditPanel.tsx]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на b5858e3: MUT-005, MUT-006, MUT-007, MUT-008)
+✔ Мутации [src/components/inspector/StepInspector.tsx]: MUT-013, MUT-014, MUT-015, MUT-016 (4/4 разных KILLED на текущей версии, на b5858e3: MUT-013, MUT-014, MUT-015, MUT-016)
+✔ Мутации [src/components/session/SessionPane.tsx]: MUT-017, MUT-018, MUT-020, MUT-021 (4/4 разных KILLED на текущей версии, на b5858e3: MUT-017, MUT-018, MUT-020, MUT-021)
+✔ Мутации [src/components/stream/StepCard.tsx]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на b5858e3: MUT-009, MUT-010, MUT-011, MUT-012)
+✔ Покрытие выживших мутаций: все 1 SURVIVED мутаций покрыты на b5858e3 или освобождены трейлером
+✔ Целостность runs/*.log: проверено записей: 82
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
