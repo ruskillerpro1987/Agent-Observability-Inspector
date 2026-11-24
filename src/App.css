@@ -220,6 +220,7 @@ aside {
 }
 
 .sidebar-head h2 {
+  flex-basis: 100%;
   margin: 0 auto 0 0;
   font-size: 11px;
   letter-spacing: 0.06em;
@@ -881,6 +882,34 @@ button.audit-row:hover {
 
 .diff-lines > div[data-kind="del"] {
   background: color-mix(in srgb, var(--aoi-error) 16%, var(--aoi-bg));
+}
+
+/* Значки Codicons */
+.codicon[class*='codicon-'].aoi-icon {
+  font-size: 14px;
+  vertical-align: -3px;
+  margin-right: 5px;
+}
+
+.step-row__problem > .codicon[class*='codicon-'].aoi-icon {
+  font-size: 12px;
+  vertical-align: -2px;
+  margin-right: 3px;
+}
+
+.empty-state > .codicon[class*='codicon-'].aoi-icon {
+  display: block;
+  margin: 0 auto 10px;
+  font-size: 36px;
+  opacity: 0.6;
+}
+
+.subagent-card > summary > .aoi-icon {
+  color: var(--aoi-ok);
+}
+
+.subagent-card[data-attention="true"] > summary > .aoi-icon {
+  color: var(--aoi-cancelled);
 }
 
 @media (max-width: 759px) {

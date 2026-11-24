@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { useSessionStore } from '../../store/useSessionStore';
+import { Icon } from '../shell/Icon';
 import {
   buildSubagentsView,
   type ReviewRow,
@@ -111,7 +112,10 @@ function SubCard({
       className="subagent-card"
       data-attention={card.attention ? 'true' : 'false'}
     >
-      <summary>{card.title}</summary>
+      <summary>
+        <Icon name={card.attention ? 'warning' : 'pass'} />
+        {card.title}
+      </summary>
       {card.openable && (
         <button
           type="button"

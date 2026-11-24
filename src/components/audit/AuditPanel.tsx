@@ -8,6 +8,7 @@ import {
 } from '../../analysis/auditExport';
 import type { Severity } from '../../analysis/findings';
 import { useSessionStore } from '../../store/useSessionStore';
+import { Icon, type IconName } from '../shell/Icon';
 import type { DecodedStep } from '../../types/domain';
 
 export interface AuditPanelProps {
@@ -35,6 +36,12 @@ const VERDICT_LABELS: Record<AuditPacket['verdict'], string> = {
   clean: 'Чисто',
   warnings: 'Предупреждения',
   violations: 'Нарушения',
+};
+
+const VERDICT_ICONS: Record<AuditPacket['verdict'], IconName> = {
+  clean: 'pass',
+  warnings: 'warning',
+  violations: 'error',
 };
 
 const FINDING_SEVERITY_LABELS: Record<Severity, string> = {
@@ -349,6 +356,7 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
     <div className="audit-panel" role="region" aria-label="Аудит сессии">
       {packet !== null && (
         <p role="status" data-verdict={packet.verdict} className="audit-verdict">
+          <Icon name={VERDICT_ICONS[packet.verdict]} />
           {`Вердикт: ${VERDICT_LABELS[packet.verdict]}`}
         </p>
       )}
@@ -358,9 +366,11 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
       {packet !== null && (
         <div className="audit-actions">
           <button type="button" onClick={handleCopyReport}>
+            <Icon name="copy" />
             Скопировать отчёт
           </button>
           <button type="button" onClick={handleCopyJson}>
+            <Icon name="json" />
             Скопировать JSON
           </button>
           <span aria-live="polite">{copyStatus}</span>

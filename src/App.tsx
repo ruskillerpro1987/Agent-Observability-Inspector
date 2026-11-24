@@ -2,6 +2,7 @@ import React, { useEffect } from 'react';
 import { SessionPane } from './components/session/SessionPane';
 import { SessionSidebar } from './components/sidebar/SessionSidebar';
 import { StepInspector } from './components/inspector/StepInspector';
+import { Icon } from './components/shell/Icon';
 import { ResizeHandle } from './components/shell/ResizeHandle';
 import { statusBarText } from './components/shell/format';
 import {
@@ -14,6 +15,7 @@ import {
 import { useSessionStore } from './store/useSessionStore';
 import { useThemeEffect } from './theme/useThemeEffect';
 import type { ThemePreference } from './theme/themes';
+import '@vscode/codicons/dist/codicon.css';
 import './App.css';
 
 export function App(): React.JSX.Element {
@@ -87,6 +89,7 @@ export function App(): React.JSX.Element {
             aria-controls="left-panel"
             onClick={toggleLeft}
           >
+            <Icon name="layout-sidebar-left" />
             {leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
           </button>
           <button
@@ -96,6 +99,7 @@ export function App(): React.JSX.Element {
             aria-controls="right-panel"
             onClick={toggleRight}
           >
+            <Icon name="layout-sidebar-right" />
             {rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}
           </button>
           <label>

@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { useSessionStore } from '../../store/useSessionStore';
+import { Icon, type IconName } from '../shell/Icon';
 import type { DecodedStep, ToolCallInfo, ToolResultInfo } from '../../types/domain';
 import { StepCard, exitCodeTone, statusLabel, statusTone } from '../stream/StepCard';
 import { formatArgument } from '../stream/stepFormat';
@@ -23,6 +24,13 @@ export const INSPECTOR_TABS: ReadonlyArray<{ id: InspectorTab; label: string }> 
   { id: 'calls', label: 'Вызовы' },
   { id: 'result', label: 'Результат' },
 ];
+
+export const INSPECTOR_TAB_ICONS: Record<InspectorTab, IconName> = {
+  overview: 'info',
+  thoughts: 'lightbulb',
+  calls: 'tools',
+  result: 'output',
+};
 
 function renderToolCallSection(
   call: ToolCallInfo,
@@ -191,12 +199,22 @@ export function StepInspector(): React.JSX.Element {
   const results = useMemo(() => buildResultIndex(details?.steps ?? []), [details?.steps]);
 
   if (selectedStepIdx === null || !details) {
-    return <p className="empty-state">Подробности шага появятся здесь</p>;
+    return (
+      <p className="empty-state">
+        <Icon name="info" />
+        Подробности шага появятся здесь
+      </p>
+    );
   }
 
   const step = details.steps.find((s) => s.idx === selectedStepIdx);
   if (!step) {
-    return <p className="empty-state">Подробности шага появятся здесь</p>;
+    return (
+      <p className="empty-state">
+        <Icon name="info" />
+        Подробности шага появятся здесь
+      </p>
+    );
   }
 
   const handleTabKeyDown = (
@@ -239,6 +257,7 @@ export function StepInspector(): React.JSX.Element {
               onClick={() => setActiveTab(t.id)}
               onKeyDown={(e) => handleTabKeyDown(e, index)}
             >
+              <Icon name={INSPECTOR_TAB_ICONS[t.id]} />
               {t.label}
             </button>
           );

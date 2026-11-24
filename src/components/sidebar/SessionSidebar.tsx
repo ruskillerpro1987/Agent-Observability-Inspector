@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { IpcCommandError, pickSessionDbPath } from '../../services/ipcClient';
 import { type StoreError, useSessionStore } from '../../store/useSessionStore';
+import { Icon } from '../shell/Icon';
 import { SubagentTree } from './SubagentTree';
 import { buildSessionView, type SessionSort } from './sessionView';
 
@@ -94,6 +95,7 @@ export function SessionSidebar(): React.JSX.Element {
           disabled={listStatus === 'loading'}
           onClick={() => void loadSessions()}
         >
+          <Icon name="refresh" />
           Обновить список
         </button>
         <button
@@ -102,6 +104,7 @@ export function SessionSidebar(): React.JSX.Element {
           disabled={picking}
           onClick={() => void handleOpenDb()}
         >
+          <Icon name="folder-opened" />
           Открыть .db…
         </button>
       </div>

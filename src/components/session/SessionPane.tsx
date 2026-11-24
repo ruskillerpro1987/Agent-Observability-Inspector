@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react';
 import { useSessionStore, type SessionView } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
+import { Icon } from '../shell/Icon';
 import { FilesPanel } from '../diff/FilesPanel';
 import { StepStream } from '../stream/StepStream';
 import { SubagentsPanel } from '../subagents/SubagentsPanel';
@@ -85,6 +86,7 @@ function SessionContent({
         aria-expanded={infoOpen}
         onClick={onToggleInfo}
       >
+        <Icon name={infoOpen ? 'chevron-up' : 'chevron-down'} />
         {infoOpen ? 'Скрыть сведения' : 'Показать сведения'}
       </button>
       {infoOpen && (
@@ -112,6 +114,7 @@ function SessionContent({
           aria-pressed={view === 'stream'}
           onClick={() => setView('stream')}
         >
+          <Icon name="list-flat" />
           Лента
         </button>
         <button
@@ -119,6 +122,7 @@ function SessionContent({
           aria-pressed={view === 'audit'}
           onClick={() => setView('audit')}
         >
+          <Icon name="checklist" />
           Аудит
         </button>
         <button
@@ -126,6 +130,7 @@ function SessionContent({
           aria-pressed={view === 'files'}
           onClick={() => setView('files')}
         >
+          <Icon name="files" />
           Файлы
         </button>
         {hasSubagentsTab && (
@@ -134,6 +139,7 @@ function SessionContent({
             aria-pressed={view === 'subagents'}
             onClick={() => setView('subagents')}
           >
+            <Icon name="type-hierarchy-sub" />
             Сабы
           </button>
         )}
@@ -165,7 +171,10 @@ export function SessionPane(): React.JSX.Element {
   return (
     <section aria-label="Выбранная сессия">
       {detailsStatus === 'idle' && (
-        <p className="empty-state">Выберите сессию в списке слева или откройте файл .db</p>
+        <p className="empty-state">
+          <Icon name="inbox" />
+          Выберите сессию в списке слева или откройте файл .db
+        </p>
       )}
       {detailsStatus === 'loading' && <p role="status">Загрузка сессии…</p>}
       {detailsStatus === 'error' && <p>Сессия не загружена.</p>}

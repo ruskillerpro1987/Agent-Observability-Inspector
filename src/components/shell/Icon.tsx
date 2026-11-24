@@ -1,6 +1,6 @@
-// CONTRACT-STUB: шаг 8.4 — заготовка контракта значков; реализацию пишет builder по docs/tasks/step_8.4_tz.md (Приложение Б).
 import React from 'react';
 
+// Значки Codicons (@vscode/codicons, CC BY 4.0 — см. docs/THIRD_PARTY_NOTICES.md).
 export const ICON_NAMES = [
   'layout-sidebar-left',
   'layout-sidebar-right',
@@ -31,6 +31,6 @@ export const ICON_NAMES = [
 
 export type IconName = (typeof ICON_NAMES)[number];
 
-export function Icon(_props: { name: IconName }): React.JSX.Element {
-  throw new Error('CONTRACT-STUB: Icon не реализован (шаг 8.4)');
+export function Icon({ name }: { name: IconName }): React.JSX.Element {
+  return <span className={`codicon codicon-${name} aoi-icon`} aria-hidden="true" />;
 }
