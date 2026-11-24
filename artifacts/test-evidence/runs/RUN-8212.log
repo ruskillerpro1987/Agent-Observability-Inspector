@@ -1,0 +1,801 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.audit.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/SessionPane.audit.test.tsx (11 tests | 5 failed) 206ms
+   ✓ SessionPane: переключатель вида > V1: по умолчанию «Лента» нажата, «Аудит» нет; видна лента, аудита нет 113ms
+   × SessionPane: переключатель вида > V2: «Аудит» показывает страницу аудита вместо ленты, с шагами и идентификатором сессии 18ms
+     → expected 'false' to be 'true' // Object.is equality
+   ✓ SessionPane: переключатель вида > V3: обратно на «Ленту» 10ms
+   × SessionPane: переключатель вида > V4: повторное нажатие на уже выбранный вид ничего не меняет 13ms
+     → Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+   ✓ SessionPane: переключатель вида > V5: кнопки собраны в группу «Вид сессии», порядок: Лента, Аудит, Файлы (шаг 4.2-B) 6ms
+   × SessionPane: переключатель вида > V6: при смене сессии вид возвращается на «Ленту» 7ms
+     → Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+   × SessionPane: переключатель вида > V7: пока сессия та же, обновление данных не сбрасывает вид 10ms
+     → Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          3
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+   ✓ SessionPane: переключатель вида > V8: переключателя нет, пока сессия не загружена (пусто, загрузка, ошибка) 2ms
+   × SessionPane: структура для вёрстки с аудитом > W1: в виде «Аудит» страница — прямой ребёнок секции и последний; h2 и dl тоже прямые 8ms
+     → Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+   ✓ SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах; кнопка сведений — сразу после h2 (шаг 8.2) 11ms
+   ✓ SessionPane: структура для вёрстки с аудитом > W3: в виде «Лента» лента — последний ребёнок, список ровно один, у секции нет встроенных размеров 6ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: переключатель вида > V2: «Аудит» показывает страницу аудита вместо ленты, с шагами и идентификатором сессии
+AssertionError: expected 'false' to be 'true' // Object.is equality
+
+Expected: "true"
+Received: "false"
+
+ ❯ src/components/session/SessionPane.audit.test.tsx:44:55
+     42|     render(<SessionPane />);
+     43|     fireEvent.click(btn('Аудит'));
+     44|     expect(btn('Аудит').getAttribute('aria-pressed')).toBe('true');
+       |                                                       ^
+     45|     expect(btn('Лента').getAttribute('aria-pressed')).toBe('false');
+     46|     expect(screen.queryByTestId('stream')).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: переключатель вида > V4: повторное нажатие на уже выбранный вид ничего не меняет
+TestingLibraryElementError: Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.audit.test.tsx:67:19
+     65|     fireEvent.click(btn('Аудит'));
+     66|     fireEvent.click(btn('Аудит'));
+     67|     expect(screen.getByTestId('audit')).toBeTruthy();
+       |                   ^
+     68|   });
+     69|   it('V5: кнопки собраны в группу «Вид сессии», порядок: Лента, Аудит,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: переключатель вида > V6: при смене сессии вид возвращается на «Ленту»
+TestingLibraryElementError: Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.audit.test.tsx:80:19
+     78|     render(<SessionPane />);
+     79|     fireEvent.click(btn('Аудит'));
+     80|     expect(screen.getByTestId('audit')).toBeTruthy();
+       |                   ^
+     81|     act(() => seed(B));
+     82|     expect(screen.getByRole('heading', { level: 2 }).textContent).toBe…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: переключатель вида > V7: пока сессия та же, обновление данных не сбрасывает вид
+TestingLibraryElementError: Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          3
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.audit.test.tsx:92:19
+     90|     fireEvent.click(btn('Аудит'));
+     91|     act(() => seed(A, [{ idx: 1 }, { idx: 2 }, { idx: 3 }]));
+     92|     expect(screen.getByTestId('audit').dataset.n).toBe('3');
+       |                   ^
+     93|   });
+     94|   it('V8: переключателя нет, пока сессия не загружена (пусто, загрузка…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: структура для вёрстки с аудитом > W1: в виде «Аудит» страница — прямой ребёнок секции и последний; h2 и dl тоже прямые
+TestingLibraryElementError: Unable to find an element by: [data-testid="audit"]
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        6c8c9cd8
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          6c8c9cd8-f549-4add-938c-9611919cb1f7
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          2
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        data-testid="stream"
+        role="list"
+      />
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.audit.test.tsx:110:19
+    108|     fireEvent.click(btn('Аудит'));
+    109|     const p = pane();
+    110|     expect(screen.getByTestId('audit').parentElement).toBe(p);
+       |                   ^
+    111|     expect(p.lastElementChild).toBe(screen.getByTestId('audit'));
+    112|     expect(p.querySelector('h2')?.parentElement).toBe(p);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 6 passed (11)
+   Start at  06:37:21
+   Duration  1.86s (transform 286ms, setup 0ms, collect 538ms, tests 206ms, environment 787ms, prepare 102ms)
+

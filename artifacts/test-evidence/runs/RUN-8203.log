@@ -1,0 +1,620 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design83.test.tsx src/components/session/SessionPane.test.tsx src/components/session/SessionPane.layout.test.tsx src/components/session/SessionPane.audit.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/SessionPane.layout.test.tsx (4 tests | 1 failed) 192ms
+   × SessionPane: структура для вёрстки > L1: заголовок, список сведений и лента — прямые дети секции (не в обёртках) 164ms
+     → expected undefined to be <section …(1)>…(4)</section> // Object.is equality
+   ✓ SessionPane: структура для вёрстки > L2: лента — последний ребёнок секции, после сведений 10ms
+   ✓ SessionPane: структура для вёрстки > L3: на самой секции нет inline-размеров (высоту задаёт только App.css) 9ms
+   ✓ SessionPane: структура для вёрстки > L4: ровно один элемент с role=list внутри панели 8ms
+ ❯ src/components/session/SessionPane.test.tsx (7 tests | 4 failed) 244ms
+   ✓ SessionPane: состояния > C1: пока ничего не выбрано (idle): подсказка, без status/alert/списка 156ms
+   ✓ SessionPane: состояния > C2: загрузка: role="status" «Загрузка сессии…», подсказки и данных нет 11ms
+   ✓ SessionPane: состояния > C3: ошибка: нейтральный текст «Сессия не загружена.» без role="alert" (причину показывает сайдбар) 8ms
+   × SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями 30ms
+     → Unable to find an element with the text: Идентификатор сессии, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+   × SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает 10ms
+     → Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+   × SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой 8ms
+     → Unable to find an element with the text: Родительская сессия, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+   × SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования 19ms
+     → Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+ ❯ src/components/session/SessionPane.audit.test.tsx (11 tests | 2 failed) 339ms
+   ✓ SessionPane: переключатель вида > V1: по умолчанию «Лента» нажата, «Аудит» нет; видна лента, аудита нет 170ms
+   ✓ SessionPane: переключатель вида > V2: «Аудит» показывает страницу аудита вместо ленты, с шагами и идентификатором сессии 33ms
+   ✓ SessionPane: переключатель вида > V3: обратно на «Ленту» 31ms
+   ✓ SessionPane: переключатель вида > V4: повторное нажатие на уже выбранный вид ничего не меняет 20ms
+   ✓ SessionPane: переключатель вида > V5: кнопки собраны в группу «Вид сессии», порядок: Лента, Аудит, Файлы (шаг 4.2-B) 8ms
+   ✓ SessionPane: переключатель вида > V6: при смене сессии вид возвращается на «Ленту» 21ms
+   ✓ SessionPane: переключатель вида > V7: пока сессия та же, обновление данных не сбрасывает вид 10ms
+   ✓ SessionPane: переключатель вида > V8: переключателя нет, пока сессия не загружена (пусто, загрузка, ошибка) 4ms
+   × SessionPane: структура для вёрстки с аудитом > W1: в виде «Аудит» страница — прямой ребёнок секции и последний; h2 и dl тоже прямые 20ms
+     → expected undefined to be <section …(1)>…(4)</section> // Object.is equality
+   × SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах; кнопка сведений — сразу после h2 (шаг 8.2) 12ms
+     → expected [ 'H2', …(3) ] to deeply equal [ 'H2', …(4) ]
+   ✓ SessionPane: структура для вёрстки с аудитом > W3: в виде «Лента» лента — последний ребёнок, список ровно один, у секции нет встроенных размеров 9ms
+ ✓ src/App.design83.test.tsx (15 tests) 720ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  482ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: структура для вёрстки с аудитом > W1: в виде «Аудит» страница — прямой ребёнок секции и последний; h2 и dl тоже прямые
+AssertionError: expected undefined to be <section …(1)>…(4)</section> // Object.is equality
+
+- Expected: 
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    class="audit-panel"
+    data-n="2"
+    data-sid="6c8c9cd8-f549-4add-938c-9611919cb1f7"
+    data-testid="audit"
+  />
+</section>
+
++ Received: 
+undefined
+
+ ❯ src/components/session/SessionPane.audit.test.tsx:113:50
+    111|     expect(p.lastElementChild).toBe(screen.getByTestId('audit'));
+    112|     expect(p.querySelector('h2')?.parentElement).toBe(p);
+    113|     expect(p.querySelector('dl')?.parentElement).toBe(p);
+       |                                                  ^
+    114|   });
+    115|   it('W2: переключатель — прямой ребёнок секции, между шапкой телеметр…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/session/SessionPane.audit.test.tsx > SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах; кнопка сведений — сразу после h2 (шаг 8.2)
+AssertionError: expected [ 'H2', …(3) ] to deeply equal [ 'H2', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "H2",
+    "BUTTON.session-info-toggle",
+-   "DL",
+-   "SECTION",
+    "DIV.view-switch",
++   "DIV",
+  ]
+
+ ❯ src/components/session/SessionPane.audit.test.tsx:125:32
+    123|         (c.classList.contains('session-info-toggle') ? '.session-info-…
+    124|       const kids = [...pane().children].map(mark);
+    125|       expect(kids.slice(0, 5)).toEqual(['H2', 'BUTTON.session-info-tog…
+       |                                ^
+    126|       expect(kids).toHaveLength(6);
+    127|       expect(pane().children[3].getAttribute('aria-label')).toBe('Теле…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/session/SessionPane.layout.test.tsx > SessionPane: структура для вёрстки > L1: заголовок, список сведений и лента — прямые дети секции (не в обёртках)
+AssertionError: expected undefined to be <section …(1)>…(4)</section> // Object.is equality
+
+- Expected: 
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    data-testid="stream"
+    role="list"
+  />
+</section>
+
++ Received: 
+undefined
+
+ ❯ src/components/session/SessionPane.layout.test.tsx:37:50
+     35|     const p = pane();
+     36|     expect(p.querySelector('h2')?.parentElement).toBe(p);
+     37|     expect(p.querySelector('dl')?.parentElement).toBe(p);
+       |                                                  ^
+     38|     expect(screen.getByTestId('stream').parentElement).toBe(p);
+     39|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C4: успех: заголовок с 8 символами id и список с четырьмя полями
+TestingLibraryElementError: Unable to find an element with the text: Идентификатор сессии, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:74:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C5: ноль шагов показывается как 0, а не пропадает
+TestingLibraryElementError: Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:85:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C6: родитель известен: показывается его полный id; родитель не найден — id с пометкой
+TestingLibraryElementError: Unable to find an element with the text: Родительская сессия, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:91:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/session/SessionPane.test.tsx > SessionPane: состояния > C7: панель реагирует на смену состояния стора без перемонтирования
+TestingLibraryElementError: Unable to find an element with the text: Шагов, which matches selector 'dt'. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    6c8c9cd8
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      Файлы
+    </button>
+  </div>
+  <p>
+    В сессии нет шагов
+  </p>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ value src/components/session/SessionPane.test.tsx:31:29
+     29| /** Значение <dd> по тексту <dt>. */
+     30| function value(label: string): string {
+     31|   const dt = within(pane()).getByText(label, { selector: 'dt' });
+       |                             ^
+     32|   const dd = dt.nextElementSibling;
+     33|   expect(dd?.tagName).toBe('DD');
+ ❯ src/components/session/SessionPane.test.tsx:104:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  3 failed | 1 passed (4)
+      Tests  7 failed | 30 passed (37)
+   Start at  06:36:10
+   Duration  2.86s (transform 668ms, setup 0ms, collect 2.51s, tests 1.50s, environment 4.36s, prepare 442ms)
+

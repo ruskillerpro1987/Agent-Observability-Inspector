@@ -1,0 +1,372 @@
+{
+  "light": {
+    "theme": "light",
+    "pageErrors": [],
+    "emptyScreen": {
+      "rootOverflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "sectionEmpty": {
+        "text": "Выберите сессию в списке слева или откройте файл .db",
+        "top": 389.97,
+        "left": 420,
+        "width": 280,
+        "height": 37.69,
+        "color": "rgb(85, 92, 103)",
+        "textAlign": "center"
+      },
+      "inspectorEmpty": {
+        "text": "Подробности шага появятся здесь",
+        "top": 96.94,
+        "left": 813,
+        "width": 455,
+        "height": 18.84,
+        "color": "rgb(85, 92, 103)",
+        "textAlign": "center"
+      }
+    },
+    "problemBadges": [
+      {
+        "stepIdx": 51,
+        "rowLabel": "Шаг 51",
+        "text": "отменён",
+        "color": "rgb(138, 90, 0)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(138, 90, 0)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 53,
+        "rowLabel": "Шаг 53",
+        "text": "ошибка",
+        "color": "rgb(183, 42, 54)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(183, 42, 54)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 55,
+        "rowLabel": "Шаг 55",
+        "text": "отменён",
+        "color": "rgb(138, 90, 0)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(138, 90, 0)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 59,
+        "rowLabel": "Шаг 59",
+        "text": "ошибка",
+        "color": "rgb(183, 42, 54)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(183, 42, 54)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 60,
+        "rowLabel": "Шаг 60",
+        "text": "ошибка",
+        "color": "rgb(183, 42, 54)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(183, 42, 54)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      }
+    ],
+    "inspectorOverviewStatuses": [
+      {
+        "tag": "SPAN",
+        "text": "Статус: ошибка",
+        "tone": "error",
+        "color": "rgb(183, 42, 54)",
+        "fontWeight": "600"
+      },
+      {
+        "tag": "P",
+        "text": "Статус результата: ошибка",
+        "tone": "error",
+        "color": "rgb(183, 42, 54)",
+        "fontWeight": "600"
+      }
+    ],
+    "inspectorResultStatuses": [
+      {
+        "tag": "P",
+        "text": "Статус результата: ошибка",
+        "tone": "error",
+        "color": "rgb(183, 42, 54)",
+        "fontWeight": "600"
+      }
+    ],
+    "auditMetrics": {
+      "verdict": {
+        "text": "Вердикт: Нарушения",
+        "dataVerdict": "violations",
+        "display": "inline-block",
+        "borderColor": "rgb(183, 42, 54)",
+        "borderWidth": "1px",
+        "borderRadius": "10px",
+        "fontWeight": "600",
+        "padding": "2px 10px"
+      },
+      "rowCount": 58,
+      "counts": {
+        "error": 9,
+        "warning": 6,
+        "ok": 6,
+        "na": 11,
+        "none": 26
+      },
+      "sampleColors": {
+        "warning": {
+          "borderLeftColor": "rgb(138, 90, 0)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(31, 35, 40)"
+        },
+        "ok": {
+          "borderLeftColor": "rgb(23, 112, 63)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(31, 35, 40)"
+        },
+        "error": {
+          "borderLeftColor": "rgb(183, 42, 54)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(31, 35, 40)"
+        },
+        "na": {
+          "borderLeftColor": "rgba(0, 0, 0, 0)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(85, 92, 103)"
+        },
+        "none": {
+          "borderLeftColor": "rgba(0, 0, 0, 0)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(31, 35, 40)"
+        }
+      }
+    },
+    "files960": {
+      "filesPanel": {
+        "scrollWidth": 328,
+        "clientWidth": 328,
+        "scrollHeight": 2237,
+        "clientHeight": 336
+      },
+      "pageOverflow": {
+        "docScrollWidth": 960,
+        "docClientWidth": 960,
+        "bodyScrollWidth": 960,
+        "bodyClientWidth": 960,
+        "hasHorizontalScroll": false
+      },
+      "h3OverflowWrap": "anywhere",
+      "h3Text": "f:/ai/antigravity/scripts/capture_evidence.mjs",
+      "fileBtnDirection": "rtl"
+    },
+    "narrow320": {
+      "docScrollWidth": 320,
+      "docClientWidth": 320,
+      "docScrollHeight": 700,
+      "docClientHeight": 700,
+      "filesPanelScrollWidth": 288,
+      "filesPanelClientWidth": 288
+    }
+  },
+  "dark": {
+    "theme": "dark",
+    "pageErrors": [],
+    "emptyScreen": {
+      "rootOverflow": {
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "clientHeight": 800
+      },
+      "sectionEmpty": {
+        "text": "Выберите сессию в списке слева или откройте файл .db",
+        "top": 389.97,
+        "left": 420,
+        "width": 280,
+        "height": 37.69,
+        "color": "rgb(154, 160, 173)",
+        "textAlign": "center"
+      },
+      "inspectorEmpty": {
+        "text": "Подробности шага появятся здесь",
+        "top": 96.94,
+        "left": 813,
+        "width": 455,
+        "height": 18.84,
+        "color": "rgb(154, 160, 173)",
+        "textAlign": "center"
+      }
+    },
+    "problemBadges": [
+      {
+        "stepIdx": 51,
+        "rowLabel": "Шаг 51",
+        "text": "отменён",
+        "color": "rgb(217, 164, 65)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(217, 164, 65)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 53,
+        "rowLabel": "Шаг 53",
+        "text": "ошибка",
+        "color": "rgb(242, 112, 122)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(242, 112, 122)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 55,
+        "rowLabel": "Шаг 55",
+        "text": "отменён",
+        "color": "rgb(217, 164, 65)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(217, 164, 65)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 59,
+        "rowLabel": "Шаг 59",
+        "text": "ошибка",
+        "color": "rgb(242, 112, 122)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(242, 112, 122)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      },
+      {
+        "stepIdx": 60,
+        "rowLabel": "Шаг 60",
+        "text": "ошибка",
+        "color": "rgb(242, 112, 122)",
+        "borderRadius": "8px",
+        "borderTopWidth": "1px",
+        "borderTopColor": "rgb(242, 112, 122)",
+        "padding": "0px 6px",
+        "lineHeight": "16px"
+      }
+    ],
+    "inspectorOverviewStatuses": [
+      {
+        "tag": "SPAN",
+        "text": "Статус: ошибка",
+        "tone": "error",
+        "color": "rgb(242, 112, 122)",
+        "fontWeight": "600"
+      },
+      {
+        "tag": "P",
+        "text": "Статус результата: ошибка",
+        "tone": "error",
+        "color": "rgb(242, 112, 122)",
+        "fontWeight": "600"
+      }
+    ],
+    "inspectorResultStatuses": [
+      {
+        "tag": "P",
+        "text": "Статус результата: ошибка",
+        "tone": "error",
+        "color": "rgb(242, 112, 122)",
+        "fontWeight": "600"
+      }
+    ],
+    "auditMetrics": {
+      "verdict": {
+        "text": "Вердикт: Нарушения",
+        "dataVerdict": "violations",
+        "display": "inline-block",
+        "borderColor": "rgb(242, 112, 122)",
+        "borderWidth": "1px",
+        "borderRadius": "10px",
+        "fontWeight": "600",
+        "padding": "2px 10px"
+      },
+      "rowCount": 58,
+      "counts": {
+        "error": 9,
+        "warning": 6,
+        "ok": 6,
+        "na": 11,
+        "none": 26
+      },
+      "sampleColors": {
+        "warning": {
+          "borderLeftColor": "rgb(217, 164, 65)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(215, 218, 224)"
+        },
+        "ok": {
+          "borderLeftColor": "rgb(78, 194, 138)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(215, 218, 224)"
+        },
+        "error": {
+          "borderLeftColor": "rgb(242, 112, 122)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(215, 218, 224)"
+        },
+        "na": {
+          "borderLeftColor": "rgba(0, 0, 0, 0)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(154, 160, 173)"
+        },
+        "none": {
+          "borderLeftColor": "rgba(0, 0, 0, 0)",
+          "borderLeftWidth": "3px",
+          "color": "rgb(215, 218, 224)"
+        }
+      }
+    },
+    "files960": {
+      "filesPanel": {
+        "scrollWidth": 328,
+        "clientWidth": 328,
+        "scrollHeight": 2237,
+        "clientHeight": 336
+      },
+      "pageOverflow": {
+        "docScrollWidth": 960,
+        "docClientWidth": 960,
+        "bodyScrollWidth": 960,
+        "bodyClientWidth": 960,
+        "hasHorizontalScroll": false
+      },
+      "h3OverflowWrap": "anywhere",
+      "h3Text": "f:/ai/antigravity/scripts/capture_evidence.mjs",
+      "fileBtnDirection": "rtl"
+    },
+    "narrow320": {
+      "docScrollWidth": 320,
+      "docClientWidth": 320,
+      "docScrollHeight": 700,
+      "docClientHeight": 700,
+      "filesPanelScrollWidth": 288,
+      "filesPanelClientWidth": 288
+    }
+  }
+}

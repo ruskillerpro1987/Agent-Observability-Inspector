@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.audit83.test.tsx src/App.design83.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/App.audit83.test.tsx (8 tests) 468ms
+ ✓ src/App.design83.test.tsx (15 tests) 649ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  434ms
+
+ Test Files  2 passed (2)
+      Tests  23 passed (23)
+   Start at  06:33:43
+   Duration  2.55s (transform 537ms, setup 0ms, collect 1.22s, tests 1.12s, environment 1.63s, prepare 215ms)
+

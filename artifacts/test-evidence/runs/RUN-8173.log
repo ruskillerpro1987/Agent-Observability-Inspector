@@ -1,0 +1,76 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.audit83.test.tsx src/App.design83.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.audit83.test.tsx (8 tests | 1 failed) 719ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Нарушения, Код и Поведение: error и warning по severity 242ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Целостность и Проблемы выполнения: error, warning и info без data-tone 58ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Сверка с отчётом агента (span.audit-row): confirmed → ok, contradicted → error, unverified → warning 82ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Обязательные действия: выполнено (button) → ok, нет (span) → error 67ms
+   × Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Процесс: done → ok, missing error → error, missing warning → warning, na → na 76ms
+     → audit-sec-process[3] data-tone: expected 'warning' to be 'na' // Object.is equality
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Команды: null и 0 без тона, 2 и -1 → error 71ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Прогоны тестов: 0/0 без тона, 3/0 → ok, 2/1 → error 70ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Разделы без тона (Вне проекта, прочитано, записано, Коммиты) и полное число строк пакета 51ms
+ ❯ src/App.design83.test.tsx (15 tests | 1 failed) 772ms
+   × Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев 512ms
+     → 7363ff4a-5f34-40b5-85c8-0b899c254816 | — Сверка хешей тестов верификатора до начала работы: не применимо — В задании нет хешей: expected 'warning' to be 'na' // Object.is equality
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > 75424907: коды команд 1/0, обязательные Статус/Никогда, и тон есть у button.audit-row и span.audit-row 155ms
+   ✓ Разметка 8.3 — 4.2: чистые функции statusTone и exitCodeTone > statusTone: 7 → error, 6 → cancelled; 0, 3, 5, 8 → undefined 0ms
+   ✓ Разметка 8.3 — 4.2: чистые функции statusTone и exitCodeTone > exitCodeTone: 0 → undefined; 1, -1, 255 → error 0ms
+   ✓ Разметка 8.3 — 4.3: карточка StepCard (шаги 7363ff4a) > шаги 53 (ошибка), 51 (отменён), 22 (выполнен): SPAN/P с классом ровно step-status и точным data-tone 21ms
+   ✓ Разметка 8.3 — 4.3: карточка StepCard (шаги 7363ff4a) > Код выхода: 1 и -1 → P.step-status с data-tone="error"; 0 → P.step-status без data-tone 13ms
+   ✓ Разметка 8.3 — 4.3: карточка StepCard (шаги 7363ff4a) > статусы шага и результата независимы: шаг 53 с status: 3 и шаг 22 с status: 6 11ms
+   ✓ Разметка 8.3 — 4.4: StepInspector, вкладка «Результат» (7363ff4a) > шаг 53 → «Статус результата: ошибка» (P.step-status, data-tone="error") 13ms
+   ✓ Разметка 8.3 — 4.4: StepInspector, вкладка «Результат» (7363ff4a) > шаг 51 → «Статус результата: отменён» (P.step-status, data-tone="cancelled") 11ms
+   ✓ Разметка 8.3 — 4.4: StepInspector, вкладка «Результат» (7363ff4a) > шаг 23 → «Код выхода: 1» (data-tone="error") и «Статус результата: выполнен» (без тона), класс везде step-status 10ms
+   ✓ Разметка 8.3 — 4.4: StepInspector, вкладка «Результат» (7363ff4a) > шаг 22 → «Код выхода: 0» и «Статус результата: выполнен» (P.step-status без data-tone) 9ms
+   ✓ Разметка 8.3 — 4.4: StepInspector, вкладка «Результат» (7363ff4a) > шаг 23 с подменённым exit_code: -1 → «Код выхода: -1» (P.step-status, data-tone="error") 8ms
+   ✓ Разметка 8.3 — 4.5: пустые состояния > SessionPane без сессии: «Выберите сессию…» — P с классом ровно empty-state 3ms
+   ✓ Разметка 8.3 — 4.5: пустые состояния > StepInspector без выбора (нет сессии и с загруженной сессией): первый элемент — p.empty-state 2ms
+   ✓ Разметка 8.3 — 4.5: пустые состояния > StepInspector с несуществующим выбранным шагом (selectedStepIdx: 99999): первый элемент — p.empty-state 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.audit83.test.tsx > Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Процесс: done → ok, missing error → error, missing warning → warning, na → na
+AssertionError: audit-sec-process[3] data-tone: expected 'warning' to be 'na' // Object.is equality
+
+Expected: "na"
+Received: "warning"
+
+ ❯ assertSectionRows src/App.audit83.test.tsx:322:77
+    320|       expect(row.hasAttribute('data-tone'), `${sectionId}[${i}] без da…
+    321|     } else {
+    322|       expect(row.getAttribute('data-tone'), `${sectionId}[${i}] data-t…
+       |                                                                             ^
+    323|     }
+    324|   }
+ ❯ src/App.audit83.test.tsx:470:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/App.design83.test.tsx > Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев
+AssertionError: 7363ff4a-5f34-40b5-85c8-0b899c254816 | — Сверка хешей тестов верификатора до начала работы: не применимо — В задании нет хешей: expected 'warning' to be 'na' // Object.is equality
+
+Expected: "na"
+Received: "warning"
+
+ ❯ src/App.design83.test.tsx:149:75
+    147|           seen.add('none');
+    148|         } else {
+    149|           expect(row.getAttribute('data-tone'), `${sessionId} | ${text…
+       |                                                                           ^
+    150|           seen.add(expected);
+    151|         }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 21 passed (23)
+   Start at  06:34:20
+   Duration  3.13s (transform 718ms, setup 0ms, collect 1.70s, tests 1.49s, environment 2.08s, prepare 204ms)
+

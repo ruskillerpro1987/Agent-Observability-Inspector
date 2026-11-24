@@ -1,0 +1,48 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.audit83.test.tsx src/App.design83.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.audit83.test.tsx (8 tests | 1 failed) 402ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Нарушения, Код и Поведение: error и warning по severity 187ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Целостность и Проблемы выполнения: error, warning и info без data-tone 34ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Сверка с отчётом агента (span.audit-row): confirmed → ok, contradicted → error, unverified → warning 33ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Обязательные действия: выполнено (button) → ok, нет (span) → error 29ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Процесс: done → ok, missing error → error, missing warning → warning, na → na 27ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Команды: null и 0 без тона, 2 и -1 → error 30ms
+   × Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Прогоны тестов: 0/0 без тона, 3/0 → ok, 2/1 → error 34ms
+     → audit-sec-tests[0] без data-tone: expected true to be false // Object.is equality
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Разделы без тона (Вне проекта, прочитано, записано, Коммиты) и полное число строк пакета 27ms
+ ✓ src/App.design83.test.tsx (15 tests) 635ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  408ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.audit83.test.tsx > Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Прогоны тестов: 0/0 без тона, 3/0 → ok, 2/1 → error
+AssertionError: audit-sec-tests[0] без data-tone: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ assertSectionRows src/App.audit83.test.tsx:320:81
+    318|     expect(row.textContent, `${sectionId}[${i}] text`).toBe(exp.text);
+    319|     if (exp.tone === null) {
+    320|       expect(row.hasAttribute('data-tone'), `${sectionId}[${i}] без da…
+       |                                                                                 ^
+    321|     } else {
+    322|       expect(row.getAttribute('data-tone'), `${sectionId}[${i}] data-t…
+ ❯ src/App.audit83.test.tsx:508:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 22 passed (23)
+   Start at  06:34:08
+   Duration  2.54s (transform 464ms, setup 0ms, collect 1.14s, tests 1.04s, environment 1.75s, prepare 206ms)
+

@@ -1,0 +1,18 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design83.test.tsx src/components/session/SessionPane.test.tsx src/components/session/SessionPane.layout.test.tsx src/components/session/SessionPane.audit.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 193ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 250ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 351ms
+ ✓ src/App.design83.test.tsx (15 tests) 722ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  506ms
+
+ Test Files  4 passed (4)
+      Tests  37 passed (37)
+   Start at  06:36:23
+   Duration  2.83s (transform 653ms, setup 0ms, collect 2.57s, tests 1.52s, environment 4.20s, prepare 443ms)
+
