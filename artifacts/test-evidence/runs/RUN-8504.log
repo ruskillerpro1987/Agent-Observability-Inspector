@@ -1,0 +1,5 @@
+
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+
+src/analysis/process955.test.ts(59,7): error TS6133: 'H3_SHORT' is declared but its value is never read.
