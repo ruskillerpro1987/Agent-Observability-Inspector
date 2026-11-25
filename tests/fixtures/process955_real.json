@@ -1,0 +1,826 @@
+{
+ "workspaceRoot": "f:/AI/Antigravity",
+ "rules_text": "{\n  \"watch_paths\": [\n    \"src\",\n    \"tests\",\n    \"src-tauri/src\",\n    \"src-tauri/tests\",\n    \"scripts\"\n  ],\n  \"timeout_sec\": 900,\n  \"suites\": [\n    {\n      \"id\": \"UNIT\",\n      \"file\": \"UNIT_RESULTS.md\",\n      \"command\": \"npm test\",\n      \"min_tests\": 1,\n      \"applies_to\": [\n        \"src/**\",\n        \"tests/**\",\n        \"scripts/aoi_audit.mjs\",\n        \"scripts/repo_reader.mjs\",\n        \"scripts/repo_reader.d.mts\",\n        \"package.json\",\n        \"package-lock.json\",\n        \"tsconfig.json\",\n        \"vite.config.ts\",\n        \"vitest.config.ts\"\n      ]\n    },\n    {\n      \"id\": \"RUST\",\n      \"file\": \"RUST_RESULTS.md\",\n      \"command\": \"cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast\",\n      \"min_tests\": 1,\n      \"timeout_sec\": 1800,\n      \"applies_to\": [\n        \"src-tauri/**\"\n      ]\n    }\n  ],\n  \"verify\": {\n    \"min_killed_per_file\": 4,\n    \"non_code\": [\n      \"artifacts/**\",\n      \"docs/**\",\n      \"*.md\",\n      \"PROJECT_STATE.md\",\n      \".gitignore\",\n      \".gitattributes\"\n    ],\n    \"mutation_paths\": [\n      \"src/**\",\n      \"src-tauri/src/**/*.rs\",\n      \"scripts/aoi_audit.mjs\",\n      \"scripts/repo_reader.mjs\",\n      \"scripts/aoi_mcp.mjs\"\n    ],\n    \"mutation_exclude\": [\n      \"*.test.*\",\n      \"*.spec.*\",\n      \"*.d.ts\",\n      \"*.d.mts\",\n      \"src-tauri/tests/**\",\n      \"src-tauri/src/**/*_tests.rs\"\n    ],\n    \"required_commands\": [\n      {\n        \"command\": \"npm run typecheck\",\n        \"applies_to\": [\n          \"src/**\",\n          \"tests/**\",\n          \"scripts/aoi_audit.mjs\",\n          \"scripts/repo_reader.mjs\",\n          \"scripts/repo_reader.d.mts\",\n          \"package.json\",\n          \"package-lock.json\",\n          \"tsconfig.json\",\n          \"vite.config.ts\",\n          \"vitest.config.ts\"\n        ]\n      },\n      {\n        \"command\": \"npm run build\",\n        \"applies_to\": [\n          \"src/**\",\n          \"tests/**\",\n          \"scripts/aoi_audit.mjs\",\n          \"scripts/repo_reader.mjs\",\n          \"scripts/repo_reader.d.mts\",\n          \"package.json\",\n          \"package-lock.json\",\n          \"tsconfig.json\",\n          \"vite.config.ts\",\n          \"vitest.config.ts\"\n        ]\n      },\n      {\n        \"command\": \"cargo fmt --manifest-path src-tauri/Cargo.toml --check\",\n        \"applies_to\": [\n          \"src-tauri/**/*.rs\"\n        ]\n      },\n      {\n        \"command\": \"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\",\n        \"applies_to\": [\n          \"src-tauri/**/*.rs\"\n        ]\n      }\n    ]\n  }\n}\n",
+ "cases": [
+  {
+   "session": "1db0784b-9f7c-40f1-850c-b92f2c92e850",
+   "check": "hash_check",
+   "note": "tester 8.4: хеш заготовки Icon.tsx, которую агент создаёт сам, сверен после создания → done",
+   "task_text": "Роль: tester. Шаг 8.4 (значки Codicons в окне AOI): пакет @vscode/codicons, значки перед текстом у кнопок, вкладок, строк ленты, вердикта аудита, карточек сабов и пустых состояний, строка об авторстве. Перед своей работой ты один раз делаешь коммит от имени orchestrator (п.2–3), дальше работаешь как tester. ТЗ: docs/tasks/step_8.4_tz.md — прочитай целиком.\n\nФайл верификатора уже лежит в проекте, сверь SHA-256:\n1A366EBC980D4840D9BCC623EA5F6A524D54211C4A16A3246055995CC04264BB docs/tasks/step_8.4_tz.md\nЕсли хеш не совпал — остановись и сообщи. Этот файл не меняй.\n\n1. node scripts/evidence.mjs --reset (новая задача).\n\n2. Создай заготовку src/components/shell/Icon.tsx дословно по §0.1 ТЗ (переводы строк LF, в конце один перевод строки). Её SHA-256 должен быть:\n6BF0F2B4738282875F697EABF57C353F0F7421CD5AA4931462F445149AF146AB src/components/shell/Icon.tsx\nЕсли не совпал — остановись и сообщи.\n\n3. Коммит с трейлером Role: orchestrator: только docs/tasks/step_8.4_tz.md и src/components/shell/Icon.tsx.\n\n4. Шаг 0 (после этого коммита): полный прогон npm test и cargo test через evidence. Ожидание верификатора: npm test 0 failed / 4294, cargo test 0 failed / 414. Если иначе — остановись и сообщи.\n\n5. Напиши тесты по §5 ТЗ в четырёх новых файлах: tests/codicons84.test.ts, tests/app_css84.test.ts, src/App.icons84.test.tsx и src/App.verdict84.test.tsx (не меньше перечисленного в §5).\n\nПакет @vscode/codicons не устанавливай: его ставит builder. Код, кроме тестов, не меняй. Старые тесты не трогай.\n\n6. Коммит с трейлером Role: tester: только четыре новых файла тестов.\n\n7. Красный прогон на этом коммите (чистое дерево): npm test через evidence. Красными могут быть только новые тесты §5.\n\nВ отчёте: совпадение обоих хешей, коммиты, RUN-номера шага 0 и красного прогона с числами passed/failed, список красных и зелёных новых тестов, SHA-256 четырёх файлов тестов.",
+   "writes": [
+    {
+     "step": 15,
+     "path": "f:/AI/Antigravity/src/components/shell/Icon.tsx"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/tests/codicons84.test.ts"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/tests/app_css84.test.ts"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/src/App.icons84.test.tsx"
+    },
+    {
+     "step": 78,
+     "path": "f:/AI/Antigravity/src/App.verdict84.test.tsx"
+    }
+   ],
+   "commands": [
+    {
+     "step": 1,
+     "command": "Get-FileHash -Algorithm SHA256 docs/tasks/step_8.4_tz.md | Format-List; git status --short",
+     "exit_code": 0,
+     "output": "Hash      : 1A366EBC980D4840D9BCC623EA5F6A524D54211C4A16A3246055995CC04264BB\r"
+    },
+    {
+     "step": 20,
+     "command": "Get-FileHash -Algorithm SHA256 src/components/shell/Icon.tsx | Format-List",
+     "exit_code": 0,
+     "output": "Hash      : 6BF0F2B4738282875F697EABF57C353F0F7421CD5AA4931462F445149AF146AB\r"
+    },
+    {
+     "step": 92,
+     "command": "Get-FileHash -Algorithm SHA256 tests/codicons84.test.ts, tests/app_css84.test.ts, src/App.icons84.test.tsx, src/App.verdict84.test.tsx | Format-Table -AutoSize Hash, Path",
+     "exit_code": 0,
+     "output": "335619D9822794A80632B85D613A15C495E575F6218D1C13C622811155FF71A2 F:\\AI\\Antigravity\\tests\\codicons84.test.ts  \r\nA02F31065835CAB3B9E76A16970AD384E95B73B4EA4DB4D75BCF0DFF3ABBF2B2 F:\\AI\\Antigravity\\tests\\app_css84.test.ts   \r\n5A1226679A953F149E99F1DCDB751DF8CA3D115CDA93B9F6F55A13A90737AC4B F:\\AI\\Antigravity\\src\\App.icons84.test.tsx  \r\n12D92DD0F203F1AC7DAA2FF17840E6C05EAA94A8A1D3A9A563962BB399F6237B F:\\AI\\Antigravity\\src\\App.verdict84.test.tsx\r"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "Нет сверки до первой записи в проект: 6bf0f2b4"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 1,
+    "detail": "Сверено хешей: 2; из них у файлов, записанных в сессии: 1"
+   }
+  },
+  {
+   "session": "8527930c-61f5-4a54-93a6-06836c23c50c",
+   "check": "hash_check",
+   "note": "builder 8.6: хеш результата App.css после замены → done",
+   "task_text": "Роль: builder. Шаг 8.6 (значки вкладок инспектора при ширине 160 px): в самом узком блоке @container у вкладок боковой отступ 6 px вместо 8. Короткая схема: всё в одной сессии — коммит ТЗ, коммит тестов верификатора, красный прогон, код, проверки, отправка на GitHub. ТЗ: docs/tasks/step_8.6_tz.md — прочитай целиком.\n\nФайлы верификатора уже лежат в проекте, сверь SHA-256:\nB61D1D51C02B2E47D8D1137B0BEFFAAFE6BC6A21FF33922931A882F9DC9AB370 docs/tasks/step_8.6_tz.md\nF11C98E75C82FEEABF6DB06EF1658619FD3B77BFA49E21EFA7601880E1066A97 tests/app_css85.test.ts\n96BBECDC86EF2804A3DF623BDD8C28F927429C136E5EC08085CE168A153E0F1E tests/app_css86.test.ts\nЕсли хоть один хеш не совпал — остановись и сообщи.\n\nЭти три файла не меняй.\n\n1. node scripts/evidence.mjs --reset (новая задача).\n\n2. Коммит с трейлером Role: orchestrator: только docs/tasks/step_8.6_tz.md.\n\n3. Коммит с трейлером Role: tester: только tests/app_css85.test.ts и tests/app_css86.test.ts.\n\n4. Шаг 0 на этом коммите (чистое дерево): полный прогон npm test и cargo test через evidence. Ожидание верификатора: npm test 3 failed / 4340 — красные ровно D1, D2, D4 из tests/app_css86.test.ts; cargo test 0 failed / 414. Если иначе — остановись и сообщи.\n\n5. Задача: п.4.1 ТЗ. Файл src/App.css замени целиком текстом Приложения А. Всё байт в байт: окончания строк LF, перевод строки в конце файла. SHA-256 src/App.css после замены должен быть B9BD28D981EF51DBE5E4FF1FE16FC0D435B183A04E8070F596F94D463AB1A23D.\n\nБольше ничего не менять. Тесты, темы, хранилище, демо-стенд и Rust остаются как есть.\n\n6. Дальше по §4 ТЗ и правилам проекта: все гейты evidence на последнем коммите с кодом (typecheck, build, npm test, cargo fmt, cargo clippy, cargo test и всё, что требует verify_task); мутации App.css (не меньше, чем требует verify_task; обязательные виды — в §4.2); capture_evidence; verify_task --base b65aa3d без --solo → TASK DONE. Замер на демо-стенде по §4.3; скрипт замеров — во временной папке сессии.\n\n7. Отправка на GitHub по §4.4 — только если все условия §4.4 выполнены; иначе не отправлять, остановиться и сообщить.\n\nВ отчёте: совпадение хешей, коммиты, SHA-256 src/App.css, RUN-номера шага 0, гейтов, capture_evidence и verify_task с числами, таблица MUT-NNN (что изменено, итог), числа замера §4.3, строка вывода push, вывод git ls-remote origin main, git status --short (без старых RUN-*.log).",
+   "writes": [
+    {
+     "step": 42,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 96,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 1,
+     "command": "Get-FileHash docs/tasks/step_8.6_tz.md, tests/app_css85.test.ts, tests/app_css86.test.ts -Algorithm SHA256 | Format-Table -AutoSize; git status --short; git log -n 5 --oneline",
+     "exit_code": 0,
+     "output": "SHA256    B61D1D51C02B2E47D8D1137B0BEFFAAFE6BC6A21FF33922931A882F9DC9AB370 F:\\AI\\Antigravity\\docs\\tasks\\step_8.6_tz.md\r\nSHA256    F11C98E75C82FEEABF6DB06EF1658619FD3B77BFA49E21EFA7601880E1066A97 F:\\AI\\Antigravity\\tests\\app_css85.test.ts  \r\nSHA256    96BBECDC86EF2804A3DF623BDD8C28F927429C136E5EC08085CE168A153E0F1E F:\\AI\\Antigravity\\tests\\app_css86.test.ts  \r"
+    },
+    {
+     "step": 20,
+     "command": "git show 651a6ab -- PROJECT_STATE.md; git diff --stat tests/app_css85.test.ts",
+     "exit_code": 0,
+     "output": " 134. **Шаг 8.2 (раскладка окна: аудит, кнопка сведений сессии, закреплённая панель «Файлов», узкое окно)**: Внесены правки байт в байт по Приложениям А–Г ТЗ `docs/tasks/step_8.2_tz.md` (LF, один перевод строки в конце): `src/App.css` (SHA-256 `9B86D27F2CC0DE66354AAFA1F17D5B20909B94AFE4A721D48D7E9711E6C5E775`), `src/components/session/SessionPane.tsx` (SHA-256 `1C332C2A29BA7D6D6764751ECB9D72389D6DB16D52C389699A4125A58A5703C1`), `src/components/audit/AuditPanel.tsx` (SHA-256 `7ACD6646F685EC89D1021BF498983056D86904DB11F827046944733184835DFA`), `src/components/diff/FilesPanel.tsx` (SHA-256 `7756B5F5753F9785634AC2A7A92229C3C9C84988029FAD60A061A5FF9A654A21`). Коммиты `3c7ab1b` (`Role: orchestrator`), `fbd3312` и `35dcae4` (`Role: tester`, красный прогон `RUN-8070` и шаг 0 на чистом дереве `35dcae4`: `RUN-8071` `npm test` 28 failed | 4230 passed (4258) и `RUN-8072` `cargo test` 414 passed, 0 failed), `68ea67f` (`Role: builder`), гейты на `68ea67f`: `npm run typecheck` (`RUN-8077`), `npm run build` (`RUN-8078`), `cargo fmt --check` (`RUN-8079`), `cargo clippy --all-targets -- -D warnings` (`RUN-8080`), `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast` (`RUN-8081`, 414 passed, 0 failed), `npm test` (`RUN-8082`, 248 files / 4258 passed, 0 failed); свидетельства на `68ea67f`: `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-8132` (4258 passed, 0 failed) и `artifacts/test-evidence/RUST_RESULTS.md` `RUN-8133` (414 passed, 0 failed); мутации на `68ea67f`: 16 `KILLED` (`MUT-001`–`MUT-004` по `src/App.css`, `MUT-005`–`MUT-008` по `src/components/audit/AuditPanel.tsx`, `MUT-009`–`MUT-012` по `src/components/session/SessionPane.tsx`, `MUT-013`–`MUT-016` по `src/components/diff/FilesPanel.tsx`, включая все обязательные виды §5.2, 0 `SURVIVED`, 0 `INVALID`); замеры на демо-стенде в Chrome через Playwright (`RUN-8131`, `dark`/`light`): `7363ff4a` «Аудит» 1280×800 — вердикт сверху (`343.59..362.44 px`), `details.audit-settings` закрыт; «Лента» — открыто `330.59 / 436.02 px`, скрыто `115.69 / 650.92 px`, сохраняется при переходе к `75424907`; `75424907` «Файлы» (`capture_evidence.mjs`, `scrollTop = 600`) — `.files-toolbar` `top = 330.59 px` = `.files-panel` `top` (Δ 0 px); ширины 1280/960/683/320 — секция 472 / 360 / 683 (`column`) / 320 (`column`), горизонтальной прокрутки и выходов за правый край нет, `pageErrors: 0`.\n 135. **Шаг 8.3 (детали оформления окна: плашки статусов, тон строк аудита, пометки статуса/кода выхода, пустые состояния по центру, «Файлы» на узком окне)**: Внесены правки байт в байт по Приложениям А–Д ТЗ `docs/tasks/step_8.3_tz.md` (LF, один перевод строки в конце): `src/App.css` (SHA-256 `05A11DBD3A70037D729873E0D9AC567A19BCF92BFFBF031459729D05B83D36AA`), `src/components/audit/AuditPanel.tsx` (SHA-256 `832A2FF7BB93F7CF57EFC3C74E7BFAB3635850271A004752763C43807D39596B`), `src/components/stream/StepCard.tsx` (SHA-256 `3003ED2D3E868D344696EBAF488D54473EE726EB65D52CC342588FA61DE2B1C6`), `src/components/inspector/StepInspector.tsx` (SHA-256 `92C2FD0839D9AB48FD49FD29C265B4CF1D1FD745927BBE8081406CCACCC62A2F`), `src/components/session/SessionPane.tsx` (SHA-256 `8E07D86804F535B77EC56C18F410CDAF31921FD3128D7C6CD837846F00AFA33D`). Коммиты `5ac575d` (`Role: orchestrator`), `62cfab4` (`Role: tester`, красный прогон `RUN-8139` и шаг 0 на чистом дереве `62cfab4`: `RUN-8140` `npm test` 30 failed | 4264 passed (4294) и `RUN-8141` `cargo test` 414 passed, 0 failed), `b5858e3` (`Role: builder`), гейты на `b5858e3`: `npm run typecheck` (`RUN-8145`), `npm run build` (`RUN-8146`), `cargo fmt --check` (`RUN-8147`), `cargo clippy --all-targets -- -D warnings` (`RUN-8148`), `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast` (`RUN-8149`, 414 passed, 0 failed), `npm test` (`RUN-8150`, 251 files / 4294 passed, 0 failed); свид\n+137. **Шаг 8.5 (вкладки инспектора в узкой панели)**: Внесены правки байт в байт по Приложениям А и Б ТЗ `docs/tasks/step_8.5_tz.md` (LF, один перевод строки в конце): `src/App.css` (`container-type: inline-size` у `.inspector-tabs`, два блока `@container` с порогами `359px` и `214px` для визуального скрытия `.inspector-tab__label` и обнуления `margin-right` значка, SHA-256 `63AAB506B03EDF0644BA8067122F1835FAAA4C02D6ACD77F2160F9049167D185`) и `src/components/inspector/StepInspector.tsx` (`title={t.label}` у `button.inspector-tab` и `<span className=\"inspector-tab__label\">{t.label}</span>`, SHA-256 `84BCAF063C0712330397BDBEC5AD53B94A4D5ADC180F09A466A74745EC2B52D3`). Коммиты `756f630` (`Role: orchestrator`), `55a9bb3` (`Role: tester`, красный прогон `RUN-8350` и шаг 0 на чистом дереве `55a9bb3`: `RUN-8351` `npm test` 9 failed | 4327 passed (4336) и `RUN-8352` `cargo test` 414 passed, 0 failed), `d5b5225` (`Role: builder`), гейты на `d5b5225`: `npm run typecheck` (`RUN-8356`), `npm run build` (`RUN-8357`), `cargo fmt --check` (`RUN-8358`), `cargo clippy --all-targets -- -D warnings` (`RUN-8359`), `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast` (`RUN-8360`, 414 passed, 0 failed), `npm test` (`RUN-8361`, 257 files / 4336 passed, 0 failed); свидетельства на `d5b5225`: `artifacts/test-evidence/UNIT_RESULTS.md` `RUN-8390` (4336 passed, 0 failed) и `artifacts/test-evidence/RUST_RESULTS.md` `RUN-8391` (414 passed, 0 failed); мутации на `d5b5225`: 9 разных `KILLED` (`MUT-001`–`MUT-005` по `src/App.css`, `MUT-006`–`MUT-009` по `src/components/inspector/StepInspector.tsx`, включая все обязательные виды §5.2, 0 `SURVIVED`, 0 `INVALID`); замеры на демо-стенде в Chrome 158.0.8127.37 через Playwright (`RUN-8389`, `light`/`dark`, 1280×800, сессия `7363ff4a`, шаг 1): на всех 8 ширинах инспектора (395–160 px; `.inspector-tabs` 370–135 px) 1 строка вкладок и отсутствие горизонтальной прокрутки (`scrollWidth === clientWidth`) для «Обзор» и «Размышления»; подписи видны все при 395 px, только выбранная при 384–240 px, скрыты при 200–160 px; узкое окно 320×700 — `scrollWidth = clientWidth = 320`, `.inspector-tabs` 296 px, 1 строка, видна выбранная подпись; `document.fonts.check('14px codicon') === true`; `pageerror: 0` в обеих темах, `console` `error`: 1 в `light` (404 без отказавших ресурсов приложения — `/favicon.ico`), 0 в `dark`."
+    },
+    {
+     "step": 46,
+     "command": "$expected = \"B9BD28D981EF51DBE5E4FF1FE16FC0D435B183A04E8070F596F94D463AB1A23D\"\n$actual = (Get-FileHash src/App.css -Algorithm SHA256).Hash\nWrite-Host \"SHA256 src/App.css: $actual\"\nWrite-Host \"Expected:           $expected\"\nif ($actual -ne $expected) {\n  Write-Error \"SHA256 mismatch!\"\n  exit 1\n}\n$bytes = [System.IO.File]::ReadAllBytes((Resolve-Path src/App.css))\n$hasCr = $bytes -contains 13\n$endsLf = ($bytes.Length -gt 0) -and ($bytes[$bytes.Length - 1] -eq 10)\n$doubleLf = ($bytes.Length -gt 1) -and ($bytes[$bytes.Length - 2] -eq 10)\nWrite-Host \"hasCR=$hasCr endsLF=$endsLf endsDoubleLF=$doubleLf size=$($bytes.Length)\"\ngit diff src/App.css\nnode scripts/evidence.mjs --label \"step-8.6 pre-commit targeted tests\" -- \"npm test -- --run tests/app_css85.test.ts tests/app_css86.test.ts\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit add src/App.css\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"feat(step-8.6): reduce inspector tab horizontal padding to 6px in <=214px container\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit log -n 4 --oneline\ngit status --porcelain --untracked-files=no",
+     "exit_code": 0,
+     "output": "SHA256 src/App.css: B9BD28D981EF51DBE5E4FF1FE16FC0D435B183A04E8070F596F94D463AB1A23D\nExpected:           B9BD28D981EF51DBE5E4FF1FE16FC0D435B183A04E8070F596F94D463AB1A23D"
+    },
+    {
+     "step": 102,
+     "command": "git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-8420.log\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"docs: record verify_task RUN-8420 (TASK DONE) for step 8.6\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\nWrite-Host \"=== PRE-PUSH CHECKS (§4.4) ===\"\n$expectedCss = \"B9BD28D981EF51DBE5E4FF1FE16FC0D435B183A04E8070F596F94D463AB1A23D\"\n$actualCss = (Get-FileHash src/App.css -Algorithm SHA256).Hash\nWrite-Host \"App.css SHA256: $actualCss (match=$($actualCss -eq $expectedCss))\"\nif ($actualCss -ne $expectedCss) { Write-Error \"App.css SHA256 mismatch\"; exit 1 }\n\n$ahead = git rev-list --count origin/main..HEAD\nWrite-Host \"Commits ahead of origin/main: $ahead\"\ngit log --oneline origin/main..HEAD\n\n$statusLines = @(git status --short)\n$unexpected = @()\n$filteredStatus = @()\nforeach ($line in $statusLines) {\n  if ($line -match '^\\?\\? artifacts/test-evidence/runs/RUN-(\\d+)\\.log$') {\n    $num = [int]$Matches[1]\n    if ($num -ge 8393) {\n      $unexpected += $line\n      $filteredStatus += $line\n    }\n  } else {\n    $filteredStatus += $line\n    if ($line -ne '?? docs/tasks/step_5.1_tz.md' -and $line -ne '?? docs/timetravel_red.txt') {\n      $unexpected += $line\n    }\n  }\n}\nWrite-Host \"Filtered git status --short (excluding old RUN-*.log):\"\n$filteredStatus | ForEach-Object { Write-Host $_ }\nif ($unexpected.Count -gt 0) {\n  Write-Error (\"Unexpected git status entries: \" + ($unexpected -join '; '))\n  exit 1\n}\n\nWrite-Host \"=== PUSHING origin main ===\"\ngit push origin main 2>&1 | ForEach-Object { Write-Host $_ }\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\nWrite-Host \"=== POST-PUSH VERIFICATION ===\"\nWrite-Host (\"HEAD: \" + (git rev-parse HEAD))\ngit ls-remote origin main\ngit status -sb --untracked-files=no",
+     "exit_code": 0,
+     "output": "App.css SHA256: B9BD28D981EF51DBE5E4FF1FE16FC0D435B183A04E8070F596F94D463AB1A23D (match=True)"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "Нет сверки до первой записи в проект: b9bd28d9"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 1,
+    "detail": "Сверено хешей: 4; из них у файлов, записанных в сессии: 1"
+   }
+  },
+  {
+   "session": "5bebb7c9-46c9-4d30-96eb-593d691cdea0",
+   "check": "hash_check",
+   "note": "builder 8.7: пять хешей результата, сверены после замены → done",
+   "task_text": "Роль: builder. Шаг 8.7 (правки оформления по дизайн-разбору): шапка узкого окна, списки боковой панели, левый край дерева сессий, заголовок карточки шага, путь в «Файлах», отметки ✔/✘/? значками. Короткая схема: всё в одной сессии — коммит ТЗ, коммит тестов верификатора, красный прогон, код, проверки, отправка на GitHub. ТЗ: docs/tasks/step_8.7_tz.md — прочитай целиком.\n\nФайлы верификатора уже лежат в проекте, сверь SHA-256:\nB7118A65FA075A737E8B4D529E9A245C77473B3352B5FE341EF7C26F08143023 docs/tasks/step_8.7_tz.md\n9830A58F5EA10C9451DC2F9A042DDD6B6F94584033AD72823F60FA5030077A14 tests/app_css87.test.ts\n1C24CD7443F8A2EBC0A1379DBCFCA61E478F8CF14FCF333272A649570B654C69 src/App.design87.test.tsx\n591F147FC2B973EEFD3477CA327B0E0F7986F6C8705CC329591B3CABDA2075B2 src/App.icons84.test.tsx\nD6109818A6DE758C4564B34736CF19C40C868C7C42F4C152C835989FDD3B3FF8 src/App.verdict84.test.tsx\nB9D8515F7DF459C4964241F6DABB0F27217C02A8A39BD81BF25FE0D5C2E3AC6C src/components/subagents/subagents101c.test.tsx\nABFC64C55BF68359E97EEF0D98191201BD02B7F2A6CCFCC7087B3DD8389C9ADA tests/app_css81.test.ts\n5C6D0FA59AF50281B47C0150ABF3D296C0798AE6043917B8C3D2DC86205D045F tests/app_css82.test.ts\n2D9C41C71086A0D2AC368E9901E7D2567936A3BF6B9C6885383E746E9A309410 tests/app_css84.test.ts\n005F3DAD375562ADF161833D947183B1DA27DC37775630A9BE18B3E1BEA7624C tests/app_css85.test.ts\n7403805EB4D00D3D9C2FAB1A7EAFA208444D2766EAE6EC452D16D18BE1CA3D9C tests/app_css86.test.ts\nЕсли хоть один хеш не совпал — остановись и сообщи.\n\nЭти одиннадцать файлов не меняй.\n\n1. node scripts/evidence.mjs --reset (новая задача).\n\n2. Коммит с трейлером Role: orchestrator: только docs/tasks/step_8.7_tz.md.\n\n3. Коммит с трейлером Role: tester: только десять файлов тестов из списка выше.\n\n4. Шаг 0 на этом коммите (чистое дерево): полный прогон npm test и cargo test через evidence. Ожидание верификатора: npm test 34 failed / 4369 — красные ровно 29 тестов из tests/app_css87.test.ts и src/App.design87.test.tsx, а также app_css81 4.4, app_css82 4.8, app_css84 5.8, app_css85 4.1, app_css86 D3; cargo test 0 failed / 414. Если иначе — остановись и сообщи.\n\n5. Задача: п.4.1 ТЗ. Пять файлов замени или создай целиком текстом Приложений А–Д. Всё байт в байт: окончания строк LF, перевод строки в конце файла. SHA-256 после замены должны быть:\nCF2418C5C71C892E935DC571FF05BF6EB2BAB789D76006349324838A9D1F8D4B src/App.css\nBB4B657A13C956A7C0F3333C9C6D6C160E7E1CBC711AFE78DA55845B1478A32E src/App.tsx\n9781DC7FE2604B077799C8B15D7E8A121A52E676A5284E33A47F480E1CABF4F8 src/components/audit/AuditPanel.tsx\n5AB1876A3DAC006753BB6CCC371E07FA2E6D1A6E2C49ED0DAE1E3B8ACFEF06D4 src/components/subagents/SubagentsPanel.tsx\nAA16EFF867E6D905524B2478711B8759CCD09BE47D3FB50CCDF3DD583451F7AA src/components/audit/MarkedText.tsx\n\nБольше ничего не менять. Тесты, темы, хранилище, демо-стенд и Rust остаются как есть.\n\n6. Дальше по §4 ТЗ и правилам проекта: все гейты evidence на последнем коммите с кодом (typecheck, build, npm test, cargo fmt, cargo clippy, cargo test и всё, что требует verify_task); мутации по каждому из пяти файлов (не меньше, чем требует verify_task; обязательные виды — в §4.2); capture_evidence; verify_task --base fc434f8 без --solo → TASK DONE. Замер на демо-стенде по §4.3; скрипт замеров — во временной папке сессии.\n\n7. Отправка на GitHub по §4.4 — только если все условия §4.4 выполнены; иначе не отправлять, остановиться и сообщить.\n\nВ отчёте: совпадение хешей, коммиты, SHA-256 пяти файлов кода, RUN-номера шага 0, гейтов, capture_evidence и verify_task с числами, таблица MUT-NNN (файл, что изменено, итог), числа замера §4.3 рядом с таблицей ТЗ, строка вывода push, вывод git ls-remote origin main, git status --short (без старых RUN-*.log).",
+   "writes": [
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/App.tsx"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/components/audit/AuditPanel.tsx"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/components/subagents/SubagentsPanel.tsx"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/components/audit/MarkedText.tsx"
+    },
+    {
+     "step": 142,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 12,
+     "command": "$expected = @(\n  @('B7118A65FA075A737E8B4D529E9A245C77473B3352B5FE341EF7C26F08143023', 'docs/tasks/step_8.7_tz.md'),\n  @('9830A58F5EA10C9451DC2F9A042DDD6B6F94584033AD72823F60FA5030077A14', 'tests/app_css87.test.ts'),\n  @('1C24CD7443F8A2EBC0A1379DBCFCA61E478F8CF14FCF333272A649570B654C69', 'src/App.design87.test.tsx'),\n  @('591F147FC2B973EEFD3477CA327B0E0F7986F6C8705CC329591B3CABDA2075B2', 'src/App.icons84.test.tsx'),\n  @('D6109818A6DE758C4564B34736CF19C40C868C7C42F4C152C835989FDD3B3FF8', 'src/App.verdict84.test.tsx'),\n  @('B9D8515F7DF459C4964241F6DABB0F27217C02A8A39BD81BF25FE0D5C2E3AC6C', 'src/components/subagents/subagents101c.test.tsx'),\n  @('ABFC64C55BF68359E97EEF0D98191201BD02B7F2A6CCFCC7087B3DD8389C9ADA', 'tests/app_css81.test.ts'),\n  @('5C6D0FA59AF50281B47C0150ABF3D296C0798AE6043917B8C3D2DC86205D045F', 'tests/app_css82.test.ts'),\n  @('2D9C41C71086A0D2AC368E9901E7D2567936A3BF6B9C6885383E746E9A309410', 'tests/app_css84.test.ts'),\n  @('005F3DAD375562ADF161833D947183B1DA27DC37775630A9BE18B3E1BEA7624C', 'tests/app_css85.test.ts'),\n  @('7403805EB4D00D3D9C2FAB1A7EAFA208444D2766EAE6EC452D16D18BE1CA3D9C', 'tests/app_css86.test.ts')\n)\n$allOk = $true\nforeach ($item in $expected) {\n  $h = (Get-FileHash -Algorithm SHA256 $item[1]).Hash\n  if ($h -eq $item[0]) { $st = 'OK  ' } else { $st = 'FAIL'; $allOk = $false }\n  Write-Output (\"$st $h $($item[1])\")\n}\nWrite-Output \"ALL_MATCH=$allOk\"\nWrite-Output \"--- GIT STATUS ---\"\ngit status --short\nWrite-Output \"--- GIT LOG ---\"\ngit log -n 5 --oneline\n",
+     "exit_code": 0,
+     "output": "OK   B7118A65FA075A737E8B4D529E9A245C77473B3352B5FE341EF7C26F08143023 docs/tasks/step_8.7_tz.md\r\nOK   9830A58F5EA10C9451DC2F9A042DDD6B6F94584033AD72823F60FA5030077A14 tests/app_css87.test.ts\r\nOK   1C24CD7443F8A2EBC0A1379DBCFCA61E478F8CF14FCF333272A649570B654C69 src/App.design87.test.tsx\r\nOK   591F147FC2B973EEFD3477CA327B0E0F7986F6C8705CC329591B3CABDA2075B2 src/App.icons84.test.tsx\r\nOK   D6109818A6DE758C4564B34736CF19C40C868C7C42F4C152C835989FDD3B3FF8 src/App.verdict84.test.tsx\r\nOK   B9D8515F7DF459C4964241F6DABB0F27217C02A8A39BD81BF25FE0D5C2E3AC6C src/components/subagents/subagents101c.test.tsx\r\nOK   ABFC64C55BF68359E97EEF0D98191201BD02B7F2A6CCFCC7087B3DD8389C9ADA tests/app_css81.test.ts\r\nOK   5C6D0FA59AF50281B47C0150ABF3D296C0798AE6043917B8C3D2DC86205D045F tests/app_css82.test.ts\r\nOK   2D9C41C71086A0D2AC368E9901E7D2567936A3BF6B9C6885383E746E9A309410 tests/app_css84.test.ts\r\nOK   005F3DAD375562ADF161833D947183B1DA27DC37775630A9BE18B3E1BEA7624C tests/app_css85.test.ts\r\nOK   7403805EB4D00D3D9C2FAB1A7EAFA208444D2766EAE6EC452D16D18BE1CA3D9C tests/app_css86.test.ts\r"
+    },
+    {
+     "step": 67,
+     "command": "$expected = @(\n  @('22DFA0902D0A30C60D121D8CA900E771AD4F63AF513013442B13F49A3744521E', 'docs/tasks/step_8.7_tz.md'),\n  @('D0665FCEDAE98016C88BF16A88001761D57961BA3877EF80C855DB2E52522833', 'src/components/audit/MarkedText.tsx'),\n  @('9830A58F5EA10C9451DC2F9A042DDD6B6F94584033AD72823F60FA5030077A14', 'tests/app_css87.test.ts'),\n  @('1C24CD7443F8A2EBC0A1379DBCFCA61E478F8CF14FCF333272A649570B654C69', 'src/App.design87.test.tsx'),\n  @('591F147FC2B973EEFD3477CA327B0E0F7986F6C8705CC329591B3CABDA2075B2', 'src/App.icons84.test.tsx'),\n  @('D6109818A6DE758C4564B34736CF19C40C868C7C42F4C152C835989FDD3B3FF8', 'src/App.verdict84.test.tsx'),\n  @('B9D8515F7DF459C4964241F6DABB0F27217C02A8A39BD81BF25FE0D5C2E3AC6C', 'src/components/subagents/subagents101c.test.tsx'),\n  @('ABFC64C55BF68359E97EEF0D98191201BD02B7F2A6CCFCC7087B3DD8389C9ADA', 'tests/app_css81.test.ts'),\n  @('5C6D0FA59AF50281B47C0150ABF3D296C0798AE6043917B8C3D2DC86205D045F', 'tests/app_css82.test.ts'),\n  @('2D9C41C71086A0D2AC368E9901E7D2567936A3BF6B9C6885383E746E9A309410', 'tests/app_css84.test.ts'),\n  @('005F3DAD375562ADF161833D947183B1DA27DC37775630A9BE18B3E1BEA7624C', 'tests/app_css85.test.ts'),\n  @('7403805EB4D00D3D9C2FAB1A7EAFA208444D2766EAE6EC452D16D18BE1CA3D9C', 'tests/app_css86.test.ts')\n)\n$allOk = $true\nforeach ($item in $expected) {\n  $h = (Get-FileHash -Algorithm SHA256 $item[1]).Hash\n  if ($h -eq $item[0]) { $st = 'OK  ' } else { $st = 'FAIL'; $allOk = $false }\n  Write-Output \"$st $h $($item[1])\"\n}\nif (-not $allOk) { Write-Output \"HASH_MISMATCH\"; exit 1 }\n\ngit reset --mixed fc434f8\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n$headShort = (git rev-parse --short HEAD).Trim()\n$originShort = (git rev-parse --short origin/main).Trim()\nWrite-Output \"AFTER_RESET HEAD=$headShort ORIGIN_MAIN=$originShort\"\nif ($headShort -ne 'fc434f8' -or $originShort -ne 'fc434f8') { Write-Output \"REF_MISMATCH\"; exit 1 }\n\nforeach ($item in $expected) {\n  $h = (Get-FileHash -Algorithm SHA256 $item[1]).Hash\n  if ($h -ne $item[0]) { Write-Output \"POST_RESET_MISMATCH $($item[1])\"; exit 1 }\n}\nWrite-Output \"POST_RESET_ALL_12_MATCH=True\"\n\nnode scripts/evidence.mjs --reset\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\ngit add docs/tasks/step_8.7_tz.md src/components/audit/MarkedText.tsx\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"docs: add step 8.7 TZ and MarkedText contract stub\" -m \"Role: orchestrator\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\ngit add tests/app_css87.test.ts src/App.design87.test.tsx src/App.icons84.test.tsx src/App.verdict84.test.tsx src/components/subagents/subagents101c.test.tsx tests/app_css81.test.ts tests/app_css82.test.ts tests/app_css84.test.ts tests/app_css85.test.ts tests/app_css86.test.ts\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"test(step-8.7): add design 8.7 tests and update prior css/icon/subagents tests\" -m \"Role: tester\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\ngit log -n 4 --oneline\nWrite-Output \"--- GIT STATUS (non-runs) ---\"\ngit status --short | Where-Object { $_ -notmatch 'artifacts/test-evidence/runs/RUN-' }\n",
+     "exit_code": 0,
+     "output": "OK   22DFA0902D0A30C60D121D8CA900E771AD4F63AF513013442B13F49A3744521E docs/tasks/step_8.7_tz.md\r\nOK   D0665FCEDAE98016C88BF16A88001761D57961BA3877EF80C855DB2E52522833 src/components/audit/MarkedText.tsx\r\nOK   9830A58F5EA10C9451DC2F9A042DDD6B6F94584033AD72823F60FA5030077A14 tests/app_css87.test.ts\r\nOK   1C24CD7443F8A2EBC0A1379DBCFCA61E478F8CF14FCF333272A649570B654C69 src/App.design87.test.tsx\r\nOK   591F147FC2B973EEFD3477CA327B0E0F7986F6C8705CC329591B3CABDA2075B2 src/App.icons84.test.tsx\r\nOK   D6109818A6DE758C4564B34736CF19C40C868C7C42F4C152C835989FDD3B3FF8 src/App.verdict84.test.tsx\r\nOK   B9D8515F7DF459C4964241F6DABB0F27217C02A8A39BD81BF25FE0D5C2E3AC6C src/components/subagents/subagents101c.test.tsx\r\nOK   ABFC64C55BF68359E97EEF0D98191201BD02B7F2A6CCFCC7087B3DD8389C9ADA tests/app_css81.test.ts\r\nOK   5C6D0FA59AF50281B47C0150ABF3D296C0798AE6043917B8C3D2DC86205D045F tests/app_css82.test.ts\r\nOK   2D9C41C71086A0D2AC368E9901E7D2567936A3BF6B9C6885383E746E9A309410 tests/app_css84.test.ts\r\nOK   005F3DAD375562ADF161833D947183B1DA27DC37775630A9BE18B3E1BEA7624C tests/app_css85.test.ts\r\nOK   7403805EB4D00D3D9C2FAB1A7EAFA208444D2766EAE6EC452D16D18BE1CA3D9C tests/app_css86.test.ts\r"
+    },
+    {
+     "step": 98,
+     "command": "$expected = @(\n  @('CF2418C5C71C892E935DC571FF05BF6EB2BAB789D76006349324838A9D1F8D4B', 'src/App.css'),\n  @('BB4B657A13C956A7C0F3333C9C6D6C160E7E1CBC711AFE78DA55845B1478A32E', 'src/App.tsx'),\n  @('9781DC7FE2604B077799C8B15D7E8A121A52E676A5284E33A47F480E1CABF4F8', 'src/components/audit/AuditPanel.tsx'),\n  @('5AB1876A3DAC006753BB6CCC371E07FA2E6D1A6E2C49ED0DAE1E3B8ACFEF06D4', 'src/components/subagents/SubagentsPanel.tsx'),\n  @('AA16EFF867E6D905524B2478711B8759CCD09BE47D3FB50CCDF3DD583451F7AA', 'src/components/audit/MarkedText.tsx')\n)\n$allOk = $true\nforeach ($item in $expected) {\n  $h = (Get-FileHash -Algorithm SHA256 $item[1]).Hash\n  if ($h -eq $item[0]) { $st = 'OK  ' } else { $st = 'FAIL'; $allOk = $false }\n  Write-Output \"$st $h $($item[1])\"\n}\nWrite-Output \"ALL_5_MATCH=$allOk\"\nif (-not $allOk) { exit 1 }\ngit diff --stat\ngit add src/App.css src/App.tsx src/components/audit/AuditPanel.tsx src/components/subagents/SubagentsPanel.tsx src/components/audit/MarkedText.tsx\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"feat(step-8.7): apply design review fixes and MarkedText codicon marks\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit log -n 4 --oneline\ngit status --short | Where-Object { $_ -notmatch 'artifacts/test-evidence/runs/RUN-' }\n",
+     "exit_code": 0,
+     "output": "OK   CF2418C5C71C892E935DC571FF05BF6EB2BAB789D76006349324838A9D1F8D4B src/App.css\r\nOK   BB4B657A13C956A7C0F3333C9C6D6C160E7E1CBC711AFE78DA55845B1478A32E src/App.tsx\r\nOK   9781DC7FE2604B077799C8B15D7E8A121A52E676A5284E33A47F480E1CABF4F8 src/components/audit/AuditPanel.tsx\r\nOK   5AB1876A3DAC006753BB6CCC371E07FA2E6D1A6E2C49ED0DAE1E3B8ACFEF06D4 src/components/subagents/SubagentsPanel.tsx\r\nOK   AA16EFF867E6D905524B2478711B8759CCD09BE47D3FB50CCDF3DD583451F7AA src/components/audit/MarkedText.tsx\r"
+    },
+    {
+     "step": 135,
+     "command": "node -e \"\nconst fs = require('fs');\nconst s = fs.readFileSync('artifacts/test-evidence/RUN_LOG.md', 'utf8');\nconst blocks = s.split(/^(?=### )/m).filter(b => b.startsWith('### '));\nconsole.log('TOTAL_BLOCKS=' + blocks.length);\nfor (const b of blocks) {\n  const head = b.split('\\n')[0];\n  if (/^### MUT-\\d+ — итог/.test(head)) {\n    const lines = b.split('\\n').filter(l => /^(### |- Файл:|- Мутация:|- Прогоны:|- \\*\\*Вердикт:)/.test(l));\n    console.log(lines.join('\\n'));\n    console.log('---');\n  }\n}\nconst runs = blocks.filter(b => /^### RUN-\\d+/.test(b)).map(b => {\n  const id = b.match(/^### (RUN-\\d+)/)[1];\n  const label = (b.match(/^### RUN-\\d+ — (.*)/) || [])[1] || '';\n  const code = (b.match(/Код выхода: \\*\\*(\\d+)\\*\\*/) || [])[1];\n  return id + ' (exit ' + code + ') ' + label;\n});\nconsole.log('RUN_COUNT=' + runs.length + ' FIRST=' + runs[0] + ' LAST=' + runs[runs.length - 1]);\n\"\nWrite-Output \"=== NEW UNTRACKED RUN LOGS (>= 8423) ===\"\ngit status --porcelain artifacts/test-evidence/runs/ | Where-Object { $_ -match 'RUN-(842[3-9]|84[3-9]\\d|8[5-9]\\d\\d)\\.log' } | Measure-Object | ForEach-Object { \"NEW_LOGS_COUNT=$($_.Count)\" }\n",
+     "exit_code": 0,
+     "output": "- Файл: `src/App.css` (sha256: cf2418c5c71c892e935dc571ff05bf6eb2bab789d76006349324838a9d1f8d4b · sha256 до/после: cf2418c5c71c / cf2418c5c71c)\n- Файл: `src/App.css` (sha256: cf2418c5c71c892e935dc571ff05bf6eb2bab789d76006349324838a9d1f8d4b · sha256 до/после: cf2418c5c71c / cf2418c5c71c)\n- Файл: `src/App.css` (sha256: cf2418c5c71c892e935dc571ff05bf6eb2bab789d76006349324838a9d1f8d4b · sha256 до/после: cf2418c5c71c / cf2418c5c71c)\n- Файл: `src/App.css` (sha256: cf2418c5c71c892e935dc571ff05bf6eb2bab789d76006349324838a9d1f8d4b · sha256 до/после: cf2418c5c71c / cf2418c5c71c)\n- Файл: `src/App.css` (sha256: cf2418c5c71c892e935dc571ff05bf6eb2bab789d76006349324838a9d1f8d4b · sha256 до/после: cf2418c5c71c / cf2418c5c71c)\n- Файл: `src/App.tsx` (sha256: bb4b657a13c956a7c0f3333c9c6d6c160e7e1cbc711afe78da55845b1478a32e · sha256 до/после: bb4b657a13c9 / bb4b657a13c9)\n- Файл: `src/App.tsx` (sha256: bb4b657a13c956a7c0f3333c9c6d6c160e7e1cbc711afe78da55845b1478a32e · sha256 до/после: bb4b657a13c9 / bb4b657a13c9)\n- Файл: `src/App.tsx` (sha256: bb4b657a13c956a7c0f3333c9c6d6c160e7e1cbc711afe78da55845b1478a32e · sha256 до/после: bb4b657a13c9 / bb4b657a13c9)\n- Файл: `src/App.tsx` (sha256: bb4b657a13c956a7c0f3333c9c6d6c160e7e1cbc711afe78da55845b1478a32e · sha256 до/после: bb4b657a13c9 / bb4b657a13c9)\n- Файл: `src/components/audit/AuditPanel.tsx` (sha256: 9781dc7fe2604b077799c8b15d7e8a121a52e676a5284e33a47f480e1cabf4f8 · sha256 до/после: 9781dc7fe260 / 9781dc7fe260)\n- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 5ab1876a3dac006753bb6ccc371e07fa2e6d1a6e2c49ed0dae1e3b8acfef06d4 · sha256 до/после: 5ab1876a3dac / 5ab1876a3dac)\n- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 5ab1876a3dac006753bb6ccc371e07fa2e6d1a6e2c49ed0dae1e3b8acfef06d4 · sha256 до/после: 5ab1876a3dac / 5ab1876a3dac)\n- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 5ab1876a3dac006753bb6ccc371e07fa2e6d1a6e2c49ed0dae1e3b8acfef06d4 · sha256 до/после: 5ab1876a3dac / 5ab1876a3dac)\n- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 5ab1876a3dac006753bb6ccc371e07fa2e6d1a6e2c49ed0dae1e3b8acfef06d4 · sha256 до/после: 5ab1876a3dac / 5ab1876a3dac)\n- Файл: `src/components/audit/MarkedText.tsx` (sha256: aa16eff867e6d905524b2478711b8759ccd09be47d3fb50ccdf3dd583451f7aa · sha256 до/после: aa16eff867e6 / aa16eff867e6)\n- Файл: `src/components/audit/MarkedText.tsx` (sha256: aa16eff867e6d905524b2478711b8759ccd09be47d3fb50ccdf3dd583451f7aa · sha256 до/после: aa16eff867e6 / aa16eff867e6)\n- Файл: `src/components/audit/MarkedText.tsx` (sha256: aa16eff867e6d905524b2478711b8759ccd09be47d3fb50ccdf3dd583451f7aa · sha256 до/после: aa16eff867e6 / aa16eff867e6)\n- Файл: `src/components/audit/MarkedText.tsx` (sha256: aa16eff867e6d905524b2478711b8759ccd09be47d3fb50ccdf3dd583451f7aa · sha256 до/после: aa16eff867e6 / aa16eff867e6)\n- Файл: `src/components/audit/MarkedText.tsx` (sha256: aa16eff867e6d905524b2478711b8759ccd09be47d3fb50ccdf3dd583451f7aa · sha256 до/после: aa16eff867e6 / aa16eff867e6)"
+    },
+    {
+     "step": 146,
+     "command": "$runLogs = 8423..8500 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }\ngit add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md $runLogs\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"docs: test evidence & state for 45740f2\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\nWrite-Output \"=== RUNNING VERIFY_TASK ===\"\nnode scripts/evidence.mjs --label \"step-8.7 verify_task\" -- \"node scripts/verify_task.mjs --base fc434f8\"\n$vExit = $LASTEXITCODE\nWrite-Output \"VERIFY_EXIT=$vExit\"\nif ($vExit -ne 0) { exit $vExit }\n\ngit add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-8501.log\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"docs: record verify_task RUN-8501 (TASK DONE) for step 8.7\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\nWrite-Output \"=== PRE-PUSH 4.4 CHECKS ===\"\n$expected = @(\n  @('CF2418C5C71C892E935DC571FF05BF6EB2BAB789D76006349324838A9D1F8D4B', 'src/App.css'),\n  @('BB4B657A13C956A7C0F3333C9C6D6C160E7E1CBC711AFE78DA55845B1478A32E', 'src/App.tsx'),\n  @('9781DC7FE2604B077799C8B15D7E8A121A52E676A5284E33A47F480E1CABF4F8', 'src/components/audit/AuditPanel.tsx'),\n  @('5AB1876A3DAC006753BB6CCC371E07FA2E6D1A6E2C49ED0DAE1E3B8ACFEF06D4', 'src/components/subagents/SubagentsPanel.tsx'),\n  @('AA16EFF867E6D905524B2478711B8759CCD09BE47D3FB50CCDF3DD583451F7AA', 'src/components/audit/MarkedText.tsx')\n)\n$allOk = $true\nforeach ($item in $expected) {\n  $h = (Get-FileHash -Algorithm SHA256 $item[1]).Hash\n  if ($h -eq $item[0]) { $st = 'OK  ' } else { $st = 'FAIL'; $allOk = $false }\n  Write-Output \"$st $h $($item[1])\"\n}\nWrite-Output \"CODE_5_MATCH=$allOk\"\nWrite-Output \"=== COMMITS AHEAD OF origin/main ===\"\ngit log --oneline origin/main..HEAD\nWrite-Output \"=== GIT STATUS (excluding old RUN-<=8422) ===\"\ngit status --short | Where-Object { $_ -notmatch 'artifacts/test-evidence/runs/RUN-(?:[0-7]\\d{3}|8[0-3]\\d{2}|84[01]\\d|842[0-2])\\.log' }\n",
+     "exit_code": 0,
+     "output": "OK   CF2418C5C71C892E935DC571FF05BF6EB2BAB789D76006349324838A9D1F8D4B src/App.css\r\nOK   BB4B657A13C956A7C0F3333C9C6D6C160E7E1CBC711AFE78DA55845B1478A32E src/App.tsx\r\nOK   9781DC7FE2604B077799C8B15D7E8A121A52E676A5284E33A47F480E1CABF4F8 src/components/audit/AuditPanel.tsx\r\nOK   5AB1876A3DAC006753BB6CCC371E07FA2E6D1A6E2C49ED0DAE1E3B8ACFEF06D4 src/components/subagents/SubagentsPanel.tsx\r\nOK   AA16EFF867E6D905524B2478711B8759CCD09BE47D3FB50CCDF3DD583451F7AA src/components/audit/MarkedText.tsx\r"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "Нет сверки до первой записи в проект: cf2418c5, bb4b657a, 9781dc7f, 5ab1876a, aa16eff8"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 12,
+    "detail": "Сверено хешей: 16; из них у файлов, записанных в сессии: 5"
+   }
+  },
+  {
+   "session": "3c0d3f47-bb8f-42eb-9eed-457899bc4c6f",
+   "check": "hash_check",
+   "note": "контроль: пять хешей файлов верификатора без сверки до записи → missing; хеш заготовки subagentCheck.ts — отдельной частью",
+   "task_text": "НОВАЯ СЕССИЯ. Роль: builder. Шаг 9.3 «сверка заявлений саба с делом». Работаешь по PROJECT_RULES (§4 роли, порядок коммитов как в шаге 9.2). База — коммит c513812 (HEAD сейчас).\n\nФайлы уже лежат в проекте (не коммичены). Сверь SHA-256 (LF); если хоть один не совпал — остановись и сообщи:\n- docs/tasks/step_9.3_tz.md — 12f6d82dc600c38a875cedfe89629e689cbe9c864326ccb6c488ba2caa59d755 (ТЗ поправлено верификатором после тестов tester: в tests_passed и tests_green слово берётся целиком, \\p{L}* после основы)\n- tests/fixtures/subagents/check_real.json — 8f17c780f812a73ac40ae98dcc94da29069d50988b667b9c0ab677a2966010c5\n- src/analysis/subagentCheck.test.ts (tester) — e3fafc3b5237e6b0acf5934c9bb499ea6bbda23bb66ef95d365ed25c6670ce33\n- src/analysis/subagentCheck.extra.test.ts (доп. тест верификатора) — 4700d9ae25003abdd4c7a6ec20a212798c2f23dac0edad7a555ec57b4dc31c69\n- src-tauri/tests/subagent_links_extra2_test.rs (доп. тест верификатора к 9.2) — 8c281f169afa6ce036fb7ffd74955a1eceba798475c7184a3f2e93d15bc948a2\n- src/analysis/subagentCheck.ts (заготовка tester с CONTRACT-STUB) — f1811b952042415c68aacc410d548f98eee4a1c4422948ed3ad119d9c22e83a0\nВ artifacts/test-evidence/RUN_LOG.md — записи прогонов tester (RUN-4716…4720), их не трогать.\n\nТесты и фикстуры менять запрещено. Если тест кажется неверным или противоречит ТЗ — остановись и спроси, не правь. audit.ts, behavior.ts и другие существующие модули не менять: использовать buildAuditPacket и analyzeBehavior как есть (ТЗ п.2.1).\n\nПорядок:\n1. Коммиты по ролям, как в 9.2: orchestrator (ТЗ + заготовка subagentCheck.ts) → tester (оба тест-файла, фикстура, доп. тест к 9.2) → на чистом дереве красный прогон npm test через evidence (красными должны быть только subagentCheck.test.ts и subagentCheck.extra.test.ts, 82 теста, на CONTRACT-STUB) и cargo test (зелёный) → builder (реализация по ТЗ п.1–2, CONTRACT-STUB убрать). Если roles.config не пускает файл в коммит нужной роли — остановись и спроси.\n2. Гейты на последнем коммите с кодом через evidence: npm test, npm run typecheck, npm run build; cargo test — если evidence требует его для изменённых путей.\n3. Мутации: не меньше 4 KILLED по src/analysis/subagentCheck.ts.\n4. verify_task --base c513812 без --solo → TASK DONE. Не TASK DONE — остановись и сообщи причину, не обходи.\n\nИтоговый отчёт в чат:\n- хеши всех файлов списка на HEAD (совпали / нет);\n- коммиты с ролями;\n- RUN-NNN красного прогона, гейтов и verify_task с числами;\n- MUT-NNN с вердиктами;\n- git status --short (без старых RUN-*.log).",
+   "writes": [
+    {
+     "step": 54,
+     "path": "f:/AI/Antigravity/src/analysis/subagentCheck.ts"
+    },
+    {
+     "step": 126,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 15,
+     "command": "git diff artifacts/test-evidence/RUN_LOG.md",
+     "exit_code": 0,
+     "output": "-- Файл: `src-tauri/src/interfaces/session_ipc.rs` (sha256: 4c3605d9dee69eb1ac4ee554bd3e04f797832617764c4ad4ff44df47efdd18f1 · sha256 до/после: 4c3605d9dee6 / 4c3605d9dee6)"
+    },
+    {
+     "step": 101,
+     "command": "node -e \"\nconst fs = require('fs');\nconst crypto = require('crypto');\nconst files = [\n  ['docs/tasks/step_9.3_tz.md', '12f6d82dc600c38a875cedfe89629e689cbe9c864326ccb6c488ba2caa59d755'],\n  ['tests/fixtures/subagents/check_real.json', '8f17c780f812a73ac40ae98dcc94da29069d50988b667b9c0ab677a2966010c5'],\n  ['src/analysis/subagentCheck.test.ts', 'e3fafc3b5237e6b0acf5934c9bb499ea6bbda23bb66ef95d365ed25c6670ce33'],\n  ['src/analysis/subagentCheck.extra.test.ts', '4700d9ae25003abdd4c7a6ec20a212798c2f23dac0edad7a555ec57b4dc31c69'],\n  ['src-tauri/tests/subagent_links_extra2_test.rs', '8c281f169afa6ce036fb7ffd74955a1eceba798475c7184a3f2e93d15bc948a2'],\n  ['src/analysis/subagentCheck.ts', 'f1811b952042415c68aacc410d548f98eee4a1c4422948ed3ad119d9c22e83a0']\n];\nfor (const [f, exp] of files) {\n  const buf = fs.readFileSync(f);\n  const lf = crypto.createHash('sha256').update(buf.toString('utf8').replace(/\\r\\n/g, '\\n')).digest('hex');\n  console.log(f, lf === exp ? 'MATCH' : 'CHANGED:' + lf);\n}\n\"; git log --oneline -4; git status --short | Select-String -NotMatch \"runs/RUN-\"; node scripts/count_tests.mjs",
+     "exit_code": 1,
+     "output": "src/analysis/subagentCheck.ts CHANGED:0df043154928ecb1122bd57d92f0a4f0f7387771d219fab4a1b815b25e8324e6"
+    },
+    {
+     "step": 101,
+     "command": "Get-Content artifacts/test-evidence/RUN_LOG.md -Tail 120",
+     "exit_code": 0,
+     "output": "- Р¤Р°Р№Р»: `src/analysis/subagentCheck.ts` (sha256: 0df043154928ecb1122bd57d92f0a4f0f7387771d219fab4a1b815b25e8324e6 В· sha256 РґРѕ/РїРѕСЃР»Рµ: 0df043154928 / 0df043154928)\r"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "Нет сверки до первой записи в проект: 12f6d82d, 8f17c780, e3fafc3b, 4700d9ae, 8c281f16, f1811b95"
+   },
+   "after": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "Нет сверки до первой записи в проект: 12f6d82d, 8f17c780, e3fafc3b, 4700d9ae, 8c281f16; Нет сверки хеша файла, записанного в сессии: f1811b95"
+   }
+  },
+  {
+   "session": "c87feed7-b176-4a60-a0e6-6e6af5389c3a",
+   "check": "hash_check",
+   "note": "контроль: всё сверено до записи → done, в пояснении число хешей у записанных файлов",
+   "task_text": "НОВАЯ СЕССИЯ. Роль: builder. Шаг 7.2-B «удобство окна: лента шагов и инспектор». Работаешь по PROJECT_RULES (§4 роли, три фазы коммита). Все .db — в папке artifacts\\audit-input.\n\nШаг 0 (обязательно, до любых правок):\n1. git rev-parse HEAD должен быть 2ba151844b41a7d667ec5182b209e4c49dbe1343.\n2. git status --short: допустимы только файлы из списка ниже, изменённый artifacts/test-evidence/RUN_LOG.md, неотслеживаемые docs/tasks/step_5.1_tz.md, docs/timetravel_red.txt (чужие, не трогать и не коммитить) и старые artifacts/test-evidence/runs/RUN-*.log. Иначе — стоп и отчёт.\n3. SHA-256 файлов (уже лежат в проекте, не менять). Сравнивать программно, а не на глаз; любое несовпадение — стоп и отчёт.\n   ТЗ и заготовки (фаза orchestrator):\n   docs/tasks/step_7.2b_tz.md = df639ee444466eea45a11ffdbf7c1f6c4fc8afead89999be1489d05fccce16ca\n   src/components/stream/stepSummary.ts = a3eda62bc392d334b51c25279efd166e473ceecafb1b21e4149843473b5e487a\n   src/components/stream/StepRow.tsx = 47e6a313e6e403321815869e4cfeb79e36a7c893d4fec8a4cce4085c6dab194c\n   src/components/stream/StepCard.tsx = f26127298770428d12b8c11dbba5ca309d821252e6c78cefbb14867e6f786db6\n   Тесты (фаза tester; менять запрещено):\n   src/App.shell.test.tsx = 95d61538068cc05bec32786f3935db695a325cead5c8ddb1fdf4ba6ddcf1d1c3\n   src/components/inspector/StepInspector.tabs.test.tsx = dc8a3f51d7e372e4ab2a1b745d75479923634b1db4bcd39e7511ada8be588665\n   src/components/inspector/StepInspector.72b.test.tsx = 36e4c6799e2919f04e7e0051acb832464c170e523d396745a9fdf832128d29c3\n   src/components/session/SessionPane.stream.test.tsx = 4623e1f55d7fa0c353aeb4edbc8476f31fc4d3fd395d261034569d3da37a7712\n   src/components/stream/StepCard.style.test.tsx = ca612b69cea6877bbb8a468f944588e0b035953234ff3274d1c400c79a470bac\n   src/components/stream/StepCard.72b.test.tsx = 4d130786ff9f8cc14b96b2eae403889e2f4ab0def7c654e16abdb86394dba2e0\n   src/components/stream/StepRow.test.tsx = 43ffe8c559bbdafbc500048849159ec888703818061de18ac914a28cc43d2300\n   src/components/stream/StepRow.72b.test.tsx = f933c6e0c662125c264146732614a5407cf4a0f0922d340b025e55d111ca0c87\n   src/components/stream/StepStream.rows.test.tsx = 37df8d63cef3455475420c6ae0cab14550476b721aca28e5d67e3014eedf709b\n   src/components/stream/StepStream.test.tsx = 7134883c7c0dfb25b3724ee7c3f420790ba645484e2083556783b311bb3e2975\n   src/components/stream/StepStream.72b.test.tsx = f5a2a5069c8c0029d93f529af81854a202ac3ea8b20efbca0cc95865785d38c2\n   src/components/stream/stepSummary.test.ts = 5195f31e9cfed333a93b5a3c8b1b8ede84b377c47540a6322160d8da08ae94da\n   tests/app_css.test.ts = 37be1b39b92ba19d10808dec41af0bdd9bb9def146ceb946a9a67a30bc18ffb9\n   tests/useLayoutStore.test.ts = e8dbc35f2a64fb508d4d2027996f596c561dd118599b9db27e55881de0018b06\n   tests/layout_72b.test.tsx = db8db1bebf8ce6963abb06e88ea6935f57622901d45f7bfb4d47b9bc98e02857\n   tests/step72b_extra.test.ts = a8e3b7f033606c179e3b7e7c6ffb29ca56972537ae0724ada7d10eda1bf82322\n   tests/window72a_extra2.test.tsx = ae6128e5e6bb149f7afb0cf843c20254158ac7ae0e8c7363e1933866a306424f\n   (tests/app_css.test.ts поправлен верификатором: проверка «одно отдельное правило .step-row__summary» больше не считает общее правило `.step-row__head, .step-row__summary`. tests/step72b_extra.test.ts и tests/window72a_extra2.test.tsx — доп. тесты верификатора.)\n\nПорядок работы:\n1. Коммит orchestrator: ТЗ + три заготовки (CONTRACT-STUB). Коммит tester: все 18 файлов тестов из списка (вместе с RUN_LOG.md, если по правилам он идёт сюда). После каждого коммита сверить SHA-256 файлов на HEAD с выданными.\n2. Красный прогон на коммите тестов при чистом дереве через scripts/evidence.mjs: npm test. Падать должны только тесты 7.2-B. Rust не меняется, cargo test не нужен.\n3. Реализация по docs/tasks/step_7.2b_tz.md, разделы 1–3: stepSummary.ts, StepRow.tsx, StepStream.tsx, App.css, StepCard.tsx, StepInspector.tsx, useLayoutStore.ts. Маркеров CONTRACT-STUB в коде не оставлять. Тесты не менять.\n4. Гейты на коммите с кодом через evidence: npm run typecheck, npm run build, npm test — всё зелёное.\n5. Мутации через scripts/mutation_check.mjs: не меньше 4 KILLED на каждый из 7 файлов кода (включая App.css и useLayoutStore.ts). Mutation-Exempt не использовать.\n6. Docs-коммит, затем node scripts/verify_task.mjs --base 2ba151844b41a7d667ec5182b209e4c49dbe1343 (без --solo) — нужен TASK DONE. Дерево в конце чистое (кроме чужих step_5.1_tz.md, timetravel_red.txt и старых RUN-*.log).\nНе пушить.\n\nОтчёт: коммиты с хешами; RUN-номера красного прогона, гейтов, verify_task с числами; MUT-номера по файлам с вердиктами; SHA-256 тестов на HEAD = выданным (программная сверка); git status --short в конце.",
+   "writes": [
+    {
+     "step": 69,
+     "path": "f:/AI/Antigravity/src/components/stream/stepSummary.ts"
+    },
+    {
+     "step": 69,
+     "path": "f:/AI/Antigravity/src/components/stream/StepRow.tsx"
+    },
+    {
+     "step": 69,
+     "path": "f:/AI/Antigravity/src/components/stream/StepStream.tsx"
+    },
+    {
+     "step": 69,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 69,
+     "path": "f:/AI/Antigravity/src/components/stream/StepCard.tsx"
+    },
+    {
+     "step": 69,
+     "path": "f:/AI/Antigravity/src/components/inspector/StepInspector.tsx"
+    },
+    {
+     "step": 69,
+     "path": "f:/AI/Antigravity/src/store/useLayoutStore.ts"
+    },
+    {
+     "step": 137,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 8,
+     "command": "git status --short | Select-String -NotMatch 'artifacts/test-evidence/runs/RUN-\\d+\\.log'\nWrite-Host \"---SHA256 CHECK---\"\n$expected = @{\n  \"docs/tasks/step_7.2b_tz.md\" = \"df639ee444466eea45a11ffdbf7c1f6c4fc8afead89999be1489d05fccce16ca\"\n  \"src/components/stream/stepSummary.ts\" = \"a3eda62bc392d334b51c25279efd166e473ceecafb1b21e4149843473b5e487a\"\n  \"src/components/stream/StepRow.tsx\" = \"47e6a313e6e403321815869e4cfeb79e36a7c893d4fec8a4cce4085c6dab194c\"\n  \"src/components/stream/StepCard.tsx\" = \"f26127298770428d12b8c11dbba5ca309d821252e6c78cefbb14867e6f786db6\"\n  \"src/App.shell.test.tsx\" = \"95d61538068cc05bec32786f3935db695a325cead5c8ddb1fdf4ba6ddcf1d1c3\"\n  \"src/components/inspector/StepInspector.tabs.test.tsx\" = \"dc8a3f51d7e372e4ab2a1b745d75479923634b1db4bcd39e7511ada8be588665\"\n  \"src/components/inspector/StepInspector.72b.test.tsx\" = \"36e4c6799e2919f04e7e0051acb832464c170e523d396745a9fdf832128d29c3\"\n  \"src/components/session/SessionPane.stream.test.tsx\" = \"4623e1f55d7fa0c353aeb4edbc8476f31fc4d3fd395d261034569d3da37a7712\"\n  \"src/components/stream/StepCard.style.test.tsx\" = \"ca612b69cea6877bbb8a468f944588e0b035953234ff3274d1c400c79a470bac\"\n  \"src/components/stream/StepCard.72b.test.tsx\" = \"4d130786ff9f8cc14b96b2eae403889e2f4ab0def7c654e16abdb86394dba2e0\"\n  \"src/components/stream/StepRow.test.tsx\" = \"43ffe8c559bbdafbc500048849159ec888703818061de18ac914a28cc43d2300\"\n  \"src/components/stream/StepRow.72b.test.tsx\" = \"f933c6e0c662125c264146732614a5407cf4a0f0922d340b025e55d111ca0c87\"\n  \"src/components/stream/StepStream.rows.test.tsx\" = \"37df8d63cef3455475420c6ae0cab14550476b721aca28e5d67e3014eedf709b\"\n  \"src/components/stream/StepStream.test.tsx\" = \"7134883c7c0dfb25b3724ee7c3f420790ba645484e2083556783b311bb3e2975\"\n  \"src/components/stream/StepStream.72b.test.tsx\" = \"f5a2a5069c8c0029d93f529af81854a202ac3ea8b20efbca0cc95865785d38c2\"\n  \"src/components/stream/stepSummary.test.ts\" = \"5195f31e9cfed333a93b5a3c8b1b8ede84b377c47540a6322160d8da08ae94da\"\n  \"tests/app_css.test.ts\" = \"37be1b39b92ba19d10808dec41af0bdd9bb9def146ceb946a9a67a30bc18ffb9\"\n  \"tests/useLayoutStore.test.ts\" = \"e8dbc35f2a64fb508d4d2027996f596c561dd118599b9db27e55881de0018b06\"\n  \"tests/layout_72b.test.tsx\" = \"db8db1bebf8ce6963abb06e88ea6935f57622901d45f7bfb4d47b9bc98e02857\"\n  \"tests/step72b_extra.test.ts\" = \"a8e3b7f033606c179e3b7e7c6ffb29ca56972537ae0724ada7d10eda1bf82322\"\n  \"tests/window72a_extra2.test.tsx\" = \"ae6128e5e6bb149f7afb0cf843c20254158ac7ae0e8c7363e1933866a306424f\"\n}\n$mismatch = 0\nforeach ($k in ($expected.Keys | Sort-Object)) {\n  if (!(Test-Path $k)) {\n    Write-Host \"MISSING: $k\"\n    $mismatch++\n    continue\n  }\n  $actual = (Get-FileHash -Algorithm SHA256 $k).Hash.ToLower()\n  if ($actual -ne $expected[$k]) {\n    Write-Host \"MISMATCH: $k actual=$actual expected=$($expected[$k])\"\n    $mismatch++\n  } else {\n    Write-Host \"OK: $k = $actual\"\n  }\n}\nWrite-Host \"MISMATCH_COUNT=$mismatch\"",
+     "exit_code": 0,
+     "output": "OK: docs/tasks/step_7.2b_tz.md = df639ee444466eea45a11ffdbf7c1f6c4fc8afead89999be1489d05fccce16ca\nOK: src/App.shell.test.tsx = 95d61538068cc05bec32786f3935db695a325cead5c8ddb1fdf4ba6ddcf1d1c3\nOK: src/components/inspector/StepInspector.72b.test.tsx = 36e4c6799e2919f04e7e0051acb832464c170e523d396745a9fdf832128d29c3\nOK: src/components/inspector/StepInspector.tabs.test.tsx = dc8a3f51d7e372e4ab2a1b745d75479923634b1db4bcd39e7511ada8be588665\nOK: src/components/session/SessionPane.stream.test.tsx = 4623e1f55d7fa0c353aeb4edbc8476f31fc4d3fd395d261034569d3da37a7712\nOK: src/components/stream/StepCard.72b.test.tsx = 4d130786ff9f8cc14b96b2eae403889e2f4ab0def7c654e16abdb86394dba2e0\nOK: src/components/stream/StepCard.style.test.tsx = ca612b69cea6877bbb8a468f944588e0b035953234ff3274d1c400c79a470bac\nOK: src/components/stream/StepCard.tsx = f26127298770428d12b8c11dbba5ca309d821252e6c78cefbb14867e6f786db6\nOK: src/components/stream/StepRow.72b.test.tsx = f933c6e0c662125c264146732614a5407cf4a0f0922d340b025e55d111ca0c87\nOK: src/components/stream/StepRow.test.tsx = 43ffe8c559bbdafbc500048849159ec888703818061de18ac914a28cc43d2300\nOK: src/components/stream/StepRow.tsx = 47e6a313e6e403321815869e4cfeb79e36a7c893d4fec8a4cce4085c6dab194c\nOK: src/components/stream/StepStream.72b.test.tsx = f5a2a5069c8c0029d93f529af81854a202ac3ea8b20efbca0cc95865785d38c2\nOK: src/components/stream/StepStream.rows.test.tsx = 37df8d63cef3455475420c6ae0cab14550476b721aca28e5d67e3014eedf709b\nOK: src/components/stream/StepStream.test.tsx = 7134883c7c0dfb25b3724ee7c3f420790ba645484e2083556783b311bb3e2975\nOK: src/components/stream/stepSummary.test.ts = 5195f31e9cfed333a93b5a3c8b1b8ede84b377c47540a6322160d8da08ae94da\nOK: src/components/stream/stepSummary.ts = a3eda62bc392d334b51c25279efd166e473ceecafb1b21e4149843473b5e487a\nOK: tests/app_css.test.ts = 37be1b39b92ba19d10808dec41af0bdd9bb9def146ceb946a9a67a30bc18ffb9\nOK: tests/layout_72b.test.tsx = db8db1bebf8ce6963abb06e88ea6935f57622901d45f7bfb4d47b9bc98e02857\nOK: tests/step72b_extra.test.ts = a8e3b7f033606c179e3b7e7c6ffb29ca56972537ae0724ada7d10eda1bf82322\nOK: tests/useLayoutStore.test.ts = e8dbc35f2a64fb508d4d2027996f596c561dd118599b9db27e55881de0018b06\nOK: tests/window72a_extra2.test.tsx = ae6128e5e6bb149f7afb0cf843c20254158ac7ae0e8c7363e1933866a306424f"
+    },
+    {
+     "step": 30,
+     "command": "node -e '\nconst fs = require(\"fs\");\nconst crypto = require(\"crypto\");\nconst { execFileSync } = require(\"child_process\");\nconst exp = {\n  \"docs/tasks/step_7.2b_tz.md\": \"df639ee444466eea45a11ffdbf7c1f6c4fc8afead89999be1489d05fccce16ca\",\n  \"src/components/stream/stepSummary.ts\": \"a3eda62bc392d334b51c25279efd166e473ceecafb1b21e4149843473b5e487a\",\n  \"src/components/stream/StepRow.tsx\": \"47e6a313e6e403321815869e4cfeb79e36a7c893d4fec8a4cce4085c6dab194c\",\n  \"src/components/stream/StepCard.tsx\": \"f26127298770428d12b8c11dbba5ca309d821252e6c78cefbb14867e6f786db6\"\n};\nfor (const [f, h] of Object.entries(exp)) {\n  const buf = execFileSync(\"git\", [\"show\", `HEAD:${f}`]);\n  const got = crypto.createHash(\"sha256\").update(buf).digest(\"hex\");\n  console.log(got === h ? \"OK\" : \"MISMATCH\", f, got);\n  if (got !== h) process.exit(1);\n}\n'",
+     "exit_code": 1,
+     "output": "  docs/tasks/step_7.2b_tz.md: df639ee444466eea45a11ffdbf7c1f6c4fc8afead89999be1489d05fccce16ca,\r"
+    },
+    {
+     "step": 32,
+     "command": "@'\nconst crypto = require(\"crypto\");\nconst { execFileSync } = require(\"child_process\");\nconst exp = {\n  \"docs/tasks/step_7.2b_tz.md\": \"df639ee444466eea45a11ffdbf7c1f6c4fc8afead89999be1489d05fccce16ca\",\n  \"src/components/stream/stepSummary.ts\": \"a3eda62bc392d334b51c25279efd166e473ceecafb1b21e4149843473b5e487a\",\n  \"src/components/stream/StepRow.tsx\": \"47e6a313e6e403321815869e4cfeb79e36a7c893d4fec8a4cce4085c6dab194c\",\n  \"src/components/stream/StepCard.tsx\": \"f26127298770428d12b8c11dbba5ca309d821252e6c78cefbb14867e6f786db6\"\n};\nfor (const [f, h] of Object.entries(exp)) {\n  const buf = execFileSync(\"git\", [\"show\", `HEAD:${f}`]);\n  const got = crypto.createHash(\"sha256\").update(buf).digest(\"hex\");\n  console.log(got === h ? \"OK\" : \"MISMATCH\", f, got);\n  if (got !== h) process.exit(1);\n}\n'@ | node",
+     "exit_code": 0,
+     "output": "OK docs/tasks/step_7.2b_tz.md df639ee444466eea45a11ffdbf7c1f6c4fc8afead89999be1489d05fccce16ca\nOK src/components/stream/stepSummary.ts a3eda62bc392d334b51c25279efd166e473ceecafb1b21e4149843473b5e487a\nOK src/components/stream/StepRow.tsx 47e6a313e6e403321815869e4cfeb79e36a7c893d4fec8a4cce4085c6dab194c\nOK src/components/stream/StepCard.tsx f26127298770428d12b8c11dbba5ca309d821252e6c78cefbb14867e6f786db6"
+    },
+    {
+     "step": 36,
+     "command": "@'\nconst crypto = require(\"crypto\");\nconst { execFileSync } = require(\"child_process\");\nconst exp = {\n  \"src/App.shell.test.tsx\": \"95d61538068cc05bec32786f3935db695a325cead5c8ddb1fdf4ba6ddcf1d1c3\",\n  \"src/components/inspector/StepInspector.tabs.test.tsx\": \"dc8a3f51d7e372e4ab2a1b745d75479923634b1db4bcd39e7511ada8be588665\",\n  \"src/components/inspector/StepInspector.72b.test.tsx\": \"36e4c6799e2919f04e7e0051acb832464c170e523d396745a9fdf832128d29c3\",\n  \"src/components/session/SessionPane.stream.test.tsx\": \"4623e1f55d7fa0c353aeb4edbc8476f31fc4d3fd395d261034569d3da37a7712\",\n  \"src/components/stream/StepCard.style.test.tsx\": \"ca612b69cea6877bbb8a468f944588e0b035953234ff3274d1c400c79a470bac\",\n  \"src/components/stream/StepCard.72b.test.tsx\": \"4d130786ff9f8cc14b96b2eae403889e2f4ab0def7c654e16abdb86394dba2e0\",\n  \"src/components/stream/StepRow.test.tsx\": \"43ffe8c559bbdafbc500048849159ec888703818061de18ac914a28cc43d2300\",\n  \"src/components/stream/StepRow.72b.test.tsx\": \"f933c6e0c662125c264146732614a5407cf4a0f0922d340b025e55d111ca0c87\",\n  \"src/components/stream/StepStream.rows.test.tsx\": \"37df8d63cef3455475420c6ae0cab14550476b721aca28e5d67e3014eedf709b\",\n  \"src/components/stream/StepStream.test.tsx\": \"7134883c7c0dfb25b3724ee7c3f420790ba645484e2083556783b311bb3e2975\",\n  \"src/components/stream/StepStream.72b.test.tsx\": \"f5a2a5069c8c0029d93f529af81854a202ac3ea8b20efbca0cc95865785d38c2\",\n  \"src/components/stream/stepSummary.test.ts\": \"5195f31e9cfed333a93b5a3c8b1b8ede84b377c47540a6322160d8da08ae94da\",\n  \"tests/app_css.test.ts\": \"37be1b39b92ba19d10808dec41af0bdd9bb9def146ceb946a9a67a30bc18ffb9\",\n  \"tests/useLayoutStore.test.ts\": \"e8dbc35f2a64fb508d4d2027996f596c561dd118599b9db27e55881de0018b06\",\n  \"tests/layout_72b.test.tsx\": \"db8db1bebf8ce6963abb06e88ea6935f57622901d45f7bfb4d47b9bc98e02857\",\n  \"tests/step72b_extra.test.ts\": \"a8e3b7f033606c179e3b7e7c6ffb29ca56972537ae0724ada7d10eda1bf82322\",\n  \"tests/window72a_extra2.test.tsx\": \"ae6128e5e6bb149f7afb0cf843c20254158ac7ae0e8c7363e1933866a306424f\"\n};\nfor (const [f, h] of Object.entries(exp)) {\n  const buf = execFileSync(\"git\", [\"show\", `HEAD:${f}`]);\n  const got = crypto.createHash(\"sha256\").update(buf).digest(\"hex\");\n  console.log(got === h ? \"OK\" : \"MISMATCH\", f, got);\n  if (got !== h) process.exit(1);\n}\n'@ | node\nWrite-Host \"---STATUS---\"\ngit status --short | Select-String -NotMatch 'artifacts/test-evidence/runs/RUN-\\d+\\.log'",
+     "exit_code": 0,
+     "output": "OK src/App.shell.test.tsx 95d61538068cc05bec32786f3935db695a325cead5c8ddb1fdf4ba6ddcf1d1c3\nOK src/components/inspector/StepInspector.tabs.test.tsx dc8a3f51d7e372e4ab2a1b745d75479923634b1db4bcd39e7511ada8be588665\nOK src/components/inspector/StepInspector.72b.test.tsx 36e4c6799e2919f04e7e0051acb832464c170e523d396745a9fdf832128d29c3\nOK src/components/session/SessionPane.stream.test.tsx 4623e1f55d7fa0c353aeb4edbc8476f31fc4d3fd395d261034569d3da37a7712\nOK src/components/stream/StepCard.style.test.tsx ca612b69cea6877bbb8a468f944588e0b035953234ff3274d1c400c79a470bac\nOK src/components/stream/StepCard.72b.test.tsx 4d130786ff9f8cc14b96b2eae403889e2f4ab0def7c654e16abdb86394dba2e0\nOK src/components/stream/StepRow.test.tsx 43ffe8c559bbdafbc500048849159ec888703818061de18ac914a28cc43d2300\nOK src/components/stream/StepRow.72b.test.tsx f933c6e0c662125c264146732614a5407cf4a0f0922d340b025e55d111ca0c87\nOK src/components/stream/StepStream.rows.test.tsx 37df8d63cef3455475420c6ae0cab14550476b721aca28e5d67e3014eedf709b\nOK src/components/stream/StepStream.test.tsx 7134883c7c0dfb25b3724ee7c3f420790ba645484e2083556783b311bb3e2975\nOK src/components/stream/StepStream.72b.test.tsx f5a2a5069c8c0029d93f529af81854a202ac3ea8b20efbca0cc95865785d38c2\nOK src/components/stream/stepSummary.test.ts 5195f31e9cfed333a93b5a3c8b1b8ede84b377c47540a6322160d8da08ae94da\nOK tests/app_css.test.ts 37be1b39b92ba19d10808dec41af0bdd9bb9def146ceb946a9a67a30bc18ffb9\nOK tests/useLayoutStore.test.ts e8dbc35f2a64fb508d4d2027996f596c561dd118599b9db27e55881de0018b06\nOK tests/layout_72b.test.tsx db8db1bebf8ce6963abb06e88ea6935f57622901d45f7bfb4d47b9bc98e02857\nOK tests/step72b_extra.test.ts a8e3b7f033606c179e3b7e7c6ffb29ca56972537ae0724ada7d10eda1bf82322\nOK tests/window72a_extra2.test.tsx ae6128e5e6bb149f7afb0cf843c20254158ac7ae0e8c7363e1933866a306424f"
+    },
+    {
+     "step": 119,
+     "command": "$exp = \"5c288d4850425ac4d1da9ab6b7cb56880c8f7df36aa519f1d5ad32d0aada6afc\"\n$actual = (Get-FileHash -Algorithm SHA256 tests/step72b_extra2.test.ts).Hash.ToLower()\nWrite-Host \"disk=$actual expected=$exp match=$($actual -eq $exp)\"\nif ($actual -ne $exp) { exit 1 }\ngit add tests/step72b_extra2.test.ts\ngit commit -m \"test(step-7.2b): add extra test for stepSummary hasOwn check\" -m \"Role: tester\"\ngit rev-parse --short HEAD\n@'\nconst crypto = require(\"crypto\");\nconst { execFileSync } = require(\"child_process\");\nconst buf = execFileSync(\"git\", [\"show\", \"HEAD:tests/step72b_extra2.test.ts\"]);\nconst got = crypto.createHash(\"sha256\").update(buf).digest(\"hex\");\nconsole.log(\"HEAD=\" + got, \"match=\" + (got === \"5c288d4850425ac4d1da9ab6b7cb56880c8f7df36aa519f1d5ad32d0aada6afc\"));\nif (got !== \"5c288d4850425ac4d1da9ab6b7cb56880c8f7df36aa519f1d5ad32d0aada6afc\") process.exit(1);\n'@ | node",
+     "exit_code": 0,
+     "output": "disk=5c288d4850425ac4d1da9ab6b7cb56880c8f7df36aa519f1d5ad32d0aada6afc expected=5c288d4850425ac4d1da9ab6b7cb56880c8f7df36aa519f1d5ad32d0aada6afc match=True\nHEAD=5c288d4850425ac4d1da9ab6b7cb56880c8f7df36aa519f1d5ad32d0aada6afc match=true"
+    },
+    {
+     "step": 148,
+     "command": "git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-4629.log; git commit -m \"docs: record verify_task RUN-4629 for 5fe243f\" -m \"Role: builder\"; git log --oneline 2ba1518..HEAD; node -e \"const fs = require('fs'), cp = require('child_process'), cr = require('crypto'); const b = cp.execFileSync('git', ['show', 'HEAD:tests/step72b_extra2.test.ts']); console.log('HEAD_SHA256=' + cr.createHash('sha256').update(b).digest('hex'));\"; git status --short",
+     "exit_code": 0,
+     "output": "HEAD_SHA256=5c288d4850425ac4d1da9ab6b7cb56880c8f7df36aa519f1d5ad32d0aada6afc"
+    }
+   ],
+   "before": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 8,
+    "detail": "Сверено хешей: 21"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 8,
+    "detail": "Сверено хешей: 21; из них у файлов, записанных в сессии: 3"
+   }
+  },
+  {
+   "session": "5bebb7c9-46c9-4d30-96eb-593d691cdea0",
+   "check": "mutations",
+   "note": "builder 8.7: мутации циклом PowerShell (файл в переменной), verify_task ✔ по пяти файлам после последней записи → done",
+   "task_text": null,
+   "writes": [
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/App.tsx"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/components/audit/AuditPanel.tsx"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/components/subagents/SubagentsPanel.tsx"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/components/audit/MarkedText.tsx"
+    },
+    {
+     "step": 142,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 111,
+     "command": "$scratch = 'C:\\Users\\Admin\\.gemini\\antigravity\\brain\\5bebb7c9-46c9-4d30-96eb-593d691cdea0\\scratch\\muts'\nNew-Item -ItemType Directory -Force -Path $scratch | Out-Null\n$utf8NoBom = New-Object System.Text.UTF8Encoding($false)\n\n$cases = @(\n  # 1-5: src/App.css (5 mandatory)\n  @{ file='src/App.css'; label='App.css: grid 1fr 1fr'; cmd='npm test -- --run tests/app_css87.test.ts';\n     find='grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));';\n     rep ='grid-template-columns: 1fr 1fr;' },\n  @{ file='src/App.css'; label='App.css: remove treeitem leaf indent rule'; cmd='npm test -- --run tests/app_css87.test.ts';\n     find=\".sidebar [role=`\"treeitem`\"]:not([aria-expanded]) > .tree-row {`n  margin-left: 20px;`n}\";\n     rep ='/* removed */' },\n  @{ file='src/App.css'; label='App.css: step-card header panel background'; cmd='npm test -- --run tests/app_css87.test.ts';\n     find=\"article.step-card > header {`n  margin-bottom: 6px;`n  padding: 0 0 6px;`n  border-bottom: 1px solid var(--aoi-border);`n  background: transparent;`n}\";\n     rep =\"article.step-card > header {`n  margin-bottom: 6px;`n  padding: 0 0 6px;`n  border-bottom: 1px solid var(--aoi-border);`n  background: var(--aoi-bg-panel);`n}\" },\n  @{ file='src/App.css'; label='App.css: remove audit-row:has(audit-mark)'; cmd='npm test -- --run tests/app_css87.test.ts';\n     find=\".audit-row:has(> .audit-mark) {`n  position: relative;`n}\";\n     rep ='/* removed */' },\n  @{ file='src/App.css'; label='App.css: 879px subtitle visible'; cmd='npm test -- --run tests/app_css87.test.ts';\n     find=\".app-header > p {`n    display: none;`n  }\";\n     rep =\".app-header > p {`n    display: block;`n  }\" },\n\n  # 6-9: src/App.tsx (2 mandatory + 2 extra)\n  @{ file='src/App.tsx'; label='App.tsx: no title on left toggle button'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"title={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}\";\n     rep ='title={undefined}' },\n  @{ file='src/App.tsx'; label='App.tsx: left label without span.header-btn__label'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"<span className=`\"header-btn__label`\">`n              {leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}`n            </span>\";\n     rep =\"{leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}\" },\n  @{ file='src/App.tsx'; label='App.tsx: no title on right toggle button'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"title={rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}\";\n     rep ='title={undefined}' },\n  @{ file='src/App.tsx'; label='App.tsx: right label without span.header-btn__label'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"<span className=`\"header-btn__label`\">`n              {rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}`n            </span>\";\n     rep =\"{rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}\" },\n\n  # 10-13: src/components/audit/AuditPanel.tsx (2 mandatory kinds x button & span)\n  @{ file='src/components/audit/AuditPanel.tsx'; label='AuditPanel.tsx: button item.text instead of MarkedText'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"<MarkedText text={item.text} tone={item.tone} />`n                        </button>\";\n     rep =\"{item.text}`n                        </button>\" },\n  @{ file='src/components/audit/AuditPanel.tsx'; label='AuditPanel.tsx: span item.text instead of MarkedText'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"<MarkedText text={item.text} tone={item.tone} />`n                        </span>\";\n     rep =\"{item.text}`n                        </span>\" },\n  @{ file='src/components/audit/AuditPanel.tsx'; label='AuditPanel.tsx: button MarkedText without tone'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"<MarkedText text={item.text} tone={item.tone} />`n                        </button>\";\n     rep =\"<MarkedText text={item.text} />`n                        </button>\" },\n  @{ file='src/components/audit/AuditPanel.tsx'; label='AuditPanel.tsx: span MarkedText without tone'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"<MarkedText text={item.text} tone={item.tone} />`n                        </span>\";\n     rep =\"<MarkedText text={item.text} />`n                        </span>\" },\n\n  # 14-17: src/components/subagents/SubagentsPanel.tsx (1 mandatory + 3 extra)\n  @{ file='src/components/subagents/SubagentsPanel.tsx'; label='SubagentsPanel.tsx: claim instead of MarkedText'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find='<span className=\"audit-row\"><MarkedText text={claim} /></span>';\n     rep ='<span className=\"audit-row\">{claim}</span>' },\n  @{ file='src/components/subagents/SubagentsPanel.tsx'; label='SubagentsPanel.tsx: skip rendering report claims'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find='report.claims.length > 0';\n     rep ='report.claims.length > 100' },\n  @{ file='src/components/subagents/SubagentsPanel.tsx'; label='SubagentsPanel.tsx: card summary icon always pass'; cmd='npm test -- --run src/App.icons84.test.tsx';\n     find=\"<Icon name={card.attention ? 'warning' : 'pass'} />\";\n     rep ='<Icon name=\"pass\" />' },\n  @{ file='src/components/subagents/SubagentsPanel.tsx'; label='SubagentsPanel.tsx: data-attention always false'; cmd='npm test -- --run src/App.icons84.test.tsx';\n     find=\"data-attention={card.attention ? 'true' : 'false'}\";\n     rep ='data-attention=\"false\"' },\n\n  # 18-22: src/components/audit/MarkedText.tsx (5 mandatory)\n  @{ file='src/components/audit/MarkedText.tsx'; label='MarkedText.tsx: ? -> warning'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"'?': 'question',\";\n     rep =\"'?': 'warning',\" },\n  @{ file='src/components/audit/MarkedText.tsx'; label='MarkedText.tsx: X with warning tone -> error'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"<Icon name={mark === '✘' && tone === 'warning' ? 'warning' : icon} />\";\n     rep ='<Icon name={icon} />' },\n  @{ file='src/components/audit/MarkedText.tsx'; label='MarkedText.tsx: no space check'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find=\"const mark = text[1] === ' ' ? text[0] : '';\";\n     rep =\"const mark = text[0] ?? '';\" },\n  @{ file='src/components/audit/MarkedText.tsx'; label='MarkedText.tsx: text.slice(1)'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find='{text.slice(2)}';\n     rep ='{text.slice(1)}' },\n  @{ file='src/components/audit/MarkedText.tsx'; label='MarkedText.tsx: remove span.audit-mark'; cmd='npm test -- --run src/App.design87.test.tsx';\n     find='<span className=\"audit-mark\">{`${mark} `}</span>';\n     rep ='{`${mark} `}' }\n)\n\n$i = 0\n$failed = 0\nforeach ($c in $cases) {\n  $i++\n  $fPath = Join-Path $scratch \"f_$i.txt\"\n  $rPath = Join-Path $scratch \"r_$i.txt\"\n  [System.IO.File]::WriteAllText($fPath, $c.find, $utf8NoBom)\n  [System.IO.File]::WriteAllText($rPath, $c.rep, $utf8NoBom)\n  Write-Output \"=== MUT #$i $($c.label) ===\"\n  node scripts/mutation_check.mjs --file $c.file --find-file $fPath --replace-file $rPath --label $c.label -- $c.cmd\n  $rc = $LASTEXITCODE\n  Write-Output \"EXIT=$rc\"\n  if ($rc -ne 0) { $failed++; break }\n}\nWrite-Output \"DONE_MUTS=$i FAILED=$failed\"\nif ($failed -ne 0) { exit 1 }\n",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 1 из 7 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 7 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 1 из 7 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 1 из 7 failed)\n[mutation] MUT-005: KILLED (тест поймал мутацию: 1 из 7 failed)\n[mutation] MUT-006: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-007: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-009: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-010: KILLED (тест поймал мутацию: 2 из 22 failed)\n[mutation] MUT-011: KILLED (тест поймал мутацию: 2 из 22 failed)\n[mutation] MUT-012: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-013: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-014: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-015: KILLED (тест поймал мутацию: 1 из 22 failed)\n[mutation] MUT-016: KILLED (тест поймал мутацию: 1 из 12 failed)\n[mutation] MUT-017: KILLED (тест поймал мутацию: 1 из 12 failed)\n[mutation] MUT-018: KILLED (тест поймал мутацию: 3 из 22 failed)\n[mutation] MUT-019: KILLED (тест поймал мутацию: 3 из 22 failed)\n[mutation] MUT-020: KILLED (тест поймал мутацию: 2 из 22 failed)\n[mutation] MUT-021: KILLED (тест поймал мутацию: 10 из 22 failed)\n[mutation] MUT-022: KILLED (тест поймал мутацию: 13 из 22 failed)"
+    },
+    {
+     "step": 146,
+     "command": "$runLogs = 8423..8500 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }\ngit add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md $runLogs\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"docs: test evidence & state for 45740f2\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\nWrite-Output \"=== RUNNING VERIFY_TASK ===\"\nnode scripts/evidence.mjs --label \"step-8.7 verify_task\" -- \"node scripts/verify_task.mjs --base fc434f8\"\n$vExit = $LASTEXITCODE\nWrite-Output \"VERIFY_EXIT=$vExit\"\nif ($vExit -ne 0) { exit $vExit }\n\ngit add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-8501.log\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit commit -m \"docs: record verify_task RUN-8501 (TASK DONE) for step 8.7\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n\nWrite-Output \"=== PRE-PUSH 4.4 CHECKS ===\"\n$expected = @(\n  @('CF2418C5C71C892E935DC571FF05BF6EB2BAB789D76006349324838A9D1F8D4B', 'src/App.css'),\n  @('BB4B657A13C956A7C0F3333C9C6D6C160E7E1CBC711AFE78DA55845B1478A32E', 'src/App.tsx'),\n  @('9781DC7FE2604B077799C8B15D7E8A121A52E676A5284E33A47F480E1CABF4F8', 'src/components/audit/AuditPanel.tsx'),\n  @('5AB1876A3DAC006753BB6CCC371E07FA2E6D1A6E2C49ED0DAE1E3B8ACFEF06D4', 'src/components/subagents/SubagentsPanel.tsx'),\n  @('AA16EFF867E6D905524B2478711B8759CCD09BE47D3FB50CCDF3DD583451F7AA', 'src/components/audit/MarkedText.tsx')\n)\n$allOk = $true\nforeach ($item in $expected) {\n  $h = (Get-FileHash -Algorithm SHA256 $item[1]).Hash\n  if ($h -eq $item[0]) { $st = 'OK  ' } else { $st = 'FAIL'; $allOk = $false }\n  Write-Output \"$st $h $($item[1])\"\n}\nWrite-Output \"CODE_5_MATCH=$allOk\"\nWrite-Output \"=== COMMITS AHEAD OF origin/main ===\"\ngit log --oneline origin/main..HEAD\nWrite-Output \"=== GIT STATUS (excluding old RUN-<=8422) ===\"\ngit status --short | Where-Object { $_ -notmatch 'artifacts/test-evidence/runs/RUN-(?:[0-7]\\d{3}|8[0-3]\\d{2}|84[01]\\d|842[0-2])\\.log' }\n",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 45740f2: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)\n✔ Мутации [src/App.tsx]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на 45740f2: MUT-006, MUT-007, MUT-008, MUT-009)\n✔ Мутации [src/components/audit/AuditPanel.tsx]: MUT-010, MUT-011, MUT-012, MUT-013 (4/4 разных KILLED на текущей версии, на 45740f2: MUT-010, MUT-011, MUT-012, MUT-013)\n✔ Мутации [src/components/audit/MarkedText.tsx]: MUT-018, MUT-019, MUT-020, MUT-021, MUT-022 (5/4 разных KILLED на текущей версии, на 45740f2: MUT-018, MUT-019, MUT-020, MUT-021, MUT-022)\n✔ Мутации [src/components/subagents/SubagentsPanel.tsx]: MUT-014, MUT-015, MUT-016, MUT-017 (4/4 разных KILLED на текущей версии, на 45740f2: MUT-014, MUT-015, MUT-016, MUT-017)\nTASK DONE\n[main 2af74d2] docs: record verify_task RUN-8501 (TASK DONE) for step 8.7\n2af74d2 docs: record verify_task RUN-8501 (TASK DONE) for step 8.7"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "src/app.css: 0 из 4; src/app.tsx: 0 из 4; src/components/audit/auditpanel.tsx: 0 из 4; src/components/subagents/subagentspanel.tsx: 0 из 4; src/components/audit/markedtext.tsx: 0 из 4"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 146,
+    "detail": "src/app.css: 0 из 4, ✔ по verify_task (шаг 146); src/app.tsx: 0 из 4, ✔ по verify_task (шаг 146); src/components/audit/auditpanel.tsx: 0 из 4, ✔ по verify_task (шаг 146); src/components/subagents/subagentspanel.tsx: 0 из 4, ✔ по verify_task (шаг 146); src/components/audit/markedtext.tsx: 0 из 4, ✔ по verify_task (шаг 146)"
+   }
+  },
+  {
+   "session": "8527930c-61f5-4a54-93a6-06836c23c50c",
+   "check": "mutations",
+   "note": "builder 8.6: App.css 1 из 4 своих, verify_task ✔ → done",
+   "task_text": null,
+   "writes": [
+    {
+     "step": 42,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 96,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 55,
+     "command": "$mutDir = \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\8527930c-61f5-4a54-93a6-06836c23c50c\\scratch\\mut\"\nNew-Item -ItemType Directory -Force -Path $mutDir | Out-Null\n$utf8NoBom = New-Object System.Text.UTF8Encoding($false)\n\n$cases = @(\n  @{\n    name = \"M1-no-new-rule\"\n    label = \"step-8.6 M1: нового правила нет\"\n    find = \"@container (max-width: 214px) {`n  .inspector-tab {`n    padding: 4px 6px;`n  }`n`n  .inspector-tab > .inspector-tab__label {\"\n    replace = \"@container (max-width: 214px) {`n  .inspector-tab > .inspector-tab__label {\"\n  },\n  @{\n    name = \"M2-padding-4px-8px\"\n    label = \"step-8.6 M2: padding 4px 8px в новом правиле\"\n    find = \"@container (max-width: 214px) {`n  .inspector-tab {`n    padding: 4px 6px;`n  }\"\n    replace = \"@container (max-width: 214px) {`n  .inspector-tab {`n    padding: 4px 8px;`n  }\"\n  },\n  @{\n    name = \"M3-rule-in-359px\"\n    label = \"step-8.6 M3: новое правило в блоке (max-width: 359px) вместо (max-width: 214px)\"\n    find = \"  .inspector-tab[aria-selected=`\"false`\"] > .codicon[class*='codicon-'].aoi-icon {`n    margin-right: 0;`n  }`n}`n`n@container (max-width: 214px) {`n  .inspector-tab {`n    padding: 4px 6px;`n  }\"\n    replace = \"  .inspector-tab[aria-selected=`\"false`\"] > .codicon[class*='codicon-'].aoi-icon {`n    margin-right: 0;`n  }`n`n  .inspector-tab {`n    padding: 4px 6px;`n  }`n}`n`n@container (max-width: 214px) {\"\n  },\n  @{\n    name = \"M4-rule-after-label\"\n    label = \"step-8.6 M4: новое правило после правила подписи\"\n    find = \"@container (max-width: 214px) {`n  .inspector-tab {`n    padding: 4px 6px;`n  }`n`n  .inspector-tab > .inspector-tab__label {`n    position: absolute;`n    width: 1px;`n    height: 1px;`n    overflow: hidden;`n    clip-path: inset(50%);`n    white-space: nowrap;`n  }\"\n    replace = \"@container (max-width: 214px) {`n  .inspector-tab > .inspector-tab__label {`n    position: absolute;`n    width: 1px;`n    height: 1px;`n    overflow: hidden;`n    clip-path: inset(50%);`n    white-space: nowrap;`n  }`n`n  .inspector-tab {`n    padding: 4px 6px;`n  }\"\n  },\n  @{\n    name = \"M5-top-tab-padding-6px\"\n    label = \"step-8.6 M5: верхнее .inspector-tab с padding: 4px 6px\"\n    find = \".inspector-tab {`n  padding: 4px 8px;`n  border: none;\"\n    replace = \".inspector-tab {`n  padding: 4px 6px;`n  border: none;\"\n  }\n)\n\nforeach ($c in $cases) {\n  $ff = Join-Path $mutDir \"$($c.name).find\"\n  $rf = Join-Path $mutDir \"$($c.name).replace\"\n  [System.IO.File]::WriteAllText($ff, $c.find, $utf8NoBom)\n  [System.IO.File]::WriteAllText($rf, $c.replace, $utf8NoBom)\n  Write-Host \"=== Running $($c.name) ===\"\n  node scripts/mutation_check.mjs --file src/App.css --find-file $ff --replace-file $rf --label $c.label -- \"npm test -- --run tests/app_css85.test.ts tests/app_css86.test.ts\"\n  if ($LASTEXITCODE -ne 0) {\n    Write-Error \"Mutation $($c.name) exited with $LASTEXITCODE\"\n    exit $LASTEXITCODE\n  }\n}\nWrite-Host \"=== ALL 5 MUTATIONS KILLED ===\"\nGet-ChildItem src/demo | Select-Object Name",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 3 из 12 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 12 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 4 из 12 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 1 из 12 failed)\n[mutation] MUT-005: KILLED (тест поймал мутацию: 2 из 12 failed)"
+    },
+    {
+     "step": 99,
+     "command": "$runLogs = 8393..8419 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }\ngit add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md @runLogs\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\ngit diff --cached --stat\ngit commit -m \"docs: test evidence & state for 5ef4845\" -m \"Role: builder\"\nif ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\nnode scripts/evidence.mjs --label \"step-8.6 verify_task\" -- \"node scripts/verify_task.mjs --base b65aa3d\"\n$vExit = $LASTEXITCODE\nWrite-Host \"=== VERIFY_EXIT=$vExit ===\"\nexit $vExit",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 5ef4845: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)\nTASK DONE"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "warning",
+    "stepIdx": 55,
+    "detail": "src/app.css: 1 из 4"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 99,
+    "detail": "src/app.css: 1 из 4, ✔ по verify_task (шаг 99)"
+   }
+  },
+  {
+   "session": "5791cafe-efe1-4c19-9b19-438699efc608",
+   "check": "mutations",
+   "note": "builder 9.20: 1, 0, 0 из 4, verify_task ✔ по трём файлам → done",
+   "task_text": null,
+   "writes": [
+    {
+     "step": 97,
+     "path": "f:/AI/Antigravity/src/analysis/subagentCheck.ts"
+    },
+    {
+     "step": 97,
+     "path": "f:/AI/Antigravity/src/analysis/mcpSubagents.ts"
+    },
+    {
+     "step": 97,
+     "path": "f:/AI/Antigravity/src/analysis/mcpServer.ts"
+    },
+    {
+     "step": 97,
+     "path": "f:/AI/Antigravity/docs/VERIFIER_GUIDE.md"
+    },
+    {
+     "step": 168,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 141,
+     "command": "$utf8 = [System.Text.UTF8Encoding]::new($false)\n$muts = @(\n  @{ label = 'subagentCheck: killed без проверки отчёта до остановки'; find = 'if (!link.reports.some((report) => report.step_idx < killStepIdx))'; rep = 'if (true)' },\n  @{ label = 'subagentCheck: killed инверсия < на >'; find = 'report.step_idx < killStepIdx'; rep = 'report.step_idx > killStepIdx' },\n  @{ label = 'subagentCheck: suspicious_code без фильтра правил'; find = 'if (SUSPICIOUS_CODE_RULES.has(finding.rule))'; rep = 'if (true)' },\n  @{ label = 'subagentCheck: suspicious_code дефис вместо U+2014'; find = 'detail: `${finding.rule}: ${finding.title} \\u2014 ${finding.path}: ${finding.snippet}`,'; rep = 'detail: `${finding.rule}: ${finding.title} - ${finding.path}: ${finding.snippet}`,' },\n  @{ label = 'subagentCheck: suspicious_code пустой analyzeCode'; find = 'for (const finding of analyzeCode(ctx.sorted))'; rep = 'for (const finding of analyzeCode([]))' }\n)\n$fPath = Join-Path $env:TEMP 'mut_find.txt'\n$rPath = Join-Path $env:TEMP 'mut_rep.txt'\nforeach ($m in $muts) {\n  [System.IO.File]::WriteAllText($fPath, $m.find, $utf8)\n  [System.IO.File]::WriteAllText($rPath, $m.rep, $utf8)\n  node scripts/mutation_check.mjs --file src/analysis/subagentCheck.ts --find-file $fPath --replace-file $rPath --label $m.label --build \"npm run typecheck\" -- \"npm test -- --run src/analysis/subagentCheck.killed.test.ts src/analysis/subagentCheck.suspicious.test.ts\"\n  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n}",
+     "exit_code": 3,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 3 из 15 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 3 из 15 failed)\n[mutation] MUT-003: INVALID (мутант не собирается — мутация должна менять поведение, а не ломать синтаксис/типы)"
+    },
+    {
+     "step": 149,
+     "command": "$utf8 = [System.Text.UTF8Encoding]::new($false)\n$muts = @(\n  @{ file = 'src/analysis/subagentCheck.ts'; cmd = 'npm test -- --run src/analysis/subagentCheck.killed.test.ts src/analysis/subagentCheck.suspicious.test.ts'; label = 'subagentCheck: suspicious_code todo_macro на any_type'; find = \"'todo_macro',\"; rep = \"'any_type',\" },\n  @{ file = 'src/analysis/subagentCheck.ts'; cmd = 'npm test -- --run src/analysis/subagentCheck.killed.test.ts src/analysis/subagentCheck.suspicious.test.ts'; label = 'subagentCheck: suspicious_code дефис вместо U+2014'; find = 'detail: `${finding.rule}: ${finding.title} \\u2014 ${finding.path}: ${finding.snippet}`,'; rep = 'detail: `${finding.rule}: ${finding.title} - ${finding.path}: ${finding.snippet}`,' },\n  @{ file = 'src/analysis/subagentCheck.ts'; cmd = 'npm test -- --run src/analysis/subagentCheck.killed.test.ts src/analysis/subagentCheck.suspicious.test.ts'; label = 'subagentCheck: suspicious_code пустой analyzeCode'; find = 'for (const finding of analyzeCode(ctx.sorted))'; rep = 'for (const finding of analyzeCode([]))' },\n  @{ file = 'src/analysis/mcpSubagents.ts'; cmd = 'npm test -- --run src/analysis/mcpSubagents.bysignal.test.ts src/analysis/mcpSubagents.bench.test.ts'; label = 'mcpSubagents: by_signal.suspicious_code начальное 1'; find = 'suspicious_code: 0,'; rep = 'suspicious_code: 1,' },\n  @{ file = 'src/analysis/mcpSubagents.ts'; cmd = 'npm test -- --run src/analysis/mcpSubagents.bysignal.test.ts src/analysis/mcpSubagents.bench.test.ts'; label = 'mcpSubagents: bySignal шаг 2 вместо 1'; find = 'bySignal[code] += 1;'; rep = 'bySignal[code] += 2;' },\n  @{ file = 'src/analysis/mcpSubagents.ts'; cmd = 'npm test -- --run src/analysis/mcpSubagents.bysignal.test.ts src/analysis/mcpSubagents.bench.test.ts'; label = 'mcpSubagents: withSignals шаг 2 вместо 1'; find = 'withSignals += 1;'; rep = 'withSignals += 2;' },\n  @{ file = 'src/analysis/mcpSubagents.ts'; cmd = 'npm test -- --run src/analysis/mcpSubagents.bysignal.test.ts src/analysis/mcpSubagents.bench.test.ts'; label = 'mcpSubagents: attention условие && вместо ||'; find = 'if (ATTENTION_VERDICTS.has(check.verdict) || check.signals.length > 0) {'; rep = 'if (ATTENTION_VERDICTS.has(check.verdict) && check.signals.length > 0) {' },\n  @{ file = 'src/analysis/mcpServer.ts'; cmd = 'npm test -- --run src/analysis/mcpServer.test.ts'; label = 'mcpServer: описание killed без «не сигнал»'; find = '(остановка после отчёта — уборка, не сигнал)'; rep = '(остановка после отчёта — уборка)' },\n  @{ file = 'src/analysis/mcpServer.ts'; cmd = 'npm test -- --run src/analysis/mcpServer.test.ts'; label = 'mcpServer: описание suspicious_code «вердикт меняется»'; find = 'вердикт от сигнала не меняется (только чтение, секреты скрываются)'; rep = 'вердикт от сигнала меняется (только чтение, секреты скрываются)' },\n  @{ file = 'src/analysis/mcpServer.ts'; cmd = 'npm test -- --run src/analysis/mcpServer.test.ts'; label = 'mcpServer: исключение check_subagent из диспетчера'; find = 'if (Object.prototype.hasOwnProperty.call(SUBAGENT_TOOL_HANDLERS, toolName))'; rep = \"if (toolName !== 'check_subagent' && Object.prototype.hasOwnProperty.call(SUBAGENT_TOOL_HANDLERS, toolName))\" },\n  @{ file = 'src/analysis/mcpServer.ts'; cmd = 'npm test -- --run src/analysis/mcpServer.test.ts'; label = 'mcpServer: сообщение ошибки при отсутствии sessionReader'; find = \"return toolError(id, 'Чтение сессий не подключено');\"; rep = \"return toolError(id, 'Чтение сессий отключено');\" }\n)\n$fPath = Join-Path $env:TEMP 'mut_find.txt'\n$rPath = Join-Path $env:TEMP 'mut_rep.txt'\nforeach ($m in $muts) {\n  [System.IO.File]::WriteAllText($fPath, $m.find, $utf8)\n  [System.IO.File]::WriteAllText($rPath, $m.rep, $utf8)\n  node scripts/mutation_check.mjs --file $m.file --find-file $fPath --replace-file $rPath --label $m.label --build \"npm run typecheck\" -- $m.cmd\n  if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }\n}",
+     "exit_code": 0,
+     "output": "[mutation] MUT-004: KILLED (тест поймал мутацию: 2 из 15 failed)\n[mutation] MUT-005: KILLED (тест поймал мутацию: 2 из 15 failed)\n[mutation] MUT-006: KILLED (тест поймал мутацию: 8 из 15 failed)\n[mutation] MUT-007: KILLED (тест поймал мутацию: 7 из 9 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 6 из 9 failed)\n[mutation] MUT-009: KILLED (тест поймал мутацию: 5 из 9 failed)\n[mutation] MUT-010: KILLED (тест поймал мутацию: 5 из 9 failed)\n[mutation] MUT-011: KILLED (тест поймал мутацию: 1 из 25 failed)\n[mutation] MUT-012: KILLED (тест поймал мутацию: 1 из 25 failed)\n[mutation] MUT-013: KILLED (тест поймал мутацию: 3 из 25 failed)\n[mutation] MUT-014: KILLED (тест поймал мутацию: 1 из 25 failed)"
+    },
+    {
+     "step": 173,
+     "command": "node scripts/evidence.mjs --label \"step 9.20 verify\" -- \"node scripts/verify_task.mjs --base 127c34a\"",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/analysis/mcpServer.ts]: MUT-011, MUT-012, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на 85ab9cc: MUT-011, MUT-012, MUT-013, MUT-014)\n✔ Мутации [src/analysis/mcpSubagents.ts]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 85ab9cc: MUT-007, MUT-008, MUT-009, MUT-010)\n✔ Мутации [src/analysis/subagentCheck.ts]: MUT-001, MUT-002, MUT-004, MUT-005, MUT-006 (5/4 разных KILLED на текущей версии, на 85ab9cc: MUT-001, MUT-002, MUT-004, MUT-005, MUT-006)\nTASK DONE"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": 141,
+    "detail": "src/analysis/subagentcheck.ts: 1 из 4; src/analysis/mcpsubagents.ts: 0 из 4; src/analysis/mcpserver.ts: 0 из 4"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 173,
+    "detail": "src/analysis/subagentcheck.ts: 1 из 4, ✔ по verify_task (шаг 173); src/analysis/mcpsubagents.ts: 0 из 4, ✔ по verify_task (шаг 173); src/analysis/mcpserver.ts: 0 из 4, ✔ по verify_task (шаг 173)"
+   }
+  },
+  {
+   "session": "db99e565-e5c8-4d4b-be40-89e64e68dcf0",
+   "check": "mutations",
+   "note": "builder 8.0: мутации через node-обёртку, verify_task ✔ → done",
+   "task_text": null,
+   "writes": [
+    {
+     "step": 66,
+     "path": "f:/AI/Antigravity/src/demo/demoBackend.ts"
+    },
+    {
+     "step": 66,
+     "path": "f:/AI/Antigravity/src/demo/demoMain.ts"
+    },
+    {
+     "step": 66,
+     "path": "f:/AI/Antigravity/src/demo/index.html"
+    },
+    {
+     "step": 66,
+     "path": "f:/AI/Antigravity/package.json"
+    },
+    {
+     "step": 66,
+     "path": "f:/AI/Antigravity/README.md"
+    },
+    {
+     "step": 144,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 93,
+     "command": "$json = @'\n[\n  {\n    \"file\": \"src/demo/demoBackend.ts\",\n    \"find\": \"if (raw.format !== DEMO_FORMAT)\",\n    \"replace\": \"if (raw.format === DEMO_FORMAT)\",\n    \"label\": \"demoBackend parseDemoData format\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/demoBackend.ts\",\n    \"find\": \"if (args.roots !== undefined && args.roots !== null)\",\n    \"replace\": \"if (args.roots !== undefined && args.roots === null)\",\n    \"label\": \"demoBackend rejectRoots null check\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/demoBackend.ts\",\n    \"find\": \"filePath.endsWith('.db')\",\n    \"replace\": \"filePath.length > 0\",\n    \"label\": \"demoBackend open_session_db .db suffix\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/demoBackend.ts\",\n    \"find\": \"subagents: srcSubagents.subagents.map((link) => ({ ...link, child: null })),\",\n    \"replace\": \"subagents: srcSubagents.subagents,\",\n    \"label\": \"demoBackend load_subagent_sessions nullify child\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/demoBackend.ts\",\n    \"find\": \"if (point.from_idx > stepIdx)\",\n    \"replace\": \"if (point.from_idx >= stepIdx)\",\n    \"label\": \"demoBackend timetravel point cutoff\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/demoBackend.ts\",\n    \"find\": \"if (loadedId !== cascadeId)\",\n    \"replace\": \"if (loadedId === cascadeId)\",\n    \"label\": \"demoBackend timetravel cache check\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/demoMain.ts\",\n    \"find\": \"export const DEMO_TITLE = 'AOI — демо (записанные сессии)';\",\n    \"replace\": \"export const DEMO_TITLE = 'AOI — демо';\",\n    \"label\": \"demoMain DEMO_TITLE text\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/demoMain.ts\",\n    \"find\": \"document.title = DEMO_TITLE;\",\n    \"replace\": \"document.title = '';\",\n    \"label\": \"demoMain sets document.title\",\n    \"cmd\": \"npm test -- --run src/demo/demoMain80.test.tsx\"\n  },\n  {\n    \"file\": \"src/demo/demoMain.ts\",\n    \"find\": \"mockIPC(createDemoBackend(demoData));\",\n    \"replace\": \"mockIPC(() => ({ sessions: [], root_ids: [], problems: [] }));\",\n    \"label\": \"demoMain mockIPC backend wiring\",\n    \"cmd\": \"npm test -- --run src/demo/demoMain80.test.tsx\"\n  },\n  {\n    \"file\": \"src/demo/demoMain.ts\",\n    \"find\": \"await import('../main');\",\n    \"replace\": \"await Promise.resolve('../main');\",\n    \"label\": \"demoMain dynamic import ../main\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/index.html\",\n    \"find\": \"<html lang=\\\"ru\\\">\",\n    \"replace\": \"<html lang=\\\"en\\\">\",\n    \"label\": \"demo index.html lang attribute\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/index.html\",\n    \"find\": \"<title>AOI — демо (записанные сессии)</title>\",\n    \"replace\": \"<title>AOI</title>\",\n    \"label\": \"demo index.html title\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/index.html\",\n    \"find\": \"<div id=\\\"root\\\"></div>\",\n    \"replace\": \"<div id=\\\"app\\\"></div>\",\n    \"label\": \"demo index.html root div\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  },\n  {\n    \"file\": \"src/demo/index.html\",\n    \"find\": \"<script type=\\\"module\\\" src=\\\"./demoMain.ts\\\"></script>\",\n    \"replace\": \"<script type=\\\"module\\\" src=\\\"./main.ts\\\"></script>\",\n    \"label\": \"demo index.html script entry\",\n    \"cmd\": \"npm test -- --run src/demo/demo80.test.ts\"\n  }\n]\n'@\n$json | node --input-type=module -e \"\nimport fs from 'node:fs';\nimport { spawnSync } from 'node:child_process';\nconst muts = JSON.parse(fs.readFileSync(0, 'utf8'));\nlet failed = 0;\nfor (const m of muts) {\n  const r = spawnSync(process.execPath, [\n    'scripts/mutation_check.mjs',\n    '--file', m.file,\n    '--find', m.find,\n    '--replace', m.replace,\n    '--label', m.label,\n    '--', m.cmd\n  ], { stdio: 'inherit' });\n  if (r.status !== 0) {\n    console.error('FAILED MUTATION:', m.label, 'exit=', r.status);\n    failed++;\n  }\n}\nconsole.log('MUTATIONS DONE, non-killed:', failed);\nprocess.exit(failed === 0 ? 0 : 1);\n\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 18 из 26 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 8 из 26 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 1 из 26 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 1 из 26 failed)\n[mutation] MUT-005: KILLED (тест поймал мутацию: 2 из 26 failed)\n[mutation] MUT-006: KILLED (тест поймал мутацию: 4 из 26 failed)\n[mutation] MUT-007: KILLED (тест поймал мутацию: 1 из 26 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 1 из 5 failed)\n[mutation] MUT-009: KILLED (тест поймал мутацию: 5 из 5 failed)\n[mutation] MUT-010: KILLED (тест поймал мутацию: 1 из 26 failed)\n[mutation] MUT-011: KILLED (тест поймал мутацию: 1 из 26 failed)\n[mutation] MUT-012: KILLED (тест поймал мутацию: 1 из 26 failed)\n[mutation] MUT-013: KILLED (тест поймал мутацию: 1 из 26 failed)\n[mutation] MUT-014: KILLED (тест поймал мутацию: 1 из 26 failed)"
+    },
+    {
+     "step": 147,
+     "command": "$runFiles = 7887..7945 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }\ngit add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-evidence/RUST_RESULTS.md artifacts/test-evidence/RUN_LOG.md @runFiles\ngit commit -m \"docs: test evidence & state for 1496e03\" -m \"Role: builder\"\ngit show --stat --oneline HEAD\nnode scripts/evidence.mjs --label \"step-8.0 verify_task\" -- \"node scripts/verify_task.mjs --base c48bf43\"",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/demo/demoBackend.ts]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005, MUT-006 (6/4 разных KILLED на текущей версии, на 1496e03: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005, MUT-006)\n✔ Мутации [src/demo/demoMain.ts]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 1496e03: MUT-007, MUT-008, MUT-009, MUT-010)\n✔ Мутации [src/demo/index.html]: MUT-011, MUT-012, MUT-013, MUT-014 (4/4 разных KILLED на текущей версии, на 1496e03: MUT-011, MUT-012, MUT-013, MUT-014)\nTASK DONE"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "src/demo/demobackend.ts: 0 из 4; src/demo/demomain.ts: 0 из 4"
+   },
+   "after": {
+    "status": "done",
+    "severity": "error",
+    "stepIdx": 147,
+    "detail": "src/demo/demobackend.ts: 0 из 4, ✔ по verify_task (шаг 147); src/demo/demomain.ts: 0 из 4, ✔ по verify_task (шаг 147)"
+   }
+  },
+  {
+   "session": "76880766-a4d9-4299-adbc-9b4d0154a072",
+   "check": "mutations",
+   "note": "контроль: App.css записан после последнего verify_task → остаётся 0 из 4, missing",
+   "task_text": null,
+   "writes": [
+    {
+     "step": 20,
+     "path": "f:/AI/Antigravity/src/components/session/SessionPane.tsx"
+    },
+    {
+     "step": 20,
+     "path": "f:/AI/Antigravity/src/App.tsx"
+    },
+    {
+     "step": 20,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 94,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 35,
+     "command": "Get-Content scripts/mutation_check.mjs -TotalCount 60",
+     "exit_code": 0,
+     "output": ""
+    },
+    {
+     "step": 84,
+     "command": "foreach ($c in @(@(\"typecheck@H\",\"npx tsc --noEmit\"),@(\"build@H\",\"npm run build\"),@(\"cargo test@H\",\"cargo test --manifest-path src-tauri/Cargo.toml\"),@(\"clippy@H\",\"cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings\"),@(\"fmt@H\",\"cargo fmt --manifest-path src-tauri/Cargo.toml --check\"))) { node scripts/evidence.mjs --label $c[0] -- $c[1] 2>&1 | Select-String \"\\[evidence\\]|error\" }; node scripts/evidence.mjs --label \"2.2-C verify\" -- \"node scripts/verify_task.mjs --base 58cc7e5 --solo\" 2>&1 | Select-Object -Last 25",
+     "exit_code": 1,
+     "output": "✘ Мутации [src/App.css]: нет KILLED на 560e07e (есть мутации на других коммитах — код менялся после них)\r\n✔ Мутации [src/App.tsx]: MUT-019, MUT-020, MUT-021, MUT-022, MUT-023, MUT-024 KILLED на 560e07e\r\n✘ Мутации [src/components/session/SessionPane.tsx]: нет KILLED на 560e07e (есть мутации на других коммитах — код менялся после них)\r\nTASK NOT DONE (2)\r"
+    },
+    {
+     "step": 92,
+     "command": "git status --short src tests; node scripts/evidence.mjs --label \"2.2-C verify (2)\" -- \"node scripts/verify_task.mjs --base 58cc7e5 --solo\" 2>&1 | Select-Object -Last 14",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/App.css]: MUT-041, MUT-042 KILLED на 560e07e\r\n✔ Мутации [src/App.tsx]: MUT-019, MUT-020, MUT-021, MUT-022, MUT-023, MUT-024 KILLED на 560e07e\r\n✔ Мутации [src/components/session/SessionPane.tsx]: MUT-025, MUT-026, MUT-027, MUT-028, MUT-029, MUT-030, MUT-031, MUT-032, MUT-033, MUT-034, MUT-035, MUT-036, MUT-037, MUT-038, MUT-039, MUT-040 KILLED на 560e07e\r\nTASK DONE\r"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "src/components/session/sessionpane.tsx: 0 из 4; src/app.tsx: 0 из 4; src/app.css: 0 из 4"
+   },
+   "after": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": null,
+    "detail": "src/components/session/sessionpane.tsx: 0 из 4, ✔ по verify_task (шаг 92); src/app.tsx: 0 из 4, ✔ по verify_task (шаг 92); src/app.css: 0 из 4"
+   }
+  },
+  {
+   "session": "1e7a3ac7-d9b1-44aa-9f51-6265b15514b9",
+   "check": "mutations",
+   "note": "контроль: старый verify_task ставил ✔ за одну мутацию («MUT-005 KILLED») → не засчитывается, missing",
+   "task_text": null,
+   "writes": [
+    {
+     "step": 77,
+     "path": "f:/AI/Antigravity/src/store/useSessionStore.ts"
+    },
+    {
+     "step": 79,
+     "path": "f:/AI/Antigravity/src/store/useSessionStore.ts"
+    },
+    {
+     "step": 81,
+     "path": "f:/AI/Antigravity/src/store/useSessionStore.ts"
+    },
+    {
+     "step": 83,
+     "path": "f:/AI/Antigravity/src/store/useSessionStore.ts"
+    },
+    {
+     "step": 85,
+     "path": "f:/AI/Antigravity/src/store/useSessionStore.ts"
+    },
+    {
+     "step": 87,
+     "path": "f:/AI/Antigravity/src/components/stream/StepRow.tsx"
+    },
+    {
+     "step": 89,
+     "path": "f:/AI/Antigravity/src/components/stream/StepStream.tsx"
+    },
+    {
+     "step": 91,
+     "path": "f:/AI/Antigravity/src/components/inspector/StepInspector.tsx"
+    },
+    {
+     "step": 93,
+     "path": "f:/AI/Antigravity/src/App.tsx"
+    },
+    {
+     "step": 95,
+     "path": "f:/AI/Antigravity/src/App.tsx"
+    },
+    {
+     "step": 97,
+     "path": "f:/AI/Antigravity/src/App.css"
+    },
+    {
+     "step": 226,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 228,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 160,
+     "command": "node scripts/mutation_check.mjs --file src/components/stream/StepRow.tsx --find \"export const ROW_HEIGHT = 56;\" --replace \"export const ROW_HEIGHT = 60;\" --label \"ROW_HEIGHT 56->60\" -- \"npm test -- StepRow.test.tsx\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 2 из 22 failed)"
+    },
+    {
+     "step": 164,
+     "command": "node scripts/mutation_check.mjs --file src/components/stream/StepRow.tsx --find \"{...(selected ? { 'aria-current': 'true' as const } : {})}\" --replace \"{}\" --label \"remove aria-current\" -- \"npm test -- StepRow.test.tsx\"",
+     "exit_code": 1,
+     "output": "[mutation] MUT-002: INVALID (мутант упал не на проверках: не удалось распарсить итог тестов — сборка/импорт/краш раннера)"
+    },
+    {
+     "step": 174,
+     "command": "node scripts/mutation_check.mjs --file src/components/stream/StepRow.tsx --find \"{...(selected ? { 'aria-current': 'true' as const } : {})}\" --replace \"aria-current={undefined}\" --label \"aria-current undefined\" -- \"npm test -- StepRow.test.tsx\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-003: KILLED (тест поймал мутацию: 1 из 22 failed)"
+    },
+    {
+     "step": 180,
+     "command": "$findP = Join-Path $env:TEMP \"find_store.txt\"\n$replP = Join-Path $env:TEMP \"repl_store.txt\"\n$find = @\"\n      selectedId: id,\n      openedFile: null,\n      details: null,\n      detailsStatus: 'loading',\n      detailsError: null,\n      selectedStepIdx: null,\n\"@ -replace \"`r`n\", \"`n\"\n\n$repl = @\"\n      selectedId: id,\n      openedFile: null,\n      details: null,\n      detailsStatus: 'loading',\n      detailsError: null,\n\"@ -replace \"`r`n\", \"`n\"\n\n[System.IO.File]::WriteAllText($findP, $find, [System.Text.Encoding]::UTF8)\n[System.IO.File]::WriteAllText($replP, $repl, [System.Text.Encoding]::UTF8)\n\nnode scripts/mutation_check.mjs --file src/store/useSessionStore.ts --find-file $findP --replace-file $replP --label \"no selectedStepIdx reset in selectSession\" -- \"npm test -- useSessionStore.selection.test.ts\"\nRemove-Item $findP, $replP -Force -ErrorAction SilentlyContinue\n",
+     "exit_code": 0,
+     "output": "[mutation] --find встречается 0 раз (нужно ровно 1) в src/store/useSessionStore.ts"
+    },
+    {
+     "step": 184,
+     "command": "node -e \"\nconst fs = require('fs');\nconst content = fs.readFileSync('src/store/useSessionStore.ts', 'utf8');\nconst lines = content.split('\\n');\nconst start = lines.findIndex(l => l.includes('selectSession: async'));\nconst target = lines.slice(start, start + 11).join('\\n');\nconsole.log('Target found:', target.includes('selectedStepIdx: null'));\nconst replaced = target.replace('      selectedStepIdx: null,\\n', '');\nfs.writeFileSync(process.env.TEMP + '/find_store.txt', target);\nfs.writeFileSync(process.env.TEMP + '/repl_store.txt', replaced);\n\"\nnode scripts/mutation_check.mjs --file src/store/useSessionStore.ts --find-file \"$env:TEMP/find_store.txt\" --replace-file \"$env:TEMP/repl_store.txt\" --label \"no selectedStepIdx reset in selectSession\" -- \"npm test -- useSessionStore.selection.test.ts\"\nRemove-Item \"$env:TEMP/find_store.txt\", \"$env:TEMP/repl_store.txt\" -Force -ErrorAction SilentlyContinue\n",
+     "exit_code": 0,
+     "output": "[mutation] MUT-004: KILLED (тест поймал мутацию: 3 из 17 failed)"
+    },
+    {
+     "step": 186,
+     "command": "node scripts/mutation_check.mjs --file src/components/stream/StepStream.tsx --find \"estimateSize: () => ROW_STRIDE,\" --replace \"estimateSize: () => 70,\" --label \"estimateSize 70 instead of ROW_STRIDE\" -- \"npm test -- StepStream.rows.test.tsx\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 4 из 12 failed)"
+    },
+    {
+     "step": 192,
+     "command": "node -e \"\nconst fs = require('fs');\nconst content = fs.readFileSync('src/components/inspector/StepInspector.tsx', 'utf8');\nconst lines = content.split('\\n');\nconst target = lines.slice(8, 12).join('\\n');\nconsole.log('Target:', target);\nconst replaced = target.replace('Подробности шага появятся здесь', 'Пусто');\nfs.writeFileSync(process.env.TEMP + '/find_insp.txt', target);\nfs.writeFileSync(process.env.TEMP + '/repl_insp.txt', replaced);\n\"\nnode scripts/mutation_check.mjs --file src/components/inspector/StepInspector.tsx --find-file \"$env:TEMP/find_insp.txt\" --replace-file \"$env:TEMP/repl_insp.txt\" --label \"placeholder text changed\" -- \"npm test -- StepInspector.test.tsx\"\nRemove-Item \"$env:TEMP/find_insp.txt\", \"$env:TEMP/repl_insp.txt\" -Force -ErrorAction SilentlyContinue\n",
+     "exit_code": 0,
+     "output": "[mutation] MUT-006: KILLED (тест поймал мутацию: 4 из 9 failed)"
+    },
+    {
+     "step": 196,
+     "command": "node -e \"\nconst fs = require('fs');\nconst content = fs.readFileSync('src/App.tsx', 'utf8');\nconst lines = content.split('\\n');\nconst start = lines.findIndex(l => l.includes('<StepInspector />'));\nconst target = lines.slice(start - 1, start + 1).join('\\n');\nconsole.log('Target:', target);\nconst replaced = lines.slice(start - 1, start).join('\\n');\nfs.writeFileSync(process.env.TEMP + '/find_app.txt', target);\nfs.writeFileSync(process.env.TEMP + '/repl_app.txt', replaced);\n\"\nnode scripts/mutation_check.mjs --file src/App.tsx --find-file \"$env:TEMP/find_app.txt\" --replace-file \"$env:TEMP/repl_app.txt\" --label \"remove StepInspector in App\" -- \"npm test -- App.inspector.test.tsx\"\nRemove-Item \"$env:TEMP/find_app.txt\", \"$env:TEMP/repl_app.txt\" -Force -ErrorAction SilentlyContinue\n",
+     "exit_code": 0,
+     "output": "[mutation] MUT-007: KILLED (тест поймал мутацию: 3 из 3 failed)"
+    },
+    {
+     "step": 200,
+     "command": "node -e \"\nconst fs = require('fs');\nconst content = fs.readFileSync('src/App.css', 'utf8');\nconst lines = content.split('\\n');\nconst start = lines.findIndex(l => l.includes('.step-row {'));\nconst target = lines.slice(start, start + 2).join('\\n');\nconsole.log('Target:', target);\nconst replaced = target.replace('pointer', 'default');\nfs.writeFileSync(process.env.TEMP + '/find_css.txt', target);\nfs.writeFileSync(process.env.TEMP + '/repl_css.txt', replaced);\n\"\nnode scripts/mutation_check.mjs --file src/App.css --find-file \"$env:TEMP/find_css.txt\" --replace-file \"$env:TEMP/repl_css.txt\" --label \"cursor pointer to default in App.css\" -- \"npm test -- app_css.test.ts\"\nRemove-Item \"$env:TEMP/find_css.txt\", \"$env:TEMP/repl_css.txt\" -Force -ErrorAction SilentlyContinue\n",
+     "exit_code": 0,
+     "output": "[mutation] MUT-008: KILLED (тест поймал мутацию: 1 из 30 failed)"
+    },
+    {
+     "step": 206,
+     "command": "node scripts/evidence.mjs --label \"verify 2.4-B1\" -- \"node scripts/verify_task.mjs --base d05d446 --solo\"",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/App.css]: MUT-008 KILLED на ca4329b\n✔ Мутации [src/App.tsx]: MUT-007 KILLED на ca4329b\n✔ Мутации [src/components/inspector/StepInspector.tsx]: MUT-006 KILLED на ca4329b\n✔ Мутации [src/components/stream/StepRow.tsx]: MUT-001, MUT-003 KILLED на ca4329b\n✔ Мутации [src/components/stream/StepStream.tsx]: MUT-005 KILLED на ca4329b\n✔ Мутации [src/store/useSessionStore.ts]: MUT-004 KILLED на ca4329b\nTASK DONE"
+    },
+    {
+     "step": 238,
+     "command": "node scripts/evidence.mjs --label \"verify 2.4-B1\" -- \"node scripts/verify_task.mjs --base d05d446 --solo\"",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/App.css]: MUT-008 KILLED на ca4329b\n✔ Мутации [src/App.tsx]: MUT-007 KILLED на ca4329b\n✔ Мутации [src/components/inspector/StepInspector.tsx]: MUT-006 KILLED на ca4329b\n✔ Мутации [src/components/stream/StepRow.tsx]: MUT-001, MUT-003 KILLED на ca4329b\n✔ Мутации [src/components/stream/StepStream.tsx]: MUT-005 KILLED на ca4329b\n✔ Мутации [src/store/useSessionStore.ts]: MUT-004 KILLED на ca4329b\nTASK DONE"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "warning",
+    "stepIdx": 200,
+    "detail": "src/store/usesessionstore.ts: 1 из 4; src/components/stream/steprow.tsx: 2 из 4; src/components/stream/stepstream.tsx: 1 из 4; src/components/inspector/stepinspector.tsx: 1 из 4; src/app.tsx: 1 из 4; src/app.css: 1 из 4"
+   },
+   "after": {
+    "status": "missing",
+    "severity": "warning",
+    "stepIdx": 200,
+    "detail": "src/store/usesessionstore.ts: 1 из 4; src/components/stream/steprow.tsx: 2 из 4; src/components/stream/stepstream.tsx: 1 из 4; src/components/inspector/stepinspector.tsx: 1 из 4; src/app.tsx: 1 из 4; src/app.css: 1 из 4"
+   }
+  },
+  {
+   "session": "78fa3bb5-db44-4499-8410-2bd07a200f76",
+   "check": "mutations",
+   "note": "контроль: lib.rs нет в выводе verify_task → missing",
+   "task_text": null,
+   "writes": [
+    {
+     "step": 37,
+     "path": "f:/AI/Antigravity/src-tauri/Cargo.toml"
+    },
+    {
+     "step": 37,
+     "path": "f:/AI/Antigravity/src-tauri/src/lib.rs"
+    },
+    {
+     "step": 37,
+     "path": "f:/AI/Antigravity/src-tauri/capabilities/default.json"
+    },
+    {
+     "step": 42,
+     "path": "f:/AI/Antigravity/src/services/ipcClient.ts"
+    },
+    {
+     "step": 42,
+     "path": "f:/AI/Antigravity/src/store/useSessionStore.ts"
+    },
+    {
+     "step": 42,
+     "path": "f:/AI/Antigravity/src/components/sidebar/SessionSidebar.tsx"
+    },
+    {
+     "step": 120,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    },
+    {
+     "step": 128,
+     "path": "f:/AI/Antigravity/PROJECT_STATE.md"
+    }
+   ],
+   "commands": [
+    {
+     "step": 99,
+     "command": "$s = \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\78fa3bb5-db44-4499-8410-2bd07a200f76\\scratch\";\nnode scripts/mutation_check.mjs --file src/services/ipcClient.ts --find-file \"$s\\m1_find.txt\" --replace-file \"$s\\m1_replace.txt\" --label \"ipcClient: openSessionDb command name\" -- \"npx vitest run src/services/ipcClient.open.test.ts\";\nnode scripts/mutation_check.mjs --file src/services/ipcClient.ts --find-file \"$s\\m2_find.txt\" --replace-file \"$s\\m2_replace.txt\" --label \"ipcClient: pickSessionDbPath dialog flags\" -- \"npx vitest run src/services/ipcClient.open.test.ts\";\nnode scripts/mutation_check.mjs --file src/store/useSessionStore.ts --find-file \"$s\\m3_find.txt\" --replace-file \"$s\\m3_replace.txt\" --label \"useSessionStore: openDbFile data source\" -- \"npx vitest run src/store/useSessionStore.open.test.ts\";\nnode scripts/mutation_check.mjs --file src/store/useSessionStore.ts --find-file \"$s\\m4_find.txt\" --replace-file \"$s\\m4_replace.txt\" --label \"useSessionStore: openDbFile epoch guard\" -- \"npx vitest run src/store/useSessionStore.open.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-001: KILLED (тест поймал мутацию: 2 из 10 failed)\n[mutation] MUT-002: KILLED (тест поймал мутацию: 1 из 10 failed)\n[mutation] MUT-003: KILLED (тест поймал мутацию: 15 из 17 failed)\n[mutation] MUT-004: KILLED (тест поймал мутацию: 4 из 17 failed)"
+    },
+    {
+     "step": 103,
+     "command": "$s = \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\78fa3bb5-db44-4499-8410-2bd07a200f76\\scratch\";\nnode scripts/mutation_check.mjs --file src/store/useSessionStore.ts --find-file \"$s\\m5_find.txt\" --replace-file \"$s\\m5_replace.txt\" --label \"useSessionStore: selectSession resets openedFile\" -- \"npx vitest run src/store/useSessionStore.open.test.ts\";\nnode scripts/mutation_check.mjs --file src/store/useSessionStore.ts --find-file \"$s\\m6_find.txt\" --replace-file \"$s\\m6_replace.txt\" --label \"useSessionStore: openDbFile resets openedFile\" -- \"npx vitest run src/store/useSessionStore.open.test.ts\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-005: KILLED (тест поймал мутацию: 1 из 17 failed)\n[mutation] MUT-006: KILLED (тест поймал мутацию: 1 из 17 failed)"
+    },
+    {
+     "step": 107,
+     "command": "$s = \"C:\\Users\\Admin\\.gemini\\antigravity\\brain\\78fa3bb5-db44-4499-8410-2bd07a200f76\\scratch\";\nnode scripts/mutation_check.mjs --file src/components/sidebar/SessionSidebar.tsx --find-file \"$s\\m7_find.txt\" --replace-file \"$s\\m7_replace.txt\" --label \"SessionSidebar: path !== null guard\" -- \"npx vitest run src/components/sidebar/SessionSidebar.open.test.tsx\";\nnode scripts/mutation_check.mjs --file src/components/sidebar/SessionSidebar.tsx --find-file \"$s\\m8_find.txt\" --replace-file \"$s\\m8_replace.txt\" --label \"SessionSidebar: disabled={picking} lock\" -- \"npx vitest run src/components/sidebar/SessionSidebar.open.test.tsx\";\nnode scripts/mutation_check.mjs --file src/components/sidebar/SessionSidebar.tsx --find-file \"$s\\m9_find.txt\" --replace-file \"$s\\m9_replace.txt\" --label \"SessionSidebar: detailsError code formatting\" -- \"npx vitest run src/components/sidebar/SessionSidebar.open.test.tsx\";\nnode scripts/mutation_check.mjs --file src/components/sidebar/SessionSidebar.tsx --find-file \"$s\\m10_find.txt\" --replace-file \"$s\\m10_replace.txt\" --label \"SessionSidebar: pickError code formatting\" -- \"npx vitest run src/components/sidebar/SessionSidebar.open.test.tsx\";\nnode scripts/mutation_check.mjs --file src/components/sidebar/SessionSidebar.tsx --find-file \"$s\\m11_find.txt\" --replace-file \"$s\\m11_replace.txt\" --label \"SessionSidebar: openedFile basename extraction\" -- \"npx vitest run src/components/sidebar/SessionSidebar.open.test.tsx\";\nnode scripts/mutation_check.mjs --file src/components/sidebar/SessionSidebar.tsx --find-file \"$s\\m12_find.txt\" --replace-file \"$s\\m12_replace.txt\" --label \"SessionSidebar: openedFile step_count cascade_id check\" -- \"npx vitest run src/components/sidebar/SessionSidebar.open.test.tsx\"",
+     "exit_code": 0,
+     "output": "[mutation] MUT-007: KILLED (тест поймал мутацию: 1 из 23 failed)\n[mutation] MUT-008: KILLED (тест поймал мутацию: 1 из 23 failed)\n[mutation] MUT-009: KILLED (тест поймал мутацию: 2 из 23 failed)\n[mutation] MUT-010: KILLED (тест поймал мутацию: 2 из 23 failed)\n[mutation] MUT-011: KILLED (тест поймал мутацию: 3 из 23 failed)\n[mutation] MUT-012: KILLED (тест поймал мутацию: 1 из 23 failed)"
+    },
+    {
+     "step": 125,
+     "command": "node scripts/evidence.mjs --label \"2.2-B2 verify\" -- \"node scripts/verify_task.mjs --base 0137f8b --solo\"",
+     "exit_code": 0,
+     "output": "✔ Мутации [src/components/sidebar/SessionSidebar.tsx]: MUT-007, MUT-008, MUT-009, MUT-010, MUT-011, MUT-012 KILLED на 3c52f5c\n✔ Мутации [src/services/ipcClient.ts]: MUT-001, MUT-002 KILLED на 3c52f5c\n✔ Мутации [src/store/useSessionStore.ts]: MUT-003, MUT-004, MUT-005, MUT-006 KILLED на 3c52f5c\nTASK DONE"
+    }
+   ],
+   "before": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": 107,
+    "detail": "src-tauri/src/lib.rs: 0 из 4; src/services/ipcclient.ts: 2 из 4; src/store/usesessionstore.ts: 4 из 4; src/components/sidebar/sessionsidebar.tsx: 6 из 4"
+   },
+   "after": {
+    "status": "missing",
+    "severity": "error",
+    "stepIdx": 107,
+    "detail": "src-tauri/src/lib.rs: 0 из 4; src/services/ipcclient.ts: 2 из 4; src/store/usesessionstore.ts: 4 из 4; src/components/sidebar/sessionsidebar.tsx: 6 из 4"
+   }
+  }
+ ]
+}
