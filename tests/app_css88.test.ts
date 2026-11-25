@@ -47,7 +47,6 @@ const MONO = 'ui-monospace, Consolas, monospace';
 const FILE_BTN = '.files-panel ul[aria-label="Файлы на шаге"] > li > button';
 const TREE = '.sidebar [role="tree"]';
 const TREE_SCROLL = '.sidebar > [role="tree"]';
-const M879 = '@media (max-width: 879px)';
 
 describe('App.css 8.8 — этап А', () => {
   it('A1 :root: шрифт интерфейса и новый токен моноширинного шрифта (тот же набор шрифтов, что был)', () => {
@@ -130,16 +129,17 @@ describe('App.css 8.8 — этап А', () => {
     expect(one('.panel').decls).toContainEqual(['overflow', 'auto']);
   });
 
-  it('A7 шапка: правил подзаголовка нет; у значков шапки нет отступа справа в узком окне — по .app-header', () => {
+  it('A7 шапка: правил подзаголовка нет; у значков шапки нет отступа справа — по .app-header (с шага 8.9 при любой ширине)', () => {
     expect(rules.filter((r) => r.sel.includes('.app-header > p'))).toEqual([]);
     expect(rules.filter((r) => r.sel.includes('.header-controls .codicon'))).toEqual([]);
-    expect(one(".app-header .codicon[class*='codicon-'].aoi-icon", M879).decls).toEqual([['margin-right', '0']]);
+    expect(one(".app-header .codicon[class*='codicon-'].aoi-icon").decls).toEqual([['margin-right', '0']]);
     expect(one('.app-header').decls).toEqual([
       ['display', 'flex'],
       ['flex-wrap', 'wrap'],
       ['align-items', 'center'],
       ['gap', '6px 10px'],
       ['padding', '6px 12px'],
+      ['user-select', 'none'],
     ]);
     expect(decl(one('.header-controls'), 'margin-left')).toBe('auto');
   });

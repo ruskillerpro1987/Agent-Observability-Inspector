@@ -343,16 +343,16 @@ describe('5.7: всё окно на демо-данных (demoMain)', () => {
       .__TAURI_EVENT_PLUGIN_INTERNALS__;
   });
 
-  it('пустой экран: ровно 6 значков в порядке документа и прежний текст кнопок и пустых состояний', () => {
+  it('пустой экран: ровно 6 значков в порядке документа, у кнопок шапки только значок (8.9), прежний текст прочих кнопок и пустых состояний', () => {
     expect(useSessionStore.getState().detailsStatus).toBe('idle');
 
     const collapseLeft = screen.getByRole('button', { name: 'Свернуть панель сессий' });
     expectElementIcon(collapseLeft, 'layout-sidebar-left', 'Свернуть панель сессий');
-    expect(collapseLeft.textContent).toBe('Свернуть панель сессий');
+    expect(collapseLeft.textContent).toBe(''); // с шага 8.9 у кнопок шапки только значок
 
     const collapseRight = screen.getByRole('button', { name: 'Свернуть инспектор' });
     expectElementIcon(collapseRight, 'layout-sidebar-right', 'Свернуть инспектор');
-    expect(collapseRight.textContent).toBe('Свернуть инспектор');
+    expect(collapseRight.textContent).toBe(''); // с шага 8.9 у кнопок шапки только значок
 
     const refreshBtn = screen.getByRole('button', { name: 'Обновить список' });
     expectElementIcon(refreshBtn, 'refresh', 'Обновить список');
@@ -383,30 +383,30 @@ describe('5.7: всё окно на демо-данных (demoMain)', () => {
     ]);
   });
 
-  it('кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком и текстом; обратно — то же', () => {
+  it('кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком, без текста (8.9); обратно — то же', () => {
     try {
       fireEvent.click(screen.getByRole('button', { name: 'Свернуть панель сессий' }));
       const expandLeft = screen.getByRole('button', { name: 'Развернуть панель сессий' });
       expectElementIcon(expandLeft, 'layout-sidebar-left', 'Развернуть панель сессий');
-      expect(expandLeft.textContent).toBe('Развернуть панель сессий');
+      expect(expandLeft.textContent).toBe(''); // с шага 8.9 у кнопок шапки только значок
       assertAllDocumentIconsValid('левая панель свёрнута');
 
       fireEvent.click(expandLeft);
       const collapseLeft = screen.getByRole('button', { name: 'Свернуть панель сессий' });
       expectElementIcon(collapseLeft, 'layout-sidebar-left', 'Свернуть панель сессий (обратно)');
-      expect(collapseLeft.textContent).toBe('Свернуть панель сессий');
+      expect(collapseLeft.textContent).toBe(''); // с шага 8.9 у кнопок шапки только значок
       assertAllDocumentIconsValid('левая панель развёрнута');
 
       fireEvent.click(screen.getByRole('button', { name: 'Свернуть инспектор' }));
       const expandRight = screen.getByRole('button', { name: 'Развернуть инспектор' });
       expectElementIcon(expandRight, 'layout-sidebar-right', 'Развернуть инспектор');
-      expect(expandRight.textContent).toBe('Развернуть инспектор');
+      expect(expandRight.textContent).toBe(''); // с шага 8.9 у кнопок шапки только значок
       assertAllDocumentIconsValid('инспектор свёрнут');
 
       fireEvent.click(expandRight);
       const collapseRight = screen.getByRole('button', { name: 'Свернуть инспектор' });
       expectElementIcon(collapseRight, 'layout-sidebar-right', 'Свернуть инспектор (обратно)');
-      expect(collapseRight.textContent).toBe('Свернуть инспектор');
+      expect(collapseRight.textContent).toBe(''); // с шага 8.9 у кнопок шапки только значок
       assertAllDocumentIconsValid('инспектор развёрнут');
     } finally {
       act(() => {

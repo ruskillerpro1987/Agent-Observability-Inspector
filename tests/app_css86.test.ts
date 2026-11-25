@@ -86,7 +86,7 @@ describe('App.css 8.6 — отступ вкладок при ширине стр
   });
   it('D3 блок (max-width: 359px) и прочие @-блоки не меняются', () => {
     const cont = blocks.filter((b) => b.at.startsWith('@'));
-    expect(cont.map((b) => b.at)).toEqual([C1, C2, '@media (max-width: 879px)', '@media (max-width: 759px)']);
+    expect(cont.map((b) => b.at)).toEqual([C1, C2, '@media (max-width: 759px)']);
     expect(rules.filter((r) => r.at === C1).map((r) => r.sel)).toEqual([L1, I1]);
   });
   it('D4 других правил с padding внутри @container нет', () => {

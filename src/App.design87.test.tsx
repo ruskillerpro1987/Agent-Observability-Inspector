@@ -218,7 +218,7 @@ describe('8.7 §3.3: всё окно на демо-данных (demoMain)', () 
     expect(btn.getAttribute('title')).toBe(name);
     expect(btn.getAttribute('aria-label')).toBe(name);
     expect(btn.innerHTML).toBe(
-      `<span class="codicon codicon-${icon} aoi-icon" aria-hidden="true"></span><span class="header-btn__label">${name}</span>`,
+      `<span class="codicon codicon-${icon} aoi-icon" aria-hidden="true"></span>`,
     );
     // с шага 8.8 кнопка панели сессий — первый ребёнок шапки, кнопка инспектора — в .header-controls
     if (icon === 'layout-sidebar-left') {
@@ -230,11 +230,11 @@ describe('8.7 §3.3: всё окно на демо-данных (demoMain)', () 
     return btn;
   }
 
-  it('E4 кнопки шапки: значок + span.header-btn__label с подписью, title = aria-label = подпись; при сворачивании меняются все три', () => {
+  it('E4 кнопки шапки (с шага 8.9): только значок, подписи нет; title = aria-label = подпись; при сворачивании меняются оба', () => {
     try {
       const left = checkHeaderButton('Свернуть панель сессий', 'layout-sidebar-left');
       const right = checkHeaderButton('Свернуть инспектор', 'layout-sidebar-right');
-      expect(document.querySelectorAll('.header-btn__label')).toHaveLength(2);
+      expect(document.querySelectorAll('.header-btn__label')).toHaveLength(0);
 
       fireEvent.click(left);
       checkHeaderButton('Развернуть панель сессий', 'layout-sidebar-left');
@@ -245,7 +245,7 @@ describe('8.7 §3.3: всё окно на демо-данных (demoMain)', () 
       fireEvent.click(screen.getByRole('button', { name: 'Развернуть инспектор' }));
       checkHeaderButton('Свернуть панель сессий', 'layout-sidebar-left');
       checkHeaderButton('Свернуть инспектор', 'layout-sidebar-right');
-      expect(document.querySelectorAll('.header-btn__label')).toHaveLength(2);
+      expect(document.querySelectorAll('.header-btn__label')).toHaveLength(0);
     } finally {
       act(() => {
         useLayoutStore.setState({ leftCollapsed: false, rightCollapsed: false });

@@ -424,20 +424,18 @@ describe('App.css 8.2 — 4.7: закреплённая панель кнопо�
 });
 
 describe('App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6)', () => {
-  it('в файле ровно два @media-блока — (max-width: 879px) из 8.7 и (max-width: 759px) последним, оба после всех правил верхнего уровня; правила с условием лежат только в них', () => {
-    const HEADER_MEDIA = '(max-width: 879px)';
-    expect(parsed.mediaBlocks.map((b) => b.condition)).toEqual([HEADER_MEDIA, NARROW_MEDIA]);
+  it('в файле ровно один @media-блок — (max-width: 759px) (блок 879px из 8.7 убран в 8.9), после всех правил верхнего уровня; правила с условием лежат только в нём', () => {
+    expect(parsed.mediaBlocks.map((b) => b.condition)).toEqual([NARROW_MEDIA]);
 
     const mediaRules = parsed.rules.filter((r) => r.media !== null);
-    expect(mediaRules.filter((r) => r.media === NARROW_MEDIA).length).toBeGreaterThan(0);
+    expect(mediaRules.length).toBeGreaterThan(0);
     for (const r of mediaRules) {
-      expect([HEADER_MEDIA, NARROW_MEDIA]).toContain(r.media);
+      expect(r.media).toBe(NARROW_MEDIA);
     }
 
     const topRules = parsed.rules.filter((r) => r.media === null);
     const maxTopOrder = Math.max(...topRules.map((r) => r.order));
     expect(parsed.mediaBlocks[0].order).toBeGreaterThan(maxTopOrder);
-    expect(parsed.mediaBlocks[1].order).toBeGreaterThan(parsed.mediaBlocks[0].order);
   });
 
   it('@media .layout: flex-direction: column и overflow-y: auto (отдельно от верхнего уровня)', () => {

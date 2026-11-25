@@ -39,6 +39,10 @@ const EXPECTED_ICON_NAMES = [
   'copy',
   'json',
   'inbox',
+  'chrome-minimize',
+  'chrome-maximize',
+  'chrome-restore',
+  'chrome-close',
 ] as const;
 
 const CODICONS_DIR = resolve(ROOT, 'node_modules/@vscode/codicons');
@@ -151,9 +155,9 @@ describe('5.2: подключение стилей пакета', () => {
 });
 
 describe('5.3: список значков ICON_NAMES и авторство', () => {
-  it('ICON_NAMES равен списку из заготовки (25 имён по порядку)', () => {
+  it('ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9)', () => {
     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
-    expect(ICON_NAMES).toHaveLength(25);
+    expect(ICON_NAMES).toHaveLength(29);
   });
 
   it('для каждого имени из ICON_NAMES в node_modules/@vscode/codicons/dist/codicon.css есть .codicon-<имя>:before {', () => {

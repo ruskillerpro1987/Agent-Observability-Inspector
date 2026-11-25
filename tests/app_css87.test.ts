@@ -133,27 +133,22 @@ describe('App.css 8.7 — правки по дизайн-разбору', () => 
     expect(rules.filter((r) => r.sel.includes('audit-mark')).map((r) => r.sel)).toEqual([MARK_HOST, MARK]);
   });
 
-  it('F6 @media (max-width: 879px) (с шага 8.8): ровно два правила — подписи кнопок скрыты визуально, у значков шапки нет отступа справа; подзаголовка нет', () => {
-    const inside = rules.filter((r) => r.at === M879);
-    expect(inside.map((r) => r.sel)).toEqual([LABEL, HEAD_ICON]);
-    expect(inside[0].decls).toEqual(HIDE);
-    expect(inside[1].decls).toEqual([['margin-right', '0']]);
-    expect(rules.filter((r) => r.sel.includes('header-btn__label')).map((r) => r.at)).toEqual([M879]);
+  it('F6 (с шага 8.9) блока @media (max-width: 879px) нет: подписей кнопок шапки нет совсем, у значков шапки нет отступа справа при любой ширине; подзаголовка нет', () => {
+    expect(rules.filter((r) => r.at === M879)).toEqual([]);
+    expect(rules.filter((r) => r.sel.includes(LABEL))).toEqual([]);
+    expect(one(HEAD_ICON).decls).toEqual([['margin-right', '0']]);
     expect(rules.filter((r) => r.sel === HEAD_P)).toHaveLength(0);
   });
 
-  it('F7 @-блоки: (max-width: 879px) сразу перед (max-width: 759px), оба в конце файла', () => {
+  it('F7 @-блоки (с шага 8.9): два @container и (max-width: 759px) последним, в конце файла', () => {
     expect(blocks.map((b) => b.at)).toEqual([
       '@container (max-width: 359px)',
       '@container (max-width: 214px)',
-      M879,
       M759,
     ]);
     const top = rules.filter((r) => r.at === null);
     const lastTop = Math.max(...top.map((r) => r.pos));
-    const b879 = blocks.find((b) => b.at === M879)!;
     const b759 = blocks.find((b) => b.at === M759)!;
-    expect(b879.pos).toBeGreaterThan(lastTop);
-    expect(b759.pos).toBeGreaterThan(b879.pos);
+    expect(b759.pos).toBeGreaterThan(lastTop);
   });
 });

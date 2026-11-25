@@ -61,7 +61,11 @@ fn w4_command_registered_once() {
         1,
         "команда set_window_theme зарегистрирована ровно один раз: {list:?}"
     );
-    assert_eq!(list.len(), 7, "в списке команд 7 команд: {list:?}");
+    assert_eq!(
+        list.len(),
+        8,
+        "в списке команд 8 команд (с шага 8.9 — и window_control): {list:?}"
+    );
 }
 
 #[test]
