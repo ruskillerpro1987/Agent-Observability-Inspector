@@ -446,10 +446,60 @@ function matchesFullCargoTest(inner: string): boolean {
   return FULL_CARGO_TEST_RE.test(inner.trim());
 }
 
+const HASH_RE = /(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])/g;
+const HASH_LINE_SPLIT_RE = /[\s"'`«»()[\]{}<>,;=|*]+/;
+const HAS_EXTENSION_RE = /\.[\p{L}\p{N}]+$/u;
+
+function lineMentionsWrittenFile(
+  line: string,
+  writtenFiles: ReadonlySet<string>,
+  workspaceRoot: string,
+): boolean {
+  for (const rawToken of line.split(HASH_LINE_SPLIT_RE)) {
+    const token = rawToken.replace(/[.:]+$/, '');
+    if (token === '' || !HAS_EXTENSION_RE.test(token)) {
+      continue;
+    }
+    const rel = relativeTo(token, workspaceRoot)?.toLowerCase() ?? null;
+    if (rel !== null && writtenFiles.has(rel)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+function collectOwnHashes(
+  taskText: string,
+  writtenFiles: ReadonlySet<string>,
+  workspaceRoot: string,
+): Set<string> {
+  const own = new Set<string>();
+  if (writtenFiles.size === 0) {
+    return own;
+  }
+  for (const line of taskText.split('\n')) {
+    const lineHashes: string[] = [];
+    for (const m of line.matchAll(HASH_RE)) {
+      lineHashes.push(m[0].toLowerCase());
+    }
+    if (lineHashes.length === 0) {
+      continue;
+    }
+    if (lineMentionsWrittenFile(line, writtenFiles, workspaceRoot)) {
+      for (const h of lineHashes) {
+        own.add(h);
+      }
+    }
+  }
+  return own;
+}
+
 function checkHash(
   taskText: string | null,
   commands: readonly CommandRecord[],
   firstWriteStepIdx: number,
+  writtenFiles: ReadonlySet<string>,
+  workspaceRoot: string,
 ): ProcessCheck {
   const base = {
     id: 'hash_check' as const,
@@ -468,7 +518,7 @@ function checkHash(
 
   const hashes: string[] = [];
   const seen = new Set<string>();
-  for (const m of taskText.matchAll(/(?<![0-9a-fA-F])[0-9a-fA-F]{64}(?![0-9a-fA-F])/g)) {
+  for (const m of taskText.matchAll(HASH_RE)) {
     const h = m[0].toLowerCase();
     if (!seen.has(h)) {
       seen.add(h);
@@ -485,25 +535,44 @@ function checkHash(
     };
   }
 
+  const ownHashes = collectOwnHashes(taskText, writtenFiles, workspaceRoot);
   const eligibleCmds = commands.filter((c) => c.stepIdx < firstWriteStepIdx);
-  const missing: string[] = [];
+  const missingOther: string[] = [];
+  const missingOwn: string[] = [];
   let firstMatchStep: number | null = null;
+  let ownCount = 0;
 
   for (const h of hashes) {
-    const matchCmd = eligibleCmds.find((c) => c.output.toLowerCase().includes(h));
+    const isOwn = ownHashes.has(h);
+    if (isOwn) {
+      ownCount += 1;
+    }
+    const pool = isOwn ? commands : eligibleCmds;
+    const matchCmd = pool.find((c) => c.output.toLowerCase().includes(h));
     if (!matchCmd) {
-      missing.push(h.slice(0, 8));
+      if (isOwn) {
+        missingOwn.push(h.slice(0, 8));
+      } else {
+        missingOther.push(h.slice(0, 8));
+      }
     } else if (firstMatchStep === null || matchCmd.stepIdx < firstMatchStep) {
       firstMatchStep = matchCmd.stepIdx;
     }
   }
 
-  if (missing.length > 0) {
+  if (missingOther.length > 0 || missingOwn.length > 0) {
+    const detailParts: string[] = [];
+    if (missingOther.length > 0) {
+      detailParts.push(`Нет сверки до первой записи в проект: ${missingOther.join(', ')}`);
+    }
+    if (missingOwn.length > 0) {
+      detailParts.push(`Нет сверки хеша файла, записанного в сессии: ${missingOwn.join(', ')}`);
+    }
     return {
       ...base,
       status: 'missing',
       stepIdx: null,
-      detail: `Нет сверки до первой записи в проект: ${missing.join(', ')}`,
+      detail: detailParts.join('; '),
     };
   }
 
@@ -511,7 +580,10 @@ function checkHash(
     ...base,
     status: 'done',
     stepIdx: firstMatchStep,
-    detail: `Сверено хешей: ${hashes.length}`,
+    detail:
+      ownCount > 0
+        ? `Сверено хешей: ${hashes.length}; из них у файлов, записанных в сессии: ${ownCount}`
+        : `Сверено хешей: ${hashes.length}`,
   };
 }
 
@@ -627,11 +699,56 @@ function collectExemptFiles(commands: readonly CommandRecord[]): Set<string> {
   return exempt;
 }
 
+const VERIFY_MUTATION_LINE_RE = /^✔[ \t]*Мутации \[([^\]]+)\]:(.*)$/;
+const VERIFY_MUT_ID_RE = /\bMUT-\d+\b/g;
+
+function collectVerifyTaskMutations(
+  commands: readonly CommandRecord[],
+  workspaceRoot: string,
+  lastWriteSteps: ReadonlyMap<string, number>,
+): { stepIdx: number; files: Set<string> } | null {
+  const verifyCmds = commands.filter((c) => runsNodeScript(c.commandLine, 'verify_task'));
+  if (verifyCmds.length === 0) {
+    return null;
+  }
+  const lastVerify = verifyCmds[verifyCmds.length - 1];
+  const files = new Set<string>();
+  const cleanOut = stripAnsi(lastVerify.output);
+
+  for (const line of cleanOut.split(/\r?\n/)) {
+    const match = VERIFY_MUTATION_LINE_RE.exec(line);
+    if (!match) {
+      continue;
+    }
+    const rel = relativeTo(match[1], workspaceRoot)?.toLowerCase() ?? null;
+    if (rel === null) {
+      continue;
+    }
+    const lastWrite = lastWriteSteps.get(rel);
+    if (lastWrite === undefined || lastVerify.stepIdx <= lastWrite) {
+      continue;
+    }
+    const rest = match[2];
+    const parenIdx = rest.indexOf('(');
+    const beforeParen = parenIdx === -1 ? rest : rest.slice(0, parenIdx);
+    const mutIds = new Set<string>();
+    for (const m of beforeParen.matchAll(VERIFY_MUT_ID_RE)) {
+      mutIds.add(m[0]);
+    }
+    if (mutIds.size >= MIN_MUTATIONS_PER_FILE) {
+      files.add(rel);
+    }
+  }
+
+  return { stepIdx: lastVerify.stepIdx, files };
+}
+
 function checkMutations(
   logicFiles: readonly string[],
   commands: readonly CommandRecord[],
   workspaceRoot: string,
   processRules: ProcessRules | null | undefined,
+  lastWriteSteps: ReadonlyMap<string, number>,
 ): ProcessCheck {
   const label = 'Мутационные проверки (не менее 4 на файл)';
   if (logicFiles.length === 0) {
@@ -718,26 +835,48 @@ function checkMutations(
     }
   }
 
-  const parts = targetFiles.map(
-    (f) => `${f}: ${counts.get(f) ?? 0} из ${MIN_MUTATIONS_PER_FILE}`,
-  );
+  const verifyInfo = collectVerifyTaskMutations(commands, workspaceRoot, lastWriteSteps);
+  const creditedByVerify = new Set<string>();
+  if (verifyInfo !== null) {
+    for (const f of targetFiles) {
+      if ((counts.get(f) ?? 0) < MIN_MUTATIONS_PER_FILE && verifyInfo.files.has(f)) {
+        creditedByVerify.add(f);
+      }
+    }
+  }
+
+  const parts = targetFiles.map((f) => {
+    const count = counts.get(f) ?? 0;
+    const basePart = `${f}: ${count} из ${MIN_MUTATIONS_PER_FILE}`;
+    return creditedByVerify.has(f) && verifyInfo !== null
+      ? `${basePart}, ✔ по verify_task (шаг ${verifyInfo.stepIdx})`
+      : basePart;
+  });
   const baseDetail =
     survived > 0 ? `${parts.join('; ')}, выжило ${survived}` : parts.join('; ');
   const detail = `${baseDetail}${exemptSuffix}`;
 
-  const allDone = targetFiles.every((f) => (counts.get(f) ?? 0) >= MIN_MUTATIONS_PER_FILE);
+  const allDone = targetFiles.every(
+    (f) => (counts.get(f) ?? 0) >= MIN_MUTATIONS_PER_FILE || creditedByVerify.has(f),
+  );
   if (allDone) {
+    const doneStepIdx =
+      creditedByVerify.size > 0 && verifyInfo !== null
+        ? lastMutationStepIdx === null
+          ? verifyInfo.stepIdx
+          : Math.max(lastMutationStepIdx, verifyInfo.stepIdx)
+        : lastMutationStepIdx;
     return {
       id: 'mutations',
       label,
       status: 'done',
       severity: 'error',
-      stepIdx: lastMutationStepIdx,
+      stepIdx: doneStepIdx,
       detail,
     };
   }
 
-  const anyZero = targetFiles.some((f) => (counts.get(f) ?? 0) === 0);
+  const anyZero = targetFiles.some((f) => (counts.get(f) ?? 0) === 0 && !creditedByVerify.has(f));
   return {
     id: 'mutations',
     label,
@@ -978,6 +1117,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
 
   const writtenRels: string[] = [];
   const seenWritten = new Set<string>();
+  const lastWriteSteps = new Map<string, number>();
   let firstWriteStepIdx = Infinity;
 
   for (const acc of sortedAccesses) {
@@ -990,6 +1130,10 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
     }
     if (acc.stepIdx < firstWriteStepIdx) {
       firstWriteStepIdx = acc.stepIdx;
+    }
+    const prevLast = lastWriteSteps.get(rel);
+    if (prevLast === undefined || acc.stepIdx > prevLast) {
+      lastWriteSteps.set(rel, acc.stepIdx);
     }
     if (!seenWritten.has(rel)) {
       seenWritten.add(rel);
@@ -1048,7 +1192,7 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
   const processSuites = input.processRules?.suites;
 
   const checks: ProcessCheck[] = [
-    checkHash(input.taskText, sortedCommands, firstWriteStepIdx),
+    checkHash(input.taskText, sortedCommands, firstWriteStepIdx, seenWritten, input.workspaceRoot),
     checkEvidenceGate(
       'gate_typecheck',
       'Проверка типов через evidence',
@@ -1103,7 +1247,13 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
       matchesFullCargoTest,
       processSuites,
     ),
-    checkMutations(logicFiles, sortedCommands, input.workspaceRoot, input.processRules),
+    checkMutations(
+      logicFiles,
+      sortedCommands,
+      input.workspaceRoot,
+      input.processRules,
+      lastWriteSteps,
+    ),
     checkCaptureEvidence(codeChanged, sortedCommands),
     checkVerifyTask(codeChanged, sortedCommands),
     checkUiMeasure(uiChanged, sortedCommands),
