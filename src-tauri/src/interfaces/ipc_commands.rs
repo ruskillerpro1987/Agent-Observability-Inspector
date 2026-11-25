@@ -46,7 +46,25 @@ pub fn get_system_status() -> Result<SystemStatus, IpcError> {
     })
 }
 
-// CONTRACT-STUB: шаг 8.8 — заготовка темы окна; реализацию пишет builder по docs/tasks/step_8.8_tz.md §1.
-pub fn window_theme_from(_value: Option<&str>) -> Result<Option<tauri::Theme>, IpcError> {
-    todo!("CONTRACT-STUB: window_theme_from (шаг 8.8)")
+pub fn window_theme_from(value: Option<&str>) -> Result<Option<tauri::Theme>, IpcError> {
+    match value {
+        None => Ok(None),
+        Some("light") => Ok(Some(tauri::Theme::Light)),
+        Some("dark") => Ok(Some(tauri::Theme::Dark)),
+        Some(other) => Err(IpcError::new(
+            "invalid_theme",
+            format!("Неизвестная тема окна: {other}"),
+        )),
+    }
+}
+
+#[tauri::command]
+pub fn set_window_theme(
+    window: tauri::WebviewWindow,
+    theme: Option<String>,
+) -> Result<(), IpcError> {
+    let value = window_theme_from(theme.as_deref())?;
+    window
+        .set_theme(value)
+        .map_err(|e| IpcError::new("window_error", format!("Не удалось сменить тему окна: {e}")))
 }

@@ -79,22 +79,20 @@ export function App(): React.JSX.Element {
   return (
     <main className="container">
       <header className="app-header">
-        <h1>Agent Observability Inspector</h1>
-        <p>Pure Antigravity Edition</p>
+        <button
+          type="button"
+          aria-label={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
+          aria-expanded={!leftCollapsed}
+          aria-controls="left-panel"
+          onClick={toggleLeft}
+          title={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
+        >
+          <Icon name="layout-sidebar-left" />
+          <span className="header-btn__label">
+            {leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
+          </span>
+        </button>
         <div className="header-controls">
-          <button
-            type="button"
-            aria-label={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
-            aria-expanded={!leftCollapsed}
-            aria-controls="left-panel"
-            onClick={toggleLeft}
-            title={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
-          >
-            <Icon name="layout-sidebar-left" />
-            <span className="header-btn__label">
-              {leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
-            </span>
-          </button>
           <button
             type="button"
             aria-label={rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}

@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { useLayoutStore } from '../../store/useLayoutStore';
 import { useSessionStore, type SessionView } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
@@ -166,7 +167,8 @@ function SessionContent({
 export function SessionPane(): React.JSX.Element {
   const details = useSessionStore((state) => state.details);
   const detailsStatus = useSessionStore((state) => state.detailsStatus);
-  const [infoOpen, setInfoOpen] = useState<boolean>(true);
+  const infoOpen = !useLayoutStore((state) => state.infoCollapsed);
+  const toggleInfo = useLayoutStore((state) => state.toggleInfo);
 
   return (
     <section aria-label="Выбранная сессия">
@@ -183,7 +185,7 @@ export function SessionPane(): React.JSX.Element {
           key={details.cascade_id}
           details={details}
           infoOpen={infoOpen}
-          onToggleInfo={() => setInfoOpen((open) => !open)}
+          onToggleInfo={toggleInfo}
         />
       )}
     </section>

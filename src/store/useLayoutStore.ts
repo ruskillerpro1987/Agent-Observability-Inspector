@@ -17,6 +17,7 @@ export interface LayoutState {
   rightCollapsed: boolean;
   leftWidth: number;
   rightWidth: number;
+  infoCollapsed: boolean;
 }
 
 export interface LayoutActions {
@@ -25,6 +26,7 @@ export interface LayoutActions {
   toggleRight: () => void;
   setLeftWidth: (width: number) => void;
   setRightWidth: (width: number) => void;
+  toggleInfo: () => void;
   reset: () => void;
 }
 
@@ -36,6 +38,7 @@ interface LayoutPersistedData {
   rightCollapsed: boolean;
   leftWidth: number;
   rightWidth: number;
+  infoCollapsed: boolean;
 }
 
 function safeLoad(): LayoutPersistedData {
@@ -45,6 +48,7 @@ function safeLoad(): LayoutPersistedData {
     rightCollapsed: false,
     leftWidth: LEFT_DEFAULT,
     rightWidth: RIGHT_DEFAULT,
+    infoCollapsed: false,
   };
 
   try {
@@ -85,12 +89,18 @@ function safeLoad(): LayoutPersistedData {
         ? Math.min(RIGHT_MAX, Math.max(RIGHT_MIN, Math.round(parsed.rightWidth)))
         : defaults.rightWidth;
 
+    const infoCollapsed =
+      typeof parsed.infoCollapsed === 'boolean'
+        ? parsed.infoCollapsed
+        : defaults.infoCollapsed;
+
     return {
       theme,
       leftCollapsed,
       rightCollapsed,
       leftWidth,
       rightWidth,
+      infoCollapsed,
     };
   } catch {
     return defaults;
@@ -106,6 +116,7 @@ function safeSave(state: LayoutState): void {
         rightCollapsed: state.rightCollapsed,
         leftWidth: state.leftWidth,
         rightWidth: state.rightWidth,
+        infoCollapsed: state.infoCollapsed,
       };
       window.localStorage.setItem(LAYOUT_STORAGE_KEY, JSON.stringify(payload));
     }
@@ -150,6 +161,11 @@ export const useLayoutStore = create<LayoutStore>((set, get) => ({
     safeSave(get());
   },
 
+  toggleInfo: () => {
+    set((state) => ({ infoCollapsed: !state.infoCollapsed }));
+    safeSave(get());
+  },
+
   reset: () => {
     set({
       theme: 'system',
@@ -157,6 +173,7 @@ export const useLayoutStore = create<LayoutStore>((set, get) => ({
       rightCollapsed: false,
       leftWidth: LEFT_DEFAULT,
       rightWidth: RIGHT_DEFAULT,
+      infoCollapsed: false,
     });
     safeSave(get());
   },

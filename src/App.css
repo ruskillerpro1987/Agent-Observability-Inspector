@@ -1,5 +1,6 @@
 :root {
   --aoi-font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+  --aoi-font-mono: ui-monospace, Consolas, monospace;
 }
 
 body {
@@ -169,7 +170,7 @@ header p {
   overflow: hidden;
   white-space: nowrap;
   text-overflow: ellipsis;
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--aoi-font-mono);
 }
 
 aside {
@@ -209,6 +210,8 @@ aside {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  box-sizing: border-box;
+  height: 100%;
   padding: 10px 8px;
 }
 
@@ -270,6 +273,12 @@ aside {
   list-style: none;
   margin: 0;
   padding: 0;
+}
+
+.sidebar > [role="tree"] {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .sidebar [role="treeitem"] {
@@ -341,15 +350,16 @@ aside {
 
 .status-bar {
   padding: 2px 12px;
+  border-top: 1px solid var(--aoi-border);
   font-size: 12px;
-  background: var(--aoi-accent);
-  color: var(--aoi-accent-text);
+  background: var(--aoi-bg-panel);
+  color: var(--aoi-text-muted);
   flex: 0 0 auto;
 }
 
 .step-card {
-  border-color: var(--aoi-border) !important;
-  background: var(--aoi-bg-elevated);
+  border-color: transparent !important;
+  background: transparent;
 }
 
 article.step-card > header {
@@ -404,7 +414,8 @@ article.step-card > header {
   flex: 1 1 auto;
   min-width: 0;
   color: var(--aoi-text-muted);
-  font-size: 13px;
+  font-family: var(--aoi-font-mono);
+  font-size: 12px;
 }
 
 .step-row__problem {
@@ -519,7 +530,7 @@ article.step-card > header {
   margin: 0;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--aoi-font-mono);
   font-size: 12px;
 }
 
@@ -907,7 +918,7 @@ button.audit-row:hover {
   border-color: transparent;
   background: transparent;
   text-align: left;
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--aoi-font-mono);
 }
 
 .files-panel ul[aria-label="Файлы на шаге"] > li > button::before {
@@ -921,7 +932,7 @@ button.audit-row:hover {
 .files-panel h3 {
   margin: 8px 0 4px;
   overflow-wrap: anywhere;
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--aoi-font-mono);
   font-size: 12px;
   font-weight: 600;
   color: var(--aoi-text-muted);
@@ -937,7 +948,7 @@ button.audit-row:hover {
   border: 1px solid var(--aoi-border);
   border-radius: 4px;
   background: var(--aoi-bg);
-  font-family: ui-monospace, Consolas, monospace;
+  font-family: var(--aoi-font-mono);
   font-size: 12px;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
@@ -990,10 +1001,6 @@ button.audit-row:hover {
 }
 
 @media (max-width: 879px) {
-  .app-header > p {
-    display: none;
-  }
-
   .header-btn__label {
     position: absolute;
     width: 1px;
@@ -1003,7 +1010,7 @@ button.audit-row:hover {
     white-space: nowrap;
   }
 
-  .header-controls .codicon[class*='codicon-'].aoi-icon {
+  .app-header .codicon[class*='codicon-'].aoi-icon {
     margin-right: 0;
   }
 }
