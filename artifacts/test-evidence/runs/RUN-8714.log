@@ -1,0 +1,152 @@
+{
+  "chromeVersion": "158.0.8127.37",
+  "url": "http://localhost:1420/src/demo/index.html",
+  "results": [
+    {
+      "colorScheme": "dark",
+      "viewport": "1280x800",
+      "metrics": {
+        "localStorageLength": 0,
+        "dataTheme": "dark",
+        "headerBg": "rgb(30, 32, 37)",
+        "bodyBg": "rgb(23, 24, 28)",
+        "headerHeight": 39,
+        "headerUserSelect": "none",
+        "leftBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть панель сессий",
+          "ariaLabel": "Свернуть панель сессий"
+        },
+        "rightBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть инспектор",
+          "ariaLabel": "Свернуть инспектор"
+        },
+        "headerBtnLabelCount": 0,
+        "windowControlsCount": 0,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "clientHeight": 800,
+        "horizOverflow": false,
+        "codiconLoaded": true
+      },
+      "pageErrors": [],
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 404 (Not Found)"
+      ]
+    },
+    {
+      "colorScheme": "dark",
+      "viewport": "320x700",
+      "metrics": {
+        "localStorageLength": 0,
+        "dataTheme": "dark",
+        "headerBg": "rgb(30, 32, 37)",
+        "bodyBg": "rgb(23, 24, 28)",
+        "headerHeight": 39,
+        "headerUserSelect": "none",
+        "leftBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть панель сессий",
+          "ariaLabel": "Свернуть панель сессий"
+        },
+        "rightBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть инспектор",
+          "ariaLabel": "Свернуть инспектор"
+        },
+        "headerBtnLabelCount": 0,
+        "windowControlsCount": 0,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "scrollHeight": 700,
+        "clientHeight": 700,
+        "horizOverflow": false,
+        "codiconLoaded": true
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "colorScheme": "light",
+      "viewport": "1280x800",
+      "metrics": {
+        "localStorageLength": 0,
+        "dataTheme": "light",
+        "headerBg": "rgb(247, 248, 250)",
+        "bodyBg": "rgb(238, 240, 243)",
+        "headerHeight": 39,
+        "headerUserSelect": "none",
+        "leftBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть панель сессий",
+          "ariaLabel": "Свернуть панель сессий"
+        },
+        "rightBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть инспектор",
+          "ariaLabel": "Свернуть инспектор"
+        },
+        "headerBtnLabelCount": 0,
+        "windowControlsCount": 0,
+        "scrollWidth": 1280,
+        "clientWidth": 1280,
+        "scrollHeight": 800,
+        "clientHeight": 800,
+        "horizOverflow": false,
+        "codiconLoaded": true
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    },
+    {
+      "colorScheme": "light",
+      "viewport": "320x700",
+      "metrics": {
+        "localStorageLength": 0,
+        "dataTheme": "light",
+        "headerBg": "rgb(247, 248, 250)",
+        "bodyBg": "rgb(238, 240, 243)",
+        "headerHeight": 39,
+        "headerUserSelect": "none",
+        "leftBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть панель сессий",
+          "ariaLabel": "Свернуть панель сессий"
+        },
+        "rightBtn": {
+          "width": 36,
+          "height": 25.39,
+          "textContent": "",
+          "title": "Свернуть инспектор",
+          "ariaLabel": "Свернуть инспектор"
+        },
+        "headerBtnLabelCount": 0,
+        "windowControlsCount": 0,
+        "scrollWidth": 320,
+        "clientWidth": 320,
+        "scrollHeight": 700,
+        "clientHeight": 700,
+        "horizOverflow": false,
+        "codiconLoaded": true
+      },
+      "pageErrors": [],
+      "consoleErrors": []
+    }
+  ]
+}

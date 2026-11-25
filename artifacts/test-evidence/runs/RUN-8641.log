@@ -1,0 +1,1136 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css89.test.ts (6 tests | 2 failed) 20ms
+   ✓ App.css 8.9 — своя строка заголовка > C1 .app-header: прежние свойства и user-select: none последним (перетаскивание не выделяет текст) 2ms
+   ✓ App.css 8.9 — своя строка заголовка > C2 .window-controls: в строку, во всю высоту шапки, отступы шапки сняты (кнопки у правого края и от верха до линии) 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C3 .window-btn: ширина 46px, без отступов, рамки, скругления и фона; цвет текста — токен 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C4 наведение: кнопки окна — фон --aoi-bg-elevated; «Закрыть» — фон --aoi-error, значок цветом --aoi-bg 0ms
+   × App.css 8.9 — своя строка заголовка > C5 порядок: .header-controls, значки шапки, .window-controls, .window-btn, наведение, «Закрыть», .header-controls label — подряд 7ms
+     → expected [ '.header-controls', …(6) ] to deeply equal [ '.header-controls', …(6) ]
+   × App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- ровно четыре 9ms
+     → expected ':root {\n  --aoi-font-ui: -apple-syst…' not to contain 'header-btn__label'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css89.test.ts > App.css 8.9 — своя строка заголовка > C5 порядок: .header-controls, значки шапки, .window-controls, .window-btn, наведение, «Закрыть», .header-controls label — подряд
+AssertionError: expected [ '.header-controls', …(6) ] to deeply equal [ '.header-controls', …(6) ]
+
+- Expected
++ Received
+
+@@ -3,7 +3,7 @@
+    ".app-header .codicon[class*='codicon-'].aoi-icon",
+    ".window-controls",
+    ".window-btn",
+    "button.window-btn:where(:hover:not(:disabled))",
+    "button.window-btn--close:where(:hover:not(:disabled))",
+-   ".header-controls label",
++   ".header-btn__label",
+  ]
+
+ ❯ tests/app_css89.test.ts:95:61
+     93|   it('C5 порядок: .header-controls, значки шапки, .window-controls, .w…
+     94|     const start = idx('.header-controls');
+     95|     expect(rules.slice(start, start + 7).map((r) => r.sel)).toEqual([
+       |                                                             ^
+     96|       '.header-controls',
+     97|       HEAD_ICON,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/app_css89.test.ts > App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- ровно четыре
+AssertionError: expected ':root {\n  --aoi-font-ui: -apple-syst…' not to contain 'header-btn__label'
+
+- Expected
++ Received
+
+- header-btn__label
++ :root {
++   --aoi-font-ui: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
++   --aoi-font-mono: ui-monospace, Consolas, monospace;
++ }
++
++ body {
++   background: var(--aoi-bg);
++   color: var(--aoi-text);
++   font-family: var(--aoi-font-ui);
++   font-size: 13px;
++   line-height: 1.45;
++   margin: 0;
++ }
++
++ :focus-visible {
++   outline: 2px solid var(--aoi-focus);
++ }
++
++ button,
++ input,
++ select,
++ textarea {
++   font: inherit;
++   font-size: 12px;
++   color: var(--aoi-text);
++ }
++
++ button {
++   padding: 3px 10px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   background: var(--aoi-bg-elevated);
++   cursor: pointer;
++ }
++
++ button:where(:hover:not(:disabled)) {
++   border-color: var(--aoi-accent);
++ }
++
++ button:where(:disabled) {
++   opacity: 0.5;
++   cursor: default;
++ }
++
++ input[type="text"],
++ input[type="search"],
++ select,
++ textarea {
++   padding: 3px 6px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   background: var(--aoi-bg);
++ }
++
++ input[type="checkbox"],
++ input[type="radio"],
++ input[type="range"] {
++   accent-color: var(--aoi-accent);
++ }
++
++ summary {
++   cursor: pointer;
++ }
++
++ .container {
++   display: flex;
++   flex-direction: column;
++   height: 100vh;
++   overflow: hidden;
++ }
++
++ header {
++   padding: 12px 16px;
++   border-bottom: 1px solid var(--aoi-border);
++   background: var(--aoi-bg-panel);
++   flex: 0 0 auto;
++ }
++
++ .app-header {
++   display: flex;
++   flex-wrap: wrap;
++   align-items: center;
++   gap: 6px 10px;
++   padding: 6px 12px;
++   user-select: none;
++ }
++
++ header h1 {
++   margin: 0;
++   font-size: 13px;
++   line-height: 20px;
++ }
++
++ header p {
++   margin: 0;
++   font-size: 12px;
++   color: var(--aoi-text-muted);
++ }
++
++ .header-controls {
++   display: flex;
++   flex-wrap: wrap;
++   align-items: center;
++   gap: 6px;
++   margin-left: auto;
++ }
++
++ .app-header .codicon[class*='codicon-'].aoi-icon {
++   margin-right: 0;
++ }
++
++ .window-controls {
++   display: flex;
++   align-self: stretch;
++   margin: -6px -12px -6px 0;
++ }
++
++ .window-btn {
++   width: 46px;
++   min-height: 0;
++   padding: 0;
++   border: none;
++   border-radius: 0;
++   background: transparent;
++   color: var(--aoi-text);
++ }
++
++ button.window-btn:where(:hover:not(:disabled)) {
++   background: var(--aoi-bg-elevated);
++ }
++
++ button.window-btn--close:where(:hover:not(:disabled)) {
++   background: var(--aoi-error);
++   color: var(--aoi-bg);
++ }
++
++ .header-btn__label { display: none; } .header-controls label {
++   display: flex;
++   align-items: center;
++   gap: 6px;
++   font-size: 12px;
++   color: var(--aoi-text-muted);
++ }
++
++ .layout {
++   display: flex;
++   flex: 1 1 auto;
++   min-height: 0;
++   overflow: hidden;
++ }
++
++ .layout > section {
++   position: relative;
++   display: flex;
++   flex-direction: column;
++   box-sizing: border-box;
++   flex: 1 1 0%;
++   min-width: 360px;
++   min-height: 0;
++   overflow: hidden;
++   padding: 12px 16px;
++ }
++
++ .layout > section > * {
++   flex: 0 0 auto;
++ }
++
++ .layout > section > [role="list"] {
++   flex: 1 1 0%;
++   min-height: 0;
++ }
++
++ .layout > section > h2 {
++   margin: 0 0 6px;
++   font-size: 14px;
++ }
++
++ .session-info-toggle {
++   position: absolute;
++   top: 12px;
++   right: 16px;
++   padding: 1px 8px;
++   font-size: 11px;
++ }
++
++ .layout > section > dl {
++   display: grid;
++   grid-template-columns: max-content minmax(0, 1fr);
++   gap: 1px 12px;
++   margin: 0 0 8px;
++   font-size: 12px;
++ }
++
++ .layout > section > dl > dt {
++   color: var(--aoi-text-muted);
++ }
++
++ .layout > section > dl > dd {
++   margin: 0;
++   overflow: hidden;
++   white-space: nowrap;
++   text-overflow: ellipsis;
++   font-family: var(--aoi-font-mono);
++ }
++
++ aside {
++   flex: 0 0 360px;
++ }
++
++ .panel {
++   flex: 0 0 auto;
++   background: var(--aoi-bg-panel);
++   overflow: auto;
++   box-sizing: border-box;
++ }
++
++ .layout > .panel {
++   flex-shrink: 1;
++   min-width: 160px;
++ }
++
++ [data-panel="left"] {
++   border-right: 1px solid var(--aoi-border);
++ }
++
++ [data-panel="right"] {
++   border-left: 1px solid var(--aoi-border);
++   padding: 10px 12px;
++ }
++
++ [data-panel="right"] > h2 {
++   margin: 0 0 8px;
++   font-size: 11px;
++   letter-spacing: 0.06em;
++   text-transform: uppercase;
++   color: var(--aoi-text-muted);
++ }
++
++ .sidebar {
++   display: flex;
++   flex-direction: column;
++   gap: 8px;
++   box-sizing: border-box;
++   height: 100%;
++   padding: 10px 8px;
++ }
++
++ .sidebar-head {
++   display: flex;
++   flex-wrap: wrap;
++   align-items: center;
++   gap: 6px;
++ }
++
++ .sidebar-head h2 {
++   flex-basis: 100%;
++   margin: 0 auto 0 0;
++   font-size: 11px;
++   letter-spacing: 0.06em;
++   text-transform: uppercase;
++   color: var(--aoi-text-muted);
++ }
++
++ .sidebar-head button {
++   padding: 2px 8px;
++ }
++
++ .sidebar-controls {
++   display: grid;
++   grid-template-columns: repeat(auto-fit, minmax(122px, 1fr));
++   gap: 6px;
++ }
++
++ .sidebar-controls input[type="search"] {
++   grid-column: 1 / -1;
++ }
++
++ .sidebar-controls select {
++   min-width: 0;
++ }
++
++ .sidebar > p {
++   margin: 0;
++   font-size: 12px;
++   color: var(--aoi-text-muted);
++ }
++
++ .sidebar > section[aria-label="Открытый файл"] {
++   display: flex;
++   flex-direction: column;
++   align-items: flex-start;
++   gap: 2px;
++   font-size: 12px;
++ }
++
++ .sidebar > section[aria-label="Открытый файл"] > p {
++   margin: 0;
++   max-width: 100%;
++   overflow-wrap: anywhere;
++ }
++
++ .sidebar [role="tree"] {
++   list-style: none;
++   margin: 0;
++   padding: 0;
++ }
++
++ .sidebar > [role="tree"] {
++   flex: 0 1 auto;
++   min-height: 0;
++   overflow-y: auto;
++ }
++
++ .sidebar [role="treeitem"] {
++   display: flex;
++   align-items: flex-start;
++   gap: 2px;
++   margin-bottom: 1px;
++ }
++
++ .tree-toggle {
++   flex: 0 0 18px;
++   padding: 4px 0;
++   border: none;
++   background: transparent;
++   color: var(--aoi-text-muted);
++ }
++
++ .tree-row {
++   flex: 1 1 auto;
++   min-width: 0;
++   padding: 4px 8px;
++   border: none;
++   border-radius: 4px;
++   background: transparent;
++   text-align: left;
++   font-size: 11px;
++   color: var(--aoi-text-muted);
++ }
++
++ .sidebar [role="treeitem"]:not([aria-expanded]) > .tree-row {
++   margin-left: 20px;
++ }
++
++ .tree-row:hover {
++   background: var(--aoi-bg-elevated);
++ }
++
++ [role="treeitem"][aria-selected="true"] > .tree-row {
++   background: color-mix(in srgb, var(--aoi-accent) 18%, var(--aoi-bg-panel));
++   box-shadow: inset 2px 0 0 var(--aoi-accent);
++ }
++
++ .session-title,
++ .session-meta {
++   display: block;
++   overflow: hidden;
++   white-space: nowrap;
++   text-overflow: ellipsis;
++ }
++
++ .session-title {
++   font-size: 13px;
++   color: var(--aoi-text);
++ }
++
++ .resize-handle {
++   width: 4px;
++   cursor: col-resize;
++   flex: 0 0 4px;
++   background: transparent;
++   user-select: none;
++   transition: background 0.15s ease;
++ }
++
++ .resize-handle:hover,
++ .resize-handle:focus-visible {
++   background: var(--aoi-focus);
++ }
++
++ .status-bar {
++   padding: 2px 12px;
++   border-top: 1px solid var(--aoi-border);
++   font-size: 12px;
++   background: var(--aoi-bg-panel);
++   color: var(--aoi-text-muted);
++   flex: 0 0 auto;
++ }
++
++ .step-card {
++   border-color: transparent !important;
++   background: transparent;
++ }
++
++ article.step-card > header {
++   margin-bottom: 6px;
++   padding: 0 0 6px;
++   border-bottom: 1px solid var(--aoi-border);
++   background: transparent;
++ }
++
++ .step-row {
++   cursor: pointer;
++   padding: 3px 8px;
++   border: 1px solid transparent;
++   border-radius: 4px;
++   background: transparent;
++   color: var(--aoi-text);
++ }
++
++ .step-row:hover {
++   background: var(--aoi-bg-elevated);
++ }
++
++ .step-row--selected,
++ .step-row--selected:hover {
++   background: color-mix(in srgb, var(--aoi-accent) 18%, var(--aoi-bg));
++   box-shadow: inset 3px 0 0 var(--aoi-accent);
++ }
++
++ .step-row__head,
++ .step-row__summary {
++   white-space: nowrap;
++   overflow: hidden;
++   text-overflow: ellipsis;
++   line-height: 20px;
++ }
++
++ .step-row__idx {
++   flex: 0 0 auto;
++   min-width: 3ch;
++   text-align: right;
++   color: var(--aoi-text-muted);
++   font-variant-numeric: tabular-nums;
++ }
++
++ .step-row__type {
++   flex: 0 0 auto;
++   color: var(--aoi-text-muted);
++   font-size: 12px;
++ }
++
++ .step-row__summary {
++   flex: 1 1 auto;
++   min-width: 0;
++   color: var(--aoi-text-muted);
++   font-family: var(--aoi-font-mono);
++   font-size: 12px;
++ }
++
++ .step-row__problem {
++   flex: 0 0 auto;
++   padding: 0 6px;
++   border: 1px solid currentColor;
++   border-radius: 8px;
++   font-size: 12px;
++   line-height: 16px;
++ }
++
++ .step-row__problem--error {
++   color: var(--aoi-error);
++ }
++
++ .step-row__problem--cancelled {
++   color: var(--aoi-cancelled);
++ }
++
++ .step-row:focus-visible {
++   outline-offset: -2px;
++ }
++
++ .step-status[data-tone="error"] {
++   color: var(--aoi-error);
++   font-weight: 600;
++ }
++
++ .step-status[data-tone="cancelled"] {
++   color: var(--aoi-cancelled);
++   font-weight: 600;
++ }
++
++ .empty-state {
++   color: var(--aoi-text-muted);
++ }
++
++ .layout > section > .empty-state {
++   margin: auto;
++   max-width: 280px;
++   text-align: center;
++ }
++
++ [data-panel="right"] > .empty-state {
++   margin: 32px 0 0;
++   text-align: center;
++ }
++
++ .inspector-tabs {
++   display: flex;
++   flex-wrap: wrap;
++   gap: 2px;
++   margin-bottom: 8px;
++   border-bottom: 1px solid var(--aoi-border);
++   container-type: inline-size;
++ }
++
++ .inspector-tab {
++   padding: 4px 8px;
++   border: none;
++   border-bottom: 2px solid transparent;
++   border-radius: 0;
++   background: transparent;
++   color: var(--aoi-text-muted);
++   cursor: pointer;
++ }
++
++ .inspector-tab[aria-selected="true"] {
++   color: var(--aoi-text);
++   border-bottom-color: var(--aoi-accent);
++ }
++
++ .inspector-tab:hover {
++   color: var(--aoi-text);
++ }
++
++ @container (max-width: 359px) {
++   .inspector-tab[aria-selected="false"] > .inspector-tab__label {
++     position: absolute;
++     width: 1px;
++     height: 1px;
++     overflow: hidden;
++     clip-path: inset(50%);
++     white-space: nowrap;
++   }
++
++   .inspector-tab[aria-selected="false"] > .codicon[class*='codicon-'].aoi-icon {
++     margin-right: 0;
++   }
++ }
++
++ @container (max-width: 214px) {
++   .inspector-tab {
++     padding: 4px 6px;
++   }
++
++   .inspector-tab > .inspector-tab__label {
++     position: absolute;
++     width: 1px;
++     height: 1px;
++     overflow: hidden;
++     clip-path: inset(50%);
++     white-space: nowrap;
++   }
++
++   .inspector-tab > .codicon[class*='codicon-'].aoi-icon {
++     margin-right: 0;
++   }
++ }
++
++ .inspector-pre {
++   margin: 0;
++   white-space: pre-wrap;
++   overflow-wrap: anywhere;
++   font-family: var(--aoi-font-mono);
++   font-size: 12px;
++ }
++
++ .inspector-terminal {
++   padding: 8px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   background: var(--aoi-bg);
++   color: var(--aoi-text);
++ }
++
++ * {
++   scrollbar-width: thin;
++   scrollbar-color: var(--aoi-border) transparent;
++ }
++
++ .view-switch {
++   display: flex;
++   gap: 2px;
++   margin: 0 0 8px;
++   border-bottom: 1px solid var(--aoi-border);
++ }
++
++ .view-switch button {
++   padding: 5px 12px;
++   border: none;
++   border-bottom: 2px solid transparent;
++   border-radius: 0;
++   background: transparent;
++   color: var(--aoi-text-muted);
++   cursor: pointer;
++ }
++
++ .view-switch button[aria-pressed="true"] {
++   color: var(--aoi-text);
++   border-bottom-color: var(--aoi-accent);
++ }
++
++ .view-switch button:hover {
++   color: var(--aoi-text);
++ }
++
++ .layout > section > .audit-panel {
++   flex: 1 1 0%;
++   min-height: 0;
++   overflow: auto;
++ }
++
++ .audit-settings {
++   margin: 8px 0 12px;
++   padding: 6px 10px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   background: var(--aoi-bg-panel);
++ }
++
++ .audit-settings > summary {
++   font-size: 12px;
++   color: var(--aoi-text-muted);
++ }
++
++ .audit-settings[open] > summary {
++   margin-bottom: 8px;
++ }
++
++ .audit-settings > .audit-form {
++   margin-bottom: 0;
++ }
++
++ .audit-form {
++   display: flex;
++   flex-direction: column;
++   gap: 8px;
++   margin-bottom: 12px;
++   font-size: 12px;
++   color: var(--aoi-text-muted);
++ }
++
++ .audit-form label {
++   display: flex;
++   flex-direction: column;
++   gap: 3px;
++ }
++
++ .audit-form label:has(> input[type="checkbox"]) {
++   flex-direction: row;
++   align-items: center;
++   gap: 6px;
++   color: var(--aoi-text);
++ }
++
++ .audit-form input[type="text"],
++ .audit-form textarea {
++   width: 100%;
++   box-sizing: border-box;
++   background: var(--aoi-bg);
++   color: var(--aoi-text);
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   padding: 4px 8px;
++ }
++
++ .audit-form textarea {
++   min-height: 44px;
++   resize: vertical;
++ }
++
++ .audit-panel h3,
++ .subagents-panel h3 {
++   margin: 12px 0 6px;
++   font-size: 13px;
++ }
++
++ .audit-verdict {
++   display: inline-block;
++   padding: 2px 10px;
++   border: 1px solid currentColor;
++   border-radius: 10px;
++   font-weight: 600;
++ }
++
++ .audit-verdict[data-verdict="clean"] {
++   color: var(--aoi-ok);
++ }
++
++ .audit-verdict[data-verdict="warnings"] {
++   color: var(--aoi-cancelled);
++ }
++
++ .audit-verdict[data-verdict="violations"] {
++   color: var(--aoi-error);
++ }
++
++ .audit-errors {
++   color: var(--aoi-error);
++ }
++
++ .audit-row {
++   display: block;
++   width: 100%;
++   box-sizing: border-box;
++   text-align: left;
++   overflow-wrap: anywhere;
++   font: inherit;
++   color: var(--aoi-text);
++   background: transparent;
++   border: none;
++   border-left: 3px solid transparent;
++   padding: 2px 4px;
++ }
++
++ .audit-row[data-tone="error"] {
++   border-left-color: var(--aoi-error);
++ }
++
++ .audit-row[data-tone="warning"] {
++   border-left-color: var(--aoi-cancelled);
++ }
++
++ .audit-row[data-tone="ok"] {
++   border-left-color: var(--aoi-ok);
++ }
++
++ .audit-row[data-tone="na"] {
++   color: var(--aoi-text-muted);
++ }
++
++ .audit-row:has(> .audit-mark) {
++   position: relative;
++ }
++
++ .audit-mark {
++   position: absolute;
++   width: 1px;
++   height: 1px;
++   overflow: hidden;
++   clip-path: inset(50%);
++   white-space: nowrap;
++ }
++
++ .audit-row > .codicon-pass.aoi-icon {
++   color: var(--aoi-ok);
++ }
++
++ .audit-row > .codicon-error.aoi-icon {
++   color: var(--aoi-error);
++ }
++
++ .audit-row > .codicon-question.aoi-icon,
++ .audit-row > .codicon-warning.aoi-icon {
++   color: var(--aoi-cancelled);
++ }
++
++ button.audit-row {
++   cursor: pointer;
++ }
++
++ button.audit-row:hover {
++   background: var(--aoi-bg-elevated);
++ }
++
++ .audit-panel pre {
++   white-space: pre-wrap;
++   overflow-wrap: anywhere;
++ }
++
++ .audit-panel ul {
++   list-style: none;
++   padding: 0;
++ }
++
++ .audit-actions {
++   display: flex;
++   align-items: center;
++   flex-wrap: wrap;
++   gap: 8px;
++   margin: 8px 0;
++ }
++
++ .telemetry-header {
++   display: flex;
++   flex-direction: column;
++   gap: 2px;
++   max-height: 220px;
++   overflow-y: auto;
++   margin: 0 0 8px;
++   padding: 6px 10px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   background: var(--aoi-bg-panel);
++   font-size: 12px;
++ }
++
++ .telemetry-row {
++   display: flex;
++   flex-wrap: wrap;
++   align-items: center;
++   gap: 6px;
++ }
++
++ .telemetry-step-btn {
++   padding: 1px 6px;
++   font-size: 12px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 3px;
++   background: var(--aoi-bg-elevated);
++   color: var(--aoi-text);
++   cursor: pointer;
++ }
++
++ .telemetry-step-btn:disabled {
++   opacity: 0.5;
++   cursor: not-allowed;
++ }
++
++ .telemetry-alert {
++   color: var(--aoi-error);
++ }
++
++ .layout > section > .subagents-panel {
++   flex: 1 1 0%;
++   min-height: 0;
++   overflow: auto;
++ }
++
++ .subagents-panel pre {
++   white-space: pre-wrap;
++   overflow-wrap: anywhere;
++ }
++
++ .subagents-panel ul {
++   list-style: none;
++   padding: 0;
++ }
++
++ .subagents-panel button.audit-row {
++   font: inherit;
++ }
++
++ .subagent-card {
++   margin: 0 0 6px;
++   padding: 4px 8px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   background: var(--aoi-bg-panel);
++   overflow-wrap: anywhere;
++ }
++
++ .subagent-card[data-attention="true"] {
++   border-left: 3px solid var(--aoi-cancelled);
++ }
++
++ .session-jump {
++   margin: 2px 4px;
++   padding: 1px 6px;
++   font-size: 12px;
++   border: 1px solid var(--aoi-border);
++   border-radius: 3px;
++   background: var(--aoi-bg-elevated);
++   color: var(--aoi-text);
++   cursor: pointer;
++   overflow-wrap: anywhere;
++ }
++
++ .layout > section > .files-panel {
++   flex: 1 1 0%;
++   min-height: 0;
++   overflow: auto;
++ }
++
++ .files-toolbar {
++   position: sticky;
++   top: 0;
++   z-index: 1;
++   display: flex;
++   flex-wrap: wrap;
++   align-items: center;
++   gap: 4px 12px;
++   margin-bottom: 8px;
++   padding-bottom: 6px;
++   border-bottom: 1px solid var(--aoi-border);
++   background: var(--aoi-bg);
++ }
++
++ .files-toolbar > .timetravel-bar {
++   flex: 1 1 100%;
++   margin-bottom: 0;
++ }
++
++ .files-toolbar > [role="radiogroup"] {
++   margin-bottom: 0;
++ }
++
++ .timetravel-bar {
++   display: flex;
++   flex-wrap: wrap;
++   align-items: center;
++   gap: 6px;
++   margin-bottom: 8px;
++ }
++
++ .timetravel-bar button {
++   padding: 2px 8px;
++ }
++
++ .timetravel-bar input[type="range"] {
++   flex: 1 1 60px;
++   min-width: 60px;
++ }
++
++ .timetravel-bar span {
++   font-size: 12px;
++   color: var(--aoi-text-muted);
++   font-variant-numeric: tabular-nums;
++ }
++
++ .files-panel [role="radiogroup"] {
++   display: flex;
++   flex-wrap: wrap;
++   gap: 12px;
++   margin-bottom: 8px;
++   font-size: 12px;
++ }
++
++ .files-panel ul {
++   margin: 0 0 8px;
++   padding: 0;
++   list-style: none;
++ }
++
++ .files-panel ul[aria-label="Файлы на шаге"] > li {
++   display: flex;
++   align-items: center;
++   gap: 6px;
++   font-size: 11px;
++   color: var(--aoi-text-muted);
++ }
++
++ .files-panel ul[aria-label="Файлы на шаге"] > li > button {
++   min-width: 0;
++   overflow: hidden;
++   white-space: nowrap;
++   text-overflow: ellipsis;
++   direction: rtl;
++   border-color: transparent;
++   background: transparent;
++   text-align: left;
++   font-family: var(--aoi-font-mono);
++ }
++
++ .files-panel ul[aria-label="Файлы на шаге"] > li > button::before {
++   content: "\200E";
++ }
++
++ .files-panel ul[aria-label="Файлы на шаге"] > li > button:hover {
++   background: var(--aoi-bg-elevated);
++ }
++
++ .files-panel h3 {
++   margin: 8px 0 4px;
++   overflow-wrap: anywhere;
++   font-family: var(--aoi-font-mono);
++   font-size: 12px;
++   font-weight: 600;
++   color: var(--aoi-text-muted);
++ }
++
++ .files-panel ul[aria-label="Проверки"] {
++   font-size: 12px;
++   color: var(--aoi-text-muted);
++ }
++
++ .diff-lines {
++   padding: 6px 0;
++   border: 1px solid var(--aoi-border);
++   border-radius: 4px;
++   background: var(--aoi-bg);
++   font-family: var(--aoi-font-mono);
++   font-size: 12px;
++   white-space: pre-wrap;
++   overflow-wrap: anywhere;
++ }
++
++ .diff-lines > div {
++   display: flex;
++   padding: 0 8px;
++ }
++
++ .diff-lines > div > span:first-child {
++   flex: 0 0 2ch;
++   color: var(--aoi-text-muted);
++ }
++
++ .diff-lines > div[data-kind="add"] {
++   background: color-mix(in srgb, var(--aoi-ok) 16%, var(--aoi-bg));
++ }
++
++ .diff-lines > div[data-kind="del"] {
++   background: color-mix(in srgb, var(--aoi-error) 16%, var(--aoi-bg));
++ }
++
++                      
++ .codicon[class*='codicon-'].aoi-icon {
++   font-size: 14px;
++   vertical-align: -3px;
++   margin-right: 5px;
++ }
++
++ .step-row__problem > .codicon[class*='codicon-'].aoi-icon {
++   font-size: 12px;
++   vertical-align: -2px;
++   margin-right: 3px;
++ }
++
++ .empty-state > .codicon[class*='codicon-'].aoi-icon {
++   display: block;
++   margin: 0 auto 10px;
++   font-size: 36px;
++   opacity: 0.6;
++ }
++
++ .subagent-card > summary > .aoi-icon {
++   color: var(--aoi-ok);
++ }
++
++ .subagent-card[data-attention="true"] > summary > .aoi-icon {
++   color: var(--aoi-cancelled);
++ }
++
++ @media (max-width: 759px) {
++   .layout {
++     flex-direction: column;
++     overflow-y: auto;
++   }
++
++   .layout > .panel {
++     flex: 0 0 auto;
++     width: auto !important;
++     min-width: 0;
++     max-height: 45%;
++   }
++
++   [data-panel="left"] {
++     border-right: none;
++     border-bottom: 1px solid var(--aoi-border);
++   }
++
++   [data-panel="right"] {
++     border-left: none;
++     border-top: 1px solid var(--aoi-border);
++   }
++
++   .resize-handle {
++     display: none;
++   }
++
++   .layout > section {
++     flex: 0 0 auto;
++     min-width: 0;
++     height: 85%;
++     min-height: 320px;
++   }
++ }
++
+
+ ❯ tests/app_css89.test.ts:108:23
+    106| 
+    107|   it('C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни …
+    108|     expect(clean).not.toContain('header-btn__label');
+       |                       ^
+    109|     expect(clean).not.toContain('879px');
+    110|     expect(rules.filter((r) => r.sel.includes('window-')).map((r) => r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  21:07:21
+   Duration  370ms (transform 34ms, setup 0ms, collect 35ms, tests 20ms, environment 0ms, prepare 93ms)
+

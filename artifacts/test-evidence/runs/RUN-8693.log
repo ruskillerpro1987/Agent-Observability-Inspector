@@ -1,0 +1,14 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.80s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

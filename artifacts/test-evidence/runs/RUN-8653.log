@@ -1,0 +1,42 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.titlebar89.test.tsx (5 tests | 1 failed) 216ms
+   ✓ 8.9 шапка — своя строка заголовка > A1 в Tauri: кнопка панели сессий, .header-controls, затем .window-controls последним; кнопок окна три 57ms
+   ✓ 8.9 шапка — своя строка заголовка > A2 вне Tauri (демо-стенд): кнопок окна нет, команд окна нет 11ms
+   × 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label 18ms
+     → expected <span class="header-btn__label"></span> to have a length of +0 but got 1
+   ✓ 8.9 шапка — своя строка заголовка > A4 шапка перетаскивает окно: нажатие на пустом месте + движение → start_drag; на кнопке и выборе темы — нет 108ms
+   ✓ 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет 21ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.titlebar89.test.tsx > 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label
+AssertionError: expected <span class="header-btn__label"></span> to have a length of +0 but got 1
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ src/App.titlebar89.test.tsx:88:61
+     86|   it('A3 кнопки панелей — только значок: без текста и без .header-btn_…
+     87|     await renderApp(true);
+     88|     expect(document.querySelectorAll('.header-btn__label')).toHaveLeng…
+       |                                                             ^
+     89|     for (const name of ['Свернуть панель сессий', 'Свернуть инспектор'…
+     90|       const btn = screen.getByRole('button', { name });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  21:08:42
+   Duration  2.11s (transform 411ms, setup 0ms, collect 713ms, tests 216ms, environment 783ms, prepare 147ms)
+

@@ -1,0 +1,51 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css89.test.ts (6 tests | 1 failed) 12ms
+   ✓ App.css 8.9 — своя строка заголовка > C1 .app-header: прежние свойства и user-select: none последним (перетаскивание не выделяет текст) 2ms
+   × App.css 8.9 — своя строка заголовка > C2 .window-controls: в строку, во всю высоту шапки, отступы шапки сняты (кнопки у правого края и от верха до линии) 7ms
+     → expected [ [ 'display', 'flex' ], …(2) ] to deeply equal [ [ 'display', 'flex' ], …(2) ]
+   ✓ App.css 8.9 — своя строка заголовка > C3 .window-btn: ширина 46px, без отступов, рамки, скругления и фона; цвет текста — токен 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C4 наведение: кнопки окна — фон --aoi-bg-elevated; «Закрыть» — фон --aoi-error, значок цветом --aoi-bg 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C5 порядок: .header-controls, значки шапки, .window-controls, .window-btn, наведение, «Закрыть», .header-controls label — подряд 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- ровно четыре 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css89.test.ts > App.css 8.9 — своя строка заголовка > C2 .window-controls: в строку, во всю высоту шапки, отступы шапки сняты (кнопки у правого края и от верха до линии)
+AssertionError: expected [ [ 'display', 'flex' ], …(2) ] to deeply equal [ [ 'display', 'flex' ], …(2) ]
+
+- Expected
++ Received
+
+@@ -7,8 +7,8 @@
+      "align-self",
+      "stretch",
+    ],
+    [
+      "margin",
+-     "-6px -12px -6px 0",
++     "0",
+    ],
+  ]
+
+ ❯ tests/app_css89.test.ts:66:28
+     64| 
+     65|   it('C2 .window-controls: в строку, во всю высоту шапки, отступы шапк…
+     66|     expect(one(WIN).decls).toEqual([
+       |                            ^
+     67|       ['display', 'flex'],
+     68|       ['align-self', 'stretch'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:07:12
+   Duration  371ms (transform 32ms, setup 0ms, collect 34ms, tests 12ms, environment 0ms, prepare 97ms)
+

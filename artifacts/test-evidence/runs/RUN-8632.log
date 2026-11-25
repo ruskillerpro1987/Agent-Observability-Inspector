@@ -1,0 +1,52 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css89.test.ts (6 tests | 1 failed) 12ms
+   × App.css 8.9 — своя строка заголовка > C1 .app-header: прежние свойства и user-select: none последним (перетаскивание не выделяет текст) 9ms
+     → expected [ [ 'display', 'flex' ], …(4) ] to deeply equal [ [ 'display', 'flex' ], …(5) ]
+   ✓ App.css 8.9 — своя строка заголовка > C2 .window-controls: в строку, во всю высоту шапки, отступы шапки сняты (кнопки у правого края и от верха до линии) 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C3 .window-btn: ширина 46px, без отступов, рамки, скругления и фона; цвет текста — токен 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C4 наведение: кнопки окна — фон --aoi-bg-elevated; «Закрыть» — фон --aoi-error, значок цветом --aoi-bg 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C5 порядок: .header-controls, значки шапки, .window-controls, .window-btn, наведение, «Закрыть», .header-controls label — подряд 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- ровно четыре 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css89.test.ts > App.css 8.9 — своя строка заголовка > C1 .app-header: прежние свойства и user-select: none последним (перетаскивание не выделяет текст)
+AssertionError: expected [ [ 'display', 'flex' ], …(4) ] to deeply equal [ [ 'display', 'flex' ], …(5) ]
+
+- Expected
++ Received
+
+@@ -17,10 +17,6 @@
+    ],
+    [
+      "padding",
+      "6px 12px",
+    ],
+-   [
+-     "user-select",
+-     "none",
+-   ],
+  ]
+
+ ❯ tests/app_css89.test.ts:54:38
+     52| describe('App.css 8.9 — своя строка заголовка', () => {
+     53|   it('C1 .app-header: прежние свойства и user-select: none последним (…
+     54|     expect(one('.app-header').decls).toEqual([
+       |                                      ^
+     55|       ['display', 'flex'],
+     56|       ['flex-wrap', 'wrap'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  21:07:08
+   Duration  380ms (transform 35ms, setup 0ms, collect 39ms, tests 12ms, environment 0ms, prepare 85ms)
+

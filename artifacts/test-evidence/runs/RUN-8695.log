@@ -1,0 +1,31 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.85s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... FAILED
+
+failures:
+
+---- c5_command_dispatches_window_calls stdout ----
+
+thread 'c5_command_dispatches_window_calls' (3764) panicked at tests\window_control89_test.rs:173:28:
+return Ok(false):  {
+            window.close().map_err(window_error)?;
+            return Ok(true);
+        }
+        
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    c5_command_dispatches_window_calls
+
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test window_control89_test`

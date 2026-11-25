@@ -1,0 +1,60 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/shell/WindowControls89.test.tsx (17 tests | 2 failed) 227ms
+   ✓ 8.9 inTauriWindow и windowControl > K1 inTauriWindow — по globalThis.isTauri 2ms
+   ✓ 8.9 inTauriWindow и windowControl > K2 windowControl: команда window_control с { action }, ответ — развёрнуто ли окно 2ms
+   × 8.9 inTauriWindow и windowControl > K3 ошибка команды: null и console.error с текстом, действием и самой ошибкой; отказ не уходит наружу 6ms
+     → expected "error" to be called 1 times, but got 0 times
+   ✓ 8.9 WindowControls — кнопки окна > B1 вне Tauri ничего не рисует и ничего не вызывает 14ms
+   ✓ 8.9 WindowControls — кнопки окна > B2 в Tauri: при появлении спрашивает state; три кнопки по порядку — «Свернуть», «Развернуть», «Закрыть», только значки 22ms
+   ✓ 8.9 WindowControls — кнопки окна > B3 окно уже развёрнуто при появлении → средняя кнопка «Восстановить окно» со значком chrome-restore 7ms
+   ✓ 8.9 WindowControls — кнопки окна > B4 «Развернуть» → toggle_maximize, кнопка становится «Восстановить»; ещё раз — обратно 102ms
+   ✓ 8.9 WindowControls — кнопки окна > B5 «Свернуть» → minimize, «Закрыть» → close; по одной команде на щелчок 8ms
+   ✓ 8.9 WindowControls — кнопки окна > B6 смена размера окна (Win+стрелки, двойной щелчок, прилипание) → state и новая кнопка; после ухода — не слушает 5ms
+   × 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error 8ms
+     → expected "error" to be called 1 times, but got 0 times
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D1 нажатие левой кнопки на пустом месте + движение → одна команда start_drag 12ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D2 на тексте внутри шапки (не элемент управления) — тоже перетаскивание 3ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D3 на кнопке, значке кнопки, выборе (в подписи и без), подписи, ссылке, поле, role=button — не перетаскивает 16ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D4 без движения, после отпускания, правой кнопкой, вторым нажатием двойного щелчка, без зажатой кнопки — не перетаскивает 6ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего 6ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D6 двойной щелчок отменяет начатое нажатие: движение после него не перетаскивает 4ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D7 вне Tauri ни нажатие с движением, ни двойной щелчок ничего не вызывают 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 inTauriWindow и windowControl > K3 ошибка команды: null и console.error с текстом, действием и самой ошибкой; отказ не уходит наружу
+AssertionError: expected "error" to be called 1 times, but got 0 times
+ ❯ src/components/shell/WindowControls89.test.tsx:108:17
+    106|     fail = 'minimize';
+    107|     await expect(windowControl('minimize')).resolves.toBeNull();
+    108|     expect(err).toHaveBeenCalledTimes(1);
+       |                 ^
+    109|     const [text, action, cause] = err.mock.calls[0];
+    110|     expect(text).toBe('AOI: не удалось выполнить действие с окном');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error
+AssertionError: expected "error" to be called 1 times, but got 0 times
+ ❯ src/components/shell/WindowControls89.test.tsx:200:17
+    198|     await flush();
+    199|     expectButtons('Развернуть окно');
+    200|     expect(err).toHaveBeenCalledTimes(1);
+       |                 ^
+    201|     fail = 'state';
+    202|     maximized = true;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+   Start at  21:09:22
+   Duration  1.77s (transform 87ms, setup 0ms, collect 303ms, tests 227ms, environment 855ms, prepare 126ms)
+

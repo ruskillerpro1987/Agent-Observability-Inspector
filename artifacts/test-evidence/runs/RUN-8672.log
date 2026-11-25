@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 246ms
+
+ Test Files  1 passed (1)
+      Tests  17 passed (17)
+   Start at  21:09:25
+   Duration  2.11s (transform 78ms, setup 0ms, collect 251ms, tests 246ms, environment 1.13s, prepare 109ms)
+

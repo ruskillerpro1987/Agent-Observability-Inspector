@@ -1,0 +1,89 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/shell/WindowControls89.test.tsx (17 tests | 2 failed) 188ms
+   ✓ 8.9 inTauriWindow и windowControl > K1 inTauriWindow — по globalThis.isTauri 1ms
+   ✓ 8.9 inTauriWindow и windowControl > K2 windowControl: команда window_control с { action }, ответ — развёрнуто ли окно 2ms
+   ✓ 8.9 inTauriWindow и windowControl > K3 ошибка команды: null и console.error с текстом, действием и самой ошибкой; отказ не уходит наружу 1ms
+   ✓ 8.9 WindowControls — кнопки окна > B1 вне Tauri ничего не рисует и ничего не вызывает 12ms
+   ✓ 8.9 WindowControls — кнопки окна > B2 в Tauri: при появлении спрашивает state; три кнопки по порядку — «Свернуть», «Развернуть», «Закрыть», только значки 17ms
+   ✓ 8.9 WindowControls — кнопки окна > B3 окно уже развёрнуто при появлении → средняя кнопка «Восстановить окно» со значком chrome-restore 5ms
+   ✓ 8.9 WindowControls — кнопки окна > B4 «Развернуть» → toggle_maximize, кнопка становится «Восстановить»; ещё раз — обратно 87ms
+   ✓ 8.9 WindowControls — кнопки окна > B5 «Свернуть» → minimize, «Закрыть» → close; по одной команде на щелчок 7ms
+   ✓ 8.9 WindowControls — кнопки окна > B6 смена размера окна (Win+стрелки, двойной щелчок, прилипание) → state и новая кнопка; после ухода — не слушает 4ms
+   ✓ 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error 10ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D1 нажатие левой кнопки на пустом месте + движение → одна команда start_drag 8ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D2 на тексте внутри шапки (не элемент управления) — тоже перетаскивание 3ms
+   × 8.9 useWindowDrag — перетаскивание за шапку > D3 на кнопке, значке кнопки, выборе (в подписи и без), подписи, ссылке, поле, role=button — не перетаскивает 18ms
+     → expected [ 'start_drag', 'start_drag', …(7) ] to deeply equal []
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D4 без движения, после отпускания, правой кнопкой, вторым нажатием двойного щелчка, без зажатой кнопки — не перетаскивает 3ms
+   × 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего 4ms
+     → expected [ 'toggle_maximize', …(4) ] to deeply equal [ Array(2) ]
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D6 двойной щелчок отменяет начатое нажатие: движение после него не перетаскивает 2ms
+   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D7 вне Tauri ни нажатие с движением, ни двойной щелчок ничего не вызывают 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D3 на кнопке, значке кнопки, выборе (в подписи и без), подписи, ссылке, поле, role=button — не перетаскивает
+AssertionError: expected [ 'start_drag', 'start_drag', …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "start_drag",
++   "start_drag",
++   "start_drag",
++   "start_drag",
++   "start_drag",
++   "start_drag",
++   "start_drag",
++   "start_drag",
++   "start_drag",
++ ]
+
+ ❯ src/components/shell/WindowControls89.test.tsx:295:23
+    293|     }
+    294|     await flush();
+    295|     expect(actions()).toEqual([]);
+       |                       ^
+    296|   });
+    297| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего
+AssertionError: expected [ 'toggle_maximize', …(4) ] to deeply equal [ Array(2) ]
+
+- Expected
++ Received
+
+  [
+    "toggle_maximize",
+    "toggle_maximize",
++   "toggle_maximize",
++   "toggle_maximize",
++   "toggle_maximize",
+  ]
+
+ ❯ src/components/shell/WindowControls89.test.tsx:331:23
+    329|     fireEvent.doubleClick(hdr(), { button: 2 });
+    330|     await flush();
+    331|     expect(actions()).toEqual(['toggle_maximize', 'toggle_maximize']);
+       |                       ^
+    332|   });
+    333| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 15 passed (17)
+   Start at  21:09:32
+   Duration  1.55s (transform 60ms, setup 0ms, collect 191ms, tests 188ms, environment 788ms, prepare 90ms)
+
