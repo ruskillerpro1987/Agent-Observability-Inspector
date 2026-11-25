@@ -1,0 +1,24 @@
+Задача cbc3158..9b3de20 · последний коммит с кодом 4f5072e
+✔ Роли (check_roles): ROLES OK, 5 коммитов
+✔ Красный гейт [UNIT]: RUN-8534 на 500600c: exit 1, 4375 passed, 44 failed
+✔ Красный гейт [RUST]: RUN-8536 на 500600c: exit 101, 414 passed, 5 failed
+✔ Зелёный гейт [UNIT]: RUN-8542 на 4f5072e: 4419 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-8541 на 4f5072e: 419 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-8537 на 4f5072e: exit 0
+✔ Обязательная команда «npm run build»: RUN-8538 на 4f5072e: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-8539 на 4f5072e: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-8540 на 4f5072e: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-8620 на 4f5072e: 4419 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-8621 на 4f5072e: 419 passed, 0 failed
+✔ Мутации [src-tauri/src/interfaces/ipc_commands.rs]: MUT-022, MUT-023, MUT-024, MUT-025 (4/4 разных KILLED на текущей версии, на 4f5072e: MUT-022, MUT-023, MUT-024, MUT-025)
+✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005 (5/4 разных KILLED на текущей версии, на 4f5072e: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005)
+✔ Мутации [src/App.tsx]: MUT-018, MUT-019, MUT-020, MUT-021 (4/4 разных KILLED на текущей версии, на 4f5072e: MUT-018, MUT-019, MUT-020, MUT-021)
+✔ Мутации [src/components/session/SessionPane.tsx]: MUT-010, MUT-011, MUT-012, MUT-013 (4/4 разных KILLED на текущей версии, на 4f5072e: MUT-010, MUT-011, MUT-012, MUT-013)
+✔ Мутации [src/store/useLayoutStore.ts]: MUT-014, MUT-015, MUT-016, MUT-017 (4/4 разных KILLED на текущей версии, на 4f5072e: MUT-014, MUT-015, MUT-016, MUT-017)
+✔ Мутации [src/theme/useThemeEffect.ts]: MUT-006, MUT-007, MUT-008, MUT-009 (4/4 разных KILLED на текущей версии, на 4f5072e: MUT-006, MUT-007, MUT-008, MUT-009)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 88
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ мутации для src-tauri/src/lib.rs не требуются по трейлеру Mutation-Exempt: только регистрация команды set_window_theme — аудитор проверяет обоснование
+TASK DONE
