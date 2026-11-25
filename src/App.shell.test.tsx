@@ -55,12 +55,12 @@ beforeEach(() => {
 afterEach(cleanup);
 
 describe('каркас', () => {
-  it('S1: main.container, один h1, подзаголовок, три области в порядке слева→центр→справа, статус-бар', () => {
+  it('S1: main.container, без h1 и подзаголовка (шаг 8.8), три области в порядке слева→центр→справа, статус-бар', () => {
     const { container } = render(<App />);
     expect(container.querySelector('main.container')).not.toBeNull();
-    expect(screen.getAllByRole('heading', { level: 1 })).toHaveLength(1);
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Agent Observability Inspector');
-    expect(screen.getByText('Pure Antigravity Edition')).toBeTruthy();
+    expect(screen.queryAllByRole('heading', { level: 1 })).toHaveLength(0);
+    expect(screen.queryByText('Agent Observability Inspector')).toBeNull();
+    expect(screen.queryByText('Pure Antigravity Edition')).toBeNull();
     const side = screen.getByRole('complementary', { name: 'Боковая панель сессий' });
     const pane = screen.getByRole('region', { name: 'Выбранная сессия' });
     const insp = screen.getByRole('complementary', { name: 'Инспектор' });

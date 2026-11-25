@@ -65,7 +65,7 @@ const ERR = '.audit-row > .codicon-error.aoi-icon';
 const WARN = '.audit-row > .codicon-question.aoi-icon, .audit-row > .codicon-warning.aoi-icon';
 const HEAD_P = '.app-header > p';
 const LABEL = '.header-btn__label';
-const HEAD_ICON = ".header-controls .codicon[class*='codicon-'].aoi-icon";
+const HEAD_ICON = ".app-header .codicon[class*='codicon-'].aoi-icon";
 const decl = (r: R, k: string): string | undefined => r.decls.find(([n]) => n === k)?.[1];
 const idx = (sel: string, at: string | null = null): number => rules.indexOf(one(sel, at));
 
@@ -97,7 +97,7 @@ describe('App.css 8.7 — правки по дизайн-разбору', () => 
       ['background', 'transparent'],
     ]);
     expect(idx(CARD_HEAD)).toBe(idx('.step-card') + 1);
-    // общее правило header и .step-card не меняются
+    // общее правило header не меняется; .step-card — прозрачная (шаг 8.8)
     expect(one('header').decls).toEqual([
       ['padding', '12px 16px'],
       ['border-bottom', '1px solid var(--aoi-border)'],
@@ -105,8 +105,8 @@ describe('App.css 8.7 — правки по дизайн-разбору', () => 
       ['flex', '0 0 auto'],
     ]);
     expect(one('.step-card').decls).toEqual([
-      ['border-color', 'var(--aoi-border) !important'],
-      ['background', 'var(--aoi-bg-elevated)'],
+      ['border-color', 'transparent !important'],
+      ['background', 'transparent'],
     ]);
     expect(rules.filter((r) => r.sel.includes('step-card')).map((r) => r.sel)).toEqual(['.step-card', CARD_HEAD]);
   });
@@ -115,7 +115,7 @@ describe('App.css 8.7 — правки по дизайн-разбору', () => 
     expect(one('.files-panel h3').decls).toEqual([
       ['margin', '8px 0 4px'],
       ['overflow-wrap', 'anywhere'],
-      ['font-family', 'ui-monospace, Consolas, monospace'],
+      ['font-family', 'var(--aoi-font-mono)'],
       ['font-size', '12px'],
       ['font-weight', '600'],
       ['color', 'var(--aoi-text-muted)'],
@@ -133,14 +133,13 @@ describe('App.css 8.7 — правки по дизайн-разбору', () => 
     expect(rules.filter((r) => r.sel.includes('audit-mark')).map((r) => r.sel)).toEqual([MARK_HOST, MARK]);
   });
 
-  it('F6 @media (max-width: 879px): ровно три правила — без подзаголовка, подписи кнопок скрыты визуально, у значка нет отступа справа', () => {
+  it('F6 @media (max-width: 879px) (с шага 8.8): ровно два правила — подписи кнопок скрыты визуально, у значков шапки нет отступа справа; подзаголовка нет', () => {
     const inside = rules.filter((r) => r.at === M879);
-    expect(inside.map((r) => r.sel)).toEqual([HEAD_P, LABEL, HEAD_ICON]);
-    expect(inside[0].decls).toEqual([['display', 'none']]);
-    expect(inside[1].decls).toEqual(HIDE);
-    expect(inside[2].decls).toEqual([['margin-right', '0']]);
+    expect(inside.map((r) => r.sel)).toEqual([LABEL, HEAD_ICON]);
+    expect(inside[0].decls).toEqual(HIDE);
+    expect(inside[1].decls).toEqual([['margin-right', '0']]);
     expect(rules.filter((r) => r.sel.includes('header-btn__label')).map((r) => r.at)).toEqual([M879]);
-    expect(rules.filter((r) => r.sel === HEAD_P)).toHaveLength(1);
+    expect(rules.filter((r) => r.sel === HEAD_P)).toHaveLength(0);
   });
 
   it('F7 @-блоки: (max-width: 879px) сразу перед (max-width: 759px), оба в конце файла', () => {

@@ -552,8 +552,7 @@ describe('App.css 8.1 — 4.5: шапка сессии (п.2.4)', () => {
     expect(dd.get('white-space')).toBe('nowrap');
     expect(dd.get('overflow')).toBe('hidden');
     expect(dd.get('text-overflow')).toBe('ellipsis');
-    expect(dd.get('font-family')).toBe('ui-monospace, Consolas, monospace');
-    expect(dd.get('font-family')).toContain('monospace');
+    expect(dd.get('font-family')).toBe('var(--aoi-font-mono)');
   });
 
   it('.telemetry-header: компактнее и шрифт 12px', () => {
@@ -636,14 +635,12 @@ describe('App.css 8.1 — 4.8: вкладка «Файлы» (п.2.8)', () => {
     expect(btn.get('border-color')).toBe('transparent');
     expect(btn.get('background')).toBe('transparent');
     expect(btn.get('text-align')).toBe('left');
-    expect(btn.get('font-family')).toBe('ui-monospace, Consolas, monospace');
-    expect(btn.get('font-family')).toContain('monospace');
+    expect(btn.get('font-family')).toBe('var(--aoi-font-mono)');
   });
 
   it('.diff-lines: моноширинный шрифт и white-space: pre-wrap', () => {
     const diff = getRule('.diff-lines');
-    expect(diff.get('font-family')).toBe('ui-monospace, Consolas, monospace');
-    expect(diff.get('font-family')).toContain('monospace');
+    expect(diff.get('font-family')).toBe('var(--aoi-font-mono)');
     expect(diff.get('white-space')).toBe('pre-wrap');
     expect(diff.get('overflow-wrap')).toBe('anywhere');
   });
@@ -701,9 +698,9 @@ describe('App.css 8.1 — 4.9: инспектор, аудит, сабы и ст�
     expect(h3.get('margin')).toBe('12px 0 6px');
   });
 
-  it('.status-bar: без верхней рамки border-top и с компактными отступами', () => {
+  it('.status-bar (8.8): тонкая верхняя линия border-top и компактные отступы', () => {
     const sb = getRule('.status-bar');
-    expect(sb.has('border-top')).toBe(false);
+    expect(sb.get('border-top')).toBe('1px solid var(--aoi-border)');
     expect(sb.get('padding')).toBe('2px 12px');
   });
 });

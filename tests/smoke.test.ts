@@ -41,9 +41,11 @@ describe('App: реально отрисованная разметка', () => 
     expect(html).toMatch(/<\/main>$/);
   });
 
-  it('содержит заголовок и подзаголовок приложения', () => {
-    expect(html).toContain('<h1>Agent Observability Inspector</h1>');
-    expect(html).toContain('<p>Pure Antigravity Edition</p>');
+  it('без заголовка и подзаголовка приложения (шаг 8.8: название показывает строка заголовка окна)', () => {
+    expect(html).not.toContain('<h1>');
+    expect(html).not.toContain('Agent Observability Inspector');
+    expect(html).not.toContain('Pure Antigravity Edition');
+    expect(html).toContain('<header class="app-header"><button type="button" aria-label="Свернуть панель сессий"');
   });
 
   it('default-экспорт — тот же компонент, что и именованный (его импортирует main.tsx)', () => {

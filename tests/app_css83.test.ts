@@ -445,7 +445,7 @@ describe('App.css 8.3 — 4.6: вкладка «Файлы» (п.2.6)', () => {
     expect(d.get('border-color')).toBe('transparent');
     expect(d.get('background')).toBe('transparent');
     expect(d.get('text-align')).toBe('left');
-    expect(d.get('font-family')).toBe('ui-monospace, Consolas, monospace');
+    expect(d.get('font-family')).toBe('var(--aoi-font-mono)');
   });
 
   it('кнопка файла задаёт direction: rtl, а ::before — content ровно "\\200E"', () => {

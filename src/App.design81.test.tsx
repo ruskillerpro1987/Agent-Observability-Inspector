@@ -58,9 +58,8 @@ describe('Разметка шага 8.1 — 4.1: App.tsx', () => {
     const header = main!.querySelector(':scope > header');
     expect(header).not.toBeNull();
     expect(header!.classList.contains('app-header')).toBe(true);
-    expect(within(header as HTMLElement).getByRole('heading', { level: 1 }).textContent).toBe(
-      'Agent Observability Inspector',
-    );
+    // с шага 8.8 названия в шапке нет — его показывает строка заголовка окна
+    expect(within(header as HTMLElement).queryByRole('heading', { level: 1 })).toBeNull();
     expect(header!.querySelector('.header-controls')).not.toBeNull();
 
     const allAppHeaders = container.querySelectorAll('.app-header');

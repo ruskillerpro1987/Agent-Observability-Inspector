@@ -75,12 +75,12 @@ afterEach(() => {
 });
 
 describe('App: каркас и запуск', () => {
-  it('A1: заголовок, подзаголовок, боковая панель и панель сессии на месте', async () => {
+  it('A1: без заголовка и подзаголовка (шаг 8.8), боковая панель и панель сессии на месте', async () => {
     route({ list_antigravity_sessions: () => chain() });
     const { container } = render(<App />);
     expect(container.querySelector('main.container')).not.toBeNull();
-    expect(screen.getByRole('heading', { level: 1 }).textContent).toBe('Agent Observability Inspector');
-    expect(screen.getByText('Pure Antigravity Edition')).toBeTruthy();
+    expect(screen.queryByRole('heading', { level: 1 })).toBeNull();
+    expect(screen.queryByText('Pure Antigravity Edition')).toBeNull();
     expect(screen.getByRole('complementary', { name: 'Боковая панель сессий' })).toBeTruthy();
     expect(pane()).toBeTruthy();
     await screen.findByRole('tree');

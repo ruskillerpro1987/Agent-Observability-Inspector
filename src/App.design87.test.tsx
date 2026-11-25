@@ -220,7 +220,13 @@ describe('8.7 §3.3: всё окно на демо-данных (demoMain)', () 
     expect(btn.innerHTML).toBe(
       `<span class="codicon codicon-${icon} aoi-icon" aria-hidden="true"></span><span class="header-btn__label">${name}</span>`,
     );
-    expect(btn.closest('header.app-header .header-controls')).not.toBeNull();
+    // с шага 8.8 кнопка панели сессий — первый ребёнок шапки, кнопка инспектора — в .header-controls
+    if (icon === 'layout-sidebar-left') {
+      expect(btn.parentElement?.matches('header.app-header')).toBe(true);
+      expect(btn.parentElement?.firstElementChild).toBe(btn);
+    } else {
+      expect(btn.closest('header.app-header .header-controls')).not.toBeNull();
+    }
     return btn;
   }
 

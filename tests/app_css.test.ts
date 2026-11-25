@@ -17,7 +17,7 @@ describe('App.css: цвета только из токенов', () => {
   it('все var(--aoi-*) ссылаются на существующие токены', () => {
     const allowed = new Set([
       'bg', 'bg-panel', 'bg-elevated', 'border', 'text', 'text-muted', 'accent', 'accent-text',
-      'ok', 'error', 'cancelled', 'focus', 'font-ui',
+      'ok', 'error', 'cancelled', 'focus', 'font-ui', 'font-mono',
     ]);
     const used = [...css.matchAll(/var\(--aoi-([a-z-]+)\)/g)].map((m) => m[1]);
     expect(used.length).toBeGreaterThanOrEqual(8);
@@ -32,18 +32,19 @@ describe('App.css: цвета только из токенов', () => {
     expect(rule('.panel')).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-panel\)/);
     expect(css).toMatch(/border[^;{}]*var\(--aoi-border\)/);
   });
-  it('карточка шага: рамка из токена перекрывает inline-значение (!important), фон — elevated', () => {
+  it('карточка шага (8.8): рамка прозрачная и перекрывает inline-значение (!important), фон прозрачный', () => {
     const card = rule('.step-card');
-    expect(card).toMatch(/border-color\s*:\s*var\(--aoi-border\)\s*!important/);
-    expect(card).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-elevated\)/);
+    expect(card).toMatch(/border-color\s*:\s*transparent\s*!important/);
+    expect(card).toMatch(/background(?:-color)?\s*:\s*transparent/);
   });
   it('видимый фокус: :focus-visible использует токен focus', () => {
     expect(rule(':focus-visible')).toMatch(/outline[^;]*var\(--aoi-focus\)/);
   });
-  it('статус-бар: акцентный фон и текст на нём', () => {
+  it('статус-бар (8.8): спокойный фон панели и приглушённый текст, без акцента', () => {
     const sb = rule('.status-bar');
-    expect(sb).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-accent\)/);
-    expect(sb).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-accent-text\)/);
+    expect(sb).toMatch(/background(?:-color)?\s*:\s*var\(--aoi-bg-panel\)/);
+    expect(sb).toMatch(/(?:^|[;\s])color\s*:\s*var\(--aoi-text-muted\)/);
+    expect(sb).not.toMatch(/--aoi-accent/);
   });
   it('раскладка: .layout — flex, центральная секция сжимается (min-width: 0), панели не сжимаются', () => {
     expect(rule('.layout')).toMatch(/display\s*:\s*flex/);
@@ -202,7 +203,7 @@ describe('App.css: вкладки инспектора (2.4-B2a)', () => {
     const r = body('.inspector-pre');
     expect(r).toMatch(/white-space\s*:\s*pre-wrap/);
     expect(r).toMatch(/overflow-wrap\s*:\s*anywhere/);
-    expect(r).toMatch(/font-family\s*:[^;]*(?:monospace|Consolas)/i);
+    expect(r).toMatch(/font-family\s*:\s*var\(--aoi-font-mono\)/);
   });
   it('контраст: приглушённый текст вкладок на фоне панели ≥ 4.5 в обеих темах', () => {
     for (const name of ['dark', 'light'] as const) {
@@ -333,7 +334,8 @@ describe('App.css: однострочная строка ленты шагов (
     expect(r).toMatch(/flex\s*:\s*1\s+1\s+auto/);
     expect(r).toMatch(/min-width\s*:\s*0/);
     expect(r).toMatch(/color\s*:\s*var\(--aoi-text-muted\)/);
-    expect(r).toMatch(/font-size\s*:\s*13px/);
+    expect(r).toMatch(/font-family\s*:\s*var\(--aoi-font-mono\)/);
+    expect(r).toMatch(/font-size\s*:\s*12px/);
   });
 
   it('новые классы .step-row__idx, .step-row__type, .step-row__problem и модификаторы ошибок', () => {

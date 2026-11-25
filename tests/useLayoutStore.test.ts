@@ -121,23 +121,25 @@ describe('действия', () => {
   it('reset возвращает defaults и перезаписывает хранилище', async () => {
     const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
     const st = useLayoutStore.getState();
-    st.setTheme('dark'); st.toggleLeft(); st.toggleRight(); st.setLeftWidth(500); st.setRightWidth(600);
+    st.setTheme('dark'); st.toggleLeft(); st.toggleRight(); st.setLeftWidth(500); st.setRightWidth(600); st.toggleInfo();
     useLayoutStore.getState().reset();
     const s = useLayoutStore.getState();
-    expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s.rightWidth])
-      .toEqual(['system', false, false, LEFT_DEFAULT, RIGHT_DEFAULT]);
+    expect([s.theme, s.leftCollapsed, s.rightCollapsed, s.leftWidth, s.rightWidth, s.infoCollapsed])
+      .toEqual(['system', false, false, LEFT_DEFAULT, RIGHT_DEFAULT, false]);
     expect(JSON.parse(window.localStorage.getItem(KEY) as string)).toEqual({
       theme: 'system', leftCollapsed: false, rightCollapsed: false, leftWidth: LEFT_DEFAULT, rightWidth: RIGHT_DEFAULT,
+      infoCollapsed: false,
     });
   });
 });
 
 describe('сохранение', () => {
-  it('каждое действие пишет в localStorage ровно 5 полей', async () => {
+  it('каждое действие пишет в localStorage ровно 6 полей (с шага 8.8 — и infoCollapsed)', async () => {
     const { useLayoutStore, LEFT_DEFAULT, RIGHT_DEFAULT } = await fresh();
     useLayoutStore.getState().setTheme('dark');
     expect(JSON.parse(window.localStorage.getItem(KEY) as string)).toEqual({
       theme: 'dark', leftCollapsed: false, rightCollapsed: false, leftWidth: LEFT_DEFAULT, rightWidth: RIGHT_DEFAULT,
+      infoCollapsed: false,
     });
     useLayoutStore.getState().toggleLeft();
     useLayoutStore.getState().toggleRight();
@@ -145,6 +147,12 @@ describe('сохранение', () => {
     useLayoutStore.getState().setRightWidth(444);
     expect(JSON.parse(window.localStorage.getItem(KEY) as string)).toEqual({
       theme: 'dark', leftCollapsed: true, rightCollapsed: true, leftWidth: 333, rightWidth: 444,
+      infoCollapsed: false,
+    });
+    useLayoutStore.getState().toggleInfo();
+    expect(JSON.parse(window.localStorage.getItem(KEY) as string)).toEqual({
+      theme: 'dark', leftCollapsed: true, rightCollapsed: true, leftWidth: 333, rightWidth: 444,
+      infoCollapsed: true,
     });
   });
   it('в хранилище попадает уже зажатое значение', async () => {
