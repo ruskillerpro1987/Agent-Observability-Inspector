@@ -1065,3 +1065,29 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-8533 — step-9.55 verify_task
+- Время: 2026-11-25T11:16:31.490Z · длительность 0.7s
+- HEAD: `cfd1bd2` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 2af74d2`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8533.log` (sha256 c279d3d0e011b761)
+
+```text
+Задача 2af74d2..cfd1bd2 · последний коммит с кодом e0d9fc1
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-8507 на ea31c33: exit 1, 4374 passed, 17 failed
+✔ Зелёный гейт [UNIT]: RUN-8514 на e0d9fc1: 4391 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-8512 на e0d9fc1: exit 0
+✔ Обязательная команда «npm run build»: RUN-8513 на e0d9fc1: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-8531 на e0d9fc1: 4391 passed, 0 failed
+✔ Мутации [src/analysis/processChecks.ts]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на e0d9fc1: MUT-001, MUT-002, MUT-003, MUT-004)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 31
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
+~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
+TASK DONE
+```
+
