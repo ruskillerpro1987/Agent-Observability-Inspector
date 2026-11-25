@@ -45,3 +45,8 @@ pub fn get_system_status() -> Result<SystemStatus, IpcError> {
         session_count: 0,
     })
 }
+
+// CONTRACT-STUB: шаг 8.8 — заготовка темы окна; реализацию пишет builder по docs/tasks/step_8.8_tz.md §1.
+pub fn window_theme_from(_value: Option<&str>) -> Result<Option<tauri::Theme>, IpcError> {
+    todo!("CONTRACT-STUB: window_theme_from (шаг 8.8)")
+}
