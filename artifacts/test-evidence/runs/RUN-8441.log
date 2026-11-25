@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css87.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css87.test.ts (7 tests | 1 failed) 12ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F1 .sidebar-controls: сетка repeat(auto-fit, minmax(122px, 1fr)), остальное как было; поле поиска на всю ширину 2ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F2 строка сессии без переключателя сдвинута на ширину переключателя + зазор (18 + 2 = 20 px), правило сразу перед .tree-row:hover 1ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F3 заголовок карточки шага: своё правило сразу после .step-card — без фона и рамок шапки окна, только линия снизу 1ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F4 «Файлы»: заголовок с путём — мелкий моноширинный приглушённый 0ms
+   × App.css 8.7 — правки по дизайн-разбору > F5 отметки строк: строка с отметкой — position: relative, символ скрыт визуально, цвета значков по токенам; пять правил подряд сразу перед button.audit-row 7ms
+     → верх: .audit-row:has(> .audit-mark): expected [] to have a length of 1 but got +0
+   ✓ App.css 8.7 — правки по дизайн-разбору > F6 @media (max-width: 879px): ровно три правила — без подзаголовка, подписи кнопок скрыты визуально, у значка нет отступа справа 1ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F7 @-блоки: (max-width: 879px) сразу перед (max-width: 759px), оба в конце файла 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css87.test.ts > App.css 8.7 — правки по дизайн-разбору > F5 отметки строк: строка с отметкой — position: relative, символ скрыт визуально, цвета значков по токенам; пять правил подряд сразу перед button.audit-row
+AssertionError: верх: .audit-row:has(> .audit-mark): expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ one tests/app_css87.test.ts:45:40
+     43| const one = (sel: string, at: string | null = null): R => {
+     44|   const m = rules.filter((r) => r.sel === sel && r.at === at);
+     45|   expect(m, `${at ?? 'верх'}: ${sel}`).toHaveLength(1);
+       |                                        ^
+     46|   return m[0];
+     47| };
+ ❯ tests/app_css87.test.ts:126:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  10:22:09
+   Duration  355ms (transform 34ms, setup 0ms, collect 36ms, tests 12ms, environment 0ms, prepare 107ms)
+

@@ -1,0 +1,62 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design87.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.design87.test.tsx (22 tests | 1 failed) 906ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E1 7363ff4a: ✔ → pass ×5, ✘ с тоном error → error ×1, ✘ с тоном warning → warning ×1; прочие строки без значков 175ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E2 75424907: ✔ → pass в span ×15 и в кнопках ×6, ? → question ×3, ✘ → error ×1 67ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E6 строки-кнопки с «✘»: тон warning → значок warning, тон error → значок error (пакет 7363ff4a с подменёнными пунктами процесса) 34ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔ готово» (tone undefined) 4ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone error) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone warning) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone null) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «? не ясно» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «? не ясно» (tone warning) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔ » (tone ok) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔  два» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔x» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «— не применимо» (tone na) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «[ошибка] шаг 3» (tone error) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «x ✔ a» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 « ✔ a» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «! a» (tone undefined) 1ms
+   ✓ 8.7 §3.3: всё окно на демо-данных (demoMain) > E4 кнопки шапки: значок + span.header-btn__label с подписью, title = aria-label = подпись; при сворачивании меняются все три 75ms
+   × 8.7 §3.3: всё окно на демо-данных (demoMain) > E5 99115745 → «Сабы»: заявления в отчётах — значки ✔ pass ×3, ✘ error ×3; прочие строки карточек без значков отметок 115ms
+     → expected {} to deeply equal { pass: 3, error: 3 }
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.design87.test.tsx > 8.7 §3.3: всё окно на демо-данных (demoMain) > E5 99115745 → «Сабы»: заявления в отчётах — значки ✔ pass ×3, ✘ error ×3; прочие строки карточек без значков отметок
+AssertionError: expected {} to deeply equal { pass: 3, error: 3 }
+
+- Expected
++ Received
+
+- {
+-   "error": 3,
+-   "pass": 3,
+- }
++ {}
+
+ ❯ src/App.design87.test.tsx:271:20
+    269|       counts[key] = (counts[key] ?? 0) + 1;
+    270|     }
+    271|     expect(counts).toEqual({ pass: 3, error: 3 });
+       |                    ^
+    272|   });
+    273| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  10:23:54
+   Duration  2.47s (transform 459ms, setup 0ms, collect 451ms, tests 906ms, environment 765ms, prepare 104ms)
+

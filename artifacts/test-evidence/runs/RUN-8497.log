@@ -1,0 +1,8 @@
+locator.click: Timeout 30000ms exceeded.
+Call log:
+  - waiting for locator('[role="region"][aria-label="Выбранная сессия"]').getByRole('button', { name: 'Аудит' })
+
+    at measureAudit1280 (C:\Users\Admin\.gemini\antigravity\brain\5bebb7c9-46c9-4d30-96eb-593d691cdea0\scratch\demo_measure87.mjs:122:53)
+    at async main (C:\Users\Admin\.gemini\antigravity\brain\5bebb7c9-46c9-4d30-96eb-593d691cdea0\scratch\demo_measure87.mjs:202:25) {
+  name: 'TimeoutError'
+}

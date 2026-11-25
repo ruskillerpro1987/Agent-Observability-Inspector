@@ -1,0 +1,83 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design87.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.design87.test.tsx (22 tests | 2 failed) 871ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E1 7363ff4a: ✔ → pass ×5, ✘ с тоном error → error ×1, ✘ с тоном warning → warning ×1; прочие строки без значков 173ms
+   × 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E2 75424907: ✔ → pass в span ×15 и в кнопках ×6, ? → question ×3, ✘ → error ×1 66ms
+     → 75424907: три узла в «✔ Сверка хешей тестов верификатора до на»: expected '✔ Сверка хешей тестов верификатора до…' to have a length of 3 but got 1
+   × 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E6 строки-кнопки с «✘»: тон warning → значок warning, тон error → значок error (пакет 7363ff4a с подменёнными пунктами процесса) 33ms
+     → процесс: три узла в «✘ [предупреждение] Сверка хешей тестов в»: expected '✘ [предупреждение] Сверка хешей тесто…' to have a length of 3 but got 1
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔ готово» (tone undefined) 5ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone error) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone warning) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✘ нет» (tone null) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «? не ясно» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «? не ясно» (tone warning) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔ » (tone ok) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔  два» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «✔x» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «— не применимо» (tone na) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «[ошибка] шаг 3» (tone error) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «x ✔ a» (tone undefined) 2ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 « ✔ a» (tone undefined) 1ms
+   ✓ 8.7 §3.2: MarkedText напрямую > E3 «! a» (tone undefined) 1ms
+   ✓ 8.7 §3.3: всё окно на демо-данных (demoMain) > E4 кнопки шапки: значок + span.header-btn__label с подписью, title = aria-label = подпись; при сворачивании меняются все три 71ms
+   ✓ 8.7 §3.3: всё окно на демо-данных (demoMain) > E5 99115745 → «Сабы»: заявления в отчётах — значки ✔ pass ×3, ✘ error ×3; прочие строки карточек без значков отметок 111ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.design87.test.tsx > 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E2 75424907: ✔ → pass в span ×15 и в кнопках ×6, ? → question ×3, ✘ → error ×1
+AssertionError: 75424907: три узла в «✔ Сверка хешей тестов верификатора до на»: expected '✔ Сверка хешей тестов верификатора до…' to have a length of 3 but got 1
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ checkRow src/App.design87.test.tsx:62:66
+     60|   const icon = expectedMarkIcon(mark, tone);
+     61|   const nodes = row.childNodes;
+     62|   expect(nodes, `${context}: три узла в «${text.slice(0, 40)}»`).toHav…
+       |                                                                  ^
+     63|   const iconEl = nodes[0] as HTMLElement;
+     64|   expect(iconEl.nodeType).toBe(Node.ELEMENT_NODE);
+ ❯ countIcons src/App.design87.test.tsx:89:20
+ ❯ src/App.design87.test.tsx:111:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/App.design87.test.tsx > 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E6 строки-кнопки с «✘»: тон warning → значок warning, тон error → значок error (пакет 7363ff4a с подменёнными пунктами процесса)
+AssertionError: процесс: три узла в «✘ [предупреждение] Сверка хешей тестов в»: expected '✘ [предупреждение] Сверка хешей тесто…' to have a length of 3 but got 1
+
+- Expected
++ Received
+
+- 3
++ 1
+
+ ❯ checkRow src/App.design87.test.tsx:62:66
+     60|   const icon = expectedMarkIcon(mark, tone);
+     61|   const nodes = row.childNodes;
+     62|   expect(nodes, `${context}: три узла в «${text.slice(0, 40)}»`).toHav…
+       |                                                                  ^
+     63|   const iconEl = nodes[0] as HTMLElement;
+     64|   expect(iconEl.nodeType).toBe(Node.ELEMENT_NODE);
+ ❯ src/App.design87.test.tsx:138:63
+ ❯ src/App.design87.test.tsx:138:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  10:23:02
+   Duration  2.40s (transform 439ms, setup 0ms, collect 450ms, tests 871ms, environment 753ms, prepare 97ms)
+
