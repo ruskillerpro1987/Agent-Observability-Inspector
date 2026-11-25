@@ -68,3 +68,17 @@ pub fn set_window_theme(
         .set_theme(value)
         .map_err(|e| IpcError::new("window_error", format!("Не удалось сменить тему окна: {e}")))
 }
+
+// CONTRACT-STUB: шаг 8.9 — заготовка действий с окном; реализацию пишет builder по docs/tasks/step_8.9_tz.md (Приложение Е).
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum WindowAction {
+    Minimize,
+    ToggleMaximize,
+    Close,
+    StartDrag,
+    State,
+}
+
+pub fn window_action_from(_value: &str) -> Result<WindowAction, IpcError> {
+    todo!("CONTRACT-STUB: window_action_from (шаг 8.9)")
+}
