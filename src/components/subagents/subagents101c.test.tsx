@@ -1450,8 +1450,12 @@ describe('§7.14: SubagentsPanel (§4)', () => {
     // Заявление в отчёте S2 (внутри .subagent-report)
     const s2Report = cards[1].querySelector('.subagent-report');
     expect(s2Report).not.toBeNull();
+    // 8.7: отметка ✘ рисуется значком, текст строки разбит на узлы — ищем span.audit-row по textContent
     const claimEl = within(s2Report as HTMLElement).getByText(
-      '✘ src/calc.mjs (шаг саба 1) — Саб файл не записывал, только читал: шаги 1',
+      (_content, el) =>
+        el !== null &&
+        el.classList.contains('audit-row') &&
+        el.textContent === '✘ src/calc.mjs (шаг саба 1) — Саб файл не записывал, только читал: шаги 1',
     );
     expect(claimEl.tagName).toBe('SPAN');
     expect(claimEl.classList.contains('audit-row')).toBe(true);

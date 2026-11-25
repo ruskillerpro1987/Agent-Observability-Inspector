@@ -274,7 +274,10 @@ describe('5.6: AuditPanel на настоящих данных всех 12 де�
         expectElementIcon(copyJsonBtn, 'json', `${sessionId} Скопировать JSON`);
         expect(copyJsonBtn.textContent).toBe('Скопировать JSON');
 
-        expect(panel.querySelectorAll('.aoi-icon'), `${sessionId}: ровно 3 значка в панели`).toHaveLength(3);
+        // 8.7: плюс по одному значку на каждую отметку ✔/✘/? в строках (span.audit-mark)
+        expect(panel.querySelectorAll('.aoi-icon'), `${sessionId}: 3 значка в панели и значки отметок`).toHaveLength(
+          3 + panel.querySelectorAll('.audit-row > .audit-mark').length,
+        );
       } else {
         noRootCount += 1;
         expect(
@@ -506,7 +509,10 @@ describe('5.7: всё окно на демо-данных (demoMain)', () => {
     expectElementIcon(copyJsonBtn, 'json', 'Аудит 7363ff4a Скопировать JSON');
     expect(copyJsonBtn.textContent).toBe('Скопировать JSON');
 
-    expect(audit.querySelectorAll('.aoi-icon')).toHaveLength(3);
+    // 8.7: плюс по одному значку на каждую отметку ✔/✘/? в строках (span.audit-mark)
+    expect(audit.querySelectorAll('.aoi-icon')).toHaveLength(
+      3 + audit.querySelectorAll('.audit-row > .audit-mark').length,
+    );
     assertAllDocumentIconsValid('Аудит 7363ff4a');
   });
 
@@ -549,7 +555,10 @@ describe('5.7: всё окно на демо-данных (demoMain)', () => {
 
     const subPanel = pane.querySelector('.subagents-panel');
     expect(subPanel).not.toBeNull();
-    expect(subPanel!.querySelectorAll('.aoi-icon')).toHaveLength(4);
+    // 8.7: плюс по одному значку на каждую отметку ✔/✘/? в заявлениях (span.audit-mark)
+    expect(subPanel!.querySelectorAll('.aoi-icon')).toHaveLength(
+      4 + subPanel!.querySelectorAll('.audit-row > .audit-mark').length,
+    );
     assertAllDocumentIconsValid('99115745 Сабы');
   });
 });

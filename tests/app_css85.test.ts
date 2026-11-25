@@ -519,24 +519,23 @@ describe('App.css 8.5 — 4.1: неизменяемые правила и цел
     ]);
   });
 
-  it('целостность: 4 color-mix(, один @media (max-width: 759px) последним блоком файла, 7 правил с aoi-icon', () => {
+  it('целостность: 4 color-mix(, @media (max-width: 879px) из 8.7 и @media (max-width: 759px) последним блоком файла, 11 правил с aoi-icon', () => {
     const colorMixMatches = cleanCss.match(/color-mix\(/gi) ?? [];
     expect(colorMixMatches).toHaveLength(4);
 
-    expect(parsed.mediaBlocks).toHaveLength(1);
-    expect(parsed.mediaBlocks[0].condition).toBe('(max-width: 759px)');
-    expect(parsed.mediaBlocks[0].container).toBeNull();
+    expect(parsed.mediaBlocks.map((b) => b.condition)).toEqual(['(max-width: 879px)', '(max-width: 759px)']);
+    expect(parsed.mediaBlocks[1].container).toBeNull();
 
     expect(parsed.topLevelBlocks.length).toBeGreaterThan(20);
     const lastBlock = parsed.topLevelBlocks[parsed.topLevelBlocks.length - 1];
     expect(lastBlock).toEqual({
       kind: 'media',
       label: '(max-width: 759px)',
-      order: parsed.mediaBlocks[0].order,
+      order: parsed.mediaBlocks[1].order,
     });
 
     const withAoiIcon = parsed.rules.filter((r) => r.selectorKey.includes('aoi-icon'));
-    expect(withAoiIcon).toHaveLength(7);
+    expect(withAoiIcon).toHaveLength(11);
 
     const codiconWithoutAoi = parsed.rules.filter(
       (r) => r.selectorKey.includes('codicon') && !r.selectorKey.includes('aoi-icon'),

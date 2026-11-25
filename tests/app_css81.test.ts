@@ -480,10 +480,10 @@ describe('App.css 8.1 — 4.4: боковая панель (п.2.3)', () => {
     expect(h2.get('color')).toBe('var(--aoi-text-muted)');
   });
 
-  it('.sidebar-controls: сетка 1fr 1fr, поле поиска занимает всю ширину (grid-column: 1 / -1)', () => {
+  it('.sidebar-controls: сетка repeat(auto-fit, minmax(122px, 1fr)) (8.7), поле поиска занимает всю ширину (grid-column: 1 / -1)', () => {
     const ctrl = getRule('.sidebar-controls');
     expect(ctrl.get('display')).toBe('grid');
-    expect(ctrl.get('grid-template-columns')).toBe('1fr 1fr');
+    expect(ctrl.get('grid-template-columns')).toBe('repeat(auto-fit, minmax(122px, 1fr))');
     expect(ctrl.get('gap')).toBe('6px');
 
     const search = getRule('.sidebar-controls input[type="search"]');

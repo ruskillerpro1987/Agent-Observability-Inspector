@@ -118,7 +118,10 @@ describe('5.6б: значок вердикта AuditPanel на синтетич�
         'json',
         `${c.verdict}: Скопировать JSON`,
       );
-      expect(panel.querySelectorAll('.aoi-icon')).toHaveLength(3);
+      // 8.7: плюс по одному значку на каждую отметку ✔/✘/? в строках (span.audit-mark)
+      expect(panel.querySelectorAll('.aoi-icon')).toHaveLength(
+        3 + panel.querySelectorAll('.audit-row > .audit-mark').length,
+      );
     });
   }
 });
