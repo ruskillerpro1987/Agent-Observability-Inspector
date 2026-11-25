@@ -9,6 +9,7 @@ import {
 import type { Severity } from '../../analysis/findings';
 import { useSessionStore } from '../../store/useSessionStore';
 import { Icon, type IconName } from '../shell/Icon';
+import { MarkedText } from './MarkedText';
 import type { DecodedStep } from '../../types/domain';
 
 export interface AuditPanelProps {
@@ -492,11 +493,11 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
                           data-tone={item.tone ?? undefined}
                           onClick={() => selectStep(item.stepIdx)}
                         >
-                          {item.text}
+                          <MarkedText text={item.text} tone={item.tone} />
                         </button>
                       ) : (
                         <span className="audit-row" data-tone={item.tone ?? undefined}>
-                          {item.text}
+                          <MarkedText text={item.text} tone={item.tone} />
                         </span>
                       )}
                     </li>

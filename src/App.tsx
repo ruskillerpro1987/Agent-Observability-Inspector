@@ -88,9 +88,12 @@ export function App(): React.JSX.Element {
             aria-expanded={!leftCollapsed}
             aria-controls="left-panel"
             onClick={toggleLeft}
+            title={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
           >
             <Icon name="layout-sidebar-left" />
-            {leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
+            <span className="header-btn__label">
+              {leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
+            </span>
           </button>
           <button
             type="button"
@@ -98,9 +101,12 @@ export function App(): React.JSX.Element {
             aria-expanded={!rightCollapsed}
             aria-controls="right-panel"
             onClick={toggleRight}
+            title={rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}
           >
             <Icon name="layout-sidebar-right" />
-            {rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}
+            <span className="header-btn__label">
+              {rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}
+            </span>
           </button>
           <label>
             Тема

@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react';
 import { useSessionStore } from '../../store/useSessionStore';
 import { Icon } from '../shell/Icon';
+import { MarkedText } from '../audit/MarkedText';
 import {
   buildSubagentsView,
   type ReviewRow,
@@ -152,7 +153,7 @@ function SubCard({
               <ul>
                 {report.claims.map((claim, idx) => (
                   <li key={idx}>
-                    <span className="audit-row">{claim}</span>
+                    <span className="audit-row"><MarkedText text={claim} /></span>
                   </li>
                 ))}
               </ul>
