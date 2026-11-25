@@ -1,0 +1,38 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/theme/windowTheme88.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/theme/windowTheme88.test.tsx (8 tests | 1 failed) 41ms
+   ✓ 8.8 windowThemeValue > V1 system → null (окно следует за системой), light и dark — как есть 1ms
+   ✓ 8.8 syncWindowTheme > S1 вне Tauri (браузер, демо-стенд, тесты) ничего не вызывает 1ms
+   ✓ 8.8 syncWindowTheme > S2 в Tauri: одна команда set_window_theme с темой окна 1ms
+   × 8.8 syncWindowTheme > S3 ошибка команды не теряется: console.error с текстом и самой ошибкой, без необработанного отказа 14ms
+     → expected "error" to be called 1 times, but got 0 times
+   ✓ 8.8 syncWindowTheme > S4 успешный ответ — без сообщений в консоль 0ms
+   ✓ 8.8 useThemeEffect > E1 в Tauri: при монтировании и при каждой смене темы — по одному вызову с новой темой 19ms
+   ✓ 8.8 useThemeEffect > E2 тема страницы по-прежнему ставится: data-theme и color-scheme у <html> меняются вместе с окном 2ms
+   ✓ 8.8 useThemeEffect > E3 вне Tauri хук ничего не вызывает 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/theme/windowTheme88.test.tsx > 8.8 syncWindowTheme > S3 ошибка команды не теряется: console.error с текстом и самой ошибкой, без необработанного отказа
+AssertionError: expected "error" to be called 1 times, but got 0 times
+ ❯ src/theme/windowTheme88.test.tsx:96:17
+     94|       process.off('unhandledRejection', unhandled);
+     95|     }
+     96|     expect(spy).toHaveBeenCalledTimes(1);
+       |                 ^
+     97|     expect(spy.mock.calls[0][0]).toBe('AOI: не удалось сменить тему ок…
+     98|     expect(spy.mock.calls[0][1]).toEqual(err);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  17:10:53
+   Duration  1.16s (transform 48ms, setup 0ms, collect 174ms, tests 41ms, environment 681ms, prepare 88ms)
+

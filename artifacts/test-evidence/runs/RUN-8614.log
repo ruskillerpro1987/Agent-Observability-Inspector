@@ -1,0 +1,42 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: unused variable: `value`
+  --> src\interfaces\ipc_commands.rs:66:9
+   |
+66 |     let value = window_theme_from(theme.as_deref())?;
+   |         ^^^^^ help: if this is intentional, prefix it with an underscore: `_value`
+   |
+   = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib) generated 1 warning (run `cargo fix --lib -p antigravity-inspector` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.98s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... FAILED
+
+failures:
+
+---- w5_command_uses_parser_and_window stdout ----
+
+thread 'w5_command_uses_parser_and_window' (41712) panicked at tests\window_theme88_test.rs:85:5:
+pub fn set_window_theme(
+    window: tauri::WebviewWindow,
+    theme: Option<String>,
+) -> Result<(), IpcError> {
+    let value = window_theme_from(theme.as_deref())?;
+    window
+        .set_theme(None)
+        .map_err(|e| IpcError::new("window_error", format!("Не удалось сменить тему окна: {e}")))
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    w5_command_uses_parser_and_window
+
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `--test window_theme88_test`

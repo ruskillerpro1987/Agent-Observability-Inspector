@@ -1,0 +1,6 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+error: failed to remove file `F:\AI\Antigravity\src-tauri\target\debug\antigravity-inspector.exe`
+
+Caused by:
+  Отказано в доступе. (os error 5)
+warning: build failed, waiting for other jobs to finish...

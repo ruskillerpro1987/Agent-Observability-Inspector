@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/layoutInfo88.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/layoutInfo88.test.ts (6 tests) 30ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  17:12:04
+   Duration  1.04s (transform 34ms, setup 0ms, collect 28ms, tests 30ms, environment 700ms, prepare 86ms)
+

@@ -1,0 +1,800 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design88.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.design88.test.tsx (7 tests | 2 failed) 1024ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H1 шапка: ровно два ребёнка — кнопка панели сессий и .header-controls; без h1 и подзаголовка 10ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H2 названия приложения нет нигде в окне (его показывает строка заголовка окна) 1ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H3 кнопка панели сессий остаётся первой и слева после сворачивания и разворачивания 167ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H4 список сессий: дерево — прямой ребёнок боковой панели (прокручивается только оно) 17ms
+   × 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище 73ms
+     → Unable to find an accessible element with the role "button" and name "Скрыть сведения"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------button:
+
+  Name "Показать сведения":
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Сабы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    <span
+      aria-hidden="true"
+      class="codicon codicon-chevron-down aoi-icon"
+    />
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-list-flat aoi-icon"
+      />
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-checklist aoi-icon"
+      />
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-files aoi-icon"
+      />
+      Файлы
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-type-hierarchy-sub aoi-icon"
+      />
+      Сабы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  >
+    <div
+      style="height: 3090px; position: relative; width: 100%;"
+    />
+  </div>
+</section>
+   × 8.8: всё окно на демо-данных (demoMain) > I2 состояние из хранилища действует сразу: true — свёрнуто при открытии сессии, false — снова открыто 56ms
+     → Unable to find an accessible element with the role "button" and name "Показать сведения"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------region:
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Сабы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  >
+    <span
+      aria-hidden="true"
+      class="codicon codicon-chevron-up aoi-icon"
+    />
+    Скрыть сведения
+  </button>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      11679288-bb7a-4662-bebd-296b56fb2b0c
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      103
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  >
+    <div
+      class="telemetry-row"
+    >
+      Модели: gemini-3.8-flash-n (23)
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Токены: вход 106 100, из кэша 1 122 706, выход 34 392 (размышления 22 340, ответ 12 052)
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Контекст: 95 808 из 256 000 (оценка)
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Сжатий контекста не было
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Запусков агента: 2
+    </div>
+  </section>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-list-flat aoi-icon"
+      />
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-checklist aoi-icon"
+      />
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-files aoi-icon"
+      />
+      Файлы
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-type-hierarchy-sub aoi-icon"
+      />
+      Сабы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  >
+    <div
+      style="height: 3090px; position: relative; width: 100%;"
+    />
+  </div>
+</section>
+   ✓ 8.8: всё окно на демо-данных (demoMain) > S1 строка состояния на месте и показывает выбранную сессию 26ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.design88.test.tsx > 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Скрыть сведения"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------button:
+
+  Name "Показать сведения":
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Сабы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <button
+    aria-expanded="false"
+    class="session-info-toggle"
+    type="button"
+  >
+    <span
+      aria-hidden="true"
+      class="codicon codicon-chevron-down aoi-icon"
+    />
+    Показать сведения
+  </button>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-list-flat aoi-icon"
+      />
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-checklist aoi-icon"
+      />
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-files aoi-icon"
+      />
+      Файлы
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-type-hierarchy-sub aoi-icon"
+      />
+      Сабы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  >
+    <div
+      style="height: 3090px; position: relative; width: 100%;"
+    />
+  </div>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.design88.test.tsx:100:27
+     98|     try {
+     99|       let pane = await openSession('7363ff4a');
+    100|       expect(within(pane).getByRole('button', { name: 'Скрыть сведения…
+       |                           ^
+    101|       expect(pane.querySelector(':scope > dl')).not.toBeNull();
+    102| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/App.design88.test.tsx > 8.8: всё окно на демо-данных (demoMain) > I2 состояние из хранилища действует сразу: true — свёрнуто при открытии сессии, false — снова открыто
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Показать сведения"
+
+Here are the accessible roles:
+
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  --------------------------------------------------term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------region:
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Сабы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<section
+  aria-label="Выбранная сессия"
+>
+  <h2>
+    Сессия 
+    7363ff4a
+  </h2>
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  >
+    <span
+      aria-hidden="true"
+      class="codicon codicon-chevron-up aoi-icon"
+    />
+    Скрыть сведения
+  </button>
+  <dl>
+    <dt>
+      Идентификатор сессии
+    </dt>
+    <dd>
+      7363ff4a-5f34-40b5-85c8-0b899c254816
+    </dd>
+    <dt>
+      Траектория
+    </dt>
+    <dd>
+      11679288-bb7a-4662-bebd-296b56fb2b0c
+    </dd>
+    <dt>
+      Шагов
+    </dt>
+    <dd>
+      103
+    </dd>
+    <dt>
+      Родительская сессия
+    </dt>
+    <dd>
+      нет
+    </dd>
+  </dl>
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  >
+    <div
+      class="telemetry-row"
+    >
+      Модели: gemini-3.8-flash-n (23)
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Токены: вход 106 100, из кэша 1 122 706, выход 34 392 (размышления 22 340, ответ 12 052)
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Контекст: 95 808 из 256 000 (оценка)
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Сжатий контекста не было
+    </div>
+    <div
+      class="telemetry-row"
+    >
+      Запусков агента: 2
+    </div>
+  </section>
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  >
+    <button
+      aria-pressed="true"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-list-flat aoi-icon"
+      />
+      Лента
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-checklist aoi-icon"
+      />
+      Аудит
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-files aoi-icon"
+      />
+      Файлы
+    </button>
+    <button
+      aria-pressed="false"
+      type="button"
+    >
+      <span
+        aria-hidden="true"
+        class="codicon codicon-type-hierarchy-sub aoi-icon"
+      />
+      Сабы
+    </button>
+  </div>
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  >
+    <div
+      style="height: 3090px; position: relative; width: 100%;"
+    />
+  </div>
+</section>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/App.design88.test.tsx:127:27
+    125|       useLayoutStore.setState({ infoCollapsed: true });
+    126|       const pane = await openSession('7363ff4a');
+    127|       expect(within(pane).getByRole('button', { name: 'Показать сведен…
+       |                           ^
+    128|       expect(pane.querySelector(':scope > dl')).toBeNull();
+    129|       act(() => useLayoutStore.setState({ infoCollapsed: false }));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  17:11:07
+   Duration  2.30s (transform 463ms, setup 0ms, collect 182ms, tests 1.02s, environment 744ms, prepare 115ms)
+

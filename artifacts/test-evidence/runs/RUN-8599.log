@@ -1,0 +1,44 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design88.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.design88.test.tsx (7 tests | 1 failed) 955ms
+   × 8.8: всё окно на демо-данных (demoMain) > H1 шапка: ровно два ребёнка — кнопка панели сессий и .header-controls; без h1 и подзаголовка 13ms
+     → expected null to be 'left-panel' // Object.is equality
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H2 названия приложения нет нигде в окне (его показывает строка заголовка окна) 1ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H3 кнопка панели сессий остаётся первой и слева после сворачивания и разворачивания 97ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H4 список сессий: дерево — прямой ребёнок боковой панели (прокручивается только оно) 19ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище 112ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I2 состояние из хранилища действует сразу: true — свёрнуто при открытии сессии, false — снова открыто 40ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > S1 строка состояния на месте и показывает выбранную сессию 33ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.design88.test.tsx > 8.8: всё окно на демо-данных (demoMain) > H1 шапка: ровно два ребёнка — кнопка панели сессий и .header-controls; без h1 и подзаголовка
+AssertionError: expected null to be 'left-panel' // Object.is equality
+
+- Expected: 
+"left-panel"
+
++ Received: 
+null
+
+ ❯ src/App.design88.test.tsx:56:48
+     54|     const left = header.children[0] as HTMLElement;
+     55|     expect(left.getAttribute('aria-label')).toBe('Свернуть панель сесс…
+     56|     expect(left.getAttribute('aria-controls')).toBe('left-panel');
+       |                                                ^
+     57|     expect(left.getAttribute('aria-expanded')).toBe('true');
+     58|     expect(left.getAttribute('type')).toBe('button');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  17:12:50
+   Duration  2.69s (transform 470ms, setup 0ms, collect 326ms, tests 955ms, environment 992ms, prepare 105ms)
+

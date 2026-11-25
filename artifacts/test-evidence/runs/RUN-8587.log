@@ -1,0 +1,43 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/layoutInfo88.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/layoutInfo88.test.ts (6 tests | 1 failed) 34ms
+   ✓ 8.8 infoCollapsed в useLayoutStore > L1 по умолчанию сведения открыты: infoCollapsed = false, импорт ничего не пишет 18ms
+   ✓ 8.8 infoCollapsed в useLayoutStore > L2 toggleInfo переключает и каждый раз сохраняет все 6 полей 3ms
+   ✓ 8.8 infoCollapsed в useLayoutStore > L3 toggleInfo не трогает остальные поля 2ms
+   ✓ 8.8 infoCollapsed в useLayoutStore > L4 сохранённое true восстанавливается после перезапуска; прочие поля тоже 1ms
+   × 8.8 infoCollapsed в useLayoutStore > L5 не boolean или нет поля (старое хранилище 5 полей) → false 7ms
+     → "yes": expected 'yes' to be false // Object.is equality
+   ✓ 8.8 infoCollapsed в useLayoutStore > L6 reset сворачивание снимает и сохраняет false 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/layoutInfo88.test.ts > 8.8 infoCollapsed в useLayoutStore > L5 не boolean или нет поля (старое хранилище 5 полей) → false
+AssertionError: "yes": expected 'yes' to be false // Object.is equality
+
+- Expected: 
+false
+
++ Received: 
+"yes"
+
+ ❯ tests/layoutInfo88.test.ts:64:74
+     62|       window.localStorage.setItem(KEY, JSON.stringify({ theme: 'dark',…
+     63|       const { useLayoutStore } = await fresh();
+     64|       expect(useLayoutStore.getState().infoCollapsed, JSON.stringify(v…
+       |                                                                          ^
+     65|       expect(useLayoutStore.getState().theme).toBe('dark');
+     66|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  17:11:50
+   Duration  1.15s (transform 45ms, setup 0ms, collect 38ms, tests 34ms, environment 755ms, prepare 101ms)
+

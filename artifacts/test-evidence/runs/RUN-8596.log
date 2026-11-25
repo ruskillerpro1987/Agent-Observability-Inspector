@@ -1,0 +1,87 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design88.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.design88.test.tsx (7 tests | 3 failed) 1180ms
+   × 8.8: всё окно на демо-данных (demoMain) > H1 шапка: ровно два ребёнка — кнопка панели сессий и .header-controls; без h1 и подзаголовка 17ms
+     → expected [ 'BUTTON', …(2) ] to deeply equal [ 'BUTTON', 'DIV.header-controls' ]
+   × 8.8: всё окно на демо-данных (demoMain) > H2 названия приложения нет нигде в окне (его показывает строка заголовка окна) 3ms
+     → expected 'Свернуть панель сессийСвернуть инспек…' not to contain 'Agent Observability Inspector'
+   × 8.8: всё окно на демо-данных (demoMain) > H3 кнопка панели сессий остаётся первой и слева после сворачивания и разворачивания 117ms
+     → expected [ 'BUTTON', …(2) ] to deeply equal [ 'BUTTON', 'DIV.header-controls' ]
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H4 список сессий: дерево — прямой ребёнок боковой панели (прокручивается только оно) 22ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище 130ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I2 состояние из хранилища действует сразу: true — свёрнуто при открытии сессии, false — снова открыто 62ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > S1 строка состояния на месте и показывает выбранную сессию 25ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.design88.test.tsx > 8.8: всё окно на демо-данных (demoMain) > H1 шапка: ровно два ребёнка — кнопка панели сессий и .header-controls; без h1 и подзаголовка
+AssertionError: expected [ 'BUTTON', …(2) ] to deeply equal [ 'BUTTON', 'DIV.header-controls' ]
+
+- Expected
++ Received
+
+  [
+    "BUTTON",
+    "DIV.header-controls",
++   "H1",
+  ]
+
+ ❯ src/App.design88.test.tsx:53:31
+     51|     expect(headers).toHaveLength(1);
+     52|     const header = headers[0];
+     53|     expect(childTags(header)).toEqual(['BUTTON', 'DIV.header-controls'…
+       |                               ^
+     54|     const left = header.children[0] as HTMLElement;
+     55|     expect(left.getAttribute('aria-label')).toBe('Свернуть панель сесс…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/App.design88.test.tsx > 8.8: всё окно на демо-данных (demoMain) > H2 названия приложения нет нигде в окне (его показывает строка заголовка окна)
+AssertionError: expected 'Свернуть панель сессийСвернуть инспек…' not to contain 'Agent Observability Inspector'
+
+Expected: "Agent Observability Inspector"
+Received: "Свернуть панель сессийСвернуть инспекторТемаСистемнаяСветлаяТёмнаяAgent Observability InspectorСессииОбновить списокОткрыть .db…Сначала новыеСначала старыеПо названиюВсе проектыAntigravityaoi_benchImplementation of Step 9.5322.11.2026 15:24 · Antigravity · шагов: 93 · 4.7 МБ · 75424907▸AOI Benchmark Test Orchestration19.11.2026 07:27 · aoi_bench · шагов: 24 · 1.2 МБ · 16d2fec1▸Orchestrator AOI Bench Test Execution18.11.2026 16:07 · aoi_bench · шагов: 31 · 1.2 МБ · 99115745Comprehensive System Capabilities Test18.10.2026 01:13 · Antigravity · шагов: 103 · 2.0 МБ · 7363ff4aВыберите сессию в списке слева или откройте файл .dbИнспекторПодробности шага появятся здесьСессия не выбрана"
+
+ ❯ src/App.design88.test.tsx:68:22
+     66|   it('H2 названия приложения нет нигде в окне (его показывает строка з…
+     67|     const text = document.body.textContent ?? '';
+     68|     expect(text).not.toContain('Agent Observability Inspector');
+       |                      ^
+     69|     expect(text).not.toContain('Pure Antigravity Edition');
+     70|     expect(document.querySelectorAll('h1')).toHaveLength(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/App.design88.test.tsx > 8.8: всё окно на демо-данных (demoMain) > H3 кнопка панели сессий остаётся первой и слева после сворачивания и разворачивания
+AssertionError: expected [ 'BUTTON', …(2) ] to deeply equal [ 'BUTTON', 'DIV.header-controls' ]
+
+- Expected
++ Received
+
+  [
+    "BUTTON",
+    "DIV.header-controls",
++   "H1",
+  ]
+
+ ❯ src/App.design88.test.tsx:82:33
+     80|       expect(header.firstElementChild?.getAttribute('aria-label')).toB…
+     81|       expect(document.getElementById('left-panel')?.hidden).toBe(false…
+     82|       expect(childTags(header)).toEqual(['BUTTON', 'DIV.header-control…
+       |                                 ^
+     83|     } finally {
+     84|       useLayoutStore.setState({ leftCollapsed: false });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 4 passed (7)
+   Start at  17:12:39
+   Duration  2.52s (transform 595ms, setup 0ms, collect 205ms, tests 1.18s, environment 779ms, prepare 96ms)
+

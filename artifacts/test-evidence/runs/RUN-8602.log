@@ -1,0 +1,41 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.design88.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.design88.test.tsx (7 tests | 1 failed) 877ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H1 шапка: ровно два ребёнка — кнопка панели сессий и .header-controls; без h1 и подзаголовка 10ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H2 названия приложения нет нигде в окне (его показывает строка заголовка окна) 1ms
+   × 8.8: всё окно на демо-данных (demoMain) > H3 кнопка панели сессий остаётся первой и слева после сворачивания и разворачивания 83ms
+     → expected 'Свернуть панель сессий' to be 'Развернуть панель сессий' // Object.is equality
+   ✓ 8.8: всё окно на демо-данных (demoMain) > H4 список сессий: дерево — прямой ребёнок боковой панели (прокручивается только оно) 19ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище 117ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I2 состояние из хранилища действует сразу: true — свёрнуто при открытии сессии, false — снова открыто 49ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > S1 строка состояния на месте и показывает выбранную сессию 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.design88.test.tsx > 8.8: всё окно на демо-данных (demoMain) > H3 кнопка панели сессий остаётся первой и слева после сворачивания и разворачивания
+AssertionError: expected 'Свернуть панель сессий' to be 'Развернуть панель сессий' // Object.is equality
+
+Expected: "Развернуть панель сессий"
+Received: "Свернуть панель сессий"
+
+ ❯ src/App.design88.test.tsx:77:68
+     75|     try {
+     76|       fireEvent.click(screen.getByRole('button', { name: 'Свернуть пан…
+     77|       expect(header.firstElementChild?.getAttribute('aria-label')).toB…
+       |                                                                    ^
+     78|       expect(document.getElementById('left-panel')?.hidden).toBe(true);
+     79|       fireEvent.click(screen.getByRole('button', { name: 'Развернуть п…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  17:13:00
+   Duration  2.02s (transform 408ms, setup 0ms, collect 182ms, tests 877ms, environment 685ms, prepare 88ms)
+

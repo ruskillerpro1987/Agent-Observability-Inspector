@@ -1,0 +1,89 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css88.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css88.test.ts (7 tests | 2 failed) 20ms
+   ✓ App.css 8.8 — этап А > A1 :root: шрифт интерфейса и новый токен моноширинного шрифта (тот же набор шрифтов, что был) 3ms
+   × App.css 8.8 — этап А > A2 моноширинный шрифт — только через токен, ровно в шести правилах (пять прежних + строка ленты) 11ms
+     → expected [ [ null, …(2) ], …(4) ] to deeply equal [ Array(6) ]
+   × App.css 8.8 — этап А > A3 строка ленты: текст шага моноширинный 12px, остальное как было 2ms
+     → expected [ [ 'flex', '1 1 auto' ], …(4) ] to deeply equal [ [ 'flex', '1 1 auto' ], …(4) ]
+   ✓ App.css 8.8 — этап А > A4 строка состояния: спокойный фон панели, приглушённый текст, тонкая линия сверху; акцента нет 0ms
+   ✓ App.css 8.8 — этап А > A5 карточка шага в инспекторе: рамка и фон прозрачные (перекрывают inline-стиль), линия под заголовком осталась 1ms
+   ✓ App.css 8.8 — этап А > A6 боковая панель во всю высоту, прокручивается только дерево сессий; правило сразу после общего правила дерева 1ms
+   ✓ App.css 8.8 — этап А > A7 шапка: правил подзаголовка нет; у значков шапки нет отступа справа в узком окне — по .app-header 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css88.test.ts > App.css 8.8 — этап А > A2 моноширинный шрифт — только через токен, ровно в шести правилах (пять прежних + строка ленты)
+AssertionError: expected [ [ null, …(2) ], …(4) ] to deeply equal [ Array(6) ]
+
+- Expected
++ Received
+
+@@ -4,15 +4,10 @@
+      ".layout > section > dl > dd",
+      "var(--aoi-font-mono)",
+    ],
+    [
+      null,
+-     ".step-row__summary",
+-     "var(--aoi-font-mono)",
+-   ],
+-   [
+-     null,
+      ".inspector-pre",
+      "var(--aoi-font-mono)",
+    ],
+    [
+      null,
+
+ ❯ tests/app_css88.test.ts:64:96
+     62|   it('A2 моноширинный шрифт — только через токен, ровно в шести правил…
+     63|     const withMono = rules.filter((r) => r.decls.some(([k, v]) => k ==…
+     64|     expect(withMono.map((r) => [r.at, r.sel, r.decls.find(([k]) => k =…
+       |                                                                                                ^
+     65|       [null, '.layout > section > dl > dd', 'var(--aoi-font-mono)'],
+     66|       [null, '.step-row__summary', 'var(--aoi-font-mono)'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/app_css88.test.ts > App.css 8.8 — этап А > A3 строка ленты: текст шага моноширинный 12px, остальное как было
+AssertionError: expected [ [ 'flex', '1 1 auto' ], …(4) ] to deeply equal [ [ 'flex', '1 1 auto' ], …(4) ]
+
+- Expected
++ Received
+
+@@ -11,11 +11,11 @@
+      "color",
+      "var(--aoi-text-muted)",
+    ],
+    [
+      "font-family",
+-     "var(--aoi-font-mono)",
++     "var(--aoi-font-ui)",
+    ],
+    [
+      "font-size",
+      "12px",
+    ],
+
+ ❯ tests/app_css88.test.ts:75:45
+     73| 
+     74|   it('A3 строка ленты: текст шага моноширинный 12px, остальное как был…
+     75|     expect(one('.step-row__summary').decls).toEqual([
+       |                                             ^
+     76|       ['flex', '1 1 auto'],
+     77|       ['min-width', '0'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  17:10:23
+   Duration  333ms (transform 31ms, setup 0ms, collect 33ms, tests 20ms, environment 0ms, prepare 81ms)
+
