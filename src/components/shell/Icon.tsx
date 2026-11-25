@@ -27,6 +27,10 @@ export const ICON_NAMES = [
   'copy',
   'json',
   'inbox',
+  'chrome-minimize',
+  'chrome-maximize',
+  'chrome-restore',
+  'chrome-close',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];

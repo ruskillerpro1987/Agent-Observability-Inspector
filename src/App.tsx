@@ -4,6 +4,7 @@ import { SessionSidebar } from './components/sidebar/SessionSidebar';
 import { StepInspector } from './components/inspector/StepInspector';
 import { Icon } from './components/shell/Icon';
 import { ResizeHandle } from './components/shell/ResizeHandle';
+import { useWindowDrag, WindowControls } from './components/shell/WindowControls';
 import { statusBarText } from './components/shell/format';
 import {
   LEFT_MAX,
@@ -75,10 +76,11 @@ export function App(): React.JSX.Element {
   }, []);
 
   const statusText = statusBarText({ detailsStatus, details });
+  const windowDrag = useWindowDrag();
 
   return (
     <main className="container">
-      <header className="app-header">
+      <header className="app-header" {...windowDrag}>
         <button
           type="button"
           aria-label={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
@@ -88,9 +90,6 @@ export function App(): React.JSX.Element {
           title={leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
         >
           <Icon name="layout-sidebar-left" />
-          <span className="header-btn__label">
-            {leftCollapsed ? 'Развернуть панель сессий' : 'Свернуть панель сессий'}
-          </span>
         </button>
         <div className="header-controls">
           <button
@@ -102,9 +101,6 @@ export function App(): React.JSX.Element {
             title={rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}
           >
             <Icon name="layout-sidebar-right" />
-            <span className="header-btn__label">
-              {rightCollapsed ? 'Развернуть инспектор' : 'Свернуть инспектор'}
-            </span>
           </button>
           <label>
             Тема
@@ -119,6 +115,7 @@ export function App(): React.JSX.Element {
             </select>
           </label>
         </div>
+        <WindowControls />
       </header>
       <div className="layout">
         <div

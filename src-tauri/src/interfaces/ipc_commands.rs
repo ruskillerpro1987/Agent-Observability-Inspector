@@ -69,7 +69,6 @@ pub fn set_window_theme(
         .map_err(|e| IpcError::new("window_error", format!("Не удалось сменить тему окна: {e}")))
 }
 
-// CONTRACT-STUB: шаг 8.9 — заготовка действий с окном; реализацию пишет builder по docs/tasks/step_8.9_tz.md (Приложение Е).
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum WindowAction {
     Minimize,
@@ -79,6 +78,45 @@ pub enum WindowAction {
     State,
 }
 
-pub fn window_action_from(_value: &str) -> Result<WindowAction, IpcError> {
-    todo!("CONTRACT-STUB: window_action_from (шаг 8.9)")
+pub fn window_action_from(value: &str) -> Result<WindowAction, IpcError> {
+    match value {
+        "minimize" => Ok(WindowAction::Minimize),
+        "toggle_maximize" => Ok(WindowAction::ToggleMaximize),
+        "close" => Ok(WindowAction::Close),
+        "start_drag" => Ok(WindowAction::StartDrag),
+        "state" => Ok(WindowAction::State),
+        other => Err(IpcError::new(
+            "invalid_window_action",
+            format!("Неизвестное действие с окном: {other}"),
+        )),
+    }
+}
+
+fn window_error(e: tauri::Error) -> IpcError {
+    IpcError::new(
+        "window_error",
+        format!("Не удалось выполнить действие с окном: {e}"),
+    )
+}
+
+/// Своя строка заголовка: действие с окном; ответ — развёрнуто ли окно после действия.
+#[tauri::command]
+pub fn window_control(window: tauri::WebviewWindow, action: String) -> Result<bool, IpcError> {
+    match window_action_from(&action)? {
+        WindowAction::Minimize => window.minimize().map_err(window_error)?,
+        WindowAction::ToggleMaximize => {
+            if window.is_maximized().map_err(window_error)? {
+                window.unmaximize().map_err(window_error)?
+            } else {
+                window.maximize().map_err(window_error)?
+            }
+        }
+        WindowAction::Close => {
+            window.close().map_err(window_error)?;
+            return Ok(false);
+        }
+        WindowAction::StartDrag => window.start_dragging().map_err(window_error)?,
+        WindowAction::State => {}
+    }
+    window.is_maximized().map_err(window_error)
 }
