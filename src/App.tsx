@@ -103,7 +103,7 @@ export function App(): React.JSX.Element {
             <Icon name="layout-sidebar-right" />
           </button>
           <label>
-            Тема
+            <span className="header-controls__label">Тема</span>
             <select
               aria-label="Тема"
               value={theme}
