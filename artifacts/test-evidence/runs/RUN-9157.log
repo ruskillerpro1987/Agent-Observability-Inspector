@@ -1,0 +1,496 @@
+{
+  "chromeVersion": "158.0.8127.37",
+  "url": "http://localhost:1420/src/demo/index.html",
+  "results": {
+    "dark": [
+      {
+        "viewportWidth": 1280,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 1280,
+        "headerClientWidth": 1280,
+        "wcX": 1142,
+        "wcWidth": 138,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 1142,
+          "width": 138,
+          "height": 38
+        },
+        "windowBtnWidth": "46px",
+        "labelStyle": {
+          "position": "static",
+          "width": "27.0938px"
+        },
+        "page": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 400,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 400,
+        "headerClientWidth": 400,
+        "wcX": 262,
+        "wcWidth": 138,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 262,
+          "width": 138,
+          "height": 38
+        },
+        "windowBtnWidth": "46px",
+        "labelStyle": {
+          "position": "static",
+          "width": "27.0938px"
+        },
+        "page": {
+          "scrollWidth": 400,
+          "clientWidth": 400,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 344,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 344,
+        "headerClientWidth": 344,
+        "wcX": 248,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 248,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 344,
+          "clientWidth": 344,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 311,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 311,
+        "headerClientWidth": 311,
+        "wcX": 215,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 215,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 311,
+          "clientWidth": 311,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 304,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 304,
+        "headerClientWidth": 304,
+        "wcX": 208,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 208,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 304,
+          "clientWidth": 304,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 299,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 299,
+        "headerClientWidth": 299,
+        "wcX": 203,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 203,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 299,
+          "clientWidth": 299,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 298,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 70,
+        "headerHeightRaw": 70.39,
+        "headerScrollWidth": 298,
+        "headerClientWidth": 298,
+        "wcX": 202,
+        "wcWidth": 96,
+        "wcHeight": 37,
+        "wcRaw": {
+          "x": 202,
+          "width": 96,
+          "height": 37.39
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 298,
+          "clientWidth": 298,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 200,
+        "viewportHeight": 600,
+        "dataTheme": "dark",
+        "headerHeight": 70,
+        "headerHeightRaw": 70.39,
+        "headerScrollWidth": 200,
+        "headerClientWidth": 200,
+        "wcX": 104,
+        "wcWidth": 96,
+        "wcHeight": 37,
+        "wcRaw": {
+          "x": 104,
+          "width": 96,
+          "height": 37.39
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      }
+    ],
+    "light": [
+      {
+        "viewportWidth": 1280,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 1280,
+        "headerClientWidth": 1280,
+        "wcX": 1142,
+        "wcWidth": 138,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 1142,
+          "width": 138,
+          "height": 38
+        },
+        "windowBtnWidth": "46px",
+        "labelStyle": {
+          "position": "static",
+          "width": "27.0938px"
+        },
+        "page": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 400,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 400,
+        "headerClientWidth": 400,
+        "wcX": 262,
+        "wcWidth": 138,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 262,
+          "width": 138,
+          "height": 38
+        },
+        "windowBtnWidth": "46px",
+        "labelStyle": {
+          "position": "static",
+          "width": "27.0938px"
+        },
+        "page": {
+          "scrollWidth": 400,
+          "clientWidth": 400,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 344,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 344,
+        "headerClientWidth": 344,
+        "wcX": 248,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 248,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 344,
+          "clientWidth": 344,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 311,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 311,
+        "headerClientWidth": 311,
+        "wcX": 215,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 215,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 311,
+          "clientWidth": 311,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 304,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 304,
+        "headerClientWidth": 304,
+        "wcX": 208,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 208,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 304,
+          "clientWidth": 304,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 299,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 39,
+        "headerHeightRaw": 39,
+        "headerScrollWidth": 299,
+        "headerClientWidth": 299,
+        "wcX": 203,
+        "wcWidth": 96,
+        "wcHeight": 38,
+        "wcRaw": {
+          "x": 203,
+          "width": 96,
+          "height": 38
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 299,
+          "clientWidth": 299,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 298,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 70,
+        "headerHeightRaw": 70.39,
+        "headerScrollWidth": 298,
+        "headerClientWidth": 298,
+        "wcX": 202,
+        "wcWidth": 96,
+        "wcHeight": 37,
+        "wcRaw": {
+          "x": 202,
+          "width": 96,
+          "height": 37.39
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 298,
+          "clientWidth": 298,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      },
+      {
+        "viewportWidth": 200,
+        "viewportHeight": 600,
+        "dataTheme": "light",
+        "headerHeight": 70,
+        "headerHeightRaw": 70.39,
+        "headerScrollWidth": 200,
+        "headerClientWidth": 200,
+        "wcX": 104,
+        "wcWidth": 96,
+        "wcHeight": 37,
+        "wcRaw": {
+          "x": 104,
+          "width": 96,
+          "height": 37.39
+        },
+        "windowBtnWidth": "32px",
+        "labelStyle": {
+          "position": "absolute",
+          "width": "1px"
+        },
+        "page": {
+          "scrollWidth": 200,
+          "clientWidth": 200,
+          "scrollHeight": 600,
+          "clientHeight": 600,
+          "hasHorizontalScroll": false
+        },
+        "codiconLoaded": true
+      }
+    ]
+  },
+  "pageErrors": [],
+  "uniqueConsoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)",
+    "AOI: не удалось выполнить действие с окном state Command window_control not found",
+    "AOI: не удалось сменить тему окна Command set_window_theme not found"
+  ]
+}

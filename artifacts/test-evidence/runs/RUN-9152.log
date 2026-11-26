@@ -1,0 +1,221 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css814.test.ts tests/app_css86.test.ts tests/app_css87.test.ts tests/app_css89.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css86.test.ts (4 tests | 1 failed) 12ms
+   ✓ App.css 8.6 — отступ вкладок при ширине строки ≤214px > D1 блок (max-width: 214px): ровно три правила — .inspector-tab, подпись, значок — в этом порядке 3ms
+   ✓ App.css 8.6 — отступ вкладок при ширине строки ≤214px > D2 правил .inspector-tab ровно два: верхнее (не меняется) и в блоке (max-width: 214px) 1ms
+   × App.css 8.6 — отступ вкладок при ширине строки ≤214px > D3 блок (max-width: 359px) и прочие @-блоки не меняются 7ms
+     → expected [ …(7) ] to deeply equal [ …(7) ]
+   ✓ App.css 8.6 — отступ вкладок при ширине строки ≤214px > D4 других правил с padding внутри @container нет (кроме вкладок вида 8.13) 0ms
+ ❯ tests/app_css87.test.ts (7 tests | 1 failed) 17ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F1 .sidebar-controls: сетка repeat(auto-fit, minmax(122px, 1fr)), остальное как было; поле поиска на всю ширину 3ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F2 строка сессии без переключателя сдвинута на ширину переключателя + зазор (18 + 2 = 20 px), правило сразу перед .tree-row:hover 2ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F3 заголовок карточки шага: своё правило сразу после .step-card — без фона и рамок шапки окна, только линия снизу 1ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F4 «Файлы»: заголовок с путём — мелкий моноширинный приглушённый 0ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F5 отметки строк: строка с отметкой — position: relative, символ скрыт визуально, цвета значков по токенам; пять правил подряд сразу перед button.audit-row 1ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F6 (с шага 8.9) блока @media (max-width: 879px) нет: подписей кнопок шапки нет совсем, у значков шапки нет отступа справа при любой ширине; подзаголовка нет 0ms
+   × App.css 8.7 — правки по дизайн-разбору > F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида; 8.14: +2 @container шапки первыми): шесть @container и (max-width: 759px) последним, в конце файла 9ms
+     → expected [ …(7) ] to deeply equal [ …(7) ]
+ ❯ tests/app_css89.test.ts (6 tests | 1 failed) 16ms
+   ✓ App.css 8.9 — своя строка заголовка > C1 .app-header: прежние свойства и user-select: none (перетаскивание не выделяет текст); шаг 8.14: container-type последним 3ms
+   ✓ App.css 8.9 — своя строка заголовка > C2 .window-controls: в строку, во всю высоту шапки, отступы шапки сняты (кнопки у правого края и от верха до линии) 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C3 .window-btn: ширина 46px, без отступов, рамки, скругления и фона; цвет текста — токен 0ms
+   ✓ App.css 8.9 — своя строка заголовка > C4 наведение: кнопки окна — фон --aoi-bg-elevated; «Закрыть» — фон --aoi-error, значок цветом --aoi-bg 1ms
+   ✓ App.css 8.9 — своя строка заголовка > C5 порядок: .header-controls, значки шапки, .window-controls, .window-btn, наведение, «Закрыть», .header-controls label — подряд 1ms
+   × App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- на верхнем уровне ровно четыре (шаг 8.14: ещё два в @container шапки) 10ms
+     → expected [ …(2) ] to deeply equal [ …(2) ]
+ ❯ tests/app_css814.test.ts (6 tests | 3 failed) 20ms
+   ✓ App.css 8.14: шапка окна в узком окне > H1 .app-header — контейнер по ширине (container-type последним), прочие свойства прежние 3ms
+   × App.css 8.14: шапка окна в узком окне > H2 два блока @container шапки сразу после .header-controls label, до .layout: сначала (max-width: 349px), потом (max-width: 274px) 10ms
+     → expected [ …(2) ] to deeply equal [ …(2) ]
+   ✓ App.css 8.14: шапка окна в узком окне > H3 @container (max-width: 349px): у подписи «Тема» нет промежутка, подпись скрыта визуально, кнопки окна 32px 0ms
+   × App.css 8.14: шапка окна в узком окне > H4 @container (max-width: 274px): «инспектор + тема» отдельной строкой справа после кнопок окна, кнопки окна прижаты вправо 2ms
+     → expected [] to deeply equal [ [ '.header-controls', …(1) ], …(1) ]
+   ✓ App.css 8.14: шапка окна в узком окне > H5 правило .header-controls__label одно и только в блоке 349px (скрыта визуально — без display и visibility) 0ms
+   × App.css 8.14: шапка окна в узком окне > H6 прежние правила шапки верхнего уровня не меняются 2ms
+     → expected [ 'верх .app-header', …(12) ] to deeply equal [ 'верх .app-header', …(12) ]
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css814.test.ts > App.css 8.14: шапка окна в узком окне > H2 два блока @container шапки сразу после .header-controls label, до .layout: сначала (max-width: 349px), потом (max-width: 274px)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "@container (max-width: 349px)",
+-   "@container (max-width: 274px)",
++   "@container (max-width: 270px)",
+  ]
+
+ ❯ tests/app_css814.test.ts:84:38
+     82|     expect(top[at + 1].sel).toBe('.layout');
+     83|     const between = blocks.filter((b) => b.pos > top[at].pos && b.pos …
+     84|     expect(between.map((b) => b.at)).toEqual([C349, C274]);
+       |                                      ^
+     85|     expect(between[0].end).toBeLessThan(between[1].pos);
+     86|     expect(blocks.filter((b) => b.at === C349)).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/app_css814.test.ts > App.css 8.14: шапка окна в узком окне > H4 @container (max-width: 274px): «инспектор + тема» отдельной строкой справа после кнопок окна, кнопки окна прижаты вправо
+AssertionError: expected [] to deeply equal [ [ '.header-controls', …(1) ], …(1) ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     ".header-controls",
+-     [
+-       [
+-         "order",
+-         "1",
+-       ],
+-       [
+-         "flex-basis",
+-         "100%",
+-       ],
+-       [
+-         "justify-content",
+-         "flex-end",
+-       ],
+-     ],
+-   ],
+-   [
+-     ".window-controls",
+-     [
+-       [
+-         "margin-left",
+-         "auto",
+-       ],
+-     ],
+-   ],
+- ]
++ []
+
+ ❯ tests/app_css814.test.ts:99:77
+     97| 
+     98|   it('H4 @container (max-width: 274px): «инспектор + тема» отдельной с…
+     99|     expect(rules.filter((r) => r.at === C274).map((r) => [r.sel, r.dec…
+       |                                                                             ^
+    100|       ['.header-controls', [['order', '1'], ['flex-basis', '100%'], ['…
+    101|       ['.window-controls', [['margin-left', 'auto']]],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/app_css814.test.ts > App.css 8.14: шапка окна в узком окне > H6 прежние правила шапки верхнего уровня не меняются
+AssertionError: expected [ 'верх .app-header', …(12) ] to deeply equal [ 'верх .app-header', …(12) ]
+
+- Expected
++ Received
+
+@@ -8,8 +8,8 @@
+    "верх button.window-btn--close:where(:hover:not(:disabled))",
+    "верх .header-controls label",
+    "@container (max-width: 349px) .header-controls label",
+    "@container (max-width: 349px) .header-controls__label",
+    "@container (max-width: 349px) .window-btn",
+-   "@container (max-width: 274px) .header-controls",
+-   "@container (max-width: 274px) .window-controls",
++   "@container (max-width: 270px) .header-controls",
++   "@container (max-width: 270px) .window-controls",
+  ]
+
+ ❯ tests/app_css814.test.ts:141:124
+    139|       ['color', 'var(--aoi-text-muted)'],
+    140|     ]);
+    141|     expect(rules.filter((r) => /header-controls|window-|app-header/.te…
+       |                                                                                                                            ^
+    142|       'верх .app-header',
+    143|       'верх .header-controls',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/app_css86.test.ts > App.css 8.6 — отступ вкладок при ширине строки ≤214px > D3 блок (max-width: 359px) и прочие @-блоки не меняются
+AssertionError: expected [ …(7) ] to deeply equal [ …(7) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    "@container (max-width: 349px)",
+-   "@container (max-width: 274px)",
++   "@container (max-width: 270px)",
+    "@container (max-width: 359px)",
+    "@container (max-width: 214px)",
+    "@container (max-width: 359px)",
+    "@container (max-width: 299px)",
+    "@media (max-width: 759px)",
+
+ ❯ tests/app_css86.test.ts:91:35
+     89|     // Шаг 8.13: после блоков инспектора — два блока вкладок вида (их …
+     90|     // Шаг 8.14: первыми — два блока шапки (их проверяет tests/app_css…
+     91|     expect(cont.map((b) => b.at)).toEqual([
+       |                                   ^
+     92|       '@container (max-width: 349px)',
+     93|       '@container (max-width: 274px)',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/app_css87.test.ts > App.css 8.7 — правки по дизайн-разбору > F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида; 8.14: +2 @container шапки первыми): шесть @container и (max-width: 759px) последним, в конце файла
+AssertionError: expected [ …(7) ] to deeply equal [ …(7) ]
+
+- Expected
++ Received
+
+@@ -1,8 +1,8 @@
+  [
+    "@container (max-width: 349px)",
+-   "@container (max-width: 274px)",
++   "@container (max-width: 270px)",
+    "@container (max-width: 359px)",
+    "@container (max-width: 214px)",
+    "@container (max-width: 359px)",
+    "@container (max-width: 299px)",
+    "@media (max-width: 759px)",
+
+ ❯ tests/app_css87.test.ts:144:37
+    142| 
+    143|   it('F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида; 8.14: …
+    144|     expect(blocks.map((b) => b.at)).toEqual([
+       |                                     ^
+    145|       '@container (max-width: 349px)',
+    146|       '@container (max-width: 274px)',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/app_css89.test.ts > App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- на верхнем уровне ровно четыре (шаг 8.14: ещё два в @container шапки)
+AssertionError: expected [ …(2) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
+    "@container (max-width: 349px) .window-btn",
+-   "@container (max-width: 274px) .window-controls",
++   "@container (max-width: 270px) .window-controls",
+  ]
+
+ ❯ tests/app_css89.test.ts:113:77
+    111|     const win = rules.filter((r) => r.sel.includes('window-'));
+    112|     expect(win.filter((r) => r.at === null).map((r) => r.sel)).toEqual…
+    113|     expect(win.filter((r) => r.at !== null).map((r) => `${r.at} ${r.se…
+       |                                                                             ^
+    114|       `@container (max-width: 349px) ${BTN}`,
+    115|       `@container (max-width: 274px) ${WIN}`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  4 failed (4)
+      Tests  6 failed | 17 passed (23)
+   Start at  18:41:01
+   Duration  456ms (transform 142ms, setup 0ms, collect 251ms, tests 65ms, environment 1ms, prepare 480ms)
+
