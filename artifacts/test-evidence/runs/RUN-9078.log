@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.badges813.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/session/SessionPane.badges813.test.tsx (10 tests) 1881ms
+   ✓ 8.13: метка «Аудита» > B1 у всех 12 демо-сессий метка на «Ленте» = вердикт и счёт aoi_audit; вкладку «Аудит» открывать не нужно  527ms
+   ✓ 8.13: метка «Сабов» > S1 у 5 оркестраторов сводка грузится сразу при открытии (один раз; у посредников — вторым вызовом их сабы), метка = «нужно посмотреть», подсказка = строка сводки  467ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  13:56:49
+   Duration  3.71s (transform 394ms, setup 0ms, collect 684ms, tests 1.88s, environment 786ms, prepare 100ms)
+

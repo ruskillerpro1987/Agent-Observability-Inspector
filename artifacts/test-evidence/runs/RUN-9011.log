@@ -1,0 +1,3448 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 9528ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  359ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  390ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  379ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1  381ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  379ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  352ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  731ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  735ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2  350ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  683ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей  365ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  661ms
+   ✓ aoi_audit.mjs: ошибки > E1: --help: справка в stdout, код 0  306ms
+   ✓ aoi_audit.mjs: ошибки > E3: неизвестный параметр: код 64  304ms
+   ✓ aoi_audit.mjs: ошибки > E5: плохое обязательное действие: код 64, строка названа  335ms
+   ✓ aoi_audit.mjs: ошибки > E6: нет файла шагов: код 66  372ms
+   ✓ aoi_audit.mjs: ошибки > E8: JSON без шагов: код 66  309ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  660ms
+ ✓ tests/repo_check_real.test.ts (3 tests) 10382ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  2867ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  2375ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  4469ms
+ ✓ src/analysis/btwRules948.test.ts (19 tests) 3398ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  699ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  2172ms
+ ✓ src/analysis/subReport944.test.ts (26 tests) 3343ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md  996ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет  1549ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)  621ms
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 16269ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1791ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1709ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  12682ms
+Switched to a new branch 'feature'
+Switched to branch 'main'
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 3912ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0  368ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  622ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  1018ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  575ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать  317ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  1006ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 19093ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  6137ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  6582ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  6267ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 2596ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  437ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений  333ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  576ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  663ms
+ ✓ tests/repo_reader.test.ts (8 tests) 4331ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  413ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  665ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла  385ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  505ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 2473ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит  351ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  602ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  629ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  582ms
+ ✓ src/analysis/sessionRules947.test.ts (27 tests) 2332ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  666ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  636ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  929ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 2121ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  980ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  1140ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 2747ms
+   ✓ fixture_sidecars.mjs: поиск > F7: --dir ограничивает поиск указанной папкой; можно несколько --dir  322ms
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 1736ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»  579ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr  339ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  815ms
+ ✓ src/analysis/workspaceRoot943.test.ts (17 tests) 1744ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку  1345ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём  353ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 1278ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  1250ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1556ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1551ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1036ms
+ ❯ tests/app_css813.test.ts (7 tests | 7 failed) 26ms
+   × App.css 8.13: метки и полоса вкладок вида > V1 .view-switch — контейнер по ширине (container-type последним), прочие свойства прежние 14ms
+     → expected [ [ 'display', 'flex' ], …(3) ] to deeply equal [ [ 'display', 'flex' ], …(4) ]
+   × App.css 8.13: метки и полоса вкладок вида > V2 .view-switch button — подпись не переносится (white-space: nowrap вторым), прочие свойства прежние 2ms
+     → expected [ [ 'padding', '5px 12px' ], …(6) ] to deeply equal [ [ 'padding', '5px 12px' ], …(7) ]
+   × App.css 8.13: метки и полоса вкладок вида > V3 пять правил метки по порядку с точными свойствами; цвета только токенами 3ms
+     → верх: .view-badge: expected [] to have a length of 1 but got +0
+   × App.css 8.13: метки и полоса вкладок вида > V4 правила метки подряд сразу после .problem-nav__filter[aria-pressed="true"], затем два блока @container, затем .layout > section > .audit-panel 2ms
+     → expected [ …(5) ] to deeply equal [ '.view-badge', …(4) ]
+   × App.css 8.13: метки и полоса вкладок вида > V5 @container (max-width: 359px) у вкладок вида — одно правило: отступ 5px 6px 1ms
+     → верх: .view-badge[data-tone="ok"]: expected [] to have a length of 1 but got +0
+   × App.css 8.13: метки и полоса вкладок вида > V6 @container (max-width: 299px): у невыбранных вкладок подпись скрыта визуально (не display/visibility), у значка нет отступа справа 1ms
+     → expected [] to deeply equal [ …(2) ]
+   × App.css 8.13: метки и полоса вкладок вида > V7 других правил с view-switch__label и view-badge нет; блоков (max-width: 299px) один 1ms
+     → expected [] to deeply equal [ '@container (max-width: 299px)' ]
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 483ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  433ms
+ ✓ src/demo/demo80.test.ts (26 tests) 439ms
+ ✓ tests/aoi_audit_autorules.test.ts (2 tests) 534ms
+ ✓ tests/aoi_mcp_pending.test.ts (1 test) 415ms
+   ✓ сквозная проверка scripts/aoi_mcp.mjs на живой базе с ожидающими вызовами (п.5 ТЗ 9.6) > get_steps и list_subagents на копии tests/fixtures/live/99e20685-…db  412ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 576ms
+ ✓ tests/aoi_mcp_extra4.test.ts (3 tests) 339ms
+   ✓ 9.4 доп. тест верификатора (код агента) > W3: ошибка stat, отличная от ENOENT, — ошибка чтения, а не «не найдена»  334ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 335ms
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 407ms
+   ✓ сквозной запуск check_all_subagents через scripts/aoi_mcp.mjs (п.5 ТЗ 9.7) > check_all_subagents на копии tests/fixtures/live/99e20685-…db и несуществующий id; оригинал не тронут  404ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 262ms
+ ✓ src/analysis/claims951.test.ts (128 tests) 253ms
+ ✓ src/analysis/process939.test.ts (16 tests) 245ms
+ ✓ src/analysis/pytest954.test.ts (95 tests) 273ms
+ ✓ src/analysis/process938.test.ts (22 tests) 300ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 253ms
+ ✓ src/analysis/process955.test.ts (22 tests) 187ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 116ms
+ ✓ src/analysis/quote950.test.ts (39 tests) 209ms
+ ✓ src/analysis/processChecks927.test.ts (30 tests) 144ms
+ ✓ src/analysis/audit928.test.ts (37 tests) 185ms
+ ✓ src/analysis/orchestrator101.test.ts (43 tests) 176ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 216ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 143ms
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 135ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 115ms
+ ✓ src/analysis/protected946.test.ts (22 tests) 131ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 116ms
+ ✓ src/analysis/subagentCheck.contract.test.ts (25 tests) 123ms
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 107ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 123ms
+ ✓ src/analysis/audit931.test.ts (16 tests) 96ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 100ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 125ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 109ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 83ms
+ ✓ src/analysis/claims953.test.ts (36 tests) 110ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 100ms
+ ✓ src/analysis/subagentCheck.notaccepted.test.ts (27 tests) 78ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 91ms
+ ✓ src/analysis/process936.test.ts (18 tests) 92ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 32311ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  8415ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  8200ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  8460ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  7035ms
+ ✓ src/analysis/process940.test.ts (14 tests) 63ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 97ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 73ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 67ms
+ ✓ src/analysis/audit.test.ts (170 tests) 96ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 70ms
+ ✓ src/analysis/subagentCheck.earlyrun.test.ts (15 tests) 67ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 85ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 64ms
+ ✓ src/analysis/audit.falsealarms.test.ts (37 tests) 57ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 59ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 55ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 49ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 57ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 64ms
+ ✓ src/analysis/integrity941.test.ts (18 tests) 52ms
+ ✓ src/analysis/audit929.test.ts (27 tests) 47ms
+ ✓ tests/ansi.test.ts (42 tests) 36ms
+ ✓ src/analysis/loaded933.test.ts (9 tests) 50ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 48ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 47ms
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 42ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 43ms
+ ✓ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests) 44ms
+ ✓ src/analysis/integrity934.test.ts (16 tests) 43ms
+ ✓ src/analysis/role935.test.ts (17 tests) 44ms
+ ✓ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests) 50ms
+ ✓ src/analysis/mcpSubagents.attention.test.ts (6 tests) 41ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 42ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 46ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 39ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 39ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 36ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 35ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 60ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 36ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 33ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 38ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 30ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 32ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 30ms
+ ✓ src/analysis/promptScope937.test.ts (19 tests) 32ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 33ms
+ ✓ src/analysis/loaded932.test.ts (10 tests) 33ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 32ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 32ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 32ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 33ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 37ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 29ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 29ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 34ms
+ ✓ tests/app_css.test.ts (55 tests) 29ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 29ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 30ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 31ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 29ms
+ ✓ src/components/sidebar/sessionView.test.ts (29 tests) 30ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 27ms
+ ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 28ms
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 28ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 25ms
+ ✓ src/analysis/role935.extra.test.ts (2 tests) 25ms
+ ✓ src/analysis/findings.test.ts (55 tests) 27ms
+ ✓ src/analysis/read43.test.ts (35 tests) 26ms
+ ✓ src/analysis/autoRules.test.ts (15 tests) 25ms
+ ✓ tests/app_css81.test.ts (41 tests) 21ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 24ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 22ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 22ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 23ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 23ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 22ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 21ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 21ms
+ ✓ src/analysis/process930.test.ts (22 tests) 20ms
+ ✓ src/analysis/process939.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 17ms
+ ✓ src/analysis/audit928.extra.test.ts (1 test) 18ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 18ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 18ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ src/analysis/process936.extra.test.ts (1 test) 16ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 16ms
+ ✓ tests/app_css83.test.ts (13 tests) 13ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 14ms
+ ✓ src/analysis/orchestrator101.extra.test.ts (2 tests) 15ms
+ ✓ src/analysis/paths.test.ts (88 tests) 15ms
+ ✓ src/components/stream/stepSummary.test.ts (36 tests) 15ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 14ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 17ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 14ms
+ ✓ tests/app_css82.test.ts (18 tests) 14ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 12ms
+ ❯ tests/app_css85.test.ts (8 tests | 2 failed) 23ms
+   ✓ App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > .inspector-tabs на верхнем уровне — одно правило, ровно 6 свойств п.2.1 в точном порядке 4ms
+   × App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container-блоков инспектора ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre 12ms
+     → expected [ { …(5) }, { …(5) } ] to have a length of 4 but got 2
+   ✓ App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 359px): ровно два правила п.2.2 с точными селекторами и порядком свойств 2ms
+   ✓ App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container (max-width: 214px): ровно два правила п.2.2 с точными селекторами и порядком свойств 1ms
+   ✓ App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > правил с inspector-tab__label ровно 2, оба внутри @container, без display и visibility 1ms
+   ✓ App.css 8.5 — 4.1: неизменяемые правила и целостность файла > .inspector-tab не меняется: ровно 7 свойств в точном порядке 0ms
+   ✓ App.css 8.5 — 4.1: неизменяемые правила и целостность файла > общее правило значка 8.4 не меняется: ровно 3 свойства в точном порядке 0ms
+   × App.css 8.5 — 4.1: неизменяемые правила и целостность файла > целостность: 4 color-mix(, единственный @media (max-width: 759px) последним блоком файла (879px убран в 8.9), 13 правил с aoi-icon (8.13: +2) 2ms
+     → expected [ { media: null, …(6) }, …(10) ] to have a length of 13 but got 11
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 13ms
+ ✓ tests/codicons84.test.ts (8 tests) 13ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ❯ tests/app_css87.test.ts (7 tests | 1 failed) 22ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F1 .sidebar-controls: сетка repeat(auto-fit, minmax(122px, 1fr)), остальное как было; поле поиска на всю ширину 4ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F2 строка сессии без переключателя сдвинута на ширину переключателя + зазор (18 + 2 = 20 px), правило сразу перед .tree-row:hover 3ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F3 заголовок карточки шага: своё правило сразу после .step-card — без фона и рамок шапки окна, только линия снизу 1ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F4 «Файлы»: заголовок с путём — мелкий моноширинный приглушённый 0ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F5 отметки строк: строка с отметкой — position: relative, символ скрыт визуально, цвета значков по токенам; пять правил подряд сразу перед button.audit-row 1ms
+   ✓ App.css 8.7 — правки по дизайн-разбору > F6 (с шага 8.9) блока @media (max-width: 879px) нет: подписей кнопок шапки нет совсем, у значков шапки нет отступа справа при любой ширине; подзаголовка нет 1ms
+   × App.css 8.7 — правки по дизайн-разбору > F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида): четыре @container и (max-width: 759px) последним, в конце файла 10ms
+     → expected [ …(3) ] to deeply equal [ …(5) ]
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 11ms
+ ✓ tests/app_css88.test.ts (7 tests) 10ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 9ms
+ ❯ tests/app_css84.test.ts (8 tests | 1 failed) 22ms
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > общее правило значка .codicon[class*='codicon-'].aoi-icon: ровно 3 свойства в точном порядке 3ms
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > значок плашки .step-row__problem > .codicon[class*='codicon-'].aoi-icon: ровно 3 свойства в точном порядке 1ms
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > значок пустого состояния .empty-state > .codicon[class*='codicon-'].aoi-icon: ровно 4 свойства в точном порядке 1ms
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > значки карточек сабов: ровно color с токенами --aoi-ok и --aoi-cancelled 1ms
+   ✓ App.css 8.4 — 5.8: блок значков Codicons (п.3.1) > порядок правил блока значков и расположение перед @media (max-width: 759px) 1ms
+   ✓ App.css 8.4 — 5.8: боковая панель (п.3.2) > .sidebar-head h2: точный порядок свойств начиная с flex-basis: 100%, а .sidebar-head сохраняет flex-wrap: wrap 1ms
+   × App.css 8.4 — 5.8: целостность файла > правил с aoi-icon ровно 10 (8.7: +3 цвета значков отметок, +1 значок кнопок шапки в @media (max-width: 879px); 8.13: +1 значок метки вкладки), правил с codicon без aoi-icon нет 12ms
+     → expected [ { media: null, …(5) }, …(8) ] to have a length of 10 but got 9
+   ✓ App.css 8.4 — 5.8: целостность файла > ровно 4 вхождения color-mix( и нет двух правил с одинаковым списком селекторов на одном уровне 1ms
+ ✓ src/analysis/promptScope937.extra.test.ts (1 test) 12ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 10ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 9ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 9ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 9ms
+ ✓ tests/integrity_extra.test.ts (1 test) 8ms
+ ✓ tests/app_css89.test.ts (6 tests) 8ms
+ ✓ tests/sessions_contract.test.ts (9 tests) 8ms
+ ✓ src/analysis/process940.extra.test.ts (1 test) 8ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
+ ✓ tests/app_css810.test.ts (5 tests) 8ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 8ms
+ ✓ src/components/shell/format.test.ts (32 tests) 8ms
+ ✓ tests/smoke.test.ts (8 tests) 8ms
+ ❯ tests/app_css86.test.ts (4 tests | 2 failed) 17ms
+   ✓ App.css 8.6 — отступ вкладок при ширине строки ≤214px > D1 блок (max-width: 214px): ровно три правила — .inspector-tab, подпись, значок — в этом порядке 3ms
+   ✓ App.css 8.6 — отступ вкладок при ширине строки ≤214px > D2 правил .inspector-tab ровно два: верхнее (не меняется) и в блоке (max-width: 214px) 1ms
+   × App.css 8.6 — отступ вкладок при ширине строки ≤214px > D3 блок (max-width: 359px) и прочие @-блоки не меняются 10ms
+     → expected [ …(3) ] to deeply equal [ …(5) ]
+   × App.css 8.6 — отступ вкладок при ширине строки ≤214px > D4 других правил с padding внутри @container нет (кроме вкладок вида 8.13) 1ms
+     → expected [ '.inspector-tab' ] to deeply equal [ '.inspector-tab', …(1) ]
+ ✓ tests/step72b_extra.test.ts (3 tests) 5ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ src/analysis/loaded933.extra.test.ts (4 tests) 6ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 6ms
+ ✓ tests/app_css811.test.ts (3 tests) 6ms
+ ✓ src/analysis/process938.extra.test.ts (1 test) 7ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 12ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 6ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 6ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 6ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 6ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 6ms
+ ✓ tests/domain_contract.test.ts (3 tests) 5ms
+ ✓ tests/secret_mask_extra.test.ts (1 test) 5ms
+ ✓ src/components/telemetry/format.test.ts (2 tests) 4ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 5ms
+ ✓ src/analysis/autoRules.extra.test.ts (5 tests) 4ms
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 3ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ src/analysis/audit929.extra.test.ts (1 test) 4ms
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+ ✓ tests/step72b_extra2.test.ts (1 test) 4ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+
+await act(() => ...)
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.2: шаг уже выбран при монтировании ленты → лента сразу прокручена к нему и карточка в DOM
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.3: видимый целиком шаг (5 вверху и 290 после прокрутки), null и отсутствующий idx не меняют scrollTop
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.4: idx не равен позиции (idx = 2 * позиция) → прокрутка по позиции в массиве
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.1: openView = subagents при наличии «Сабы» открывает «Сабы» и запускает загрузку; без «Сабы» → «Лента»
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.3: «Родительская сессия» — при null («нет») и parent_missing («… (не найдена)») кнопки нет, текст <dd> точный
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.4: «Родительская сессия» при найденном родителе — кнопка .session-jump, клик открывает родителя во вкладке «Сабы» с загрузкой сабов
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 2457ms
+   ✓ «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет  342ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 3077ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  339ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ❯ src/App.icons84.test.tsx (12 tests | 1 failed) 3074ms
+   ✓ 5.4: компонент Icon > render(<Icon name="refresh" />) даёт точную разметку <span class="codicon codicon-refresh aoi-icon" aria-hidden="true"></span> 24ms
+   ✓ 5.4: компонент Icon > каждое имя из ICON_NAMES рендерится с точным классом, aria-hidden="true" и без детей 43ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки  869ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > stepTypeIcon: UserPrompt, ModelTurn, ToolResult, IncomingMessage и { Unknown: 9 } → question 0ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > PROBLEM_ICONS и INSPECTOR_TAB_ICONS точно соответствуют п.2.2 0ms
+   ✓ 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня  677ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа, у кнопок шапки только значок (8.9), прежний текст прочих кнопок и пустых состояний 59ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком, без текста (8.9); обратно — то же 155ms
+   × 5.7: всё окно на демо-данных (demoMain) > 7363ff4a: «Скрыть/Показать сведения» (chevron-up / chevron-down) и вкладки вида (Лента, Аудит, Файлы, Сабы) 198ms
+     → expected [ undefined, undefined, …(2) ] to deeply equal [ 'Лента', 'Аудит', 'Файлы', 'Сабы' ]
+   ✓ 5.7: всё окно на демо-данных (demoMain) > инспектор 7363ff4a: selectStep(53) → вкладки со значками info/lightbulb/tools/output и getByRole("tab", { name: "Результат" }); selectedStepIdx: 99999 → пустое состояние со значком info 62ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > «Аудит» 7363ff4a: значок вердикта по data-verdict и значки кнопок копирования 186ms
+   ✓ 5.7: всё окно на демо-данных (demoMain) > 99115745 → «Сабы»: 4 карточки, пары data-attention/значок (false/pass, true/warning ×3) и прежние заголовки 284ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/components/subagents/subagents101c2.test.tsx (29 tests) 3381ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0  760ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново  425ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора  403ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 5219ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня  383ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  746ms
+ ❯ src/components/subagents/subagents101c.test.tsx (37 tests | 1 failed) 1965ms
+   ✓ §7.1: summary и recount (§2.2, §2.3) > T7.1.1: summary и recount всех 6 случаев реальной фикстуры совпадают дословно 6ms
+   ✓ §7.1: summary и recount (§2.2, §2.3) > T7.1.2: summaryLine по произвольным числам (включая нули и ненулевые errors) 0ms
+   ✓ §7.1: summary и recount (§2.2, §2.3) > T7.1.3: recountLine — шаги без повторов, числовая сортировка по возрастанию, не-AOI не считаются 1ms
+   ✓ §7.2: aoiResultText (§2.4) > T7.2.1: все 5 исходов и приоритет result перед saved_to 1ms
+   ✓ §7.3: диапазоны вызова AOI п.2.5 через actions > T7.3.1: все 4 варианта (from+to, только from, только to, оба null), включая нулевой шаг 1ms
+   ✓ §7.4: common — общие действия оркестратора (§2.9) > T7.4.1: реальные случаи fbb4319e и 7363ff4a 1ms
+   ✓ §7.4: common — общие действия оркестратора (§2.9) > T7.4.2: фильтрация common (чужой id, audit_session, list_subagents, пустой user и question без текста) 0ms
+   ✓ §7.5: linking (§2.9) > T7.5.1: d82a58f5 (no_ids), пусто у fbb4319e, и непривязанные отчёты с null/не-null полями 1ms
+   ✓ §7.6: подписи-константы, заголовки карточек и attention (§2.1, §2.6–§2.8) > T7.6.1: подписи-константы из заготовки (7 вердиктов, 12 сигналов, 5 источников, 3 метки, ошибка чтения) 1ms
+   ✓ §7.6: подписи-константы, заголовки карточек и attention (§2.1, §2.6–§2.8) > T7.6.2: заголовки и attention реальных случаев 99115745, 27ab49d8, fbb4319e, 7363ff4a 1ms
+   ✓ §7.6: подписи-константы, заголовки карточек и attention (§2.1, §2.6–§2.8) > T7.6.3: attention=needs_attention, роль null, повтор кода сигнала, сигнал=вердикт, все 7 вердиктов и 12 сигналов 2ms
+   ✓ §7.7: карточки сабов fbb4319e целиком (§2.10) > T7.7.1: карточка первого саба fbb4319e (info, task, reports, aoi, файлы, команды, весь actions) 2ms
+   ✓ §7.7: карточки сабов fbb4319e целиком (§2.10) > T7.7.2: второй саб fbb4319e — «0 из 1», несколько шагов записи и подмена «…: нет» 1ms
+   ✓ §7.8: 99115745 (§2.10) > T7.8.1: заявления S2 (✘), упавшая команда S3, сигнал/источник S4 (stepIdx 18), actions S2 с get_steps 1ms
+   ✓ §7.9: 27ab49d8 и саб без отчётов (§2.10) > T7.9.1: источники text/none, «Действий по этому сабу нет», повторы сигналов в aoi и отсутствие after-report без отчётов 1ms
+   ✓ §7.10: not_found через buildOrchestratorReview (§2.10) > T7.10.1: первый саб 99115745 = not_found → заголовок, aoi, пустые списки, заявления ?, summary 22ms
+   ✓ §7.11: error через buildOrchestratorReview (§2.10) > T7.11.1: второй саб 99115745 = error ("db: locked") → заголовок, aoi из 1 строки, claims [], source/content есть, нет read-count, summary 11ms
+   ✓ §7.12: граничные случаи карточек (§2.10) > T7.12.1: kill до отчёта (нет отчётов / отчёт на шаге == kill / > kill) и после отчёта (< kill) 4ms
+   ✓ §7.12: граничные случаи карточек (§2.10) > T7.12.2: bad_block и раздельные источники по отчётам через buildOrchestratorReview 13ms
+   ✓ §7.12: граничные случаи карточек (§2.10) > T7.12.3: строка коммита, модели/завершение из child, type_name null, команда без кода → —, пустой detail 1ms
+   ✓ §7.13: чистота buildSubagentsView (§2.9) > T7.13.1: buildSubagentsView не мутирует входной OrchestratorReview 8ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.1: idle и loading показывают только status «Загрузка баз сабов…» внутри региона 196ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.2: error показывает alert с сообщением и кнопку «Повторить», клик вызывает onRetry один раз 33ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.3: success на 99115745 — шапка, разделы, 4 карточки, клики по шагам, строки без шага, h4, списки и заявления 259ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.4: d82a58f5 — задание null («— нет —»), «Общие действия» → «— нет —», «Предупреждения связывания» есть 75ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.5: fbb4319e — «Текст» у сообщения сабу и вопроса, «Задание саба», «Записанные файлы (1)», «Команды (5)» 154ms
+   ✓ §7.14: SubagentsPanel (§4) > T7.14.6: пустые состояния — «Сабов нет», «Отчётов нет», пустое задание саба и финальный ответ null 33ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.1: вкладка скрыта (нет subagents / все 3 списка пусты) и видна (только problems / только unlinked_reports / сабы) 102ms
+   × §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.2 (шаг 8.13): загрузка сразу при открытии сессии, без повторной загрузки при смене вкладок, другая сессия → новая загрузка 24ms
+     → expected "spy" to be called 1 times, but got 0 times
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.3: ids без повторов в порядке связей при дубле связи в details 101ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.4: source — {}, { nearDb } для открытого файла этой сессии и {} для файла другой сессии 207ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.5: ошибка IpcCommandError + «Повторить» → успех; ответ загрузчика не по порядку id → alert SubagentLoader response mismatch 153ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.6: клик по шагу обновляет selectedStepIdx и оставляет вкладку «Сабы»; React.StrictMode делает одну загрузку 269ms
+   ✓ §7.16: useOrchestratorReview (§3) > T7.16.1: idle без active, loading до ответа при active=true, затем success; повторный false→true не перезагружает 25ms
+   ✓ §7.16: useOrchestratorReview (§3) > T7.16.2: retry во время загрузки — более ранний ответ, пришедший позже, игнорируется; ответ после unmount игнорируется 17ms
+   ✓ §7.16: useOrchestratorReview (§3) > T7.16.3: details.subagents === undefined → idle без вызовов; ошибка не-Error → String(err); StrictMode на монтировании → одна загрузка 231ms
+   ✓ §7.17: App.css — правила вкладки «Сабы» (§6) > T7.17.1: .layout > section > .subagents-panel, pre, ul, button.audit-row и .subagent-card (обычная и data-attention) 4ms
+ ✓ src/App.test.tsx (17 tests) 1527ms
+ ✓ src/demo/demoMain80.test.tsx (5 tests) 1496ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.8: заголовок вкладки, listStatus === "success" и видны названия 4 корневых сессий  309ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.12: режим файла — «Открыть файл .db» → 99115745 → «Сабы» → у второй карточки «Открыть шаг саба 3» → 1113c47e  316ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1623ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  310ms
+ ✓ src/App.design83.test.tsx (15 tests) 1500ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  894ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > 75424907: коды команд 1/0, обязательные Статус/Никогда, и тон есть у button.audit-row и span.audit-row  349ms
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1645ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  319ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1401ms
+ ❯ src/components/session/SessionPane.badges813.test.tsx (10 tests | 10 failed) 7627ms
+   × 8.13: метка «Аудита» > B1 у всех 12 демо-сессий метка на «Ленте» = вердикт и счёт aoi_audit; вкладку «Аудит» открывать не нужно 1084ms
+     → 1113c47e-fc8f-43b0-aece-699d1fd533b7: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          1113c47e
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            1113c47e-fc8f-43b0-aece-699d1fd533b7
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            d6b2fe10-da18-4b3b-ae3b-70bd19c1be03
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 467, из кэша 33 430, выход 552 (размышления 337, ответ 215)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 075 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.13: метка «Аудита» > B2 метка = вердикт на самой вкладке «Аудит» (7363ff4a, 99115745, 75424907); после перехода метка та же 1034ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          7363ff4a
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            7363ff4a-5f34-40b5-85c8-0b899c254816
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            11679288-bb7a-4662-bebd-296b56fb2b0c
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            103
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: gemini-3.8-flash-n (23)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 106 100, из кэша 1 122 706, выход 34 392 (размышления 22 340, ответ 12 052)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 95 808 из 256 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__count problem-nav__count--error"
+            title="Шагов с ошибкой: 8"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-error aoi-icon"
+            />
+            ошибок 8
+          </span>
+          <span
+            class="problem-nav__count problem-nav__count--cancelled"
+            title="Отменённых шагов: 2"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-circle-slash aoi-icon"
+            />
+            отменено 2
+          </span>
+          <span
+            class="problem-nav__actions"
+          >
+            <button
+              aria-label="Предыдущая проблема"
+              title="Предыдущая проблема"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-arrow-up aoi-icon"
+              />
+            </button>
+            <button
+              aria-label="Следующая проблема"
+              title="Следующая проблема"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-arrow-down aoi-icon"
+              />
+            </button>
+            <button
+              aria-pressed="false"
+              class="problem-nav__filter"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-filter aoi-icon"
+              />
+              Только проблемы
+            </button>
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.13: метка «Аудита» > B3 пока файлы правил проекта читаются — метки нет, подсказка «Аудит»; после ответа — метка 144ms
+     → expected null to be 'Аудит' // Object.is equality
+   × 8.13: метка «Аудита» > B4 метка следует за настройками «Аудита» (одно состояние на сессию): 7363ff4a без проверки процесса 139ms
+     → expected null to deeply equal { tone: 'error', icon: 'error', …(1) }
+   × 8.13: метка «Сабов» > S1 у 5 оркестраторов сводка грузится сразу при открытии (один раз; у посредников — вторым вызовом их сабы), метка = «нужно посмотреть», подсказка = строка сводки 43ms
+     → 99115745: expected 0 to be greater than 0
+   × 8.13: метка «Сабов» > S2 никто не требует внимания — значок pass, тон ok, без числа (99115745 только с подтверждённым сабом) 1050ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.13: метка «Сабов» > S3 пока сводка грузится и при ошибке загрузки — метки нет, подсказка «Сабы»; вкладка «Аудит» со своей меткой 1038ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.13: метка «Сабов» > S4 у сессий без сабов нет ни вкладки «Сабы», ни загрузки сводки (7 демо-сессий) 1029ms
+     → 1113c47e-fc8f-43b0-aece-699d1fd533b7: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          1113c47e
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            1113c47e-fc8f-43b0-aece-699d1fd533b7
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            d6b2fe10-da18-4b3b-ae3b-70bd19c1be03
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 467, из кэша 33 430, выход 552 (размышления 337, ответ 215)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 075 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.13: метка «Сабов» > S5 другая сессия — сразу новая загрузка и своя метка 1027ms
+     → expected undefined to be '3' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.13: вкладки вида > T1 подпись каждой вкладки — span.view-switch__label сразу после значка; имена кнопок прежние; подсказки «Лента» и «Файлы» 1036ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+ ✓ src/App.design87.test.tsx (22 tests) 1273ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E1 7363ff4a: ✔ → pass ×5, ✘ с тоном error → error ×1, ✘ с тоном warning → warning ×1; прочие строки без значков  349ms
+ ✓ src/App.design88.test.tsx (7 tests) 1250ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище  372ms
+ ✓ src/App.shell.test.tsx (34 tests) 989ms
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 1026ms
+ ✓ src/App.layout82.test.tsx (11 tests) 933ms
+   ✓ Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание»  330ms
+ ✓ src/components/audit/AuditPanel.72a.test.tsx (8 tests) 991ms
+ ✓ src/App.audit83.test.tsx (8 tests) 783ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Нарушения, Код и Поведение: error и warning по severity  323ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 899ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 800ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 888ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 811ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 761ms
+ ✓ src/components/inspector/StepInspector.72b.test.tsx (8 tests) 663ms
+   ✓ StepInspector 7.2-B: кнопка «Весь вывод» и связь вызов ↔ результат > кнопка «Весь вывод» в «Обзоре» открывает вкладку «Результат» и показывает полный вывод (шаг 2)  303ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 849ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  417ms
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 603ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 555ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  381ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 485ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида  305ms
+ ✓ src/components/subagents/subagents811.test.tsx (5 tests) 526ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 560ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 448ms
+ ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 412ms
+ ❯ src/components/session/viewBadges813.test.tsx (8 tests | 8 failed) 38ms
+   × 8.13: auditBadge > A1 проверки ещё нет (null) — метки нет 6ms
+     → CONTRACT-STUB: auditBadge — шаг 8.13
+   × 8.13: auditBadge > A2 значок и тон по вердикту, число = ошибки + предупреждения, при нуле числа нет; подсказка с вердиктом и счётом 1ms
+     → CONTRACT-STUB: auditBadge — шаг 8.13
+   × 8.13: subagentsBadge > S1 сводки ещё нет (idle, loading, error) — метки нет 1ms
+     → CONTRACT-STUB: subagentsBadge — шаг 8.13
+   × 8.13: subagentsBadge > S2 настоящие сводки: warning и число «нужно посмотреть»; подсказка — строка сводки 1ms
+     → CONTRACT-STUB: subagentsBadge — шаг 8.13
+   × 8.13: subagentsBadge > S3 никто не требует внимания — pass, ok, без числа; ошибки чтения видны только в подсказке 1ms
+     → CONTRACT-STUB: subagentsBadge — шаг 8.13
+   × 8.13: ViewBadgeMark > M1 без метки — ничего 22ms
+     → CONTRACT-STUB: ViewBadgeMark — шаг 8.13
+   × 8.13: ViewBadgeMark > M2 разметка: span.view-badge с тоном и aria-hidden, внутри значок и число 2ms
+     → CONTRACT-STUB: ViewBadgeMark — шаг 8.13
+   × 8.13: ViewBadgeMark > M3 без числа — только значок; число 0 выводится как есть (null и 0 различаются) 2ms
+     → CONTRACT-STUB: ViewBadgeMark — шаг 8.13
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 179ms
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 434ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 470ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  468ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 485ms
+ ✓ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests) 505ms
+ ✓ src/App.verdict84.test.tsx (3 tests) 735ms
+   ✓ 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="clean" → значок pass, текст «Вердикт: Чисто» и ровно 2 дочерних узла  429ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 457ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 424ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 525ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  302ms
+ ✓ tests/window72a_extra.test.tsx (2 tests) 488ms
+   ✓ X2: строки новых разделов аудита = Markdown-отчёт > все флажки включены: процесс, код, поведение, целостность совпадают построчно  468ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 390ms
+ ✓ src/App.design81.test.tsx (7 tests) 410ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 370ms
+ ✓ src/components/stream/StepStream.72b.test.tsx (2 tests) 383ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 394ms
+ ✓ src/App.titlebar89.test.tsx (5 tests) 481ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 360ms
+ ✓ src/App.inspector.test.tsx (3 tests) 391ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 378ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  376ms
+ ✓ src/components/sidebar/SubagentTree.view.test.tsx (4 tests) 374ms
+ ✓ src/components/inspector/StepInspector.tabs85.test.tsx (3 tests) 403ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 394ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 325ms
+ ✓ src/components/stream/StepRow.72b.test.tsx (8 tests) 329ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 442ms
+ ✓ tests/window72a_extra2.test.tsx (1 test) 409ms
+   ✓ X3: метка предупреждения в разделе «Целостность» > находка mutation_description показана как «[предупреждение] шаг 40 · …» и совпадает с Markdown  408ms
+ ✓ src/components/stream/StepCard.72b.test.tsx (3 tests) 285ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 103ms
+ ✓ src/demo/demo812.test.ts (8 tests) 74ms
+ ✓ tests/layout_72b.test.tsx (4 tests) 222ms
+ ✓ src/components/subagents/subagents101c.extra.test.tsx (2 tests) 135ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 246ms
+ ✓ tests/layoutInfo88.test.ts (6 tests) 58ms
+ ✓ tests/themes.test.ts (31 tests) 35ms
+ ✓ src/theme/windowTheme88.test.tsx (8 tests) 81ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 77ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 98679ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  7230ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  2767ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4867ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  6528ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  5901ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  4904ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  4165ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  3181ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  4467ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1465ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  7372ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  3549ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1301ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  3749ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  6375ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  2301ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  1860ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  6886ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  8245ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  5735ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  2955ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  655ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  545ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  642ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  312ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  387ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 128061ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  12536ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  10305ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  10804ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  14688ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  12576ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  10088ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1668ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  12346ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  9388ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6374ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3518ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3570ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1202ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  968ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3831ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3845ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3999ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  662ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  796ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  719ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  740ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  758ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  707ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  572ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  654ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  348ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 33 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.icons84.test.tsx > 5.7: всё окно на демо-данных (demoMain) > 7363ff4a: «Скрыть/Показать сведения» (chevron-up / chevron-down) и вкладки вида (Лента, Аудит, Файлы, Сабы)
+AssertionError: expected [ undefined, undefined, …(2) ] to deeply equal [ 'Лента', 'Аудит', 'Файлы', 'Сабы' ]
+
+- Expected
++ Received
+
+  [
+-   "Лента",
+-   "Аудит",
+-   "Файлы",
+-   "Сабы",
++   undefined,
++   undefined,
++   undefined,
++   undefined,
+  ]
+
+ ❯ src/App.icons84.test.tsx:453:85
+    451|     expect(buttons).toHaveLength(expectedTabs.length);
+    452|     // С шага 8.13 подпись вкладки — в span.view-switch__label, за ней…
+    453|     expect(buttons.map((b) => b.querySelector('.view-switch__label')?.…
+       |                                                                                     ^
+    454|       expectedTabs.map(([label]) => label),
+    455|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/33]⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V1 .view-switch — контейнер по ширине (container-type последним), прочие свойства прежние
+AssertionError: expected [ [ 'display', 'flex' ], …(3) ] to deeply equal [ [ 'display', 'flex' ], …(4) ]
+
+- Expected
++ Received
+
+@@ -13,10 +13,6 @@
+    ],
+    [
+      "border-bottom",
+      "1px solid var(--aoi-border)",
+    ],
+-   [
+-     "container-type",
+-     "inline-size",
+-   ],
+  ]
+
+ ❯ tests/app_css813.test.ts:70:39
+     68| describe('App.css 8.13: метки и полоса вкладок вида', () => {
+     69|   it('V1 .view-switch — контейнер по ширине (container-type последним)…
+     70|     expect(one('.view-switch').decls).toEqual([
+       |                                       ^
+     71|       ['display', 'flex'],
+     72|       ['gap', '2px'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/33]⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V2 .view-switch button — подпись не переносится (white-space: nowrap вторым), прочие свойства прежние
+AssertionError: expected [ [ 'padding', '5px 12px' ], …(6) ] to deeply equal [ [ 'padding', '5px 12px' ], …(7) ]
+
+- Expected
++ Received
+
+@@ -2,14 +2,10 @@
+    [
+      "padding",
+      "5px 12px",
+    ],
+    [
+-     "white-space",
+-     "nowrap",
+-   ],
+-   [
+      "border",
+      "none",
+    ],
+    [
+      "border-bottom",
+
+ ❯ tests/app_css813.test.ts:80:46
+     78| 
+     79|   it('V2 .view-switch button — подпись не переносится (white-space: no…
+     80|     expect(one('.view-switch button').decls).toEqual([
+       |                                              ^
+     81|       ['padding', '5px 12px'],
+     82|       ['white-space', 'nowrap'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/33]⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V3 пять правил метки по порядку с точными свойствами; цвета только токенами
+AssertionError: верх: .view-badge: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ one tests/app_css813.test.ts:45:40
+     43| const one = (sel: string, at: string | null = null): R => {
+     44|   const m = rules.filter((r) => r.sel === sel && r.at === at);
+     45|   expect(m, `${at ?? 'верх'}: ${sel}`).toHaveLength(1);
+       |                                        ^
+     46|   return m[0];
+     47| };
+ ❯ tests/app_css813.test.ts:93:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/33]⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V4 правила метки подряд сразу после .problem-nav__filter[aria-pressed="true"], затем два блока @container, затем .layout > section > .audit-panel
+AssertionError: expected [ …(5) ] to deeply equal [ '.view-badge', …(4) ]
+
+- Expected
++ Received
+
+  [
+-   ".view-badge",
+-   ".view-badge > .codicon[class*='codicon-'].aoi-icon",
+-   ".view-badge[data-tone=\"error\"]",
+-   ".view-badge[data-tone=\"warning\"]",
+-   ".view-badge[data-tone=\"ok\"]",
++   ".layout > section > .audit-panel",
++   ".audit-settings",
++   ".audit-settings > summary",
++   ".audit-settings[open] > summary",
++   ".audit-settings > .audit-form",
+  ]
+
+ ❯ tests/app_css813.test.ts:113:57
+    111|     const at = top.findIndex((r) => r.sel === '.problem-nav__filter[ar…
+    112|     expect(at).toBeGreaterThan(-1);
+    113|     expect(top.slice(at + 1, at + 6).map((r) => r.sel)).toEqual(BADGE_…
+       |                                                         ^
+    114|     expect(top[at + 6].sel).toBe('.layout > section > .audit-panel');
+    115|     const lastBadge = top[at + 5].pos;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/33]⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V5 @container (max-width: 359px) у вкладок вида — одно правило: отступ 5px 6px
+AssertionError: верх: .view-badge[data-tone="ok"]: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ one tests/app_css813.test.ts:45:40
+     43| const one = (sel: string, at: string | null = null): R => {
+     44|   const m = rules.filter((r) => r.sel === sel && r.at === at);
+     45|   expect(m, `${at ?? 'верх'}: ${sel}`).toHaveLength(1);
+       |                                        ^
+     46|   return m[0];
+     47| };
+ ❯ tests/app_css813.test.ts:123:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/33]⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V6 @container (max-width: 299px): у невыбранных вкладок подпись скрыта визуально (не display/visibility), у значка нет отступа справа
+AssertionError: expected [] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+- [
+-   ".view-switch button[aria-pressed=\"false\"] > .view-switch__label",
+-   ".view-switch button[aria-pressed=\"false\"] > .codicon[class*='codicon-'].aoi-icon",
+- ]
++ []
+
+ ❯ tests/app_css813.test.ts:130:39
+    128|   it('V6 @container (max-width: 299px): у невыбранных вкладок подпись …
+    129|     const inBlock = rules.filter((r) => r.at === C299);
+    130|     expect(inBlock.map((r) => r.sel)).toEqual([
+       |                                       ^
+    131|       '.view-switch button[aria-pressed="false"] > .view-switch__label…
+    132|       `.view-switch button[aria-pressed="false"] > ${ICON}`,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/33]⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V7 других правил с view-switch__label и view-badge нет; блоков (max-width: 299px) один
+AssertionError: expected [] to deeply equal [ '@container (max-width: 299px)' ]
+
+- Expected
++ Received
+
+- [
+-   "@container (max-width: 299px)",
+- ]
++ []
+
+ ❯ tests/app_css813.test.ts:139:88
+    137| 
+    138|   it('V7 других правил с view-switch__label и view-badge нет; блоков (…
+    139|     expect(rules.filter((r) => r.sel.includes('view-switch__label')).m…
+       |                                                                                        ^
+    140|     expect(blocks.filter((b) => b.at === C299)).toHaveLength(1);
+    141|     expect(rules.filter((r) => r.sel.includes('.view-switch')).map((r)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/33]⎯
+
+ FAIL  tests/app_css84.test.ts > App.css 8.4 — 5.8: целостность файла > правил с aoi-icon ровно 10 (8.7: +3 цвета значков отметок, +1 значок кнопок шапки в @media (max-width: 879px); 8.13: +1 значок метки вкладки), правил с codicon без aoi-icon нет
+AssertionError: expected [ { media: null, …(5) }, …(8) ] to have a length of 10 but got 9
+
+- Expected
++ Received
+
+- 10
++ 9
+
+ ❯ tests/app_css84.test.ts:398:25
+    396|   it('правил с aoi-icon ровно 10 (8.7: +3 цвета значков отметок, +1 зн…
+    397|     const withAoiIcon = parsed.rules.filter((r) => r.selectorKey.inclu…
+    398|     expect(withAoiIcon).toHaveLength(10);
+       |                         ^
+    399| 
+    400|     const codiconWithoutAoi = parsed.rules.filter(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/33]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2) > @container-блоков инспектора ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre
+AssertionError: expected [ { …(5) }, { …(5) } ] to have a length of 4 but got 2
+
+- Expected
++ Received
+
+- 4
++ 2
+
+ ❯ tests/app_css85.test.ts:443:36
+    441| 
+    442|   it('@container-блоков инспектора ровно два: (max-width: 359px) и (ma…
+    443|     expect(parsed.containerBlocks).toHaveLength(4); // шаг 8.13: +2 бл…
+       |                                    ^
+    444|     expect(inspectorContainerBlocks).toHaveLength(2);
+    445|     expect(inspectorContainerBlocks.map((b) => b.media)).toEqual([null…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/33]⎯
+
+ FAIL  tests/app_css85.test.ts > App.css 8.5 — 4.1: неизменяемые правила и целостность файла > целостность: 4 color-mix(, единственный @media (max-width: 759px) последним блоком файла (879px убран в 8.9), 13 правил с aoi-icon (8.13: +2)
+AssertionError: expected [ { media: null, …(6) }, …(10) ] to have a length of 13 but got 11
+
+- Expected
++ Received
+
+- 13
++ 11
+
+ ❯ tests/app_css85.test.ts:544:25
+    542| 
+    543|     const withAoiIcon = parsed.rules.filter((r) => r.selectorKey.inclu…
+    544|     expect(withAoiIcon).toHaveLength(13);
+       |                         ^
+    545| 
+    546|     const codiconWithoutAoi = parsed.rules.filter(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/33]⎯
+
+ FAIL  tests/app_css86.test.ts > App.css 8.6 — отступ вкладок при ширине строки ≤214px > D3 блок (max-width: 359px) и прочие @-блоки не меняются
+AssertionError: expected [ …(3) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    "@container (max-width: 359px)",
+    "@container (max-width: 214px)",
+-   "@container (max-width: 359px)",
+-   "@container (max-width: 299px)",
+    "@media (max-width: 759px)",
+  ]
+
+ ❯ tests/app_css86.test.ts:90:35
+     88|     const cont = blocks.filter((b) => b.at.startsWith('@'));
+     89|     // Шаг 8.13: после блоков инспектора — два блока вкладок вида (их …
+     90|     expect(cont.map((b) => b.at)).toEqual([
+       |                                   ^
+     91|       C1,
+     92|       C2,
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/33]⎯
+
+ FAIL  tests/app_css86.test.ts > App.css 8.6 — отступ вкладок при ширине строки ≤214px > D4 других правил с padding внутри @container нет (кроме вкладок вида 8.13)
+AssertionError: expected [ '.inspector-tab' ] to deeply equal [ '.inspector-tab', …(1) ]
+
+- Expected
++ Received
+
+  [
+    ".inspector-tab",
+-   ".view-switch button",
+  ]
+
+ ❯ tests/app_css86.test.ts:103:38
+    101|   it('D4 других правил с padding внутри @container нет (кроме вкладок …
+    102|     const inCont = rules.filter((r) => r.at?.startsWith('@container') …
+    103|     expect(inCont.map((r) => r.sel)).toEqual([TAB, '.view-switch butto…
+       |                                      ^
+    104|   });
+    105| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/33]⎯
+
+ FAIL  tests/app_css87.test.ts > App.css 8.7 — правки по дизайн-разбору > F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида): четыре @container и (max-width: 759px) последним, в конце файла
+AssertionError: expected [ …(3) ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+    "@container (max-width: 359px)",
+    "@container (max-width: 214px)",
+-   "@container (max-width: 359px)",
+-   "@container (max-width: 299px)",
+    "@media (max-width: 759px)",
+  ]
+
+ ❯ tests/app_css87.test.ts:144:37
+    142| 
+    143|   it('F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида): четыр…
+    144|     expect(blocks.map((b) => b.at)).toEqual([
+       |                                     ^
+    145|       '@container (max-width: 359px)',
+    146|       '@container (max-width: 214px)',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Аудита» > B1 у всех 12 демо-сессий метка на «Ленте» = вердикт и счёт aoi_audit; вкладку «Аудит» открывать не нужно
+AssertionError: 1113c47e-fc8f-43b0-aece-699d1fd533b7: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          1113c47e
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            1113c47e-fc8f-43b0-aece-699d1fd533b7
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            d6b2fe10-da18-4b3b-ae3b-70bd19c1be03
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 467, из кэша 33 430, выход 552 (размышления 337, ответ 215)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 075 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/session/SessionPane.badges813.test.tsx:121:60
+    119|       seed(structuredClone(DEMO.sessions[id]));
+    120|       const view = render(<SessionPane />);
+    121|       await waitFor(() => expect(badgeOf('Аудит'), id).not.toBeNull());
+       |                                                            ^
+    122|       expect(tab('Лента').getAttribute('aria-pressed'), id).toBe('true…
+    123|       const total = c.errors + c.warnings;
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Аудита» > B2 метка = вердикт на самой вкладке «Аудит» (7363ff4a, 99115745, 75424907); после перехода метка та же
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          7363ff4a
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            7363ff4a-5f34-40b5-85c8-0b899c254816
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            11679288-bb7a-4662-bebd-296b56fb2b0c
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            103
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: gemini-3.8-flash-n (23)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 106 100, из кэша 1 122 706, выход 34 392 (размышления 22 340, ответ 12 052)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 95 808 из 256 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__count problem-nav__count--error"
+            title="Шагов с ошибкой: 8"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-error aoi-icon"
+            />
+            ошибок 8
+          </span>
+          <span
+            class="problem-nav__count problem-nav__count--cancelled"
+            title="Отменённых шагов: 2"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-circle-slash aoi-icon"
+            />
+            отменено 2
+          </span>
+          <span
+            class="problem-nav__actions"
+          >
+            <button
+              aria-label="Предыдущая проблема"
+              title="Предыдущая проблема"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-arrow-up aoi-icon"
+              />
+            </button>
+            <button
+              aria-label="Следующая проблема"
+              title="Следующая проблема"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-arrow-down aoi-icon"
+              />
+            </button>
+            <button
+              aria-pressed="false"
+              class="problem-nav__filter"
+              type="button"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-filter aoi-icon"
+              />
+              Только проблемы
+            </button>
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/session/SessionPane.badges813.test.tsx:139:56
+    137|       seed(details(prefix));
+    138|       const view = render(<SessionPane />);
+    139|       await waitFor(() => expect(badgeOf('Аудит')).not.toBeNull());
+       |                                                        ^
+    140|       const before = readBadge('Аудит');
+    141|       fireEvent.click(tab('Аудит'));
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Аудита» > B3 пока файлы правил проекта читаются — метки нет, подсказка «Аудит»; после ответа — метка
+AssertionError: expected null to be 'Аудит' // Object.is equality
+
+- Expected: 
+"Аудит"
+
++ Received: 
+null
+
+ ❯ src/components/session/SessionPane.badges813.test.tsx:163:48
+    161|     });
+    162|     expect(badgeOf('Аудит')).toBeNull();
+    163|     expect(tab('Аудит').getAttribute('title')).toBe('Аудит');
+       |                                                ^
+    164|     await act(async () => {
+    165|       gate.resolve();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Аудита» > B4 метка следует за настройками «Аудита» (одно состояние на сессию): 7363ff4a без проверки процесса
+AssertionError: expected null to deeply equal { tone: 'error', icon: 'error', …(1) }
+
+- Expected: 
+{
+  "icon": "error",
+  "text": "14",
+  "tone": "error",
+}
+
++ Received: 
+null
+
+ ❯ src/components/session/SessionPane.badges813.test.tsx:177:32
+    175|     fireEvent.click(tab('Аудит'));
+    176|     await waitFor(() => expect(document.querySelector('.audit-verdict'…
+    177|     expect(readBadge('Аудит')).toEqual({ tone: 'error', icon: 'error',…
+       |                                ^
+    178|     fireEvent.click(screen.getByText('Настройки проверки'));
+    179|     fireEvent.click(screen.getByLabelText('Процесс по правилам проекта…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Сабов» > S1 у 5 оркестраторов сводка грузится сразу при открытии (один раз; у посредников — вторым вызовом их сабы), метка = «нужно посмотреть», подсказка = строка сводки
+AssertionError: 99115745: expected 0 to be greater than 0
+ ❯ src/components/session/SessionPane.badges813.test.tsx:213:42
+    211|       const view = render(<SessionPane />);
+    212|       expect(tab('Лента').getAttribute('aria-pressed')).toBe('true');
+    213|       expect(subsCalls().length, prefix).toBeGreaterThan(0);
+       |                                          ^
+    214|       await waitFor(() => expect(badgeOf('Сабы'), prefix).not.toBeNull…
+    215|       const loaded = subsCalls().length;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Сабов» > S2 никто не требует внимания — значок pass, тон ok, без числа (99115745 только с подтверждённым сабом)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/session/SessionPane.badges813.test.tsx:243:53
+    241|     seed(d);
+    242|     render(<SessionPane />);
+    243|     await waitFor(() => expect(badgeOf('Сабы')).not.toBeNull());
+       |                                                     ^
+    244|     expect(readBadge('Сабы')).toEqual({ tone: 'ok', icon: 'pass', text…
+    245|     expect(tab('Сабы').getAttribute('title')).toBe(summaryText(1, 0));
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Сабов» > S3 пока сводка грузится и при ошибке загрузки — метки нет, подсказка «Сабы»; вкладка «Аудит» со своей меткой
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/session/SessionPane.badges813.test.tsx:258:54
+    256|     seed(details('99115745'));
+    257|     render(<SessionPane />);
+    258|     await waitFor(() => expect(badgeOf('Аудит')).not.toBeNull());
+       |                                                      ^
+    259|     expect(subsCalls()).toHaveLength(1);
+    260|     expect(badgeOf('Сабы')).toBeNull();
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Сабов» > S4 у сессий без сабов нет ни вкладки «Сабы», ни загрузки сводки (7 демо-сессий)
+AssertionError: 1113c47e-fc8f-43b0-aece-699d1fd533b7: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          1113c47e
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            1113c47e-fc8f-43b0-aece-699d1fd533b7
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            d6b2fe10-da18-4b3b-ae3b-70bd19c1be03
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 467, из кэша 33 430, выход 552 (размышления 337, ответ 215)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 075 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/session/SessionPane.badges813.test.tsx:279:60
+    277|       seed(structuredClone(DEMO.sessions[id]));
+    278|       const view = render(<SessionPane />);
+    279|       await waitFor(() => expect(badgeOf('Аудит'), id).not.toBeNull());
+       |                                                            ^
+    280|       expect(within(screen.getByRole('group', { name: 'Вид сессии' }))…
+    281|       expect(subsCalls(), id).toEqual([]);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: метка «Сабов» > S5 другая сессия — сразу новая загрузка и своя метка
+AssertionError: expected undefined to be '3' // Object.is equality
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+
+- Expected: 
+"3"
+
++ Received: 
+undefined
+
+ ❯ src/components/session/SessionPane.badges813.test.tsx:289:57
+    287|     seed(details('99115745'));
+    288|     render(<SessionPane />);
+    289|     await waitFor(() => expect(readBadge('Сабы')?.text).toBe('3'));
+       |                                                         ^
+    290|     expect(subsCalls()).toHaveLength(1);
+    291|     act(() => seed(details('16d2fec1')));
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/33]⎯
+
+ FAIL  src/components/session/SessionPane.badges813.test.tsx > 8.13: вкладки вида > T1 подпись каждой вкладки — span.view-switch__label сразу после значка; имена кнопок прежние; подсказки «Лента» и «Файлы»
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Проблемные шаги"
+          class="problem-nav"
+          role="toolbar"
+        >
+          <span
+            class="problem-nav__none"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-pass aoi-icon"
+            />
+            Ошибок и отменённых шагов нет
+          </span>
+        </div>
+        <div
+          aria-label="Лента шагов"
+          data-testid="stream"
+          role="list"
+        />
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/session/SessionPane.badges813.test.tsx:304:53
+    302|     seed(details('99115745'));
+    303|     render(<SessionPane />);
+    304|     await waitFor(() => expect(badgeOf('Сабы')).not.toBeNull());
+       |                                                     ^
+    305|     const group = screen.getByRole('group', { name: 'Вид сессии' });
+    306|     const buttons = within(group).getAllByRole('button');
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/33]⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: auditBadge > A1 проверки ещё нет (null) — метки нет
+Error: CONTRACT-STUB: auditBadge — шаг 8.13
+ ❯ auditBadge src/components/session/viewBadges.tsx:17:9
+     15| 
+     16| export function auditBadge(_packet: AuditPacket | null): ViewBadge | n…
+     17|   throw new Error('CONTRACT-STUB: auditBadge — шаг 8.13');
+       |         ^
+     18| }
+     19| 
+ ❯ src/components/session/viewBadges813.test.tsx:35:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/33]⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: auditBadge > A2 значок и тон по вердикту, число = ошибки + предупреждения, при нуле числа нет; подсказка с вердиктом и счётом
+Error: CONTRACT-STUB: auditBadge — шаг 8.13
+ ❯ auditBadge src/components/session/viewBadges.tsx:17:9
+     15| 
+     16| export function auditBadge(_packet: AuditPacket | null): ViewBadge | n…
+     17|   throw new Error('CONTRACT-STUB: auditBadge — шаг 8.13');
+       |         ^
+     18| }
+     19| 
+ ❯ src/components/session/viewBadges813.test.tsx:47:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/33]⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: subagentsBadge > S1 сводки ещё нет (idle, loading, error) — метки нет
+Error: CONTRACT-STUB: subagentsBadge — шаг 8.13
+ ❯ subagentsBadge src/components/session/viewBadges.tsx:21:9
+     19| 
+     20| export function subagentsBadge(_state: ReviewLoadState): ViewBadge | n…
+     21|   throw new Error('CONTRACT-STUB: subagentsBadge — шаг 8.13');
+       |         ^
+     22| }
+     23| 
+ ❯ src/components/session/viewBadges813.test.tsx:54:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/33]⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: subagentsBadge > S2 настоящие сводки: warning и число «нужно посмотреть»; подсказка — строка сводки
+Error: CONTRACT-STUB: subagentsBadge — шаг 8.13
+ ❯ subagentsBadge src/components/session/viewBadges.tsx:21:9
+     19| 
+     20| export function subagentsBadge(_state: ReviewLoadState): ViewBadge | n…
+     21|   throw new Error('CONTRACT-STUB: subagentsBadge — шаг 8.13');
+       |         ^
+     22| }
+     23| 
+ ❯ src/components/session/viewBadges813.test.tsx:69:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/33]⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: subagentsBadge > S3 никто не требует внимания — pass, ok, без числа; ошибки чтения видны только в подсказке
+Error: CONTRACT-STUB: subagentsBadge — шаг 8.13
+ ❯ subagentsBadge src/components/session/viewBadges.tsx:21:9
+     19| 
+     20| export function subagentsBadge(_state: ReviewLoadState): ViewBadge | n…
+     21|   throw new Error('CONTRACT-STUB: subagentsBadge — шаг 8.13');
+       |         ^
+     22| }
+     23| 
+ ❯ src/components/session/viewBadges813.test.tsx:84:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/33]⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: ViewBadgeMark > M1 без метки — ничего
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: ViewBadgeMark > M2 разметка: span.view-badge с тоном и aria-hidden, внутри значок и число
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: ViewBadgeMark > M3 без числа — только значок; число 0 выводится как есть (null и 0 различаются)
+Error: CONTRACT-STUB: ViewBadgeMark — шаг 8.13
+ ❯ ViewBadgeMark src/components/session/viewBadges.tsx:25:9
+     23| 
+     24| export function ViewBadgeMark(_props: { badge: ViewBadge | null }): Re…
+     25|   throw new Error('CONTRACT-STUB: ViewBadgeMark — шаг 8.13');
+       |         ^
+     26| }
+     27| 
+ ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
+ ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
+ ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
+ ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
+ ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
+ ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
+ ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
+ ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
+ ❯ performWorkOnRoot node_modules/react-dom/cjs/react-dom-client.development.js:18094:35
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/33]⎯
+
+ FAIL  src/components/subagents/subagents101c.test.tsx > §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.2 (шаг 8.13): загрузка сразу при открытии сессии, без повторной загрузки при смене вкладок, другая сессия → новая загрузка
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/components/subagents/subagents101c.test.tsx:1673:38
+    1671|     // Загрузка стартует при открытии сессии, на вкладке «Лента» (для …
+    1672|     expect(screen.getByRole('button', { name: 'Лента' }).getAttribute(…
+    1673|     expect(loadSubagentSessionsMock).toHaveBeenCalledTimes(1);
+       |                                      ^
+    1674|     expect(loadSubagentSessionsMock).toHaveBeenLastCalledWith(
+    1675|       sess99.subagents.subagents.map((s) => s.conversation_id),
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[31/33]⎯
+
+
+ Test Files  9 failed | 271 passed (280)
+      Tests  33 failed | 4565 passed (4598)
+   Start at  13:44:45
+   Duration  128.63s (transform 11.86s, setup 0ms, collect 47.96s, tests 425.88s, environment 99.41s, prepare 39.46s)
+

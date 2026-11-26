@@ -1,0 +1,59 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/viewBadges813.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/viewBadges813.test.tsx (8 tests | 2 failed) 30ms
+   ✓ 8.13: auditBadge > A1 проверки ещё нет (null) — метки нет 1ms
+   ✓ 8.13: auditBadge > A2 значок и тон по вердикту, число = ошибки + предупреждения, при нуле числа нет; подсказка с вердиктом и счётом 1ms
+   ✓ 8.13: subagentsBadge > S1 сводки ещё нет (idle, loading, error) — метки нет 0ms
+   ✓ 8.13: subagentsBadge > S2 настоящие сводки: warning и число «нужно посмотреть»; подсказка — строка сводки 1ms
+   ✓ 8.13: subagentsBadge > S3 никто не требует внимания — pass, ok, без числа; ошибки чтения видны только в подсказке 0ms
+   ✓ 8.13: ViewBadgeMark > M1 без метки — ничего 12ms
+   × 8.13: ViewBadgeMark > M2 разметка: span.view-badge с тоном и aria-hidden, внутри значок и число 12ms
+     → expected '<span class="view-badge" data-tone="e…' to be '<span class="view-badge" data-tone="e…' // Object.is equality
+   × 8.13: ViewBadgeMark > M3 без числа — только значок; число 0 выводится как есть (null и 0 различаются) 2ms
+     → expected '<span class="view-badge" data-tone="o…' to be '<span class="view-badge" data-tone="o…' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: ViewBadgeMark > M2 разметка: span.view-badge с тоном и aria-hidden, внутри значок и число
+AssertionError: expected '<span class="view-badge" data-tone="e…' to be '<span class="view-badge" data-tone="e…' // Object.is equality
+
+Expected: "<span class="view-badge" data-tone="error" aria-hidden="true"><span class="codicon codicon-error aoi-icon" aria-hidden="true"></span>14</span>"
+Received: "<span class="view-badge" data-tone="error"><span class="codicon codicon-error aoi-icon" aria-hidden="true"></span>14</span>"
+
+ ❯ src/components/session/viewBadges813.test.tsx:111:33
+    109|       <ViewBadgeMark badge={{ icon: 'error', tone: 'error', count: 14,…
+    110|     );
+    111|     expect(container.innerHTML).toBe(
+       |                                 ^
+    112|       '<span class="view-badge" data-tone="error" aria-hidden="true">'…
+    113|         '<span class="codicon codicon-error aoi-icon" aria-hidden="tru…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/session/viewBadges813.test.tsx > 8.13: ViewBadgeMark > M3 без числа — только значок; число 0 выводится как есть (null и 0 различаются)
+AssertionError: expected '<span class="view-badge" data-tone="o…' to be '<span class="view-badge" data-tone="o…' // Object.is equality
+
+Expected: "<span class="view-badge" data-tone="ok" aria-hidden="true"><span class="codicon codicon-pass aoi-icon" aria-hidden="true"></span></span>"
+Received: "<span class="view-badge" data-tone="ok"><span class="codicon codicon-pass aoi-icon" aria-hidden="true"></span></span>"
+
+ ❯ src/components/session/viewBadges813.test.tsx:119:37
+    117|   it('M3 без числа — только значок; число 0 выводится как есть (null и…
+    118|     const one = render(<ViewBadgeMark badge={{ icon: 'pass', tone: 'ok…
+    119|     expect(one.container.innerHTML).toBe(
+       |                                     ^
+    120|       '<span class="view-badge" data-tone="ok" aria-hidden="true">' +
+    121|         '<span class="codicon codicon-pass aoi-icon" aria-hidden="true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  13:55:36
+   Duration  1.44s (transform 73ms, setup 0ms, collect 213ms, tests 30ms, environment 852ms, prepare 93ms)
+

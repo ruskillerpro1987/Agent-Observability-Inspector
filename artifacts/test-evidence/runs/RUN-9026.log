@@ -1,0 +1,49 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css813.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css813.test.ts (7 tests | 1 failed) 14ms
+   ✓ App.css 8.13: метки и полоса вкладок вида > V1 .view-switch — контейнер по ширине (container-type последним), прочие свойства прежние 2ms
+   ✓ App.css 8.13: метки и полоса вкладок вида > V2 .view-switch button — подпись не переносится (white-space: nowrap вторым), прочие свойства прежние 0ms
+   × App.css 8.13: метки и полоса вкладок вида > V3 пять правил метки по порядку с точными свойствами; цвета только токенами 9ms
+     → expected [ [ 'color', 'var(--aoi-error)' ] ] to deeply equal [ [ 'color', 'var(--aoi-cancelled)' ] ]
+   ✓ App.css 8.13: метки и полоса вкладок вида > V4 правила метки подряд сразу после .problem-nav__filter[aria-pressed="true"], затем два блока @container, затем .layout > section > .audit-panel 1ms
+   ✓ App.css 8.13: метки и полоса вкладок вида > V5 @container (max-width: 359px) у вкладок вида — одно правило: отступ 5px 6px 0ms
+   ✓ App.css 8.13: метки и полоса вкладок вида > V6 @container (max-width: 299px): у невыбранных вкладок подпись скрыта визуально (не display/visibility), у значка нет отступа справа 0ms
+   ✓ App.css 8.13: метки и полоса вкладок вида > V7 других правил с view-switch__label и view-badge нет; блоков (max-width: 299px) один 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css813.test.ts > App.css 8.13: метки и полоса вкладок вида > V3 пять правил метки по порядку с точными свойствами; цвета только токенами
+AssertionError: expected [ [ 'color', 'var(--aoi-error)' ] ] to deeply equal [ [ 'color', 'var(--aoi-cancelled)' ] ]
+
+- Expected
++ Received
+
+  [
+    [
+      "color",
+-     "var(--aoi-cancelled)",
++     "var(--aoi-error)",
+    ],
+  ]
+
+ ❯ tests/app_css813.test.ts:104:59
+    102|     ]);
+    103|     expect(one('.view-badge[data-tone="error"]').decls).toEqual([['col…
+    104|     expect(one('.view-badge[data-tone="warning"]').decls).toEqual([['c…
+       |                                                           ^
+    105|     expect(one('.view-badge[data-tone="ok"]').decls).toEqual([['color'…
+    106|     expect(rules.filter((r) => r.sel.includes('view-badge')).map((r) =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  13:54:10
+   Duration  399ms (transform 32ms, setup 0ms, collect 36ms, tests 14ms, environment 0ms, prepare 108ms)
+

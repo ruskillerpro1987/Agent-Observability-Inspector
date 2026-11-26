@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/viewBadges813.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/session/viewBadges813.test.tsx (8 tests) 27ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  13:55:34
+   Duration  1.44s (transform 84ms, setup 0ms, collect 236ms, tests 27ms, environment 791ms, prepare 116ms)
+
