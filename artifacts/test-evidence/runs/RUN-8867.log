@@ -1,0 +1,96 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/subagents/subagents811.test.tsx (5 tests | 2 failed) 277ms
+   × «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов 65ms
+     → expected [ Array(6) ] to deeply equal [ Array(6) ]
+   × «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть 36ms
+     → expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
+   ✓ «Сабы» 8.11 — тон строк заявлений > T3 заголовок отчёта («Отчёт N: получен на шаге …») — без тона 20ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T4 значок отметки прежний: у ✘ — error, у ✔ — pass, у ? — question; символ отметки скрыт в .audit-mark 41ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T5 строки «Что нашёл AOI», «Саб» и списки файлов тона не получают 113ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов
+AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "✔ ",
+-     "ok",
++     null,
+    ],
+    [
+      "✔ ",
+-     "ok",
++     null,
+    ],
+    [
+      "✔ ",
+-     "ok",
++     null,
+    ],
+    [
+      "✘ ",
+-     "error",
++     null,
+    ],
+    [
+      "✘ ",
+-     "error",
++     null,
+    ],
+    [
+      "✘ ",
+-     "error",
++     null,
+    ],
+  ]
+
+ ❯ src/components/subagents/subagents811.test.tsx:38:25
+     36|     mount('99115745');
+     37|     const rows = claimRows().filter((el) => el.tagName === 'SPAN');
+     38|     expect(marks(rows)).toEqual([
+       |                         ^
+     39|       ['✔ ', 'ok'], ['✔ ', 'ok'], ['✔ ', 'ok'],
+     40|       ['✘ ', 'error'], ['✘ ', 'error'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть
+AssertionError: expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
+
+- Expected
++ Received
+
+  {
+-   "? ": "warning",
+-   "✔ ": "ok",
++   "? ": null,
++   "✔ ": null,
+  }
+
+ ❯ src/components/subagents/subagents811.test.tsx:50:39
+     48|     expect(rows).toHaveLength(18);
+     49|     const tones = new Map(marks(rows).map(([m, t]) => [m, t]));
+     50|     expect(Object.fromEntries(tones)).toEqual({ '✔ ': 'ok', '? ': 'war…
+       |                                       ^
+     51|     expect(rows.filter((el) => el.getAttribute('data-tone') === 'warni…
+     52|     expect(rows.every((el) => el.hasAttribute('data-tone'))).toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
+   Start at  07:17:10
+   Duration  1.81s (transform 107ms, setup 0ms, collect 274ms, tests 277ms, environment 843ms, prepare 120ms)
+

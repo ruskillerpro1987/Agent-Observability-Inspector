@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/subagents/subagents811.test.tsx (5 tests | 1 failed) 391ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов 94ms
+   × «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть 67ms
+     → expected { '✔ ': 'ok', '? ': 'error' } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
+   ✓ «Сабы» 8.11 — тон строк заявлений > T3 заголовок отчёта («Отчёт N: получен на шаге …») — без тона 25ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T4 значок отметки прежний: у ✘ — error, у ✔ — pass, у ? — question; символ отметки скрыт в .audit-mark 64ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T5 строки «Что нашёл AOI», «Саб» и списки файлов тона не получают 139ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть
+AssertionError: expected { '✔ ': 'ok', '? ': 'error' } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
+
+- Expected
++ Received
+
+  {
+-   "? ": "warning",
++   "? ": "error",
+    "✔ ": "ok",
+  }
+
+ ❯ src/components/subagents/subagents811.test.tsx:50:39
+     48|     expect(rows).toHaveLength(18);
+     49|     const tones = new Map(marks(rows).map(([m, t]) => [m, t]));
+     50|     expect(Object.fromEntries(tones)).toEqual({ '✔ ': 'ok', '? ': 'war…
+       |                                       ^
+     51|     expect(rows.filter((el) => el.getAttribute('data-tone') === 'warni…
+     52|     expect(rows.every((el) => el.hasAttribute('data-tone'))).toBe(true…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  07:17:00
+   Duration  2.46s (transform 183ms, setup 0ms, collect 427ms, tests 391ms, environment 1.09s, prepare 129ms)
+

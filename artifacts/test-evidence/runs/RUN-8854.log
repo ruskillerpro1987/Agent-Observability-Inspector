@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1282ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  07:16:24
+   Duration  3.00s (transform 315ms, setup 0ms, collect 568ms, tests 1.28s, environment 766ms, prepare 109ms)
+

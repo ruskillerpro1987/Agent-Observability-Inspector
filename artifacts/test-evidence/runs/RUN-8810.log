@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css811.test.ts (3 tests | 1 failed) 20ms
+   × App.css 8.11 — «Без замечаний» и «Пусто» > Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цветом (токен темы) 16ms
+     → expected [ [ 'color', 'var(--aoi-text)' ] ] to deeply equal [ Array(1) ]
+   ✓ App.css 8.11 — «Без замечаний» и «Пусто» > Q2 summary «Без замечаний» — указатель и отступ строки аудита 1ms
+   ✓ App.css 8.11 — «Без замечаний» и «Пусто» > Q3 два правила подряд на верхнем уровне сразу после .audit-panel ul; других правил audit-quiet и audit-empty нет 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css811.test.ts > App.css 8.11 — «Без замечаний» и «Пусто» > Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цветом (токен темы)
+AssertionError: expected [ [ 'color', 'var(--aoi-text)' ] ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "color",
+-     "var(--aoi-text-muted)",
++     "var(--aoi-text)",
+    ],
+  ]
+
+ ❯ tests/app_css811.test.ts:51:31
+     49| describe('App.css 8.11 — «Без замечаний» и «Пусто»', () => {
+     50|   it('Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цвето…
+     51|     expect(one(NEW[0]).decls).toEqual([['color', 'var(--aoi-text-muted…
+       |                               ^
+     52|   });
+     53| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  07:13:24
+   Duration  557ms (transform 45ms, setup 0ms, collect 52ms, tests 20ms, environment 0ms, prepare 139ms)
+

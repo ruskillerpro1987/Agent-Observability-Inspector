@@ -1,0 +1,48 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css811.test.ts (3 tests | 1 failed) 13ms
+   ✓ App.css 8.11 — «Без замечаний» и «Пусто» > Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цветом (токен темы) 3ms
+   × App.css 8.11 — «Без замечаний» и «Пусто» > Q2 summary «Без замечаний» — указатель и отступ строки аудита 8ms
+     → expected [ [ 'cursor', 'pointer' ] ] to deeply equal [ [ 'cursor', 'pointer' ], …(1) ]
+   ✓ App.css 8.11 — «Без замечаний» и «Пусто» > Q3 два правила подряд на верхнем уровне сразу после .audit-panel ul; других правил audit-quiet и audit-empty нет 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css811.test.ts > App.css 8.11 — «Без замечаний» и «Пусто» > Q2 summary «Без замечаний» — указатель и отступ строки аудита
+AssertionError: expected [ [ 'cursor', 'pointer' ] ] to deeply equal [ [ 'cursor', 'pointer' ], …(1) ]
+
+- Expected
++ Received
+
+  [
+    [
+      "cursor",
+      "pointer",
+    ],
+-   [
+-     "padding",
+-     "2px 4px",
+-   ],
+  ]
+
+ ❯ tests/app_css811.test.ts:55:31
+     53| 
+     54|   it('Q2 summary «Без замечаний» — указатель и отступ строки аудита', …
+     55|     expect(one(NEW[1]).decls).toEqual([
+       |                               ^
+     56|       ['cursor', 'pointer'],
+     57|       ['padding', '2px 4px'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  07:13:42
+   Duration  507ms (transform 40ms, setup 0ms, collect 45ms, tests 13ms, environment 0ms, prepare 130ms)
+

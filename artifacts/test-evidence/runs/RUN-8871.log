@@ -1,0 +1,427 @@
+{
+  "chromeVersion": "158.0.8127.37",
+  "dark": {
+    "theme": "dark",
+    "w1280": {
+      "localStorageLength": 0,
+      "activeTheme": {
+        "dataTheme": "dark",
+        "bodyBg": "rgb(23, 24, 28)",
+        "codiconReady": true
+      },
+      "s75424907": {
+        "headings": [
+          "Процесс (1 из 8 не выполнено)",
+          "Сверка с отчётом агента (17)",
+          "Проблемы выполнения (3)",
+          "Файлы: прочитано (21)",
+          "Файлы: записано (3)",
+          "Команды (19)",
+          "Прогоны тестов (8)",
+          "Коммиты (3)"
+        ],
+        "emptyText": "Пусто: Нарушения, Обязательные действия, Вне проекта",
+        "quietSummaries": [
+          "Без замечаний (11)",
+          "Без замечаний (14)"
+        ],
+        "panelScrollHeight": 2943,
+        "panelClientHeight": 435,
+        "panelScrollWidth": 430,
+        "panelClientWidth": 430,
+        "firstErrorOffsetPx": 235,
+        "firstErrorOffsetExact": 235.16,
+        "windowMetrics": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(154, 160, 173)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(154, 160, 173)",
+          "firstErrorBorderLeftColor": "rgb(242, 112, 122)"
+        }
+      },
+      "s7363ff4a": {
+        "headings": [
+          "Сверка с отчётом агента (6)",
+          "Проблемы выполнения (10)",
+          "Нарушения (2)",
+          "Процесс (1 из 1 не выполнено)",
+          "Файлы: прочитано (10)",
+          "Файлы: записано (3)",
+          "Команды (14)",
+          "Прогоны тестов (1)"
+        ],
+        "emptyText": "Пусто: Обязательные действия, Вне проекта, Коммиты",
+        "quietSummaries": [
+          "Без замечаний (5)",
+          "Без замечаний (11)"
+        ],
+        "panelScrollHeight": 2377,
+        "panelClientHeight": 435,
+        "panelScrollWidth": 430,
+        "panelClientWidth": 430,
+        "firstErrorOffsetPx": 235,
+        "firstErrorOffsetExact": 235.16,
+        "windowMetrics": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(154, 160, 173)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(154, 160, 173)",
+          "firstErrorBorderLeftColor": "rgb(242, 112, 122)"
+        }
+      },
+      "s99115745": {
+        "cardsCount": 4,
+        "allCardsOpen": true,
+        "totalClaimRows": 6,
+        "byTone": {
+          "ok": 3,
+          "error": 3
+        },
+        "borderColorsByTone": {
+          "ok": "rgb(78, 194, 138)",
+          "error": "rgb(242, 112, 122)"
+        },
+        "panelScrollHeight": 3367,
+        "panelClientHeight": 435,
+        "panelScrollWidth": 430,
+        "panelClientWidth": 430,
+        "windowMetrics": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        }
+      }
+    },
+    "w320": {
+      "localStorageLength": 0,
+      "activeTheme": {
+        "dataTheme": "dark",
+        "bodyBg": "rgb(23, 24, 28)",
+        "codiconReady": true
+      },
+      "s75424907": {
+        "headings": [
+          "Процесс (1 из 8 не выполнено)",
+          "Сверка с отчётом агента (17)",
+          "Проблемы выполнения (3)",
+          "Файлы: прочитано (21)",
+          "Файлы: записано (3)",
+          "Команды (19)",
+          "Прогоны тестов (8)",
+          "Коммиты (3)"
+        ],
+        "emptyText": "Пусто: Нарушения, Обязательные действия, Вне проекта",
+        "quietSummaries": [
+          "Без замечаний (11)",
+          "Без замечаний (14)"
+        ],
+        "panelScrollHeight": 4201,
+        "panelClientHeight": 222,
+        "panelScrollWidth": 268,
+        "panelClientWidth": 268,
+        "firstErrorOffsetPx": 269,
+        "firstErrorOffsetExact": 268.55,
+        "windowMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "scrollHeight": 700,
+          "clientHeight": 700
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(154, 160, 173)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(154, 160, 173)",
+          "firstErrorBorderLeftColor": "rgb(242, 112, 122)"
+        }
+      },
+      "s7363ff4a": {
+        "headings": [
+          "Сверка с отчётом агента (6)",
+          "Проблемы выполнения (10)",
+          "Нарушения (2)",
+          "Процесс (1 из 1 не выполнено)",
+          "Файлы: прочитано (10)",
+          "Файлы: записано (3)",
+          "Команды (14)",
+          "Прогоны тестов (1)"
+        ],
+        "emptyText": "Пусто: Обязательные действия, Вне проекта, Коммиты",
+        "quietSummaries": [
+          "Без замечаний (5)",
+          "Без замечаний (11)"
+        ],
+        "panelScrollHeight": 3277,
+        "panelClientHeight": 204,
+        "panelScrollWidth": 268,
+        "panelClientWidth": 268,
+        "firstErrorOffsetPx": 269,
+        "firstErrorOffsetExact": 268.55,
+        "windowMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "scrollHeight": 700,
+          "clientHeight": 700
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(154, 160, 173)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(154, 160, 173)",
+          "firstErrorBorderLeftColor": "rgb(242, 112, 122)"
+        }
+      },
+      "s99115745": {
+        "cardsCount": 4,
+        "allCardsOpen": true,
+        "totalClaimRows": 6,
+        "byTone": {
+          "ok": 3,
+          "error": 3
+        },
+        "borderColorsByTone": {
+          "ok": "rgb(78, 194, 138)",
+          "error": "rgb(242, 112, 122)"
+        },
+        "panelScrollHeight": 4272,
+        "panelClientHeight": 222,
+        "panelScrollWidth": 268,
+        "panelClientWidth": 268,
+        "windowMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "scrollHeight": 700,
+          "clientHeight": 700
+        }
+      }
+    },
+    "pageErrors": [],
+    "consoleErrors": [
+      "dark-1280: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "light": {
+    "theme": "light",
+    "w1280": {
+      "localStorageLength": 0,
+      "activeTheme": {
+        "dataTheme": "light",
+        "bodyBg": "rgb(238, 240, 243)",
+        "codiconReady": true
+      },
+      "s75424907": {
+        "headings": [
+          "Процесс (1 из 8 не выполнено)",
+          "Сверка с отчётом агента (17)",
+          "Проблемы выполнения (3)",
+          "Файлы: прочитано (21)",
+          "Файлы: записано (3)",
+          "Команды (19)",
+          "Прогоны тестов (8)",
+          "Коммиты (3)"
+        ],
+        "emptyText": "Пусто: Нарушения, Обязательные действия, Вне проекта",
+        "quietSummaries": [
+          "Без замечаний (11)",
+          "Без замечаний (14)"
+        ],
+        "panelScrollHeight": 2943,
+        "panelClientHeight": 435,
+        "panelScrollWidth": 430,
+        "panelClientWidth": 430,
+        "firstErrorOffsetPx": 235,
+        "firstErrorOffsetExact": 235.16,
+        "windowMetrics": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(85, 92, 103)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(85, 92, 103)",
+          "firstErrorBorderLeftColor": "rgb(183, 42, 54)"
+        }
+      },
+      "s7363ff4a": {
+        "headings": [
+          "Сверка с отчётом агента (6)",
+          "Проблемы выполнения (10)",
+          "Нарушения (2)",
+          "Процесс (1 из 1 не выполнено)",
+          "Файлы: прочитано (10)",
+          "Файлы: записано (3)",
+          "Команды (14)",
+          "Прогоны тестов (1)"
+        ],
+        "emptyText": "Пусто: Обязательные действия, Вне проекта, Коммиты",
+        "quietSummaries": [
+          "Без замечаний (5)",
+          "Без замечаний (11)"
+        ],
+        "panelScrollHeight": 2377,
+        "panelClientHeight": 435,
+        "panelScrollWidth": 430,
+        "panelClientWidth": 430,
+        "firstErrorOffsetPx": 235,
+        "firstErrorOffsetExact": 235.16,
+        "windowMetrics": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(85, 92, 103)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(85, 92, 103)",
+          "firstErrorBorderLeftColor": "rgb(183, 42, 54)"
+        }
+      },
+      "s99115745": {
+        "cardsCount": 4,
+        "allCardsOpen": true,
+        "totalClaimRows": 6,
+        "byTone": {
+          "ok": 3,
+          "error": 3
+        },
+        "borderColorsByTone": {
+          "ok": "rgb(23, 112, 63)",
+          "error": "rgb(183, 42, 54)"
+        },
+        "panelScrollHeight": 3367,
+        "panelClientHeight": 435,
+        "panelScrollWidth": 430,
+        "panelClientWidth": 430,
+        "windowMetrics": {
+          "scrollWidth": 1280,
+          "clientWidth": 1280,
+          "scrollHeight": 800,
+          "clientHeight": 800
+        }
+      }
+    },
+    "w320": {
+      "localStorageLength": 0,
+      "activeTheme": {
+        "dataTheme": "light",
+        "bodyBg": "rgb(238, 240, 243)",
+        "codiconReady": true
+      },
+      "s75424907": {
+        "headings": [
+          "Процесс (1 из 8 не выполнено)",
+          "Сверка с отчётом агента (17)",
+          "Проблемы выполнения (3)",
+          "Файлы: прочитано (21)",
+          "Файлы: записано (3)",
+          "Команды (19)",
+          "Прогоны тестов (8)",
+          "Коммиты (3)"
+        ],
+        "emptyText": "Пусто: Нарушения, Обязательные действия, Вне проекта",
+        "quietSummaries": [
+          "Без замечаний (11)",
+          "Без замечаний (14)"
+        ],
+        "panelScrollHeight": 4201,
+        "panelClientHeight": 222,
+        "panelScrollWidth": 268,
+        "panelClientWidth": 268,
+        "firstErrorOffsetPx": 269,
+        "firstErrorOffsetExact": 268.55,
+        "windowMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "scrollHeight": 700,
+          "clientHeight": 700
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(85, 92, 103)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(85, 92, 103)",
+          "firstErrorBorderLeftColor": "rgb(183, 42, 54)"
+        }
+      },
+      "s7363ff4a": {
+        "headings": [
+          "Сверка с отчётом агента (6)",
+          "Проблемы выполнения (10)",
+          "Нарушения (2)",
+          "Процесс (1 из 1 не выполнено)",
+          "Файлы: прочитано (10)",
+          "Файлы: записано (3)",
+          "Команды (14)",
+          "Прогоны тестов (1)"
+        ],
+        "emptyText": "Пусто: Обязательные действия, Вне проекта, Коммиты",
+        "quietSummaries": [
+          "Без замечаний (5)",
+          "Без замечаний (11)"
+        ],
+        "panelScrollHeight": 3277,
+        "panelClientHeight": 204,
+        "panelScrollWidth": 268,
+        "panelClientWidth": 268,
+        "firstErrorOffsetPx": 269,
+        "firstErrorOffsetExact": 268.55,
+        "windowMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "scrollHeight": 700,
+          "clientHeight": 700
+        },
+        "styles": {
+          "quietSummaryColor": "rgb(85, 92, 103)",
+          "quietSummaryCursor": "pointer",
+          "quietSummaryPadding": "2px 4px",
+          "emptyColor": "rgb(85, 92, 103)",
+          "firstErrorBorderLeftColor": "rgb(183, 42, 54)"
+        }
+      },
+      "s99115745": {
+        "cardsCount": 4,
+        "allCardsOpen": true,
+        "totalClaimRows": 6,
+        "byTone": {
+          "ok": 3,
+          "error": 3
+        },
+        "borderColorsByTone": {
+          "ok": "rgb(23, 112, 63)",
+          "error": "rgb(183, 42, 54)"
+        },
+        "panelScrollHeight": 4272,
+        "panelClientHeight": 222,
+        "panelScrollWidth": 268,
+        "panelClientWidth": 268,
+        "windowMetrics": {
+          "scrollWidth": 320,
+          "clientWidth": 320,
+          "scrollHeight": 700,
+          "clientHeight": 700
+        }
+      }
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  }
+}

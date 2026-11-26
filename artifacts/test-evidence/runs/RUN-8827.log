@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 2101ms
+   ✓ «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет  337ms
+
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Start at  07:14:15
+   Duration  4.52s (transform 382ms, setup 0ms, collect 783ms, tests 2.10s, environment 1.14s, prepare 134ms)
+

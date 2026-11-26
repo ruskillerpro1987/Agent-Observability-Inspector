@@ -1,0 +1,60 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/subagents/subagents811.test.tsx (5 tests | 1 failed) 318ms
+   × «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов 83ms
+     → expected [ Array(6) ] to deeply equal [ Array(6) ]
+   ✓ «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть 38ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T3 заголовок отчёта («Отчёт N: получен на шаге …») — без тона 27ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T4 значок отметки прежний: у ✘ — error, у ✔ — pass, у ? — question; символ отметки скрыт в .audit-mark 49ms
+   ✓ «Сабы» 8.11 — тон строк заявлений > T5 строки «Что нашёл AOI», «Саб» и списки файлов тона не получают 121ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов
+AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
+
+- Expected
++ Received
+
+@@ -11,16 +11,16 @@
+      "✔ ",
+      "ok",
+    ],
+    [
+      "✘ ",
+-     "error",
++     "warning",
+    ],
+    [
+      "✘ ",
+-     "error",
++     "warning",
+    ],
+    [
+      "✘ ",
+-     "error",
++     "warning",
+    ],
+  ]
+
+ ❯ src/components/subagents/subagents811.test.tsx:38:25
+     36|     mount('99115745');
+     37|     const rows = claimRows().filter((el) => el.tagName === 'SPAN');
+     38|     expect(marks(rows)).toEqual([
+       |                         ^
+     39|       ['✔ ', 'ok'], ['✔ ', 'ok'], ['✔ ', 'ok'],
+     40|       ['✘ ', 'error'], ['✘ ', 'error'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  07:16:50
+   Duration  2.03s (transform 117ms, setup 0ms, collect 291ms, tests 318ms, environment 898ms, prepare 180ms)
+
