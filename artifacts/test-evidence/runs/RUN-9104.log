@@ -1,0 +1,52 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css814.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css814.test.ts (6 tests | 1 failed) 14ms
+   × App.css 8.14: шапка окна в узком окне > H1 .app-header — контейнер по ширине (container-type последним), прочие свойства прежние 10ms
+     → expected [ [ 'display', 'flex' ], …(5) ] to deeply equal [ [ 'display', 'flex' ], …(6) ]
+   ✓ App.css 8.14: шапка окна в узком окне > H2 два блока @container шапки сразу после .header-controls label, до .layout: сначала (max-width: 349px), потом (max-width: 286px) 1ms
+   ✓ App.css 8.14: шапка окна в узком окне > H3 @container (max-width: 349px): у подписи «Тема» нет промежутка, подпись скрыта визуально, кнопки окна 36px 0ms
+   ✓ App.css 8.14: шапка окна в узком окне > H4 @container (max-width: 286px): «инспектор + тема» отдельной строкой справа после кнопок окна, кнопки окна прижаты вправо 0ms
+   ✓ App.css 8.14: шапка окна в узком окне > H5 правило .header-controls__label одно и только в блоке 349px (скрыта визуально — без display и visibility) 1ms
+   ✓ App.css 8.14: шапка окна в узком окне > H6 прежние правила шапки верхнего уровня не меняются 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css814.test.ts > App.css 8.14: шапка окна в узком окне > H1 .app-header — контейнер по ширине (container-type последним), прочие свойства прежние
+AssertionError: expected [ [ 'display', 'flex' ], …(5) ] to deeply equal [ [ 'display', 'flex' ], …(6) ]
+
+- Expected
++ Received
+
+@@ -21,10 +21,6 @@
+    ],
+    [
+      "user-select",
+      "none",
+    ],
+-   [
+-     "container-type",
+-     "inline-size",
+-   ],
+  ]
+
+ ❯ tests/app_css814.test.ts:62:38
+     60| describe('App.css 8.14: шапка окна в узком окне', () => {
+     61|   it('H1 .app-header — контейнер по ширине (container-type последним),…
+     62|     expect(one('.app-header').decls).toEqual([
+       |                                      ^
+     63|       ['display', 'flex'],
+     64|       ['flex-wrap', 'wrap'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  16:41:31
+   Duration  383ms (transform 34ms, setup 0ms, collect 37ms, tests 14ms, environment 0ms, prepare 93ms)
+

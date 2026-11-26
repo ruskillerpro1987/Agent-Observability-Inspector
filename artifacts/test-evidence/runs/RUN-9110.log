@@ -1,0 +1,96 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css814.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css814.test.ts (6 tests | 2 failed) 15ms
+   ✓ App.css 8.14: шапка окна в узком окне > H1 .app-header — контейнер по ширине (container-type последним), прочие свойства прежние 2ms
+   ✓ App.css 8.14: шапка окна в узком окне > H2 два блока @container шапки сразу после .header-controls label, до .layout: сначала (max-width: 349px), потом (max-width: 286px) 1ms
+   × App.css 8.14: шапка окна в узком окне > H3 @container (max-width: 349px): у подписи «Тема» нет промежутка, подпись скрыта визуально, кнопки окна 36px 8ms
+     → expected [ …(3) ] to deeply equal [ …(3) ]
+   ✓ App.css 8.14: шапка окна в узком окне > H4 @container (max-width: 286px): «инспектор + тема» отдельной строкой справа после кнопок окна, кнопки окна прижаты вправо 0ms
+   × App.css 8.14: шапка окна в узком окне > H5 правило .header-controls__label одно и только в блоке 349px (скрыта визуально — без display и visibility) 1ms
+     → expected true to be false // Object.is equality
+   ✓ App.css 8.14: шапка окна в узком окне > H6 прежние правила шапки верхнего уровня не меняются 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css814.test.ts > App.css 8.14: шапка окна в узком окне > H3 @container (max-width: 349px): у подписи «Тема» нет промежутка, подпись скрыта визуально, кнопки окна 36px
+AssertionError: expected [ …(3) ] to deeply equal [ …(3) ]
+
+- Expected
++ Received
+
+@@ -10,32 +10,12 @@
+    ],
+    [
+      ".header-controls__label",
+      [
+        [
+-         "position",
+-         "absolute",
+-       ],
+-       [
+-         "width",
+-         "1px",
+-       ],
+-       [
+-         "height",
+-         "1px",
+-       ],
+-       [
+-         "overflow",
+-         "hidden",
+-       ],
+-       [
+-         "clip-path",
+-         "inset(50%)",
+-       ],
+-       [
+-         "white-space",
+-         "nowrap",
++         "display",
++         "none",
+        ],
+      ],
+    ],
+    [
+      ".window-btn",
+
+ ❯ tests/app_css814.test.ts:91:77
+     89| 
+     90|   it('H3 @container (max-width: 349px): у подписи «Тема» нет промежутк…
+     91|     expect(rules.filter((r) => r.at === C349).map((r) => [r.sel, r.dec…
+       |                                                                             ^
+     92|       ['.header-controls label', [['gap', '0']]],
+     93|       ['.header-controls__label', HIDE],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/app_css814.test.ts > App.css 8.14: шапка окна в узком окне > H5 правило .header-controls__label одно и только в блоке 349px (скрыта визуально — без display и visibility)
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/app_css814.test.ts:108:79
+    106|     const lbl = rules.filter((r) => r.sel.includes('header-controls__l…
+    107|     expect(lbl.map((r) => `${r.at} ${r.sel}`)).toEqual([`${C349} .head…
+    108|     expect(lbl[0].decls.some(([k]) => k === 'display' || k === 'visibi…
+       |                                                                               ^
+    109|     expect(clean).not.toMatch(/header-controls__label[^{]*:(hover|focu…
+    110|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 4 passed (6)
+   Start at  16:41:40
+   Duration  384ms (transform 37ms, setup 0ms, collect 38ms, tests 15ms, environment 0ms, prepare 106ms)
+

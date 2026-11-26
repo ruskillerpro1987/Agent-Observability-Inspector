@@ -1,0 +1,60 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/App.header814.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/App.header814.test.tsx (5 tests | 4 failed) 203ms
+   × 8.14 подпись «Тема» в шапке > L1 в Tauri: в label ровно два узла — span.header-controls__label «Тема» и select; текста вне span нет 57ms
+     → expected 'header-controls__text' to be 'header-controls__label' // Object.is equality
+   × 8.14 подпись «Тема» в шапке > L2 в Tauri: выбор темы прежний — select с aria-label «Тема», три варианта, по умолчанию «system» 101ms
+     → expected 'header-controls__text' to be 'header-controls__label' // Object.is equality
+   × 8.14 подпись «Тема» в шапке > L1 вне Tauri: в label ровно два узла — span.header-controls__label «Тема» и select; текста вне span нет 9ms
+     → expected 'header-controls__text' to be 'header-controls__label' // Object.is equality
+   × 8.14 подпись «Тема» в шапке > L2 вне Tauri: выбор темы прежний — select с aria-label «Тема», три варианта, по умолчанию «system» 22ms
+     → expected 'header-controls__text' to be 'header-controls__label' // Object.is equality
+   ✓ 8.14 подпись «Тема» в шапке > L3 прочее в шапке не меняется: в Tauri три ребёнка (кнопка панели сессий, .header-controls, .window-controls), в .header-controls — кнопка инспектора и label 12ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/App.header814.test.tsx > 8.14 подпись «Тема» в шапке > L1 в Tauri: в label ровно два узла — span.header-controls__label «Тема» и select; текста вне span нет
+ FAIL  src/App.header814.test.tsx > 8.14 подпись «Тема» в шапке > L1 вне Tauri: в label ровно два узла — span.header-controls__label «Тема» и select; текста вне span нет
+AssertionError: expected 'header-controls__text' to be 'header-controls__label' // Object.is equality
+
+Expected: "header-controls__label"
+Received: "header-controls__text"
+
+ ❯ src/App.header814.test.tsx:60:30
+     58|       ]);
+     59|       const span = label.children[0] as HTMLElement;
+     60|       expect(span.className).toBe('header-controls__label');
+       |                              ^
+     61|       expect(span.textContent).toBe('Тема');
+     62|       expect(span.attributes).toHaveLength(1);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  src/App.header814.test.tsx > 8.14 подпись «Тема» в шапке > L2 в Tauri: выбор темы прежний — select с aria-label «Тема», три варианта, по умолчанию «system»
+ FAIL  src/App.header814.test.tsx > 8.14 подпись «Тема» в шапке > L2 вне Tauri: выбор темы прежний — select с aria-label «Тема», три варианта, по умолчанию «system»
+AssertionError: expected 'header-controls__text' to be 'header-controls__label' // Object.is equality
+
+Expected: "header-controls__label"
+Received: "header-controls__text"
+
+ ❯ src/App.header814.test.tsx:80:43
+     78|       fireEvent.change(select, { target: { value: 'dark' } });
+     79|       expect((screen.getByRole('combobox', { name: 'Тема' }) as HTMLSe…
+     80|       expect(label.children[0].className).toBe('header-controls__label…
+       |                                           ^
+     81|     });
+     82|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 1 passed (5)
+   Start at  16:42:09
+   Duration  2.21s (transform 449ms, setup 0ms, collect 796ms, tests 203ms, environment 844ms, prepare 95ms)
+
