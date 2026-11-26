@@ -418,6 +418,11 @@ const SEL_TAB_ALL_LABEL = '.inspector-tab > .inspector-tab__label';
 const SEL_TAB_ALL_ICON = '.inspector-tab > .codicon[class*=\'codicon-\'].aoi-icon';
 const SEL_BASE_ICON = ".codicon[class*='codicon-'].aoi-icon";
 
+/** Блоки @container вкладок инспектора (шаг 8.13 добавил блоки вкладок вида — их проверяет tests/app_css813.test.ts). */
+const inspectorContainerBlocks = parsed.containerBlocks.filter((b) =>
+  b.rules.every((r) => r.selectorKey.includes('inspector-tab')),
+);
+
 describe('App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1, п.2.2)', () => {
   it('.inspector-tabs на верхнем уровне — одно правило, ровно 6 свойств п.2.1 в точном порядке', () => {
     const rule = getTopRule('.inspector-tabs');
@@ -434,17 +439,18 @@ describe('App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1,
     ]);
   });
 
-  it('@container-блоков ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre', () => {
-    expect(parsed.containerBlocks).toHaveLength(2);
-    expect(parsed.containerBlocks.map((b) => b.media)).toEqual([null, null]);
-    expect(parsed.containerBlocks.map((b) => b.condition)).toEqual([
+  it('@container-блоков инспектора ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre', () => {
+    expect(parsed.containerBlocks).toHaveLength(4); // шаг 8.13: +2 блока вкладок вида
+    expect(inspectorContainerBlocks).toHaveLength(2);
+    expect(inspectorContainerBlocks.map((b) => b.media)).toEqual([null, null]);
+    expect(inspectorContainerBlocks.map((b) => b.condition)).toEqual([
       '(max-width: 359px)',
       '(max-width: 214px)',
     ]);
 
     const hover = getTopRule('.inspector-tab:hover');
     const pre = getTopRule('.inspector-pre');
-    const [block359, block214] = parsed.containerBlocks;
+    const [block359, block214] = inspectorContainerBlocks;
 
     expect(hover.order).toBeLessThan(block359.order);
     expect(block359.endOrder).toBeLessThanOrEqual(block214.order);
@@ -452,7 +458,7 @@ describe('App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1,
   });
 
   it('@container (max-width: 359px): ровно два правила п.2.2 с точными селекторами и порядком свойств', () => {
-    const blocks = parsed.containerBlocks.filter(
+    const blocks = inspectorContainerBlocks.filter(
       (b) => b.media === null && b.condition === '(max-width: 359px)',
     );
     expect(blocks).toHaveLength(1);
@@ -467,7 +473,7 @@ describe('App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1,
   });
 
   it('@container (max-width: 214px): ровно два правила п.2.2 с точными селекторами и порядком свойств', () => {
-    const blocks = parsed.containerBlocks.filter(
+    const blocks = inspectorContainerBlocks.filter(
       (b) => b.media === null && b.condition === '(max-width: 214px)',
     );
     expect(blocks).toHaveLength(1);
@@ -519,7 +525,7 @@ describe('App.css 8.5 — 4.1: неизменяемые правила и цел
     ]);
   });
 
-  it('целостность: 4 color-mix(, единственный @media (max-width: 759px) последним блоком файла (879px убран в 8.9), 11 правил с aoi-icon', () => {
+  it('целостность: 4 color-mix(, единственный @media (max-width: 759px) последним блоком файла (879px убран в 8.9), 13 правил с aoi-icon (8.13: +2)', () => {
     const colorMixMatches = cleanCss.match(/color-mix\(/gi) ?? [];
     expect(colorMixMatches).toHaveLength(4);
 
@@ -535,7 +541,7 @@ describe('App.css 8.5 — 4.1: неизменяемые правила и цел
     });
 
     const withAoiIcon = parsed.rules.filter((r) => r.selectorKey.includes('aoi-icon'));
-    expect(withAoiIcon).toHaveLength(11);
+    expect(withAoiIcon).toHaveLength(13);
 
     const codiconWithoutAoi = parsed.rules.filter(
       (r) => r.selectorKey.includes('codicon') && !r.selectorKey.includes('aoi-icon'),

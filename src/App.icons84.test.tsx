@@ -59,6 +59,13 @@ function expectedProblemIcon(kind: 'error' | 'cancelled'): IconName {
   return kind === 'error' ? 'error' : 'circle-slash';
 }
 
+/** Значки элемента без значков вложенной метки вкладки (span.view-badge, шаг 8.13). */
+function ownIcons(el: Element): Element[] {
+  return [...el.querySelectorAll('.aoi-icon')].filter(
+    (icon) => icon.parentElement === el || icon.closest('.view-badge') === null,
+  );
+}
+
 function expectElementIcon(el: Element, expectedName: IconName, context = ''): HTMLSpanElement {
   const prefix = context ? `${context}: ` : '';
   const first = el.firstChild;
@@ -78,7 +85,7 @@ function expectElementIcon(el: Element, expectedName: IconName, context = ''): H
   expect(span.childNodes, `${prefix}у значка не должно быть дочерних узлов`).toHaveLength(0);
   expect(span.textContent, `${prefix}у значка должен быть пустой текст`).toBe('');
   expect(
-    el.querySelectorAll('.aoi-icon'),
+    ownIcons(el),
     `${prefix}у родителя должен быть ровно один значок .aoi-icon`,
   ).toHaveLength(1);
   return span as HTMLSpanElement;
@@ -101,10 +108,7 @@ function assertAllDocumentIconsValid(context: string): string[] {
     const parent = icon.parentElement;
     expect(parent, `${tag}: должен быть родитель`).not.toBeNull();
     expect(parent!.firstChild, `${tag}: первый дочерний узел родителя`).toBe(icon);
-    expect(
-      parent!.querySelectorAll('.aoi-icon'),
-      `${tag}: у родителя ровно один значок`,
-    ).toHaveLength(1);
+    expect(ownIcons(parent!), `${tag}: у родителя ровно один значок`).toHaveLength(1);
 
     const cls = icon.getAttribute('class') ?? '';
     const match = /^codicon codicon-([a-z0-9-]+) aoi-icon$/.exec(cls);
@@ -445,7 +449,10 @@ describe('5.7: всё окно на демо-данных (demoMain)', () => {
       ['Сабы', 'type-hierarchy-sub'],
     ];
     expect(buttons).toHaveLength(expectedTabs.length);
-    expect(buttons.map((b) => b.textContent)).toEqual(expectedTabs.map(([label]) => label));
+    // С шага 8.13 подпись вкладки — в span.view-switch__label, за ней может стоять метка.
+    expect(buttons.map((b) => b.querySelector('.view-switch__label')?.textContent)).toEqual(
+      expectedTabs.map(([label]) => label),
+    );
 
     for (let i = 0; i < expectedTabs.length; i++) {
       const [label, icon] = expectedTabs[i];

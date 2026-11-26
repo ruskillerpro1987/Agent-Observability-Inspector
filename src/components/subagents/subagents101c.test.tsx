@@ -1660,7 +1660,7 @@ describe('§7.15: SessionPane — вкладка «Сабы» (§5)', () => {
     expect(screen.getByRole('button', { name: 'Сабы' }).getAttribute('aria-pressed')).toBe('false');
   });
 
-  it('T7.15.2: загрузка только после клика «Сабы», без повторной загрузки при возврате, другая сессия → новая загрузка', async () => {
+  it('T7.15.2 (шаг 8.13): загрузка сразу при открытии сессии, без повторной загрузки при смене вкладок, другая сессия → новая загрузка', async () => {
     const sess99 = FIXTURE.sessions[findCase('99115745').parent];
     const sessFbb = FIXTURE.sessions[findCase('fbb4319e').parent];
     loadSubagentSessionsMock.mockImplementation(async (ids) => fixtureLoadsFor(ids));
@@ -1668,12 +1668,17 @@ describe('§7.15: SessionPane — вкладка «Сабы» (§5)', () => {
     seedSession(makeSessionDetails(sess99));
     render(<SessionPane />);
 
-    // До клика «Сабы» (даже при переключении Аудит/Файлы) загрузка не стартует
+    // Загрузка стартует при открытии сессии, на вкладке «Лента» (для метки на вкладке «Сабы»)
+    expect(screen.getByRole('button', { name: 'Лента' }).getAttribute('aria-pressed')).toBe('true');
+    expect(loadSubagentSessionsMock).toHaveBeenCalledTimes(1);
+    expect(loadSubagentSessionsMock).toHaveBeenLastCalledWith(
+      sess99.subagents.subagents.map((s) => s.conversation_id),
+      {},
+    );
+
+    // Аудит / Файлы / Сабы — без повторной загрузки
     fireEvent.click(screen.getByRole('button', { name: 'Аудит' }));
     fireEvent.click(screen.getByRole('button', { name: 'Файлы' }));
-    expect(loadSubagentSessionsMock).not.toHaveBeenCalled();
-
-    // Первый клик «Сабы» → загрузка
     fireEvent.click(screen.getByRole('button', { name: 'Сабы' }));
     expect(screen.getByRole('button', { name: 'Сабы' }).getAttribute('aria-pressed')).toBe('true');
     expect(screen.getByRole('button', { name: 'Лента' }).getAttribute('aria-pressed')).toBe('false');
@@ -1685,10 +1690,6 @@ describe('§7.15: SessionPane — вкладка «Сабы» (§5)', () => {
       expect(screen.getByText('Сабов 4 · нужно посмотреть 3 · ошибок чтения 0')).toBeTruthy();
     });
     expect(loadSubagentSessionsMock).toHaveBeenCalledTimes(1);
-    expect(loadSubagentSessionsMock).toHaveBeenLastCalledWith(
-      sess99.subagents.subagents.map((s) => s.conversation_id),
-      {},
-    );
 
     // Возврат Лента → Сабы не перезагружает базы
     fireEvent.click(screen.getByRole('button', { name: 'Лента' }));
@@ -1697,20 +1698,20 @@ describe('§7.15: SessionPane — вкладка «Сабы» (§5)', () => {
     expect(screen.getByText('Сабов 4 · нужно посмотреть 3 · ошибок чтения 0')).toBeTruthy();
     expect(loadSubagentSessionsMock).toHaveBeenCalledTimes(1);
 
-    // Другая сессия (fbb4319e): сброс на Ленту без загрузки, после клика «Сабы» — новая загрузка
+    // Другая сессия (fbb4319e): сброс на Ленту и сразу новая загрузка
     act(() => seedSession(makeSessionDetails(sessFbb)));
     expect(screen.getByRole('button', { name: 'Лента' }).getAttribute('aria-pressed')).toBe('true');
-    expect(loadSubagentSessionsMock).toHaveBeenCalledTimes(1);
+    expect(loadSubagentSessionsMock).toHaveBeenCalledTimes(2);
+    expect(loadSubagentSessionsMock).toHaveBeenLastCalledWith(
+      sessFbb.subagents.subagents.map((s) => s.conversation_id),
+      {},
+    );
 
     fireEvent.click(screen.getByRole('button', { name: 'Сабы' }));
     await waitFor(() => {
       expect(screen.getByText('Сабов 2 · нужно посмотреть 1 · ошибок чтения 0')).toBeTruthy();
     });
     expect(loadSubagentSessionsMock).toHaveBeenCalledTimes(2);
-    expect(loadSubagentSessionsMock).toHaveBeenLastCalledWith(
-      sessFbb.subagents.subagents.map((s) => s.conversation_id),
-      {},
-    );
   });
 
   it('T7.15.3: ids без повторов в порядке связей при дубле связи в details', async () => {

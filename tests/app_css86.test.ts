@@ -86,11 +86,20 @@ describe('App.css 8.6 — отступ вкладок при ширине стр
   });
   it('D3 блок (max-width: 359px) и прочие @-блоки не меняются', () => {
     const cont = blocks.filter((b) => b.at.startsWith('@'));
-    expect(cont.map((b) => b.at)).toEqual([C1, C2, '@media (max-width: 759px)']);
-    expect(rules.filter((r) => r.at === C1).map((r) => r.sel)).toEqual([L1, I1]);
+    // Шаг 8.13: после блоков инспектора — два блока вкладок вида (их проверяет tests/app_css813.test.ts).
+    expect(cont.map((b) => b.at)).toEqual([
+      C1,
+      C2,
+      C1,
+      '@container (max-width: 299px)',
+      '@media (max-width: 759px)',
+    ]);
+    expect(
+      rules.filter((r) => r.at === C1 && r.sel.startsWith('.inspector-tab')).map((r) => r.sel),
+    ).toEqual([L1, I1]);
   });
-  it('D4 других правил с padding внутри @container нет', () => {
+  it('D4 других правил с padding внутри @container нет (кроме вкладок вида 8.13)', () => {
     const inCont = rules.filter((r) => r.at?.startsWith('@container') && r.decls.some(([k]) => k.startsWith('padding')));
-    expect(inCont.map((r) => r.sel)).toEqual([TAB]);
+    expect(inCont.map((r) => r.sel)).toEqual([TAB, '.view-switch button']);
   });
 });

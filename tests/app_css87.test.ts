@@ -140,10 +140,12 @@ describe('App.css 8.7 — правки по дизайн-разбору', () => 
     expect(rules.filter((r) => r.sel === HEAD_P)).toHaveLength(0);
   });
 
-  it('F7 @-блоки (с шага 8.9): два @container и (max-width: 759px) последним, в конце файла', () => {
+  it('F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида): четыре @container и (max-width: 759px) последним, в конце файла', () => {
     expect(blocks.map((b) => b.at)).toEqual([
       '@container (max-width: 359px)',
       '@container (max-width: 214px)',
+      '@container (max-width: 359px)',
+      '@container (max-width: 299px)',
       M759,
     ]);
     const top = rules.filter((r) => r.at === null);

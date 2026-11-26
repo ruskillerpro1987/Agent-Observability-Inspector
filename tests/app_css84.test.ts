@@ -393,9 +393,9 @@ describe('App.css 8.4 — 5.8: боковая панель (п.3.2)', () => {
 });
 
 describe('App.css 8.4 — 5.8: целостность файла', () => {
-  it('правил с aoi-icon ровно 9 (8.7: +3 цвета значков отметок, +1 значок кнопок шапки в @media (max-width: 879px)), правил с codicon без aoi-icon нет', () => {
+  it('правил с aoi-icon ровно 10 (8.7: +3 цвета значков отметок, +1 значок кнопок шапки в @media (max-width: 879px); 8.13: +1 значок метки вкладки), правил с codicon без aoi-icon нет', () => {
     const withAoiIcon = parsed.rules.filter((r) => r.selectorKey.includes('aoi-icon'));
-    expect(withAoiIcon).toHaveLength(9);
+    expect(withAoiIcon).toHaveLength(10);
 
     const codiconWithoutAoi = parsed.rules.filter(
       (r) => r.selectorKey.includes('codicon') && !r.selectorKey.includes('aoi-icon'),
