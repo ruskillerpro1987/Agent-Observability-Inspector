@@ -1,0 +1,46 @@
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+warning: variable does not need to be mutable
+   --> src\interfaces\ipc_commands.rs:171:9
+    |
+171 |     let mut entries: Vec<String> = read
+    |         ----^^^^^^^
+    |         |
+    |         help: remove this `mut`
+    |
+    = note: `#[warn(unused_mut)]` (part of `#[warn(unused)]`) on by default
+
+warning: `antigravity-inspector` (lib) generated 1 warning (run `cargo fix --lib -p antigravity-inspector` to apply 1 suggestion)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.75s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... FAILED
+
+failures:
+
+---- p1_full_project_and_home_in_fixed_order stdout ----
+
+thread 'p1_full_project_and_home_in_fixed_order' (32200) panicked at tests\project_rules812_test.rs:106:5:
+assertion `left == right` failed
+  left: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules", entries: ["a.md", "B.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules", entries: ["r.md"] }] }
+ right: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules", entries: ["r.md"] }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+
+failures:
+    p1_full_project_and_home_in_fixed_order
+
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+    `--test project_rules812_test`

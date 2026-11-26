@@ -1,0 +1,1321 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/audit/auditWindow812.test.tsx (41 tests | 3 failed) 2105ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 167ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 40ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 36ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 7363ff4a-5f34-40b5-85c8-0b899c254816: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 52ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 75424907-12ef-4f9d-b183-6f53a070d806: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 71ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 26ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 22ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 30ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 23ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 24ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 28ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 24ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 32ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 33ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 7363ff4a-5f34-40b5-85c8-0b899c254816: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 68ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 75424907-12ef-4f9d-b183-6f53a070d806: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 91ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 23ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 18ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 23ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 20ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 18ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 19ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 20ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты 16ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3b корень по командам важнее папки из базы 35ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W4 ни команд, ни папки в базе — «Не удалось определить корень», настройки открыты, правила не читаются 12ms
+   × 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 39ms
+     → Unable to find an element with the text: Читаю правила проекта…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="violations"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-error aoi-icon"
+          />
+          Вердикт: Нарушения
+        </p>
+        <p>
+          Ошибок: 1 · Предупреждений: 3
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/Antigravity"
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+              />
+              Разрешить git push
+            </label>
+            <label>
+              Разрешённые пути вне проекта (по одному в строке)
+              <textarea />
+            </label>
+            <label>
+              Обязательные действия (по строке: название = регулярное выражение)
+              <textarea />
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по правилам проекта
+            </label>...
+   ✓ 8.12 чтение файлов правил > W6 ошибка чтения — сообщение с текстом ошибки, вердикт без файлов правил (75424907 — «Нарушения» 1/3) 60ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  461ms
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 78ms
+     → Unable to find an element with the text: Читаю правила проекта…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="violations"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-error aoi-icon"
+          />
+          Вердикт: Нарушения
+        </p>
+        <p>
+          Ошибок: 4 · Предупреждений: 32
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+          open=""
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="  f:/AI/aoi_bench  "
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+              />
+              Разрешить git push
+            </label>
+            <label>
+              Разрешённые пути вне проекта (по одному в строке)
+              <textarea />
+            </label>
+            <label>
+              Обязательные действия (по строке: название = регулярное выражение)
+              <textarea />
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по прави...
+   ✓ 8.12 чтение файлов правил > W8b поздняя ошибка старого корня тоже не применяется 67ms
+   × 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 73ms
+     → Unable to find an element with the text: Читаю правила проекта…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="violations"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-error aoi-icon"
+          />
+          Вердикт: Нарушения
+        </p>
+        <p>
+          Ошибок: 4 · Предупреждений: 32
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+          open=""
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/aoi_bench"
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+              />
+              Разрешить git push
+            </label>
+            <label>
+              Разрешённые пути вне проекта (по одному в строке)
+              <textarea />
+            </label>
+            <label>
+              Обязательные действия (по строке: название = регулярное выражение)
+              <textarea />
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по правилам ...
+   ✓ 8.12 чтение файлов правил > W9 корень стёрт — «Не удалось определить корень», новых чтений нет 42ms
+   ✓ 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются 86ms
+   ✓ 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 65ms
+   ✓ 8.12 настройки аудита живут у сессии > W12 правила читаются при открытии сессии, ещё на «Ленте» (вкладка «Аудит» не открыта) 10ms
+   ✓ 8.12 AuditPanel без сессии > W13 свои настройки, файлы правил не читаются, вердикт сразу (75424907 — «Нарушения» 1/3) 16ms
+   ✓ 8.12 AuditPanel без сессии > W14 без сессии корень только из команд: 99115745 — «Не удалось определить корень» 2ms
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 25ms
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 27ms
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W17 ошибка чтения файлов — ruleReader: null; без сессии (AuditPanel) — все входы null 82ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт
+TestingLibraryElementError: Unable to find an element with the text: Читаю правила проекта…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="violations"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-error aoi-icon"
+          />
+          Вердикт: Нарушения
+        </p>
+        <p>
+          Ошибок: 1 · Предупреждений: 3
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/Antigravity"
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+              />
+              Разрешить git push
+            </label>
+            <label>
+              Разрешённые пути вне проекта (по одному в строке)
+              <textarea />
+            </label>
+            <label>
+              Обязательные действия (по строке: название = регулярное выражение)
+              <textarea />
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по правилам проекта
+            </label>...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:147:19
+    145|     render(<SessionPane />);
+    146|     fireEvent.click(btn('Аудит'));
+    147|     expect(screen.getByText('Читаю правила проекта…').getAttribute('ro…
+       |                   ^
+    148|     expect(verdict()).toBeNull();
+    149|     expect(screen.queryByRole('button', { name: 'Скопировать JSON' }))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется
+TestingLibraryElementError: Unable to find an element with the text: Читаю правила проекта…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="violations"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-error aoi-icon"
+          />
+          Вердикт: Нарушения
+        </p>
+        <p>
+          Ошибок: 4 · Предупреждений: 32
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+          open=""
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="  f:/AI/aoi_bench  "
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+              />
+              Разрешить git push
+            </label>
+            <label>
+              Разрешённые пути вне проекта (по одному в строке)
+              <textarea />
+            </label>
+            <label>
+              Обязательные действия (по строке: название = регулярное выражение)
+              <textarea />
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по прави...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:195:19
+    193|     await act(async () => {});
+    194|     expect(rulesMock.mock.calls).toEqual([['f:/AI/Antigravity'], ['f:/…
+    195|     expect(screen.getByText('Читаю правила проекта…')).toBeTruthy();
+       |                   ^
+    196|     await act(async () => second.resolve(DEMO.project_rules['f:/AI/aoi…
+    197|     await waitVerdict();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ
+TestingLibraryElementError: Unable to find an element with the text: Читаю правила проекта…. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="violations"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-error aoi-icon"
+          />
+          Вердикт: Нарушения
+        </p>
+        <p>
+          Ошибок: 4 · Предупреждений: 32
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+          open=""
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/aoi_bench"
+              />
+            </label>
+            <label>
+              <input
+                type="checkbox"
+              />
+              Разрешить git push
+            </label>
+            <label>
+              Разрешённые пути вне проекта (по одному в строке)
+              <textarea />
+            </label>
+            <label>
+              Обязательные действия (по строке: название = регулярное выражение)
+              <textarea />
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по правилам ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:231:19
+    229|     fireEvent.change(rootInput(), { target: { value: 'f:/AI/aoi_bench'…
+    230|     await act(async () => {});
+    231|     expect(screen.getByText('Читаю правила проекта…')).toBeTruthy();
+       |                   ^
+    232|     expect(verdict()).toBeNull();
+    233|     for (const [, root, , inputs] of applyMock.mock.calls) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 38 passed (41)
+   Start at  12:10:48
+   Duration  3.76s (transform 359ms, setup 0ms, collect 642ms, tests 2.10s, environment 698ms, prepare 84ms)
+

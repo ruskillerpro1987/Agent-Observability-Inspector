@@ -1,125 +1,148 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-26T06:01:41.652Z, HEAD `4ebb828`
+> Сессия начата 2026-11-26T10:55:04.976Z, HEAD `5106207`
 
-### RUN-8800 — step 8.11 step 0 red npm test
-- Время: 2026-11-26T06:02:00.041Z · длительность 153.4s
-- HEAD: `b28f785` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8873 — step 8.12 red npm test
+- Время: 2026-11-26T10:55:15.348Z · длительность 133.6s
+- HEAD: `f4877f3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8800.log` (sha256 23f16be89230eea7)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8873.log` (sha256 75ef36c648826fa3)
 
 ```text
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цветом (токен темы) 13ms
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q2 summary «Без замечаний» — указатель и отступ строки аудита 1ms
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q3 два правила подряд на верхнем уровне сразу после .audit-panel ul; других правил audit-quiet и audit-empty нет 2ms
-   × «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет 399ms
-   × «Аудит» 8.11 — порядок разделов > O2 builder 75424907: «Процесс» с ошибкой выше «Сверки» с предупреждениями; сведения в прежнем порядке 161ms
-   × «Аудит» 8.11 — порядок разделов > O4 невыполненное обязательное действие (ошибка) поднимает раздел в группу ошибок на его прежнее место 164ms
-   × «Аудит» 8.11 — порядок разделов > O5 раздел-проверка без ошибок и предупреждений — после предупреждений, но до сведений 118ms
-   × «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок 89ms
-   × «Аудит» 8.11 — «Без замечаний» > Q1 «Сверка» 7363ff4a: ошибка видна сразу, 5 подтверждённых — в свёрнутом блоке «Без замечаний (5)» 74ms
-   × «Аудит» 8.11 — «Без замечаний» > Q2 «Процесс» 7363ff4a: предупреждение видно, 11 «не применимо» свёрнуты; раздел — заголовок, список, блок 83ms
-   × «Аудит» 8.11 — «Без замечаний» > Q3 «Процесс» 75424907: ok и na вместе в одном блоке «Без замечаний (11)»; строки с шагом в блоке — кнопки, щелчок выбирает шаг 118ms
-   × «Аудит» 8.11 — «Без замечаний» > Q7 раздел только из строк без замечаний: заголовок и свёрнутый блок, прямого списка нет; строка — кнопка шага 18 86ms
-   × «Аудит» 8.11 — строка «Пусто» > E1 пустые разделы — одной строкой по прежнему порядку; заголовков, «— нет —» и «— не заданы —» у них нет 65ms
-   × «Аудит» 8.11 — строка «Пусто» > E2 место строки «Пусто»: после последнего раздела, перед «Финальным ответом агента» 75ms
-   × «Аудит» 8.11 — строка «Пусто» > E3 включённые проверки кода, поведения и целостности: пустые — в «Пусто» на своих местах 162ms
-   × «Аудит» 8.11 — строка «Пусто» > E4 пустая сессия с корнем: все разделы, кроме «Процесса», в строке «Пусто»; «Процесс» — заголовок и свёрнутый блок 41ms
-   × AuditPanel: разделы > S1: заголовки разделов — по порядку 8.11 (проверки с ошибкой, с предупреждением, сведения) и со счётчиками; пустые — строкой «Пусто» 124ms
-   × AuditPanel: разделы > S1b: каждый раздел — область с доступным именем «Название (N)» (aria-labelledby указывает на заголовок) 61ms
-   × AuditPanel: разделы > S3: чтение навыков агента и запись в его папку brain не нарушения; «Нарушения» и «Вне проекта» пусты, но файлы в списках остаются 81ms
-   × AuditPanel: разделы > S5: пустые разделы (8.11): без заголовка и «— нет —», названы в строке «Пусто» (обязательные действия тоже) 57ms
-   × AuditPanel: настройки меняют результат > F3: обязательное действие: найденное ✔ со ссылкой на шаг, ненайденное ✘ и ошибка итога 81ms
-   × AuditPanel: настройки меняют результат > F4: строка с шагом в обязательных действиях — кнопка, без шага — нет 74ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  427ms
-   × AuditPanel: флажки и разделы 7.2-A > порядок заголовков разделов соответствует ТЗ при всех включённых разделах 153ms
-   × Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Сверка с отчётом агента (span.audit-row): confirmed → ok, contradicted → error, unverified → warning 116ms
-   × Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Обязательные действия: выполнено (button) → ok, нет (span) → error 96ms
-   × Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Процесс: done → ok, missing error → error, missing warning → warning, na → na 149ms
-   × X2: строки новых разделов аудита = Markdown-отчёт > все флажки включены: процесс, код, поведение, целостность совпадают построчно 500ms
-   × «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов 120ms
-   × «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть 77ms
-AssertionError: audit-sec-claims[0] text: expected '✔ «Утверждение-подтверждено» — деталь…' to be '✘ «Утверждение-опровергнуто» — деталь…' // Object.is equality
-AssertionError: audit-sec-required[0] tag: expected 'BUTTON' to be 'SPAN' // Object.is equality
-AssertionError: audit-sec-process[0] tag: expected 'BUTTON' to be 'SPAN' // Object.is equality
-AssertionError: верх: .audit-quiet > summary, .audit-empty: expected [] to have a length of 1 but got +0
-AssertionError: верх: .audit-quiet > summary: expected [] to have a length of 1 but got +0
-AssertionError: верх: .audit-quiet > summary, .audit-empty: expected [] to have a length of 1 but got +0
-AssertionError: expected [ …(12) ] to deeply equal [ …(12) ]
-AssertionError: expected [ 'Нарушения (1)', …(13) ] to have a length of 8 but got 14
-AssertionError: expected [ 'Нарушения (0)', …(10) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(5) ]
-AssertionError: expected [ 'Аудит сессии', …(11) ] to have a length of 7 but got 12
-AssertionError: expected [ '' ] to include 'Нарушения'
-AssertionError: Прогоны тестов: expected <section …(1)>…(2)</section> to be null
-AssertionError: expected [ '✔ Смотрел папку (шаг 18)', …(1) ] to deeply equal [ '✘ Где тесты', …(1) ]
-AssertionError: expected [ 'Нарушения (2)', …(10) ] to deeply equal [ 'Сверка с отчётом агента (6)', …(7) ]
-AssertionError: expected [ 'Нарушения (0)', …(10) ] to deeply equal [ …(8) ]
-AssertionError: expected [ 'Нарушения (0)', …(4) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(4) ]
-AssertionError: expected [ 'Нарушения (0)', …(10) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(6) ]
-AssertionError: expected 'Сверка с отчётом агента (5)' to be 'Обязательные действия (1)' // Object.is equality
-AssertionError: expected [ 'ok', 'ok', 'ok', 'ok', 'ok', …(1) ] to deeply equal [ 'error' ]
-AssertionError: expected [ 'na', 'na', 'na', 'na', 'na', …(7) ] to deeply equal [ 'warning' ]
-AssertionError: expected [ 'ok', 'ok', 'ok', 'error', …(8) ] to deeply equal [ 'error' ]
-AssertionError: expected [ 'H3', 'UL' ] to deeply equal [ 'H3', 'DETAILS' ]
-AssertionError: expected <section …(1)>…(2)</section>
-AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
-AssertionError: expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
- Test Files  7 failed | 267 passed (274)
-      Tests  29 failed | 4477 passed (4506)
+   × 8.12 ruleReaderFromFiles > R1 текст файла по пути; пустой текст — есть файл (""), а не null 8ms
+   × 8.12 ruleReaderFromFiles > R2 путь сверяется без учёта регистра и вида косой черты 1ms
+   × 8.12 ruleReaderFromFiles > R3 чего нет в ответе — null (файл, папка, папка вместо файла и наоборот) 0ms
+   × 8.12 ruleReaderFromFiles > R4 listDir отдаёт копию: правка результата не меняет ответ 0ms
+   × 8.12 ruleReaderFromFiles > R5 homeDir — home_dir ответа как есть (и null) 0ms
+   × 8.12 ruleReaderFromFiles > R6 автоправила по ответу — как по диску: always_on из папки, AGENTS.md, глобальный GEMINI.md 0ms
+   × 8.12 ruleReaderFromFiles > R7 одинаковый путь в ответе дважды — берётся последний 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S1 правила сессии из базы (не ветка btw): автоправила из injected, user_global — через homeDir; неподставленные 1ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S2 правила сессии без файлов правил: user_global — «~/.gemini/GEMINI.md» 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S3 ветка btw (тип 22) или правил сессии нет — автоправила с диска, неподставленных нет 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S4 нет ни правил сессии, ни файлов — автоправила не задаются 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S5 autoRules: false — автоправила не трогаются 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S6 процесс: есть scripts/evidence.mjs (даже пустой) — доступен, правила из evidence.config.json 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S7 процесс: корень с косой в конце — те же пути 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config) 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S9 процесс: evidence.mjs есть, config нет — правила null 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 0ms
+   × 8.12 демо: read_project_rules > D2 известный корень — записанный ответ как есть 6ms
+   × 8.12 демо: read_project_rules > D3 незаписанный корень — ошибка demo_rules с корнем в тексте; без корня — пустые кавычки 14ms
+   × 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются 8ms
+   × 8.12 демо: read_project_rules > D6 Antigravity: правила проекта, evidence.mjs и config есть; aoi_bench — только домашние правила 13ms
+   × 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 6ms
+   × 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 10ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1343ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1090ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1065ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 7363ff4a-5f34-40b5-85c8-0b899c254816: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 128ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 75424907-12ef-4f9d-b183-6f53a070d806: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 114ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1047ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1051ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1056ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1042ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1043ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1034ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1055ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1041ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1061ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 7363ff4a-5f34-40b5-85c8-0b899c254816: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 203ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 75424907-12ef-4f9d-b183-6f53a070d806: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 262ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1062ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1050ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1067ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1042ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1032ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1039ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1037ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты 1025ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3b корень по командам важнее папки из базы 94ms
+   × 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 105ms
+   × 8.12 чтение файлов правил > W6 ошибка чтения — сообщение с текстом ошибки, вердикт без файлов правил (75424907 — «Нарушения» 1/3) 392ms
+   × 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules» 316ms
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 71ms
+   × 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 162ms
+   × 8.12 чтение файлов правил > W9 корень стёрт — «Не удалось определить корень», новых чтений нет 82ms
+   × 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются 59ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 1134ms
+   × 8.12 настройки аудита живут у сессии > W12 правила читаются при открытии сессии, ещё на «Ленте» (вкладка «Аудит» не открыта) 8ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 46ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 1022ms
 --- tail ---
-     39|       ['✔ ', 'ok'], ['✔ ', 'ok'], ['✔ ', 'ok'],
-     40|       ['✘ ', 'error'], ['✘ ', 'error'],
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/29]⎯
- FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть
-AssertionError: expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
-- Expected
-+ Received
-  {
--   "? ": "warning",
--   "✔ ": "ok",
-+   "? ": null,
-+   "✔ ": null,
-  }
- ❯ src/components/subagents/subagents811.test.tsx:50:39
-     48|     expect(rows).toHaveLength(18);
-     49|     const tones = new Map(marks(rows).map(([m, t]) => [m, t]));
-     50|     expect(Object.fromEntries(tones)).toEqual({ '✔ ': 'ok', '? ': 'war…
-       |                                       ^
-     51|     expect(rows.filter((el) => el.getAttribute('data-tone') === 'warni…
-     52|     expect(rows.every((el) => el.hasAttribute('data-tone'))).toBe(true…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/29]⎯
- Test Files  7 failed | 267 passed (274)
-      Tests  29 failed | 4477 passed (4506)
-   Start at  07:02:01
-   Duration  152.19s (transform 13.86s, setup 0ms, collect 55.00s, tests 502.01s, environment 110.01s, prepare 43.79s)
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+Error: поздно
+ ❯ src/components/audit/auditWindow812.test.tsx:218:40
+    216|     await waitVerdict();
+    217|     const after = verdict()!.textContent;
+    218|     await act(async () => first.reject(new Error('поздно')));
+       |                                        ^
+    219|     expect(screen.queryByRole('alert')).toBeNull();
+    220|     expect(verdict()!.textContent).toBe(after);
+ ❯ node_modules/@testing-library/react/dist/act-compat.js:47:24
+ ❯ process.env.NODE_ENV.exports.act node_modules/react/cjs/react.development.js:890:22
+ ❯ Proxy.<anonymous> node_modules/@testing-library/react/dist/act-compat.js:46:25
+ ❯ src/components/audit/auditWindow812.test.tsx:218:11
+ ❯ node_modules/@vitest/runner/dist/chunk-hooks.js:752:20
+This error originated in "src/components/audit/auditWindow812.test.tsx" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "W8b поздняя ошибка старого корня тоже не применяется". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+ Test Files  3 failed | 274 passed (277)
+      Tests  61 failed | 4512 passed (4573)
+     Errors  1 error
+   Start at  11:55:16
+   Duration  132.47s (transform 11.97s, setup 0ms, collect 47.80s, tests 452.29s, environment 98.78s, prepare 39.07s)
 ```
 
-### RUN-8801 — step 8.11 step 0 cargo test
-- Время: 2026-11-26T06:04:33.755Z · длительность 14.8s
-- HEAD: `b28f785` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8874 — step 8.12 red cargo test
+- Время: 2026-11-26T10:57:29.075Z · длительность 47.0s
+- HEAD: `f4877f3` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8801.log` (sha256 c1f4fbbd44e2e0d6)
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8874.log` (sha256 1408e31e50e5015e)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test p10_command_registered_after_load_subagent_sessions ... FAILED
+test p2_missing_files_and_dirs_are_absent_not_errors ... FAILED
+test p4_empty_root_reads_only_home ... FAILED
+test p7_rules_path_that_is_a_file_is_not_a_dir ... FAILED
+test p3_root_trimmed_spaces_and_trailing_slashes ... FAILED
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... FAILED
+test p8_text_lossy_utf8_and_bom_kept ... FAILED
+test p6_directory_named_like_file_is_not_read ... FAILED
+test p1_full_project_and_home_in_fixed_order ... FAILED
+thread 'p10_command_registered_after_load_subagent_sessions' (6224) panicked at tests\project_rules812_test.rs:257:10:
+thread 'p2_missing_files_and_dirs_are_absent_not_errors' (11432) panicked at src\interfaces\ipc_commands.rs:149:5:
+thread 'p4_empty_root_reads_only_home' (14824) panicked at src\interfaces\ipc_commands.rs:149:5:
+thread 'p7_rules_path_that_is_a_file_is_not_a_dir' (16324) panicked at src\interfaces\ipc_commands.rs:149:5:
+thread 'p3_root_trimmed_spaces_and_trailing_slashes' (9048) panicked at src\interfaces\ipc_commands.rs:149:5:
+thread 'p5_home_dir_returned_as_given_paths_built_from_trimmed' (39512) panicked at src\interfaces\ipc_commands.rs:149:5:
+thread 'p8_text_lossy_utf8_and_bom_kept' (6100) panicked at src\interfaces\ipc_commands.rs:149:5:
+thread 'p6_directory_named_like_file_is_not_read' (3204) panicked at src\interfaces\ipc_commands.rs:149:5:
+thread 'p1_full_project_and_home_in_fixed_order' (38116) panicked at src\interfaces\ipc_commands.rs:149:5:
+test result: FAILED. 1 passed; 9 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.48s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
@@ -127,152 +150,162 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.79s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
-test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test c3_command_registered_once_after_set_window_theme ... FAILED
+thread 'c3_command_registered_once_after_set_window_theme' (33268) panicked at tests\window_control89_test.rs:85:5:
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+test w4_command_registered_once ... FAILED
+thread 'w4_command_registered_once' (3424) panicked at tests\window_theme88_test.rs:64:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
 --- tail ---
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
-running 5 tests
-test w1_none_follows_system ... ok
-test w2_light_and_dark ... ok
-test w3_unknown_values_are_errors ... ok
-test w4_command_registered_once ... ok
-test w5_command_uses_parser_and_window ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+---- w4_command_registered_once stdout ----
+thread 'w4_command_registered_once' (3424) panicked at tests\window_theme88_test.rs:64:5:
+assertion `left == right` failed: в списке команд 9 команд (с шага 8.9 — и window_control, с 8.12 — read_project_rules): ["interfaces::ipc_commands::get_system_status", "interfaces::ipc_commands::set_window_theme", "interfaces::ipc_commands::window_control", "interfaces::session_ipc::list_antigravity_sessions", "interfaces::session_ipc::load_session_details", "interfaces::session_ipc::open_session_db", "interfaces::session_ipc::load_subagent_sessions", "interfaces::timetravel_ipc::get_timetravel_snapshot"]
+  left: 8
+ right: 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    w4_command_registered_once
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
      Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
 running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 3 targets failed:
+    `--test project_rules812_test`
+    `--test window_control89_test`
+    `--test window_theme88_test`
 ```
 
-### RUN-8802 — step 8.11 typecheck
-- Время: 2026-11-26T06:06:17.195Z · длительность 10.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8875 — step 8.12 typecheck
+- Время: 2026-11-26T10:59:54.360Z · длительность 8.2s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run typecheck`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8802.log` (sha256 0683456be1c7d093)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8875.log` (sha256 0683456be1c7d093)
 
 ```text
 > antigravity-inspector@0.1.0 typecheck
 > tsc --noEmit
 ```
 
-### RUN-8803 — step 8.11 build
-- Время: 2026-11-26T06:06:27.482Z · длительность 12.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8876 — step 8.12 build
+- Время: 2026-11-26T11:00:02.707Z · длительность 9.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm run build`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8803.log` (sha256 aec7384af371925b)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8876.log` (sha256 05ff75a00fd4d607)
 
 ```text
 > antigravity-inspector@0.1.0 build
 > tsc && vite build
 vite v6.4.4 building for production...
 transforming...
-✓ 100 modules transformed.
+✓ 104 modules transformed.
 rendering chunks...
 computing gzip size...
 dist/index.html                     0.41 kB │ gzip:   0.28 kB
 dist/assets/codicon-CMYWzYni.ttf  149.51 kB
 dist/assets/index-BF8kOvsY.css     49.16 kB │ gzip:   9.80 kB
-dist/assets/index-GHkYZ3_w.js     498.21 kB │ gzip: 155.36 kB
-✓ built in 2.57s
+dist/assets/index-elFIs8Sh.js     504.31 kB │ gzip: 157.34 kB
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 1.90s
 ```
 
-### RUN-8804 — step 8.11 cargo fmt
-- Время: 2026-11-26T06:06:39.860Z · длительность 0.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8877 — step 8.12 cargo fmt
+- Время: 2026-11-26T11:00:12.381Z · длительность 0.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8804.log` (sha256 e3b0c44298fc1c14)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8877.log` (sha256 e3b0c44298fc1c14)
 
 ```text
 
 ```
 
-### RUN-8805 — step 8.11 cargo clippy
-- Время: 2026-11-26T06:06:40.763Z · длительность 0.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8878 — step 8.12 cargo clippy
+- Время: 2026-11-26T11:00:13.168Z · длительность 6.8s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8805.log` (sha256 93a9750a90ebd973)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8878.log` (sha256 dc18626b5642886f)
 
 ```text
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.71s
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.66s
 ```
 
-### RUN-8806 — step 8.11 cargo test
-- Время: 2026-11-26T06:06:41.898Z · длительность 6.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8879 — step 8.12 cargo test
+- Время: 2026-11-26T11:00:20.169Z · длительность 49.8s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8806.log` (sha256 8eef4b867cffa3a8)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8879.log` (sha256 7ac3860b9f73dd17)
 
 ```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.59s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.69s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.37s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.32s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
-test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c5_command_dispatches_window_calls ... ok
 test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
 test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
 running 5 tests
@@ -286,2126 +319,4571 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 5 tests
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.44s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-8807 — step 8.11 npm test
-- Время: 2026-11-26T06:06:48.260Z · длительность 166.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8807.log` (sha256 ac3b26b4f3c672f3)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  404ms
-   ✓ StepStream: фиксированная высота карточек > F5: позиции не зависят от прокрутки глубоко: на отметке 100000 первая карточка стоит на своём i × 64  311ms
-   × repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*) 5113ms
- Test Files  1 failed | 273 passed (274)
-      Tests  1 failed | 4505 passed (4506)
---- tail ---
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  702ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  754ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  703ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  706ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  771ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  777ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  610ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  611ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  337ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/repo_check_real.test.ts > repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)
-Error: Test timed out in 5000ms.
-If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
- ❯ tests/repo_check_real.test.ts:49:3
-     47|   });
-     48| 
-     49|   it('RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/…
-       |   ^
-     50|     expect(extracted.steps).toHaveLength(174);
-     51| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed | 273 passed (274)
-      Tests  1 failed | 4505 passed (4506)
-   Start at  07:06:49
-   Duration  164.86s (transform 17.20s, setup 0ms, collect 61.82s, tests 465.29s, environment 145.13s, prepare 48.58s)
-```
-
-### RUN-8808 — step 8.11 npm test
-- Время: 2026-11-26T06:09:52.105Z · длительность 148.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8880 — step 8.12 npm test
+- Время: 2026-11-26T11:01:10.154Z · длительность 131.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8808.log` (sha256 76adea1bb82666c9)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8880.log` (sha256 ff78960879993c1e)
 
 ```text
- Test Files  274 passed (274)
-      Tests  4506 passed (4506)
+ Test Files  277 passed (277)
+      Tests  4573 passed (4573)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  14838ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  2240ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  7990ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5176ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7162ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3593ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3580ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1229ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1046ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4401ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4942ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4834ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  675ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  769ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  1035ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  794ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  791ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  834ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  678ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  658ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  348ms
- Test Files  274 passed (274)
-      Tests  4506 passed (4506)
-   Start at  07:09:52
-   Duration  147.09s (transform 13.92s, setup 0ms, collect 51.60s, tests 461.41s, environment 110.97s, prepare 44.39s)
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4177ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  672ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4665ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4799ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6503ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3499ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3481ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1241ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  965ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3709ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3726ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3921ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  620ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  699ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  713ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  727ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  764ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  714ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  566ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  617ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  333ms
+ Test Files  277 passed (277)
+      Tests  4573 passed (4573)
+   Start at  12:01:10
+   Duration  130.54s (transform 12.64s, setup 0ms, collect 49.48s, tests 349.26s, environment 100.78s, prepare 39.60s)
 ```
 
-### MUT-001 — App.css: цвет var(--aoi-text) вместо приглушённого (начат)
-### RUN-8809 — MUT-001 baseline
-- Время: 2026-11-26T06:13:21.768Z · длительность 1.6s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### MUT-001 — 8.12 ipc_commands: без обрезки пробелов корня (начат)
+### RUN-8881 — MUT-001 baseline
+- Время: 2026-11-26T11:04:59.438Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8809.log` (sha256 0ebaa41c40ff4fdd)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8881.log` (sha256 6209222160b299ab)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p4_empty_root_reads_only_home ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-8882 — MUT-001 mutant
+- Время: 2026-11-26T11:05:00.012Z · длительность 7.2s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8882.log` (sha256 8b73acdc2df7300f)
+
+```text
+test p3_root_trimmed_spaces_and_trailing_slashes ... FAILED
+thread 'p3_root_trimmed_spaces_and_trailing_slashes' (19828) panicked at tests\project_rules812_test.rs:138:9:
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+--- tail ---
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... FAILED
+test p9_serialized_field_names ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+failures:
+---- p3_root_trimmed_spaces_and_trailing_slashes stdout ----
+thread 'p3_root_trimmed_spaces_and_trailing_slashes' (19828) panicked at tests\project_rules812_test.rs:138:9:
+assertion `left == right` failed: корень «  C:/Users/Admin/AppData/Local/Temp/aoi_rules812_trim_41036_1//  »
+  left: []
+ right: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_trim_41036_1/AGENTS.md", text: "x" }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    p3_root_trimmed_spaces_and_trailing_slashes
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+    `--test project_rules812_test`
+```
+
+### RUN-8883 — MUT-001 restored
+- Время: 2026-11-26T11:05:07.258Z · длительность 6.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8883.log` (sha256 5811986b40efb3e0)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.65s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-001 — итог: 8.12 ipc_commands: без обрезки пробелов корня
+- HEAD: `10bc5ff`
+- blob: `ab4b3fe344fab7e835b6b9ebc7f42e5d52e19fb0`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: f2fd22c31168d6cf4f6f9a1a98b17e23402cda3a3b1f5d9d7e4fa6a8c483590f · sha256 до/после: f2fd22c31168 / f2fd22c31168)
+- Мутация: `path.trim().trim_end_matches(['/', '\\'])` → `path.trim_end_matches(['/', '\\'])`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Прогоны: baseline RUN-8881 (exit 0) · mutant RUN-8882 (exit 101) · restored RUN-8883 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
+
+### MUT-002 — 8.12 ipc_commands: обрезка только / (начат)
+### RUN-8884 — MUT-002 baseline
+- Время: 2026-11-26T11:05:14.269Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8884.log` (sha256 46ea15b9229f7364)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.45s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p4_empty_root_reads_only_home ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-8885 — MUT-002 mutant
+- Время: 2026-11-26T11:05:14.892Z · длительность 11.3s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8885.log` (sha256 a83108d91d44988b)
+
+```text
+test p3_root_trimmed_spaces_and_trailing_slashes ... FAILED
+thread 'p3_root_trimmed_spaces_and_trailing_slashes' (37256) panicked at tests\project_rules812_test.rs:138:9:
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.59s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+--- tail ---
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p9_serialized_field_names ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... FAILED
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test p4_empty_root_reads_only_home ... ok
+failures:
+---- p3_root_trimmed_spaces_and_trailing_slashes stdout ----
+thread 'p3_root_trimmed_spaces_and_trailing_slashes' (37256) panicked at tests\project_rules812_test.rs:138:9:
+assertion `left == right` failed: корень «C:/Users/Admin/AppData/Local/Temp/aoi_rules812_trim_15056_2\»
+  left: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_trim_15056_2\\/AGENTS.md", text: "x" }]
+ right: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_trim_15056_2/AGENTS.md", text: "x" }]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    p3_root_trimmed_spaces_and_trailing_slashes
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.59s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+    `--test project_rules812_test`
+```
+
+### RUN-8886 — MUT-002 restored
+- Время: 2026-11-26T11:05:26.237Z · длительность 6.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8886.log` (sha256 b1bb55022a95651b)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.44s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p4_empty_root_reads_only_home ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-002 — итог: 8.12 ipc_commands: обрезка только /
+- HEAD: `10bc5ff`
+- blob: `ab4b3fe344fab7e835b6b9ebc7f42e5d52e19fb0`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: f2fd22c31168d6cf4f6f9a1a98b17e23402cda3a3b1f5d9d7e4fa6a8c483590f · sha256 до/после: f2fd22c31168 / f2fd22c31168)
+- Мутация: `path.trim().trim_end_matches(['/', '\\'])` → `path.trim().trim_end_matches('/')`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Прогоны: baseline RUN-8884 (exit 0) · mutant RUN-8885 (exit 101) · restored RUN-8886 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
+
+### MUT-003 — 8.12 ipc_commands: без сортировки имён (начат)
+### RUN-8887 — MUT-003 baseline
+- Время: 2026-11-26T11:05:33.036Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8887.log` (sha256 f7b3e56a6b06cba7)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-8888 — MUT-003 mutant
+- Время: 2026-11-26T11:05:33.598Z · длительность 7.8s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8888.log` (sha256 07a7583b85097830)
+
+```text
+test p1_full_project_and_home_in_fixed_order ... FAILED
+thread 'p1_full_project_and_home_in_fixed_order' (32200) panicked at tests\project_rules812_test.rs:106:5:
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+--- tail ---
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... FAILED
+failures:
+---- p1_full_project_and_home_in_fixed_order stdout ----
+thread 'p1_full_project_and_home_in_fixed_order' (32200) panicked at tests\project_rules812_test.rs:106:5:
+assertion `left == right` failed
+  left: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules", entries: ["a.md", "B.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules", entries: ["r.md"] }] }
+ right: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_28752_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_28752_8/.gemini/config/rules", entries: ["r.md"] }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    p1_full_project_and_home_in_fixed_order
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+    `--test project_rules812_test`
+```
+
+### RUN-8889 — MUT-003 restored
+- Время: 2026-11-26T11:05:41.489Z · длительность 6.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8889.log` (sha256 57a997fec03d3a17)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.30s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p4_empty_root_reads_only_home ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-003 — итог: 8.12 ipc_commands: без сортировки имён
+- HEAD: `10bc5ff`
+- blob: `ab4b3fe344fab7e835b6b9ebc7f42e5d52e19fb0`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: f2fd22c31168d6cf4f6f9a1a98b17e23402cda3a3b1f5d9d7e4fa6a8c483590f · sha256 до/после: f2fd22c31168 / f2fd22c31168)
+- Мутация: `entries.sort();` → `// entries.sort();`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Прогоны: baseline RUN-8887 (exit 0) · mutant RUN-8888 (exit 101) · restored RUN-8889 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
+
+### MUT-004 — 8.12 ipc_commands: .md с учётом регистра (начат)
+### RUN-8890 — MUT-004 baseline
+- Время: 2026-11-26T11:05:48.124Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8890.log` (sha256 8f1f84fa4b9a4eb2)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-8891 — MUT-004 mutant
+- Время: 2026-11-26T11:05:48.685Z · длительность 6.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8891.log` (sha256 157b4562052c9fe6)
+
+```text
+test p1_full_project_and_home_in_fixed_order ... FAILED
+thread 'p1_full_project_and_home_in_fixed_order' (36456) panicked at tests\project_rules812_test.rs:106:5:
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+--- tail ---
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... FAILED
+failures:
+---- p1_full_project_and_home_in_fixed_order stdout ----
+thread 'p1_full_project_and_home_in_fixed_order' (36456) panicked at tests\project_rules812_test.rs:106:5:
+assertion `left == right` failed
+  left: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8/.gemini/config/rules", entries: ["r.md"] }] }
+ right: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_9300_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_9300_8/.gemini/config/rules", entries: ["r.md"] }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    p1_full_project_and_home_in_fixed_order
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+    `--test project_rules812_test`
+```
+
+### RUN-8892 — MUT-004 restored
+- Время: 2026-11-26T11:05:55.242Z · длительность 6.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8892.log` (sha256 f0cf952277781066)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.28s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p4_empty_root_reads_only_home ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-004 — итог: 8.12 ipc_commands: .md с учётом регистра
+- HEAD: `10bc5ff`
+- blob: `ab4b3fe344fab7e835b6b9ebc7f42e5d52e19fb0`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: f2fd22c31168d6cf4f6f9a1a98b17e23402cda3a3b1f5d9d7e4fa6a8c483590f · sha256 до/после: f2fd22c31168 / f2fd22c31168)
+- Мутация: `name.to_ascii_lowercase().ends_with(".md")` → `name.ends_with(".md")`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Прогоны: baseline RUN-8890 (exit 0) · mutant RUN-8891 (exit 101) · restored RUN-8892 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
+
+### MUT-005 — 8.12 ipc_commands: нет scripts/evidence.mjs (начат)
+### RUN-8893 — MUT-005 baseline
+- Время: 2026-11-26T11:06:01.839Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8893.log` (sha256 ebc7309d862618eb)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p4_empty_root_reads_only_home ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-8894 — MUT-005 mutant
+- Время: 2026-11-26T11:06:02.403Z · длительность 6.2s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8894.log` (sha256 bb213020f94cb380)
+
+```text
+test p1_full_project_and_home_in_fixed_order ... FAILED
+thread 'p1_full_project_and_home_in_fixed_order' (32984) panicked at tests\project_rules812_test.rs:106:5:
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+--- tail ---
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... FAILED
+failures:
+---- p1_full_project_and_home_in_fixed_order stdout ----
+thread 'p1_full_project_and_home_in_fixed_order' (32984) panicked at tests\project_rules812_test.rs:106:5:
+assertion `left == right` failed
+  left: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8/.gemini/config/rules", entries: ["r.md"] }] }
+ right: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_15268_1/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_15268_8/.gemini/config/rules", entries: ["r.md"] }] }
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    p1_full_project_and_home_in_fixed_order
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+    `--test project_rules812_test`
+```
+
+### RUN-8895 — MUT-005 restored
+- Время: 2026-11-26T11:06:08.696Z · длительность 6.3s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8895.log` (sha256 46556a4b8377c745)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.17s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-005 — итог: 8.12 ipc_commands: нет scripts/evidence.mjs
+- HEAD: `10bc5ff`
+- blob: `ab4b3fe344fab7e835b6b9ebc7f42e5d52e19fb0`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: f2fd22c31168d6cf4f6f9a1a98b17e23402cda3a3b1f5d9d7e4fa6a8c483590f · sha256 до/после: f2fd22c31168 / f2fd22c31168)
+- Мутация: `"scripts/evidence.mjs",` → `"scripts/no_evidence.mjs",`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Прогоны: baseline RUN-8893 (exit 0) · mutant RUN-8894 (exit 101) · restored RUN-8895 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 10 failed)**
+
+### MUT-006 — 8.12 ipc_commands: home_dir None (начат)
+### RUN-8896 — MUT-006 baseline
+- Время: 2026-11-26T11:06:15.197Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8896.log` (sha256 b36d72ca00a478f1)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.38s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### RUN-8897 — MUT-006 mutant
+- Время: 2026-11-26T11:06:15.743Z · длительность 6.3s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8897.log` (sha256 6be2ed2b25f52260)
+
+```text
+test p4_empty_root_reads_only_home ... FAILED
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... FAILED
+test p1_full_project_and_home_in_fixed_order ... FAILED
+thread 'p4_empty_root_reads_only_home' (29416) panicked at tests\project_rules812_test.rs:159:9:
+thread 'p5_home_dir_returned_as_given_paths_built_from_trimmed' (12164) panicked at tests\project_rules812_test.rs:170:5:
+thread 'p1_full_project_and_home_in_fixed_order' (33336) panicked at tests\project_rules812_test.rs:106:5:
+test result: FAILED. 7 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+--- tail ---
+failures:
+---- p4_empty_root_reads_only_home stdout ----
+thread 'p4_empty_root_reads_only_home' (29416) panicked at tests\project_rules812_test.rs:159:9:
+assertion `left == right` failed
+  left: None
+ right: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_homeonly_12980_3")
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+---- p5_home_dir_returned_as_given_paths_built_from_trimmed stdout ----
+thread 'p5_home_dir_returned_as_given_paths_built_from_trimmed' (12164) panicked at tests\project_rules812_test.rs:170:5:
+assertion `left == right` failed
+  left: None
+ right: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_homeslash_12980_4/")
+---- p1_full_project_and_home_in_fixed_order stdout ----
+thread 'p1_full_project_and_home_in_fixed_order' (33336) panicked at tests\project_rules812_test.rs:106:5:
+assertion `left == right` failed
+  left: ProjectRuleFilesDto { home_dir: None, files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_12980_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_12980_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_12980_8/.gemini/config/rules", entries: ["r.md"] }] }
+ right: ProjectRuleFilesDto { home_dir: Some("C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_12980_8"), files: [ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agents/rules/B.md", text: "---\ntrigger: always_on\n---\nB" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agents/rules/a.md", text: "A" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agent/rules/c.MD", text: "C" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/GEMINI.md", text: "g" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/AGENTS.md", text: "a" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/scripts/evidence.mjs", text: "// ev" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/scripts/evidence.config.json", text: "{\"x\":1}" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_12980_8/.gemini/config/rules/r.md", text: "R" }, ProjectRuleFileDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_12980_8/.gemini/GEMINI.md", text: "HG" }], dirs: [ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agents/rules", entries: ["B.md", "a.md", "notes.txt"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_root_12980_0/.agent/rules", entries: ["c.MD"] }, ProjectRuleDirDto { path: "C:/Users/Admin/AppData/Local/Temp/aoi_rules812_home_12980_8/.gemini/config/rules", entries: ["r.md"] }] }
+failures:
+    p1_full_project_and_home_in_fixed_order
+    p4_empty_root_reads_only_home
+    p5_home_dir_returned_as_given_paths_built_from_trimmed
+test result: FAILED. 7 passed; 3 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+error: 1 target failed:
+    `--test project_rules812_test`
+```
+
+### RUN-8898 — MUT-006 restored
+- Время: 2026-11-26T11:06:22.107Z · длительность 6.2s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8898.log` (sha256 04491907c669af81)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+--- tail ---
+   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.16s
+     Running tests\project_rules812_test.rs (src-tauri\target\debug\deps\project_rules812_test-b059f16cd39de408.exe)
+running 10 tests
+test p10_command_registered_after_load_subagent_sessions ... ok
+test p2_missing_files_and_dirs_are_absent_not_errors ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+```
+
+### MUT-006 — итог: 8.12 ipc_commands: home_dir None
+- HEAD: `10bc5ff`
+- blob: `ab4b3fe344fab7e835b6b9ebc7f42e5d52e19fb0`
+- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: f2fd22c31168d6cf4f6f9a1a98b17e23402cda3a3b1f5d9d7e4fa6a8c483590f · sha256 до/после: f2fd22c31168 / f2fd22c31168)
+- Мутация: `home_dir: home.map(str::to_string),` → `home_dir: None,`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --no-fail-fast`
+- Прогоны: baseline RUN-8896 (exit 0) · mutant RUN-8897 (exit 101) · restored RUN-8898 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 10 failed)**
+
+### MUT-007 — 8.12 lib.rs: команда не зарегистрирована (начат)
+### RUN-8899 — MUT-007 baseline
+- Время: 2026-11-26T11:06:28.579Z · длительность 2.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8899.log` (sha256 6ba4dad18ba0b119)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-8900 — MUT-007 mutant
+- Время: 2026-11-26T11:06:31.137Z · длительность 10.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8900.log` (sha256 9606ca8d6e71d01f)
+
+```text
+test p10_command_registered_after_load_subagent_sessions ... FAILED
+thread 'p10_command_registered_after_load_subagent_sessions' (26772) panicked at tests\project_rules812_test.rs:257:10:
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+error: test failed, to rerun pass `--test project_rules812_test`
+test c3_command_registered_once_after_set_window_theme ... FAILED
+thread 'c3_command_registered_once_after_set_window_theme' (41552) panicked at tests\window_control89_test.rs:85:5:
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+test w4_command_registered_once ... FAILED
+thread 'w4_command_registered_once' (32836) panicked at tests\window_theme88_test.rs:64:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
+error: 3 targets failed:
+--- tail ---
+    c3_command_registered_once_after_set_window_theme
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... FAILED
+failures:
+---- w4_command_registered_once stdout ----
+thread 'w4_command_registered_once' (32836) panicked at tests\window_theme88_test.rs:64:5:
+assertion `left == right` failed: в списке команд 9 команд (с шага 8.9 — и window_control, с 8.12 — read_project_rules): ["interfaces::ipc_commands::get_system_status", "interfaces::ipc_commands::set_window_theme", "interfaces::ipc_commands::window_control", "interfaces::session_ipc::list_antigravity_sessions", "interfaces::session_ipc::load_session_details", "interfaces::session_ipc::open_session_db", "interfaces::session_ipc::load_subagent_sessions", "interfaces::timetravel_ipc::get_timetravel_snapshot"]
+  left: 8
+ right: 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    w4_command_registered_once
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
+error: 3 targets failed:
+    `--test project_rules812_test`
+    `--test window_control89_test`
+    `--test window_theme88_test`
+```
+
+### RUN-8901 — MUT-007 restored
+- Время: 2026-11-26T11:06:41.638Z · длительность 10.3s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8901.log` (sha256 6f9146a3f86e1aff)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p4_empty_root_reads_only_home ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-007 — итог: 8.12 lib.rs: команда не зарегистрирована
+- HEAD: `10bc5ff`
+- blob: `323a5cbbe871a54c0be048575c5c86e485d3dbdf`
+- Файл: `src-tauri/src/lib.rs` (sha256: 6266169f3f3b9a291b95479af6a3446248a9b0595a101c902fac994d5bc47c2f · sha256 до/после: 6266169f3f3b / 6266169f3f3b)
+- Мутация: `            interfaces::ipc_commands::read_project_rules,
+` → ``
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Прогоны: baseline RUN-8899 (exit 0) · mutant RUN-8900 (exit 101) · restored RUN-8901 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 21 failed)**
+
+### MUT-008 — 8.12 lib.rs: window_control не зарегистрирована (начат)
+### RUN-8902 — MUT-008 baseline
+- Время: 2026-11-26T11:06:52.242Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8902.log` (sha256 ea7279dad0721820)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-8903 — MUT-008 mutant
+- Время: 2026-11-26T11:06:52.817Z · длительность 9.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8903.log` (sha256 398ba19134fa8cdc)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test c3_command_registered_once_after_set_window_theme ... FAILED
+thread 'c3_command_registered_once_after_set_window_theme' (34568) panicked at tests\window_control89_test.rs:85:5:
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+test w4_command_registered_once ... FAILED
+thread 'w4_command_registered_once' (6888) panicked at tests\window_theme88_test.rs:64:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
+error: 2 targets failed:
+--- tail ---
+failures:
+    c3_command_registered_once_after_set_window_theme
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... FAILED
+failures:
+---- w4_command_registered_once stdout ----
+thread 'w4_command_registered_once' (6888) panicked at tests\window_theme88_test.rs:64:5:
+assertion `left == right` failed: в списке команд 9 команд (с шага 8.9 — и window_control, с 8.12 — read_project_rules): ["interfaces::ipc_commands::get_system_status", "interfaces::ipc_commands::set_window_theme", "interfaces::session_ipc::list_antigravity_sessions", "interfaces::session_ipc::load_session_details", "interfaces::session_ipc::open_session_db", "interfaces::session_ipc::load_subagent_sessions", "interfaces::ipc_commands::read_project_rules", "interfaces::timetravel_ipc::get_timetravel_snapshot"]
+  left: 8
+ right: 9
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    w4_command_registered_once
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
+error: 2 targets failed:
+    `--test window_control89_test`
+    `--test window_theme88_test`
+```
+
+### RUN-8904 — MUT-008 restored
+- Время: 2026-11-26T11:07:02.570Z · длительность 9.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8904.log` (sha256 1b6b393c649070dd)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-008 — итог: 8.12 lib.rs: window_control не зарегистрирована
+- HEAD: `10bc5ff`
+- blob: `323a5cbbe871a54c0be048575c5c86e485d3dbdf`
+- Файл: `src-tauri/src/lib.rs` (sha256: 6266169f3f3b9a291b95479af6a3446248a9b0595a101c902fac994d5bc47c2f · sha256 до/после: 6266169f3f3b / 6266169f3f3b)
+- Мутация: `            interfaces::ipc_commands::window_control,
+` → ``
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Прогоны: baseline RUN-8902 (exit 0) · mutant RUN-8903 (exit 101) · restored RUN-8904 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 21 failed)**
+
+### MUT-009 — 8.12 lib.rs: set_window_theme не зарегистрирована (начат)
+### RUN-8905 — MUT-009 baseline
+- Время: 2026-11-26T11:07:12.579Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8905.log` (sha256 71c209e5f1fb8741)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-8906 — MUT-009 mutant
+- Время: 2026-11-26T11:07:13.147Z · длительность 9.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8906.log` (sha256 fb3eb74e9698a805)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test c3_command_registered_once_after_set_window_theme ... FAILED
+thread 'c3_command_registered_once_after_set_window_theme' (13552) panicked at tests\window_control89_test.rs:85:5:
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+test w4_command_registered_once ... FAILED
+thread 'w4_command_registered_once' (36992) panicked at tests\window_theme88_test.rs:57:5:
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
+error: 2 targets failed:
+--- tail ---
+failures:
+    c3_command_registered_once_after_set_window_theme
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... FAILED
+failures:
+---- w4_command_registered_once stdout ----
+thread 'w4_command_registered_once' (36992) panicked at tests\window_theme88_test.rs:57:5:
+assertion `left == right` failed: команда set_window_theme зарегистрирована ровно один раз: ["interfaces::ipc_commands::get_system_status", "interfaces::ipc_commands::window_control", "interfaces::session_ipc::list_antigravity_sessions", "interfaces::session_ipc::load_session_details", "interfaces::session_ipc::open_session_db", "interfaces::session_ipc::load_subagent_sessions", "interfaces::ipc_commands::read_project_rules", "interfaces::timetravel_ipc::get_timetravel_snapshot"]
+  left: 0
+ right: 1
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    w4_command_registered_once
+test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_theme88_test`
+error: 2 targets failed:
+    `--test window_control89_test`
+    `--test window_theme88_test`
+```
+
+### RUN-8907 — MUT-009 restored
+- Время: 2026-11-26T11:07:22.868Z · длительность 9.8s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8907.log` (sha256 0c990be8929d3fea)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p9_serialized_field_names ... ok
+test p4_empty_root_reads_only_home ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-009 — итог: 8.12 lib.rs: set_window_theme не зарегистрирована
+- HEAD: `10bc5ff`
+- blob: `323a5cbbe871a54c0be048575c5c86e485d3dbdf`
+- Файл: `src-tauri/src/lib.rs` (sha256: 6266169f3f3b9a291b95479af6a3446248a9b0595a101c902fac994d5bc47c2f · sha256 до/после: 6266169f3f3b / 6266169f3f3b)
+- Мутация: `            interfaces::ipc_commands::set_window_theme,
+` → ``
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Прогоны: baseline RUN-8905 (exit 0) · mutant RUN-8906 (exit 101) · restored RUN-8907 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 21 failed)**
+
+### MUT-010 — 8.12 lib.rs: системная рамка не скрыта (начат)
+### RUN-8908 — MUT-010 baseline
+- Время: 2026-11-26T11:07:32.920Z · длительность 0.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8908.log` (sha256 3a3b17a66d9cd2b7)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p5_home_dir_returned_as_given_paths_built_from_trimmed ... ok
+test p9_serialized_field_names ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-8909 — MUT-010 mutant
+- Время: 2026-11-26T11:07:33.470Z · длительность 9.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **101**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8909.log` (sha256 2c939679bdd57054)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test c4_setup_removes_system_title_bar_of_main_window ... FAILED
+thread 'c4_setup_removes_system_title_bar_of_main_window' (22428) panicked at tests\window_control89_test.rs:118:10:
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+--- tail ---
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c6_window_error_code_and_text ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... FAILED
+test c5_command_dispatches_window_calls ... ok
+failures:
+---- c4_setup_removes_system_title_bar_of_main_window stdout ----
+thread 'c4_setup_removes_system_title_bar_of_main_window' (22428) panicked at tests\window_control89_test.rs:118:10:
+set_decorations(false)? — ошибка не глотается
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+failures:
+    c4_setup_removes_system_title_bar_of_main_window
+test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `--test window_control89_test`
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w2_light_and_dark ... ok
+test w1_none_follows_system ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: 1 target failed:
+    `--test window_control89_test`
+```
+
+### RUN-8910 — MUT-010 restored
+- Время: 2026-11-26T11:07:43.135Z · длительность 9.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8910.log` (sha256 3966b9ac05a2c497)
+
+```text
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test p9_serialized_field_names ... ok
+test p4_empty_root_reads_only_home ... ok
+test p7_rules_path_that_is_a_file_is_not_a_dir ... ok
+test p3_root_trimmed_spaces_and_trailing_slashes ... ok
+test p8_text_lossy_utf8_and_bom_kept ... ok
+test p6_directory_named_like_file_is_not_read ... ok
+test p1_full_project_and_home_in_fixed_order ... ok
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
+running 6 tests
+test c1_known_actions ... ok
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### MUT-010 — итог: 8.12 lib.rs: системная рамка не скрыта
+- HEAD: `10bc5ff`
+- blob: `323a5cbbe871a54c0be048575c5c86e485d3dbdf`
+- Файл: `src-tauri/src/lib.rs` (sha256: 6266169f3f3b9a291b95479af6a3446248a9b0595a101c902fac994d5bc47c2f · sha256 до/после: 6266169f3f3b / 6266169f3f3b)
+- Мутация: `window.set_decorations(false)?;` → `window.set_decorations(true)?;`
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test project_rules812_test --test window_control89_test --test window_theme88_test --no-fail-fast`
+- Прогоны: baseline RUN-8908 (exit 0) · mutant RUN-8909 (exit 101) · restored RUN-8910 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 21 failed)**
+
+### MUT-011 — 8.12 auditCli: ветка btw не отличается (начат)
+### RUN-8911 — MUT-011 baseline
+- Время: 2026-11-26T11:07:52.964Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8911.log` (sha256 03868fb0bd271b06)
 
 ```text
  Test Files  1 passed (1)
-      Tests  3 passed (3)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 5ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
  Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:22
-   Duration  480ms (transform 46ms, setup 0ms, collect 47ms, tests 5ms, environment 0ms, prepare 127ms)
+      Tests  18 passed (18)
+   Start at  12:07:53
+   Duration  565ms (transform 215ms, setup 0ms, collect 281ms, tests 7ms, environment 0ms, prepare 92ms)
 ```
 
-### RUN-8810 — MUT-001 mutant
-- Время: 2026-11-26T06:13:23.412Z · длительность 1.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### RUN-8912 — MUT-011 mutant
+- Время: 2026-11-26T11:07:54.548Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8810.log` (sha256 b7620b1e47a2b204)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8912.log` (sha256 a12cc881d7a457f6)
 
 ```text
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цветом (токен темы) 16ms
-AssertionError: expected [ [ 'color', 'var(--aoi-text)' ] ] to deeply equal [ Array(1) ]
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S3 ветка btw (тип 22) или правил сессии нет — автоправила с диска, неподставленных нет 7ms
+AssertionError: expected [ 'f:/AI/Proj/GEMINI.md', …(1) ] to deeply equal [ …(3) ]
  Test Files  1 failed (1)
-      Tests  1 failed | 2 passed (3)
+      Tests  1 failed | 17 passed (18)
 --- tail ---
-   ✓ App.css 8.11 — «Без замечаний» и «Пусто» > Q3 два правила подряд на верхнем уровне сразу после .audit-panel ul; других правил audit-quiet и audit-empty нет 2ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 0ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/app_css811.test.ts > App.css 8.11 — «Без замечаний» и «Пусто» > Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цветом (токен темы)
-AssertionError: expected [ [ 'color', 'var(--aoi-text)' ] ] to deeply equal [ Array(1) ]
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 applySessionInputs — входы проверки, как у aoi_audit > S3 ветка btw (тип 22) или правил сессии нет — автоправила с диска, неподставленных нет
+AssertionError: expected [ 'f:/AI/Proj/GEMINI.md', …(1) ] to deeply equal [ …(3) ]
 - Expected
 + Received
   [
-    [
-      "color",
--     "var(--aoi-text-muted)",
-+     "var(--aoi-text)",
-    ],
+-   "f:/AI/Proj/.agents/rules/always.md",
+-   "f:/AI/Proj/AGENTS.md",
++   "f:/AI/Proj/GEMINI.md",
+    "C:\\Users\\Tester/.gemini/GEMINI.md",
   ]
- ❯ tests/app_css811.test.ts:51:31
-     49| describe('App.css 8.11 — «Без замечаний» и «Пусто»', () => {
-     50|   it('Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цвето…
-     51|     expect(one(NEW[0]).decls).toEqual([['color', 'var(--aoi-text-muted…
-       |                               ^
-     52|   });
-     53| 
+ ❯ src/analysis/projectRules812.test.ts:130:35
+    128|       const cfg = base();
+    129|       applySessionInputs(cfg, ROOT, { autoRules: true, process: false …
+    130|       expect(cfg.autoLoadedRules).toEqual([
+       |                                   ^
+    131|         `${ROOT}/.agents/rules/always.md`,
+    132|         `${ROOT}/AGENTS.md`,
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 2 passed (3)
-   Start at  07:13:24
-   Duration  557ms (transform 45ms, setup 0ms, collect 52ms, tests 20ms, environment 0ms, prepare 139ms)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:07:55
+   Duration  549ms (transform 188ms, setup 0ms, collect 252ms, tests 14ms, environment 0ms, prepare 87ms)
 ```
 
-### RUN-8811 — MUT-001 restored
-- Время: 2026-11-26T06:13:25.196Z · длительность 2.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### RUN-8913 — MUT-011 restored
+- Время: 2026-11-26T11:07:56.062Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8811.log` (sha256 8fc1452b12e33f80)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8913.log` (sha256 b508acb0e56fbe28)
 
 ```text
  Test Files  1 passed (1)
-      Tests  3 passed (3)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 6ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
  Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:26
-   Duration  779ms (transform 40ms, setup 0ms, collect 48ms, tests 6ms, environment 0ms, prepare 128ms)
+      Tests  18 passed (18)
+   Start at  12:07:56
+   Duration  567ms (transform 214ms, setup 0ms, collect 283ms, tests 7ms, environment 0ms, prepare 86ms)
 ```
 
-### MUT-001 — итог: App.css: цвет var(--aoi-text) вместо приглушённого
-- HEAD: `99d0a13`
-- blob: `1148c7f90634cceaf63a2054e8f1cc5f5dfec58c`
-- Файл: `src/App.css` (sha256: 6db2a3f03cc89bb706eb8510e31ef85785b03abf1ee943458ae11e2b52509fa3 · sha256 до/после: 6db2a3f03cc8 / 6db2a3f03cc8)
-- Мутация: `.audit-empty {
-  color: var(--aoi-text-muted);` → `.audit-empty {
-  color: var(--aoi-text);`
-- Команда: `npm test -- --run tests/app_css811.test.ts`
-- Прогоны: baseline RUN-8809 (exit 0) · mutant RUN-8810 (exit 1) · restored RUN-8811 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 3 failed)**
+### MUT-011 — итог: 8.12 auditCli: ветка btw не отличается
+- HEAD: `10bc5ff`
+- blob: `a59274c6a9244b5eb9d57613112c9d0acdf12eee`
+- Файл: `src/analysis/auditCli.ts` (sha256: 5fe11d97c3be6ef6fc8d1a931b84ab2b4e272a5a16a5a50ebf13b6e31e0d3a6f · sha256 до/после: 5fe11d97c3be / 5fe11d97c3be)
+- Мутация: `sessionRules !== null && trajectoryType !== BTW_TRAJECTORY_TYPE` → `sessionRules !== null`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8911 (exit 0) · mutant RUN-8912 (exit 1) · restored RUN-8913 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
 
-### MUT-002 — App.css: .audit-empty выпал из общего правила (начат)
-### RUN-8812 — MUT-002 baseline
-- Время: 2026-11-26T06:13:27.555Z · длительность 2.4s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### MUT-012 — 8.12 auditCli: homeDir всегда null (начат)
+### RUN-8914 — MUT-012 baseline
+- Время: 2026-11-26T11:07:57.742Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8812.log` (sha256 49ce300f2a750d95)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8914.log` (sha256 c075b5c742df9820)
 
 ```text
  Test Files  1 passed (1)
-      Tests  3 passed (3)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 8ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
  Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:28
-   Duration  881ms (transform 52ms, setup 0ms, collect 52ms, tests 8ms, environment 0ms, prepare 211ms)
+      Tests  18 passed (18)
+   Start at  12:07:58
+   Duration  558ms (transform 195ms, setup 0ms, collect 260ms, tests 8ms, environment 0ms, prepare 106ms)
 ```
 
-### RUN-8813 — MUT-002 mutant
-- Время: 2026-11-26T06:13:30.079Z · длительность 2.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### RUN-8915 — MUT-012 mutant
+- Время: 2026-11-26T11:07:59.285Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8813.log` (sha256 8b613a386aa414c1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8915.log` (sha256 fb632c958a0b2064)
 
 ```text
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q1 summary «Без замечаний» и строка «Пусто» — приглушённым цветом (токен темы) 10ms
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q2 summary «Без замечаний» — указатель и отступ строки аудита 1ms
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q3 два правила подряд на верхнем уровне сразу после .audit-panel ul; других правил audit-quiet и audit-empty нет 1ms
-AssertionError: верх: .audit-quiet > summary, .audit-empty: expected [] to have a length of 1 but got +0
-AssertionError: верх: .audit-quiet > summary: expected [ { at: null, …(3) }, …(1) ] to have a length of 1 but got 2
-AssertionError: верх: .audit-quiet > summary, .audit-empty: expected [] to have a length of 1 but got +0
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S1 правила сессии из базы (не ветка btw): автоправила из injected, user_global — через homeDir; неподставленные 7ms
+AssertionError: expected [ 'f:/AI/Proj/GEMINI.md', …(1) ] to deeply equal [ 'f:/AI/Proj/GEMINI.md', …(1) ]
  Test Files  1 failed (1)
-      Tests  3 failed (3)
+      Tests  1 failed | 17 passed (18)
 --- tail ---
-     42|   return m[0];
-     43| };
- ❯ tests/app_css811.test.ts:55:12
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  tests/app_css811.test.ts > App.css 8.11 — «Без замечаний» и «Пусто» > Q3 два правила подряд на верхнем уровне сразу после .audit-panel ul; других правил audit-quiet и audit-empty нет
-AssertionError: верх: .audit-quiet > summary, .audit-empty: expected [] to have a length of 1 but got +0
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S9 процесс: evidence.mjs есть, config нет — правила null 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 applySessionInputs — входы проверки, как у aoi_audit > S1 правила сессии из базы (не ветка btw): автоправила из injected, user_global — через homeDir; неподставленные
+AssertionError: expected [ 'f:/AI/Proj/GEMINI.md', …(1) ] to deeply equal [ 'f:/AI/Proj/GEMINI.md', …(1) ]
 - Expected
 + Received
-- 1
-+ 0
- ❯ one tests/app_css811.test.ts:41:40
-     39| const one = (sel: string, at: string | null = null): R => {
-     40|   const m = rules.filter((r) => r.sel === sel && r.at === at);
-     41|   expect(m, `${at ?? 'верх'}: ${sel}`).toHaveLength(1);
-       |                                        ^
-     42|   return m[0];
-     43| };
- ❯ idx tests/app_css811.test.ts:44:78
- ❯ tests/app_css811.test.ts:63:36
- ❯ tests/app_css811.test.ts:63:9
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed (3)
-   Start at  07:13:31
-   Duration  671ms (transform 40ms, setup 0ms, collect 42ms, tests 13ms, environment 0ms, prepare 216ms)
-```
-
-### RUN-8814 — MUT-002 restored
-- Время: 2026-11-26T06:13:32.214Z · длительность 2.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8814.log` (sha256 00721022067cc71a)
-
-```text
- Test Files  1 passed (1)
-      Tests  3 passed (3)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 6ms
- Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:33
-   Duration  572ms (transform 36ms, setup 0ms, collect 40ms, tests 6ms, environment 0ms, prepare 155ms)
-```
-
-### MUT-002 — итог: App.css: .audit-empty выпал из общего правила
-- HEAD: `99d0a13`
-- blob: `1148c7f90634cceaf63a2054e8f1cc5f5dfec58c`
-- Файл: `src/App.css` (sha256: 6db2a3f03cc89bb706eb8510e31ef85785b03abf1ee943458ae11e2b52509fa3 · sha256 до/после: 6db2a3f03cc8 / 6db2a3f03cc8)
-- Мутация: `.audit-quiet > summary,
-.audit-empty {` → `.audit-quiet > summary {`
-- Команда: `npm test -- --run tests/app_css811.test.ts`
-- Прогоны: baseline RUN-8812 (exit 0) · mutant RUN-8813 (exit 1) · restored RUN-8814 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 3 failed)**
-
-### MUT-003 — App.css: cursor: default (начат)
-### RUN-8815 — MUT-003 baseline
-- Время: 2026-11-26T06:13:34.548Z · длительность 1.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8815.log` (sha256 c241e7e3e17bdf3a)
-
-```text
- Test Files  1 passed (1)
-      Tests  3 passed (3)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 5ms
- Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:35
-   Duration  464ms (transform 38ms, setup 0ms, collect 41ms, tests 5ms, environment 0ms, prepare 97ms)
-```
-
-### RUN-8816 — MUT-003 mutant
-- Время: 2026-11-26T06:13:36.350Z · длительность 1.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8816.log` (sha256 8d03aea0d3f6937a)
-
-```text
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q2 summary «Без замечаний» — указатель и отступ строки аудита 9ms
-AssertionError: expected [ [ 'cursor', 'default' ], …(1) ] to deeply equal [ [ 'cursor', 'pointer' ], …(1) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 2 passed (3)
---- tail ---
-- Expected
-+ Received
-@@ -1,9 +1,9 @@
   [
-    [
-      "cursor",
--     "pointer",
-+     "default",
-    ],
-    [
-      "padding",
-      "2px 4px",
-    ],
- ❯ tests/app_css811.test.ts:55:31
-     53| 
-     54|   it('Q2 summary «Без замечаний» — указатель и отступ строки аудита', …
-     55|     expect(one(NEW[1]).decls).toEqual([
-       |                               ^
-     56|       ['cursor', 'pointer'],
-     57|       ['padding', '2px 4px'],
+    "f:/AI/Proj/GEMINI.md",
+-   "C:\\Users\\Tester/.gemini/GEMINI.md",
++   "~/.gemini/GEMINI.md",
+  ]
+ ❯ src/analysis/projectRules812.test.ts:116:33
+    114|     const cfg = base();
+    115|     applySessionInputs(cfg, ROOT, { autoRules: true, process: false },…
+    116|     expect(cfg.autoLoadedRules).toEqual(['f:/AI/Proj/GEMINI.md', `${HO…
+       |                                 ^
+    117|     expect(cfg.notInjectedRules).toEqual({ excluded: ['x.md'], conditi…
+    118|   });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 2 passed (3)
-   Start at  07:13:37
-   Duration  521ms (transform 48ms, setup 0ms, collect 49ms, tests 14ms, environment 0ms, prepare 133ms)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:08:00
+   Duration  613ms (transform 227ms, setup 0ms, collect 291ms, tests 14ms, environment 0ms, prepare 115ms)
 ```
 
-### RUN-8817 — MUT-003 restored
-- Время: 2026-11-26T06:13:38.173Z · длительность 1.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### RUN-8916 — MUT-012 restored
+- Время: 2026-11-26T11:08:00.857Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8817.log` (sha256 fd899b2fc231d9ec)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8916.log` (sha256 be36f7ddd4f66b78)
 
 ```text
  Test Files  1 passed (1)
-      Tests  3 passed (3)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 5ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
  Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:39
-   Duration  470ms (transform 40ms, setup 0ms, collect 46ms, tests 5ms, environment 0ms, prepare 133ms)
+      Tests  18 passed (18)
+   Start at  12:08:01
+   Duration  535ms (transform 189ms, setup 0ms, collect 252ms, tests 7ms, environment 0ms, prepare 85ms)
 ```
 
-### MUT-003 — итог: App.css: cursor: default
-- HEAD: `99d0a13`
-- blob: `1148c7f90634cceaf63a2054e8f1cc5f5dfec58c`
-- Файл: `src/App.css` (sha256: 6db2a3f03cc89bb706eb8510e31ef85785b03abf1ee943458ae11e2b52509fa3 · sha256 до/после: 6db2a3f03cc8 / 6db2a3f03cc8)
-- Мутация: `.audit-quiet > summary {
-  cursor: pointer;` → `.audit-quiet > summary {
-  cursor: default;`
-- Команда: `npm test -- --run tests/app_css811.test.ts`
-- Прогоны: baseline RUN-8815 (exit 0) · mutant RUN-8816 (exit 1) · restored RUN-8817 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 3 failed)**
+### MUT-012 — итог: 8.12 auditCli: homeDir всегда null
+- HEAD: `10bc5ff`
+- blob: `a59274c6a9244b5eb9d57613112c9d0acdf12eee`
+- Файл: `src/analysis/auditCli.ts` (sha256: 5fe11d97c3be6ef6fc8d1a931b84ab2b4e272a5a16a5a50ebf13b6e31e0d3a6f · sha256 до/после: 5fe11d97c3be / 5fe11d97c3be)
+- Мутация: `ruleReader?.homeDir ?? null` → `null`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8914 (exit 0) · mutant RUN-8915 (exit 1) · restored RUN-8916 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
 
-### MUT-004 — App.css: нет отступа у summary (начат)
-### RUN-8818 — MUT-004 baseline
-- Время: 2026-11-26T06:13:40.127Z · длительность 1.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### MUT-013 — 8.12 auditCli: процесс без галочки (начат)
+### RUN-8917 — MUT-013 baseline
+- Время: 2026-11-26T11:08:02.521Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8818.log` (sha256 c4beb74927ce44e6)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8917.log` (sha256 f1dcdef50c63a8d4)
 
 ```text
  Test Files  1 passed (1)
-      Tests  3 passed (3)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 5ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
  Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:41
-   Duration  439ms (transform 32ms, setup 0ms, collect 38ms, tests 5ms, environment 0ms, prepare 99ms)
+      Tests  18 passed (18)
+   Start at  12:08:03
+   Duration  576ms (transform 191ms, setup 0ms, collect 257ms, tests 8ms, environment 0ms, prepare 101ms)
 ```
 
-### RUN-8819 — MUT-004 mutant
-- Время: 2026-11-26T06:13:41.879Z · длительность 1.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### RUN-8918 — MUT-013 mutant
+- Время: 2026-11-26T11:08:04.085Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8819.log` (sha256 102af5e38dfc4179)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8918.log` (sha256 9c2c86ef7671f416)
 
 ```text
-   × App.css 8.11 — «Без замечаний» и «Пусто» > Q2 summary «Без замечаний» — указатель и отступ строки аудита 8ms
-AssertionError: expected [ [ 'cursor', 'pointer' ] ] to deeply equal [ [ 'cursor', 'pointer' ], …(1) ]
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 5ms
+AssertionError: expected true to be undefined
  Test Files  1 failed (1)
-      Tests  1 failed | 2 passed (3)
+      Tests  1 failed | 17 passed (18)
 --- tail ---
-AssertionError: expected [ [ 'cursor', 'pointer' ] ] to deeply equal [ [ 'cursor', 'pointer' ], …(1) ]
-- Expected
-+ Received
-  [
-    [
-      "cursor",
-      "pointer",
-    ],
--   [
--     "padding",
--     "2px 4px",
--   ],
-  ]
- ❯ tests/app_css811.test.ts:55:31
-     53| 
-     54|   it('Q2 summary «Без замечаний» — указатель и отступ строки аудита', …
-     55|     expect(one(NEW[1]).decls).toEqual([
-       |                               ^
-     56|       ['cursor', 'pointer'],
-     57|       ['padding', '2px 4px'],
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S7 процесс: корень с косой в конце — те же пути 1ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config) 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S9 процесс: evidence.mjs есть, config нет — правила null 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 5ms
+     → expected true to be undefined
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается
+AssertionError: expected true to be undefined
+- Expected: 
+undefined
++ Received: 
+true
+ ❯ src/analysis/projectRules812.test.ts:189:34
+    187|     const cfg = base();
+    188|     applySessionInputs(cfg, ROOT, { autoRules: false, process: false }…
+    189|     expect(cfg.processAvailable).toBeUndefined();
+       |                                  ^
+    190|     expect(cfg.processRules).toBeUndefined();
+    191|   });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 2 passed (3)
-   Start at  07:13:42
-   Duration  507ms (transform 40ms, setup 0ms, collect 45ms, tests 13ms, environment 0ms, prepare 130ms)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:08:04
+   Duration  549ms (transform 192ms, setup 0ms, collect 255ms, tests 12ms, environment 0ms, prepare 85ms)
 ```
 
-### RUN-8820 — MUT-004 restored
-- Время: 2026-11-26T06:13:43.713Z · длительность 1.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css811.test.ts`
+### RUN-8919 — MUT-013 restored
+- Время: 2026-11-26T11:08:05.584Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8820.log` (sha256 d542b5b565fea038)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8919.log` (sha256 a02e91c024239c4e)
 
 ```text
  Test Files  1 passed (1)
-      Tests  3 passed (3)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css811.test.ts
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css811.test.ts (3 tests) 4ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
  Test Files  1 passed (1)
-      Tests  3 passed (3)
-   Start at  07:13:44
-   Duration  495ms (transform 37ms, setup 0ms, collect 38ms, tests 4ms, environment 0ms, prepare 167ms)
+      Tests  18 passed (18)
+   Start at  12:08:06
+   Duration  600ms (transform 192ms, setup 0ms, collect 257ms, tests 8ms, environment 0ms, prepare 111ms)
 ```
 
-### MUT-004 — итог: App.css: нет отступа у summary
-- HEAD: `99d0a13`
-- blob: `1148c7f90634cceaf63a2054e8f1cc5f5dfec58c`
-- Файл: `src/App.css` (sha256: 6db2a3f03cc89bb706eb8510e31ef85785b03abf1ee943458ae11e2b52509fa3 · sha256 до/после: 6db2a3f03cc8 / 6db2a3f03cc8)
-- Мутация: `.audit-quiet > summary {
-  cursor: pointer;
-  padding: 2px 4px;
-}` → `.audit-quiet > summary {
-  cursor: pointer;
-}`
-- Команда: `npm test -- --run tests/app_css811.test.ts`
-- Прогоны: baseline RUN-8818 (exit 0) · mutant RUN-8819 (exit 1) · restored RUN-8820 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 3 failed)**
+### MUT-013 — итог: 8.12 auditCli: процесс без галочки
+- HEAD: `10bc5ff`
+- blob: `a59274c6a9244b5eb9d57613112c9d0acdf12eee`
+- Файл: `src/analysis/auditCli.ts` (sha256: 5fe11d97c3be6ef6fc8d1a931b84ab2b4e272a5a16a5a50ebf13b6e31e0d3a6f · sha256 до/после: 5fe11d97c3be / 5fe11d97c3be)
+- Мутация: `if (options.process && ruleReader !== null)` → `if (ruleReader !== null)`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8917 (exit 0) · mutant RUN-8918 (exit 1) · restored RUN-8919 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
 
-### MUT-005 — AuditPanel: без сортировки разделов (начат)
-### RUN-8821 — MUT-005 baseline
-- Время: 2026-11-26T06:13:45.782Z · длительность 4.8s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### MUT-014 — 8.12 auditCli: доступность процесса всегда true (начат)
+### RUN-8920 — MUT-014 baseline
+- Время: 2026-11-26T11:08:07.301Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8821.log` (sha256 35f6cffd24ae32a5)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8920.log` (sha256 358974eae620f1ef)
 
 ```text
  Test Files  1 passed (1)
-      Tests  20 passed (20)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1411ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
  Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:13:46
-   Duration  3.42s (transform 307ms, setup 0ms, collect 591ms, tests 1.41s, environment 951ms, prepare 121ms)
+      Tests  18 passed (18)
+   Start at  12:08:08
+   Duration  559ms (transform 194ms, setup 0ms, collect 260ms, tests 8ms, environment 0ms, prepare 81ms)
 ```
 
-### RUN-8822 — MUT-005 mutant
-- Время: 2026-11-26T06:13:50.642Z · длительность 4.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### RUN-8921 — MUT-014 mutant
+- Время: 2026-11-26T11:08:08.843Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8822.log` (sha256 868dc74b6cb54a1d)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8921.log` (sha256 fa8a5b6b4c3c374a)
 
 ```text
-   × «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет 206ms
-   × «Аудит» 8.11 — порядок разделов > O2 builder 75424907: «Процесс» с ошибкой выше «Сверки» с предупреждениями; сведения в прежнем порядке 78ms
-   × «Аудит» 8.11 — порядок разделов > O4 невыполненное обязательное действие (ошибка) поднимает раздел в группу ошибок на его прежнее место 70ms
-   × «Аудит» 8.11 — порядок разделов > O5 раздел-проверка без ошибок и предупреждений — после предупреждений, но до сведений 48ms
-   × «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок 86ms
-AssertionError: expected [ 'Нарушения (2)', …(7) ] to deeply equal [ 'Сверка с отчётом агента (6)', …(7) ]
-AssertionError: expected [ Array(8) ] to deeply equal [ …(8) ]
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(4) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(4) ]
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(6) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(6) ]
-AssertionError: expected 'Обязательные действия (1)' to be 'Проблемы выполнения (11)' // Object.is equality
- Test Files  1 failed (1)
-      Tests  5 failed | 15 passed (20)
---- tail ---
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:125:24
-    123|     mount(REAL);
-    124|     type(reqBox(), FOUND);
-    125|     expect(headings()).toEqual([
-       |                        ^
-    126|       'Сверка с отчётом агента (5)',
-    127|       'Проблемы выполнения (11)',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок
-AssertionError: expected 'Обязательные действия (1)' to be 'Проблемы выполнения (11)' // Object.is equality
-Expected: "Проблемы выполнения (11)"
-Received: "Обязательные действия (1)"
- ❯ src/components/audit/AuditPanel811.test.tsx:141:27
-    139|     expect(headings()[1]).toBe('Обязательные действия (1)');
-    140|     type(reqBox(), FOUND);
-    141|     expect(headings()[1]).toBe('Проблемы выполнения (11)');
-       |                           ^
-    142|     expect(headings()[3]).toBe('Обязательные действия (1)');
-    143|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 15 passed (20)
-   Start at  07:13:51
-   Duration  3.49s (transform 313ms, setup 0ms, collect 613ms, tests 1.50s, environment 913ms, prepare 124ms)
-```
-
-### RUN-8823 — MUT-005 restored
-- Время: 2026-11-26T06:13:55.444Z · длительность 4.8s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8823.log` (sha256 c1bc5a40376c5ddf)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1476ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:13:56
-   Duration  3.63s (transform 313ms, setup 0ms, collect 591ms, tests 1.48s, environment 1.08s, prepare 162ms)
-```
-
-### MUT-005 — итог: AuditPanel: без сортировки разделов
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `.sort((a, b) => sectionRank(a) - sectionRank(b));` → `.sort(() => 0);`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8821 (exit 0) · mutant RUN-8822 (exit 1) · restored RUN-8823 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 20 failed)**
-
-### MUT-006 — AuditPanel: сортировка наоборот (начат)
-### RUN-8824 — MUT-006 baseline
-- Время: 2026-11-26T06:14:00.565Z · длительность 5.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8824.log` (sha256 f3e8755735198496)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1678ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:01
-   Duration  3.76s (transform 328ms, setup 0ms, collect 616ms, tests 1.68s, environment 931ms, prepare 151ms)
-```
-
-### RUN-8825 — MUT-006 mutant
-- Время: 2026-11-26T06:14:05.694Z · длительность 4.2s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8825.log` (sha256 31146f492b780901)
-
-```text
-   × «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет 173ms
-   × «Аудит» 8.11 — порядок разделов > O2 builder 75424907: «Процесс» с ошибкой выше «Сверки» с предупреждениями; сведения в прежнем порядке 60ms
-   × «Аудит» 8.11 — порядок разделов > O3 сведения не поднимаются: у «Команд» и «Прогонов тестов» 75424907 есть строки-ошибки, а они после всех проверок 58ms
-   × «Аудит» 8.11 — порядок разделов > O4 невыполненное обязательное действие (ошибка) поднимает раздел в группу ошибок на его прежнее место 55ms
-   × «Аудит» 8.11 — порядок разделов > O5 раздел-проверка без ошибок и предупреждений — после предупреждений, но до сведений 36ms
-   × «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок 33ms
-AssertionError: expected [ 'Файлы: прочитано (10)', …(7) ] to deeply equal [ 'Сверка с отчётом агента (6)', …(7) ]
-AssertionError: expected [ 'Файлы: прочитано (21)', …(7) ] to deeply equal [ …(8) ]
-AssertionError: expected 2 to be greater than 6
-AssertionError: expected [ 'Файлы: прочитано (2)', …(4) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(4) ]
-AssertionError: expected [ 'Файлы: прочитано (2)', …(6) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(6) ]
-AssertionError: expected 'Файлы: записано (2)' to be 'Обязательные действия (1)' // Object.is equality
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
---- tail ---
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:125:24
-    123|     mount(REAL);
-    124|     type(reqBox(), FOUND);
-    125|     expect(headings()).toEqual([
-       |                        ^
-    126|       'Сверка с отчётом агента (5)',
-    127|       'Проблемы выполнения (11)',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок
-AssertionError: expected 'Файлы: записано (2)' to be 'Обязательные действия (1)' // Object.is equality
-Expected: "Обязательные действия (1)"
-Received: "Файлы: записано (2)"
- ❯ src/components/audit/AuditPanel811.test.tsx:139:27
-    137|     mount(REAL);
-    138|     type(reqBox(), MISSING);
-    139|     expect(headings()[1]).toBe('Обязательные действия (1)');
-       |                           ^
-    140|     type(reqBox(), FOUND);
-    141|     expect(headings()[1]).toBe('Проблемы выполнения (11)');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
-   Start at  07:14:06
-   Duration  2.82s (transform 241ms, setup 0ms, collect 469ms, tests 1.11s, environment 817ms, prepare 136ms)
-```
-
-### RUN-8826 — MUT-006 restored
-- Время: 2026-11-26T06:14:09.976Z · длительность 4.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8826.log` (sha256 84d20fecfe6f7e1e)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1330ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:10
-   Duration  3.05s (transform 253ms, setup 0ms, collect 464ms, tests 1.33s, environment 849ms, prepare 145ms)
-```
-
-### MUT-006 — итог: AuditPanel: сортировка наоборот
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `sectionRank(a) - sectionRank(b)` → `sectionRank(b) - sectionRank(a)`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8824 (exit 0) · mutant RUN-8825 (exit 1) · restored RUN-8826 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 20 failed)**
-
-### MUT-007 — AuditPanel: сведения на месте 0 (начат)
-### RUN-8827 — MUT-007 baseline
-- Время: 2026-11-26T06:14:14.329Z · длительность 5.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8827.log` (sha256 a60b0c25ae6cb53b)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 2101ms
-   ✓ «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет  337ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:15
-   Duration  4.52s (transform 382ms, setup 0ms, collect 783ms, tests 2.10s, environment 1.14s, prepare 134ms)
-```
-
-### RUN-8828 — MUT-007 mutant
-- Время: 2026-11-26T06:14:20.151Z · длительность 5.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8828.log` (sha256 dbd77ed188926882)
-
-```text
-   × «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет 219ms
-   × «Аудит» 8.11 — порядок разделов > O2 builder 75424907: «Процесс» с ошибкой выше «Сверки» с предупреждениями; сведения в прежнем порядке 84ms
-   × «Аудит» 8.11 — порядок разделов > O3 сведения не поднимаются: у «Команд» и «Прогонов тестов» 75424907 есть строки-ошибки, а они после всех проверок 82ms
-   × «Аудит» 8.11 — порядок разделов > O4 невыполненное обязательное действие (ошибка) поднимает раздел в группу ошибок на его прежнее место 72ms
-   × «Аудит» 8.11 — порядок разделов > O5 раздел-проверка без ошибок и предупреждений — после предупреждений, но до сведений 67ms
-   × «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок 78ms
-AssertionError: expected [ 'Сверка с отчётом агента (6)', …(7) ] to deeply equal [ 'Сверка с отчётом агента (6)', …(7) ]
-AssertionError: expected [ …(8) ] to deeply equal [ …(8) ]
-AssertionError: expected 3 to be greater than 7
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(4) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(4) ]
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(6) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(6) ]
-AssertionError: expected 'Файлы: записано (2)' to be 'Обязательные действия (1)' // Object.is equality
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
---- tail ---
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:125:24
-    123|     mount(REAL);
-    124|     type(reqBox(), FOUND);
-    125|     expect(headings()).toEqual([
-       |                        ^
-    126|       'Сверка с отчётом агента (5)',
-    127|       'Проблемы выполнения (11)',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок
-AssertionError: expected 'Файлы: записано (2)' to be 'Обязательные действия (1)' // Object.is equality
-Expected: "Обязательные действия (1)"
-Received: "Файлы: записано (2)"
- ❯ src/components/audit/AuditPanel811.test.tsx:142:27
-    140|     type(reqBox(), FOUND);
-    141|     expect(headings()[1]).toBe('Проблемы выполнения (11)');
-    142|     expect(headings()[3]).toBe('Обязательные действия (1)');
-       |                           ^
-    143|   });
-    144| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
-   Start at  07:14:21
-   Duration  4.13s (transform 329ms, setup 0ms, collect 667ms, tests 1.75s, environment 1.17s, prepare 135ms)
-```
-
-### RUN-8829 — MUT-007 restored
-- Время: 2026-11-26T06:14:26.009Z · длительность 5.6s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8829.log` (sha256 1617012eff9f6425)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1851ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:27
-   Duration  4.25s (transform 339ms, setup 0ms, collect 653ms, tests 1.85s, environment 1.02s, prepare 224ms)
-```
-
-### MUT-007 — итог: AuditPanel: сведения на месте 0
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `if (sec.kind === 'facts') {
-    return 3;
-  }` → `if (sec.kind === 'facts') {
-    return 0;
-  }`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8827 (exit 0) · mutant RUN-8828 (exit 1) · restored RUN-8829 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 20 failed)**
-
-### MUT-008 — AuditPanel: ошибка на месте предупреждения (начат)
-### RUN-8830 — MUT-008 baseline
-- Время: 2026-11-26T06:14:31.931Z · длительность 5.2s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8830.log` (sha256 b7fb4474345cc514)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1464ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:33
-   Duration  3.83s (transform 373ms, setup 0ms, collect 660ms, tests 1.46s, environment 1.23s, prepare 156ms)
-```
-
-### RUN-8831 — MUT-008 mutant
-- Время: 2026-11-26T06:14:37.240Z · длительность 5.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8831.log` (sha256 1de29203cac71fba)
-
-```text
-   × «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет 207ms
-   × «Аудит» 8.11 — порядок разделов > O2 builder 75424907: «Процесс» с ошибкой выше «Сверки» с предупреждениями; сведения в прежнем порядке 78ms
-   × «Аудит» 8.11 — порядок разделов > O4 невыполненное обязательное действие (ошибка) поднимает раздел в группу ошибок на его прежнее место 61ms
-   × «Аудит» 8.11 — порядок разделов > O5 раздел-проверка без ошибок и предупреждений — после предупреждений, но до сведений 47ms
-   × «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок 70ms
-AssertionError: expected [ 'Нарушения (2)', …(7) ] to deeply equal [ 'Сверка с отчётом агента (6)', …(7) ]
-AssertionError: expected [ Array(8) ] to deeply equal [ …(8) ]
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(4) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(4) ]
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(6) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(6) ]
-AssertionError: expected 'Процесс (1 из 1 не выполнено)' to be 'Проблемы выполнения (11)' // Object.is equality
- Test Files  1 failed (1)
-      Tests  5 failed | 15 passed (20)
---- tail ---
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:125:24
-    123|     mount(REAL);
-    124|     type(reqBox(), FOUND);
-    125|     expect(headings()).toEqual([
-       |                        ^
-    126|       'Сверка с отчётом агента (5)',
-    127|       'Проблемы выполнения (11)',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок
-AssertionError: expected 'Процесс (1 из 1 не выполнено)' to be 'Проблемы выполнения (11)' // Object.is equality
-Expected: "Проблемы выполнения (11)"
-Received: "Процесс (1 из 1 не выполнено)"
- ❯ src/components/audit/AuditPanel811.test.tsx:141:27
-    139|     expect(headings()[1]).toBe('Обязательные действия (1)');
-    140|     type(reqBox(), FOUND);
-    141|     expect(headings()[1]).toBe('Проблемы выполнения (11)');
-       |                           ^
-    142|     expect(headings()[3]).toBe('Обязательные действия (1)');
-    143|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
- Test Files  1 failed (1)
-      Tests  5 failed | 15 passed (20)
-   Start at  07:14:38
-   Duration  3.74s (transform 302ms, setup 0ms, collect 580ms, tests 1.60s, environment 1.02s, prepare 147ms)
-```
-
-### RUN-8832 — MUT-008 restored
-- Время: 2026-11-26T06:14:42.350Z · длительность 4.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8832.log` (sha256 cc8c2d4404424dd3)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1416ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:43
-   Duration  3.43s (transform 275ms, setup 0ms, collect 532ms, tests 1.42s, environment 1.00s, prepare 107ms)
-```
-
-### MUT-008 — итог: AuditPanel: ошибка на месте предупреждения
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `if (sec.items.some((item) => item.tone === 'error')) {
-    return 0;
-  }` → `if (sec.items.some((item) => item.tone === 'error')) {
-    return 1;
-  }`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8830 (exit 0) · mutant RUN-8831 (exit 1) · restored RUN-8832 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 5 из 20 failed)**
-
-### MUT-009 — AuditPanel: Команды — проверка (начат)
-### RUN-8833 — MUT-009 baseline
-- Время: 2026-11-26T06:14:47.534Z · длительность 4.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8833.log` (sha256 99d5b2d697a540fb)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1360ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:48
-   Duration  3.40s (transform 311ms, setup 0ms, collect 605ms, tests 1.36s, environment 940ms, prepare 118ms)
-```
-
-### RUN-8834 — MUT-009 mutant
-- Время: 2026-11-26T06:14:52.377Z · длительность 4.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8834.log` (sha256 d6407447e647a06d)
-
-```text
-   × «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет 220ms
-   × «Аудит» 8.11 — порядок разделов > O2 builder 75424907: «Процесс» с ошибкой выше «Сверки» с предупреждениями; сведения в прежнем порядке 73ms
-   × «Аудит» 8.11 — порядок разделов > O3 сведения не поднимаются: у «Команд» и «Прогонов тестов» 75424907 есть строки-ошибки, а они после всех проверок 76ms
-   × «Аудит» 8.11 — порядок разделов > O4 невыполненное обязательное действие (ошибка) поднимает раздел в группу ошибок на его прежнее место 62ms
-   × «Аудит» 8.11 — порядок разделов > O5 раздел-проверка без ошибок и предупреждений — после предупреждений, но до сведений 46ms
-   × «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок 112ms
-AssertionError: expected [ 'Сверка с отчётом агента (6)', …(7) ] to deeply equal [ 'Сверка с отчётом агента (6)', …(7) ]
-AssertionError: expected [ …(8) ] to deeply equal [ …(8) ]
-AssertionError: expected 1 to be greater than 3
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(4) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(4) ]
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(6) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(6) ]
-AssertionError: expected 'Процесс (1 из 1 не выполнено)' to be 'Обязательные действия (1)' // Object.is equality
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
---- tail ---
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:125:24
-    123|     mount(REAL);
-    124|     type(reqBox(), FOUND);
-    125|     expect(headings()).toEqual([
-       |                        ^
-    126|       'Сверка с отчётом агента (5)',
-    127|       'Проблемы выполнения (11)',
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок
-AssertionError: expected 'Процесс (1 из 1 не выполнено)' to be 'Обязательные действия (1)' // Object.is equality
-Expected: "Обязательные действия (1)"
-Received: "Процесс (1 из 1 не выполнено)"
- ❯ src/components/audit/AuditPanel811.test.tsx:142:27
-    140|     type(reqBox(), FOUND);
-    141|     expect(headings()[1]).toBe('Проблемы выполнения (11)');
-    142|     expect(headings()[3]).toBe('Обязательные действия (1)');
-       |                           ^
-    143|   });
-    144| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
-   Start at  07:14:53
-   Duration  3.72s (transform 313ms, setup 0ms, collect 684ms, tests 1.50s, environment 1.01s, prepare 139ms)
-```
-
-### RUN-8835 — MUT-009 restored
-- Время: 2026-11-26T06:14:57.393Z · длительность 4.6s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8835.log` (sha256 3305ba7cfc931cdc)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1419ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:14:58
-   Duration  3.42s (transform 305ms, setup 0ms, collect 579ms, tests 1.42s, environment 1.02s, prepare 156ms)
-```
-
-### MUT-009 — итог: AuditPanel: Команды — проверка
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `id: 'audit-sec-commands',
-      title: 'Команды',
-      kind: 'facts',` → `id: 'audit-sec-commands',
-      title: 'Команды',
-      kind: 'check',`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8833 (exit 0) · mutant RUN-8834 (exit 1) · restored RUN-8835 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 20 failed)**
-
-### MUT-010 — AuditPanel: Процесс — сведения (начат)
-### RUN-8836 — MUT-010 baseline
-- Время: 2026-11-26T06:15:02.289Z · длительность 5.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8836.log` (sha256 f3a4ccb03ccc5dea)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1502ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:03
-   Duration  3.75s (transform 307ms, setup 0ms, collect 577ms, tests 1.50s, environment 1.11s, prepare 188ms)
-```
-
-### RUN-8837 — MUT-010 mutant
-- Время: 2026-11-26T06:15:07.475Z · длительность 4.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8837.log` (sha256 8cfa4bbc9c74d045)
-
-```text
-   × «Аудит» 8.11 — порядок разделов > O2 builder 75424907: «Процесс» с ошибкой выше «Сверки» с предупреждениями; сведения в прежнем порядке 83ms
-   × «Аудит» 8.11 — порядок разделов > O5 раздел-проверка без ошибок и предупреждений — после предупреждений, но до сведений 49ms
-   × «Аудит» 8.11 — порядок разделов > O6 при пересчёте порядок меняется: действие стало найденным — раздел уходит из группы ошибок 63ms
-   × «Аудит» 8.11 — «Без замечаний» > Q2 «Процесс» 7363ff4a: предупреждение видно, 11 «не применимо» свёрнуты; раздел — заголовок, список, блок 36ms
-   × «Аудит» 8.11 — «Без замечаний» > Q3 «Процесс» 75424907: ok и na вместе в одном блоке «Без замечаний (11)»; строки с шагом в блоке — кнопки, щелчок выбирает шаг 53ms
-   × «Аудит» 8.11 — строка «Пусто» > E4 пустая сессия с корнем: все разделы, кроме «Процесса», в строке «Пусто»; «Процесс» — заголовок и свёрнутый блок 21ms
-AssertionError: expected [ Array(8) ] to deeply equal [ …(8) ]
-AssertionError: expected [ 'Сверка с отчётом агента (5)', …(6) ] to deeply equal [ 'Сверка с отчётом агента (5)', …(6) ]
-AssertionError: expected 'Процесс (1 из 1 не выполнено)' to be 'Обязательные действия (1)' // Object.is equality
-AssertionError: expected [ 'na', 'na', 'na', 'na', 'na', …(7) ] to deeply equal [ 'warning' ]
-AssertionError: expected [ 'ok', 'ok', 'ok', 'error', …(8) ] to deeply equal [ 'error' ]
-AssertionError: expected [ 'H3', 'UL' ] to deeply equal [ 'H3', 'DETAILS' ]
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
---- tail ---
-       |                             ^
-    171|     expect(quiet(s)!.querySelector(':scope > summary')!.textContent).t…
-    172|     const q = quietRows(s);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — строка «Пусто» > E4 пустая сессия с корнем: все разделы, кроме «Процесса», в строке «Пусто»; «Процесс» — заголовок и свёрнутый блок
-AssertionError: expected [ 'H3', 'UL' ] to deeply equal [ 'H3', 'DETAILS' ]
-- Expected
-+ Received
-  [
-    "H3",
--   "DETAILS",
-+   "UL",
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:284:71
-    282|     expect(headings()).toHaveLength(1);
-    283|     expect(headings()[0]).toMatch(/^Процесс \(/);
-    284|     expect(Array.from(sec('Процесс').children).map((c) => c.tagName)).…
-       |                                                                       ^
-    285|   });
-    286| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
- Test Files  1 failed (1)
-      Tests  6 failed | 14 passed (20)
-   Start at  07:15:08
-   Duration  3.48s (transform 330ms, setup 0ms, collect 610ms, tests 1.43s, environment 956ms, prepare 139ms)
-```
-
-### RUN-8838 — MUT-010 restored
-- Время: 2026-11-26T06:15:12.222Z · длительность 4.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8838.log` (sha256 793002635a84dc22)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1455ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:13
-   Duration  3.41s (transform 307ms, setup 0ms, collect 585ms, tests 1.46s, environment 911ms, prepare 124ms)
-```
-
-### MUT-010 — итог: AuditPanel: Процесс — сведения
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `id: 'audit-sec-process',
-      title: 'Процесс',
-      kind: 'check',` → `id: 'audit-sec-process',
-      title: 'Процесс',
-      kind: 'facts',`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8836 (exit 0) · mutant RUN-8837 (exit 1) · restored RUN-8838 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 6 из 20 failed)**
-
-### MUT-011 — AuditPanel: сворачиваются только na (начат)
-### RUN-8839 — MUT-011 baseline
-- Время: 2026-11-26T06:15:17.230Z · длительность 4.7s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8839.log` (sha256 d8395f42fc6a5dd0)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1521ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:18
-   Duration  3.51s (transform 293ms, setup 0ms, collect 569ms, tests 1.52s, environment 995ms, prepare 108ms)
-```
-
-### RUN-8840 — MUT-011 mutant
-- Время: 2026-11-26T06:15:22.069Z · длительность 5.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8840.log` (sha256 cb0f960236a50c6f)
-
-```text
-   × «Аудит» 8.11 — «Без замечаний» > Q1 «Сверка» 7363ff4a: ошибка видна сразу, 5 подтверждённых — в свёрнутом блоке «Без замечаний (5)» 58ms
-   × «Аудит» 8.11 — «Без замечаний» > Q3 «Процесс» 75424907: ok и na вместе в одном блоке «Без замечаний (11)»; строки с шагом в блоке — кнопки, щелчок выбирает шаг 63ms
-   × «Аудит» 8.11 — «Без замечаний» > Q7 раздел только из строк без замечаний: заголовок и свёрнутый блок, прямого списка нет; строка — кнопка шага 18 42ms
-AssertionError: expected [ 'ok', 'ok', 'ok', 'ok', 'ok', …(1) ] to deeply equal [ 'error' ]
-AssertionError: expected [ 'ok', 'ok', 'ok', 'error', …(4) ] to deeply equal [ 'error' ]
-AssertionError: expected [ 'H3', 'UL' ] to deeply equal [ 'H3', 'DETAILS' ]
- Test Files  1 failed (1)
-      Tests  3 failed | 17 passed (20)
---- tail ---
-       |                             ^
-    171|     expect(quiet(s)!.querySelector(':scope > summary')!.textContent).t…
-    172|     const q = quietRows(s);
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — «Без замечаний» > Q7 раздел только из строк без замечаний: заголовок и свёрнутый блок, прямого списка нет; строка — кнопка шага 18
-AssertionError: expected [ 'H3', 'UL' ] to deeply equal [ 'H3', 'DETAILS' ]
-- Expected
-+ Received
-  [
-    "H3",
--   "DETAILS",
-+   "UL",
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:223:58
-    221|     type(reqBox(), FOUND);
-    222|     const s = sec('Обязательные действия');
-    223|     expect(Array.from(s.children).map((c) => c.tagName)).toEqual(['H3'…
-       |                                                          ^
-    224|     const rows = quietRows(s);
-    225|     expect(rows.map((r) => [r.tagName, r.getAttribute('data-tone'), r.…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 17 passed (20)
-   Start at  07:15:23
-   Duration  3.70s (transform 332ms, setup 0ms, collect 659ms, tests 1.52s, environment 1.08s, prepare 143ms)
-```
-
-### RUN-8841 — MUT-011 restored
-- Время: 2026-11-26T06:15:27.125Z · длительность 4.3s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8841.log` (sha256 125eebe5da48f55f)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1199ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:28
-   Duration  3.17s (transform 267ms, setup 0ms, collect 502ms, tests 1.20s, environment 886ms, prepare 151ms)
-```
-
-### MUT-011 — итог: AuditPanel: сворачиваются только na
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `const QUIET_TONES: readonly (AuditTone | null)[] = ['ok', 'na'];` → `const QUIET_TONES: readonly (AuditTone | null)[] = ['na'];`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8839 (exit 0) · mutant RUN-8840 (exit 1) · restored RUN-8841 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 20 failed)**
-
-### MUT-012 — AuditPanel: сворачиваются и разделы сведений (начат)
-### RUN-8842 — MUT-012 baseline
-- Время: 2026-11-26T06:15:31.636Z · длительность 4.5s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8842.log` (sha256 410be117c327ecb9)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1286ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:32
-   Duration  3.47s (transform 341ms, setup 0ms, collect 697ms, tests 1.29s, environment 983ms, prepare 159ms)
-```
-
-### RUN-8843 — MUT-012 mutant
-- Время: 2026-11-26T06:15:36.265Z · длительность 4.3s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8843.log` (sha256 68a3d1bf592d3290)
-
-```text
-   × «Аудит» 8.11 — «Без замечаний» > Q6 сведения не сворачиваются: у «Прогонов тестов» 75424907 строки ok видны сразу; у сведений блока нет 51ms
-AssertionError: expected [ 'error', 'error', 'error', 'error' ] to deeply equal [ 'error', 'error', 'ok', …(5) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 19 passed (20)
---- tail ---
-AssertionError: expected [ 'error', 'error', 'error', 'error' ] to deeply equal [ 'error', 'error', 'ok', …(5) ]
-- Expected
-+ Received
-  [
-    "error",
-    "error",
--   "ok",
-    "error",
--   "ok",
--   "ok",
--   "ok",
-    "error",
-  ]
- ❯ src/components/audit/AuditPanel811.test.tsx:212:49
-    210|   it('Q6 сведения не сворачиваются: у «Прогонов тестов» 75424907 строк…
-    211|     mount(D75);
-    212|     expect(tones(shown(sec('Прогоны тестов')))).toEqual(['error', 'err…
-       |                                                 ^
-    213|     for (const t of ['Прогоны тестов', 'Файлы: прочитано', 'Файлы: зап…
-    214|       expect(quiet(sec(t)), t).toBeNull();
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 19 passed (20)
-   Start at  07:15:37
-   Duration  3.06s (transform 345ms, setup 0ms, collect 598ms, tests 1.17s, environment 842ms, prepare 124ms)
-```
-
-### RUN-8844 — MUT-012 restored
-- Время: 2026-11-26T06:15:40.726Z · длительность 4.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8844.log` (sha256 21c3c5aadfa56c25)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1202ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:41
-   Duration  2.90s (transform 251ms, setup 0ms, collect 478ms, tests 1.20s, environment 824ms, prepare 137ms)
-```
-
-### MUT-012 — итог: AuditPanel: сворачиваются и разделы сведений
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `sec.kind === 'check' ? sec.items.filter((item) => QUIET_TONES.includes(item.tone)) : [];` → `sec.items.filter((item) => QUIET_TONES.includes(item.tone));`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8842 (exit 0) · mutant RUN-8843 (exit 1) · restored RUN-8844 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 20 failed)**
-
-### MUT-013 — AuditPanel: блок открыт (начат)
-### RUN-8845 — MUT-013 baseline
-- Время: 2026-11-26T06:15:44.977Z · длительность 3.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8845.log` (sha256 772a23fdfbeeab83)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1199ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:45
-   Duration  2.86s (transform 250ms, setup 0ms, collect 477ms, tests 1.20s, environment 828ms, prepare 103ms)
-```
-
-### RUN-8846 — MUT-013 mutant
-- Время: 2026-11-26T06:15:48.956Z · длительность 3.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8846.log` (sha256 85cb15b40d20bec4)
-
-```text
-   × «Аудит» 8.11 — «Без замечаний» > Q1 «Сверка» 7363ff4a: ошибка видна сразу, 5 подтверждённых — в свёрнутом блоке «Без замечаний (5)» 43ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config) 6ms
 AssertionError: expected true to be false // Object.is equality
  Test Files  1 failed (1)
-      Tests  1 failed | 19 passed (20)
+      Tests  1 failed | 17 passed (18)
 --- tail ---
-   ✓ «Аудит» 8.11 — строка «Пусто» > E1 пустые разделы — одной строкой по прежнему порядку; заголовков, «— нет —» и «— не заданы —» у них нет 81ms
-   ✓ «Аудит» 8.11 — строка «Пусто» > E2 место строки «Пусто»: после последнего раздела, перед «Финальным ответом агента» 36ms
-   ✓ «Аудит» 8.11 — строка «Пусто» > E3 включённые проверки кода, поведения и целостности: пустые — в «Пусто» на своих местах 65ms
-   ✓ «Аудит» 8.11 — строка «Пусто» > E4 пустая сессия с корнем: все разделы, кроме «Процесса», в строке «Пусто»; «Процесс» — заголовок и свёрнутый блок 14ms
-   ✓ «Аудит» 8.11 — строка «Пусто» > E6 пустых разделов нет — строки «Пусто» нет: 75424907 с чужим корнем (всё вне проекта) и обязательным действием 125ms
-   ✓ «Аудит» 8.11 — строка «Пусто» > E5 без корня проекта строки «Пусто» нет (как и разделов) 4ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S7 процесс: корень с косой в конце — те же пути 1ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config) 6ms
+     → expected true to be false // Object.is equality
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S9 процесс: evidence.mjs есть, config нет — правила null 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 0ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — «Без замечаний» > Q1 «Сверка» 7363ff4a: ошибка видна сразу, 5 подтверждённых — в свёрнутом блоке «Без замечаний (5)»
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config)
 AssertionError: expected true to be false // Object.is equality
 - Expected
 + Received
 - false
 + true
- ❯ src/components/audit/AuditPanel811.test.tsx:153:20
-    151|     const d = quiet(s)!;
-    152|     expect(d).not.toBeNull();
-    153|     expect(d.open).toBe(false);
-       |                    ^
-    154|     expect(d.querySelector(':scope > summary')!.textContent).toBe('Без…
-    155|     expect(tones(quietRows(s))).toEqual(['ok', 'ok', 'ok', 'ok', 'ok']…
+ ❯ src/analysis/projectRules812.test.ts:174:34
+    172|     const cfg = base();
+    173|     applySessionInputs(cfg, ROOT, { autoRules: false, process: true },…
+    174|     expect(cfg.processAvailable).toBe(false);
+       |                                  ^
+    175|     expect(cfg.processRules).toBeUndefined();
+    176|   });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 19 passed (20)
-   Start at  07:15:49
-   Duration  2.90s (transform 251ms, setup 0ms, collect 478ms, tests 1.19s, environment 858ms, prepare 108ms)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:08:09
+   Duration  554ms (transform 193ms, setup 0ms, collect 258ms, tests 13ms, environment 0ms, prepare 94ms)
 ```
 
-### RUN-8847 — MUT-013 restored
-- Время: 2026-11-26T06:15:52.962Z · длительность 3.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### RUN-8922 — MUT-014 restored
+- Время: 2026-11-26T11:08:10.353Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8847.log` (sha256 3c0ad0b56c827a11)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8922.log` (sha256 f442a6c13efd033d)
 
 ```text
  Test Files  1 passed (1)
-      Tests  20 passed (20)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1173ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
  Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:53
-   Duration  2.83s (transform 261ms, setup 0ms, collect 490ms, tests 1.17s, environment 811ms, prepare 108ms)
+      Tests  18 passed (18)
+   Start at  12:08:11
+   Duration  539ms (transform 193ms, setup 0ms, collect 260ms, tests 8ms, environment 0ms, prepare 89ms)
 ```
 
-### MUT-013 — итог: AuditPanel: блок открыт
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `<details className="audit-quiet">` → `<details className="audit-quiet" open>`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8845 (exit 0) · mutant RUN-8846 (exit 1) · restored RUN-8847 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 20 failed)**
+### MUT-014 — итог: 8.12 auditCli: доступность процесса всегда true
+- HEAD: `10bc5ff`
+- blob: `a59274c6a9244b5eb9d57613112c9d0acdf12eee`
+- Файл: `src/analysis/auditCli.ts` (sha256: 5fe11d97c3be6ef6fc8d1a931b84ab2b4e272a5a16a5a50ebf13b6e31e0d3a6f · sha256 до/после: 5fe11d97c3be / 5fe11d97c3be)
+- Мутация: `const processAvailable = ruleReader.readText(evidencePath) !== null;` → `const processAvailable = true;`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8920 (exit 0) · mutant RUN-8921 (exit 1) · restored RUN-8922 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
 
-### MUT-014 — AuditPanel: в подписи всё число строк раздела (начат)
-### RUN-8848 — MUT-014 baseline
-- Время: 2026-11-26T06:15:57.096Z · длительность 3.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### MUT-015 — 8.12 auditCli: родитель не переносится (начат)
+### RUN-8923 — MUT-015 baseline
+- Время: 2026-11-26T11:08:12.008Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8848.log` (sha256 5939dd76be82161f)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8923.log` (sha256 40610f1fd85242fb)
 
 ```text
  Test Files  1 passed (1)
-      Tests  20 passed (20)
+      Tests  18 passed (18)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1228ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
  Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:15:57
-   Duration  2.91s (transform 259ms, setup 0ms, collect 486ms, tests 1.23s, environment 824ms, prepare 100ms)
+      Tests  18 passed (18)
+   Start at  12:08:12
+   Duration  544ms (transform 201ms, setup 0ms, collect 265ms, tests 8ms, environment 0ms, prepare 89ms)
 ```
 
-### RUN-8849 — MUT-014 mutant
-- Время: 2026-11-26T06:16:01.124Z · длительность 3.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### RUN-8924 — MUT-015 mutant
+- Время: 2026-11-26T11:08:13.557Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8849.log` (sha256 3ac8b542e5bfc738)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8924.log` (sha256 c85ddc66eac798eb)
 
 ```text
-   × «Аудит» 8.11 — «Без замечаний» > Q1 «Сверка» 7363ff4a: ошибка видна сразу, 5 подтверждённых — в свёрнутом блоке «Без замечаний (5)» 38ms
-   × «Аудит» 8.11 — «Без замечаний» > Q2 «Процесс» 7363ff4a: предупреждение видно, 11 «не применимо» свёрнуты; раздел — заголовок, список, блок 31ms
-   × «Аудит» 8.11 — «Без замечаний» > Q3 «Процесс» 75424907: ok и na вместе в одном блоке «Без замечаний (11)»; строки с шагом в блоке — кнопки, щелчок выбирает шаг 45ms
-AssertionError: expected 'Без замечаний (6)' to be 'Без замечаний (5)' // Object.is equality
-AssertionError: expected 'Без замечаний (12)' to be 'Без замечаний (11)' // Object.is equality
-AssertionError: expected 'Без замечаний (12)' to be 'Без замечаний (11)' // Object.is equality
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 5ms
+AssertionError: expected null to be 'p-1' // Object.is equality
  Test Files  1 failed (1)
-      Tests  3 failed | 17 passed (20)
+      Tests  1 failed | 17 passed (18)
 --- tail ---
-Received: "Без замечаний (12)"
- ❯ src/components/audit/AuditPanel811.test.tsx:162:70
-    160|     const s = sec('Процесс');
-    161|     expect(tones(shown(s))).toEqual(['warning']);
-    162|     expect(quiet(s)!.querySelector(':scope > summary')!.textContent).t…
-       |                                                                      ^
-    163|     expect(tones(quietRows(s))).toEqual(Array(11).fill('na'));
-    164|     expect(Array.from(s.children).map((c) => c.tagName)).toEqual(['H3'…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — «Без замечаний» > Q3 «Процесс» 75424907: ok и na вместе в одном блоке «Без замечаний (11)»; строки с шагом в блоке — кнопки, щелчок выбирает шаг
-AssertionError: expected 'Без замечаний (12)' to be 'Без замечаний (11)' // Object.is equality
-Expected: "Без замечаний (11)"
-Received: "Без замечаний (12)"
- ❯ src/components/audit/AuditPanel811.test.tsx:171:70
-    169|     const s = sec('Процесс');
-    170|     expect(tones(shown(s))).toEqual(['error']);
-    171|     expect(quiet(s)!.querySelector(':scope > summary')!.textContent).t…
-       |                                                                      ^
-    172|     const q = quietRows(s);
-    173|     expect(tones(q)).toEqual(['ok', 'ok', 'ok', 'na', 'na', 'na', 'ok'…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 17 passed (20)
-   Start at  07:16:01
-   Duration  2.86s (transform 245ms, setup 0ms, collect 474ms, tests 1.19s, environment 813ms, prepare 110ms)
-```
-
-### RUN-8850 — MUT-014 restored
-- Время: 2026-11-26T06:16:05.071Z · длительность 3.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8850.log` (sha256 c081d98d02af9abe)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1235ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:16:05
-   Duration  2.90s (transform 262ms, setup 0ms, collect 495ms, tests 1.23s, environment 801ms, prepare 114ms)
-```
-
-### MUT-014 — итог: AuditPanel: в подписи всё число строк раздела
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `<summary>{'Без замечаний (${quiet.length})'}</summary>` → `<summary>{'Без замечаний (${sec.items.length})'}</summary>`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8848 (exit 0) · mutant RUN-8849 (exit 1) · restored RUN-8850 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 20 failed)**
-
-### MUT-015 — AuditPanel: строка «Пусто» всегда (начат)
-### RUN-8851 — MUT-015 baseline
-- Время: 2026-11-26T06:16:09.255Z · длительность 4.2s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8851.log` (sha256 7b37ab82454493cb)
-
-```text
- Test Files  1 passed (1)
-      Tests  20 passed (20)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1332ms
- Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:16:10
-   Duration  3.19s (transform 282ms, setup 0ms, collect 526ms, tests 1.33s, environment 934ms, prepare 149ms)
-```
-
-### RUN-8852 — MUT-015 mutant
-- Время: 2026-11-26T06:16:13.574Z · длительность 4.6s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8852.log` (sha256 da65af53c90f261b)
-
-```text
-   × «Аудит» 8.11 — строка «Пусто» > E6 пустых разделов нет — строки «Пусто» нет: 75424907 с чужим корнем (всё вне проекта) и обязательным действием 226ms
-AssertionError: expected <p class="audit-empty"></p> to be null
- Test Files  1 failed (1)
-      Tests  1 failed | 19 passed (20)
---- tail ---
-     → expected <p class="audit-empty"></p> to be null
-   ✓ «Аудит» 8.11 — строка «Пусто» > E5 без корня проекта строки «Пусто» нет (как и разделов) 4ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S7 процесс: корень с косой в конце — те же пути 1ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config) 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S9 процесс: evidence.mjs есть, config нет — правила null 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 5ms
+     → expected null to be 'p-1' // Object.is equality
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — строка «Пусто» > E6 пустых разделов нет — строки «Пусто» нет: 75424907 с чужим корнем (всё вне проекта) и обязательным действием
-AssertionError: expected <p class="audit-empty"></p> to be null
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null)
+AssertionError: expected null to be 'p-1' // Object.is equality
+- Expected: 
+"p-1"
++ Received: 
+null
+ ❯ src/analysis/projectRules812.test.ts:196:33
+    194|     const cfg = base();
+    195|     applySessionInputs(cfg, ROOT, { autoRules: false, process: false }…
+    196|     expect(cfg.parentCascadeId).toBe('p-1');
+       |                                 ^
+    197|     applySessionInputs(cfg, ROOT, { autoRules: false, process: false }…
+    198|     expect(cfg.parentCascadeId).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:08:14
+   Duration  572ms (transform 195ms, setup 0ms, collect 259ms, tests 12ms, environment 0ms, prepare 99ms)
+```
+
+### RUN-8925 — MUT-015 restored
+- Время: 2026-11-26T11:08:15.077Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8925.log` (sha256 8d0aa868a135f23b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:15
+   Duration  548ms (transform 190ms, setup 0ms, collect 254ms, tests 8ms, environment 0ms, prepare 95ms)
+```
+
+### MUT-015 — итог: 8.12 auditCli: родитель не переносится
+- HEAD: `10bc5ff`
+- blob: `a59274c6a9244b5eb9d57613112c9d0acdf12eee`
+- Файл: `src/analysis/auditCli.ts` (sha256: 5fe11d97c3be6ef6fc8d1a931b84ab2b4e272a5a16a5a50ebf13b6e31e0d3a6f · sha256 до/после: 5fe11d97c3be / 5fe11d97c3be)
+- Мутация: `config.parentCascadeId = parentCascadeId;` → `config.parentCascadeId = null;`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8923 (exit 0) · mutant RUN-8924 (exit 1) · restored RUN-8925 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-016 — 8.12 autoRules: ключ с учётом регистра (начат)
+### RUN-8926 — MUT-016 baseline
+- Время: 2026-11-26T11:08:16.791Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8926.log` (sha256 5ac1216aabefc2b9)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:17
+   Duration  576ms (transform 188ms, setup 0ms, collect 252ms, tests 8ms, environment 0ms, prepare 97ms)
+```
+
+### RUN-8927 — MUT-016 mutant
+- Время: 2026-11-26T11:08:18.343Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8927.log` (sha256 a6ca4510b1a2f16e)
+
+```text
+   × 8.12 ruleReaderFromFiles > R2 путь сверяется без учёта регистра и вида косой черты 5ms
+   × 8.12 ruleReaderFromFiles > R7 одинаковый путь в ответе дважды — берётся последний 1ms
+AssertionError: expected null to be 'agents' // Object.is equality
+AssertionError: expected null to be '2' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+--- tail ---
+     62| 
+     63|   it('R2 путь сверяется без учёта регистра и вида косой черты', () => {
+     64|     expect(reader.readText('F:/ai/PROJ/agents.md')).toBe('agents');
+       |                                                     ^
+     65|     expect(reader.readText('f:\\AI\\Proj\\AGENTS.md')).toBe('agents');
+     66|     expect(reader.readText('c:/users/tester/.gemini/gemini.md')).toBe(…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 ruleReaderFromFiles > R7 одинаковый путь в ответе дважды — берётся последний
+AssertionError: expected null to be '2' // Object.is equality
+- Expected: 
+"2"
++ Received: 
+null
+ ❯ src/analysis/projectRules812.test.ts:108:34
+    106|       dirs: [],
+    107|     });
+    108|     expect(r.readText('a/b.md')).toBe('2');
+       |                                  ^
+    109|   });
+    110| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
+   Start at  12:08:19
+   Duration  556ms (transform 189ms, setup 0ms, collect 251ms, tests 13ms, environment 0ms, prepare 86ms)
+```
+
+### RUN-8928 — MUT-016 restored
+- Время: 2026-11-26T11:08:19.879Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8928.log` (sha256 b14b2ecaada42d6a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:20
+   Duration  558ms (transform 188ms, setup 0ms, collect 250ms, tests 7ms, environment 0ms, prepare 105ms)
+```
+
+### MUT-016 — итог: 8.12 autoRules: ключ с учётом регистра
+- HEAD: `10bc5ff`
+- blob: `6194bcde695c6d9b0923e9a68008e1df4dc4b001`
+- Файл: `src/analysis/autoRules.ts` (sha256: a04584db2085e5037e281cf251f78fc0fab41a61056954818dd77ca4ad2b630b · sha256 до/после: a04584db2085 / a04584db2085)
+- Мутация: `return path.replace(/\\/g, '/').toLowerCase();` → `return path.replace(/\\/g, '/');`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8926 (exit 0) · mutant RUN-8927 (exit 1) · restored RUN-8928 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 18 failed)**
+
+### MUT-017 — 8.12 autoRules: без замены \ (начат)
+### RUN-8929 — MUT-017 baseline
+- Время: 2026-11-26T11:08:21.544Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8929.log` (sha256 9a54a52f9beec84e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:22
+   Duration  547ms (transform 191ms, setup 0ms, collect 256ms, tests 7ms, environment 0ms, prepare 98ms)
+```
+
+### RUN-8930 — MUT-017 mutant
+- Время: 2026-11-26T11:08:23.104Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8930.log` (sha256 4ca8e5551a3f2b91)
+
+```text
+   × 8.12 ruleReaderFromFiles > R2 путь сверяется без учёта регистра и вида косой черты 5ms
+AssertionError: expected null to be 'agents' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S6 процесс: есть scripts/evidence.mjs (даже пустой) — доступен, правила из evidence.config.json 1ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S7 процесс: корень с косой в конце — те же пути 1ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config) 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S9 процесс: evidence.mjs есть, config нет — правила null 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 ruleReaderFromFiles > R2 путь сверяется без учёта регистра и вида косой черты
+AssertionError: expected null to be 'agents' // Object.is equality
+- Expected: 
+"agents"
++ Received: 
+null
+ ❯ src/analysis/projectRules812.test.ts:65:56
+     63|   it('R2 путь сверяется без учёта регистра и вида косой черты', () => {
+     64|     expect(reader.readText('F:/ai/PROJ/agents.md')).toBe('agents');
+     65|     expect(reader.readText('f:\\AI\\Proj\\AGENTS.md')).toBe('agents');
+       |                                                        ^
+     66|     expect(reader.readText('c:/users/tester/.gemini/gemini.md')).toBe(…
+     67|     expect(reader.listDir('F:\\AI\\PROJ\\.agents\\rules')).toEqual(['a…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:08:23
+   Duration  548ms (transform 192ms, setup 0ms, collect 258ms, tests 12ms, environment 0ms, prepare 91ms)
+```
+
+### RUN-8931 — MUT-017 restored
+- Время: 2026-11-26T11:08:24.599Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8931.log` (sha256 69c0051c339e490b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:25
+   Duration  546ms (transform 191ms, setup 0ms, collect 259ms, tests 7ms, environment 0ms, prepare 87ms)
+```
+
+### MUT-017 — итог: 8.12 autoRules: без замены \
+- HEAD: `10bc5ff`
+- blob: `6194bcde695c6d9b0923e9a68008e1df4dc4b001`
+- Файл: `src/analysis/autoRules.ts` (sha256: a04584db2085e5037e281cf251f78fc0fab41a61056954818dd77ca4ad2b630b · sha256 до/после: a04584db2085 / a04584db2085)
+- Мутация: `return path.replace(/\\/g, '/').toLowerCase();` → `return path.toLowerCase();`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8929 (exit 0) · mutant RUN-8930 (exit 1) · restored RUN-8931 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-018 — 8.12 autoRules: listDir без копии (начат)
+### RUN-8932 — MUT-018 baseline
+- Время: 2026-11-26T11:08:26.288Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8932.log` (sha256 a8b1c1d26e522c40)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:27
+   Duration  545ms (transform 190ms, setup 0ms, collect 253ms, tests 8ms, environment 0ms, prepare 91ms)
+```
+
+### RUN-8933 — MUT-018 mutant
+- Время: 2026-11-26T11:08:27.841Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8933.log` (sha256 119e793fc77079aa)
+
+```text
+   × 8.12 ruleReaderFromFiles > R4 listDir отдаёт копию: правка результата не меняет ответ 7ms
+AssertionError: expected [ 'sub', 'model.md', 'extra.md', …(1) ] to deeply equal [ 'always.md', 'model.md', 'sub' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 ruleReaderFromFiles > R4 listDir отдаёт копию: правка результата не меняет ответ
+AssertionError: expected [ 'sub', 'model.md', 'extra.md', …(1) ] to deeply equal [ 'always.md', 'model.md', 'sub' ]
+- Expected
++ Received
+  [
++   "sub",
++   "model.md",
++   "extra.md",
+    "always.md",
+-   "model.md",
+-   "sub",
+  ]
+ ❯ src/analysis/projectRules812.test.ts:82:53
+     80|     first.push('extra.md');
+     81|     first.sort().reverse();
+     82|     expect(reader.listDir(`${ROOT}/.agents/rules`)).toEqual(['always.m…
+       |                                                     ^
+     83|     expect(FILES.dirs[0].entries).toEqual(['always.md', 'model.md', 's…
+     84|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:08:28
+   Duration  543ms (transform 192ms, setup 0ms, collect 256ms, tests 14ms, environment 0ms, prepare 97ms)
+```
+
+### RUN-8934 — MUT-018 restored
+- Время: 2026-11-26T11:08:29.329Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8934.log` (sha256 f59feb07b77dc7ce)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:30
+   Duration  541ms (transform 190ms, setup 0ms, collect 253ms, tests 7ms, environment 0ms, prepare 89ms)
+```
+
+### MUT-018 — итог: 8.12 autoRules: listDir без копии
+- HEAD: `10bc5ff`
+- blob: `6194bcde695c6d9b0923e9a68008e1df4dc4b001`
+- Файл: `src/analysis/autoRules.ts` (sha256: a04584db2085e5037e281cf251f78fc0fab41a61056954818dd77ca4ad2b630b · sha256 до/после: a04584db2085 / a04584db2085)
+- Мутация: `return entries === undefined ? null : [...entries];` → `return entries === undefined ? null : entries;`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8932 (exit 0) · mutant RUN-8933 (exit 1) · restored RUN-8934 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 18 failed)**
+
+### MUT-019 — 8.12 autoRules: homeDir null (начат)
+### RUN-8935 — MUT-019 baseline
+- Время: 2026-11-26T11:08:31.023Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8935.log` (sha256 49cb3ece5660124b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:31
+   Duration  555ms (transform 185ms, setup 0ms, collect 251ms, tests 7ms, environment 0ms, prepare 81ms)
+```
+
+### RUN-8936 — MUT-019 mutant
+- Время: 2026-11-26T11:08:32.572Z · длительность 1.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8936.log` (sha256 8bfed50e241d78bb)
+
+```text
+   × 8.12 ruleReaderFromFiles > R5 homeDir — home_dir ответа как есть (и null) 6ms
+   × 8.12 ruleReaderFromFiles > R6 автоправила по ответу — как по диску: always_on из папки, AGENTS.md, глобальный GEMINI.md 3ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S1 правила сессии из базы (не ветка btw): автоправила из injected, user_global — через homeDir; неподставленные 2ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S3 ветка btw (тип 22) или правил сессии нет — автоправила с диска, неподставленных нет 1ms
+AssertionError: expected null to be 'C:\Users\Tester' // Object.is equality
+AssertionError: expected [ …(2) ] to deeply equal [ …(3) ]
+AssertionError: expected [ 'f:/AI/Proj/GEMINI.md', …(1) ] to deeply equal [ 'f:/AI/Proj/GEMINI.md', …(1) ]
+AssertionError: expected [ …(2) ] to deeply equal [ …(3) ]
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+--- tail ---
+       |                                 ^
+    117|     expect(cfg.notInjectedRules).toEqual({ excluded: ['x.md'], conditi…
+    118|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 applySessionInputs — входы проверки, как у aoi_audit > S3 ветка btw (тип 22) или правил сессии нет — автоправила с диска, неподставленных нет
+AssertionError: expected [ …(2) ] to deeply equal [ …(3) ]
+- Expected
++ Received
+  [
+    "f:/AI/Proj/.agents/rules/always.md",
+    "f:/AI/Proj/AGENTS.md",
+-   "C:\\Users\\Tester/.gemini/GEMINI.md",
+  ]
+ ❯ src/analysis/projectRules812.test.ts:130:35
+    128|       const cfg = base();
+    129|       applySessionInputs(cfg, ROOT, { autoRules: true, process: false …
+    130|       expect(cfg.autoLoadedRules).toEqual([
+       |                                   ^
+    131|         `${ROOT}/.agents/rules/always.md`,
+    132|         `${ROOT}/AGENTS.md`,
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+ Test Files  1 failed (1)
+      Tests  4 failed | 14 passed (18)
+   Start at  12:08:33
+   Duration  574ms (transform 199ms, setup 0ms, collect 271ms, tests 18ms, environment 0ms, prepare 87ms)
+```
+
+### RUN-8937 — MUT-019 restored
+- Время: 2026-11-26T11:08:34.119Z · длительность 1.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8937.log` (sha256 c1ad9fc6590bcd78)
+
+```text
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  18 passed (18)
+   Start at  12:08:34
+   Duration  553ms (transform 191ms, setup 0ms, collect 254ms, tests 8ms, environment 0ms, prepare 93ms)
+```
+
+### MUT-019 — итог: 8.12 autoRules: homeDir null
+- HEAD: `10bc5ff`
+- blob: `6194bcde695c6d9b0923e9a68008e1df4dc4b001`
+- Файл: `src/analysis/autoRules.ts` (sha256: a04584db2085e5037e281cf251f78fc0fab41a61056954818dd77ca4ad2b630b · sha256 до/после: a04584db2085 / a04584db2085)
+- Мутация: `homeDir: files.home_dir,` → `homeDir: null,`
+- Команда: `npm test -- --run src/analysis/projectRules812.test.ts`
+- Прогоны: baseline RUN-8935 (exit 0) · mutant RUN-8936 (exit 1) · restored RUN-8937 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 4 из 18 failed)**
+
+### MUT-020 — 8.12 ipcClient: другое имя команды (начат)
+### RUN-8938 — MUT-020 baseline
+- Время: 2026-11-26T11:08:35.834Z · длительность 2.1s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8938.log` (sha256 c5856187e6232e77)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 42ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:08:36
+   Duration  1.14s (transform 56ms, setup 0ms, collect 77ms, tests 42ms, environment 727ms, prepare 108ms)
+```
+
+### RUN-8939 — MUT-020 mutant
+- Время: 2026-11-26T11:08:37.969Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8939.log` (sha256 7bc17d6b3d015312)
+
+```text
+   × 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 8ms
+   × 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 6ms
+AssertionError: promise rejected "IpcCommandError: Command read_rules not f… { code: null }" instead of resolving
+AssertionError: expected 'Command read_rules not found' to be 'демо: правила проекта для «x:/нет» не…' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+--- tail ---
+    124|     expect(calls).toEqual([['read_project_rules', { root: 'f:/AI/aoi_b…
+    125|   });
+Caused by: IpcCommandError: Command read_rules not found
+ ❯ normalizeIpcError src/services/ipcClient.ts:32:12
+ ❯ loadProjectRules src/services/ipcClient.ts:127:11
+ ❯ src/demo/demo812.test.ts:123:5
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/demo/demo812.test.ts > 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом
+AssertionError: expected 'Command read_rules not found' to be 'демо: правила проекта для «x:/нет» не…' // Object.is equality
+Expected: "демо: правила проекта для «x:/нет» не записаны"
+Received: "Command read_rules not found"
+ ❯ src/demo/demo812.test.ts:132:46
+    130|     const err = await loadProjectRules('x:/нет').catch((e: unknown) =>…
+    131|     expect(err).toBeInstanceOf(IpcCommandError);
+    132|     expect((err as IpcCommandError).message).toBe('демо: правила проек…
+       |                                              ^
+    133|     expect((err as IpcCommandError).code).toBe('demo_rules');
+    134|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  12:08:38
+   Duration  1.12s (transform 55ms, setup 0ms, collect 79ms, tests 44ms, environment 690ms, prepare 99ms)
+```
+
+### RUN-8940 — MUT-020 restored
+- Время: 2026-11-26T11:08:40.084Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8940.log` (sha256 f32e8b8493eae1a4)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 44ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:08:40
+   Duration  1.11s (transform 57ms, setup 0ms, collect 81ms, tests 44ms, environment 689ms, prepare 86ms)
+```
+
+### MUT-020 — итог: 8.12 ipcClient: другое имя команды
+- HEAD: `10bc5ff`
+- blob: `dd7f29ac5ef4c603358e518ed9ea27cf59da504e`
+- Файл: `src/services/ipcClient.ts` (sha256: 3d7501e8f4f52f3e3c0d624aa2e62609ce7289315f6fb4a8012e156f3424d514 · sha256 до/после: 3d7501e8f4f5 / 3d7501e8f4f5)
+- Мутация: `invoke<ProjectRuleFiles>('read_project_rules', { root })` → `invoke<ProjectRuleFiles>('read_rules', { root })`
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Прогоны: baseline RUN-8938 (exit 0) · mutant RUN-8939 (exit 1) · restored RUN-8940 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 8 failed)**
+
+### MUT-021 — 8.12 ipcClient: другое имя аргумента (начат)
+### RUN-8941 — MUT-021 baseline
+- Время: 2026-11-26T11:08:42.312Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8941.log` (sha256 330a833bebc1a716)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 42ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:08:43
+   Duration  1.11s (transform 55ms, setup 0ms, collect 80ms, tests 42ms, environment 696ms, prepare 95ms)
+```
+
+### RUN-8942 — MUT-021 mutant
+- Время: 2026-11-26T11:08:44.418Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8942.log` (sha256 f06c56dbcc1fa2fa)
+
+```text
+   × 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 10ms
+   × 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 7ms
+AssertionError: promise rejected "IpcCommandError: демо: правила проекта дл… { code: '…' }" instead of resolving
+AssertionError: expected 'демо: правила проекта для «» не запис…' to be 'демо: правила проекта для «x:/нет» не…' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+--- tail ---
+    124|     expect(calls).toEqual([['read_project_rules', { root: 'f:/AI/aoi_b…
+    125|   });
+Caused by: IpcCommandError: демо: правила проекта для «» не записаны
+ ❯ normalizeIpcError src/services/ipcClient.ts:43:14
+ ❯ loadProjectRules src/services/ipcClient.ts:127:11
+ ❯ src/demo/demo812.test.ts:123:5
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: 'demo_rules' }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/demo/demo812.test.ts > 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом
+AssertionError: expected 'демо: правила проекта для «» не запис…' to be 'демо: правила проекта для «x:/нет» не…' // Object.is equality
+Expected: "демо: правила проекта для «x:/нет» не записаны"
+Received: "демо: правила проекта для «» не записаны"
+ ❯ src/demo/demo812.test.ts:132:46
+    130|     const err = await loadProjectRules('x:/нет').catch((e: unknown) =>…
+    131|     expect(err).toBeInstanceOf(IpcCommandError);
+    132|     expect((err as IpcCommandError).message).toBe('демо: правила проек…
+       |                                              ^
+    133|     expect((err as IpcCommandError).code).toBe('demo_rules');
+    134|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  12:08:45
+   Duration  1.14s (transform 55ms, setup 0ms, collect 79ms, tests 54ms, environment 727ms, prepare 89ms)
+```
+
+### RUN-8943 — MUT-021 restored
+- Время: 2026-11-26T11:08:46.511Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8943.log` (sha256 9e7d85cbe2c63c05)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:08:47
+   Duration  1.10s (transform 55ms, setup 0ms, collect 79ms, tests 43ms, environment 698ms, prepare 91ms)
+```
+
+### MUT-021 — итог: 8.12 ipcClient: другое имя аргумента
+- HEAD: `10bc5ff`
+- blob: `dd7f29ac5ef4c603358e518ed9ea27cf59da504e`
+- Файл: `src/services/ipcClient.ts` (sha256: 3d7501e8f4f52f3e3c0d624aa2e62609ce7289315f6fb4a8012e156f3424d514 · sha256 до/после: 3d7501e8f4f5 / 3d7501e8f4f5)
+- Мутация: `invoke<ProjectRuleFiles>('read_project_rules', { root })` → `invoke<ProjectRuleFiles>('read_project_rules', { workspaceRoot: root })`
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Прогоны: baseline RUN-8941 (exit 0) · mutant RUN-8942 (exit 1) · restored RUN-8943 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 8 failed)**
+
+### MUT-022 — 8.12 ipcClient: ошибка без normalizeIpcError (начат)
+### RUN-8944 — MUT-022 baseline
+- Время: 2026-11-26T11:08:48.720Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8944.log` (sha256 14dd4bf26f8ad071)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:08:49
+   Duration  1.10s (transform 55ms, setup 0ms, collect 79ms, tests 43ms, environment 698ms, prepare 87ms)
+```
+
+### RUN-8945 — MUT-022 mutant
+- Время: 2026-11-26T11:08:50.833Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8945.log` (sha256 4af8b72432cdfa79)
+
+```text
+   × 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 8ms
+AssertionError: expected { code: 'demo_rules', …(1) } to be an instance of IpcCommandError
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+ ❯ src/demo/demo812.test.ts (8 tests | 1 failed) 42ms
+   ✓ 8.12 демо: read_project_rules > D1 записаны ответы ровно для корней демо-сессий: f:/AI/Antigravity и f:/AI/aoi_bench 4ms
+   ✓ 8.12 демо: read_project_rules > D2 известный корень — записанный ответ как есть 3ms
+   ✓ 8.12 демо: read_project_rules > D3 незаписанный корень — ошибка demo_rules с корнем в тексте; без корня — пустые кавычки 3ms
+   ✓ 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются 11ms
+   ✓ 8.12 демо: read_project_rules > D5 тексты скрыты: правила в папках — шапка --- … --- (если есть) и маркер; прочее — маркер; evidence.config.json — целиком 4ms
+   ✓ 8.12 демо: read_project_rules > D6 Antigravity: правила проекта, evidence.mjs и config есть; aoi_bench — только домашние правила 4ms
+   ✓ 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 4ms
+   × 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 8ms
+     → expected { code: 'demo_rules', …(1) } to be an instance of IpcCommandError
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/demo/demo812.test.ts > 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом
+AssertionError: expected { code: 'demo_rules', …(1) } to be an instance of IpcCommandError
+ ❯ src/demo/demo812.test.ts:131:17
+    129|     mockIPC((cmd, args) => backend(cmd, args));
+    130|     const err = await loadProjectRules('x:/нет').catch((e: unknown) =>…
+    131|     expect(err).toBeInstanceOf(IpcCommandError);
+       |                 ^
+    132|     expect((err as IpcCommandError).message).toBe('демо: правила проек…
+    133|     expect((err as IpcCommandError).code).toBe('demo_rules');
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:08:51
+   Duration  1.16s (transform 54ms, setup 0ms, collect 78ms, tests 42ms, environment 752ms, prepare 93ms)
+```
+
+### RUN-8946 — MUT-022 restored
+- Время: 2026-11-26T11:08:52.945Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8946.log` (sha256 31af4cb42b0256e3)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:08:53
+   Duration  1.12s (transform 55ms, setup 0ms, collect 79ms, tests 43ms, environment 695ms, prepare 108ms)
+```
+
+### MUT-022 — итог: 8.12 ipcClient: ошибка без normalizeIpcError
+- HEAD: `10bc5ff`
+- blob: `dd7f29ac5ef4c603358e518ed9ea27cf59da504e`
+- Файл: `src/services/ipcClient.ts` (sha256: 3d7501e8f4f52f3e3c0d624aa2e62609ce7289315f6fb4a8012e156f3424d514 · sha256 до/после: 3d7501e8f4f5 / 3d7501e8f4f5)
+- Мутация: `    return await invoke<ProjectRuleFiles>('read_project_rules', { root });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);` → `    return await invoke<ProjectRuleFiles>('read_project_rules', { root });
+  } catch (err: unknown) {
+    throw err;`
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Прогоны: baseline RUN-8944 (exit 0) · mutant RUN-8945 (exit 1) · restored RUN-8946 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-023 — 8.12 ipcClient: другое имя команды open_session_db (начат)
+### RUN-8947 — MUT-023 baseline
+- Время: 2026-11-26T11:08:55.187Z · длительность 1.3s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.open.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8947.log` (sha256 88e5136dcdef31a1)
+
+```text
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.open.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:08:56
+   Duration  343ms (transform 50ms, setup 0ms, collect 63ms, tests 6ms, environment 0ms, prepare 95ms)
+```
+
+### RUN-8948 — MUT-023 mutant
+- Время: 2026-11-26T11:08:56.548Z · длительность 1.2s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.open.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8948.log` (sha256 1f3fe92f740ccf16)
+
+```text
+   × openSessionDb > P1: вызывает команду open_session_db с единственным ключом path и возвращает ответ как есть 8ms
+   × openSessionDb > P2: путь передаётся без изменений (пробелы, кириллица, пустая строка тоже: проверку делает бэкенд) 1ms
+AssertionError: expected [ 'open_session', …(1) ] to deeply equal [ 'open_session_db', …(1) ]
+AssertionError: expected [ 'open_session', …(1) ] to deeply equal [ 'open_session_db', …(1) ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+--- tail ---
+     39|     expect(res).toBe(DETAILS);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/services/ipcClient.open.test.ts > openSessionDb > P2: путь передаётся без изменений (пробелы, кириллица, пустая строка тоже: проверку делает бэкенд)
+AssertionError: expected [ 'open_session', …(1) ] to deeply equal [ 'open_session_db', …(1) ]
+- Expected
++ Received
+  [
+-   "open_session_db",
++   "open_session",
+    {
+      "path": "D:\\Мои сессии\\сессия (1).db",
+    },
+  ]
+ ❯ src/services/ipcClient.open.test.ts:46:44
+     44|       invokeMock.mockResolvedValueOnce(DETAILS);
+     45|       await openSessionDb(path);
+     46|       expect(invokeMock.mock.calls.at(-1)).toEqual(['open_session_db',…
+       |                                            ^
+     47|     }
+     48|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  12:08:57
+   Duration  352ms (transform 51ms, setup 0ms, collect 63ms, tests 13ms, environment 0ms, prepare 87ms)
+```
+
+### RUN-8949 — MUT-023 restored
+- Время: 2026-11-26T11:08:57.833Z · длительность 1.3s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/services/ipcClient.open.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8949.log` (sha256 cac0e7f2fffe0fcb)
+
+```text
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.open.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:08:58
+   Duration  358ms (transform 51ms, setup 0ms, collect 63ms, tests 6ms, environment 0ms, prepare 90ms)
+```
+
+### MUT-023 — итог: 8.12 ipcClient: другое имя команды open_session_db
+- HEAD: `10bc5ff`
+- blob: `dd7f29ac5ef4c603358e518ed9ea27cf59da504e`
+- Файл: `src/services/ipcClient.ts` (sha256: 3d7501e8f4f52f3e3c0d624aa2e62609ce7289315f6fb4a8012e156f3424d514 · sha256 до/после: 3d7501e8f4f5 / 3d7501e8f4f5)
+- Мутация: `invoke<SessionDetails>('open_session_db', { path })` → `invoke<SessionDetails>('open_session', { path })`
+- Команда: `npm test -- --run src/services/ipcClient.open.test.ts`
+- Прогоны: baseline RUN-8947 (exit 0) · mutant RUN-8948 (exit 1) · restored RUN-8949 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 10 failed)**
+
+### MUT-024 — 8.12 demoBackend: нет проверки project_rules (начат)
+### RUN-8950 — MUT-024 baseline
+- Время: 2026-11-26T11:08:59.327Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8950.log` (sha256 5e99e3b2e8377656)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:09:00
+   Duration  1.10s (transform 58ms, setup 0ms, collect 84ms, tests 43ms, environment 695ms, prepare 83ms)
+```
+
+### RUN-8951 — MUT-024 mutant
+- Время: 2026-11-26T11:09:01.446Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8951.log` (sha256 095c707b315e5f2d)
+
+```text
+   × 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются 13ms
+AssertionError: expected [Function] to throw an error
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+   × 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются 13ms
+     → expected [Function] to throw an error
+   ✓ 8.12 демо: read_project_rules > D5 тексты скрыты: правила в папках — шапка --- … --- (если есть) и маркер; прочее — маркер; evidence.config.json — целиком 4ms
+   ✓ 8.12 демо: read_project_rules > D6 Antigravity: правила проекта, evidence.mjs и config есть; aoi_bench — только домашние правила 4ms
+   ✓ 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 4ms
+   ✓ 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/demo/demo812.test.ts > 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются
+AssertionError: expected [Function] to throw an error
 - Expected: 
 null
 + Received: 
-<p
-  class="audit-empty"
->
-  Пусто: 
-</p>
- ❯ src/components/audit/AuditPanel811.test.tsx:292:25
-    290|     type(reqBox(), 'Статус = git status');
-    291|     expect(headings()).toHaveLength(11);
-    292|     expect(emptyLine()).toBeNull();
-       |                         ^
-    293|     expect(panel().textContent).not.toContain('Пусто');
-    294|   });
+undefined
+ ❯ src/demo/demo812.test.ts:71:41
+     69|         data.project_rules = bad;
+     70|       }
+     71|       expect(() => parseDemoData(data)).toThrow('демо: нет project_rul…
+       |                                         ^
+     72|     }
+     73|   });
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 19 passed (20)
-   Start at  07:16:14
-   Duration  3.36s (transform 264ms, setup 0ms, collect 505ms, tests 1.44s, environment 951ms, prepare 145ms)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:09:02
+   Duration  1.10s (transform 55ms, setup 0ms, collect 81ms, tests 40ms, environment 705ms, prepare 88ms)
 ```
 
-### RUN-8853 — MUT-015 restored
-- Время: 2026-11-26T06:16:18.229Z · длительность 4.8s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### RUN-8952 — MUT-024 restored
+- Время: 2026-11-26T11:09:03.502Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8853.log` (sha256 ed4b95230e2e7607)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8952.log` (sha256 04af52afe8a6d7a4)
 
 ```text
  Test Files  1 passed (1)
-      Tests  20 passed (20)
+      Tests  8 passed (8)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1286ms
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
  Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:16:19
-   Duration  3.80s (transform 356ms, setup 0ms, collect 715ms, tests 1.29s, environment 1.32s, prepare 207ms)
+      Tests  8 passed (8)
+   Start at  12:09:04
+   Duration  1.16s (transform 56ms, setup 0ms, collect 79ms, tests 43ms, environment 705ms, prepare 104ms)
 ```
 
-### MUT-015 — итог: AuditPanel: строка «Пусто» всегда
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `{emptySections.length > 0 && (` → `{emptySections.length >= 0 && (`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8851 (exit 0) · mutant RUN-8852 (exit 1) · restored RUN-8853 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 20 failed)**
+### MUT-024 — итог: 8.12 demoBackend: нет проверки project_rules
+- HEAD: `10bc5ff`
+- blob: `5ef3ed9a9e387f5158be7603557dd532ec9e3767`
+- Файл: `src/demo/demoBackend.ts` (sha256: 7458f2aafde0a9e1490dbf2d97218897022edd29ee0f04f4d433d6a2bd7018f8 · sha256 до/после: 7458f2aafde0 / 7458f2aafde0)
+- Мутация: `if (!isPlainObject(raw.project_rules)) {` → `if (false) {`
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Прогоны: baseline RUN-8950 (exit 0) · mutant RUN-8951 (exit 1) · restored RUN-8952 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
 
-### MUT-016 — AuditPanel: в «Пусто» заголовки со счётом (начат)
-### RUN-8854 — MUT-016 baseline
-- Время: 2026-11-26T06:16:23.339Z · длительность 4.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### MUT-025 — 8.12 demoBackend: ключ через in (начат)
+### RUN-8953 — MUT-025 baseline
+- Время: 2026-11-26T11:09:05.783Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8854.log` (sha256 7028b8c4b56da2d3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8953.log` (sha256 889be5a69aa19054)
 
 ```text
  Test Files  1 passed (1)
-      Tests  20 passed (20)
+      Tests  8 passed (8)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1282ms
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
  Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:16:24
-   Duration  3.00s (transform 315ms, setup 0ms, collect 568ms, tests 1.28s, environment 766ms, prepare 109ms)
+      Tests  8 passed (8)
+   Start at  12:09:06
+   Duration  1.15s (transform 57ms, setup 0ms, collect 83ms, tests 43ms, environment 741ms, prepare 88ms)
 ```
 
-### RUN-8855 — MUT-016 mutant
-- Время: 2026-11-26T06:16:27.452Z · длительность 4.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### RUN-8954 — MUT-025 mutant
+- Время: 2026-11-26T11:09:07.902Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8855.log` (sha256 1c76d1c2a699bd33)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8954.log` (sha256 5f1c659fa4ee3a23)
 
 ```text
-   × «Аудит» 8.11 — строка «Пусто» > E1 пустые разделы — одной строкой по прежнему порядку; заголовков, «— нет —» и «— не заданы —» у них нет 55ms
-   × «Аудит» 8.11 — строка «Пусто» > E3 включённые проверки кода, поведения и целостности: пустые — в «Пусто» на своих местах 95ms
-   × «Аудит» 8.11 — строка «Пусто» > E4 пустая сессия с корнем: все разделы, кроме «Процесса», в строке «Пусто»; «Процесс» — заголовок и свёрнутый блок 16ms
-AssertionError: expected 'Пусто: Обязательные действия (0), Вне…' to be 'Пусто: Обязательные действия, Вне про…' // Object.is equality
-AssertionError: expected 'Пусто: Нарушения (0), Обязательные де…' to be 'Пусто: Нарушения, Обязательные действ…' // Object.is equality
-AssertionError: expected 'Пусто: Нарушения (0), Сверка с отчёто…' to be 'Пусто: Нарушения, Сверка с отчётом аг…' // Object.is equality
+   × 8.12 демо: read_project_rules > D3 незаписанный корень — ошибка demo_rules с корнем в тексте; без корня — пустые кавычки 6ms
  Test Files  1 failed (1)
-      Tests  3 failed | 17 passed (20)
+      Tests  1 failed | 7 passed (8)
 --- tail ---
-Received: "Пусто: Нарушения (0), Обязательные действия (0), Код: заглушки, ослабление проверок, фиктивные тесты (0), Поведение: зацикливание, застревание, пустые ходы (0), Целостность свидетельств: правка журналов, заявления о мутациях (0), Вне проекта (0), Прогоны тестов (0), Коммиты (0)"
- ❯ src/components/audit/AuditPanel811.test.tsx:270:38
-    268|     fireEvent.click(screen.getByLabelText(/Поведение: зацикливание и з…
-    269|     fireEvent.click(screen.getByLabelText(/Целостность свидетельств/));
-    270|     expect(emptyLine()!.textContent).toBe(
-       |                                      ^
-    271|       'Пусто: Нарушения, Обязательные действия, Код, Поведение, Целост…
-    272|     );
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/components/audit/AuditPanel811.test.tsx > «Аудит» 8.11 — строка «Пусто» > E4 пустая сессия с корнем: все разделы, кроме «Процесса», в строке «Пусто»; «Процесс» — заголовок и свёрнутый блок
-AssertionError: expected 'Пусто: Нарушения (0), Сверка с отчёто…' to be 'Пусто: Нарушения, Сверка с отчётом аг…' // Object.is equality
-Expected: "Пусто: Нарушения, Сверка с отчётом агента, Обязательные действия, Проблемы выполнения, Вне проекта, Файлы: прочитано, Файлы: записано, Команды, Прогоны тестов, Коммиты"
-Received: "Пусто: Нарушения (0), Сверка с отчётом агента (0), Обязательные действия (0), Проблемы выполнения (0), Вне проекта (0), Файлы: прочитано (0), Файлы: записано (0), Команды (0), Прогоны тестов (0), Коммиты (0)"
- ❯ src/components/audit/AuditPanel811.test.tsx:278:38
-    276|     mount([]);
-    277|     type(screen.getByLabelText('Корень проекта'), ROOT);
-    278|     expect(emptyLine()!.textContent).toBe(
-       |                                      ^
-    279|       'Пусто: Нарушения, Сверка с отчётом агента, Обязательные действи…
-    280|         'Файлы: прочитано, Файлы: записано, Команды, Прогоны тестов, К…
+   ✓ 8.12 демо: read_project_rules > D1 записаны ответы ровно для корней демо-сессий: f:/AI/Antigravity и f:/AI/aoi_bench 4ms
+   ✓ 8.12 демо: read_project_rules > D2 известный корень — записанный ответ как есть 4ms
+   × 8.12 демо: read_project_rules > D3 незаписанный корень — ошибка demo_rules с корнем в тексте; без корня — пустые кавычки 6ms
+     → ожидалась ошибка
+   ✓ 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются 16ms
+   ✓ 8.12 демо: read_project_rules > D5 тексты скрыты: правила в папках — шапка --- … --- (если есть) и маркер; прочее — маркер; evidence.config.json — целиком 4ms
+   ✓ 8.12 демо: read_project_rules > D6 Antigravity: правила проекта, evidence.mjs и config есть; aoi_bench — только домашние правила 4ms
+   ✓ 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 4ms
+   ✓ 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 3ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/demo/demo812.test.ts > 8.12 демо: read_project_rules > D3 незаписанный корень — ошибка demo_rules с корнем в тексте; без корня — пустые кавычки
+Error: ожидалась ошибка
+ ❯ caught src/demo/demo812.test.ts:23:9
+     21|     return e;
+     22|   }
+     23|   throw new Error('ожидалась ошибка');
+       |         ^
+     24| };
+     25| 
+ ❯ src/demo/demo812.test.ts:57:12
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:09:08
+   Duration  1.11s (transform 54ms, setup 0ms, collect 78ms, tests 45ms, environment 695ms, prepare 86ms)
+```
+
+### RUN-8955 — MUT-025 restored
+- Время: 2026-11-26T11:09:09.945Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8955.log` (sha256 b9d251480b307623)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 42ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:09:10
+   Duration  1.11s (transform 55ms, setup 0ms, collect 83ms, tests 42ms, environment 694ms, prepare 92ms)
+```
+
+### MUT-025 — итог: 8.12 demoBackend: ключ через in
+- HEAD: `10bc5ff`
+- blob: `5ef3ed9a9e387f5158be7603557dd532ec9e3767`
+- Файл: `src/demo/demoBackend.ts` (sha256: 7458f2aafde0a9e1490dbf2d97218897022edd29ee0f04f4d433d6a2bd7018f8 · sha256 до/после: 7458f2aafde0 / 7458f2aafde0)
+- Мутация: `if (typeof root === 'string' && hasOwn(data.project_rules, root)) {` → `if (typeof root === 'string' && root in data.project_rules) {`
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Прогоны: baseline RUN-8953 (exit 0) · mutant RUN-8954 (exit 1) · restored RUN-8955 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-026 — 8.12 demoBackend: другой код ошибки (начат)
+### RUN-8956 — MUT-026 baseline
+- Время: 2026-11-26T11:09:12.213Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8956.log` (sha256 71b759dd1d3140c7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:09:12
+   Duration  1.14s (transform 55ms, setup 0ms, collect 79ms, tests 43ms, environment 729ms, prepare 96ms)
+```
+
+### RUN-8957 — MUT-026 mutant
+- Время: 2026-11-26T11:09:14.334Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8957.log` (sha256 fba84cc423c9bae3)
+
+```text
+   × 8.12 демо: read_project_rules > D3 незаписанный корень — ошибка demo_rules с корнем в тексте; без корня — пустые кавычки 10ms
+   × 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 4ms
+AssertionError: expected { code: 'rules_missing', …(1) } to deeply equal { code: 'demo_rules', …(1) }
+AssertionError: expected 'rules_missing' to be 'demo_rules' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+--- tail ---
+  }
+ ❯ src/demo/demo812.test.ts:41:88
+     39|   it('D3 незаписанный корень — ошибка demo_rules с корнем в тексте; бе…
+     40|     const backend = createDemoBackend(fresh());
+     41|     expect(caught(() => backend('read_project_rules', { root: 'F:/AI/A…
+       |                                                                                        ^
+     42|       code: 'demo_rules',
+     43|       message: 'демо: правила проекта для «F:/AI/Antigravity» не запис…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/demo/demo812.test.ts > 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом
+AssertionError: expected 'rules_missing' to be 'demo_rules' // Object.is equality
+Expected: "demo_rules"
+Received: "rules_missing"
+ ❯ src/demo/demo812.test.ts:133:43
+    131|     expect(err).toBeInstanceOf(IpcCommandError);
+    132|     expect((err as IpcCommandError).message).toBe('демо: правила проек…
+    133|     expect((err as IpcCommandError).code).toBe('demo_rules');
+       |                                           ^
+    134|   });
+    135| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  12:09:15
+   Duration  1.11s (transform 55ms, setup 0ms, collect 80ms, tests 51ms, environment 684ms, prepare 82ms)
+```
+
+### RUN-8958 — MUT-026 restored
+- Время: 2026-11-26T11:09:16.397Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8958.log` (sha256 71ac3006edeb06cc)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 44ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:09:17
+   Duration  1.10s (transform 58ms, setup 0ms, collect 83ms, tests 44ms, environment 692ms, prepare 96ms)
+```
+
+### MUT-026 — итог: 8.12 demoBackend: другой код ошибки
+- HEAD: `10bc5ff`
+- blob: `5ef3ed9a9e387f5158be7603557dd532ec9e3767`
+- Файл: `src/demo/demoBackend.ts` (sha256: 7458f2aafde0a9e1490dbf2d97218897022edd29ee0f04f4d433d6a2bd7018f8 · sha256 до/после: 7458f2aafde0 / 7458f2aafde0)
+- Мутация: `'demo_rules',` → `'rules_missing',`
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Прогоны: baseline RUN-8956 (exit 0) · mutant RUN-8957 (exit 1) · restored RUN-8958 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 8 failed)**
+
+### MUT-027 — 8.12 demoBackend: пустые правила (начат)
+### RUN-8959 — MUT-027 baseline
+- Время: 2026-11-26T11:09:18.706Z · длительность 2.1s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8959.log` (sha256 e4ebbc95b16fa97b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:09:19
+   Duration  1.16s (transform 59ms, setup 0ms, collect 80ms, tests 43ms, environment 699ms, prepare 104ms)
+```
+
+### RUN-8960 — MUT-027 mutant
+- Время: 2026-11-26T11:09:20.852Z · длительность 2.1s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8960.log` (sha256 bbbff1f47a68c92e)
+
+```text
+   × 8.12 демо: read_project_rules > D2 известный корень — записанный ответ как есть 13ms
+   × 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 5ms
+AssertionError: expected { home_dir: null, files: [], dirs: [] } to deeply equal { home_dir: 'C:\Users\Admin', …(2) }
+AssertionError: expected { home_dir: null, files: [], dirs: [] } to deeply equal { home_dir: 'C:\Users\Admin', …(2) }
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+--- tail ---
+- ---
+- [Демо AOI: содержимое файла правил или навыка скрыто]",
+-     },
+-     {
+-       "path": "C:\\Users\\Admin/.gemini/GEMINI.md",
+-       "text": "[Демо AOI: содержимое файла правил или навыка скрыто]",
+-     },
+-   ],
+-   "home_dir": "C:\\Users\\Admin",
++   "dirs": [],
++   "files": [],
++   "home_dir": null,
+  }
+ ❯ src/demo/demo812.test.ts:123:5
+    121|       return backend(cmd, args);
+    122|     });
+    123|     await expect(loadProjectRules('f:/AI/aoi_bench')).resolves.toEqual…
+       |     ^
+    124|     expect(calls).toEqual([['read_project_rules', { root: 'f:/AI/aoi_b…
+    125|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  12:09:21
+   Duration  1.15s (transform 57ms, setup 0ms, collect 82ms, tests 62ms, environment 709ms, prepare 95ms)
+```
+
+### RUN-8961 — MUT-027 restored
+- Время: 2026-11-26T11:09:22.972Z · длительность 2.0s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8961.log` (sha256 e2e21bec0aa70a7a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/demo/demo812.test.ts (8 tests) 43ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  12:09:23
+   Duration  1.11s (transform 55ms, setup 0ms, collect 79ms, tests 43ms, environment 698ms, prepare 90ms)
+```
+
+### MUT-027 — итог: 8.12 demoBackend: пустые правила
+- HEAD: `10bc5ff`
+- blob: `5ef3ed9a9e387f5158be7603557dd532ec9e3767`
+- Файл: `src/demo/demoBackend.ts` (sha256: 7458f2aafde0a9e1490dbf2d97218897022edd29ee0f04f4d433d6a2bd7018f8 · sha256 до/после: 7458f2aafde0 / 7458f2aafde0)
+- Мутация: `return data.project_rules[root];` → `return { home_dir: null, files: [], dirs: [] };`
+- Команда: `npm test -- --run src/demo/demo812.test.ts`
+- Прогоны: baseline RUN-8959 (exit 0) · mutant RUN-8960 (exit 1) · restored RUN-8961 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 8 failed)**
+
+### MUT-028 — 8.12 useAuditState: корень только из команд (начат)
+### RUN-8962 — MUT-028 baseline
+- Время: 2026-11-26T11:09:52.774Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8962.log` (sha256 09cc71656832c429)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2004ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  326ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:09:53
+   Duration  3.66s (transform 356ms, setup 0ms, collect 631ms, tests 2.00s, environment 704ms, prepare 85ms)
+```
+
+### RUN-8963 — MUT-028 mutant
+- Время: 2026-11-26T11:09:57.419Z · длительность 26.4s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8963.log` (sha256 02fab4749b245852)
+
+```text
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1133ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1027ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1028ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1016ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1019ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1019ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1021ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1018ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1024ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1015ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1021ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1017ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1013ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1016ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1014ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1016ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1030ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты 1032ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 1071ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 1013ms
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+ Test Files  1 failed (1)
+      Tests  22 failed | 19 passed (41)
+--- tail ---
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+ Test Files  1 failed (1)
+      Tests  22 failed | 19 passed (41)
+   Start at  12:09:58
+   Duration  25.56s (transform 372ms, setup 0ms, collect 657ms, tests 23.91s, environment 708ms, prepare 90ms)
+```
+
+### RUN-8964 — MUT-028 restored
+- Время: 2026-11-26T11:10:23.923Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8964.log` (sha256 df21a79927ec7795)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2079ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  331ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:10:24
+   Duration  3.72s (transform 371ms, setup 0ms, collect 648ms, tests 2.08s, environment 693ms, prepare 94ms)
+```
+
+### MUT-028 — итог: 8.12 useAuditState: корень только из команд
+- HEAD: `10bc5ff`
+- blob: `9e70c5e4f1fc40bdd0f21870056e24c28ac0dd96`
+- Файл: `src/components/audit/useAuditState.ts` (sha256: 8673010543a4552e436e0599d47b30f2898734363b06e9a384f628321a9a4423 · sha256 до/после: 8673010543a4 / 8673010543a4)
+- Мутация: `return guessWorkspaceRoot(steps) ?? workspaceFromUri(workspaceUri);` → `return guessWorkspaceRoot(steps);`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8962 (exit 0) · mutant RUN-8963 (exit 1) · restored RUN-8964 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 22 из 41 failed)**
+
+### MUT-029 — 8.12 useAuditState: файлы читаются и без сессии (начат)
+### RUN-8965 — MUT-029 baseline
+- Время: 2026-11-26T11:10:28.756Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8965.log` (sha256 ef7ad028bfd96d38)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1974ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  330ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:10:29
+   Duration  3.65s (transform 348ms, setup 0ms, collect 621ms, tests 1.97s, environment 707ms, prepare 121ms)
+```
+
+### RUN-8966 — MUT-029 mutant
+- Время: 2026-11-26T11:10:33.390Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8966.log` (sha256 50b7ac0e189d8cc8)
+
+```text
+   × 8.12 AuditPanel без сессии > W13 свои настройки, файлы правил не читаются, вердикт сразу (75424907 — «Нарушения» 1/3) 5ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W17 ошибка чтения файлов — ruleReader: null; без сессии (AuditPanel) — все входы null 43ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 AuditPanel без сессии > W13 свои настройки, файлы правил не читаются, вердикт сразу (75424907 — «Нарушения» 1/3)
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ src/components/audit/auditWindow812.test.tsx:294:20
+    292|     const d = DEMO.sessions[id('75424907')];
+    293|     render(<AuditPanel steps={d.steps} sessionId={d.cascade_id} />);
+    294|     expect(verdict()!.textContent).toBe('Вердикт: Нарушения');
+       |                    ^
+    295|     expect(countsText()).toBe('Ошибок: 1 · Предупреждений: 3');
+    296|     await act(async () => {});
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W17 ошибка чтения файлов — ruleReader: null; без сессии (AuditPanel) — все входы null
+TypeError: Cannot read properties of undefined (reading '3')
+ ❯ src/components/audit/auditWindow812.test.tsx:350:22
+    348|     const d = DEMO.sessions[id('75424907')];
+    349|     render(<AuditPanel steps={d.steps} sessionId={d.cascade_id} />);
+    350|     expect(lastApply()[3]).toEqual({ ruleReader: null, sessionRules: n…
+       |                      ^
+    351|   });
+    352| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+   Start at  12:10:34
+   Duration  3.71s (transform 351ms, setup 0ms, collect 623ms, tests 2.08s, environment 704ms, prepare 92ms)
+```
+
+### RUN-8967 — MUT-029 restored
+- Время: 2026-11-26T11:10:38.090Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8967.log` (sha256 cd3f70cb7ea87bd6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2036ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  331ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:10:38
+   Duration  3.70s (transform 355ms, setup 0ms, collect 640ms, tests 2.04s, environment 695ms, prepare 113ms)
+```
+
+### MUT-029 — итог: 8.12 useAuditState: файлы читаются и без сессии
+- HEAD: `10bc5ff`
+- blob: `9e70c5e4f1fc40bdd0f21870056e24c28ac0dd96`
+- Файл: `src/components/audit/useAuditState.ts` (sha256: 8673010543a4552e436e0599d47b30f2898734363b06e9a384f628321a9a4423 · sha256 до/после: 8673010543a4 / 8673010543a4)
+- Мутация: `const readRules = source !== null;` → `const readRules = true;`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8965 (exit 0) · mutant RUN-8966 (exit 1) · restored RUN-8967 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 41 failed)**
+
+### MUT-030 — 8.12 useAuditState: не дожидаться файлов (начат)
+### RUN-8968 — MUT-030 baseline
+- Время: 2026-11-26T11:10:42.921Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8968.log` (sha256 6f89a72ca746c1c0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2038ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  331ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:10:43
+   Duration  3.69s (transform 364ms, setup 0ms, collect 642ms, tests 2.04s, environment 712ms, prepare 90ms)
+```
+
+### RUN-8969 — MUT-030 mutant
+- Время: 2026-11-26T11:10:47.602Z · длительность 4.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8969.log` (sha256 8ed13cb292e5ac08)
+
+```text
+   × 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 39ms
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 78ms
+   × 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 73ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 38 passed (41)
+--- tail ---
+              />
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по правилам ...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:231:19
+    229|     fireEvent.change(rootInput(), { target: { value: 'f:/AI/aoi_bench'…
+    230|     await act(async () => {});
+    231|     expect(screen.getByText('Читаю правила проекта…')).toBeTruthy();
+       |                   ^
+    232|     expect(verdict()).toBeNull();
+    233|     for (const [, root, , inputs] of applyMock.mock.calls) {
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
  Test Files  1 failed (1)
-      Tests  3 failed | 17 passed (20)
-   Start at  07:16:28
-   Duration  2.94s (transform 231ms, setup 0ms, collect 446ms, tests 1.39s, environment 773ms, prepare 103ms)
+      Tests  3 failed | 38 passed (41)
+   Start at  12:10:48
+   Duration  3.76s (transform 359ms, setup 0ms, collect 642ms, tests 2.10s, environment 698ms, prepare 84ms)
 ```
 
-### RUN-8856 — MUT-016 restored
-- Время: 2026-11-26T06:16:31.493Z · длительность 4.5s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
+### RUN-8970 — MUT-030 restored
+- Время: 2026-11-26T11:10:52.354Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8856.log` (sha256 c7bb8d919a0c9333)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8970.log` (sha256 6ab5a4b587dd2ed4)
 
 ```text
  Test Files  1 passed (1)
-      Tests  20 passed (20)
+      Tests  41 passed (41)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/audit/AuditPanel811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 1421ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2008ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  327ms
  Test Files  1 passed (1)
-      Tests  20 passed (20)
-   Start at  07:16:32
-   Duration  3.30s (transform 281ms, setup 0ms, collect 546ms, tests 1.42s, environment 887ms, prepare 118ms)
+      Tests  41 passed (41)
+   Start at  12:10:53
+   Duration  3.73s (transform 366ms, setup 0ms, collect 665ms, tests 2.01s, environment 715ms, prepare 103ms)
 ```
 
-### MUT-016 — итог: AuditPanel: в «Пусто» заголовки со счётом
-- HEAD: `99d0a13`
-- blob: `ca632b59bfa64969ac2a048f7767b1a88d2b7c40`
-- Файл: `src/components/audit/AuditPanel.tsx` (sha256: c581f98d296ffb8a47448ef3daadd0c81022b9bc21517d163b688fe5a42cf40e · sha256 до/после: c581f98d296f / c581f98d296f)
-- Мутация: `emptySections.map((sec) => sec.title).join(', ')` → `emptySections.map((sec) => sec.heading).join(', ')`
-- Команда: `npm test -- --run src/components/audit/AuditPanel811.test.tsx`
-- Прогоны: baseline RUN-8854 (exit 0) · mutant RUN-8855 (exit 1) · restored RUN-8856 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 20 failed)**
+### MUT-030 — итог: 8.12 useAuditState: не дожидаться файлов
+- HEAD: `10bc5ff`
+- blob: `9e70c5e4f1fc40bdd0f21870056e24c28ac0dd96`
+- Файл: `src/components/audit/useAuditState.ts` (sha256: 8673010543a4552e436e0599d47b30f2898734363b06e9a384f628321a9a4423 · sha256 до/после: 8673010543a4 / 8673010543a4)
+- Мутация: `if (config.workspaceRoot === '' || rulesStatus === 'loading')` → `if (config.workspaceRoot === '')`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8968 (exit 0) · mutant RUN-8969 (exit 1) · restored RUN-8970 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 41 failed)**
 
-### MUT-017 — SubagentsPanel: тона нет (начат)
-### RUN-8857 — MUT-017 baseline
-- Время: 2026-11-26T06:16:36.288Z · длительность 3.3s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
+### MUT-031 — 8.12 useAuditState: поздний ответ применяется (начат)
+### RUN-8971 — MUT-031 baseline
+- Время: 2026-11-26T11:10:57.185Z · длительность 4.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8857.log` (sha256 791eed43428910fc)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8971.log` (sha256 506862c2bcc1cba8)
 
 ```text
  Test Files  1 passed (1)
-      Tests  5 passed (5)
+      Tests  41 passed (41)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 348ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2068ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  328ms
  Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:16:37
-   Duration  2.07s (transform 156ms, setup 0ms, collect 347ms, tests 348ms, environment 914ms, prepare 167ms)
+      Tests  41 passed (41)
+   Start at  12:10:57
+   Duration  3.76s (transform 362ms, setup 0ms, collect 646ms, tests 2.07s, environment 724ms, prepare 93ms)
 ```
 
-### RUN-8858 — MUT-017 mutant
-- Время: 2026-11-26T06:16:39.692Z · длительность 3.2s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
+### RUN-8972 — MUT-031 mutant
+- Время: 2026-11-26T11:11:01.951Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8858.log` (sha256 a26dbae7aa1bc946)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8972.log` (sha256 62c2dc8f94215090)
 
 ```text
-   × «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов 86ms
-   × «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть 35ms
-AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
-AssertionError: expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 65ms
  Test Files  1 failed (1)
-      Tests  2 failed | 3 passed (5)
+      Tests  1 failed | 40 passed (41)
 --- tail ---
-     39|       ['✔ ', 'ok'], ['✔ ', 'ok'], ['✔ ', 'ok'],
-     40|       ['✘ ', 'error'], ['✘ ', 'error'],
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть
-AssertionError: expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
-- Expected
-+ Received
-  {
--   "? ": "warning",
--   "✔ ": "ok",
-+   "? ": null,
-+   "✔ ": null,
-  }
- ❯ src/components/subagents/subagents811.test.tsx:50:39
-     48|     expect(rows).toHaveLength(18);
-     49|     const tones = new Map(marks(rows).map(([m, t]) => [m, t]));
-     50|     expect(Object.fromEntries(tones)).toEqual({ '✔ ': 'ok', '? ': 'war…
-       |                                       ^
-     51|     expect(rows.filter((el) => el.getAttribute('data-tone') === 'warni…
-     52|     expect(rows.every((el) => el.hasAttribute('data-tone'))).toBe(true…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 3 passed (5)
-   Start at  07:16:40
-   Duration  2.06s (transform 158ms, setup 0ms, collect 399ms, tests 321ms, environment 863ms, prepare 137ms)
-```
-
-### RUN-8859 — MUT-017 restored
-- Время: 2026-11-26T06:16:42.986Z · длительность 3.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8859.log` (sha256 145fbc75c95ec717)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 273ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:16:43
-   Duration  1.87s (transform 115ms, setup 0ms, collect 297ms, tests 273ms, environment 888ms, prepare 110ms)
-```
-
-### MUT-017 — итог: SubagentsPanel: тона нет
-- HEAD: `99d0a13`
-- blob: `9b3cd8adc43637f2def46a1534532928a48bd59d`
-- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 8d92c47edbd36f0ed882dc480442855078bb01f018c661646d7e8129650c00f5 · sha256 до/после: 8d92c47edbd3 / 8d92c47edbd3)
-- Мутация: `data-tone={CLAIM_TONES[claim.slice(0, 2)]}` → `data-tone={undefined}`
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Прогоны: baseline RUN-8857 (exit 0) · mutant RUN-8858 (exit 1) · restored RUN-8859 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 5 failed)**
-
-### MUT-018 — SubagentsPanel: ✘ — warning (начат)
-### RUN-8860 — MUT-018 baseline
-- Время: 2026-11-26T06:16:46.209Z · длительность 3.2s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8860.log` (sha256 dacec5bb42e9052e)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 266ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:16:47
-   Duration  2.05s (transform 127ms, setup 0ms, collect 330ms, tests 266ms, environment 958ms, prepare 119ms)
-```
-
-### RUN-8861 — MUT-018 mutant
-- Время: 2026-11-26T06:16:49.462Z · длительность 3.2s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8861.log` (sha256 a50d02d7615af556)
-
-```text
-   × «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов 83ms
-AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
---- tail ---
-+     "warning",
-    ],
-    [
-      "✘ ",
--     "error",
-+     "warning",
-    ],
-    [
-      "✘ ",
--     "error",
-+     "warning",
-    ],
-  ]
- ❯ src/components/subagents/subagents811.test.tsx:38:25
-     36|     mount('99115745');
-     37|     const rows = claimRows().filter((el) => el.tagName === 'SPAN');
-     38|     expect(marks(rows)).toEqual([
-       |                         ^
-     39|       ['✔ ', 'ok'], ['✔ ', 'ok'], ['✔ ', 'ok'],
-     40|       ['✘ ', 'error'], ['✘ ', 'error'],
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
-   Start at  07:16:50
-   Duration  2.03s (transform 117ms, setup 0ms, collect 291ms, tests 318ms, environment 898ms, prepare 180ms)
-```
-
-### RUN-8862 — MUT-018 restored
-- Время: 2026-11-26T06:16:52.804Z · длительность 3.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8862.log` (sha256 e8bb63e4d6d96828)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 262ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:16:53
-   Duration  1.88s (transform 104ms, setup 0ms, collect 274ms, tests 262ms, environment 872ms, prepare 132ms)
-```
-
-### MUT-018 — итог: SubagentsPanel: ✘ — warning
-- HEAD: `99d0a13`
-- blob: `9b3cd8adc43637f2def46a1534532928a48bd59d`
-- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 8d92c47edbd36f0ed882dc480442855078bb01f018c661646d7e8129650c00f5 · sha256 до/после: 8d92c47edbd3 / 8d92c47edbd3)
-- Мутация: `'✘ ': 'error',` → `'✘ ': 'warning',`
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Прогоны: baseline RUN-8860 (exit 0) · mutant RUN-8861 (exit 1) · restored RUN-8862 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
-
-### MUT-019 — SubagentsPanel: ? — error (начат)
-### RUN-8863 — MUT-019 baseline
-- Время: 2026-11-26T06:16:56.030Z · длительность 3.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8863.log` (sha256 321f23a110a20e9b)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 273ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:16:57
-   Duration  1.83s (transform 106ms, setup 0ms, collect 276ms, tests 273ms, environment 860ms, prepare 122ms)
-```
-
-### RUN-8864 — MUT-019 mutant
-- Время: 2026-11-26T06:16:59.191Z · длительность 3.6s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8864.log` (sha256 61fae4b0e8e2e85d)
-
-```text
-   × «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть 67ms
-AssertionError: expected { '✔ ': 'ok', '? ': 'error' } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
- Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
---- tail ---
-   ✓ «Сабы» 8.11 — тон строк заявлений > T3 заголовок отчёта («Отчёт N: получен на шаге …») — без тона 25ms
-   ✓ «Сабы» 8.11 — тон строк заявлений > T4 значок отметки прежний: у ✘ — error, у ✔ — pass, у ? — question; символ отметки скрыт в .audit-mark 64ms
-   ✓ «Сабы» 8.11 — тон строк заявлений > T5 строки «Что нашёл AOI», «Саб» и списки файлов тона не получают 139ms
+   ✓ 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 61ms
+   ✓ 8.12 чтение файлов правил > W9 корень стёрт — «Не удалось определить корень», новых чтений нет 34ms
+   ✓ 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются 73ms
+   ✓ 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 66ms
+   ✓ 8.12 настройки аудита живут у сессии > W12 правила читаются при открытии сессии, ещё на «Ленте» (вкладка «Аудит» не открыта) 7ms
+   ✓ 8.12 AuditPanel без сессии > W13 свои настройки, файлы правил не читаются, вердикт сразу (75424907 — «Нарушения» 1/3) 16ms
+   ✓ 8.12 AuditPanel без сессии > W14 без сессии корень только из команд: 99115745 — «Не удалось определить корень» 2ms
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 22ms
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 20ms
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W17 ошибка чтения файлов — ruleReader: null; без сессии (AuditPanel) — все входы null 42ms
 ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть
-AssertionError: expected { '✔ ': 'ok', '? ': 'error' } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
-- Expected
-+ Received
-  {
--   "? ": "warning",
-+   "? ": "error",
-    "✔ ": "ok",
-  }
- ❯ src/components/subagents/subagents811.test.tsx:50:39
-     48|     expect(rows).toHaveLength(18);
-     49|     const tones = new Map(marks(rows).map(([m, t]) => [m, t]));
-     50|     expect(Object.fromEntries(tones)).toEqual({ '✔ ': 'ok', '? ': 'war…
-       |                                       ^
-     51|     expect(rows.filter((el) => el.getAttribute('data-tone') === 'warni…
-     52|     expect(rows.every((el) => el.hasAttribute('data-tone'))).toBe(true…
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ src/components/audit/auditWindow812.test.tsx:201:20
+    199|     const counts = countsText();
+    200|     await act(async () => first.resolve(DEMO.project_rules['f:/AI/Anti…
+    201|     expect(verdict()!.textContent).toBe(after);
+       |                    ^
+    202|     expect(countsText()).toBe(counts);
+    203|     // процесс без scripts/evidence.mjs в aoi_bench — пункты процесса …
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
  Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
-   Start at  07:17:00
-   Duration  2.46s (transform 183ms, setup 0ms, collect 427ms, tests 391ms, environment 1.09s, prepare 129ms)
+      Tests  1 failed | 40 passed (41)
+   Start at  12:11:02
+   Duration  3.68s (transform 354ms, setup 0ms, collect 636ms, tests 2.02s, environment 719ms, prepare 94ms)
 ```
 
-### RUN-8865 — MUT-019 restored
-- Время: 2026-11-26T06:17:02.926Z · длительность 3.3s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
+### RUN-8973 — MUT-031 restored
+- Время: 2026-11-26T11:11:06.584Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8865.log` (sha256 c7b19a994fb4b5d1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8973.log` (sha256 b2f4a15fec575e79)
 
 ```text
  Test Files  1 passed (1)
-      Tests  5 passed (5)
+      Tests  41 passed (41)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 296ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1999ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  316ms
  Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:17:03
-   Duration  2.11s (transform 131ms, setup 0ms, collect 316ms, tests 296ms, environment 871ms, prepare 118ms)
+      Tests  41 passed (41)
+   Start at  12:11:07
+   Duration  3.62s (transform 352ms, setup 0ms, collect 639ms, tests 2.00s, environment 689ms, prepare 92ms)
 ```
 
-### MUT-019 — итог: SubagentsPanel: ? — error
-- HEAD: `99d0a13`
-- blob: `9b3cd8adc43637f2def46a1534532928a48bd59d`
-- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 8d92c47edbd36f0ed882dc480442855078bb01f018c661646d7e8129650c00f5 · sha256 до/после: 8d92c47edbd3 / 8d92c47edbd3)
-- Мутация: `'? ': 'warning',` → `'? ': 'error',`
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Прогоны: baseline RUN-8863 (exit 0) · mutant RUN-8864 (exit 1) · restored RUN-8865 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
+### MUT-031 — итог: 8.12 useAuditState: поздний ответ применяется
+- HEAD: `10bc5ff`
+- blob: `9e70c5e4f1fc40bdd0f21870056e24c28ac0dd96`
+- Файл: `src/components/audit/useAuditState.ts` (sha256: 8673010543a4552e436e0599d47b30f2898734363b06e9a384f628321a9a4423 · sha256 до/после: 8673010543a4 / 8673010543a4)
+- Мутация: `if (!current) {` → `if (false) {`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8971 (exit 0) · mutant RUN-8972 (exit 1) · restored RUN-8973 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 41 failed)**
 
-### MUT-020 — SubagentsPanel: ключ по одному знаку (начат)
-### RUN-8866 — MUT-020 baseline
-- Время: 2026-11-26T06:17:06.467Z · длительность 3.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
+### MUT-032 — 8.12 useAuditState: проверка без файлов правил (начат)
+### RUN-8974 — MUT-032 baseline
+- Время: 2026-11-26T11:11:11.337Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8866.log` (sha256 1ef070399e83d7ba)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8974.log` (sha256 0b52705881b063a3)
 
 ```text
  Test Files  1 passed (1)
-      Tests  5 passed (5)
+      Tests  41 passed (41)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 259ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2014ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  327ms
  Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:17:07
-   Duration  1.91s (transform 115ms, setup 0ms, collect 287ms, tests 259ms, environment 936ms, prepare 115ms)
+      Tests  41 passed (41)
+   Start at  12:11:12
+   Duration  3.65s (transform 341ms, setup 0ms, collect 604ms, tests 2.01s, environment 721ms, prepare 92ms)
 ```
 
-### RUN-8867 — MUT-020 mutant
-- Время: 2026-11-26T06:17:09.631Z · длительность 2.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
+### RUN-8975 — MUT-032 mutant
+- Время: 2026-11-26T11:11:15.956Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8867.log` (sha256 f439014a5dc39054)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8975.log` (sha256 cb48da7976183a5d)
 
 ```text
-   × «Сабы» 8.11 — тон строк заявлений > T1 99115745: ✔ — ok, ✘ — error (3 и 3), по порядку карточек и отчётов 65ms
-   × «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть 36ms
-AssertionError: expected [ Array(6) ] to deeply equal [ Array(6) ]
-AssertionError: expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 155ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 70ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 28ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 75424907-12ef-4f9d-b183-6f53a070d806: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 68ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 31ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 30ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 31ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 20ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 29ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 31ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 31ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 48ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 41ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 7363ff4a-5f34-40b5-85c8-0b899c254816: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 63ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 75424907-12ef-4f9d-b183-6f53a070d806: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 85ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 33ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 34ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 50ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 29ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 32ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 33ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 46ms
+   × 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 50ms
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 69ms
+   × 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются 22ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 66ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 17ms
+AssertionError: expected 'Ошибок: 1 · Предупреждений: 2' to be 'Ошибок: 1 · Предупреждений: 1' // Object.is equality
+AssertionError: expected 'Ошибок: 0 · Предупреждений: 2' to be 'Ошибок: 0 · Предупреждений: 1' // Object.is equality
+AssertionError: expected 'Ошибок: 1 · Предупреждений: 3' to be 'Ошибок: 1 · Предупреждений: 2' // Object.is equality
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+AssertionError: expected 'Ошибок: 2 · Предупреждений: 3' to be 'Ошибок: 2 · Предупреждений: 2' // Object.is equality
+AssertionError: expected 'Вердикт: Предупреждения' to be 'Вердикт: Чисто' // Object.is equality
+AssertionError: expected 'Ошибок: 2 · Предупреждений: 2' to be 'Ошибок: 2 · Предупреждений: 1' // Object.is equality
+AssertionError: expected 'AB486B7AD1DE37FF8AD708630DBF7C2C06749…' to be '8ACFC4710AA7E15AA993B529395ADCBFC4ADF…' // Object.is equality
+AssertionError: expected 'D6BA941DFE8A4A89B7FDA09070EC0C86AD74C…' to be '34838C2D4D8E6971C970E5D09EEBA044FD3BF…' // Object.is equality
+AssertionError: expected '6F7E5A8C702E58D8EE9E8460178F6DACFC107…' to be 'CB2DF2C64B3F2675C4D592859A76AFA51AEA4…' // Object.is equality
+AssertionError: expected '52004BBE2F30DE5F84091B8D9A683FD5D3EEE…' to be '31E27C49383749CB01C17687DF29280C00F8E…' // Object.is equality
+AssertionError: expected 'A8965AD21E3406025EDDF61F96E123EE9536A…' to be 'C9002097BB412D8ECF04CCA8506953D51ACE8…' // Object.is equality
+AssertionError: expected '4942BC8717D9A865D8E5299C0AB597BDCFFF3…' to be '80D242E6951F69C9383E568FB935017E71AD4…' // Object.is equality
+AssertionError: expected 'F2E0FAB7A382DF407E22348B4281060C64AFF…' to be 'A4E4003EA94224F5D97DC907293C25B099CF2…' // Object.is equality
+AssertionError: expected 'EBCB17C10C633FB51F0A03C032F3512F2C7CF…' to be '1F8242C29BDB0D8219A371695EFEF721497E0…' // Object.is equality
+AssertionError: expected 'DD9D7334274A4203C3B15BFD65F449DE2E3A9…' to be 'D4327A094BD77534D43114D78E6EFEB7EF3E5…' // Object.is equality
+AssertionError: expected '02F97787EC435A833A9A40F0DF6ADFC39CF95…' to be '54D39D0616349CFC371D4E989D1ED23977EC9…' // Object.is equality
+AssertionError: expected 'B1BDFC98038C770E5C4E1A3D3393C66A62DE9…' to be '106171DDD921974C0E20C37371D79F5250D59…' // Object.is equality
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+AssertionError: expected 'Процесс (0 из 2 не выполнено)' to be 'Процесс (0 из 0 не выполнено)' // Object.is equality
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
  Test Files  1 failed (1)
-      Tests  2 failed | 3 passed (5)
+      Tests  27 failed | 14 passed (41)
 --- tail ---
-     39|       ['✔ ', 'ok'], ['✔ ', 'ok'], ['✔ ', 'ok'],
-     40|       ['✘ ', 'error'], ['✘ ', 'error'],
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+Expected: "Вердикт: Предупреждения"
+Received: "Вердикт: Нарушения"
+ ❯ src/components/audit/auditWindow812.test.tsx:278:36
+    276|     expect(processBox().checked).toBe(true);
+    277|     expect(rulesMock.mock.calls).toEqual([['f:/AI/Antigravity'], ['f:/…
+    278|     expect(verdict()!.textContent).toBe(`Вердикт: ${LABEL[CLI.sessions…
+       |                                    ^
+    279|   });
+    280| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/27]⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа
+TypeError: Cannot read properties of null (reading 'homeDir')
+ ❯ src/components/audit/auditWindow812.test.tsx:323:31
+    321|     expect(inputs.parentCascadeId).toBeNull();
+    322|     const files = DEMO.project_rules['f:/AI/Antigravity'];
+    323|     expect(inputs.ruleReader!.homeDir).toBe(files.home_dir);
+       |                               ^
+    324|     const cfg = files.files.find((f) => f.path.endsWith('/scripts/evid…
+    325|     expect(inputs.ruleReader!.readText('f:/AI/Antigravity/scripts/evid…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/27]⎯
+ Test Files  1 failed (1)
+      Tests  27 failed | 14 passed (41)
+   Start at  12:11:16
+   Duration  3.65s (transform 351ms, setup 0ms, collect 626ms, tests 2.01s, environment 705ms, prepare 97ms)
+```
+
+### RUN-8976 — MUT-032 restored
+- Время: 2026-11-26T11:11:20.550Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8976.log` (sha256 ba91e7356edc175b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2050ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  332ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:11:21
+   Duration  3.72s (transform 352ms, setup 0ms, collect 622ms, tests 2.05s, environment 752ms, prepare 94ms)
+```
+
+### MUT-032 — итог: 8.12 useAuditState: проверка без файлов правил
+- HEAD: `10bc5ff`
+- blob: `9e70c5e4f1fc40bdd0f21870056e24c28ac0dd96`
+- Файл: `src/components/audit/useAuditState.ts` (sha256: 8673010543a4552e436e0599d47b30f2898734363b06e9a384f628321a9a4423 · sha256 до/после: 8673010543a4 / 8673010543a4)
+- Мутация: `ruleReader: rulesFiles !== null ? ruleReaderFromFiles(rulesFiles) : null,` → `ruleReader: null,`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8974 (exit 0) · mutant RUN-8975 (exit 1) · restored RUN-8976 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 27 из 41 failed)**
+
+### MUT-033 — 8.12 useAuditState: правила сессии null (начат)
+### RUN-8977 — MUT-033 baseline
+- Время: 2026-11-26T11:11:25.382Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8977.log` (sha256 37e7781012981170)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2012ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  326ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:11:26
+   Duration  3.66s (transform 360ms, setup 0ms, collect 634ms, tests 2.01s, environment 708ms, prepare 93ms)
+```
+
+### RUN-8978 — MUT-033 mutant
+- Время: 2026-11-26T11:11:30.027Z · длительность 4.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8978.log` (sha256 3a83614a5b6eb79e)
+
+```text
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 31ms
+AssertionError: expected null to deeply equal { …(3) }
+ Test Files  1 failed (1)
+      Tests  1 failed | 40 passed (41)
+--- tail ---
+    "f:\\AI\\Antigravity\\.agents\\rules\\invariants.md",
+    "f:\\AI\\Antigravity\\.agents\\rules\\roles.md",
+    "f:\\AI\\Antigravity\\.agents\\rules\\safety.md",
+    "f:\\AI\\Antigravity\\.agents\\rules\\test-evidence.md",
+    "f:\\AI\\Antigravity\\.agents\\rules\\workflow.md",
+    "C:\\Users\\Admin\\.gemini\\config\\rules\\Memory.md",
+    "C:\\Users\\Admin\\.gemini\\config\\rules\\project-state.md",
+    "C:\\Users\\Admin\\.gemini\\config\\rules\\safety.md",
+    "C:\\Users\\Admin\\.gemini\\config\\rules\\slash-commands.md",
+  ],
+}
++ Received: 
+null
+ ❯ src/components/audit/auditWindow812.test.tsx:319:33
+    317|     expect(root).toBe('f:/AI/Antigravity');
+    318|     expect(options).toEqual({ autoRules: true, process: true });
+    319|     expect(inputs.sessionRules).toEqual(d.session_rules);
+       |                                 ^
+    320|     expect(inputs.trajectoryType).toBe(4);
+    321|     expect(inputs.parentCascadeId).toBeNull();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 40 passed (41)
+   Start at  12:11:30
+   Duration  3.80s (transform 365ms, setup 0ms, collect 638ms, tests 2.09s, environment 702ms, prepare 99ms)
+```
+
+### RUN-8979 — MUT-033 restored
+- Время: 2026-11-26T11:11:34.773Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8979.log` (sha256 e673ec6f9d0c3445)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1960ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  322ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:11:35
+   Duration  3.64s (transform 388ms, setup 0ms, collect 673ms, tests 1.96s, environment 693ms, prepare 100ms)
+```
+
+### MUT-033 — итог: 8.12 useAuditState: правила сессии null
+- HEAD: `10bc5ff`
+- blob: `9e70c5e4f1fc40bdd0f21870056e24c28ac0dd96`
+- Файл: `src/components/audit/useAuditState.ts` (sha256: 8673010543a4552e436e0599d47b30f2898734363b06e9a384f628321a9a4423 · sha256 до/после: 8673010543a4 / 8673010543a4)
+- Мутация: `const sessionRules = source?.sessionRules ?? null;` → `const sessionRules = null;`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8977 (exit 0) · mutant RUN-8978 (exit 1) · restored RUN-8979 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 41 failed)**
+
+### MUT-034 — 8.12 useAuditState: тип траектории null (начат)
+### RUN-8980 — MUT-034 baseline
+- Время: 2026-11-26T11:11:39.538Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8980.log` (sha256 58223d62620b4e83)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2050ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  312ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:11:40
+   Duration  3.70s (transform 365ms, setup 0ms, collect 647ms, tests 2.05s, environment 696ms, prepare 84ms)
+```
+
+### RUN-8981 — MUT-034 mutant
+- Время: 2026-11-26T11:11:44.242Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8981.log` (sha256 a69888a69fad277f)
+
+```text
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 26ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 27ms
+AssertionError: expected null to be 4 // Object.is equality
+AssertionError: expected null to be 22 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+--- tail ---
+    318|     expect(options).toEqual({ autoRules: true, process: true });
+    319|     expect(inputs.sessionRules).toEqual(d.session_rules);
+    320|     expect(inputs.trajectoryType).toBe(4);
+       |                                   ^
+    321|     expect(inputs.parentCascadeId).toBeNull();
+    322|     const files = DEMO.project_rules['f:/AI/Antigravity'];
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/subagents/subagents811.test.tsx > «Сабы» 8.11 — тон строк заявлений > T2 fbb4319e: ? — warning, ✔ — ok; у каждого заявления тон есть
-AssertionError: expected { '✔ ': null, '? ': null } to deeply equal { '✔ ': 'ok', '? ': 'warning' }
-- Expected
-+ Received
-  {
--   "? ": "warning",
--   "✔ ": "ok",
-+   "? ": null,
-+   "✔ ": null,
-  }
- ❯ src/components/subagents/subagents811.test.tsx:50:39
-     48|     expect(rows).toHaveLength(18);
-     49|     const tones = new Map(marks(rows).map(([m, t]) => [m, t]));
-     50|     expect(Object.fromEntries(tones)).toEqual({ '✔ ': 'ok', '? ': 'war…
-       |                                       ^
-     51|     expect(rows.filter((el) => el.getAttribute('data-tone') === 'warni…
-     52|     expect(rows.every((el) => el.hasAttribute('data-tone'))).toBe(true…
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false
+AssertionError: expected null to be 22 // Object.is equality
+- Expected: 
+22
++ Received: 
+null
+ ❯ src/components/audit/auditWindow812.test.tsx:332:35
+    330|     await openAudit({ ...d, trajectory: { ...d.trajectory, trajectory_…
+    331|     let [, , options, inputs] = lastApply();
+    332|     expect(inputs.trajectoryType).toBe(22);
+       |                                   ^
+    333|     expect(inputs.sessionRules).toBeNull();
+    334|     expect(inputs.parentCascadeId).toBe(d.parent_cascade_id);
 ⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
  Test Files  1 failed (1)
-      Tests  2 failed | 3 passed (5)
-   Start at  07:17:10
-   Duration  1.81s (transform 107ms, setup 0ms, collect 274ms, tests 277ms, environment 843ms, prepare 120ms)
+      Tests  2 failed | 39 passed (41)
+   Start at  12:11:44
+   Duration  3.64s (transform 370ms, setup 0ms, collect 675ms, tests 1.98s, environment 679ms, prepare 92ms)
 ```
 
-### RUN-8868 — MUT-020 restored
-- Время: 2026-11-26T06:17:12.641Z · длительность 2.9s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
+### RUN-8982 — MUT-034 restored
+- Время: 2026-11-26T11:11:48.838Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8868.log` (sha256 4da78e673e9114e1)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8982.log` (sha256 1453ce47f0a53485)
 
 ```text
  Test Files  1 passed (1)
-      Tests  5 passed (5)
+      Tests  41 passed (41)
 --- tail ---
 > antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/subagents/subagents811.test.tsx
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
  RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/subagents/subagents811.test.tsx (5 tests) 277ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2051ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  331ms
  Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  07:17:13
-   Duration  1.83s (transform 111ms, setup 0ms, collect 290ms, tests 277ms, environment 858ms, prepare 134ms)
+      Tests  41 passed (41)
+   Start at  12:11:49
+   Duration  3.68s (transform 363ms, setup 0ms, collect 642ms, tests 2.05s, environment 692ms, prepare 85ms)
 ```
 
-### MUT-020 — итог: SubagentsPanel: ключ по одному знаку
-- HEAD: `99d0a13`
-- blob: `9b3cd8adc43637f2def46a1534532928a48bd59d`
-- Файл: `src/components/subagents/SubagentsPanel.tsx` (sha256: 8d92c47edbd36f0ed882dc480442855078bb01f018c661646d7e8129650c00f5 · sha256 до/после: 8d92c47edbd3 / 8d92c47edbd3)
-- Мутация: `CLAIM_TONES[claim.slice(0, 2)]` → `CLAIM_TONES[claim.slice(0, 1)]`
-- Команда: `npm test -- --run src/components/subagents/subagents811.test.tsx`
-- Прогоны: baseline RUN-8866 (exit 0) · mutant RUN-8867 (exit 1) · restored RUN-8868 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 5 failed)**
+### MUT-034 — итог: 8.12 useAuditState: тип траектории null
+- HEAD: `10bc5ff`
+- blob: `9e70c5e4f1fc40bdd0f21870056e24c28ac0dd96`
+- Файл: `src/components/audit/useAuditState.ts` (sha256: 8673010543a4552e436e0599d47b30f2898734363b06e9a384f628321a9a4423 · sha256 до/после: 8673010543a4 / 8673010543a4)
+- Мутация: `const trajectoryType = source?.trajectoryType ?? null;` → `const trajectoryType = null;`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8980 (exit 0) · mutant RUN-8981 (exit 1) · restored RUN-8982 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 41 failed)**
 
-### RUN-8869 — capture UNIT_RESULTS.md
-- Время: 2026-11-26T06:17:30.572Z · длительность 181.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### MUT-035 — 8.12 AuditPanel: нет строки ошибки (начат)
+### RUN-8983 — MUT-035 baseline
+- Время: 2026-11-26T11:11:53.693Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8983.log` (sha256 1dea0d046aabe21a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2049ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  326ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:11:54
+   Duration  3.69s (transform 348ms, setup 0ms, collect 620ms, tests 2.05s, environment 720ms, prepare 91ms)
+```
+
+### RUN-8984 — MUT-035 mutant
+- Время: 2026-11-26T11:11:58.388Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8984.log` (sha256 87cc427d07eeda7e)
+
+```text
+   × 8.12 чтение файлов правил > W6 ошибка чтения — сообщение с текстом ошибки, вердикт без файлов правил (75424907 — «Нарушения» 1/3) 186ms
+   × 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules» 169ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+--- tail ---
+              Сверять правки защищённых файлов с заданием
+            </label>
+            <label>
+              <input
+                checked=""
+                type="checkbox"
+              />
+              Процесс по правилам проекта
+            </label>...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:170:19
+    168|     rulesMock.mockRejectedValue('сбой IPC');
+    169|     await openAudit(DEMO.sessions[id('75424907')]);
+    170|     expect(screen.getByRole('alert').textContent).toContain('не прочит…
+       |                   ^
+    171|     for (const bad of [undefined, null, 'x', { files: [] }, { dirs: []…
+    172|       cleanup();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+   Start at  12:11:59
+   Duration  3.75s (transform 355ms, setup 0ms, collect 635ms, tests 2.13s, environment 695ms, prepare 93ms)
+```
+
+### RUN-8985 — MUT-035 restored
+- Время: 2026-11-26T11:12:03.069Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8985.log` (sha256 82bc59510b3166d6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2129ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  349ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:12:03
+   Duration  3.76s (transform 339ms, setup 0ms, collect 607ms, tests 2.13s, environment 733ms, prepare 85ms)
+```
+
+### MUT-035 — итог: 8.12 AuditPanel: нет строки ошибки
+- HEAD: `10bc5ff`
+- blob: `4d15dbe513886f2016cf0c51f38ec9a55027f33d`
+- Файл: `src/components/audit/AuditPanel.tsx` (sha256: 0f05c0511f30fc268e90193ef2ae0ccaf9217795511c2392c9a3ba282605535d · sha256 до/после: 0f05c0511f30 / 0f05c0511f30)
+- Мутация: `{audit.rulesError !== null && (` → `{false && (`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8983 (exit 0) · mutant RUN-8984 (exit 1) · restored RUN-8985 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 41 failed)**
+
+### MUT-036 — 8.12 AuditPanel: audit не используется (начат)
+### RUN-8986 — MUT-036 baseline
+- Время: 2026-11-26T11:12:07.943Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8986.log` (sha256 3f6589b404490100)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2042ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  330ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:12:08
+   Duration  3.66s (transform 353ms, setup 0ms, collect 625ms, tests 2.04s, environment 689ms, prepare 93ms)
+```
+
+### RUN-8987 — MUT-036 mutant
+- Время: 2026-11-26T11:12:12.584Z · длительность 26.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8987.log` (sha256 b3d100beff981c15)
+
+```text
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1137ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1032ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 75424907-12ef-4f9d-b183-6f53a070d806: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 71ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1027ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1014ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1029ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1020ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1023ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1027ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1035ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 7363ff4a-5f34-40b5-85c8-0b899c254816: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 80ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 75424907-12ef-4f9d-b183-6f53a070d806: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 122ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1016ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1028ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1021ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1025ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1016ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1027ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1024ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты 1040ms
+   × 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 52ms
+   × 8.12 чтение файлов правил > W6 ошибка чтения — сообщение с текстом ошибки, вердикт без файлов правил (75424907 — «Нарушения» 1/3) 230ms
+   × 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules» 195ms
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 79ms
+   × 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 105ms
+   × 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются 33ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 1071ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 1028ms
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected '6F7E5A8C702E58D8EE9E8460178F6DACFC107…' to be 'CB2DF2C64B3F2675C4D592859A76AFA51AEA4…' // Object.is equality
+AssertionError: expected '52004BBE2F30DE5F84091B8D9A683FD5D3EEE…' to be '31E27C49383749CB01C17687DF29280C00F8E…' // Object.is equality
+AssertionError: expected [ [ 'f:/AI/Antigravity' ] ] to deeply equal [ [ 'f:/AI/Antigravity' ], …(1) ]
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  31 failed | 10 passed (41)
+--- tail ---
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:231:19
+    229|     fireEvent.change(rootInput(), { target: { value: 'f:/AI/aoi_bench'…
+    230|     await act(async () => {});
+    231|     expect(screen.getByText('Читаю правила проекта…')).toBeTruthy();
+       |                   ^
+    232|     expect(verdict()).toBeNull();
+    233|     for (const [, root, , inputs] of applyMock.mock.calls) {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/31]⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+Expected: "Вердикт: Предупреждения"
+Received: "Вердикт: Нарушения"
+ ❯ src/components/audit/auditWindow812.test.tsx:255:36
+    253|   it('W10 снятая галочка и вердикт сохраняются при переходе на «Ленту»…
+    254|     await openAudit(DEMO.sessions[id('75424907')]);
+    255|     expect(verdict()!.textContent).toBe('Вердикт: Предупреждения');
+       |                                    ^
+    256|     fireEvent.click(screen.getByText('Настройки проверки'));
+    257|     fireEvent.click(processBox());
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/31]⎯
+ Test Files  1 failed (1)
+      Tests  31 failed | 10 passed (41)
+   Start at  12:12:13
+   Duration  25.80s (transform 355ms, setup 0ms, collect 631ms, tests 24.15s, environment 698ms, prepare 110ms)
+```
+
+### RUN-8988 — MUT-036 restored
+- Время: 2026-11-26T11:12:39.336Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8988.log` (sha256 2ec6dd2dba0d6fdb)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2073ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  327ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:12:40
+   Duration  3.73s (transform 364ms, setup 0ms, collect 633ms, tests 2.07s, environment 725ms, prepare 89ms)
+```
+
+### MUT-036 — итог: 8.12 AuditPanel: audit не используется
+- HEAD: `10bc5ff`
+- blob: `4d15dbe513886f2016cf0c51f38ec9a55027f33d`
+- Файл: `src/components/audit/AuditPanel.tsx` (sha256: 0f05c0511f30fc268e90193ef2ae0ccaf9217795511c2392c9a3ba282605535d · sha256 до/после: 0f05c0511f30 / 0f05c0511f30)
+- Мутация: `if (audit !== undefined) {` → `if (false) {`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8986 (exit 0) · mutant RUN-8987 (exit 1) · restored RUN-8988 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 31 из 41 failed)**
+
+### MUT-037 — 8.12 AuditPanel: чтение файлов у AuditPanel без сессии (начат)
+### RUN-8989 — MUT-037 baseline
+- Время: 2026-11-26T11:12:44.206Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8989.log` (sha256 d06eee9ecc8699b5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2006ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  318ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:12:44
+   Duration  3.70s (transform 359ms, setup 0ms, collect 632ms, tests 2.01s, environment 691ms, prepare 91ms)
+```
+
+### RUN-8990 — MUT-037 mutant
+- Время: 2026-11-26T11:12:48.875Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8990.log` (sha256 6661e91c55c51ff7)
+
+```text
+   × 8.12 AuditPanel без сессии > W13 свои настройки, файлы правил не читаются, вердикт сразу (75424907 — «Нарушения» 1/3) 5ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W17 ошибка чтения файлов — ruleReader: null; без сессии (AuditPanel) — все входы null 33ms
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 AuditPanel без сессии > W13 свои настройки, файлы правил не читаются, вердикт сразу (75424907 — «Нарушения» 1/3)
+TypeError: Cannot read properties of null (reading 'textContent')
+ ❯ src/components/audit/auditWindow812.test.tsx:294:20
+    292|     const d = DEMO.sessions[id('75424907')];
+    293|     render(<AuditPanel steps={d.steps} sessionId={d.cascade_id} />);
+    294|     expect(verdict()!.textContent).toBe('Вердикт: Нарушения');
+       |                    ^
+    295|     expect(countsText()).toBe('Ошибок: 1 · Предупреждений: 3');
+    296|     await act(async () => {});
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W17 ошибка чтения файлов — ruleReader: null; без сессии (AuditPanel) — все входы null
+TypeError: Cannot read properties of undefined (reading '3')
+ ❯ src/components/audit/auditWindow812.test.tsx:350:22
+    348|     const d = DEMO.sessions[id('75424907')];
+    349|     render(<AuditPanel steps={d.steps} sessionId={d.cascade_id} />);
+    350|     expect(lastApply()[3]).toEqual({ ruleReader: null, sessionRules: n…
+       |                      ^
+    351|   });
+    352| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+   Start at  12:12:49
+   Duration  3.70s (transform 363ms, setup 0ms, collect 642ms, tests 2.03s, environment 729ms, prepare 94ms)
+```
+
+### RUN-8991 — MUT-037 restored
+- Время: 2026-11-26T11:12:53.521Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8991.log` (sha256 c3dd17b3d3fb2a4b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2067ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  330ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:12:54
+   Duration  3.68s (transform 357ms, setup 0ms, collect 636ms, tests 2.07s, environment 690ms, prepare 92ms)
+```
+
+### MUT-037 — итог: 8.12 AuditPanel: чтение файлов у AuditPanel без сессии
+- HEAD: `10bc5ff`
+- blob: `4d15dbe513886f2016cf0c51f38ec9a55027f33d`
+- Файл: `src/components/audit/AuditPanel.tsx` (sha256: 0f05c0511f30fc268e90193ef2ae0ccaf9217795511c2392c9a3ba282605535d · sha256 до/после: 0f05c0511f30 / 0f05c0511f30)
+- Мутация: `const audit = useAuditState(steps, null);` → `const audit = useAuditState(steps, { workspaceUri: null, sessionRules: null, parentCascadeId: null, trajectoryType: null });`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8989 (exit 0) · mutant RUN-8990 (exit 1) · restored RUN-8991 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 41 failed)**
+
+### MUT-038 — 8.12 AuditPanel: текст ожидания правил (начат)
+### RUN-8992 — MUT-038 baseline
+- Время: 2026-11-26T11:12:58.333Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8992.log` (sha256 26f8c9bf327e8f4d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2071ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  325ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:12:59
+   Duration  3.72s (transform 358ms, setup 0ms, collect 631ms, tests 2.07s, environment 699ms, prepare 110ms)
+```
+
+### RUN-8993 — MUT-038 mutant
+- Время: 2026-11-26T11:13:03.044Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8993.log` (sha256 b159205fbb49fd30)
+
+```text
+   × 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 19ms
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 21ms
+   × 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 56ms
+ Test Files  1 failed (1)
+      Tests  3 failed | 38 passed (41)
+--- tail ---
+        <p
+          role="status"
+        >
+          Загрузка…
+        </p>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:231:19
+    229|     fireEvent.change(rootInput(), { target: { value: 'f:/AI/aoi_bench'…
+    230|     await act(async () => {});
+    231|     expect(screen.getByText('Читаю правила проекта…')).toBeTruthy();
+       |                   ^
+    232|     expect(verdict()).toBeNull();
+    233|     for (const [, root, , inputs] of applyMock.mock.calls) {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 38 passed (41)
+   Start at  12:13:03
+   Duration  3.61s (transform 358ms, setup 0ms, collect 631ms, tests 1.97s, environment 698ms, prepare 87ms)
+```
+
+### RUN-8994 — MUT-038 restored
+- Время: 2026-11-26T11:13:07.616Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8994.log` (sha256 9b861965f25a59d7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1964ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  317ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:13:08
+   Duration  3.65s (transform 359ms, setup 0ms, collect 626ms, tests 1.96s, environment 718ms, prepare 111ms)
+```
+
+### MUT-038 — итог: 8.12 AuditPanel: текст ожидания правил
+- HEAD: `10bc5ff`
+- blob: `4d15dbe513886f2016cf0c51f38ec9a55027f33d`
+- Файл: `src/components/audit/AuditPanel.tsx` (sha256: 0f05c0511f30fc268e90193ef2ae0ccaf9217795511c2392c9a3ba282605535d · sha256 до/после: 0f05c0511f30 / 0f05c0511f30)
+- Мутация: `Читаю правила проекта…` → `Загрузка…`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8992 (exit 0) · mutant RUN-8993 (exit 1) · restored RUN-8994 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 41 failed)**
+
+### MUT-039 — 8.12 SessionPane: workspace_uri не передаётся (начат)
+### RUN-8995 — MUT-039 baseline
+- Время: 2026-11-26T11:13:12.396Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8995.log` (sha256 8aa7233d99647070)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1975ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  329ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:13:13
+   Duration  3.62s (transform 368ms, setup 0ms, collect 651ms, tests 1.98s, environment 696ms, prepare 92ms)
+```
+
+### RUN-8996 — MUT-039 mutant
+- Время: 2026-11-26T11:13:16.984Z · длительность 26.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8996.log` (sha256 3af0166682632aa6)
+
+```text
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1136ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1026ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1019ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1018ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1023ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1027ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1017ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1013ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1019ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1018ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1012ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1028ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1024ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1018ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1044ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1023ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты 1017ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 1059ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 1014ms
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+ Test Files  1 failed (1)
+      Tests  22 failed | 19 passed (41)
+--- tail ---
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+ Test Files  1 failed (1)
+      Tests  22 failed | 19 passed (41)
+   Start at  12:13:17
+   Duration  25.60s (transform 354ms, setup 0ms, collect 627ms, tests 23.95s, environment 695ms, prepare 93ms)
+```
+
+### RUN-8997 — MUT-039 restored
+- Время: 2026-11-26T11:13:43.549Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8997.log` (sha256 e9fd686d494dfc72)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2055ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  325ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:13:44
+   Duration  3.72s (transform 353ms, setup 0ms, collect 627ms, tests 2.05s, environment 739ms, prepare 87ms)
+```
+
+### MUT-039 — итог: 8.12 SessionPane: workspace_uri не передаётся
+- HEAD: `10bc5ff`
+- blob: `f8c2bd05b8179dd3ff40229eb7759094c2267a70`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: 8e8d6b9d462fb334ed0339a9b51fbd68cdfdb2341c619284315de718aa6eb995 · sha256 до/после: 8e8d6b9d462f / 8e8d6b9d462f)
+- Мутация: `workspaceUri: details.workspace_uri ?? null,` → `workspaceUri: null,`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8995 (exit 0) · mutant RUN-8996 (exit 1) · restored RUN-8997 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 22 из 41 failed)**
+
+### MUT-040 — 8.12 SessionPane: audit не передаётся (начат)
+### RUN-8998 — MUT-040 baseline
+- Время: 2026-11-26T11:13:48.423Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8998.log` (sha256 1edb4519602306aa)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2003ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  328ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:13:49
+   Duration  3.65s (transform 354ms, setup 0ms, collect 634ms, tests 2.00s, environment 694ms, prepare 102ms)
+```
+
+### RUN-8999 — MUT-040 mutant
+- Время: 2026-11-26T11:13:53.073Z · длительность 26.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8999.log` (sha256 1efc14bd6d19dbfb)
+
+```text
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1140ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1030ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1027ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 75424907-12ef-4f9d-b183-6f53a070d806: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 76ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1026ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1017ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1021ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1016ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1019ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1015ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1023ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1024ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1032ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 7363ff4a-5f34-40b5-85c8-0b899c254816: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 81ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 75424907-12ef-4f9d-b183-6f53a070d806: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 125ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1026ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1021ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1013ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1017ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1019ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1018ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1019ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты 1022ms
+   × 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 51ms
+   × 8.12 чтение файлов правил > W6 ошибка чтения — сообщение с текстом ошибки, вердикт без файлов правил (75424907 — «Нарушения» 1/3) 185ms
+   × 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules» 204ms
+   × 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 78ms
+   × 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 108ms
+   × 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются 34ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 1071ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 1016ms
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected null not to be null
+AssertionError: expected '6F7E5A8C702E58D8EE9E8460178F6DACFC107…' to be 'CB2DF2C64B3F2675C4D592859A76AFA51AEA4…' // Object.is equality
+AssertionError: expected '52004BBE2F30DE5F84091B8D9A683FD5D3EEE…' to be '31E27C49383749CB01C17687DF29280C00F8E…' // Object.is equality
+AssertionError: expected [ [ 'f:/AI/Antigravity' ] ] to deeply equal [ [ 'f:/AI/Antigravity' ], …(1) ]
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  31 failed | 10 passed (41)
+--- tail ---
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow812.test.tsx:231:19
+    229|     fireEvent.change(rootInput(), { target: { value: 'f:/AI/aoi_bench'…
+    230|     await act(async () => {});
+    231|     expect(screen.getByText('Читаю правила проекта…')).toBeTruthy();
+       |                   ^
+    232|     expect(verdict()).toBeNull();
+    233|     for (const [, root, , inputs] of applyMock.mock.calls) {
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/31]⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются
+AssertionError: expected 'Вердикт: Нарушения' to be 'Вердикт: Предупреждения' // Object.is equality
+Expected: "Вердикт: Предупреждения"
+Received: "Вердикт: Нарушения"
+ ❯ src/components/audit/auditWindow812.test.tsx:255:36
+    253|   it('W10 снятая галочка и вердикт сохраняются при переходе на «Ленту»…
+    254|     await openAudit(DEMO.sessions[id('75424907')]);
+    255|     expect(verdict()!.textContent).toBe('Вердикт: Предупреждения');
+       |                                    ^
+    256|     fireEvent.click(screen.getByText('Настройки проверки'));
+    257|     fireEvent.click(processBox());
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/31]⎯
+ Test Files  1 failed (1)
+      Tests  31 failed | 10 passed (41)
+   Start at  12:13:53
+   Duration  25.72s (transform 353ms, setup 0ms, collect 623ms, tests 24.06s, environment 738ms, prepare 86ms)
+```
+
+### RUN-9000 — MUT-040 restored
+- Время: 2026-11-26T11:14:19.754Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9000.log` (sha256 1f063b81146a93d2)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1989ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  327ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:14:20
+   Duration  3.69s (transform 410ms, setup 0ms, collect 696ms, tests 1.99s, environment 693ms, prepare 92ms)
+```
+
+### MUT-040 — итог: 8.12 SessionPane: audit не передаётся
+- HEAD: `10bc5ff`
+- blob: `f8c2bd05b8179dd3ff40229eb7759094c2267a70`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: 8e8d6b9d462fb334ed0339a9b51fbd68cdfdb2341c619284315de718aa6eb995 · sha256 до/после: 8e8d6b9d462f / 8e8d6b9d462f)
+- Мутация: `<AuditPanel steps={details.steps} sessionId={details.cascade_id} audit={audit} />` → `<AuditPanel steps={details.steps} sessionId={details.cascade_id} />`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-8998 (exit 0) · mutant RUN-8999 (exit 1) · restored RUN-9000 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 31 из 41 failed)**
+
+### MUT-041 — 8.12 SessionPane: родитель не передаётся (начат)
+### RUN-9001 — MUT-041 baseline
+- Время: 2026-11-26T11:14:24.568Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9001.log` (sha256 df0f984fedc4b58f)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1983ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  329ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:14:25
+   Duration  3.66s (transform 353ms, setup 0ms, collect 623ms, tests 1.98s, environment 720ms, prepare 86ms)
+```
+
+### RUN-9002 — MUT-041 mutant
+- Время: 2026-11-26T11:14:29.239Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9002.log` (sha256 48dd50f8a48cedcc)
+
+```text
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 155ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 43ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 35ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 31ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 27ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 33ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 31ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 32ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 47ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 39ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 30ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 32ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 29ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 33ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 32ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 34ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 67ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 16ms
+AssertionError: expected 'Ошибок: 1 · Предупреждений: 0' to be 'Ошибок: 1 · Предупреждений: 1' // Object.is equality
+AssertionError: expected 'Ошибок: 1 · Предупреждений: 1' to be 'Ошибок: 1 · Предупреждений: 2' // Object.is equality
+AssertionError: expected 'Ошибок: 2 · Предупреждений: 1' to be 'Ошибок: 2 · Предупреждений: 2' // Object.is equality
+AssertionError: expected 'Вердикт: Чисто' to be 'Вердикт: Предупреждения' // Object.is equality
+AssertionError: expected 'Ошибок: 2 · Предупреждений: 0' to be 'Ошибок: 2 · Предупреждений: 1' // Object.is equality
+AssertionError: expected '1E0774B035C82D709F893666FFC8816A393BD…' to be '8ACFC4710AA7E15AA993B529395ADCBFC4ADF…' // Object.is equality
+AssertionError: expected '3E282FE3C72C5307A43A0EB37E544CDD5DCB2…' to be '34838C2D4D8E6971C970E5D09EEBA044FD3BF…' // Object.is equality
+AssertionError: expected 'DB42AF8FE8121074A6D3F59F6DFB12F17685D…' to be 'C9002097BB412D8ECF04CCA8506953D51ACE8…' // Object.is equality
+AssertionError: expected '4B93B6CA5DC80701A08D17D7E5284D778BAE7…' to be '80D242E6951F69C9383E568FB935017E71AD4…' // Object.is equality
+AssertionError: expected '8E52E424AB56426D01DE23FCE5723276D6D09…' to be '1F8242C29BDB0D8219A371695EFEF721497E0…' // Object.is equality
+AssertionError: expected 'E9380290E683F2D7FE17EADBEDF9085C74FB2…' to be 'D4327A094BD77534D43114D78E6EFEB7EF3E5…' // Object.is equality
+AssertionError: expected 'E5C442CF3C1A4D88AF246EE31702FDBC4D99F…' to be '54D39D0616349CFC371D4E989D1ED23977EC9…' // Object.is equality
+AssertionError: expected '27B363EEE9358B528B6279C3F1CD3889F9404…' to be '106171DDD921974C0E20C37371D79F5250D59…' // Object.is equality
+AssertionError: expected 'Вердикт: Чисто' to be 'Вердикт: Предупреждения' // Object.is equality
+AssertionError: expected null to be '99115745-f794-48b4-9b29-899dd25cfab2' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  18 failed | 23 passed (41)
+--- tail ---
+    276|     expect(processBox().checked).toBe(true);
+    277|     expect(rulesMock.mock.calls).toEqual([['f:/AI/Antigravity'], ['f:/…
+    278|     expect(verdict()!.textContent).toBe(`Вердикт: ${LABEL[CLI.sessions…
+       |                                    ^
+    279|   });
+    280| 
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/18]⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false
+AssertionError: expected null to be '99115745-f794-48b4-9b29-899dd25cfab2' // Object.is equality
+- Expected: 
+"99115745-f794-48b4-9b29-899dd25cfab2"
++ Received: 
+null
+ ❯ src/components/audit/auditWindow812.test.tsx:334:36
+    332|     expect(inputs.trajectoryType).toBe(22);
+    333|     expect(inputs.sessionRules).toBeNull();
+    334|     expect(inputs.parentCascadeId).toBe(d.parent_cascade_id);
+       |                                    ^
+    335|     expect(options.process).toBe(true);
+    336|     fireEvent.click(screen.getByText('Настройки проверки'));
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/18]⎯
+ Test Files  1 failed (1)
+      Tests  18 failed | 23 passed (41)
+   Start at  12:14:29
+   Duration  3.71s (transform 347ms, setup 0ms, collect 622ms, tests 2.04s, environment 719ms, prepare 87ms)
+```
+
+### RUN-9003 — MUT-041 restored
+- Время: 2026-11-26T11:14:33.910Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9003.log` (sha256 1a28cdd1317426f0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2065ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  327ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:14:34
+   Duration  3.68s (transform 348ms, setup 0ms, collect 621ms, tests 2.06s, environment 695ms, prepare 85ms)
+```
+
+### MUT-041 — итог: 8.12 SessionPane: родитель не передаётся
+- HEAD: `10bc5ff`
+- blob: `f8c2bd05b8179dd3ff40229eb7759094c2267a70`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: 8e8d6b9d462fb334ed0339a9b51fbd68cdfdb2341c619284315de718aa6eb995 · sha256 до/после: 8e8d6b9d462f / 8e8d6b9d462f)
+- Мутация: `parentCascadeId: details.parent_cascade_id,` → `parentCascadeId: null,`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-9001 (exit 0) · mutant RUN-9002 (exit 1) · restored RUN-9003 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 18 из 41 failed)**
+
+### MUT-042 — 8.12 SessionPane: тип траектории не передаётся (начат)
+### RUN-9004 — MUT-042 baseline
+- Время: 2026-11-26T11:14:38.690Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9004.log` (sha256 a41363d55605d02f)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2047ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  330ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:14:39
+   Duration  3.69s (transform 350ms, setup 0ms, collect 624ms, tests 2.05s, environment 717ms, prepare 89ms)
+```
+
+### RUN-9005 — MUT-042 mutant
+- Время: 2026-11-26T11:14:43.358Z · длительность 4.5s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9005.log` (sha256 a3df7f64398881ae)
+
+```text
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 24ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 28ms
+AssertionError: expected null to be 4 // Object.is equality
+AssertionError: expected null to be 22 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+--- tail ---
+    318|     expect(options).toEqual({ autoRules: true, process: true });
+    319|     expect(inputs.sessionRules).toEqual(d.session_rules);
+    320|     expect(inputs.trajectoryType).toBe(4);
+       |                                   ^
+    321|     expect(inputs.parentCascadeId).toBeNull();
+    322|     const files = DEMO.project_rules['f:/AI/Antigravity'];
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false
+AssertionError: expected null to be 22 // Object.is equality
+- Expected: 
+22
++ Received: 
+null
+ ❯ src/components/audit/auditWindow812.test.tsx:332:35
+    330|     await openAudit({ ...d, trajectory: { ...d.trajectory, trajectory_…
+    331|     let [, , options, inputs] = lastApply();
+    332|     expect(inputs.trajectoryType).toBe(22);
+       |                                   ^
+    333|     expect(inputs.sessionRules).toBeNull();
+    334|     expect(inputs.parentCascadeId).toBe(d.parent_cascade_id);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 39 passed (41)
+   Start at  12:14:44
+   Duration  3.67s (transform 354ms, setup 0ms, collect 647ms, tests 2.01s, environment 688ms, prepare 97ms)
+```
+
+### RUN-9006 — MUT-042 restored
+- Время: 2026-11-26T11:14:47.973Z · длительность 4.6s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9006.log` (sha256 de8a678a474d16ea)
+
+```text
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 2009ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  328ms
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:14:48
+   Duration  3.70s (transform 351ms, setup 0ms, collect 624ms, tests 2.01s, environment 749ms, prepare 94ms)
+```
+
+### MUT-042 — итог: 8.12 SessionPane: тип траектории не передаётся
+- HEAD: `10bc5ff`
+- blob: `f8c2bd05b8179dd3ff40229eb7759094c2267a70`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: 8e8d6b9d462fb334ed0339a9b51fbd68cdfdb2341c619284315de718aa6eb995 · sha256 до/после: 8e8d6b9d462f / 8e8d6b9d462f)
+- Мутация: `trajectoryType: details.trajectory.trajectory_type,` → `trajectoryType: null,`
+- Команда: `npm test -- --run src/components/audit/auditWindow812.test.tsx`
+- Прогоны: baseline RUN-9004 (exit 0) · mutant RUN-9005 (exit 1) · restored RUN-9006 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 41 failed)**
+
+### RUN-9007 — step 8.12 demo measure Chrome Playwright
+- Время: 2026-11-26T11:15:08.131Z · длительность 8.8s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node C:/Users/Admin/.gemini/antigravity/brain/a4a2d05f-eeda-4731-84a5-82dec12b3926/scratch/measure_demo_812.mjs`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9007.log` (sha256 5622cbd8abb60da2)
+
+```text
+      "countsText": "Ошибок: 0 · Предупреждений: 1",
+      "rootValue": "f:/AI/aoi_bench",
+      "alertText": null
+    },
+    {
+      "session": "ba65fa89",
+      "verdictText": "Вердикт: Нарушения",
+      "dataVerdict": "violations",
+      "countsText": "Ошибок: 2 · Предупреждений: 2",
+      "rootValue": "f:/AI/aoi_bench",
+      "alertText": null
+    }
+  ],
+  "persistence75424907": {
+    "beforeUncheck": true,
+    "afterUncheck": false,
+    "hasProcessSecAfterUncheck": false,
+    "afterReturn": false,
+    "hasProcessSecAfterReturn": false
+  },
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ]
+}
+```
+
+### RUN-9008 — capture UNIT_RESULTS.md
+- Время: 2026-11-26T11:15:31.518Z · длительность 121.7s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8869.log` (sha256 4aef4cef0071f13a)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9008.log` (sha256 af0e26b0f0b3b0af)
 
 ```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  369ms
- Test Files  274 passed (274)
-      Tests  4506 passed (4506)
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  342ms
+ Test Files  277 passed (277)
+      Tests  4573 passed (4573)
 --- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  17039ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  2177ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  7092ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  5392ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  8043ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  4485ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  5446ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1884ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1766ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  5641ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4713ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4791ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  717ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  830ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  805ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  820ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  845ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  892ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  673ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  711ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  382ms
- Test Files  274 passed (274)
-      Tests  4506 passed (4506)
-   Start at  07:17:31
-   Duration  179.85s (transform 23.38s, setup 0ms, collect 69.28s, tests 573.70s, environment 131.54s, prepare 56.52s)
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  10133ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1512ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  12325ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  8710ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6014ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3265ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3283ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1166ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  938ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3639ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3624ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3824ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  603ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  690ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  700ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  686ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  721ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  694ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  553ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  596ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  316ms
+ Test Files  277 passed (277)
+      Tests  4573 passed (4573)
+   Start at  12:15:32
+   Duration  120.79s (transform 10.60s, setup 0ms, collect 46.58s, tests 393.14s, environment 95.77s, prepare 39.74s)
 ```
 
-### RUN-8870 — capture RUST_RESULTS.md
-- Время: 2026-11-26T06:20:31.636Z · длительность 6.1s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-9009 — capture RUST_RESULTS.md
+- Время: 2026-11-26T11:17:33.290Z · длительность 28.3s
+- HEAD: `10bc5ff` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8870.log` (sha256 4ab07be238fc82a3)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9009.log` (sha256 d064a92063fad1f4)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.97s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.60s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.64s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.36s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
 test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test c2_unknown_actions_are_errors ... ok
 test c4_setup_removes_system_title_bar_of_main_window ... ok
 test c3_command_registered_once_after_set_window_theme ... ok
-test c5_command_dispatches_window_calls ... ok
 test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
      Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
 running 5 tests
@@ -2419,75 +4897,12 @@ test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; fini
 running 5 tests
 test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
 test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.42s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8871 — step 8.11 demo measure
-- Время: 2026-11-26T06:20:38.033Z · длительность 14.0s
-- HEAD: `99d0a13` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node C:/Users/Admin/.gemini/antigravity/brain/efde12b3-9123-489f-a3d1-e6ad38d2e3ac/scratch/measure_811.mjs`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8871.log` (sha256 b1f540a9cdeafcbb)
-
-```text
-        "totalClaimRows": 6,
-        "byTone": {
-          "ok": 3,
-          "error": 3
-        },
-        "borderColorsByTone": {
-          "ok": "rgb(23, 112, 63)",
-          "error": "rgb(183, 42, 54)"
-        },
-        "panelScrollHeight": 4272,
-        "panelClientHeight": 222,
-        "panelScrollWidth": 268,
-        "panelClientWidth": 268,
-        "windowMetrics": {
-          "scrollWidth": 320,
-          "clientWidth": 320,
-          "scrollHeight": 700,
-          "clientHeight": 700
-        }
-      }
-    },
-    "pageErrors": [],
-    "consoleErrors": []
-  }
-}
-```
-
-### RUN-8872 — step 8.11 verify_task
-- Время: 2026-11-26T06:22:12.701Z · длительность 0.6s
-- HEAD: `e69a479` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base 4ebb828`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8872.log` (sha256 ca740b3195e17f5d)
-
-```text
-Задача 4ebb828..e69a479 · последний коммит с кодом 99d0a13
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-8800 на b28f785: exit 1, 4477 passed, 29 failed
-✔ Зелёный гейт [UNIT]: RUN-8808 на 99d0a13: 4506 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-8802 на 99d0a13: exit 0
-✔ Обязательная команда «npm run build»: RUN-8803 на 99d0a13: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-8869 на 99d0a13: 4506 passed, 0 failed
-✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 99d0a13: MUT-001, MUT-002, MUT-003, MUT-004)
-✔ Мутации [src/components/audit/AuditPanel.tsx]: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009, MUT-010, MUT-011, MUT-012, MUT-013, MUT-014, MUT-015, MUT-016 (12/4 разных KILLED на текущей версии, на 99d0a13: MUT-005, MUT-006, MUT-007, MUT-008, MUT-009, MUT-010, MUT-011, MUT-012, MUT-013, MUT-014, MUT-015, MUT-016)
-✔ Мутации [src/components/subagents/SubagentsPanel.tsx]: MUT-017, MUT-018, MUT-019, MUT-020 (4/4 разных KILLED на текущей версии, на 99d0a13: MUT-017, MUT-018, MUT-019, MUT-020)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 72
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-~ набор RUST не применим: файлы src-tauri/** в задаче не менялись
-~ обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-~ обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings» не применима: файлы src-tauri/**/*.rs в задаче не менялись
-TASK DONE
 ```
 

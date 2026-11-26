@@ -1,0 +1,55 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/projectRules812.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/projectRules812.test.ts (18 tests | 1 failed) 12ms
+   ✓ 8.12 ruleReaderFromFiles > R1 текст файла по пути; пустой текст — есть файл (""), а не null 1ms
+   ✓ 8.12 ruleReaderFromFiles > R2 путь сверяется без учёта регистра и вида косой черты 1ms
+   ✓ 8.12 ruleReaderFromFiles > R3 чего нет в ответе — null (файл, папка, папка вместо файла и наоборот) 0ms
+   ✓ 8.12 ruleReaderFromFiles > R4 listDir отдаёт копию: правка результата не меняет ответ 0ms
+   ✓ 8.12 ruleReaderFromFiles > R5 homeDir — home_dir ответа как есть (и null) 0ms
+   ✓ 8.12 ruleReaderFromFiles > R6 автоправила по ответу — как по диску: always_on из папки, AGENTS.md, глобальный GEMINI.md 0ms
+   ✓ 8.12 ruleReaderFromFiles > R7 одинаковый путь в ответе дважды — берётся последний 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S1 правила сессии из базы (не ветка btw): автоправила из injected, user_global — через homeDir; неподставленные 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S2 правила сессии без файлов правил: user_global — «~/.gemini/GEMINI.md» 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S3 ветка btw (тип 22) или правил сессии нет — автоправила с диска, неподставленных нет 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S4 нет ни правил сессии, ни файлов — автоправила не задаются 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S5 autoRules: false — автоправила не трогаются 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S6 процесс: есть scripts/evidence.mjs (даже пустой) — доступен, правила из evidence.config.json 1ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S7 процесс: корень с косой в конце — те же пути 1ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S8 процесс: нет evidence.mjs — недоступен, правила не читаются (даже при config) 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S9 процесс: evidence.mjs есть, config нет — правила null 0ms
+   ✓ 8.12 applySessionInputs — входы проверки, как у aoi_audit > S10 process: false — процесс не трогается 0ms
+   × 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null) 5ms
+     → expected null to be 'p-1' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/projectRules812.test.ts > 8.12 applySessionInputs — входы проверки, как у aoi_audit > S11 родительская сессия переносится как есть (и null)
+AssertionError: expected null to be 'p-1' // Object.is equality
+
+- Expected: 
+"p-1"
+
++ Received: 
+null
+
+ ❯ src/analysis/projectRules812.test.ts:196:33
+    194|     const cfg = base();
+    195|     applySessionInputs(cfg, ROOT, { autoRules: false, process: false }…
+    196|     expect(cfg.parentCascadeId).toBe('p-1');
+       |                                 ^
+    197|     applySessionInputs(cfg, ROOT, { autoRules: false, process: false }…
+    198|     expect(cfg.parentCascadeId).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  12:08:14
+   Duration  572ms (transform 195ms, setup 0ms, collect 259ms, tests 12ms, environment 0ms, prepare 99ms)
+

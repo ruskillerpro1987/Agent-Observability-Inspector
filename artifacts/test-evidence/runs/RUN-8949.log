@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/services/ipcClient.open.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 6ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  12:08:58
+   Duration  358ms (transform 51ms, setup 0ms, collect 63ms, tests 6ms, environment 0ms, prepare 90ms)
+

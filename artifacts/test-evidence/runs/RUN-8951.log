@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/demo/demo812.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/demo/demo812.test.ts (8 tests | 1 failed) 40ms
+   ✓ 8.12 демо: read_project_rules > D1 записаны ответы ровно для корней демо-сессий: f:/AI/Antigravity и f:/AI/aoi_bench 4ms
+   ✓ 8.12 демо: read_project_rules > D2 известный корень — записанный ответ как есть 4ms
+   ✓ 8.12 демо: read_project_rules > D3 незаписанный корень — ошибка demo_rules с корнем в тексте; без корня — пустые кавычки 3ms
+   × 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются 13ms
+     → expected [Function] to throw an error
+   ✓ 8.12 демо: read_project_rules > D5 тексты скрыты: правила в папках — шапка --- … --- (если есть) и маркер; прочее — маркер; evidence.config.json — целиком 4ms
+   ✓ 8.12 демо: read_project_rules > D6 Antigravity: правила проекта, evidence.mjs и config есть; aoi_bench — только домашние правила 4ms
+   ✓ 8.12 ipcClient.loadProjectRules > I1 команда read_project_rules с аргументом root; ответ как есть 4ms
+   ✓ 8.12 ipcClient.loadProjectRules > I2 ошибка команды — IpcCommandError с текстом и кодом 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/demo/demo812.test.ts > 8.12 демо: read_project_rules > D4 без раздела project_rules (или не объект) данные не принимаются
+AssertionError: expected [Function] to throw an error
+
+- Expected: 
+null
+
++ Received: 
+undefined
+
+ ❯ src/demo/demo812.test.ts:71:41
+     69|         data.project_rules = bad;
+     70|       }
+     71|       expect(() => parseDemoData(data)).toThrow('демо: нет project_rul…
+       |                                         ^
+     72|     }
+     73|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  12:09:02
+   Duration  1.10s (transform 55ms, setup 0ms, collect 81ms, tests 40ms, environment 705ms, prepare 88ms)
+

@@ -1,0 +1,6918 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/audit/auditWindow812.test.tsx (41 tests | 22 failed) 23949ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1136ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          1113c47e
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            1113c47e-fc8f-43b0-aece-699d1fd533b7
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            d6b2fe10-da18-4b3b-ae3b-70bd19c1be03
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 467, из кэша 33 430, выход 552 (размышления 337, ответ 215)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 075 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1026ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          16d2fec1
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            16d2fec1-6d80-431b-a3fe-9fe1849b1389
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            0ea59ea5-ba2c-4c4f-a3af-24ebc3ac473f
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            24
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 45 684, из кэша 214 388, выход 13 434 (размышления 5 501, ответ 7 933)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 47 188 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          2e63b300
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            2e63b300-bb2e-4b7d-9013-fec018b2eebf
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            c57a4074-1056-437a-bff5-81e6ac928255
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 433, из кэша 33 313, выход 683 (размышления 464, ответ 219)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 097 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 7363ff4a-5f34-40b5-85c8-0b899c254816: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 65ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 75424907-12ef-4f9d-b183-6f53a070d806: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 57ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1018ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          8a46eebf
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            8a46eebf-2c82-40fc-966b-e5e35efd6f76
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            4405f55a-dc6f-4833-bb18-daed45db728e
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              a782b9e9-c60c-4b5a-91c0-2ad97c04d255
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 340, из кэша 32 956, выход 784 (размышления 375, ответ 409)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 27 937 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1023ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          91d11989
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            91d11989-e585-4ced-bfc6-576f90c6c43d
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            3c27d124-7046-43c1-a4ed-bbe423bd14b7
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 240, из кэша 33 258, выход 367 (размышления 258, ответ 109)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 27 866 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1027ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1017ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          a782b9e9
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            a782b9e9-c60c-4b5a-91c0-2ad97c04d255
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            f754aab6-03a4-41f5-9ab6-64925da0d7b1
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            8
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              16d2fec1-6d80-431b-a3fe-9fe1849b1389
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (4)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 26 447, из кэша 53 645, выход 1 584 (размышления 979, ответ 605)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 30 102 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1013ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          a8eb3a39
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            a8eb3a39-8fe1-44bb-83d6-aeaca9c55541
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            4d561c5e-d136-4f03-9968-453bb4ce61e5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            8
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              16d2fec1-6d80-431b-a3fe-9fe1849b1389
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (4)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 26 798, из кэша 54 339, выход 2 886 (размышления 1 904, ответ 982)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 31 032 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1019ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          aa276cad
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            aa276cad-b809-471b-ae06-ff9451c2de96
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            1862e8e4-562e-4b6f-9d87-6f09a4c330ce
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            10
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (5)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 28 175, из кэша 68 947, выход 1 175 (размышления 691, ответ 484)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 955 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня 1018ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          ba65fa89
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            ba65fa89-59fc-4241-99d3-268fbebefd6f
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            bbcc2b45-2dbd-4ff5-b0b0-cae0cb7b8c44
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              a8eb3a39-8fe1-44bb-83d6-aeaca9c55541
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 394, из кэша 33 109, выход 717 (размышления 371, ответ 346)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 094 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1012ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          1113c47e
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            1113c47e-fc8f-43b0-aece-699d1fd533b7
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            d6b2fe10-da18-4b3b-ae3b-70bd19c1be03
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 467, из кэша 33 430, выход 552 (размышления 337, ответ 215)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 075 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1028ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          2e63b300
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            2e63b300-bb2e-4b7d-9013-fec018b2eebf
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            c57a4074-1056-437a-bff5-81e6ac928255
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 433, из кэша 33 313, выход 683 (размышления 464, ответ 219)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 097 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 7363ff4a-5f34-40b5-85c8-0b899c254816: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 74ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 75424907-12ef-4f9d-b183-6f53a070d806: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 91ms
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1024ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          8a46eebf
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            8a46eebf-2c82-40fc-966b-e5e35efd6f76
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            4405f55a-dc6f-4833-bb18-daed45db728e
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              a782b9e9-c60c-4b5a-91c0-2ad97c04d255
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 340, из кэша 32 956, выход 784 (размышления 375, ответ 409)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 27 937 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1018ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          91d11989
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            91d11989-e585-4ced-bfc6-576f90c6c43d
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            3c27d124-7046-43c1-a4ed-bbe423bd14b7
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 240, из кэша 33 258, выход 367 (размышления 258, ответ 109)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 27 866 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          a782b9e9
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            a782b9e9-c60c-4b5a-91c0-2ad97c04d255
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            f754aab6-03a4-41f5-9ab6-64925da0d7b1
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            8
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              16d2fec1-6d80-431b-a3fe-9fe1849b1389
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (4)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 26 447, из кэша 53 645, выход 1 584 (размышления 979, ответ 605)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 30 102 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1022ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          a8eb3a39
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            a8eb3a39-8fe1-44bb-83d6-aeaca9c55541
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            4d561c5e-d136-4f03-9968-453bb4ce61e5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            8
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              16d2fec1-6d80-431b-a3fe-9fe1849b1389
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (4)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 26 798, из кэша 54 339, выход 2 886 (размышления 1 904, ответ 982)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 31 032 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1044ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          aa276cad
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            aa276cad-b809-471b-ae06-ff9451c2de96
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            1862e8e4-562e-4b6f-9d87-6f09a4c330ce
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            10
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (5)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 28 175, из кэша 68 947, выход 1 175 (размышления 691, ответ 484)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 955 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256) 1023ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          ba65fa89
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            ba65fa89-59fc-4241-99d3-268fbebefd6f
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            bbcc2b45-2dbd-4ff5-b0b0-cae0cb7b8c44
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              a8eb3a39-8fe1-44bb-83d6-aeaca9c55541
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 394, из кэша 33 109, выход 717 (размышления 371, ответ 346)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 094 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   × 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты 1017ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3b корень по командам важнее папки из базы 63ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W4 ни команд, ни папки в базе — «Не удалось определить корень», настройки открыты, правила не читаются 12ms
+   ✓ 8.12 чтение файлов правил > W5 пока правила читаются — «Читаю правила проекта…», ни вердикта, ни кнопок; потом вердикт 69ms
+   ✓ 8.12 чтение файлов правил > W6 ошибка чтения — сообщение с текстом ошибки, вердикт без файлов правил (75424907 — «Нарушения» 1/3) 62ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  360ms
+   ✓ 8.12 чтение файлов правил > W8 смена корня — правила читаются для нового корня (без пробелов); поздний ответ старого корня не применяется 75ms
+   ✓ 8.12 чтение файлов правил > W8b поздняя ошибка старого корня тоже не применяется 57ms
+   ✓ 8.12 чтение файлов правил > W8c файлы правил старого корня не попадают в проверку нового, даже на один показ 83ms
+   ✓ 8.12 чтение файлов правил > W9 корень стёрт — «Не удалось определить корень», новых чтений нет 34ms
+   ✓ 8.12 настройки аудита живут у сессии > W10 снятая галочка и вердикт сохраняются при переходе на «Ленту» и обратно; правила не перечитываются 78ms
+   × 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня 1059ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          aa276cad
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            aa276cad-b809-471b-ae06-ff9451c2de96
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            1862e8e4-562e-4b6f-9d87-6f09a4c330ce
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            10
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (5)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 28 175, из кэша 68 947, выход 1 175 (размышления 691, ответ 484)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 955 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ 8.12 настройки аудита живут у сессии > W12 правила читаются при открытии сессии, ещё на «Ленте» (вкладка «Аудит» не открыта) 11ms
+   ✓ 8.12 AuditPanel без сессии > W13 свои настройки, файлы правил не читаются, вердикт сразу (75424907 — «Нарушения» 1/3) 28ms
+   ✓ 8.12 AuditPanel без сессии > W14 без сессии корень только из команд: 99115745 — «Не удалось определить корень» 3ms
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W15 applySessionInputs: корень, автоправила и процесс включены, правила и тип сессии из базы, файлы правил из ответа 33ms
+   × 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false 1014ms
+     → expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          2e63b300
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            2e63b300-bb2e-4b7d-9013-fec018b2eebf
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            c57a4074-1056-437a-bff5-81e6ac928255
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 433, из кэша 33 313, выход 683 (размышления 464, ответ 219)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 097 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+   ✓ 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W17 ошибка чтения файлов — ruleReader: null; без сессии (AuditPanel) — все входы null 72ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 22 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 1113c47e-fc8f-43b0-aece-699d1fd533b7: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          1113c47e
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            1113c47e-fc8f-43b0-aece-699d1fd533b7
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            d6b2fe10-da18-4b3b-ae3b-70bd19c1be03
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 467, из кэша 33 430, выход 552 (размышления 337, ответ 215)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 075 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 16d2fec1-6d80-431b-a3fe-9fe1849b1389: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          16d2fec1
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            16d2fec1-6d80-431b-a3fe-9fe1849b1389
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            0ea59ea5-ba2c-4c4f-a3af-24ebc3ac473f
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            24
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 45 684, из кэша 214 388, выход 13 434 (размышления 5 501, ответ 7 933)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 47 188 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 2e63b300-bb2e-4b7d-9013-fec018b2eebf: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 2e63b300-bb2e-4b7d-9013-fec018b2eebf: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 окно собирает входы проверки той же функцией, что aoi_audit > W16 тип ветки и родитель берутся из сведений сессии; снятый «Процесс» — process: false
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          2e63b300
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            2e63b300-bb2e-4b7d-9013-fec018b2eebf
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            c57a4074-1056-437a-bff5-81e6ac928255
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 433, из кэша 33 313, выход 683 (размышления 464, ответ 219)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 097 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 8a46eebf-2c82-40fc-966b-e5e35efd6f76: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 8a46eebf-2c82-40fc-966b-e5e35efd6f76: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          8a46eebf
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            8a46eebf-2c82-40fc-966b-e5e35efd6f76
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            4405f55a-dc6f-4833-bb18-daed45db728e
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              a782b9e9-c60c-4b5a-91c0-2ad97c04d255
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 340, из кэша 32 956, выход 784 (размышления 375, ответ 409)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 27 937 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 91d11989-e585-4ced-bfc6-576f90c6c43d: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 91d11989-e585-4ced-bfc6-576f90c6c43d: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          91d11989
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            91d11989-e585-4ced-bfc6-576f90c6c43d
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            3c27d124-7046-43c1-a4ed-bbe423bd14b7
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 240, из кэша 33 258, выход 367 (размышления 258, ответ 109)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 27 866 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 99115745-f794-48b4-9b29-899dd25cfab2: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 99115745-f794-48b4-9b29-899dd25cfab2: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W3 корень не угадан по командам — берётся папка проекта из базы; настройки закрыты
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          99115745
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            99115745-f794-48b4-9b29-899dd25cfab2
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            e21665bb-2114-43a9-ab66-9e10a1b88fc5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            31
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            нет
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (9)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 49 647, из кэша 233 672, выход 19 330 (размышления 8 701, ответ 10 629)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 55 708 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a782b9e9-c60c-4b5a-91c0-2ad97c04d255: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          a782b9e9
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            a782b9e9-c60c-4b5a-91c0-2ad97c04d255
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            f754aab6-03a4-41f5-9ab6-64925da0d7b1
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            8
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              16d2fec1-6d80-431b-a3fe-9fe1849b1389
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (4)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 26 447, из кэша 53 645, выход 1 584 (размышления 979, ответ 605)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 30 102 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 a8eb3a39-8fe1-44bb-83d6-aeaca9c55541: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          a8eb3a39
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            a8eb3a39-8fe1-44bb-83d6-aeaca9c55541
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            4d561c5e-d136-4f03-9968-453bb4ce61e5
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            8
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              16d2fec1-6d80-431b-a3fe-9fe1849b1389
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (4)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 26 798, из кэша 54 339, выход 2 886 (размышления 1 904, ответ 982)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 31 032 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 2
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-type-hierarchy-sub aoi-icon"
+            />
+            Сабы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 aa276cad-b809-471b-ae06-ff9451c2de96: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 aa276cad-b809-471b-ae06-ff9451c2de96: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 настройки аудита живут у сессии > W11 другая сессия — настройки сначала, правила читаются для её корня
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          aa276cad
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            aa276cad-b809-471b-ae06-ff9451c2de96
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            1862e8e4-562e-4b6f-9d87-6f09a4c330ce
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            10
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              99115745-f794-48b4-9b29-899dd25cfab2
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (5)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 28 175, из кэша 68 947, выход 1 175 (размышления 691, ответ 484)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 955 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/22]⎯
+
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 ba65fa89-59fc-4241-99d3-268fbebefd6f: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня
+ FAIL  src/components/audit/auditWindow812.test.tsx > 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W2 ba65fa89-59fc-4241-99d3-268fbebefd6f: «Скопировать JSON» — тот же JSON, что у aoi_audit (SHA-256)
+AssertionError: expected null not to be null
+
+Ignored nodes: comments, script, style
+<html>
+  <head />
+  <body>
+    <div>
+      <section
+        aria-label="Выбранная сессия"
+      >
+        <h2>
+          Сессия 
+          ba65fa89
+        </h2>
+        <button
+          aria-expanded="true"
+          class="session-info-toggle"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-chevron-up aoi-icon"
+          />
+          Скрыть сведения
+        </button>
+        <dl>
+          <dt>
+            Идентификатор сессии
+          </dt>
+          <dd>
+            ba65fa89-59fc-4241-99d3-268fbebefd6f
+          </dd>
+          <dt>
+            Траектория
+          </dt>
+          <dd>
+            bbcc2b45-2dbd-4ff5-b0b0-cae0cb7b8c44
+          </dd>
+          <dt>
+            Шагов
+          </dt>
+          <dd>
+            6
+          </dd>
+          <dt>
+            Родительская сессия
+          </dt>
+          <dd>
+            <button
+              class="session-jump"
+              title="Открыть родительскую сессию"
+              type="button"
+            >
+              a8eb3a39-8fe1-44bb-83d6-aeaca9c55541
+            </button>
+          </dd>
+        </dl>
+        <section
+          aria-label="Телеметрия модели"
+          class="telemetry-header"
+        >
+          <div
+            class="telemetry-row"
+          >
+            Модели: Gemini 4 Argon (High) (3)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Токены: вход 23 394, из кэша 33 109, выход 717 (размышления 371, ответ 346)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Контекст: 28 094 из 512 000 (оценка)
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Сжатий контекста не было
+          </div>
+          <div
+            class="telemetry-row"
+          >
+            Запусков агента: 1
+          </div>
+        </section>
+        <div
+          aria-label="Вид сессии"
+          class="view-switch"
+          role="group"
+        >
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-list-flat aoi-icon"
+            />
+            Лента
+          </button>
+          <button
+            aria-pressed="true"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-checklist aoi-icon"
+            />
+            Аудит
+          </button>
+          <button
+            aria-pressed="false"
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-files aoi-icon"
+            />
+            Файлы
+          </button>
+        </div>
+        <div
+          aria-label="Аудит сессии"
+          class="audit-panel"
+          role="region"
+        >
+          <details
+            class="audit-settings"
+            open=""
+          >
+            <summary>
+              Настройки проверки
+            </summary>
+            <div
+              class="audit-form"
+            >
+              <label>
+                Корень проекта
+                <input
+                  type="text"
+                  value=""
+                />
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Разрешить git push
+              </label>
+              <label>
+                Разрешённые пути вне проекта (по одному в строке)
+                <textarea />
+              </label>
+              <label>
+                Обязательные действия (по строке: название = регулярное выражение)
+                <textarea />
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Сверять правки защищённых файлов с заданием
+              </label>
+              <label>
+                <input
+                  checked=""
+                  type="checkbox"
+                />
+                Процесс по правилам проекта
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Код: заглушки и фиктивные тесты
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Поведение: зацикливание и застревание
+              </label>
+              <label>
+                <input
+                  type="checkbox"
+                />
+                Целостность свидетельств
+              </label>
+              <label>
+                Текст задания (пусто — первый запрос пользователя в сессии)
+                <textarea />
+              </label>
+            </div>
+          </details>
+          <p
+            role="status"
+          >
+            Не удалось определить корень проекта — укажите его в поле выше.
+          </p>
+        </div>
+      </section>
+    </div>
+  </body>
+</html>
+ ❯ src/components/audit/auditWindow812.test.tsx:73:63
+     71| const rootInput = () => screen.getByLabelText('Корень проекта') as HTM…
+     72| const processBox = () => screen.getByLabelText('Процесс по правилам пр…
+     73| const waitVerdict = () => waitFor(() => expect(verdict()).not.toBeNull…
+       |                                                               ^
+     74| const openAudit = async (details: SessionDetails) => {
+     75|   seed(details);
+ ❯ runWithExpensiveErrorDiagnosticsDisabled node_modules/@testing-library/dom/dist/config.js:47:12
+ ❯ checkCallback node_modules/@testing-library/dom/dist/wait-for.js:124:77
+ ❯ Timeout.checkRealTimersCallback node_modules/@testing-library/dom/dist/wait-for.js:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/22]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  22 failed | 19 passed (41)
+   Start at  12:13:17
+   Duration  25.60s (transform 354ms, setup 0ms, collect 627ms, tests 23.95s, environment 695ms, prepare 93ms)
+

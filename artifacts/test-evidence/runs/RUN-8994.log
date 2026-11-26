@@ -1,0 +1,15 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow812.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 1964ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  317ms
+
+ Test Files  1 passed (1)
+      Tests  41 passed (41)
+   Start at  12:13:08
+   Duration  3.65s (transform 359ms, setup 0ms, collect 626ms, tests 1.96s, environment 718ms, prepare 111ms)
+
