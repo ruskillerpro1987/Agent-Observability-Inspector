@@ -4906,3 +4906,38 @@ running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
+### RUN-9010 — step 8.12 verify_task
+- Время: 2026-11-26T11:19:12.040Z · длительность 1.0s
+- HEAD: `c81afeb` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node scripts/verify_task.mjs --base 5106207`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-9010.log` (sha256 5f88737bd54a15a7)
+
+```text
+✔ Роли (check_roles): ROLES OK, 4 коммитов
+✔ Красный гейт [UNIT]: RUN-8873 на f4877f3: exit 1, 4512 passed, 61 failed
+✔ Красный гейт [RUST]: RUN-8874 на f4877f3: exit 101, 424 passed, 11 failed
+✔ Зелёный гейт [UNIT]: RUN-8880 на 10bc5ff: 4573 passed, 0 failed
+✔ Зелёный гейт [RUST]: RUN-8879 на 10bc5ff: 435 passed, 0 failed
+✔ Обязательная команда «npm run typecheck»: RUN-8875 на 10bc5ff: exit 0
+✔ Обязательная команда «npm run build»: RUN-8876 на 10bc5ff: exit 0
+✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-8877 на 10bc5ff: exit 0
+✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-8878 на 10bc5ff: exit 0
+✔ Capture [UNIT_RESULTS.md]: RUN-9008 на 10bc5ff: 4573 passed, 0 failed
+✔ Capture [RUST_RESULTS.md]: RUN-9009 на 10bc5ff: 435 passed, 0 failed
+✔ Мутации [src-tauri/src/interfaces/ipc_commands.rs]: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005, MUT-006 (6/4 разных KILLED на текущей версии, на 10bc5ff: MUT-001, MUT-002, MUT-003, MUT-004, MUT-005, MUT-006)
+✔ Мутации [src-tauri/src/lib.rs]: MUT-007, MUT-008, MUT-009, MUT-010 (4/4 разных KILLED на текущей версии, на 10bc5ff: MUT-007, MUT-008, MUT-009, MUT-010)
+✔ Мутации [src/analysis/auditCli.ts]: MUT-011, MUT-012, MUT-013, MUT-014, MUT-015 (5/4 разных KILLED на текущей версии, на 10bc5ff: MUT-011, MUT-012, MUT-013, MUT-014, MUT-015)
+✔ Мутации [src/analysis/autoRules.ts]: MUT-016, MUT-017, MUT-018, MUT-019 (4/4 разных KILLED на текущей версии, на 10bc5ff: MUT-016, MUT-017, MUT-018, MUT-019)
+✔ Мутации [src/components/audit/AuditPanel.tsx]: MUT-035, MUT-036, MUT-037, MUT-038 (4/4 разных KILLED на текущей версии, на 10bc5ff: MUT-035, MUT-036, MUT-037, MUT-038)
+✔ Мутации [src/components/audit/useAuditState.ts]: MUT-028, MUT-029, MUT-030, MUT-031, MUT-032, MUT-033, MUT-034 (7/4 разных KILLED на текущей версии, на 10bc5ff: MUT-028, MUT-029, MUT-030, MUT-031, MUT-032, MUT-033, MUT-034)
+✔ Мутации [src/components/session/SessionPane.tsx]: MUT-039, MUT-040, MUT-041, MUT-042 (4/4 разных KILLED на текущей версии, на 10bc5ff: MUT-039, MUT-040, MUT-041, MUT-042)
+✔ Мутации [src/demo/demoBackend.ts]: MUT-024, MUT-025, MUT-026, MUT-027 (4/4 разных KILLED на текущей версии, на 10bc5ff: MUT-024, MUT-025, MUT-026, MUT-027)
+✔ Мутации [src/services/ipcClient.ts]: MUT-020, MUT-021, MUT-022, MUT-023 (4/4 разных KILLED на текущей версии, на 10bc5ff: MUT-020, MUT-021, MUT-022, MUT-023)
+✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
+✔ Целостность runs/*.log: проверено записей: 137
+✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
+✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
+TASK DONE
+```
+
