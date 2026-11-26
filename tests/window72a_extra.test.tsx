@@ -143,7 +143,9 @@ describe('X2: строки новых разделов аудита = Markdown-�
       within(document.getElementById(id)!.closest('section') as HTMLElement)
         .queryAllByRole('listitem')
         .map((li) => li.textContent);
-    expect(rows('audit-sec-process')).toEqual(mdSection(md, '## Процесс ('));
+    // 8.11: в «Процессе» строки без замечаний (✔ выполнено, — не применимо) — после остальных, в свёрнутом блоке.
+    const quietLast = (xs: string[]) => [...xs.filter((t) => !/^(✔|—) /.test(t)), ...xs.filter((t) => /^(✔|—) /.test(t))];
+    expect(rows('audit-sec-process')).toEqual(quietLast(mdSection(md, '## Процесс (')));
     expect(rows('audit-sec-code')).toEqual(mdSection(md, '## Код: заглушки'));
     expect(rows('audit-sec-behavior')).toEqual(mdSection(md, '## Поведение:'));
     expect(rows('audit-sec-integrity')).toEqual(mdSection(md, '## Целостность свидетельств'));

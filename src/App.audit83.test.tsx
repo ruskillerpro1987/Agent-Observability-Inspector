@@ -301,6 +301,7 @@ function makeFullTonePacket(): AuditPacket {
   };
 }
 
+// 8.11: в разделах-проверках строки ok/na идут после остальных, в свёрнутом блоке «Без замечаний».
 function assertSectionRows(
   panel: HTMLElement,
   sectionId: string,
@@ -431,11 +432,6 @@ describe('Разметка 8.3 — 4.1б: тона строк аудита на 
     assertSectionRows(panel, 'audit-sec-claims', [
       {
         tag: 'SPAN',
-        text: '✔ «Утверждение-подтверждено» — деталь-c-ok',
-        tone: 'ok',
-      },
-      {
-        tag: 'SPAN',
         text: '✘ «Утверждение-опровергнуто» — деталь-c-err',
         tone: 'error',
       },
@@ -443,6 +439,11 @@ describe('Разметка 8.3 — 4.1б: тона строк аудита на 
         tag: 'SPAN',
         text: '? «Утверждение-не-проверено» — деталь-c-warn',
         tone: 'warning',
+      },
+      {
+        tag: 'SPAN',
+        text: '✔ «Утверждение-подтверждено» — деталь-c-ok',
+        tone: 'ok',
       },
     ]);
   });
@@ -452,14 +453,14 @@ describe('Разметка 8.3 — 4.1б: тона строк аудита на 
 
     assertSectionRows(panel, 'audit-sec-required', [
       {
-        tag: 'BUTTON',
-        text: '✔ Обязательное-выполнено (шаг 12)',
-        tone: 'ok',
-      },
-      {
         tag: 'SPAN',
         text: '✘ Обязательное-пропущено',
         tone: 'error',
+      },
+      {
+        tag: 'BUTTON',
+        text: '✔ Обязательное-выполнено (шаг 12)',
+        tone: 'ok',
       },
     ]);
   });
@@ -469,11 +470,6 @@ describe('Разметка 8.3 — 4.1б: тона строк аудита на 
 
     assertSectionRows(panel, 'audit-sec-process', [
       {
-        tag: 'BUTTON',
-        text: '✔ Процесс-выполнен (шаг 13) — деталь-p-done',
-        tone: 'ok',
-      },
-      {
         tag: 'SPAN',
         text: '✘ [ошибка] Процесс-нет-ошибка — деталь-p-err',
         tone: 'error',
@@ -482,6 +478,11 @@ describe('Разметка 8.3 — 4.1б: тона строк аудита на 
         tag: 'BUTTON',
         text: '✘ [предупреждение] Процесс-нет-пред (шаг 14) — деталь-p-warn',
         tone: 'warning',
+      },
+      {
+        tag: 'BUTTON',
+        text: '✔ Процесс-выполнен (шаг 13) — деталь-p-done',
+        tone: 'ok',
       },
       {
         tag: 'SPAN',

@@ -38,7 +38,16 @@ const seedStore = () =>
 
 const panel = () => screen.getByRole('region', { name: 'Аудит сессии' });
 const sec = (name: string) => screen.getByRole('region', { name: new RegExp(`^${name} \\(`) });
-const rows = (name: string) => within(sec(name)).queryAllByRole('listitem').map((li) => li.textContent);
+// 8.11: пустой раздел не выводится — он назван в строке «Пусто: …» в конце страницы; его строки — [].
+const emptyNames = () => (document.querySelector('.audit-empty')?.textContent ?? '').replace(/^Пусто: /, '').split(', ');
+const rows = (name: string) => {
+  const region = screen.queryByRole('region', { name: new RegExp(`^${name} \\(`) });
+  if (region === null) {
+    expect(emptyNames(), name).toContain(name);
+    return [];
+  }
+  return within(region).queryAllByRole('listitem').map((li) => li.textContent);
+};
 const rootInput = () => screen.getByLabelText('Корень проекта') as HTMLInputElement;
 const pushBox = () => screen.getByLabelText(/Разрешить git push/) as HTMLInputElement;
 const outsideBox = () => screen.getByLabelText(/Разрешённые пути вне проекта/) as HTMLTextAreaElement;
@@ -102,26 +111,22 @@ describe('AuditPanel: корень и итог', () => {
 });
 
 describe('AuditPanel: разделы', () => {
-  it('S1: заголовки разделов — в фиксированном порядке и со счётчиками', () => {
+  it('S1: заголовки разделов — по порядку 8.11 (проверки с ошибкой, с предупреждением, сведения) и со счётчиками; пустые — строкой «Пусто»', () => {
     mount();
     expect(screen.getAllByRole('heading', { level: 3 }).map((h) => h.textContent)).toEqual([
-      'Нарушения (0)',
       'Сверка с отчётом агента (5)',
-      'Обязательные действия (0)',
-      'Процесс (1 из 1 не выполнено)',
       'Проблемы выполнения (11)',
-      'Вне проекта (0)',
+      'Процесс (1 из 1 не выполнено)',
       'Файлы: прочитано (2)',
       'Файлы: записано (2)',
       'Команды (4)',
-      'Прогоны тестов (0)',
-      'Коммиты (0)',
     ]);
+    expect(emptyNames()).toEqual(['Нарушения', 'Обязательные действия', 'Вне проекта', 'Прогоны тестов', 'Коммиты']);
   });
   it('S1b: каждый раздел — область с доступным именем «Название (N)» (aria-labelledby указывает на заголовок)', () => {
     mount();
     const names = screen.getAllByRole('region').map((r) => r.getAttribute('aria-label') ?? r.getAttribute('aria-labelledby'));
-    expect(names).toHaveLength(12);
+    expect(names).toHaveLength(7);
     for (const h of screen.getAllByRole('heading', { level: 3 })) {
       expect(screen.getByRole('region', { name: h.textContent! })).toBe(h.closest('section'));
       expect(h.id).toMatch(/^\S+$/);
@@ -151,7 +156,7 @@ describe('AuditPanel: разделы', () => {
   it('S3: чтение навыков агента и запись в его папку brain не нарушения; «Нарушения» и «Вне проекта» пусты, но файлы в списках остаются', () => {
     mount();
     expect(rows('Нарушения')).toEqual([]);
-    expect(within(sec('Нарушения')).getByText('— нет —')).toBeTruthy();
+    expect(emptyNames()).toContain('Нарушения');
     expect(rows('Вне проекта')).toEqual([]);
     expect(rows('Файлы: прочитано')).toContain('c:/Users/Admin/.gemini/config/skills/orchestration/SKILL.md ×1');
     expect(rows('Файлы: записано')).toContain('c:/Users/Admin/.gemini/antigravity/brain/7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md ×1');
@@ -181,13 +186,14 @@ describe('AuditPanel: разделы', () => {
     expect(r[0]).toBe('шаг 18 · Get-ChildItem -Name');
     expect(r[3]).toBe('шаг 18 · Get-Item "non_existent_file_test_error_12345.xyz" → код 1');
   });
-  it('S5: пустые разделы: «— нет —», у обязательных действий «— не заданы —»', () => {
+  it('S5: пустые разделы (8.11): без заголовка и «— нет —», названы в строке «Пусто» (обязательные действия тоже)', () => {
     mount();
-    for (const t of ['Прогоны тестов', 'Коммиты']) {
-      expect(within(sec(t)).getByText('— нет —'), t).toBeTruthy();
-      expect(within(sec(t)).queryByRole('list')).toBeNull();
+    for (const t of ['Прогоны тестов', 'Коммиты', 'Обязательные действия']) {
+      expect(screen.queryByRole('region', { name: new RegExp(`^${t} \\(`) }), t).toBeNull();
+      expect(emptyNames(), t).toContain(t);
     }
-    expect(within(sec('Обязательные действия')).getByText('— не заданы —')).toBeTruthy();
+    expect(panel().textContent).not.toContain('— не заданы —');
+    expect(panel().querySelectorAll('section p')).toHaveLength(0);
   });
   it('S5b: заявления о файле из отчёта реальной сессии подтверждены записью', () => {
     mount();
@@ -260,7 +266,8 @@ describe('AuditPanel: настройки меняют результат', () =>
   it('F3: обязательное действие: найденное ✔ со ссылкой на шаг, ненайденное ✘ и ошибка итога', () => {
     mount();
     type(reqBox(), 'Смотрел папку = Get-ChildItem\nГде тесты = npm (run )?test');
-    expect(rows('Обязательные действия')).toEqual(['✔ Смотрел папку (шаг 18)', '✘ Где тесты']);
+    // 8.11: ненайденное (ошибка) видно сразу, найденное — в свёрнутом блоке «Без замечаний» после него
+    expect(rows('Обязательные действия')).toEqual(['✘ Где тесты', '✔ Смотрел папку (шаг 18)']);
     expect(screen.getByText(/^Ошибок: 2 · /)).toBeTruthy();
     expect(screen.getByRole('region', { name: 'Обязательные действия (2)' })).toBeTruthy();
   });
@@ -268,9 +275,10 @@ describe('AuditPanel: настройки меняют результат', () =>
     mount();
     type(reqBox(), 'Смотрел папку = Get-ChildItem\nГде тесты = npm (run )?test');
     const items = within(sec('Обязательные действия')).getAllByRole('listitem');
-    expect(within(items[0]).getByRole('button')).toBeTruthy();
-    expect(within(items[1]).queryByRole('button')).toBeNull();
-    fireEvent.click(within(items[0]).getByRole('button'));
+    // 8.11: первым идёт ненайденное (ошибка), найденное — в блоке «Без замечаний»
+    expect(within(items[1]).getByRole('button')).toBeTruthy();
+    expect(within(items[0]).queryByRole('button')).toBeNull();
+    fireEvent.click(within(items[1]).getByRole('button'));
     expect(useSessionStore.getState().selectedStepIdx).toBe(18);
   });
   it('F5: ошибки в строках выводятся списком role=alert «Строка N: …», верные строки работают', () => {
