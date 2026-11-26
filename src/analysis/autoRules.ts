@@ -122,3 +122,49 @@ export function injectedRulePaths(
   const globalGeminiPath = `${home}/.gemini/GEMINI.md`;
   return injected.map((entry) => (entry === 'user_global' ? globalGeminiPath : entry));
 }
+
+/** Файл правил проекта, прочитанный командой read_project_rules. */
+export interface ProjectRuleFile {
+  path: string;
+  text: string;
+}
+
+/** Папка правил проекта: имена записей как есть. */
+export interface ProjectRuleDir {
+  path: string;
+  entries: string[];
+}
+
+/** Ответ read_project_rules: домашняя папка и найденные файлы и папки правил (отсутствующих нет). */
+export interface ProjectRuleFiles {
+  home_dir: string | null;
+  files: ProjectRuleFile[];
+  dirs: ProjectRuleDir[];
+}
+
+/** Ключ пути для сверки: прямые косые, без учёта регистра (пути Windows). */
+function rulePathKey(path: string): string {
+  return path.replace(/\\/g, '/').toLowerCase();
+}
+
+/** RuleReader по ответу read_project_rules: только прочитанное, остального нет (null). */
+export function ruleReaderFromFiles(files: ProjectRuleFiles): RuleReader {
+  const texts = new Map<string, string>();
+  for (const file of files.files) {
+    texts.set(rulePathKey(file.path), file.text);
+  }
+  const dirs = new Map<string, string[]>();
+  for (const dir of files.dirs) {
+    dirs.set(rulePathKey(dir.path), dir.entries);
+  }
+  return {
+    homeDir: files.home_dir,
+    listDir(path: string): string[] | null {
+      const entries = dirs.get(rulePathKey(path));
+      return entries === undefined ? null : [...entries];
+    },
+    readText(path: string): string | null {
+      return texts.get(rulePathKey(path)) ?? null;
+    },
+  };
+}

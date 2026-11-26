@@ -1,7 +1,7 @@
 import type { DecodedStep } from '../types/domain';
 import type { SessionRules } from '../types/sessions';
 import type { SessionTelemetry } from '../types/telemetry';
-import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket } from './audit';
+import { AGENT_HOME_READS, AGENT_HOME_WRITES, buildAuditPacket, type AuditConfig } from './audit';
 import { makeAuditConfig } from './auditConfig';
 import { auditToJson, auditToMarkdown, guessWorkspaceRoot } from './auditExport';
 import { autoLoadedRulePaths, injectedRulePaths, type RuleReader } from './autoRules';
@@ -353,6 +353,50 @@ export function resolveWorkspaceRoot(
   return guessWorkspaceRoot(steps) ?? workspaceFromUri(workspaceUri);
 }
 
+/** Входы проверки из базы сессии и файлов проекта на диске; окно AOI собирает их так же. */
+export interface SessionAuditInputs {
+  ruleReader: RuleReader | null;
+  sessionRules: SessionRules | null;
+  trajectoryType: number | null;
+  parentCascadeId: string | null;
+}
+
+/** Правила сессии, автоправила, процесс по правилам проекта, родитель — как у aoi_audit. */
+export function applySessionInputs(
+  config: AuditConfig,
+  workspaceRoot: string,
+  options: { autoRules: boolean; process: boolean },
+  { ruleReader, sessionRules, trajectoryType, parentCascadeId }: SessionAuditInputs,
+): void {
+  if (options.autoRules) {
+    if (sessionRules !== null && trajectoryType !== BTW_TRAJECTORY_TYPE) {
+      config.autoLoadedRules = injectedRulePaths(
+        sessionRules.injected,
+        ruleReader?.homeDir ?? null,
+      );
+      config.notInjectedRules = {
+        excluded: sessionRules.excluded,
+        conditional: sessionRules.conditional,
+      };
+    } else if (ruleReader !== null) {
+      config.autoLoadedRules = autoLoadedRulePaths(workspaceRoot, ruleReader);
+    }
+  }
+
+  if (options.process && ruleReader !== null) {
+    const cleanRoot = workspaceRoot.replace(/[/\\]+$/, '');
+    const evidencePath = `${cleanRoot}/scripts/evidence.mjs`;
+    const processAvailable = ruleReader.readText(evidencePath) !== null;
+    config.processAvailable = processAvailable;
+    if (processAvailable) {
+      const rulesText = ruleReader.readText(`${cleanRoot}/${PROCESS_RULES_FILE}`);
+      config.processRules = rulesText !== null ? parseProcessRules(rulesText) : null;
+    }
+  }
+
+  config.parentCascadeId = parentCascadeId;
+}
+
 export interface RunAuditCliInput {
   steps: readonly DecodedStep[];
   sessionId: string | null;
@@ -471,33 +515,12 @@ export function runAuditCli({
     config.allowedOutsideWrites = [...AGENT_HOME_WRITES];
   }
 
-  if (!args.noAutoRules) {
-    if (sessionRules !== null && trajectoryType !== BTW_TRAJECTORY_TYPE) {
-      config.autoLoadedRules = injectedRulePaths(
-        sessionRules.injected,
-        ruleReader?.homeDir ?? null,
-      );
-      config.notInjectedRules = {
-        excluded: sessionRules.excluded,
-        conditional: sessionRules.conditional,
-      };
-    } else if (ruleReader !== null) {
-      config.autoLoadedRules = autoLoadedRulePaths(workspaceRoot, ruleReader);
-    }
-  }
-
-  if (args.process && ruleReader !== null) {
-    const cleanRoot = workspaceRoot.replace(/[/\\]+$/, '');
-    const evidencePath = `${cleanRoot}/scripts/evidence.mjs`;
-    const processAvailable = ruleReader.readText(evidencePath) !== null;
-    config.processAvailable = processAvailable;
-    if (processAvailable) {
-      const rulesText = ruleReader.readText(`${cleanRoot}/${PROCESS_RULES_FILE}`);
-      config.processRules = rulesText !== null ? parseProcessRules(rulesText) : null;
-    }
-  }
-
-  config.parentCascadeId = parentCascadeId;
+  applySessionInputs(
+    config,
+    workspaceRoot,
+    { autoRules: !args.noAutoRules, process: args.process },
+    { ruleReader, sessionRules, trajectoryType, parentCascadeId },
+  );
 
   const packet = buildAuditPacket(steps, config);
   if (promptText !== null && promptText.trim() !== '') {

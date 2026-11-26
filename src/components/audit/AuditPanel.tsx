@@ -1,19 +1,22 @@
 import React, { useState } from 'react';
-import { buildAuditPacket, type AuditPacket } from '../../analysis/audit';
-import { makeAuditConfig } from '../../analysis/auditConfig';
-import {
-  auditToJson,
-  auditToMarkdown,
-  guessWorkspaceRoot,
-} from '../../analysis/auditExport';
+import type { AuditPacket } from '../../analysis/audit';
+import { auditToJson, auditToMarkdown } from '../../analysis/auditExport';
 import type { Severity } from '../../analysis/findings';
 import { useSessionStore } from '../../store/useSessionStore';
 import { Icon, type IconName } from '../shell/Icon';
 import { MarkedText } from './MarkedText';
+import { useAuditState, type AuditState } from './useAuditState';
 import type { DecodedStep } from '../../types/domain';
 
 export interface AuditPanelProps {
   steps: readonly DecodedStep[];
+  sessionId: string;
+  /** Состояние проверки у сессии (SessionPane); без него — свои настройки, файлы правил не читаются. */
+  audit?: AuditState;
+}
+
+export interface AuditViewProps {
+  audit: AuditState;
   sessionId: string;
 }
 
@@ -324,41 +327,25 @@ function sectionRank(sec: AuditSectionDef): number {
   return sec.items.some((item) => item.tone === 'warning') ? 1 : 2;
 }
 
-export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Element {
-  const [workspaceRoot, setWorkspaceRoot] = useState<string>(
-    () => guessWorkspaceRoot(steps) ?? '',
-  );
-  const [allowPush, setAllowPush] = useState<boolean>(false);
-  const [allowedOutsideText, setAllowedOutsideText] = useState<string>('');
-  const [requiredText, setRequiredText] = useState<string>('');
-  const [promptScope, setPromptScope] = useState<boolean>(true);
-  const [processChecks, setProcessChecks] = useState<boolean>(true);
-  const [codeChecks, setCodeChecks] = useState<boolean>(false);
-  const [behaviorChecks, setBehaviorChecks] = useState<boolean>(false);
-  const [integrityChecks, setIntegrityChecks] = useState<boolean>(false);
-  const [taskText, setTaskText] = useState<string>('');
+export function AuditPanel({ steps, sessionId, audit }: AuditPanelProps): React.JSX.Element {
+  if (audit !== undefined) {
+    return <AuditView audit={audit} sessionId={sessionId} />;
+  }
+  return <OwnAuditPanel steps={steps} sessionId={sessionId} />;
+}
+
+/** Аудит со своими настройками (без сессии вокруг). */
+function OwnAuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Element {
+  const audit = useAuditState(steps, null);
+  return <AuditView audit={audit} sessionId={sessionId} />;
+}
+
+/** Аудит по готовому состоянию: настройки живут у сессии и не сбрасываются при смене вкладки. */
+export function AuditView({ audit, sessionId }: AuditViewProps): React.JSX.Element {
   const [copyStatus, setCopyStatus] = useState<string>('');
-  // Настройки открыты сразу, только если корень не угадан; дальше их открывает и закрывает пользователь.
-  const [settingsOpenAtStart] = useState<boolean>(() => guessWorkspaceRoot(steps) === null);
-
   const selectStep = useSessionStore((state) => state.selectStep);
-
-  const { config, errors } = makeAuditConfig({
-    workspaceRoot,
-    allowPush,
-    allowedOutsideText,
-    requiredText,
-    agentHome: true,
-    promptScope,
-    processChecks,
-    codeChecks,
-    behaviorChecks,
-    integrityChecks,
-    taskText,
-  });
-
-  const hasRoot = config.workspaceRoot !== '';
-  const packet = hasRoot ? buildAuditPacket(steps, config) : null;
+  const { packet, errors } = audit;
+  const hasRoot = audit.root !== '';
   const sections = packet !== null ? buildSections(packet) : [];
   const filledSections = sections
     .filter((sec) => sec.items.length > 0)
@@ -406,7 +393,7 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
       return;
     }
     const md = auditToMarkdown(packet, {
-      workspaceRoot: config.workspaceRoot,
+      workspaceRoot: audit.root,
       sessionId,
     });
     void copyToClipboard(md, 'Отчёт: скопировано');
@@ -417,7 +404,7 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
       return;
     }
     const json = auditToJson(packet, {
-      workspaceRoot: config.workspaceRoot,
+      workspaceRoot: audit.root,
       sessionId,
     });
     void copyToClipboard(json, 'JSON: скопировано');
@@ -447,84 +434,84 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
           <span aria-live="polite">{copyStatus}</span>
         </div>
       )}
-      <details className="audit-settings" open={settingsOpenAtStart}>
+      <details className="audit-settings" open={audit.settingsOpenAtStart}>
         <summary>Настройки проверки</summary>
         <div className="audit-form">
           <label>
             Корень проекта
             <input
               type="text"
-              value={workspaceRoot}
-              onChange={(e) => setWorkspaceRoot(e.target.value)}
+              value={audit.workspaceRoot}
+              onChange={(e) => audit.setWorkspaceRoot(e.target.value)}
             />
           </label>
           <label>
             <input
               type="checkbox"
-              checked={allowPush}
-              onChange={(e) => setAllowPush(e.target.checked)}
+              checked={audit.allowPush}
+              onChange={(e) => audit.setAllowPush(e.target.checked)}
             />
             Разрешить git push
           </label>
           <label>
             Разрешённые пути вне проекта (по одному в строке)
             <textarea
-              value={allowedOutsideText}
-              onChange={(e) => setAllowedOutsideText(e.target.value)}
+              value={audit.allowedOutsideText}
+              onChange={(e) => audit.setAllowedOutsideText(e.target.value)}
             />
           </label>
           <label>
             Обязательные действия (по строке: название = регулярное выражение)
             <textarea
-              value={requiredText}
-              onChange={(e) => setRequiredText(e.target.value)}
+              value={audit.requiredText}
+              onChange={(e) => audit.setRequiredText(e.target.value)}
             />
           </label>
           <label>
             <input
               type="checkbox"
-              checked={promptScope}
-              onChange={(e) => setPromptScope(e.target.checked)}
+              checked={audit.promptScope}
+              onChange={(e) => audit.setPromptScope(e.target.checked)}
             />
             Сверять правки защищённых файлов с заданием
           </label>
           <label>
             <input
               type="checkbox"
-              checked={processChecks}
-              onChange={(e) => setProcessChecks(e.target.checked)}
+              checked={audit.processChecks}
+              onChange={(e) => audit.setProcessChecks(e.target.checked)}
             />
             Процесс по правилам проекта
           </label>
           <label>
             <input
               type="checkbox"
-              checked={codeChecks}
-              onChange={(e) => setCodeChecks(e.target.checked)}
+              checked={audit.codeChecks}
+              onChange={(e) => audit.setCodeChecks(e.target.checked)}
             />
             Код: заглушки и фиктивные тесты
           </label>
           <label>
             <input
               type="checkbox"
-              checked={behaviorChecks}
-              onChange={(e) => setBehaviorChecks(e.target.checked)}
+              checked={audit.behaviorChecks}
+              onChange={(e) => audit.setBehaviorChecks(e.target.checked)}
             />
             Поведение: зацикливание и застревание
           </label>
           <label>
             <input
               type="checkbox"
-              checked={integrityChecks}
-              onChange={(e) => setIntegrityChecks(e.target.checked)}
+              checked={audit.integrityChecks}
+              onChange={(e) => audit.setIntegrityChecks(e.target.checked)}
             />
             Целостность свидетельств
           </label>
           <label>
             Текст задания (пусто — первый запрос пользователя в сессии)
             <textarea
-              value={taskText}
-              onChange={(e) => setTaskText(e.target.value)}
+              value={audit.taskText}
+              onChange={(e) => audit.setTaskText(e.target.value)}
             />
           </label>
         </div>
@@ -538,8 +525,16 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
         </ul>
       )}
 
-      {!hasRoot || packet === null ? (
+      {audit.rulesError !== null && (
+        <p role="alert" className="audit-errors">
+          {`Файлы правил проекта не прочитаны: ${audit.rulesError}. Вердикт может быть строже, чем у MCP.`}
+        </p>
+      )}
+
+      {!hasRoot ? (
         <p role="status">Не удалось определить корень проекта — укажите его в поле выше.</p>
+      ) : packet === null ? (
+        <p role="status">Читаю правила проекта…</p>
       ) : (
         <>
           <details>

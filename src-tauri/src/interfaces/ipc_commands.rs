@@ -1,5 +1,7 @@
 use crate::domain::DomainError;
 use serde::{Deserialize, Serialize};
+use std::fs;
+use tauri::Manager;
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct SystemStatus {
@@ -121,7 +123,6 @@ pub fn window_control(window: tauri::WebviewWindow, action: String) -> Result<bo
     window.is_maximized().map_err(window_error)
 }
 
-// CONTRACT-STUB: шаг 8.12 — заготовка чтения файлов правил проекта; реализацию пишет builder по docs/tasks/step_8.12_tz.md (Приложение А).
 /// Прочитанный файл правил: путь в том виде, в каком его собирает проверка (корень + "/" + имя).
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
 pub struct ProjectRuleFileDto {
@@ -144,7 +145,87 @@ pub struct ProjectRuleFilesDto {
     pub dirs: Vec<ProjectRuleDirDto>,
 }
 
+const ROOT_RULE_DIRS: [&str; 2] = [".agents/rules", ".agent/rules"];
+const ROOT_FILES: [&str; 4] = [
+    "GEMINI.md",
+    "AGENTS.md",
+    "scripts/evidence.mjs",
+    "scripts/evidence.config.json",
+];
+
+fn trim_path(path: &str) -> &str {
+    path.trim().trim_end_matches(['/', '\\'])
+}
+
+fn read_file(path: String, files: &mut Vec<ProjectRuleFileDto>) {
+    if let Ok(bytes) = fs::read(&path) {
+        let text = String::from_utf8_lossy(&bytes).into_owned();
+        files.push(ProjectRuleFileDto { path, text });
+    }
+}
+
+fn read_dir(path: String, files: &mut Vec<ProjectRuleFileDto>, dirs: &mut Vec<ProjectRuleDirDto>) {
+    let Ok(read) = fs::read_dir(&path) else {
+        return;
+    };
+    let mut entries: Vec<String> = read
+        .filter_map(Result::ok)
+        .map(|entry| entry.file_name().to_string_lossy().into_owned())
+        .collect();
+    entries.sort();
+    for name in &entries {
+        if name.to_ascii_lowercase().ends_with(".md") {
+            read_file(format!("{path}/{name}"), files);
+        }
+    }
+    dirs.push(ProjectRuleDirDto { path, entries });
+}
+
 /// Читает файлы правил для корня проекта и домашней папки; чего нет на диске — в ответ не попадает.
-pub fn collect_project_rules(_root: &str, _home: Option<&str>) -> ProjectRuleFilesDto {
-    todo!("CONTRACT-STUB: collect_project_rules (шаг 8.12)")
+pub fn collect_project_rules(root: &str, home: Option<&str>) -> ProjectRuleFilesDto {
+    let mut files = Vec::new();
+    let mut dirs = Vec::new();
+
+    let root = trim_path(root);
+    if !root.is_empty() {
+        for rel in ROOT_RULE_DIRS {
+            read_dir(format!("{root}/{rel}"), &mut files, &mut dirs);
+        }
+        for rel in ROOT_FILES {
+            read_file(format!("{root}/{rel}"), &mut files);
+        }
+    }
+
+    if let Some(home) = home {
+        let home = trim_path(home);
+        if !home.is_empty() {
+            read_dir(
+                format!("{home}/.gemini/config/rules"),
+                &mut files,
+                &mut dirs,
+            );
+            read_file(format!("{home}/.gemini/GEMINI.md"), &mut files);
+        }
+    }
+
+    ProjectRuleFilesDto {
+        home_dir: home.map(str::to_string),
+        files,
+        dirs,
+    }
+}
+
+#[tauri::command]
+pub async fn read_project_rules(
+    app: tauri::AppHandle,
+    root: String,
+) -> Result<ProjectRuleFilesDto, IpcError> {
+    let home = app
+        .path()
+        .home_dir()
+        .ok()
+        .map(|path| path.to_string_lossy().into_owned());
+    tauri::async_runtime::spawn_blocking(move || collect_project_rules(&root, home.as_deref()))
+        .await
+        .map_err(|e| IpcError::new("internal", e.to_string()))
 }

@@ -1,5 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
+import type { ProjectRuleFiles } from '../analysis/autoRules';
 import type { SessionDetails, SessionList } from '../types/sessions';
 import { parseTimeTravelSnapshot, type TimeTravelSnapshot } from '../types/timetravel';
 import type { SubagentLoad } from './orchestratorReviewLoader';
@@ -113,6 +114,15 @@ export async function loadSubagentSessions(
       roots: source.roots ?? null,
       nearDb: source.nearDb ?? null,
     });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
+  }
+}
+
+/** Файлы правил проекта и домашней папки для проверки, как у aoi_audit (команда read_project_rules). */
+export async function loadProjectRules(root: string): Promise<ProjectRuleFiles> {
+  try {
+    return await invoke<ProjectRuleFiles>('read_project_rules', { root });
   } catch (err: unknown) {
     throw normalizeIpcError(err);
   }

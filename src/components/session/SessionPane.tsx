@@ -3,6 +3,7 @@ import { useLayoutStore } from '../../store/useLayoutStore';
 import { useSessionStore, type SessionView } from '../../store/useSessionStore';
 import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
+import { useAuditState } from '../audit/useAuditState';
 import { Icon } from '../shell/Icon';
 import { FilesPanel } from '../diff/FilesPanel';
 import { ProblemNav, collectProblemSteps } from '../stream/ProblemNav';
@@ -62,6 +63,12 @@ function SessionContent({
     details,
     view === 'subagents',
   );
+  const audit = useAuditState(details.steps, {
+    workspaceUri: details.workspace_uri ?? null,
+    sessionRules: details.session_rules ?? null,
+    parentCascadeId: details.parent_cascade_id,
+    trajectoryType: details.trajectory.trajectory_type,
+  });
   const stepIdxs = useMemo(() => {
     const unique = new Set<number>();
     for (const step of details.steps) {
@@ -156,7 +163,9 @@ function SessionContent({
         />
       )}
       {view === 'stream' && <StepStream steps={details.steps} onlyProblems={onlyProblems} />}
-      {view === 'audit' && <AuditPanel steps={details.steps} sessionId={details.cascade_id} />}
+      {view === 'audit' && (
+        <AuditPanel steps={details.steps} sessionId={details.cascade_id} audit={audit} />
+      )}
       {view === 'files' &&
         (stepIdxs.length === 0 ? (
           <p>В сессии нет шагов</p>

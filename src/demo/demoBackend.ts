@@ -1,5 +1,6 @@
 // Демо-стенд AOI (шаг 8.0): ответы команд Rust по записанным данным (tests/fixtures/demo/aoi_demo.json).
 // Подключается только в src/demo/demoMain.ts через mockIPC из @tauri-apps/api/mocks; в сборку программы не входит.
+import type { ProjectRuleFiles } from '../analysis/autoRules';
 import type { SessionDetails, SessionList, SubagentLinks } from '../types/sessions';
 import type { FileSnapshot, GateSummary } from '../types/timetravel';
 import type { SubagentLoad } from '../services/orchestratorReviewLoader';
@@ -36,6 +37,8 @@ export interface DemoData {
   list: SessionList;
   sessions: Record<string, SessionDetails>;
   snapshots: Record<string, DemoSnapshots>;
+  /** Ответы read_project_rules по корню проекта (тексты правил скрыты, кроме шапки --- … ---). */
+  project_rules: Record<string, ProjectRuleFiles>;
 }
 
 /** Ошибка команды в том виде, в каком её отдаёт Rust (IpcError). */
@@ -80,6 +83,9 @@ export function parseDemoData(raw: unknown): DemoData {
   }
   if (!isPlainObject(raw.list)) {
     throw new Error('демо: нет list');
+  }
+  if (!isPlainObject(raw.project_rules)) {
+    throw new Error('демо: нет project_rules');
   }
   if (typeof raw.dialog_id !== 'string' || !hasOwn(raw.sessions, raw.dialog_id)) {
     throw new Error('демо: dialog_id не из sessions');
@@ -250,6 +256,17 @@ export function createDemoBackend(raw: unknown): DemoHandler {
             gates,
           },
         };
+      }
+
+      case 'read_project_rules': {
+        const root = args.root;
+        if (typeof root === 'string' && hasOwn(data.project_rules, root)) {
+          return data.project_rules[root];
+        }
+        throwCommandError(
+          'demo_rules',
+          `демо: правила проекта для «${typeof root === 'string' ? root : String(root ?? '')}» не записаны`,
+        );
       }
 
       case 'plugin:dialog|open': {
