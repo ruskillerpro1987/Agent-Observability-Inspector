@@ -5,6 +5,7 @@ import type { SessionDetails } from '../../types/sessions';
 import { AuditPanel } from '../audit/AuditPanel';
 import { Icon } from '../shell/Icon';
 import { FilesPanel } from '../diff/FilesPanel';
+import { ProblemNav, collectProblemSteps } from '../stream/ProblemNav';
 import { StepStream } from '../stream/StepStream';
 import { SubagentsPanel } from '../subagents/SubagentsPanel';
 import { useOrchestratorReview } from '../subagents/useOrchestratorReview';
@@ -68,6 +69,8 @@ function SessionContent({
     }
     return [...unique].sort((a, b) => a - b);
   }, [details.steps]);
+  const problems = useMemo(() => collectProblemSteps(details.steps), [details.steps]);
+  const [onlyProblems, setOnlyProblems] = useState<boolean>(false);
 
   const handleJumpToStep = (idx: number) => {
     setView('stream');
@@ -145,7 +148,14 @@ function SessionContent({
           </button>
         )}
       </div>
-      {view === 'stream' && <StepStream steps={details.steps} />}
+      {view === 'stream' && (
+        <ProblemNav
+          problems={problems}
+          onlyProblems={onlyProblems}
+          onToggleOnlyProblems={() => setOnlyProblems((on) => !on)}
+        />
+      )}
+      {view === 'stream' && <StepStream steps={details.steps} onlyProblems={onlyProblems} />}
       {view === 'audit' && <AuditPanel steps={details.steps} sessionId={details.cascade_id} />}
       {view === 'files' &&
         (stepIdxs.length === 0 ? (

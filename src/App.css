@@ -603,6 +603,46 @@ article.step-card > header {
   color: var(--aoi-text);
 }
 
+.problem-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 0 0 6px;
+  font-size: 12px;
+  color: var(--aoi-text-muted);
+}
+
+.problem-nav__count--error {
+  color: var(--aoi-error);
+}
+
+.problem-nav__count--cancelled {
+  color: var(--aoi-cancelled);
+}
+
+.problem-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+}
+
+.problem-nav__pos {
+  margin-right: 4px;
+}
+
+.problem-nav button {
+  padding: 1px 6px;
+  font-size: 12px;
+}
+
+.problem-nav__filter[aria-pressed="true"] {
+  border-color: var(--aoi-accent);
+  background: var(--aoi-bg-elevated);
+  color: var(--aoi-text);
+}
+
 .layout > section > .audit-panel {
   flex: 1 1 0%;
   min-height: 0;

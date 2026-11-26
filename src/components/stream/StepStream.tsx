@@ -3,19 +3,27 @@ import { useVirtualizer } from '@tanstack/react-virtual';
 import type { DecodedStep } from '../../types/domain';
 import { useSessionStore } from '../../store/useSessionStore';
 import { ROW_GAP, ROW_STRIDE, StepRow } from './StepRow';
-import { buildCallIndex } from './stepSummary';
+import { buildCallIndex, stepProblem } from './stepSummary';
 
 export const OVERSCAN = 5;
 
 export interface StepStreamProps {
   steps: DecodedStep[];
+  onlyProblems?: boolean;
 }
 
-export function StepStream({ steps }: StepStreamProps): React.JSX.Element {
+export function StepStream({
+  steps: allSteps,
+  onlyProblems = false,
+}: StepStreamProps): React.JSX.Element {
   const parentRef = useRef<HTMLDivElement | null>(null);
   const selectedStepIdx = useSessionStore((s) => s.selectedStepIdx);
   const selectStep = useSessionStore((s) => s.selectStep);
-  const calls = useMemo(() => buildCallIndex(steps), [steps]);
+  const calls = useMemo(() => buildCallIndex(allSteps), [allSteps]);
+  const steps = useMemo(
+    () => (onlyProblems ? allSteps.filter((step) => stepProblem(step) !== null) : allSteps),
+    [allSteps, onlyProblems],
+  );
 
   const virtualizer = useVirtualizer({
     count: steps.length,

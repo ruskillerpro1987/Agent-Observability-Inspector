@@ -31,6 +31,9 @@ export const ICON_NAMES = [
   'chrome-maximize',
   'chrome-restore',
   'chrome-close',
+  'arrow-up',
+  'arrow-down',
+  'filter',
 ] as const;
 
 export type IconName = (typeof ICON_NAMES)[number];
