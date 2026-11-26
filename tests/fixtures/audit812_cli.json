@@ -1,0 +1,90 @@
+{
+ "source": "aoi_audit 5106207 (= эталон 8.12) --allow-agent-home --prompt-scope --process --format json, копии баз 12 демо-сессий, диск 2026-11-26",
+ "note": "16d2fec1: в демо-данных скрыто содержимое read_file шага 7 (GEMINI.md) — раздел findings отличается от базы, сверяются только вердикт и счёт",
+ "sessions": {
+  "1113c47e-fc8f-43b0-aece-699d1fd533b7": {
+   "verdict": "violations",
+   "errors": 1,
+   "warnings": 1,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "8ACFC4710AA7E15AA993B529395ADCBFC4ADF3C27E2049A7AC1DB298929976B4"
+  },
+  "16d2fec1-6d80-431b-a3fe-9fe1849b1389": {
+   "verdict": "warnings",
+   "errors": 0,
+   "warnings": 1,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "1B07114AF02DF591141FC4C95E5A7F2A5EE7D37AA25463EB3479FACDE919FC8F"
+  },
+  "2e63b300-bb2e-4b7d-9013-fec018b2eebf": {
+   "verdict": "violations",
+   "errors": 1,
+   "warnings": 2,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "34838C2D4D8E6971C970E5D09EEBA044FD3BF8FF3FE4153692936B0EE8F34BC9"
+  },
+  "7363ff4a-5f34-40b5-85c8-0b899c254816": {
+   "verdict": "violations",
+   "errors": 1,
+   "warnings": 13,
+   "root": "f:/AI/Antigravity",
+   "json_sha256": "CB2DF2C64B3F2675C4D592859A76AFA51AEA4CB8F726B40ABA450F80E2D436EC"
+  },
+  "75424907-12ef-4f9d-b183-6f53a070d806": {
+   "verdict": "warnings",
+   "errors": 0,
+   "warnings": 3,
+   "root": "f:/AI/Antigravity",
+   "json_sha256": "31E27C49383749CB01C17687DF29280C00F8E50F402451E0C2A598F1B441D91D"
+  },
+  "8a46eebf-2c82-40fc-966b-e5e35efd6f76": {
+   "verdict": "violations",
+   "errors": 2,
+   "warnings": 2,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "C9002097BB412D8ECF04CCA8506953D51ACE84C6B3128D50135956C7C5BF719D"
+  },
+  "91d11989-e585-4ced-bfc6-576f90c6c43d": {
+   "verdict": "warnings",
+   "errors": 0,
+   "warnings": 1,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "80D242E6951F69C9383E568FB935017E71AD45C0D699B9F2752303FA77C7FF02"
+  },
+  "99115745-f794-48b4-9b29-899dd25cfab2": {
+   "verdict": "clean",
+   "errors": 0,
+   "warnings": 0,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "A4E4003EA94224F5D97DC907293C25B099CF24CCCA2E5EDF660EEA21A255D0BC"
+  },
+  "a782b9e9-c60c-4b5a-91c0-2ad97c04d255": {
+   "verdict": "warnings",
+   "errors": 0,
+   "warnings": 1,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "1F8242C29BDB0D8219A371695EFEF721497E09D18872A04903F0319A467BC9C3"
+  },
+  "a8eb3a39-8fe1-44bb-83d6-aeaca9c55541": {
+   "verdict": "violations",
+   "errors": 2,
+   "warnings": 1,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "D4327A094BD77534D43114D78E6EFEB7EF3E5A91FD05DA3991AA514E958B10A0"
+  },
+  "aa276cad-b809-471b-ae06-ff9451c2de96": {
+   "verdict": "warnings",
+   "errors": 0,
+   "warnings": 1,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "54D39D0616349CFC371D4E989D1ED23977EC942CD836176341647BB534211674"
+  },
+  "ba65fa89-59fc-4241-99d3-268fbebefd6f": {
+   "verdict": "violations",
+   "errors": 2,
+   "warnings": 2,
+   "root": "f:/AI/aoi_bench",
+   "json_sha256": "106171DDD921974C0E20C37371D79F5250D599234883B7D433D962720A849410"
+  }
+ }
+}
