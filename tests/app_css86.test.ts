@@ -90,7 +90,7 @@ describe('App.css 8.6 — отступ вкладок при ширине стр
     // Шаг 8.14: первыми — два блока шапки (их проверяет tests/app_css814.test.ts).
     expect(cont.map((b) => b.at)).toEqual([
       '@container (max-width: 349px)',
-      '@container (max-width: 286px)',
+      '@container (max-width: 274px)',
       C1,
       C2,
       C1,

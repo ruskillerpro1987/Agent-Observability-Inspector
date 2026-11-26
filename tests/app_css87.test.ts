@@ -143,7 +143,7 @@ describe('App.css 8.7 — правки по дизайн-разбору', () => 
   it('F7 @-блоки (с шага 8.9; 8.13: +2 @container вкладок вида; 8.14: +2 @container шапки первыми): шесть @container и (max-width: 759px) последним, в конце файла', () => {
     expect(blocks.map((b) => b.at)).toEqual([
       '@container (max-width: 349px)',
-      '@container (max-width: 286px)',
+      '@container (max-width: 274px)',
       '@container (max-width: 359px)',
       '@container (max-width: 214px)',
       '@container (max-width: 359px)',

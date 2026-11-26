@@ -1,4 +1,4 @@
-// Тесты верификатора шага 8.14: шапка окна в узком окне — App.css (ТЗ docs/tasks/step_8.14_tz.md §1 А, §3).
+// Тесты верификатора шага 8.14: шапка окна в узком окне — App.css (ТЗ docs/tasks/step_8.14_tz.md §1 А, §3; шаг 8.15: кнопки окна 32px, второй порог 274px — docs/tasks/step_8.15_tz.md).
 import './_guard.mjs';
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
@@ -47,7 +47,7 @@ const one = (sel: string, at: string | null = null): R => {
 };
 
 const C349 = '@container (max-width: 349px)';
-const C286 = '@container (max-width: 286px)';
+const C274 = '@container (max-width: 274px)';
 const HIDE: [string, string][] = [
   ['position', 'absolute'],
   ['width', '1px'],
@@ -75,28 +75,28 @@ describe('App.css 8.14: шапка окна в узком окне', () => {
     ]);
   });
 
-  it('H2 два блока @container шапки сразу после .header-controls label, до .layout: сначала (max-width: 349px), потом (max-width: 286px)', () => {
+  it('H2 два блока @container шапки сразу после .header-controls label, до .layout: сначала (max-width: 349px), потом (max-width: 274px)', () => {
     const top = rules.filter((r) => r.at === null).sort((a, b) => a.pos - b.pos);
     const at = top.findIndex((r) => r.sel === '.header-controls label');
     expect(at).toBeGreaterThan(-1);
     expect(top[at + 1].sel).toBe('.layout');
     const between = blocks.filter((b) => b.pos > top[at].pos && b.pos < top[at + 1].pos);
-    expect(between.map((b) => b.at)).toEqual([C349, C286]);
+    expect(between.map((b) => b.at)).toEqual([C349, C274]);
     expect(between[0].end).toBeLessThan(between[1].pos);
     expect(blocks.filter((b) => b.at === C349)).toHaveLength(1);
-    expect(blocks.filter((b) => b.at === C286)).toHaveLength(1);
+    expect(blocks.filter((b) => b.at === C274)).toHaveLength(1);
   });
 
-  it('H3 @container (max-width: 349px): у подписи «Тема» нет промежутка, подпись скрыта визуально, кнопки окна 36px', () => {
+  it('H3 @container (max-width: 349px): у подписи «Тема» нет промежутка, подпись скрыта визуально, кнопки окна 32px', () => {
     expect(rules.filter((r) => r.at === C349).map((r) => [r.sel, r.decls])).toEqual([
       ['.header-controls label', [['gap', '0']]],
       ['.header-controls__label', HIDE],
-      ['.window-btn', [['width', '36px']]],
+      ['.window-btn', [['width', '32px']]],
     ]);
   });
 
-  it('H4 @container (max-width: 286px): «инспектор + тема» отдельной строкой справа после кнопок окна, кнопки окна прижаты вправо', () => {
-    expect(rules.filter((r) => r.at === C286).map((r) => [r.sel, r.decls])).toEqual([
+  it('H4 @container (max-width: 274px): «инспектор + тема» отдельной строкой справа после кнопок окна, кнопки окна прижаты вправо', () => {
+    expect(rules.filter((r) => r.at === C274).map((r) => [r.sel, r.decls])).toEqual([
       ['.header-controls', [['order', '1'], ['flex-basis', '100%'], ['justify-content', 'flex-end']]],
       ['.window-controls', [['margin-left', 'auto']]],
     ]);
@@ -150,8 +150,8 @@ describe('App.css 8.14: шапка окна в узком окне', () => {
       `${C349} .header-controls label`,
       `${C349} .header-controls__label`,
       `${C349} .window-btn`,
-      `${C286} .header-controls`,
-      `${C286} .window-controls`,
+      `${C274} .header-controls`,
+      `${C274} .window-controls`,
     ]);
   });
 });

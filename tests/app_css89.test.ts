@@ -112,7 +112,7 @@ describe('App.css 8.9 — своя строка заголовка', () => {
     expect(win.filter((r) => r.at === null).map((r) => r.sel)).toEqual([WIN, BTN, HOVER, CLOSE]);
     expect(win.filter((r) => r.at !== null).map((r) => `${r.at} ${r.sel}`)).toEqual([
       `@container (max-width: 349px) ${BTN}`,
-      `@container (max-width: 286px) ${WIN}`,
+      `@container (max-width: 274px) ${WIN}`,
     ]);
   });
 });
