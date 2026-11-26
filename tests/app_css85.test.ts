@@ -440,7 +440,7 @@ describe('App.css 8.5 — 4.1: .inspector-tabs и блоки @container (п.2.1,
   });
 
   it('@container-блоков инспектора ровно два: (max-width: 359px) и (max-width: 214px), оба после .inspector-tab:hover и до .inspector-pre', () => {
-    expect(parsed.containerBlocks).toHaveLength(4); // шаг 8.13: +2 блока вкладок вида
+    expect(parsed.containerBlocks).toHaveLength(6); // шаг 8.13: +2 блока вкладок вида; шаг 8.14: +2 блока шапки
     expect(inspectorContainerBlocks).toHaveLength(2);
     expect(inspectorContainerBlocks.map((b) => b.media)).toEqual([null, null]);
     expect(inspectorContainerBlocks.map((b) => b.condition)).toEqual([

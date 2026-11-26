@@ -140,6 +140,7 @@ describe('App.css 8.8 — этап А', () => {
       ['gap', '6px 10px'],
       ['padding', '6px 12px'],
       ['user-select', 'none'],
+      ['container-type', 'inline-size'], // шаг 8.14: шапка — контейнер для узкого окна
     ]);
     expect(decl(one('.header-controls'), 'margin-left')).toBe('auto');
   });

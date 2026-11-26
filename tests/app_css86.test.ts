@@ -87,7 +87,10 @@ describe('App.css 8.6 — отступ вкладок при ширине стр
   it('D3 блок (max-width: 359px) и прочие @-блоки не меняются', () => {
     const cont = blocks.filter((b) => b.at.startsWith('@'));
     // Шаг 8.13: после блоков инспектора — два блока вкладок вида (их проверяет tests/app_css813.test.ts).
+    // Шаг 8.14: первыми — два блока шапки (их проверяет tests/app_css814.test.ts).
     expect(cont.map((b) => b.at)).toEqual([
+      '@container (max-width: 349px)',
+      '@container (max-width: 286px)',
       C1,
       C2,
       C1,

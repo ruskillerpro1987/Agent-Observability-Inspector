@@ -50,7 +50,7 @@ const HOVER = 'button.window-btn:where(:hover:not(:disabled))';
 const CLOSE = 'button.window-btn--close:where(:hover:not(:disabled))';
 
 describe('App.css 8.9 — своя строка заголовка', () => {
-  it('C1 .app-header: прежние свойства и user-select: none последним (перетаскивание не выделяет текст)', () => {
+  it('C1 .app-header: прежние свойства и user-select: none (перетаскивание не выделяет текст); шаг 8.14: container-type последним', () => {
     expect(one('.app-header').decls).toEqual([
       ['display', 'flex'],
       ['flex-wrap', 'wrap'],
@@ -58,6 +58,7 @@ describe('App.css 8.9 — своя строка заголовка', () => {
       ['gap', '6px 10px'],
       ['padding', '6px 12px'],
       ['user-select', 'none'],
+      ['container-type', 'inline-size'],
     ]);
     expect(rules.filter((r) => r.decls.some(([k]) => k === 'user-select')).map((r) => r.sel)).toEqual(['.app-header', '.resize-handle']);
   });
@@ -104,10 +105,14 @@ describe('App.css 8.9 — своя строка заголовка', () => {
     expect(one(HEAD_ICON).decls).toEqual([['margin-right', '0']]);
   });
 
-  it('C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- ровно четыре', () => {
+  it('C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- на верхнем уровне ровно четыре (шаг 8.14: ещё два в @container шапки)', () => {
     expect(clean).not.toContain('header-btn__label');
     expect(clean).not.toContain('879px');
-    expect(rules.filter((r) => r.sel.includes('window-')).map((r) => r.sel)).toEqual([WIN, BTN, HOVER, CLOSE]);
-    expect(rules.filter((r) => r.sel.includes('window-')).every((r) => r.at === null)).toBe(true);
+    const win = rules.filter((r) => r.sel.includes('window-'));
+    expect(win.filter((r) => r.at === null).map((r) => r.sel)).toEqual([WIN, BTN, HOVER, CLOSE]);
+    expect(win.filter((r) => r.at !== null).map((r) => `${r.at} ${r.sel}`)).toEqual([
+      `@container (max-width: 349px) ${BTN}`,
+      `@container (max-width: 286px) ${WIN}`,
+    ]);
   });
 });
