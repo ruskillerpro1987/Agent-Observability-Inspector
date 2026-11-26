@@ -158,11 +158,11 @@ button.window-btn--close:where(:hover:not(:disabled)) {
   }
 
   .window-btn {
-    width: 36px;
+    width: 32px;
   }
 }
 
-@container (max-width: 286px) {
+@container (max-width: 274px) {
   .header-controls {
     order: 1;
     flex-basis: 100%;
