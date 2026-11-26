@@ -812,6 +812,16 @@ button.audit-row:hover {
   padding: 0;
 }
 
+.audit-quiet > summary,
+.audit-empty {
+  color: var(--aoi-text-muted);
+}
+
+.audit-quiet > summary {
+  cursor: pointer;
+  padding: 2px 4px;
+}
+
 .audit-actions {
   display: flex;
   align-items: center;

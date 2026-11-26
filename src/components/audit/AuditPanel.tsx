@@ -28,9 +28,12 @@ interface AuditRowItem {
 
 interface AuditSectionDef {
   id: string;
+  /** Название раздела без счёта — для строки «Пусто: …». */
+  title: string;
   heading: string;
+  /** check — выводы проверок (наверх по тону строк, ok/na свёрнуты), facts — сведения о сессии. */
+  kind: 'check' | 'facts';
   items: AuditRowItem[];
-  emptyText?: string;
 }
 
 const VERDICT_LABELS: Record<AuditPacket['verdict'], string> = {
@@ -78,6 +81,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
   const sections: AuditSectionDef[] = [
     {
       id: 'audit-sec-violations',
+      title: 'Нарушения',
+      kind: 'check',
       heading: `Нарушения (${packet.violations.length})`,
       items: packet.violations.map((v, i) => {
         const sev = v.severity === 'error' ? 'ошибка' : 'предупреждение';
@@ -91,6 +96,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-claims',
+      title: 'Сверка с отчётом агента',
+      kind: 'check',
       heading: `Сверка с отчётом агента (${packet.claims.length})`,
       items: packet.claims.map((c, i) => ({
         key: `claim-${i}`,
@@ -101,8 +108,9 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-required',
+      title: 'Обязательные действия',
+      kind: 'check',
       heading: `Обязательные действия (${packet.required.length})`,
-      emptyText: '— не заданы —',
       items: packet.required.map((r) => {
         const mark = r.done ? '✔' : '✘';
         const stepSuffix = r.stepIdx === null ? '' : ` (шаг ${r.stepIdx})`;
@@ -121,6 +129,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     const applicableCount = packet.process.filter((item) => item.status !== 'na').length;
     sections.push({
       id: 'audit-sec-process',
+      title: 'Процесс',
+      kind: 'check',
       heading: `Процесс (${missingCount} из ${applicableCount} не выполнено)`,
       items: packet.process.map((item) => {
         const stepSuffix = item.stepIdx === null ? '' : ` (шаг ${item.stepIdx})`;
@@ -150,6 +160,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
   if (packet.code !== null && packet.code !== undefined) {
     sections.push({
       id: 'audit-sec-code',
+      title: 'Код',
+      kind: 'check',
       heading: `Код: заглушки, ослабление проверок, фиктивные тесты (${packet.code.length})`,
       items: packet.code.map((c, i) => {
         const sev = c.severity === 'error' ? 'ошибка' : 'предупреждение';
@@ -167,6 +179,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
   if (packet.behavior !== null && packet.behavior !== undefined) {
     sections.push({
       id: 'audit-sec-behavior',
+      title: 'Поведение',
+      kind: 'check',
       heading: `Поведение: зацикливание, застревание, пустые ходы (${packet.behavior.length})`,
       items: packet.behavior.map((b, i) => {
         const sev = b.severity === 'error' ? 'ошибка' : 'предупреждение';
@@ -187,6 +201,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
   if (packet.integrity !== null && packet.integrity !== undefined) {
     sections.push({
       id: 'audit-sec-integrity',
+      title: 'Целостность свидетельств',
+      kind: 'check',
       heading: `Целостность свидетельств: правка журналов, заявления о мутациях (${packet.integrity.length})`,
       items: packet.integrity.map((item, i) => ({
         key: `integrity-${item.stepIdx}-${i}`,
@@ -200,6 +216,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
   sections.push(
     {
       id: 'audit-sec-findings',
+      title: 'Проблемы выполнения',
+      kind: 'check',
       heading: `Проблемы выполнения (${packet.findings.length})`,
       items: packet.findings.map((f, i) => {
         const sev = FINDING_SEVERITY_LABELS[f.severity];
@@ -214,6 +232,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-outside',
+      title: 'Вне проекта',
+      kind: 'facts',
       heading: `Вне проекта (${packet.outside.length})`,
       items: packet.outside.map((o, i) => ({
         key: `outside-${o.stepIdx}-${o.callId}-${i}`,
@@ -224,6 +244,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-files-read',
+      title: 'Файлы: прочитано',
+      kind: 'facts',
       heading: `Файлы: прочитано (${packet.filesRead.length})`,
       items: packet.filesRead.map((f) => ({
         key: `read-${f.path}`,
@@ -234,6 +256,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-files-written',
+      title: 'Файлы: записано',
+      kind: 'facts',
       heading: `Файлы: записано (${packet.filesWritten.length})`,
       items: packet.filesWritten.map((f) => ({
         key: `write-${f.path}`,
@@ -244,6 +268,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-commands',
+      title: 'Команды',
+      kind: 'facts',
       heading: `Команды (${packet.commands.length})`,
       items: packet.commands.map((c, i) => {
         const shortCmd = truncateCommand(c.commandLine);
@@ -258,6 +284,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-tests',
+      title: 'Прогоны тестов',
+      kind: 'facts',
       heading: `Прогоны тестов (${packet.testRuns.length})`,
       items: packet.testRuns.map((t, i) => ({
         key: `test-${t.stepIdx}-${t.callId}-${i}`,
@@ -268,6 +296,8 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
     },
     {
       id: 'audit-sec-commits',
+      title: 'Коммиты',
+      kind: 'facts',
       heading: `Коммиты (${packet.commits.length})`,
       items: packet.commits.map((c, i) => ({
         key: `commit-${c.hash}-${i}`,
@@ -279,6 +309,19 @@ function buildSections(packet: AuditPacket): AuditSectionDef[] {
   );
 
   return sections;
+}
+
+const QUIET_TONES: readonly (AuditTone | null)[] = ['ok', 'na'];
+
+/** Место раздела: проверки с ошибками, проверки с предупреждениями, прочие проверки, сведения. */
+function sectionRank(sec: AuditSectionDef): number {
+  if (sec.kind === 'facts') {
+    return 3;
+  }
+  if (sec.items.some((item) => item.tone === 'error')) {
+    return 0;
+  }
+  return sec.items.some((item) => item.tone === 'warning') ? 1 : 2;
 }
 
 export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Element {
@@ -317,6 +360,33 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
   const hasRoot = config.workspaceRoot !== '';
   const packet = hasRoot ? buildAuditPacket(steps, config) : null;
   const sections = packet !== null ? buildSections(packet) : [];
+  const filledSections = sections
+    .filter((sec) => sec.items.length > 0)
+    .sort((a, b) => sectionRank(a) - sectionRank(b));
+  const emptySections = sections.filter((sec) => sec.items.length === 0);
+
+  const renderRows = (items: readonly AuditRowItem[]): React.JSX.Element => (
+    <ul>
+      {items.map((item) => (
+        <li key={item.key}>
+          {item.stepIdx !== null ? (
+            <button
+              type="button"
+              className="audit-row"
+              data-tone={item.tone ?? undefined}
+              onClick={() => selectStep(item.stepIdx)}
+            >
+              <MarkedText text={item.text} tone={item.tone} />
+            </button>
+          ) : (
+            <span className="audit-row" data-tone={item.tone ?? undefined}>
+              <MarkedText text={item.text} tone={item.tone} />
+            </span>
+          )}
+        </li>
+      ))}
+    </ul>
+  );
 
   const copyToClipboard = async (text: string, successLabel: string): Promise<void> => {
     try {
@@ -477,35 +547,29 @@ export function AuditPanel({ steps, sessionId }: AuditPanelProps): React.JSX.Ele
             <pre>{packet.prompt ?? '— нет —'}</pre>
           </details>
 
-          {sections.map((sec) => (
-            <section key={sec.id} aria-labelledby={sec.id}>
-              <h3 id={sec.id}>{sec.heading}</h3>
-              {sec.items.length === 0 ? (
-                <p>{sec.emptyText ?? '— нет —'}</p>
-              ) : (
-                <ul>
-                  {sec.items.map((item) => (
-                    <li key={item.key}>
-                      {item.stepIdx !== null ? (
-                        <button
-                          type="button"
-                          className="audit-row"
-                          data-tone={item.tone ?? undefined}
-                          onClick={() => selectStep(item.stepIdx)}
-                        >
-                          <MarkedText text={item.text} tone={item.tone} />
-                        </button>
-                      ) : (
-                        <span className="audit-row" data-tone={item.tone ?? undefined}>
-                          <MarkedText text={item.text} tone={item.tone} />
-                        </span>
-                      )}
-                    </li>
-                  ))}
-                </ul>
-              )}
-            </section>
-          ))}
+          {filledSections.map((sec) => {
+            const quiet =
+              sec.kind === 'check' ? sec.items.filter((item) => QUIET_TONES.includes(item.tone)) : [];
+            const shown = sec.items.filter((item) => !quiet.includes(item));
+            return (
+              <section key={sec.id} aria-labelledby={sec.id}>
+                <h3 id={sec.id}>{sec.heading}</h3>
+                {shown.length > 0 && renderRows(shown)}
+                {quiet.length > 0 && (
+                  <details className="audit-quiet">
+                    <summary>{`Без замечаний (${quiet.length})`}</summary>
+                    {renderRows(quiet)}
+                  </details>
+                )}
+              </section>
+            );
+          })}
+
+          {emptySections.length > 0 && (
+            <p className="audit-empty">
+              {`Пусто: ${emptySections.map((sec) => sec.title).join(', ')}`}
+            </p>
+          )}
 
           <details>
             <summary>Финальный ответ агента</summary>

@@ -15,6 +15,13 @@ export interface SubagentsPanelProps {
   onSelectStep: (idx: number) => void;
 }
 
+/** Тон строки заявления по отметке в начале: ✔ — ok, ✘ — error, ? — warning. */
+const CLAIM_TONES: Readonly<Record<string, string>> = {
+  '✔ ': 'ok',
+  '✘ ': 'error',
+  '? ': 'warning',
+};
+
 function openSubSession(subId: string, stepIdx: number | null): void {
   void useSessionStore.getState().openLinkedSession(subId, { stepIdx, view: 'stream' });
 }
@@ -153,7 +160,9 @@ function SubCard({
               <ul>
                 {report.claims.map((claim, idx) => (
                   <li key={idx}>
-                    <span className="audit-row"><MarkedText text={claim} /></span>
+                    <span className="audit-row" data-tone={CLAIM_TONES[claim.slice(0, 2)]}>
+                      <MarkedText text={claim} />
+                    </span>
                   </li>
                 ))}
               </ul>
