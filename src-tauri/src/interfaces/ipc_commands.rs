@@ -120,3 +120,31 @@ pub fn window_control(window: tauri::WebviewWindow, action: String) -> Result<bo
     }
     window.is_maximized().map_err(window_error)
 }
+
+// CONTRACT-STUB: шаг 8.12 — заготовка чтения файлов правил проекта; реализацию пишет builder по docs/tasks/step_8.12_tz.md (Приложение А).
+/// Прочитанный файл правил: путь в том виде, в каком его собирает проверка (корень + "/" + имя).
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct ProjectRuleFileDto {
+    pub path: String,
+    pub text: String,
+}
+
+/// Папка правил: имена всех записей, по алфавиту.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct ProjectRuleDirDto {
+    pub path: String,
+    pub entries: Vec<String>,
+}
+
+/// Файлы, которые aoi_audit читает с диска: автоправила проекта и домашней папки, scripts/evidence.*.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct ProjectRuleFilesDto {
+    pub home_dir: Option<String>,
+    pub files: Vec<ProjectRuleFileDto>,
+    pub dirs: Vec<ProjectRuleDirDto>,
+}
+
+/// Читает файлы правил для корня проекта и домашней папки; чего нет на диске — в ответ не попадает.
+pub fn collect_project_rules(_root: &str, _home: Option<&str>) -> ProjectRuleFilesDto {
+    todo!("CONTRACT-STUB: collect_project_rules (шаг 8.12)")
+}
