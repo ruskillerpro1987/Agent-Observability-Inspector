@@ -87,7 +87,8 @@ function markPaneChild(el: Element): string {
   return (
     el.tagName +
     (el.classList.contains('view-switch') ? '.view-switch' : '') +
-    (el.classList.contains('session-info-toggle') ? '.session-info-toggle' : '')
+    (el.classList.contains('session-info-toggle') ? '.session-info-toggle' : '') +
+    (el.classList.contains('problem-nav') ? '.problem-nav' : '')
   );
 }
 
@@ -328,7 +329,8 @@ describe('Разметка 8.2 — 4.5: сведения сессии в Session
       'BUTTON.session-info-toggle',
       'DIV.view-switch',
     ]);
-    expect(hiddenMarks).toHaveLength(4);
+    expect(hiddenMarks[3]).toBe('DIV.problem-nav');
+    expect(hiddenMarks).toHaveLength(5);
 
     fireEvent.click(toggle);
     expect(toggle.textContent).toBe('Скрыть сведения');

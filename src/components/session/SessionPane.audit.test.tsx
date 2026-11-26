@@ -17,7 +17,7 @@ vi.mock('../audit/AuditPanel', () => ({
 
 const A = '6c8c9cd8-f549-4add-938c-9611919cb1f7';
 const B = 'bbbbbbbb-f549-4add-938c-9611919cb1f7';
-const seed = (id: string, steps: unknown[] = [{ idx: 1 }, { idx: 2 }]) =>
+const seed = (id: string, steps: unknown[] = [{ idx: 1, tool_result: null }, { idx: 2, tool_result: null }]) =>
   useSessionStore.setState({
     detailsStatus: 'success',
     details: { cascade_id: id, trajectory: { trajectory_id: 't', cascade_id: id, trajectory_type: 4, source: 1 }, parent_cascade_id: null, parent_missing: false, step_count: steps.length, steps },
@@ -88,7 +88,7 @@ describe('SessionPane: переключатель вида', () => {
     seed(A);
     render(<SessionPane />);
     fireEvent.click(btn('Аудит'));
-    act(() => seed(A, [{ idx: 1 }, { idx: 2 }, { idx: 3 }]));
+    act(() => seed(A, [{ idx: 1, tool_result: null }, { idx: 2, tool_result: null }, { idx: 3, tool_result: null }]));
     expect(screen.getByTestId('audit').dataset.n).toBe('3');
   });
   it('V8: переключателя нет, пока сессия не загружена (пусто, загрузка, ошибка)', () => {
@@ -112,7 +112,7 @@ describe('SessionPane: структура для вёрстки с аудито�
     expect(p.querySelector('h2')?.parentElement).toBe(p);
     expect(p.querySelector('dl')?.parentElement).toBe(p);
   });
-  it('W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах; кнопка сведений — сразу после h2 (шаг 8.2)', () => {
+  it('W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах; кнопка сведений — сразу после h2 (шаг 8.2); в «Ленте» после переключателя — строка проблем (шаг 8.10)', () => {
     seed(A);
     render(<SessionPane />);
     for (const v of ['Лента', 'Аудит']) {
@@ -123,8 +123,11 @@ describe('SessionPane: структура для вёрстки с аудито�
         (c.classList.contains('session-info-toggle') ? '.session-info-toggle' : '');
       const kids = [...pane().children].map(mark);
       expect(kids.slice(0, 5)).toEqual(['H2', 'BUTTON.session-info-toggle', 'DL', 'SECTION', 'DIV.view-switch']);
-      expect(kids).toHaveLength(6);
+      expect(kids).toHaveLength(v === 'Лента' ? 7 : 6);
       expect(pane().children[3].getAttribute('aria-label')).toBe('Телеметрия модели');
+      if (v === 'Лента') {
+        expect(pane().children[5].className).toBe('problem-nav');
+      }
     }
   });
   it('W3: в виде «Лента» лента — последний ребёнок, список ровно один, у секции нет встроенных размеров', () => {

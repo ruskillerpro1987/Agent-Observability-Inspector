@@ -30,7 +30,7 @@ const SID_B = 'bbbbbbbb-f549-4add-938c-9611919cb1f7';
 
 // SYNTHETIC-FIXTURE: минимальный SessionDetails для проверки вкладки «Файлы» в SessionPane, спецификация: step_4.2b_tz.md B7
 function seed(id: string, idxs: number[]) {
-  const steps = idxs.map((idx) => ({ idx })) as unknown as SessionDetails['steps'];
+  const steps = idxs.map((idx) => ({ idx, tool_result: null })) as unknown as SessionDetails['steps'];
   useSessionStore.setState({
     detailsStatus: 'success',
     details: {

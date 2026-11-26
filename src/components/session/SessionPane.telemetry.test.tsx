@@ -131,7 +131,7 @@ function buildJumpTelemetry(): SessionTelemetry {
 }
 
 function seedSession(stepIdxs: number[], telemetry?: SessionTelemetry): void {
-  const steps = stepIdxs.map((idx) => ({ idx })) as unknown as SessionDetails['steps'];
+  const steps = stepIdxs.map((idx) => ({ idx, tool_result: null })) as unknown as SessionDetails['steps'];
   useSessionStore.setState({
     detailsStatus: 'success',
     selectedStepIdx: null,
