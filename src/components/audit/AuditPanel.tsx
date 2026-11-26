@@ -3,9 +3,10 @@ import type { AuditPacket } from '../../analysis/audit';
 import { auditToJson, auditToMarkdown } from '../../analysis/auditExport';
 import type { Severity } from '../../analysis/findings';
 import { useSessionStore } from '../../store/useSessionStore';
-import { Icon, type IconName } from '../shell/Icon';
+import { Icon } from '../shell/Icon';
 import { MarkedText } from './MarkedText';
 import { useAuditState, type AuditState } from './useAuditState';
+import { VERDICT_ICONS, VERDICT_LABELS } from './verdictLabels';
 import type { DecodedStep } from '../../types/domain';
 
 export interface AuditPanelProps {
@@ -38,18 +39,6 @@ interface AuditSectionDef {
   kind: 'check' | 'facts';
   items: AuditRowItem[];
 }
-
-const VERDICT_LABELS: Record<AuditPacket['verdict'], string> = {
-  clean: 'Чисто',
-  warnings: 'Предупреждения',
-  violations: 'Нарушения',
-};
-
-const VERDICT_ICONS: Record<AuditPacket['verdict'], IconName> = {
-  clean: 'pass',
-  warnings: 'warning',
-  violations: 'error',
-};
 
 const FINDING_SEVERITY_LABELS: Record<Severity, string> = {
   error: 'ошибка',

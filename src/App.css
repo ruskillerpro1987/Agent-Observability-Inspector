@@ -582,10 +582,12 @@ article.step-card > header {
   gap: 2px;
   margin: 0 0 8px;
   border-bottom: 1px solid var(--aoi-border);
+  container-type: inline-size;
 }
 
 .view-switch button {
   padding: 5px 12px;
+  white-space: nowrap;
   border: none;
   border-bottom: 2px solid transparent;
   border-radius: 0;
@@ -641,6 +643,51 @@ article.step-card > header {
   border-color: var(--aoi-accent);
   background: var(--aoi-bg-elevated);
   color: var(--aoi-text);
+}
+
+.view-badge {
+  margin-left: 6px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+.view-badge > .codicon[class*='codicon-'].aoi-icon {
+  font-size: 12px;
+  vertical-align: -2px;
+  margin-right: 2px;
+}
+
+.view-badge[data-tone="error"] {
+  color: var(--aoi-error);
+}
+
+.view-badge[data-tone="warning"] {
+  color: var(--aoi-cancelled);
+}
+
+.view-badge[data-tone="ok"] {
+  color: var(--aoi-ok);
+}
+
+@container (max-width: 359px) {
+  .view-switch button {
+    padding: 5px 6px;
+  }
+}
+
+@container (max-width: 299px) {
+  .view-switch button[aria-pressed="false"] > .view-switch__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .view-switch button[aria-pressed="false"] > .codicon[class*='codicon-'].aoi-icon {
+    margin-right: 0;
+  }
 }
 
 .layout > section > .audit-panel {

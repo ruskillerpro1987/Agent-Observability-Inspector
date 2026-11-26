@@ -11,6 +11,7 @@ import { StepStream } from '../stream/StepStream';
 import { SubagentsPanel } from '../subagents/SubagentsPanel';
 import { useOrchestratorReview } from '../subagents/useOrchestratorReview';
 import { TelemetryHeader } from '../telemetry/TelemetryHeader';
+import { ViewBadgeMark, auditBadge, subagentsBadge } from './viewBadges';
 
 function renderParentValue(details: SessionDetails): React.ReactNode {
   const parentId = details.parent_cascade_id;
@@ -59,9 +60,10 @@ function SessionContent({
     }
     return initial;
   });
+  // Сводку сабов грузим сразу при открытии сессии — для метки на вкладке «Сабы».
   const { state: reviewState, retry: retryReview } = useOrchestratorReview(
     details,
-    view === 'subagents',
+    hasSubagentsTab,
   );
   const audit = useAuditState(details.steps, {
     workspaceUri: details.workspace_uri ?? null,
@@ -69,6 +71,8 @@ function SessionContent({
     parentCascadeId: details.parent_cascade_id,
     trajectoryType: details.trajectory.trajectory_type,
   });
+  const auditMark = auditBadge(audit.packet);
+  const subagentsMark = subagentsBadge(reviewState);
   const stepIdxs = useMemo(() => {
     const unique = new Set<number>();
     for (const step of details.steps) {
@@ -123,35 +127,41 @@ function SessionContent({
         <button
           type="button"
           aria-pressed={view === 'stream'}
+          title="Лента"
           onClick={() => setView('stream')}
         >
           <Icon name="list-flat" />
-          Лента
+          <span className="view-switch__label">Лента</span>
         </button>
         <button
           type="button"
           aria-pressed={view === 'audit'}
+          title={auditMark?.title ?? 'Аудит'}
           onClick={() => setView('audit')}
         >
           <Icon name="checklist" />
-          Аудит
+          <span className="view-switch__label">Аудит</span>
+          <ViewBadgeMark badge={auditMark} />
         </button>
         <button
           type="button"
           aria-pressed={view === 'files'}
+          title="Файлы"
           onClick={() => setView('files')}
         >
           <Icon name="files" />
-          Файлы
+          <span className="view-switch__label">Файлы</span>
         </button>
         {hasSubagentsTab && (
           <button
             type="button"
             aria-pressed={view === 'subagents'}
+            title={subagentsMark?.title ?? 'Сабы'}
             onClick={() => setView('subagents')}
           >
             <Icon name="type-hierarchy-sub" />
-            Сабы
+            <span className="view-switch__label">Сабы</span>
+            <ViewBadgeMark badge={subagentsMark} />
           </button>
         )}
       </div>
