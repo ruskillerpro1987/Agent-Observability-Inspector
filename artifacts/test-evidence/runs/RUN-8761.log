@@ -1,0 +1,59 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/ProblemNav810.test.tsx (19 tests | 1 failed) 335ms
+   ✓ collectProblemSteps > N1 настоящие шаги 7363ff4a: проблемные 23 (код 1), 51 (отменён), 59 (ошибка) — ошибок 2, отменено 1 2ms
+   ✓ collectProblemSteps > N2 виды: код ≠ 0, статус результата 7, статус шага 7 — ошибка; статус результата 6, статус шага 6 — отменён; код 0 и обычные статусы — не проблема 0ms
+   ✓ collectProblemSteps > N3 код выхода важнее статуса отмены; номера по возрастанию при любом порядке шагов; пустой список 0ms
+   ✓ adjacentProblem > A1 пустой список — null в обе стороны, с выбором и без 0ms
+   ✓ adjacentProblem > A2 без выбора: вниз — первая, вверх — последняя 0ms
+   ✓ adjacentProblem > A3 вниз — первая с номером больше выбранного, после последней — снова первая 0ms
+   ✓ adjacentProblem > A4 вверх — последняя с номером меньше выбранного, перед первой — снова последняя 0ms
+   ✓ adjacentProblem > A5 одна проблема — она же в обе стороны 0ms
+   ✓ ProblemNav > R1 проблем нет: одна строка «Ошибок и отменённых шагов нет» со значком pass, кнопок нет 104ms
+   ✓ ProblemNav > R2 счёт: «ошибок N» и «отменено M» со значками и title, затем блок кнопок последним 8ms
+   × ProblemNav > R3 нулевой счёт не показывается: только ошибки или только отменённые 16ms
+     → expected [ …(3) ] to deeply equal [ …(2) ]
+   ✓ ProblemNav > R4 кнопки по порядку: «Предыдущая проблема» (arrow-up), «Следующая проблема» (arrow-down) — без текста, с title; «Только проблемы» (filter) с aria-pressed 8ms
+   ✓ ProblemNav > R5 «Только проблемы» нажата, если onlyProblems; щелчок зовёт onToggleOnlyProblems один раз и не меняет выбор шага 21ms
+   ✓ ProblemNav > R6 позиция «N из M» — первым в блоке кнопок, только когда выбран проблемный шаг; следует за выбором в хранилище 19ms
+   ✓ ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59 19ms
+   ✓ ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59 9ms
+   ✓ StepStream: onlyProblems > L1 без onlyProblems и с onlyProblems={false} — все 12 шагов 76ms
+   ✓ StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 15ms
+   ✓ StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 36ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R3 нулевой счёт не показывается: только ошибки или только отменённые
+AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+
+- Expected
++ Received
+
+  [
++   "problem-nav__count problem-nav__count--error",
+    "problem-nav__count problem-nav__count--cancelled",
+    "problem-nav__actions",
+  ]
+
+ ❯ src/components/stream/ProblemNav810.test.tsx:151:57
+    149|     cleanup();
+    150|     render(<ProblemNav problems={{ idxs: [3], errors: 0, cancelled: 1 …
+    151|     expect([...nav().children].map((k) => k.className)).toEqual([
+       |                                                         ^
+    152|       'problem-nav__count problem-nav__count--cancelled',
+    153|       'problem-nav__actions',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:01:15
+   Duration  1.63s (transform 87ms, setup 0ms, collect 245ms, tests 335ms, environment 711ms, prepare 85ms)
+

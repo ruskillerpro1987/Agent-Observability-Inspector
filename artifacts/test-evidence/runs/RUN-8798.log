@@ -1,0 +1,111 @@
+{
+  "chromeVersion": "158.0.8127.37",
+  "dark": {
+    "theme": "dark",
+    "localStorageCount1280": 0,
+    "localStorageCount320": 0,
+    "w1280": {
+      "exists": true,
+      "height": 21.39,
+      "textContent": "ошибок 8отменено 2Только проблемы",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "horizScroll": false,
+      "codiconReady": true,
+      "styles": {
+        "navFlexWrap": "wrap",
+        "navFontSize": "12px",
+        "navMarginBottom": "6px",
+        "errColor": "rgb(242, 112, 122)",
+        "canColor": "rgb(217, 164, 65)",
+        "actionsRightGap": 0,
+        "filterBorderBefore": "rgb(58, 62, 72)",
+        "filterBgBefore": "rgb(39, 42, 49)"
+      }
+    },
+    "after3Next": {
+      "ariaCurrentLabel": "Шаг 53",
+      "posText": "3 из 10"
+    },
+    "afterFilter": {
+      "listitemCount": 10,
+      "ariaPressed": "true",
+      "filterBorderAfter": "rgb(59, 111, 224)",
+      "filterBgAfter": "rgb(39, 42, 49)"
+    },
+    "session99115745": {
+      "textContent": "Ошибок и отменённых шагов нет",
+      "buttonCount": 0
+    },
+    "w320": {
+      "exists": true,
+      "height": 42.78,
+      "textContent": "ошибок 8отменено 2Только проблемы",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 700,
+      "clientHeight": 700,
+      "horizScroll": false,
+      "codiconReady": true
+    },
+    "pageErrors": [],
+    "consoleErrors": [
+      "1280: Failed to load resource: the server responded with a status of 404 (Not Found)"
+    ]
+  },
+  "light": {
+    "theme": "light",
+    "localStorageCount1280": 0,
+    "localStorageCount320": 0,
+    "w1280": {
+      "exists": true,
+      "height": 21.39,
+      "textContent": "ошибок 8отменено 2Только проблемы",
+      "scrollWidth": 1280,
+      "clientWidth": 1280,
+      "scrollHeight": 800,
+      "clientHeight": 800,
+      "horizScroll": false,
+      "codiconReady": true,
+      "styles": {
+        "navFlexWrap": "wrap",
+        "navFontSize": "12px",
+        "navMarginBottom": "6px",
+        "errColor": "rgb(183, 42, 54)",
+        "canColor": "rgb(138, 90, 0)",
+        "actionsRightGap": 0,
+        "filterBorderBefore": "rgb(195, 200, 209)",
+        "filterBgBefore": "rgb(255, 255, 255)"
+      }
+    },
+    "after3Next": {
+      "ariaCurrentLabel": "Шаг 53",
+      "posText": "3 из 10"
+    },
+    "afterFilter": {
+      "listitemCount": 10,
+      "ariaPressed": "true",
+      "filterBorderAfter": "rgb(47, 95, 208)",
+      "filterBgAfter": "rgb(255, 255, 255)"
+    },
+    "session99115745": {
+      "textContent": "Ошибок и отменённых шагов нет",
+      "buttonCount": 0
+    },
+    "w320": {
+      "exists": true,
+      "height": 42.78,
+      "textContent": "ошибок 8отменено 2Только проблемы",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 700,
+      "clientHeight": 700,
+      "horizScroll": false,
+      "codiconReady": true
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  }
+}

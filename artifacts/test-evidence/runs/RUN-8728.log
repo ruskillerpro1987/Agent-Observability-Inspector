@@ -1,0 +1,51 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ tests/app_css810.test.ts (5 tests | 1 failed) 11ms
+   ✓ App.css 8.10 — строка проблемных шагов > P1 .problem-nav: строка с переносом, мелкий приглушённый текст, отступ снизу 2ms
+   ✓ App.css 8.10 — строка проблемных шагов > P2 счёт: ошибки цветом ошибки, отменённые — цветом отмены (токены темы) 0ms
+   × App.css 8.10 — строка проблемных шагов > P3 блок кнопок прижат вправо; позиция с отступом справа 6ms
+     → expected [ [ 'display', 'flex' ], …(2) ] to deeply equal [ [ 'display', 'flex' ], …(3) ]
+   ✓ App.css 8.10 — строка проблемных шагов > P4 кнопки строки компактные; нажатая «Только проблемы» — рамка акцента и приподнятый фон 0ms
+   ✓ App.css 8.10 — строка проблемных шагов > P5 семь правил подряд на верхнем уровне сразу после .view-switch button:hover; других правил problem-nav нет 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/app_css810.test.ts > App.css 8.10 — строка проблемных шагов > P3 блок кнопок прижат вправо; позиция с отступом справа
+AssertionError: expected [ [ 'display', 'flex' ], …(2) ] to deeply equal [ [ 'display', 'flex' ], …(3) ]
+
+- Expected
++ Received
+
+@@ -9,10 +9,6 @@
+    ],
+    [
+      "gap",
+      "4px",
+    ],
+-   [
+-     "margin-left",
+-     "auto",
+-   ],
+  ]
+
+ ❯ tests/app_css810.test.ts:76:48
+     74| 
+     75|   it('P3 блок кнопок прижат вправо; позиция с отступом справа', () => {
+     76|     expect(one('.problem-nav__actions').decls).toEqual([
+       |                                                ^
+     77|       ['display', 'flex'],
+     78|       ['align-items', 'center'],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  04:59:36
+   Duration  375ms (transform 32ms, setup 0ms, collect 33ms, tests 11ms, environment 0ms, prepare 96ms)
+

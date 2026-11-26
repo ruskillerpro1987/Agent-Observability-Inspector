@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 310ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:00:53
+   Duration  1.60s (transform 91ms, setup 0ms, collect 253ms, tests 310ms, environment 722ms, prepare 81ms)
+

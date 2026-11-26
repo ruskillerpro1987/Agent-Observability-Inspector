@@ -1,2944 +1,261 @@
 # RUN_LOG — журнал реальных запусков (генерируется scripts/evidence.mjs, вручную не редактировать)
 
-> Сессия начата 2026-11-25T19:56:51.361Z, HEAD `bc6319e`
+> Сессия начата 2026-11-26T03:50:55.932Z, HEAD `18b9261`
 
-### RUN-8623 — step 8.9 red npm test
-- Время: 2026-11-25T19:57:11.747Z · длительность 144.1s
-- HEAD: `f8305f4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8716 — step-8.10 red npm test
+- Время: 2026-11-26T03:51:11.978Z · длительность 115.9s
+- HEAD: `9fb03fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `npm test`
 - Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8623.log` (sha256 c907ad39c4e8237b)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8716.log` (sha256 7c6780d2302411c5)
 
 ```text
-   × App.css 8.8 — этап А > A7 шапка: правил подзаголовка нет; у значков шапки нет отступа справа — по .app-header (с шага 8.9 при любой ширине) 10ms
-   × App.css 8.7 — правки по дизайн-разбору > F6 (с шага 8.9) блока @media (max-width: 879px) нет: подписей кнопок шапки нет совсем, у значков шапки нет отступа справа при любой ширине; подзаголовка нет 12ms
-   × App.css 8.7 — правки по дизайн-разбору > F7 @-блоки (с шага 8.9): два @container и (max-width: 759px) последним, в конце файла 1ms
-   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9) 11ms
-   × App.css 8.2 — 4.8: узкое окно @media (max-width: 759px) (п.2.6) > в файле ровно один @media-блок — (max-width: 759px) (блок 879px из 8.7 убран в 8.9), после всех правил верхнего уровня; правила с условием лежат только в нём 12ms
-   × App.css 8.5 — 4.1: неизменяемые правила и целостность файла > целостность: 4 color-mix(, единственный @media (max-width: 759px) последним блоком файла (879px убран в 8.9), 11 правил с aoi-icon 12ms
-   × App.css 8.9 — своя строка заголовка > C1 .app-header: прежние свойства и user-select: none последним (перетаскивание не выделяет текст) 13ms
-   × App.css 8.9 — своя строка заголовка > C2 .window-controls: в строку, во всю высоту шапки, отступы шапки сняты (кнопки у правого края и от верха до линии) 3ms
-   × App.css 8.9 — своя строка заголовка > C3 .window-btn: ширина 46px, без отступов, рамки, скругления и фона; цвет текста — токен 1ms
-   × App.css 8.9 — своя строка заголовка > C4 наведение: кнопки окна — фон --aoi-bg-elevated; «Закрыть» — фон --aoi-error, значок цветом --aoi-bg 1ms
-   × App.css 8.9 — своя строка заголовка > C5 порядок: .header-controls, значки шапки, .window-controls, .window-btn, наведение, «Закрыть», .header-controls label — подряд 2ms
-   × App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- ровно четыре 10ms
-   × App.css 8.6 — отступ вкладок при ширине строки ≤214px > D3 блок (max-width: 359px) и прочие @-блоки не меняются 10ms
-   × 5.7: всё окно на демо-данных (demoMain) > пустой экран: ровно 6 значков в порядке документа, у кнопок шапки только значок (8.9), прежний текст прочих кнопок и пустых состояний 35ms
-   × 5.7: всё окно на демо-данных (demoMain) > кнопки шапки: щелчок «Свернуть…» → «Развернуть…» с тем же значком, без текста (8.9); обратно — то же 51ms
-   × 8.7 §3.3: всё окно на демо-данных (demoMain) > E4 кнопки шапки (с шага 8.9): только значок, подписи нет; title = aria-label = подпись; при сворачивании меняются оба 37ms
-   × 8.9 inTauriWindow и windowControl > K1 inTauriWindow — по globalThis.isTauri 8ms
-   × 8.9 inTauriWindow и windowControl > K2 windowControl: команда window_control с { action }, ответ — развёрнуто ли окно 4ms
-   × 8.9 inTauriWindow и windowControl > K3 ошибка команды: null и console.error с текстом, действием и самой ошибкой; отказ не уходит наружу 2ms
-   × 8.9 WindowControls — кнопки окна > B1 вне Tauri ничего не рисует и ничего не вызывает 23ms
-   × 8.9 WindowControls — кнопки окна > B2 в Tauri: при появлении спрашивает state; три кнопки по порядку — «Свернуть», «Развернуть», «Закрыть», только значки 3ms
-   × 8.9 WindowControls — кнопки окна > B3 окно уже развёрнуто при появлении → средняя кнопка «Восстановить окно» со значком chrome-restore 2ms
-   × 8.9 WindowControls — кнопки окна > B4 «Развернуть» → toggle_maximize, кнопка становится «Восстановить»; ещё раз — обратно 2ms
-   × 8.9 WindowControls — кнопки окна > B5 «Свернуть» → minimize, «Закрыть» → close; по одной команде на щелчок 2ms
-   × 8.9 WindowControls — кнопки окна > B6 смена размера окна (Win+стрелки, двойной щелчок, прилипание) → state и новая кнопка; после ухода — не слушает 2ms
-   × 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error 2ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D1 нажатие левой кнопки на пустом месте + движение → одна команда start_drag 2ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D2 на тексте внутри шапки (не элемент управления) — тоже перетаскивание 2ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D3 на кнопке, значке кнопки, выборе (в подписи и без), подписи, ссылке, поле, role=button — не перетаскивает 2ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D4 без движения, после отпускания, правой кнопкой, вторым нажатием двойного щелчка, без зажатой кнопки — не перетаскивает 1ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего 1ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D6 двойной щелчок отменяет начатое нажатие: движение после него не перетаскивает 1ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D7 вне Tauri ни нажатие с движением, ни двойной щелчок ничего не вызывают 2ms
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  389ms
-   × 8.9 шапка — своя строка заголовка > A1 в Tauri: кнопка панели сессий, .header-controls, затем .window-controls последним; кнопок окна три 189ms
-   × 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label 15ms
-   × 8.9 шапка — своя строка заголовка > A4 шапка перетаскивает окно: нажатие на пустом месте + движение → start_drag; на кнопке и выборе темы — нет 159ms
-   × 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет 20ms
-AssertionError: expected '<span class="codicon codicon-layout-s…' to be '<span class="codicon codicon-layout-s…' // Object.is equality
-AssertionError: expected 'Свернуть панель сессий' to be '' // Object.is equality
-AssertionError: expected 'Развернуть панель сессий' to be '' // Object.is equality
-AssertionError: expected [ <button …(5)>…(2)</button>, …(1) ] to have a length of 3 but got 2
-AssertionError: expected …(2) to have a length of +0 but got 2
-AssertionError: expected [] to deeply equal [ 'state' ]
-AssertionError: expected [] to deeply equal [ 'state', 'toggle_maximize' ]
-AssertionError: expected [ '(max-width: 879px)', …(1) ] to deeply equal [ '(max-width: 759px)' ]
-AssertionError: expected [ '(max-width: 879px)', …(1) ] to deeply equal [ '(max-width: 759px)' ]
-AssertionError: expected [ …(4) ] to deeply equal [ …(3) ]
-AssertionError: expected [ { …(4) }, { …(4) } ] to deeply equal []
-AssertionError: expected [ …(4) ] to deeply equal [ …(3) ]
-AssertionError: верх: .app-header .codicon[class*='codicon-'].aoi-icon: expected [] to have a length of 1 but got +0
-AssertionError: expected [ [ 'display', 'flex' ], …(4) ] to deeply equal [ [ 'display', 'flex' ], …(5) ]
-AssertionError: верх: .window-controls: expected [] to have a length of 1 but got +0
-AssertionError: верх: .window-btn: expected [] to have a length of 1 but got +0
-AssertionError: верх: button.window-btn:where(:hover:not(:disabled)): expected [] to have a length of 1 but got +0
-AssertionError: expected [ '.header-controls', …(6) ] to deeply equal [ '.header-controls', …(6) ]
-AssertionError: expected ':root {\n  --aoi-font-ui: -apple-syst…' not to contain 'header-btn__label'
-AssertionError: expected [ 'layout-sidebar-left', …(24) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
-AssertionError: promise rejected "Error: CONTRACT-STUB: windowControl не ре…" instead of resolving
-AssertionError: promise rejected "Error: CONTRACT-STUB: windowControl не ре…" instead of resolving
+   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, четыре кнопки окна шага 8.9 и три кнопки перехода по проблемам шага 8.10) 11ms
+   × App.css 8.10 — строка проблемных шагов > P1 .problem-nav: строка с переносом, мелкий приглушённый текст, отступ снизу 12ms
+   × App.css 8.10 — строка проблемных шагов > P2 счёт: ошибки цветом ошибки, отменённые — цветом отмены (токены темы) 1ms
+     → верх: .problem-nav__count--error: expected [] to have a length of 1 but got +0
+   × App.css 8.10 — строка проблемных шагов > P3 блок кнопок прижат вправо; позиция с отступом справа 1ms
+   × App.css 8.10 — строка проблемных шагов > P4 кнопки строки компактные; нажатая «Только проблемы» — рамка акцента и приподнятый фон 1ms
+   × App.css 8.10 — строка проблемных шагов > P5 семь правил подряд на верхнем уровне сразу после .view-switch button:hover; других правил problem-nav нет 1ms
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > щелчок скрывает dl и телеметрию (первые три ребёнка: H2, BUTTON.session-info-toggle, DIV.view-switch); повторный щелчок возвращает их 35ms
+   × Разметка 8.2 — 4.5: сведения сессии в SessionPane > скрытые сведения остаются скрытыми после переключения на «Аудит» и после смены сессии в хранилище 45ms
+   × collectProblemSteps > N1 настоящие шаги 7363ff4a: проблемные 23 (код 1), 51 (отменён), 59 (ошибка) — ошибок 2, отменено 1 7ms
+   × collectProblemSteps > N2 виды: код ≠ 0, статус результата 7, статус шага 7 — ошибка; статус результата 6, статус шага 6 — отменён; код 0 и обычные статусы — не проблема 1ms
+   × collectProblemSteps > N3 код выхода важнее статуса отмены; номера по возрастанию при любом порядке шагов; пустой список 1ms
+   × adjacentProblem > A1 пустой список — null в обе стороны, с выбором и без 1ms
+   × adjacentProblem > A2 без выбора: вниз — первая, вверх — последняя 0ms
+   × adjacentProblem > A3 вниз — первая с номером больше выбранного, после последней — снова первая 0ms
+   × adjacentProblem > A4 вверх — последняя с номером меньше выбранного, перед первой — снова последняя 0ms
+   × adjacentProblem > A5 одна проблема — она же в обе стороны 0ms
+   × ProblemNav > R1 проблем нет: одна строка «Ошибок и отменённых шагов нет» со значком pass, кнопок нет 23ms
+   × ProblemNav > R2 счёт: «ошибок N» и «отменено M» со значками и title, затем блок кнопок последним 3ms
+   × ProblemNav > R3 нулевой счёт не показывается: только ошибки или только отменённые 2ms
+   × ProblemNav > R4 кнопки по порядку: «Предыдущая проблема» (arrow-up), «Следующая проблема» (arrow-down) — без текста, с title; «Только проблемы» (filter) с aria-pressed 2ms
+   × ProblemNav > R5 «Только проблемы» нажата, если onlyProblems; щелчок зовёт onToggleOnlyProblems один раз и не меняет выбор шага 6ms
+   × ProblemNav > R6 позиция «N из M» — первым в блоке кнопок, только когда выбран проблемный шаг; следует за выбором в хранилище 2ms
+   × ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59 5ms
+   × ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59 3ms
+   × StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 89ms
+   × SessionPane: структура для вёрстки с аудитом > W2: переключатель — прямой ребёнок секции, между шапкой телеметрии (шаг 5.2-B) и содержимым, в обоих видах; кнопка сведений — сразу после h2 (шаг 8.2); в «Ленте» после переключателя — строка проблем (шаг 8.10) 41ms
+   × SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней 432ms
+   × SessionPane 8.10: строка проблемных шагов > I2 на «Аудите» и «Файлах» строки нет; при возврате на «Ленту» она снова одна 144ms
+   × SessionPane 8.10: строка проблемных шагов > I3 «Следующая проблема» выделяет шаг 23 в ленте (aria-current) и показывает «1 из 3» 154ms
+   × SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12 152ms
+   × SessionPane 8.10: строка проблемных шагов > I5 фильтр сохраняется при переходе на «Аудит» и обратно и сбрасывается при смене сессии 145ms
+   × SessionPane 8.10: строка проблемных шагов > I6 сессия без проблемных шагов: «Ошибок и отменённых шагов нет», кнопок перехода и фильтра нет, лента целиком 63ms
+   × SessionPane 8.10: строка проблемных шагов > I7 сессия без шагов: строка «Ошибок и отменённых шагов нет» и «В сессии нет шагов» 51ms
+AssertionError: expected 'DIV' to be 'DIV.problem-nav' // Object.is equality
+AssertionError: верх: .problem-nav: expected [] to have a length of 1 but got +0
+AssertionError: верх: .problem-nav__count--error: expected [] to have a length of 1 but got +0
+AssertionError: верх: .problem-nav__actions: expected [] to have a length of 1 but got +0
+AssertionError: верх: .problem-nav button: expected [] to have a length of 1 but got +0
+AssertionError: верх: .problem-nav: expected [] to have a length of 1 but got +0
+AssertionError: expected [ 'layout-sidebar-left', …(28) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+AssertionError: expected [ 'H2', …(5) ] to have a length of 7 but got 6
+AssertionError: expected  to have a length of 1 but got +0
+AssertionError: expected [ 'Шаг 0', 'Шаг 1', 'Шаг 2', …(9) ] to deeply equal [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ]
+ Test Files  6 failed | 265 passed (271)
+      Tests  33 failed | 4445 passed (4478)
 --- tail ---
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D6 двойной щелчок отменяет начатое нажатие: движение после него не перетаскивает
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D7 вне Tauri ни нажатие с движением, ни двойной щелчок ничего не вызывают
-Error: CONTRACT-STUB: useWindowDrag не реализован (шаг 8.9)
- ❯ useWindowDrag src/components/shell/WindowControls.tsx:20:9
-     18|   onDoubleClick: (e: React.MouseEvent) => void;
-     19| } {
-     20|   throw new Error('CONTRACT-STUB: useWindowDrag не реализован (шаг 8.9…
-       |         ^
-     21| }
-     22| 
- ❯ Header src/components/shell/WindowControls89.test.tsx:225:16
- ❯ Object.react_stack_bottom_frame node_modules/react-dom/cjs/react-dom-client.development.js:28571:20
- ❯ renderWithHooks node_modules/react-dom/cjs/react-dom-client.development.js:8030:22
- ❯ updateFunctionComponent node_modules/react-dom/cjs/react-dom-client.development.js:10569:19
- ❯ beginWork node_modules/react-dom/cjs/react-dom-client.development.js:12205:18
- ❯ runWithFiberInDEV node_modules/react-dom/cjs/react-dom-client.development.js:1048:13
- ❯ performUnitOfWork node_modules/react-dom/cjs/react-dom-client.development.js:19176:22
- ❯ workLoopSync node_modules/react-dom/cjs/react-dom-client.development.js:19004:41
- ❯ renderRootSync node_modules/react-dom/cjs/react-dom-client.development.js:18985:11
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/37]⎯
- Test Files  11 failed | 257 passed (268)
-      Tests  37 failed | 4410 passed (4447)
-   Start at  20:57:12
-   Duration  142.98s (transform 13.24s, setup 0ms, collect 51.24s, tests 454.82s, environment 112.44s, prepare 44.76s)
++   "Шаг 0",
++   "Шаг 1",
++   "Шаг 2",
++   "Шаг 12",
++   "Шаг 13",
++   "Шаг 18",
++   "Шаг 19",
+    "Шаг 23",
++   "Шаг 24",
++   "Шаг 47",
+    "Шаг 51",
+    "Шаг 59",
+  ]
+ ❯ src/components/stream/ProblemNav810.test.tsx:253:20
+    251|   it('L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, …
+    252|     render(<StepStream steps={REAL_STEPS} onlyProblems />);
+    253|     expect(rows()).toEqual(['Шаг 23', 'Шаг 51', 'Шаг 59']);
+       |                    ^
+    254|     expect(screen.getAllByRole('listitem').map((li) => li.getAttribute…
+    255|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/33]⎯
+ Test Files  6 failed | 265 passed (271)
+      Tests  33 failed | 4445 passed (4478)
+   Start at  04:51:12
+   Duration  114.96s (transform 11.20s, setup 0ms, collect 45.67s, tests 361.29s, environment 89.84s, prepare 37.41s)
 ```
 
-### RUN-8624 — step 8.9 red cargo test
-- Время: 2026-11-25T19:59:36.148Z · длительность 46.3s
-- HEAD: `f8305f4` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8624.log` (sha256 92ac2f3b6f694239)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.10s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.55s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.26s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test c3_command_registered_once_after_set_window_theme ... FAILED
-test c1_known_actions ... FAILED
-test c4_setup_removes_system_title_bar_of_main_window ... FAILED
-test c5_command_dispatches_window_calls ... FAILED
-test c2_unknown_actions_are_errors ... FAILED
-test c6_window_error_code_and_text ... FAILED
-thread 'c3_command_registered_once_after_set_window_theme' (23952) panicked at tests\window_control89_test.rs:85:5:
-thread 'c1_known_actions' (6632) panicked at src\interfaces\ipc_commands.rs:83:5:
-thread 'c4_setup_removes_system_title_bar_of_main_window' (7084) panicked at tests\window_control89_test.rs:107:5:
-thread 'c5_command_dispatches_window_calls' (13472) panicked at tests\window_control89_test.rs:129:10:
-thread 'c2_unknown_actions_are_errors' (19940) panicked at src\interfaces\ipc_commands.rs:83:5:
-thread 'c6_window_error_code_and_text' (26168) panicked at tests\window_control89_test.rs:15:49:
-test result: FAILED. 0 passed; 6 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-test w4_command_registered_once ... FAILED
-thread 'w4_command_registered_once' (14096) panicked at tests\window_theme88_test.rs:64:5:
-test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_theme88_test`
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: 2 targets failed:
---- tail ---
-failures:
----- w4_command_registered_once stdout ----
-thread 'w4_command_registered_once' (14096) panicked at tests\window_theme88_test.rs:64:5:
-assertion `left == right` failed: в списке команд 8 команд (с шага 8.9 — и window_control): ["interfaces::ipc_commands::get_system_status", "interfaces::ipc_commands::set_window_theme", "interfaces::session_ipc::list_antigravity_sessions", "interfaces::session_ipc::load_session_details", "interfaces::session_ipc::open_session_db", "interfaces::session_ipc::load_subagent_sessions", "interfaces::timetravel_ipc::get_timetravel_snapshot"]
-  left: 7
- right: 8
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    w4_command_registered_once
-test result: FAILED. 4 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_theme88_test`
-     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
-running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
-test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: 2 targets failed:
-    `--test window_control89_test`
-    `--test window_theme88_test`
-```
-
-### RUN-8625 — step 8.9 typecheck
-- Время: 2026-11-25T20:02:52.797Z · длительность 7.0s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run typecheck`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8625.log` (sha256 0683456be1c7d093)
-
-```text
-> antigravity-inspector@0.1.0 typecheck
-> tsc --noEmit
-```
-
-### RUN-8626 — step 8.9 build
-- Время: 2026-11-25T20:02:59.944Z · длительность 9.7s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm run build`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8626.log` (sha256 afb0815771c33388)
-
-```text
-> antigravity-inspector@0.1.0 build
-> tsc && vite build
-vite v6.4.4 building for production...
-transforming...
-✓ 99 modules transformed.
-rendering chunks...
-computing gzip size...
-dist/index.html                     0.41 kB │ gzip:   0.28 kB
-dist/assets/codicon-CMYWzYni.ttf  149.51 kB
-dist/assets/index-DnalMnR0.css     48.51 kB │ gzip:   9.71 kB
-dist/assets/index-Dum5O_21.js     494.63 kB │ gzip: 154.31 kB
-✓ built in 2.02s
-```
-
-### RUN-8627 — step 8.9 cargo fmt
-- Время: 2026-11-25T20:03:09.790Z · длительность 0.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8627.log` (sha256 e3b0c44298fc1c14)
-
-```text
-
-```
-
-### RUN-8628 — step 8.9 cargo clippy
-- Время: 2026-11-25T20:03:10.556Z · длительность 6.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8628.log` (sha256 f431084747db431a)
-
-```text
-    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.39s
-```
-
-### RUN-8629 — step 8.9 cargo test
-- Время: 2026-11-25T20:03:17.334Z · длительность 50.2s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+### RUN-8717 — step-8.10 red cargo test
+- Время: 2026-11-26T03:53:08.084Z · длительность 6.2s
+- HEAD: `9fb03fe` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
 - Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8629.log` (sha256 3bb9507e330153dc)
-
-```text
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.23s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
-test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
-test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.20s
-test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
-running 5 tests
-test w1_none_follows_system ... ok
-test w2_light_and_dark ... ok
-test w3_unknown_values_are_errors ... ok
-test w4_command_registered_once ... ok
-test w5_command_uses_parser_and_window ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
-running 5 tests
-test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
-test w2_load_session_details_from_roots_reads_workspace_uri ... ok
-test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
-test w3_synthetic_single_field_7_positions_and_raw_value ... ok
-test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.54s
-   Doc-tests antigravity_inspector_lib
-running 0 tests
-test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8630 — step 8.9 npm test
-- Время: 2026-11-25T20:04:07.683Z · длительность 141.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8630.log` (sha256 97b50b46d4b307cd)
-
-```text
-   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  315ms
- Test Files  268 passed (268)
-      Tests  4447 passed (4447)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4212ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  697ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4831ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4575ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6821ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3804ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3925ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1295ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  994ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  4196ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  4269ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4617ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  727ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  815ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  785ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  786ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  1042ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  812ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  734ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  716ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  418ms
- Test Files  268 passed (268)
-      Tests  4447 passed (4447)
-   Start at  21:04:08
-   Duration  140.33s (transform 14.11s, setup 0ms, collect 50.55s, tests 376.05s, environment 105.41s, prepare 41.76s)
-```
-
-### MUT-001 — 8.9 App.css no user-select (начат)
-### RUN-8631 — MUT-001 baseline
-- Время: 2026-11-25T20:07:06.092Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8631.log` (sha256 5aa5259ea234c0c5)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 5ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:06
-   Duration  387ms (transform 34ms, setup 0ms, collect 35ms, tests 5ms, environment 0ms, prepare 103ms)
-```
-
-### RUN-8632 — MUT-001 mutant
-- Время: 2026-11-25T20:07:07.523Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8632.log` (sha256 669226909d6b9f3d)
-
-```text
-   × App.css 8.9 — своя строка заголовка > C1 .app-header: прежние свойства и user-select: none последним (перетаскивание не выделяет текст) 9ms
-AssertionError: expected [ [ 'display', 'flex' ], …(4) ] to deeply equal [ [ 'display', 'flex' ], …(5) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 5 passed (6)
---- tail ---
-- Expected
-+ Received
-@@ -17,10 +17,6 @@
-    ],
-    [
-      "padding",
-      "6px 12px",
-    ],
--   [
--     "user-select",
--     "none",
--   ],
-  ]
- ❯ tests/app_css89.test.ts:54:38
-     52| describe('App.css 8.9 — своя строка заголовка', () => {
-     53|   it('C1 .app-header: прежние свойства и user-select: none последним (…
-     54|     expect(one('.app-header').decls).toEqual([
-       |                                      ^
-     55|       ['display', 'flex'],
-     56|       ['flex-wrap', 'wrap'],
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 5 passed (6)
-   Start at  21:07:08
-   Duration  380ms (transform 35ms, setup 0ms, collect 39ms, tests 12ms, environment 0ms, prepare 85ms)
-```
-
-### RUN-8633 — MUT-001 restored
-- Время: 2026-11-25T20:07:08.944Z · длительность 1.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8633.log` (sha256 b40edb6277c020cb)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 5ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:09
-   Duration  369ms (transform 33ms, setup 0ms, collect 35ms, tests 5ms, environment 0ms, prepare 92ms)
-```
-
-### MUT-001 — итог: 8.9 App.css no user-select
-- HEAD: `10fa7ee`
-- blob: `9337a9a34932970a0b44ac0af92702e26e778aa5`
-- Файл: `src/App.css` (sha256: d3c115d663c419b30b218ed4b8368ca4e4dac9b5fa72af3f1340db90bf510f9a · sha256 до/после: d3c115d663c4 / d3c115d663c4)
-- Мутация: `padding: 6px 12px;
-  user-select: none;` → `padding: 6px 12px;`
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Прогоны: baseline RUN-8631 (exit 0) · mutant RUN-8632 (exit 1) · restored RUN-8633 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-002 — 8.9 App.css window-controls no negative margin (начат)
-### RUN-8634 — MUT-002 baseline
-- Время: 2026-11-25T20:07:10.511Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8634.log` (sha256 f94c76ba53fb7706)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 5ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:11
-   Duration  362ms (transform 32ms, setup 0ms, collect 35ms, tests 5ms, environment 0ms, prepare 99ms)
-```
-
-### RUN-8635 — MUT-002 mutant
-- Время: 2026-11-25T20:07:11.963Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8635.log` (sha256 aa837ea625557492)
-
-```text
-   × App.css 8.9 — своя строка заголовка > C2 .window-controls: в строку, во всю высоту шапки, отступы шапки сняты (кнопки у правого края и от верха до линии) 7ms
-AssertionError: expected [ [ 'display', 'flex' ], …(2) ] to deeply equal [ [ 'display', 'flex' ], …(2) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 5 passed (6)
---- tail ---
-AssertionError: expected [ [ 'display', 'flex' ], …(2) ] to deeply equal [ [ 'display', 'flex' ], …(2) ]
-- Expected
-+ Received
-@@ -7,8 +7,8 @@
-      "align-self",
-      "stretch",
-    ],
-    [
-      "margin",
--     "-6px -12px -6px 0",
-+     "0",
-    ],
-  ]
- ❯ tests/app_css89.test.ts:66:28
-     64| 
-     65|   it('C2 .window-controls: в строку, во всю высоту шапки, отступы шапк…
-     66|     expect(one(WIN).decls).toEqual([
-       |                            ^
-     67|       ['display', 'flex'],
-     68|       ['align-self', 'stretch'],
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 5 passed (6)
-   Start at  21:07:12
-   Duration  371ms (transform 32ms, setup 0ms, collect 34ms, tests 12ms, environment 0ms, prepare 97ms)
-```
-
-### RUN-8636 — MUT-002 restored
-- Время: 2026-11-25T20:07:13.412Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8636.log` (sha256 d08db63ec36dd2dc)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 8ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:14
-   Duration  384ms (transform 33ms, setup 0ms, collect 33ms, tests 8ms, environment 0ms, prepare 95ms)
-```
-
-### MUT-002 — итог: 8.9 App.css window-controls no negative margin
-- HEAD: `10fa7ee`
-- blob: `9337a9a34932970a0b44ac0af92702e26e778aa5`
-- Файл: `src/App.css` (sha256: d3c115d663c419b30b218ed4b8368ca4e4dac9b5fa72af3f1340db90bf510f9a · sha256 до/после: d3c115d663c4 / d3c115d663c4)
-- Мутация: `margin: -6px -12px -6px 0;` → `margin: 0;`
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Прогоны: baseline RUN-8634 (exit 0) · mutant RUN-8635 (exit 1) · restored RUN-8636 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-003 — 8.9 App.css close hover no aoi-error (начат)
-### RUN-8637 — MUT-003 baseline
-- Время: 2026-11-25T20:07:15.091Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8637.log` (sha256 23f18bfb50eb19db)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 6ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:15
-   Duration  389ms (transform 40ms, setup 0ms, collect 45ms, tests 6ms, environment 0ms, prepare 112ms)
-```
-
-### RUN-8638 — MUT-003 mutant
-- Время: 2026-11-25T20:07:16.561Z · длительность 1.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8638.log` (sha256 d3738d1920f4cff7)
-
-```text
-   × App.css 8.9 — своя строка заголовка > C4 наведение: кнопки окна — фон --aoi-bg-elevated; «Закрыть» — фон --aoi-error, значок цветом --aoi-bg 7ms
-AssertionError: expected [ [ 'background', …(1) ], …(1) ] to deeply equal [ [ 'background', …(1) ], …(1) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 5 passed (6)
---- tail ---
-- Expected
-+ Received
-@@ -1,9 +1,9 @@
-  [
-    [
-      "background",
--     "var(--aoi-error)",
-+     "var(--aoi-bg-elevated)",
-    ],
-    [
-      "color",
-      "var(--aoi-bg)",
-    ],
- ❯ tests/app_css89.test.ts:87:30
-     85|   it('C4 наведение: кнопки окна — фон --aoi-bg-elevated; «Закрыть» — ф…
-     86|     expect(one(HOVER).decls).toEqual([['background', 'var(--aoi-bg-ele…
-     87|     expect(one(CLOSE).decls).toEqual([
-       |                              ^
-     88|       ['background', 'var(--aoi-error)'],
-     89|       ['color', 'var(--aoi-bg)'],
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 5 passed (6)
-   Start at  21:07:17
-   Duration  357ms (transform 33ms, setup 0ms, collect 35ms, tests 11ms, environment 0ms, prepare 89ms)
-```
-
-### RUN-8639 — MUT-003 restored
-- Время: 2026-11-25T20:07:17.970Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8639.log` (sha256 5e865d48c8f87fcd)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 5ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:18
-   Duration  368ms (transform 32ms, setup 0ms, collect 36ms, tests 5ms, environment 0ms, prepare 85ms)
-```
-
-### MUT-003 — итог: 8.9 App.css close hover no aoi-error
-- HEAD: `10fa7ee`
-- blob: `9337a9a34932970a0b44ac0af92702e26e778aa5`
-- Файл: `src/App.css` (sha256: d3c115d663c419b30b218ed4b8368ca4e4dac9b5fa72af3f1340db90bf510f9a · sha256 до/после: d3c115d663c4 / d3c115d663c4)
-- Мутация: `background: var(--aoi-error);` → `background: var(--aoi-bg-elevated);`
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Прогоны: baseline RUN-8637 (exit 0) · mutant RUN-8638 (exit 1) · restored RUN-8639 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-004 — 8.9 App.css restore header-btn__label rule (начат)
-### RUN-8640 — MUT-004 baseline
-- Время: 2026-11-25T20:07:19.625Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8640.log` (sha256 75c932bf5fe0cefe)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 6ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:20
-   Duration  402ms (transform 38ms, setup 0ms, collect 41ms, tests 6ms, environment 0ms, prepare 119ms)
-```
-
-### RUN-8641 — MUT-004 mutant
-- Время: 2026-11-25T20:07:21.104Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8641.log` (sha256 45b97453054aaaed)
-
-```text
-   × App.css 8.9 — своя строка заголовка > C5 порядок: .header-controls, значки шапки, .window-controls, .window-btn, наведение, «Закрыть», .header-controls label — подряд 7ms
-   × App.css 8.9 — своя строка заголовка > C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни блока @media (max-width: 879px); правил с window- ровно четыре 9ms
-AssertionError: expected [ '.header-controls', …(6) ] to deeply equal [ '.header-controls', …(6) ]
-AssertionError: expected ':root {\n  --aoi-font-ui: -apple-syst…' not to contain 'header-btn__label'
- Test Files  1 failed (1)
-      Tests  2 failed | 4 passed (6)
---- tail ---
-+
-+   .resize-handle {
-+     display: none;
-+   }
-+
-+   .layout > section {
-+     flex: 0 0 auto;
-+     min-width: 0;
-+     height: 85%;
-+     min-height: 320px;
-+   }
-+ }
-+
- ❯ tests/app_css89.test.ts:108:23
-    106| 
-    107|   it('C6 подписей кнопок шапки нет: ни правила .header-btn__label, ни …
-    108|     expect(clean).not.toContain('header-btn__label');
-       |                       ^
-    109|     expect(clean).not.toContain('879px');
-    110|     expect(rules.filter((r) => r.sel.includes('window-')).map((r) => r…
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 4 passed (6)
-   Start at  21:07:21
-   Duration  370ms (transform 34ms, setup 0ms, collect 35ms, tests 20ms, environment 0ms, prepare 93ms)
-```
-
-### RUN-8642 — MUT-004 restored
-- Время: 2026-11-25T20:07:22.659Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8642.log` (sha256 9b3019a34c33d944)
-
-```text
- Test Files  1 passed (1)
-      Tests  6 passed (6)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/app_css89.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/app_css89.test.ts (6 tests) 5ms
- Test Files  1 passed (1)
-      Tests  6 passed (6)
-   Start at  21:07:23
-   Duration  354ms (transform 34ms, setup 0ms, collect 35ms, tests 5ms, environment 0ms, prepare 106ms)
-```
-
-### MUT-004 — итог: 8.9 App.css restore header-btn__label rule
-- HEAD: `10fa7ee`
-- blob: `9337a9a34932970a0b44ac0af92702e26e778aa5`
-- Файл: `src/App.css` (sha256: d3c115d663c419b30b218ed4b8368ca4e4dac9b5fa72af3f1340db90bf510f9a · sha256 до/после: d3c115d663c4 / d3c115d663c4)
-- Мутация: `.header-controls label {` → `.header-btn__label { display: none; } .header-controls label {`
-- Команда: `npm test -- --run tests/app_css89.test.ts`
-- Прогоны: baseline RUN-8640 (exit 0) · mutant RUN-8641 (exit 1) · restored RUN-8642 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 6 failed)**
-
-### MUT-005 — 8.9 App.tsx header without windowDrag (начат)
-### RUN-8643 — MUT-005 baseline
-- Время: 2026-11-25T20:08:08.937Z · длительность 2.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8643.log` (sha256 b4e606bd519f6af9)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 199ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:09
-   Duration  1.99s (transform 389ms, setup 0ms, collect 694ms, tests 199ms, environment 717ms, prepare 105ms)
-```
-
-### RUN-8644 — MUT-005 mutant
-- Время: 2026-11-25T20:08:11.955Z · длительность 3.2s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8644.log` (sha256 c42721370231b8d8)
-
-```text
-   × 8.9 шапка — своя строка заголовка > A4 шапка перетаскивает окно: нажатие на пустом месте + движение → start_drag; на кнопке и выборе темы — нет 25ms
-   × 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет 9ms
-AssertionError: expected [ 'state' ] to deeply equal [ 'state', 'start_drag' ]
-AssertionError: expected [ 'state' ] to deeply equal [ 'state', 'toggle_maximize' ]
- Test Files  1 failed (1)
-      Tests  2 failed | 3 passed (5)
---- tail ---
-    113|     expect(windowActions()).toEqual(['state', 'start_drag']);
-       |                             ^
-    114|   });
-    115| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/App.titlebar89.test.tsx > 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет
-AssertionError: expected [ 'state' ] to deeply equal [ 'state', 'toggle_maximize' ]
-- Expected
-+ Received
-  [
-    "state",
--   "toggle_maximize",
-  ]
- ❯ src/App.titlebar89.test.tsx:120:29
-    118|     fireEvent.doubleClick(header);
-    119|     await flush();
-    120|     expect(windowActions()).toEqual(['state', 'toggle_maximize']);
-       |                             ^
-    121|     // окно развернулось — Windows меняет размер страницы
-    122|     window.dispatchEvent(new Event('resize'));
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 3 passed (5)
-   Start at  21:08:12
-   Duration  2.21s (transform 447ms, setup 0ms, collect 801ms, tests 250ms, environment 801ms, prepare 122ms)
-```
-
-### RUN-8645 — MUT-005 restored
-- Время: 2026-11-25T20:08:15.192Z · длительность 3.2s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8645.log` (sha256 288466bc56b07272)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 214ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:16
-   Duration  2.21s (transform 415ms, setup 0ms, collect 774ms, tests 214ms, environment 863ms, prepare 114ms)
-```
-
-### MUT-005 — итог: 8.9 App.tsx header without windowDrag
-- HEAD: `10fa7ee`
-- blob: `740832d04b5347f3604ea9bd5509995bec0c4032`
-- Файл: `src/App.tsx` (sha256: f87e265378c6daefda8d3a43fbb60e1331685609410b6c395b5704c23f9c26cd · sha256 до/после: f87e265378c6 / f87e265378c6)
-- Мутация: ` {...windowDrag}>` → `>`
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Прогоны: baseline RUN-8643 (exit 0) · mutant RUN-8644 (exit 1) · restored RUN-8645 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 5 failed)**
-
-### MUT-006 — 8.9 App.tsx without WindowControls (начат)
-### RUN-8646 — MUT-006 baseline
-- Время: 2026-11-25T20:08:18.767Z · длительность 3.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8646.log` (sha256 28309b2a531149d9)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 215ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:19
-   Duration  2.21s (transform 411ms, setup 0ms, collect 747ms, tests 215ms, environment 884ms, prepare 108ms)
-```
-
-### RUN-8647 — MUT-006 mutant
-- Время: 2026-11-25T20:08:22.148Z · длительность 3.1s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8647.log` (sha256 641f19d942e3e03d)
-
-```text
-   × 8.9 шапка — своя строка заголовка > A1 в Tauri: кнопка панели сессий, .header-controls, затем .window-controls последним; кнопок окна три 51ms
-   × 8.9 шапка — своя строка заголовка > A4 шапка перетаскивает окно: нажатие на пустом месте + движение → start_drag; на кнопке и выборе темы — нет 15ms
-   × 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет 8ms
-AssertionError: expected [ <button …(5)>…(1)</button>, …(1) ] to have a length of 3 but got 2
-AssertionError: expected [] to deeply equal [ 'state' ]
-AssertionError: expected [ 'toggle_maximize' ] to deeply equal [ 'state', 'toggle_maximize' ]
- Test Files  1 failed (1)
-      Tests  3 failed | 2 passed (5)
---- tail ---
-    109|     expect(windowActions()).toEqual(['state']);
-       |                             ^
-    110|     fireEvent.mouseDown(header, { button: 0, buttons: 1, detail: 1 });
-    111|     fireEvent.mouseMove(header, { buttons: 1 });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
- FAIL  src/App.titlebar89.test.tsx > 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет
-AssertionError: expected [ 'toggle_maximize' ] to deeply equal [ 'state', 'toggle_maximize' ]
-- Expected
-+ Received
-  [
--   "state",
-    "toggle_maximize",
-  ]
- ❯ src/App.titlebar89.test.tsx:120:29
-    118|     fireEvent.doubleClick(header);
-    119|     await flush();
-    120|     expect(windowActions()).toEqual(['state', 'toggle_maximize']);
-       |                             ^
-    121|     // окно развернулось — Windows меняет размер страницы
-    122|     window.dispatchEvent(new Event('resize'));
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 2 passed (5)
-   Start at  21:08:23
-   Duration  2.01s (transform 397ms, setup 0ms, collect 724ms, tests 176ms, environment 746ms, prepare 107ms)
-```
-
-### RUN-8648 — MUT-006 restored
-- Время: 2026-11-25T20:08:25.342Z · длительность 3.0s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8648.log` (sha256 9558f5db9d74ecc9)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 187ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:26
-   Duration  1.99s (transform 384ms, setup 0ms, collect 681ms, tests 187ms, environment 771ms, prepare 91ms)
-```
-
-### MUT-006 — итог: 8.9 App.tsx without WindowControls
-- HEAD: `10fa7ee`
-- blob: `740832d04b5347f3604ea9bd5509995bec0c4032`
-- Файл: `src/App.tsx` (sha256: f87e265378c6daefda8d3a43fbb60e1331685609410b6c395b5704c23f9c26cd · sha256 до/после: f87e265378c6 / f87e265378c6)
-- Мутация: `<WindowControls />` → `{null}`
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Прогоны: baseline RUN-8646 (exit 0) · mutant RUN-8647 (exit 1) · restored RUN-8648 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 5 failed)**
-
-### MUT-007 — 8.9 App.tsx restore left panel button label (начат)
-### RUN-8649 — MUT-007 baseline
-- Время: 2026-11-25T20:08:28.572Z · длительность 3.0s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8649.log` (sha256 ba6034a55fc27175)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 188ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:29
-   Duration  2.00s (transform 413ms, setup 0ms, collect 723ms, tests 188ms, environment 723ms, prepare 127ms)
-```
-
-### RUN-8650 — MUT-007 mutant
-- Время: 2026-11-25T20:08:31.659Z · длительность 3.0s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8650.log` (sha256 11dac8f5a5a1c955)
-
-```text
-   × 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label 15ms
-AssertionError: expected <span class="header-btn__label"></span> to have a length of +0 but got 1
- Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
---- tail ---
-   ✓ 8.9 шапка — своя строка заголовка > A1 в Tauri: кнопка панели сессий, .header-controls, затем .window-controls последним; кнопок окна три 48ms
-   ✓ 8.9 шапка — своя строка заголовка > A2 вне Tauri (демо-стенд): кнопок окна нет, команд окна нет 8ms
-   × 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label 15ms
-     → expected <span class="header-btn__label"></span> to have a length of +0 but got 1
-   ✓ 8.9 шапка — своя строка заголовка > A4 шапка перетаскивает окно: нажатие на пустом месте + движение → start_drag; на кнопке и выборе темы — нет 92ms
-   ✓ 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет 21ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/App.titlebar89.test.tsx > 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label
-AssertionError: expected <span class="header-btn__label"></span> to have a length of +0 but got 1
-- Expected
-+ Received
-- 0
-+ 1
- ❯ src/App.titlebar89.test.tsx:88:61
-     86|   it('A3 кнопки панелей — только значок: без текста и без .header-btn_…
-     87|     await renderApp(true);
-     88|     expect(document.querySelectorAll('.header-btn__label')).toHaveLeng…
-       |                                                             ^
-     89|     for (const name of ['Свернуть панель сессий', 'Свернуть инспектор'…
-     90|       const btn = screen.getByRole('button', { name });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
-   Start at  21:08:32
-   Duration  2.00s (transform 400ms, setup 0ms, collect 711ms, tests 184ms, environment 743ms, prepare 133ms)
-```
-
-### RUN-8651 — MUT-007 restored
-- Время: 2026-11-25T20:08:34.803Z · длительность 3.1s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8651.log` (sha256 0f28bd8a4a8edad8)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 205ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:35
-   Duration  2.06s (transform 402ms, setup 0ms, collect 714ms, tests 205ms, environment 757ms, prepare 110ms)
-```
-
-### MUT-007 — итог: 8.9 App.tsx restore left panel button label
-- HEAD: `10fa7ee`
-- blob: `740832d04b5347f3604ea9bd5509995bec0c4032`
-- Файл: `src/App.tsx` (sha256: f87e265378c6daefda8d3a43fbb60e1331685609410b6c395b5704c23f9c26cd · sha256 до/после: f87e265378c6 / f87e265378c6)
-- Мутация: `<Icon name="layout-sidebar-left" />` → `<Icon name="layout-sidebar-left" /><span className="header-btn__label">Свернуть панель сессий</span>`
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Прогоны: baseline RUN-8649 (exit 0) · mutant RUN-8650 (exit 1) · restored RUN-8651 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
-
-### MUT-008 — 8.9 App.tsx restore right panel button label (начат)
-### RUN-8652 — MUT-008 baseline
-- Время: 2026-11-25T20:08:38.113Z · длительность 3.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8652.log` (sha256 e05fd312b7d32703)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 254ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:38
-   Duration  2.32s (transform 426ms, setup 0ms, collect 776ms, tests 254ms, environment 844ms, prepare 134ms)
-```
-
-### RUN-8653 — MUT-008 mutant
-- Время: 2026-11-25T20:08:41.491Z · длительность 3.1s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8653.log` (sha256 8b168f4cb91b12f4)
-
-```text
-   × 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label 18ms
-AssertionError: expected <span class="header-btn__label"></span> to have a length of +0 but got 1
- Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
---- tail ---
-   ✓ 8.9 шапка — своя строка заголовка > A1 в Tauri: кнопка панели сессий, .header-controls, затем .window-controls последним; кнопок окна три 57ms
-   ✓ 8.9 шапка — своя строка заголовка > A2 вне Tauri (демо-стенд): кнопок окна нет, команд окна нет 11ms
-   × 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label 18ms
-     → expected <span class="header-btn__label"></span> to have a length of +0 but got 1
-   ✓ 8.9 шапка — своя строка заголовка > A4 шапка перетаскивает окно: нажатие на пустом месте + движение → start_drag; на кнопке и выборе темы — нет 108ms
-   ✓ 8.9 шапка — своя строка заголовка > A5 двойной щелчок по пустому месту шапки разворачивает окно, кнопка становится «Восстановить окно»; по кнопке окна — нет 21ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/App.titlebar89.test.tsx > 8.9 шапка — своя строка заголовка > A3 кнопки панелей — только значок: без текста и без .header-btn__label; подпись — в title и aria-label
-AssertionError: expected <span class="header-btn__label"></span> to have a length of +0 but got 1
-- Expected
-+ Received
-- 0
-+ 1
- ❯ src/App.titlebar89.test.tsx:88:61
-     86|   it('A3 кнопки панелей — только значок: без текста и без .header-btn_…
-     87|     await renderApp(true);
-     88|     expect(document.querySelectorAll('.header-btn__label')).toHaveLeng…
-       |                                                             ^
-     89|     for (const name of ['Свернуть панель сессий', 'Свернуть инспектор'…
-     90|       const btn = screen.getByRole('button', { name });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 4 passed (5)
-   Start at  21:08:42
-   Duration  2.11s (transform 411ms, setup 0ms, collect 713ms, tests 216ms, environment 783ms, prepare 147ms)
-```
-
-### RUN-8654 — MUT-008 restored
-- Время: 2026-11-25T20:08:44.710Z · длительность 3.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8654.log` (sha256 18f6d5d918cd2efb)
-
-```text
- Test Files  1 passed (1)
-      Tests  5 passed (5)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/App.titlebar89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/App.titlebar89.test.tsx (5 tests) 229ms
- Test Files  1 passed (1)
-      Tests  5 passed (5)
-   Start at  21:08:45
-   Duration  2.22s (transform 437ms, setup 0ms, collect 761ms, tests 229ms, environment 785ms, prepare 134ms)
-```
-
-### MUT-008 — итог: 8.9 App.tsx restore right panel button label
-- HEAD: `10fa7ee`
-- blob: `740832d04b5347f3604ea9bd5509995bec0c4032`
-- Файл: `src/App.tsx` (sha256: f87e265378c6daefda8d3a43fbb60e1331685609410b6c395b5704c23f9c26cd · sha256 до/после: f87e265378c6 / f87e265378c6)
-- Мутация: `<Icon name="layout-sidebar-right" />` → `<Icon name="layout-sidebar-right" /><span className="header-btn__label">Свернуть инспектор</span>`
-- Команда: `npm test -- --run src/App.titlebar89.test.tsx`
-- Прогоны: baseline RUN-8652 (exit 0) · mutant RUN-8653 (exit 1) · restored RUN-8654 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
-
-### MUT-009 — 8.9 Icon.tsx without chrome-close (начат)
-### RUN-8655 — MUT-009 baseline
-- Время: 2026-11-25T20:08:48.445Z · длительность 1.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8655.log` (sha256 4704f56ef23aabc0)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 8ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:08:49
-   Duration  400ms (transform 41ms, setup 0ms, collect 51ms, tests 8ms, environment 0ms, prepare 102ms)
-```
-
-### RUN-8656 — MUT-009 mutant
-- Время: 2026-11-25T20:08:50.031Z · длительность 1.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8656.log` (sha256 27cf18ddd7b477fb)
-
-```text
-   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9) 9ms
-AssertionError: expected [ 'layout-sidebar-left', …(27) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  tests/codicons84.test.ts > 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9)
-AssertionError: expected [ 'layout-sidebar-left', …(27) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
-- Expected
-+ Received
-@@ -25,7 +25,6 @@
-    "json",
-    "inbox",
-    "chrome-minimize",
-    "chrome-maximize",
-    "chrome-restore",
--   "chrome-close",
-  ]
- ❯ tests/codicons84.test.ts:159:29
-    157| describe('5.3: список значков ICON_NAMES и авторство', () => {
-    158|   it('ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и че…
-    159|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
-       |                             ^
-    160|     expect(ICON_NAMES).toHaveLength(29);
-    161|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
-   Start at  21:08:50
-   Duration  545ms (transform 65ms, setup 0ms, collect 76ms, tests 18ms, environment 0ms, prepare 134ms)
-```
-
-### RUN-8657 — MUT-009 restored
-- Время: 2026-11-25T20:08:51.688Z · длительность 1.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8657.log` (sha256 82363bd2290860dd)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 8ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:08:52
-   Duration  480ms (transform 39ms, setup 0ms, collect 48ms, tests 8ms, environment 0ms, prepare 99ms)
-```
-
-### MUT-009 — итог: 8.9 Icon.tsx without chrome-close
-- HEAD: `10fa7ee`
-- blob: `580243a1d4908b6833cd760fbd2cd859e03d144b`
-- Файл: `src/components/shell/Icon.tsx` (sha256: 142b6867bc561d95ffa69051ab701143c48f3555b69d39a28a448e6d5ec5d8b3 · sha256 до/после: 142b6867bc56 / 142b6867bc56)
-- Мутация: `  'chrome-close',` → `  // chrome-close removed`
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Прогоны: baseline RUN-8655 (exit 0) · mutant RUN-8656 (exit 1) · restored RUN-8657 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
-
-### MUT-010 — 8.9 Icon.tsx without chrome-restore (начат)
-### RUN-8658 — MUT-010 baseline
-- Время: 2026-11-25T20:08:53.540Z · длительность 1.7s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8658.log` (sha256 2d1bc4b0d19d4e71)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 8ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:08:54
-   Duration  540ms (transform 45ms, setup 0ms, collect 55ms, tests 8ms, environment 0ms, prepare 125ms)
-```
-
-### RUN-8659 — MUT-010 mutant
-- Время: 2026-11-25T20:08:55.324Z · длительность 1.7s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8659.log` (sha256 111e6b3cef516b1a)
-
-```text
-   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9) 9ms
-AssertionError: expected [ 'layout-sidebar-left', …(27) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
---- tail ---
- FAIL  tests/codicons84.test.ts > 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9)
-AssertionError: expected [ 'layout-sidebar-left', …(27) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
-- Expected
-+ Received
-@@ -24,8 +24,7 @@
-    "copy",
-    "json",
-    "inbox",
-    "chrome-minimize",
-    "chrome-maximize",
--   "chrome-restore",
-    "chrome-close",
-  ]
- ❯ tests/codicons84.test.ts:159:29
-    157| describe('5.3: список значков ICON_NAMES и авторство', () => {
-    158|   it('ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и че…
-    159|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
-       |                             ^
-    160|     expect(ICON_NAMES).toHaveLength(29);
-    161|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
-   Start at  21:08:56
-   Duration  553ms (transform 49ms, setup 0ms, collect 58ms, tests 17ms, environment 0ms, prepare 123ms)
-```
-
-### RUN-8660 — MUT-010 restored
-- Время: 2026-11-25T20:08:57.125Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8660.log` (sha256 c6bd63f2f6c2f4ac)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 9ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:08:58
-   Duration  408ms (transform 44ms, setup 0ms, collect 55ms, tests 9ms, environment 0ms, prepare 111ms)
-```
-
-### MUT-010 — итог: 8.9 Icon.tsx without chrome-restore
-- HEAD: `10fa7ee`
-- blob: `580243a1d4908b6833cd760fbd2cd859e03d144b`
-- Файл: `src/components/shell/Icon.tsx` (sha256: 142b6867bc561d95ffa69051ab701143c48f3555b69d39a28a448e6d5ec5d8b3 · sha256 до/после: 142b6867bc56 / 142b6867bc56)
-- Мутация: `  'chrome-restore',` → `  // chrome-restore removed`
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Прогоны: baseline RUN-8658 (exit 0) · mutant RUN-8659 (exit 1) · restored RUN-8660 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
-
-### MUT-011 — 8.9 Icon.tsx without chrome-maximize (начат)
-### RUN-8661 — MUT-011 baseline
-- Время: 2026-11-25T20:08:58.906Z · длительность 1.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8661.log` (sha256 68da268e4677b33b)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 8ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:08:59
-   Duration  434ms (transform 52ms, setup 0ms, collect 61ms, tests 8ms, environment 0ms, prepare 128ms)
-```
-
-### RUN-8662 — MUT-011 mutant
-- Время: 2026-11-25T20:09:00.471Z · длительность 1.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8662.log` (sha256 b2b5fe9ccca9f52d)
-
-```text
-   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9) 9ms
-AssertionError: expected [ 'layout-sidebar-left', …(27) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
---- tail ---
-AssertionError: expected [ 'layout-sidebar-left', …(27) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
-- Expected
-+ Received
-@@ -23,9 +23,8 @@
-    "pass",
-    "copy",
-    "json",
-    "inbox",
-    "chrome-minimize",
--   "chrome-maximize",
-    "chrome-restore",
-    "chrome-close",
-  ]
- ❯ tests/codicons84.test.ts:159:29
-    157| describe('5.3: список значков ICON_NAMES и авторство', () => {
-    158|   it('ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и че…
-    159|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
-       |                             ^
-    160|     expect(ICON_NAMES).toHaveLength(29);
-    161|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
-   Start at  21:09:01
-   Duration  411ms (transform 44ms, setup 0ms, collect 56ms, tests 17ms, environment 0ms, prepare 104ms)
-```
-
-### RUN-8663 — MUT-011 restored
-- Время: 2026-11-25T20:09:02.198Z · длительность 1.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8663.log` (sha256 6c4e7b8d773b0679)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 11ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:09:03
-   Duration  610ms (transform 54ms, setup 0ms, collect 67ms, tests 11ms, environment 0ms, prepare 131ms)
-```
-
-### MUT-011 — итог: 8.9 Icon.tsx without chrome-maximize
-- HEAD: `10fa7ee`
-- blob: `580243a1d4908b6833cd760fbd2cd859e03d144b`
-- Файл: `src/components/shell/Icon.tsx` (sha256: 142b6867bc561d95ffa69051ab701143c48f3555b69d39a28a448e6d5ec5d8b3 · sha256 до/после: 142b6867bc56 / 142b6867bc56)
-- Мутация: `  'chrome-maximize',` → `  // chrome-maximize removed`
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Прогоны: baseline RUN-8661 (exit 0) · mutant RUN-8662 (exit 1) · restored RUN-8663 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
-
-### MUT-012 — 8.9 Icon.tsx without chrome-minimize (начат)
-### RUN-8664 — MUT-012 baseline
-- Время: 2026-11-25T20:09:04.379Z · длительность 1.7s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8664.log` (sha256 d753d753d1ac50ac)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 9ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:09:05
-   Duration  535ms (transform 58ms, setup 0ms, collect 68ms, tests 9ms, environment 0ms, prepare 172ms)
-```
-
-### RUN-8665 — MUT-012 mutant
-- Время: 2026-11-25T20:09:06.148Z · длительность 1.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8665.log` (sha256 9ba98d37e5f6e7ca)
-
-```text
-   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и четыре кнопки окна шага 8.9) 9ms
-AssertionError: expected [ 'layout-sidebar-left', …(27) ] to deeply equal [ 'layout-sidebar-left', …(28) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
---- tail ---
-- Expected
-+ Received
-@@ -22,10 +22,9 @@
-    "warning",
-    "pass",
-    "copy",
-    "json",
-    "inbox",
--   "chrome-minimize",
-    "chrome-maximize",
-    "chrome-restore",
-    "chrome-close",
-  ]
- ❯ tests/codicons84.test.ts:159:29
-    157| describe('5.3: список значков ICON_NAMES и авторство', () => {
-    158|   it('ICON_NAMES равен списку (29 имён по порядку: 25 из шага 8.4 и че…
-    159|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
-       |                             ^
-    160|     expect(ICON_NAMES).toHaveLength(29);
-    161|   });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 7 passed (8)
-   Start at  21:09:07
-   Duration  429ms (transform 44ms, setup 0ms, collect 53ms, tests 17ms, environment 0ms, prepare 106ms)
-```
-
-### RUN-8666 — MUT-012 restored
-- Время: 2026-11-25T20:09:07.830Z · длительность 1.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8666.log` (sha256 6e759c5f18608270)
-
-```text
- Test Files  1 passed (1)
-      Tests  8 passed (8)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ tests/codicons84.test.ts (8 tests) 8ms
- Test Files  1 passed (1)
-      Tests  8 passed (8)
-   Start at  21:09:08
-   Duration  411ms (transform 38ms, setup 0ms, collect 49ms, tests 8ms, environment 0ms, prepare 96ms)
-```
-
-### MUT-012 — итог: 8.9 Icon.tsx without chrome-minimize
-- HEAD: `10fa7ee`
-- blob: `580243a1d4908b6833cd760fbd2cd859e03d144b`
-- Файл: `src/components/shell/Icon.tsx` (sha256: 142b6867bc561d95ffa69051ab701143c48f3555b69d39a28a448e6d5ec5d8b3 · sha256 до/после: 142b6867bc56 / 142b6867bc56)
-- Мутация: `  'chrome-minimize',` → `  // chrome-minimize removed`
-- Команда: `npm test -- --run tests/codicons84.test.ts`
-- Прогоны: baseline RUN-8664 (exit 0) · mutant RUN-8665 (exit 1) · restored RUN-8666 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
-
-### MUT-013 — 8.9 WindowControls inTauriWindow always true (начат)
-### RUN-8667 — MUT-013 baseline
-- Время: 2026-11-25T20:09:09.520Z · длительность 2.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8667.log` (sha256 70eed3f926f1eee1)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 188ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:10
-   Duration  1.52s (transform 63ms, setup 0ms, collect 205ms, tests 188ms, environment 775ms, prepare 127ms)
-```
-
-### RUN-8668 — MUT-013 mutant
-- Время: 2026-11-25T20:09:12.170Z · длительность 2.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8668.log` (sha256 3730d16825c443cb)
-
-```text
-   × 8.9 inTauriWindow и windowControl > K1 inTauriWindow — по globalThis.isTauri 7ms
-   × 8.9 WindowControls — кнопки окна > B1 вне Tauri ничего не рисует и ничего не вызывает 19ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D7 вне Tauri ни нажатие с движением, ни двойной щелчок ничего не вызывают 5ms
-AssertionError: expected true to be false // Object.is equality
-AssertionError: expected '<div class="window-controls"><button …' to be '' // Object.is equality
-AssertionError: expected [ …(2) ] to deeply equal []
- Test Files  1 failed (1)
-      Tests  3 failed | 14 passed (17)
---- tail ---
-+   {
-+     "args": {
-+       "action": "start_drag",
-+     },
-+     "cmd": "window_control",
-+   },
-+   {
-+     "args": {
-+       "action": "toggle_maximize",
-+     },
-+     "cmd": "window_control",
-+   },
-+ ]
- ❯ src/components/shell/WindowControls89.test.tsx:351:19
-    349|     fireEvent.doubleClick(hdr());
-    350|     await flush();
-    351|     expect(calls).toEqual([]);
-       |                   ^
-    352|   });
-    353| });
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
- Test Files  1 failed (1)
-      Tests  3 failed | 14 passed (17)
-   Start at  21:09:13
-   Duration  1.55s (transform 63ms, setup 0ms, collect 195ms, tests 222ms, environment 774ms, prepare 100ms)
-```
-
-### RUN-8669 — MUT-013 restored
-- Время: 2026-11-25T20:09:14.891Z · длительность 2.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8669.log` (sha256 d7d7351d99cbfb54)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 279ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:15
-   Duration  1.92s (transform 76ms, setup 0ms, collect 231ms, tests 279ms, environment 971ms, prepare 135ms)
-```
-
-### MUT-013 — итог: 8.9 WindowControls inTauriWindow always true
-- HEAD: `10fa7ee`
-- blob: `e890eeb6f81ea79c2ee14dc6b70a8a1dacbb2ab3`
-- Файл: `src/components/shell/WindowControls.tsx` (sha256: 8d4af4c40e9feb5acb99378d68beb85cd35368b5aebdcbb83ce8cd83e5915d5b · sha256 до/после: 8d4af4c40e9f / 8d4af4c40e9f)
-- Мутация: `return Boolean((globalThis as { isTauri?: unknown }).isTauri);` → `return true;`
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Прогоны: baseline RUN-8667 (exit 0) · mutant RUN-8668 (exit 1) · restored RUN-8669 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 3 из 17 failed)**
-
-### MUT-014 — 8.9 WindowControls without console.error (начат)
-### RUN-8670 — MUT-014 baseline
-- Время: 2026-11-25T20:09:18.117Z · длительность 3.2s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8670.log` (sha256 2aa0b7f85a824a99)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 291ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:19
-   Duration  1.93s (transform 89ms, setup 0ms, collect 324ms, tests 291ms, environment 836ms, prepare 147ms)
-```
-
-### RUN-8671 — MUT-014 mutant
-- Время: 2026-11-25T20:09:21.390Z · длительность 2.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8671.log` (sha256 843d971d893bd4a7)
-
-```text
-   × 8.9 inTauriWindow и windowControl > K3 ошибка команды: null и console.error с текстом, действием и самой ошибкой; отказ не уходит наружу 6ms
-   × 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error 8ms
-AssertionError: expected "error" to be called 1 times, but got 0 times
-AssertionError: expected "error" to be called 1 times, but got 0 times
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
---- tail ---
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 inTauriWindow и windowControl > K3 ошибка команды: null и console.error с текстом, действием и самой ошибкой; отказ не уходит наружу
-AssertionError: expected "error" to be called 1 times, but got 0 times
- ❯ src/components/shell/WindowControls89.test.tsx:108:17
-    106|     fail = 'minimize';
-    107|     await expect(windowControl('minimize')).resolves.toBeNull();
-    108|     expect(err).toHaveBeenCalledTimes(1);
-       |                 ^
-    109|     const [text, action, cause] = err.mock.calls[0];
-    110|     expect(text).toBe('AOI: не удалось выполнить действие с окном');
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error
-AssertionError: expected "error" to be called 1 times, but got 0 times
- ❯ src/components/shell/WindowControls89.test.tsx:200:17
-    198|     await flush();
-    199|     expectButtons('Развернуть окно');
-    200|     expect(err).toHaveBeenCalledTimes(1);
-       |                 ^
-    201|     fail = 'state';
-    202|     maximized = true;
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
-   Start at  21:09:22
-   Duration  1.77s (transform 87ms, setup 0ms, collect 303ms, tests 227ms, environment 855ms, prepare 126ms)
-```
-
-### RUN-8672 — MUT-014 restored
-- Время: 2026-11-25T20:09:24.322Z · длительность 3.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8672.log` (sha256 7f71007ab0ad537c)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 246ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:25
-   Duration  2.11s (transform 78ms, setup 0ms, collect 251ms, tests 246ms, environment 1.13s, prepare 109ms)
-```
-
-### MUT-014 — итог: 8.9 WindowControls without console.error
-- HEAD: `10fa7ee`
-- blob: `e890eeb6f81ea79c2ee14dc6b70a8a1dacbb2ab3`
-- Файл: `src/components/shell/WindowControls.tsx` (sha256: 8d4af4c40e9feb5acb99378d68beb85cd35368b5aebdcbb83ce8cd83e5915d5b · sha256 до/после: 8d4af4c40e9f / 8d4af4c40e9f)
-- Мутация: `console.error('AOI: не удалось выполнить действие с окном', action, err);` → `// no console.error`
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Прогоны: baseline RUN-8670 (exit 0) · mutant RUN-8671 (exit 1) · restored RUN-8672 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 17 failed)**
-
-### MUT-015 — 8.9 WindowControls drag any target (начат)
-### RUN-8673 — MUT-015 baseline
-- Время: 2026-11-25T20:09:28.160Z · длительность 2.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8673.log` (sha256 5c77375de28e7640)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 232ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:29
-   Duration  1.65s (transform 71ms, setup 0ms, collect 212ms, tests 232ms, environment 809ms, prepare 136ms)
-```
-
-### RUN-8674 — MUT-015 mutant
-- Время: 2026-11-25T20:09:31.169Z · длительность 2.7s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8674.log` (sha256 d95d09f0e4315891)
-
-```text
-   × 8.9 useWindowDrag — перетаскивание за шапку > D3 на кнопке, значке кнопки, выборе (в подписи и без), подписи, ссылке, поле, role=button — не перетаскивает 18ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего 4ms
-AssertionError: expected [ 'start_drag', 'start_drag', …(7) ] to deeply equal []
-AssertionError: expected [ 'toggle_maximize', …(4) ] to deeply equal [ Array(2) ]
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
---- tail ---
-    297| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего
-AssertionError: expected [ 'toggle_maximize', …(4) ] to deeply equal [ Array(2) ]
-- Expected
-+ Received
-  [
-    "toggle_maximize",
-    "toggle_maximize",
-+   "toggle_maximize",
-+   "toggle_maximize",
-+   "toggle_maximize",
-  ]
- ❯ src/components/shell/WindowControls89.test.tsx:331:23
-    329|     fireEvent.doubleClick(hdr(), { button: 2 });
-    330|     await flush();
-    331|     expect(actions()).toEqual(['toggle_maximize', 'toggle_maximize']);
-       |                       ^
-    332|   });
-    333| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
-   Start at  21:09:32
-   Duration  1.55s (transform 60ms, setup 0ms, collect 191ms, tests 188ms, environment 788ms, prepare 90ms)
-```
-
-### RUN-8675 — MUT-015 restored
-- Время: 2026-11-25T20:09:33.891Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8675.log` (sha256 60af30429fffffc8)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 197ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:34
-   Duration  1.51s (transform 60ms, setup 0ms, collect 199ms, tests 197ms, environment 754ms, prepare 90ms)
-```
-
-### MUT-015 — итог: 8.9 WindowControls drag any target
-- HEAD: `10fa7ee`
-- blob: `e890eeb6f81ea79c2ee14dc6b70a8a1dacbb2ab3`
-- Файл: `src/components/shell/WindowControls.tsx` (sha256: 8d4af4c40e9feb5acb99378d68beb85cd35368b5aebdcbb83ce8cd83e5915d5b · sha256 до/после: 8d4af4c40e9f / 8d4af4c40e9f)
-- Мутация: `return target.closest(INTERACTIVE) === null;` → `return true;`
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Прогоны: baseline RUN-8673 (exit 0) · mutant RUN-8674 (exit 1) · restored RUN-8675 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 17 failed)**
-
-### MUT-016 — 8.9 WindowControls onMouseMove no pending reset (начат)
-### RUN-8676 — MUT-016 baseline
-- Время: 2026-11-25T20:09:36.700Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8676.log` (sha256 b941545e5bf3fa4b)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 184ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:37
-   Duration  1.46s (transform 66ms, setup 0ms, collect 226ms, tests 184ms, environment 733ms, prepare 106ms)
-```
-
-### RUN-8677 — MUT-016 mutant
-- Время: 2026-11-25T20:09:39.272Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8677.log` (sha256 5a5182812176c1ad)
-
-```text
-   × 8.9 useWindowDrag — перетаскивание за шапку > D1 нажатие левой кнопки на пустом месте + движение → одна команда start_drag 14ms
-   × 8.9 useWindowDrag — перетаскивание за шапку > D4 без движения, после отпускания, правой кнопкой, вторым нажатием двойного щелчка, без зажатой кнопки — не перетаскивает 7ms
-AssertionError: expected [ 'start_drag', 'start_drag' ] to deeply equal [ 'start_drag' ]
-AssertionError: expected [ 'start_drag' ] to deeply equal []
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
---- tail ---
-    263|     expect(actions()).toEqual(['start_drag']);
-       |                       ^
-    264|   });
-    265| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D4 без движения, после отпускания, правой кнопкой, вторым нажатием двойного щелчка, без зажатой кнопки — не перетаскивает
-AssertionError: expected [ 'start_drag' ] to deeply equal []
-- Expected
-+ Received
-- []
-+ [
-+   "start_drag",
-+ ]
- ❯ src/components/shell/WindowControls89.test.tsx:314:23
-    312|     fireEvent.mouseMove(hdr(), { buttons: 1 });
-    313|     await flush();
-    314|     expect(actions()).toEqual([]);
-       |                       ^
-    315|   });
-    316| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
-   Start at  21:09:40
-   Duration  1.59s (transform 59ms, setup 0ms, collect 193ms, tests 206ms, environment 824ms, prepare 100ms)
-```
-
-### RUN-8678 — MUT-016 restored
-- Время: 2026-11-25T20:09:41.859Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8678.log` (sha256 444d74e010aa0c64)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 192ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:42
-   Duration  1.54s (transform 54ms, setup 0ms, collect 181ms, tests 192ms, environment 820ms, prepare 93ms)
-```
-
-### MUT-016 — итог: 8.9 WindowControls onMouseMove no pending reset
-- HEAD: `10fa7ee`
-- blob: `e890eeb6f81ea79c2ee14dc6b70a8a1dacbb2ab3`
-- Файл: `src/components/shell/WindowControls.tsx` (sha256: 8d4af4c40e9feb5acb99378d68beb85cd35368b5aebdcbb83ce8cd83e5915d5b · sha256 до/после: 8d4af4c40e9f / 8d4af4c40e9f)
-- Мутация: `if (!pending.current) return;
-    pending.current = false;` → `if (!pending.current) return;`
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Прогоны: baseline RUN-8676 (exit 0) · mutant RUN-8677 (exit 1) · restored RUN-8678 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 17 failed)**
-
-### MUT-017 — 8.9 WindowControls dblclick without target check (начат)
-### RUN-8679 — MUT-017 baseline
-- Время: 2026-11-25T20:09:44.640Z · длительность 2.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8679.log` (sha256 603b0bac8f6a5365)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 188ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:45
-   Duration  1.58s (transform 72ms, setup 0ms, collect 262ms, tests 188ms, environment 776ms, prepare 95ms)
-```
-
-### RUN-8680 — MUT-017 mutant
-- Время: 2026-11-25T20:09:47.323Z · длительность 2.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8680.log` (sha256 814cfc1de0428c3a)
-
-```text
-   × 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего 15ms
-AssertionError: expected [ 'toggle_maximize', …(4) ] to deeply equal [ Array(2) ]
- Test Files  1 failed (1)
-      Tests  1 failed | 16 passed (17)
---- tail ---
-   ✓ 8.9 useWindowDrag — перетаскивание за шапку > D7 вне Tauri ни нажатие с движением, ни двойной щелчок ничего не вызывают 5ms
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 useWindowDrag — перетаскивание за шапку > D5 двойной щелчок по пустому месту → toggle_maximize; по элементам управления — ничего
-AssertionError: expected [ 'toggle_maximize', …(4) ] to deeply equal [ Array(2) ]
-- Expected
-+ Received
-  [
-    "toggle_maximize",
-    "toggle_maximize",
-+   "toggle_maximize",
-+   "toggle_maximize",
-+   "toggle_maximize",
-  ]
- ❯ src/components/shell/WindowControls89.test.tsx:331:23
-    329|     fireEvent.doubleClick(hdr(), { button: 2 });
-    330|     await flush();
-    331|     expect(actions()).toEqual(['toggle_maximize', 'toggle_maximize']);
-       |                       ^
-    332|   });
-    333| 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
- Test Files  1 failed (1)
-      Tests  1 failed | 16 passed (17)
-   Start at  21:09:48
-   Duration  1.66s (transform 62ms, setup 0ms, collect 207ms, tests 251ms, environment 867ms, prepare 93ms)
-```
-
-### RUN-8681 — MUT-017 restored
-- Время: 2026-11-25T20:09:50.003Z · длительность 2.8s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8681.log` (sha256 0766b8f0450cc8ac)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 201ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:51
-   Duration  1.55s (transform 62ms, setup 0ms, collect 212ms, tests 201ms, environment 770ms, prepare 109ms)
-```
-
-### MUT-017 — итог: 8.9 WindowControls dblclick without target check
-- HEAD: `10fa7ee`
-- blob: `e890eeb6f81ea79c2ee14dc6b70a8a1dacbb2ab3`
-- Файл: `src/components/shell/WindowControls.tsx` (sha256: 8d4af4c40e9feb5acb99378d68beb85cd35368b5aebdcbb83ce8cd83e5915d5b · sha256 до/после: 8d4af4c40e9f / 8d4af4c40e9f)
-- Мутация: `if (!inTauriWindow() || e.button !== 0 || !isDragTarget(e.target)) return;` → `if (!inTauriWindow() || e.button !== 0) return;`
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Прогоны: baseline RUN-8679 (exit 0) · mutant RUN-8680 (exit 1) · restored RUN-8681 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 17 failed)**
-
-### MUT-018 — 8.9 WindowControls without resize listener (начат)
-### RUN-8682 — MUT-018 baseline
-- Время: 2026-11-25T20:09:53.053Z · длительность 2.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8682.log` (sha256 05fc011cb0186b52)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 230ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:53
-   Duration  1.62s (transform 59ms, setup 0ms, collect 195ms, tests 230ms, environment 821ms, prepare 102ms)
-```
-
-### RUN-8683 — MUT-018 mutant
-- Время: 2026-11-25T20:09:55.750Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8683.log` (sha256 3ef82783ddde5254)
-
-```text
-   × 8.9 WindowControls — кнопки окна > B6 смена размера окна (Win+стрелки, двойной щелчок, прилипание) → state и новая кнопка; после ухода — не слушает 8ms
-   × 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error 8ms
-AssertionError: expected [ 'state' ] to deeply equal [ 'state', 'state' ]
-AssertionError: expected "error" to be called 2 times, but got 1 times
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
---- tail ---
-    "state",
--   "state",
-  ]
- ❯ src/components/shell/WindowControls89.test.tsx:179:23
-    177|     window.dispatchEvent(new Event('resize'));
-    178|     await flush();
-    179|     expect(actions()).toEqual(['state', 'state']);
-       |                       ^
-    180|     expectButtons('Восстановить окно');
-    181|     maximized = false;
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error
-AssertionError: expected "error" to be called 2 times, but got 1 times
- ❯ src/components/shell/WindowControls89.test.tsx:206:17
-    204|     await flush();
-    205|     expectButtons('Развернуть окно');
-    206|     expect(err).toHaveBeenCalledTimes(2);
-       |                 ^
-    207|     fail = null;
-    208|     window.dispatchEvent(new Event('resize'));
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
- Test Files  1 failed (1)
-      Tests  2 failed | 15 passed (17)
-   Start at  21:09:56
-   Duration  1.60s (transform 55ms, setup 0ms, collect 188ms, tests 201ms, environment 765ms, prepare 135ms)
-```
-
-### RUN-8684 — MUT-018 restored
-- Время: 2026-11-25T20:09:58.368Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8684.log` (sha256 999c17e2ee627950)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 195ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:09:59
-   Duration  1.48s (transform 57ms, setup 0ms, collect 189ms, tests 195ms, environment 767ms, prepare 112ms)
-```
-
-### MUT-018 — итог: 8.9 WindowControls without resize listener
-- HEAD: `10fa7ee`
-- blob: `e890eeb6f81ea79c2ee14dc6b70a8a1dacbb2ab3`
-- Файл: `src/components/shell/WindowControls.tsx` (sha256: 8d4af4c40e9feb5acb99378d68beb85cd35368b5aebdcbb83ce8cd83e5915d5b · sha256 до/после: 8d4af4c40e9f / 8d4af4c40e9f)
-- Мутация: `window.addEventListener('resize', refresh);` → `// no resize listener`
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Прогоны: baseline RUN-8682 (exit 0) · mutant RUN-8683 (exit 1) · restored RUN-8684 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 2 из 17 failed)**
-
-### MUT-019 — 8.9 WindowControls static maximizeLabel (начат)
-### RUN-8685 — MUT-019 baseline
-- Время: 2026-11-25T20:10:01.149Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8685.log` (sha256 df4d457291667d72)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 210ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:10:02
-   Duration  1.45s (transform 55ms, setup 0ms, collect 177ms, tests 210ms, environment 736ms, prepare 99ms)
-```
-
-### RUN-8686 — MUT-019 mutant
-- Время: 2026-11-25T20:10:03.694Z · длительность 2.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **1**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8686.log` (sha256 a4112c3dc9df8cec)
-
-```text
-   × 8.9 WindowControls — кнопки окна > B3 окно уже развёрнуто при появлении → средняя кнопка «Восстановить окно» со значком chrome-restore 11ms
-   × 8.9 WindowControls — кнопки окна > B4 «Развернуть» → toggle_maximize, кнопка становится «Восстановить»; ещё раз — обратно 91ms
-   × 8.9 WindowControls — кнопки окна > B6 смена размера окна (Win+стрелки, двойной щелчок, прилипание) → state и новая кнопка; после ухода — не слушает 3ms
-   × 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error 7ms
-AssertionError: expected [ 'Свернуть окно', …(2) ] to deeply equal [ 'Свернуть окно', …(2) ]
-AssertionError: expected [ 'Свернуть окно', …(2) ] to deeply equal [ 'Свернуть окно', …(2) ]
-AssertionError: expected [ 'Свернуть окно', …(2) ] to deeply equal [ 'Свернуть окно', …(2) ]
-AssertionError: expected [ 'Свернуть окно', …(2) ] to deeply equal [ 'Свернуть окно', …(2) ]
- Test Files  1 failed (1)
-      Tests  4 failed | 13 passed (17)
---- tail ---
- ❯ src/components/shell/WindowControls89.test.tsx:180:5
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
- FAIL  src/components/shell/WindowControls89.test.tsx > 8.9 WindowControls — кнопки окна > B7 ошибка команды: кнопка не меняется (и «Развернуть», и «Восстановить»), ошибка в console.error
-AssertionError: expected [ 'Свернуть окно', …(2) ] to deeply equal [ 'Свернуть окно', …(2) ]
-- Expected
-+ Received
-  [
-    "Свернуть окно",
--   "Восстановить окно",
-+   "Развернуть окно",
-    "Закрыть окно",
-  ]
- ❯ expectButtons src/components/shell/WindowControls89.test.tsx:64:57
-     62| function expectButtons(middle: 'Развернуть окно' | 'Восстановить окно'…
-     63|   const btns = winButtons();
-     64|   expect(btns.map((b) => b.getAttribute('aria-label'))).toEqual(['Свер…
-       |                                                         ^
-     65|   expect(btns.map((b) => b.getAttribute('title'))).toEqual(['Свернуть …
-     66|   expect(btns.map((b) => b.getAttribute('type'))).toEqual(['button', '…
- ❯ src/components/shell/WindowControls89.test.tsx:210:5
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
- Test Files  1 failed (1)
-      Tests  4 failed | 13 passed (17)
-   Start at  21:10:04
-   Duration  1.61s (transform 57ms, setup 0ms, collect 196ms, tests 197ms, environment 804ms, prepare 104ms)
-```
-
-### RUN-8687 — MUT-019 restored
-- Время: 2026-11-25T20:10:06.312Z · длительность 2.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8687.log` (sha256 5bec7b9217e22dd8)
-
-```text
- Test Files  1 passed (1)
-      Tests  17 passed (17)
---- tail ---
-> antigravity-inspector@0.1.0 test
-> node scripts/require_evidence.mjs && vitest --run src/components/shell/WindowControls89.test.tsx
- RUN  v3.2.7 F:/AI/Antigravity
- ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 197ms
- Test Files  1 passed (1)
-      Tests  17 passed (17)
-   Start at  21:10:07
-   Duration  1.48s (transform 53ms, setup 0ms, collect 195ms, tests 197ms, environment 764ms, prepare 109ms)
-```
-
-### MUT-019 — итог: 8.9 WindowControls static maximizeLabel
-- HEAD: `10fa7ee`
-- blob: `e890eeb6f81ea79c2ee14dc6b70a8a1dacbb2ab3`
-- Файл: `src/components/shell/WindowControls.tsx` (sha256: 8d4af4c40e9feb5acb99378d68beb85cd35368b5aebdcbb83ce8cd83e5915d5b · sha256 до/после: 8d4af4c40e9f / 8d4af4c40e9f)
-- Мутация: `const maximizeLabel = maximized ? 'Восстановить окно' : 'Развернуть окно';` → `const maximizeLabel = 'Развернуть окно';`
-- Команда: `npm test -- --run src/components/shell/WindowControls89.test.tsx`
-- Прогоны: baseline RUN-8685 (exit 0) · mutant RUN-8686 (exit 1) · restored RUN-8687 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 4 из 17 failed)**
-
-### MUT-020 — 8.9 ipc_commands swap maximize/unmaximize (начат)
-### RUN-8688 — MUT-020 baseline
-- Время: 2026-11-25T20:10:44.510Z · длительность 0.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8688.log` (sha256 646c1c8acda6999c)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.43s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c5_command_dispatches_window_calls ... ok
-test c6_window_error_code_and_text ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8689 — MUT-020 mutant
-- Время: 2026-11-25T20:10:45.112Z · длительность 6.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8689.log` (sha256 b68fb5e524d9e244)
-
-```text
-test c5_command_dispatches_window_calls ... FAILED
-thread 'c5_command_dispatches_window_calls' (6488) panicked at tests\window_control89_test.rs:162:5:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.87s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... FAILED
-failures:
----- c5_command_dispatches_window_calls stdout ----
-thread 'c5_command_dispatches_window_calls' (6488) panicked at tests\window_control89_test.rs:162:5:
-развёрнуто → вернуть, иначе развернуть:  {
-            if window.is_maximized().map_err(window_error)? {
-                window.maximize().map_err(window_error)?
-            } else {
-                window.unmaximize().map_err(window_error)?
-            }
-        }
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c5_command_dispatches_window_calls
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8690 — MUT-020 restored
-- Время: 2026-11-25T20:10:52.124Z · длительность 8.1s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8690.log` (sha256 aaecb42be72f4204)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.05s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-020 — итог: 8.9 ipc_commands swap maximize/unmaximize
-- HEAD: `10fa7ee`
-- blob: `5ead1757cc2cc74fab2bd149e23c072ac69aac8e`
-- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: a231b7c0ef61d72621fa1702c2fe8bcdb6c43c8916956287b8804fea98931aa8 · sha256 до/после: a231b7c0ef61 / a231b7c0ef61)
-- Мутация: `window.unmaximize().map_err(window_error)?
-            } else {
-                window.maximize().map_err(window_error)?` → `window.maximize().map_err(window_error)?
-            } else {
-                window.unmaximize().map_err(window_error)?`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8688 (exit 0) · mutant RUN-8689 (exit 101) · restored RUN-8690 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-021 — 8.9 ipc_commands unknown action no error (начат)
-### RUN-8691 — MUT-021 baseline
-- Время: 2026-11-25T20:11:00.574Z · длительность 0.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8691.log` (sha256 5bfbbaa1d1af6512)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.42s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8692 — MUT-021 mutant
-- Время: 2026-11-25T20:11:01.164Z · длительность 8.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8692.log` (sha256 d40d46d281a6c9ac)
-
-```text
-test c2_unknown_actions_are_errors ... FAILED
-thread 'c2_unknown_actions_are_errors' (32944) panicked at tests\window_control89_test.rs:59:53:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 8.24s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... FAILED
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-failures:
----- c2_unknown_actions_are_errors stdout ----
-thread 'c2_unknown_actions_are_errors' (32944) panicked at tests\window_control89_test.rs:59:53:
-: State
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c2_unknown_actions_are_errors
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8693 — MUT-021 restored
-- Время: 2026-11-25T20:11:09.566Z · длительность 7.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8693.log` (sha256 b597c6220b72ba3c)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.80s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-021 — итог: 8.9 ipc_commands unknown action no error
-- HEAD: `10fa7ee`
-- blob: `5ead1757cc2cc74fab2bd149e23c072ac69aac8e`
-- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: a231b7c0ef61d72621fa1702c2fe8bcdb6c43c8916956287b8804fea98931aa8 · sha256 до/после: a231b7c0ef61 / a231b7c0ef61)
-- Мутация: `other => Err(IpcError::new(` → `_ => Ok(WindowAction::State), #[allow(unreachable_patterns)] other => Err(IpcError::new(`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8691 (exit 0) · mutant RUN-8692 (exit 101) · restored RUN-8693 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-022 — 8.9 ipc_commands close returns Ok(true) (начат)
-### RUN-8694 — MUT-022 baseline
-- Время: 2026-11-25T20:11:17.723Z · длительность 0.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8694.log` (sha256 ad61aa52901f8bfa)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.39s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c5_command_dispatches_window_calls ... ok
-test c6_window_error_code_and_text ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8695 — MUT-022 mutant
-- Время: 2026-11-25T20:11:18.278Z · длительность 6.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8695.log` (sha256 c19c31fff20ed2cc)
-
-```text
-test c5_command_dispatches_window_calls ... FAILED
-thread 'c5_command_dispatches_window_calls' (3764) panicked at tests\window_control89_test.rs:173:28:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.85s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... FAILED
-failures:
----- c5_command_dispatches_window_calls stdout ----
-thread 'c5_command_dispatches_window_calls' (3764) panicked at tests\window_control89_test.rs:173:28:
-return Ok(false):  {
-            window.close().map_err(window_error)?;
-            return Ok(true);
-        }
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c5_command_dispatches_window_calls
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8696 — MUT-022 restored
-- Время: 2026-11-25T20:11:25.271Z · длительность 6.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8696.log` (sha256 65a2527b6bf6438f)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.80s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-022 — итог: 8.9 ipc_commands close returns Ok(true)
-- HEAD: `10fa7ee`
-- blob: `5ead1757cc2cc74fab2bd149e23c072ac69aac8e`
-- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: a231b7c0ef61d72621fa1702c2fe8bcdb6c43c8916956287b8804fea98931aa8 · sha256 до/после: a231b7c0ef61 / a231b7c0ef61)
-- Мутация: `return Ok(false);` → `return Ok(true);`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8694 (exit 0) · mutant RUN-8695 (exit 101) · restored RUN-8696 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-023 — 8.9 ipc_commands different window_error code (начат)
-### RUN-8697 — MUT-023 baseline
-- Время: 2026-11-25T20:11:32.424Z · длительность 0.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8697.log` (sha256 9fcb61654ae1c6b0)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8698 — MUT-023 mutant
-- Время: 2026-11-25T20:11:33.005Z · длительность 6.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8698.log` (sha256 cc61fbac7aa34374)
-
-```text
-test c6_window_error_code_and_text ... FAILED
-thread 'c6_window_error_code_and_text' (39048) panicked at tests\window_control89_test.rs:213:5:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.84s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c5_command_dispatches_window_calls ... ok
-test c6_window_error_code_and_text ... FAILED
-failures:
----- c6_window_error_code_and_text stdout ----
-thread 'c6_window_error_code_and_text' (39048) panicked at tests\window_control89_test.rs:213:5:
-fn window_error(e: tauri::Error) -> IpcError { IpcError::new( "other_window_error", format!("Не удалось выполнить действие с окном: {e}"), )
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c6_window_error_code_and_text
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8699 — MUT-023 restored
-- Время: 2026-11-25T20:11:39.987Z · длительность 7.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8699.log` (sha256 9f51b8d4296328a0)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 7.20s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-023 — итог: 8.9 ipc_commands different window_error code
-- HEAD: `10fa7ee`
-- blob: `5ead1757cc2cc74fab2bd149e23c072ac69aac8e`
-- Файл: `src-tauri/src/interfaces/ipc_commands.rs` (sha256: a231b7c0ef61d72621fa1702c2fe8bcdb6c43c8916956287b8804fea98931aa8 · sha256 до/после: a231b7c0ef61 / a231b7c0ef61)
-- Мутация: `        "window_error",` → `        "other_window_error",`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8697 (exit 0) · mutant RUN-8698 (exit 101) · restored RUN-8699 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-024 — 8.9 lib.rs set_decorations(true) (начат)
-### RUN-8700 — MUT-024 baseline
-- Время: 2026-11-25T20:11:47.525Z · длительность 0.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8700.log` (sha256 07e95ee890a2e5e5)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8701 — MUT-024 mutant
-- Время: 2026-11-25T20:11:48.093Z · длительность 9.3s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8701.log` (sha256 76e94e4a8c04e259)
-
-```text
-test c4_setup_removes_system_title_bar_of_main_window ... FAILED
-thread 'c4_setup_removes_system_title_bar_of_main_window' (12284) panicked at tests\window_control89_test.rs:118:10:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.22s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... FAILED
-failures:
----- c4_setup_removes_system_title_bar_of_main_window stdout ----
-thread 'c4_setup_removes_system_title_bar_of_main_window' (12284) panicked at tests\window_control89_test.rs:118:10:
-set_decorations(false)? — ошибка не глотается
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c4_setup_removes_system_title_bar_of_main_window
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8702 — MUT-024 restored
-- Время: 2026-11-25T20:11:57.453Z · длительность 9.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8702.log` (sha256 468d57127969b0e8)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.36s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c5_command_dispatches_window_calls ... ok
-test c6_window_error_code_and_text ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-024 — итог: 8.9 lib.rs set_decorations(true)
-- HEAD: `10fa7ee`
-- blob: `91b126b7174a00bf03493272a0404388828c3615`
-- Файл: `src-tauri/src/lib.rs` (sha256: 5801d8bfaf3d04b87bf299e2e2ebf99ddfdf02dac0a51bad6ff56ae1585f9e98 · sha256 до/после: 5801d8bfaf3d / 5801d8bfaf3d)
-- Мутация: `window.set_decorations(false)?;` → `window.set_decorations(true)?;`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8700 (exit 0) · mutant RUN-8701 (exit 101) · restored RUN-8702 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-025 — 8.9 lib.rs swallow set_decorations error (начат)
-### RUN-8703 — MUT-025 baseline
-- Время: 2026-11-25T20:12:07.190Z · длительность 0.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8703.log` (sha256 ec82cf4954f59de9)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.40s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c5_command_dispatches_window_calls ... ok
-test c6_window_error_code_and_text ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8704 — MUT-025 mutant
-- Время: 2026-11-25T20:12:07.755Z · длительность 9.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8704.log` (sha256 ac0bc7fb3ef8f206)
-
-```text
-test c4_setup_removes_system_title_bar_of_main_window ... FAILED
-thread 'c4_setup_removes_system_title_bar_of_main_window' (12688) panicked at tests\window_control89_test.rs:118:10:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.33s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... FAILED
-failures:
----- c4_setup_removes_system_title_bar_of_main_window stdout ----
-thread 'c4_setup_removes_system_title_bar_of_main_window' (12688) panicked at tests\window_control89_test.rs:118:10:
-set_decorations(false)? — ошибка не глотается
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c4_setup_removes_system_title_bar_of_main_window
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8705 — MUT-025 restored
-- Время: 2026-11-25T20:12:17.221Z · длительность 9.2s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8705.log` (sha256 ae694c6e8dac9603)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.15s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-025 — итог: 8.9 lib.rs swallow set_decorations error
-- HEAD: `10fa7ee`
-- blob: `91b126b7174a00bf03493272a0404388828c3615`
-- Файл: `src-tauri/src/lib.rs` (sha256: 5801d8bfaf3d04b87bf299e2e2ebf99ddfdf02dac0a51bad6ff56ae1585f9e98 · sha256 до/после: 5801d8bfaf3d / 5801d8bfaf3d)
-- Мутация: `window.set_decorations(false)?;` → `let _ = window.set_decorations(false);`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8703 (exit 0) · mutant RUN-8704 (exit 101) · restored RUN-8705 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-026 — 8.9 lib.rs remove window_control registration (начат)
-### RUN-8706 — MUT-026 baseline
-- Время: 2026-11-25T20:12:26.744Z · длительность 0.6s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8706.log` (sha256 fa24271fcafe8df9)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.49s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c5_command_dispatches_window_calls ... ok
-test c6_window_error_code_and_text ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8707 — MUT-026 mutant
-- Время: 2026-11-25T20:12:27.423Z · длительность 10.0s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8707.log` (sha256 4c0a90992dd70547)
-
-```text
-test c3_command_registered_once_after_set_window_theme ... FAILED
-thread 'c3_command_registered_once_after_set_window_theme' (36700) panicked at tests\window_control89_test.rs:85:5:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.89s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test c3_command_registered_once_after_set_window_theme ... FAILED
-failures:
----- c3_command_registered_once_after_set_window_theme stdout ----
-thread 'c3_command_registered_once_after_set_window_theme' (36700) panicked at tests\window_control89_test.rs:85:5:
-assertion `left == right` failed: в списке команд 8 команд: ["interfaces::ipc_commands::get_system_status", "interfaces::ipc_commands::set_window_theme", "// window_control removed\n            interfaces::session_ipc::list_antigravity_sessions", "interfaces::session_ipc::load_session_details", "interfaces::session_ipc::open_session_db", "interfaces::session_ipc::load_subagent_sessions", "interfaces::timetravel_ipc::get_timetravel_snapshot"]
-  left: 7
- right: 8
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c3_command_registered_once_after_set_window_theme
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8708 — MUT-026 restored
-- Время: 2026-11-25T20:12:37.468Z · длительность 9.8s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8708.log` (sha256 38a306ded4e6aade)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.71s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c5_command_dispatches_window_calls ... ok
-test c6_window_error_code_and_text ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-026 — итог: 8.9 lib.rs remove window_control registration
-- HEAD: `10fa7ee`
-- blob: `91b126b7174a00bf03493272a0404388828c3615`
-- Файл: `src-tauri/src/lib.rs` (sha256: 5801d8bfaf3d04b87bf299e2e2ebf99ddfdf02dac0a51bad6ff56ae1585f9e98 · sha256 до/после: 5801d8bfaf3d / 5801d8bfaf3d)
-- Мутация: `            interfaces::ipc_commands::window_control,` → `            // window_control removed`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8706 (exit 0) · mutant RUN-8707 (exit 101) · restored RUN-8708 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### MUT-027 — 8.9 lib.rs wrong window label (начат)
-### RUN-8709 — MUT-027 baseline
-- Время: 2026-11-25T20:12:47.518Z · длительность 0.5s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8709.log` (sha256 9fcb61654ae1c6b0)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.41s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### RUN-8710 — MUT-027 mutant
-- Время: 2026-11-25T20:12:48.108Z · длительность 9.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **101**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8710.log` (sha256 7ac7734a7ea9281b)
-
-```text
-test c4_setup_removes_system_title_bar_of_main_window ... FAILED
-thread 'c4_setup_removes_system_title_bar_of_main_window' (23756) panicked at tests\window_control89_test.rs:115:10:
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.82s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... FAILED
-failures:
----- c4_setup_removes_system_title_bar_of_main_window stdout ----
-thread 'c4_setup_removes_system_title_bar_of_main_window' (23756) panicked at tests\window_control89_test.rs:115:10:
-окно main через tauri::Manager::get_webview_window
-note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
-failures:
-    c4_setup_removes_system_title_bar_of_main_window
-test result: FAILED. 5 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-error: test failed, to rerun pass `--test window_control89_test`
-```
-
-### RUN-8711 — MUT-027 restored
-- Время: 2026-11-25T20:12:58.117Z · длительность 9.7s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8711.log` (sha256 9cbd413b1a9938c8)
-
-```text
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
---- tail ---
-   Compiling antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
-    Finished `test` profile [unoptimized + debuginfo] target(s) in 9.63s
-     Running tests\window_control89_test.rs (src-tauri\target\debug\deps\window_control89_test-a80eda8f3260aee4.exe)
-running 6 tests
-test c1_known_actions ... ok
-test c2_unknown_actions_are_errors ... ok
-test c3_command_registered_once_after_set_window_theme ... ok
-test c4_setup_removes_system_title_bar_of_main_window ... ok
-test c6_window_error_code_and_text ... ok
-test c5_command_dispatches_window_calls ... ok
-test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-```
-
-### MUT-027 — итог: 8.9 lib.rs wrong window label
-- HEAD: `10fa7ee`
-- blob: `91b126b7174a00bf03493272a0404388828c3615`
-- Файл: `src-tauri/src/lib.rs` (sha256: 5801d8bfaf3d04b87bf299e2e2ebf99ddfdf02dac0a51bad6ff56ae1585f9e98 · sha256 до/после: 5801d8bfaf3d / 5801d8bfaf3d)
-- Мутация: `get_webview_window(app, "main")` → `get_webview_window(app, "other")`
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --test window_control89_test`
-- Прогоны: baseline RUN-8709 (exit 0) · mutant RUN-8710 (exit 101) · restored RUN-8711 (exit 0)
-- **Вердикт: KILLED (тест поймал мутацию: 1 из 6 failed)**
-
-### RUN-8712 — capture UNIT_RESULTS.md
-- Время: 2026-11-25T20:13:08.193Z · длительность 151.4s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `npm test`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8712.log` (sha256 b4f51ff7ac99989d)
-
-```text
- Test Files  268 passed (268)
-      Tests  4447 passed (4447)
---- tail ---
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  17034ms
-   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1121ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  5613ms
-   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4738ms
-   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6726ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3593ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3448ms
-   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1211ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  992ms
-   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3817ms
-   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3781ms
-   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4341ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  671ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  755ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  705ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  740ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  728ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  703ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  608ms
-   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  619ms
-   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  340ms
- Test Files  268 passed (268)
-      Tests  4447 passed (4447)
-   Start at  21:13:09
-   Duration  150.28s (transform 19.04s, setup 0ms, collect 56.10s, tests 487.45s, environment 106.96s, prepare 45.79s)
-```
-
-### RUN-8713 — capture RUST_RESULTS.md
-- Время: 2026-11-25T20:15:39.692Z · длительность 36.9s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
-- Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8713.log` (sha256 cd32da2433487cfc)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8717.log` (sha256 37e9a3792d3bf395)
 
 ```text
 test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.06s
-test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
-test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.62s
-test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
-test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.22s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.17s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
-test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
-test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.50s
-test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.18s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
-test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
 test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
-test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s
-test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.41s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.27s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.51s
 test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
 test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c6_window_error_code_and_text ... ok
+test c5_command_dispatches_window_calls ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w5_command_uses_parser_and_window ... ok
+test w4_command_registered_once ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-8718 — step-8.10 typecheck
+- Время: 2026-11-26T03:54:58.079Z · длительность 6.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run typecheck`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8718.log` (sha256 0683456be1c7d093)
+
+```text
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+```
+
+### RUN-8719 — step-8.10 build
+- Время: 2026-11-26T03:55:04.625Z · длительность 9.0s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm run build`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8719.log` (sha256 ab0dd294065484e1)
+
+```text
+> antigravity-inspector@0.1.0 build
+> tsc && vite build
+vite v6.4.4 building for production...
+transforming...
+✓ 100 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.41 kB │ gzip:   0.28 kB
+dist/assets/codicon-CMYWzYni.ttf  149.51 kB
+dist/assets/index-Bza57s7i.css     49.04 kB │ gzip:   9.78 kB
+dist/assets/index-D2C_NV8g.js     496.94 kB │ gzip: 155.03 kB
+✓ built in 1.85s
+```
+
+### RUN-8720 — step-8.10 cargo fmt
+- Время: 2026-11-26T03:55:13.790Z · длительность 0.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo fmt --manifest-path src-tauri/Cargo.toml --check`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8720.log` (sha256 e3b0c44298fc1c14)
+
+```text
+
+```
+
+### RUN-8721 — step-8.10 cargo clippy
+- Время: 2026-11-26T03:55:14.617Z · длительность 4.9s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8721.log` (sha256 c445980a6cf9fcbc)
+
+```text
+    Checking antigravity-inspector v0.1.0 (F:\AI\Antigravity\src-tauri)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 4.76s
+```
+
+### RUN-8722 — step-8.10 cargo test
+- Время: 2026-11-26T03:55:19.770Z · длительность 5.1s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8722.log` (sha256 4367fbbaa589143f)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.33s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.16s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.47s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.11s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.30s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.34s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
 test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
 test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 --- tail ---
 test c2_unknown_actions_are_errors ... ok
@@ -2962,77 +279,2472 @@ test w2_load_session_details_from_roots_reads_workspace_uri ... ok
 test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
 test w3_synthetic_single_field_7_positions_and_raw_value ... ok
 test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
-test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.66s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.43s
    Doc-tests antigravity_inspector_lib
 running 0 tests
 test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
 ```
 
-### RUN-8714 — step 8.9 demo measure
-- Время: 2026-11-25T20:17:25.866Z · длительность 10.0s
-- HEAD: `10fa7ee` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node C:\Users\Admin\.gemini\antigravity\brain\ff3c8ccc-1a81-43e4-8726-851b5c426d3f\scratch\measure_step89.mjs`
+### RUN-8723 — step-8.10 npm test
+- Время: 2026-11-26T03:55:25.047Z · длительность 138.0s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8714.log` (sha256 421cff978b4e36e7)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8723.log` (sha256 09d466c443c5ec49)
 
 ```text
-          "textContent": "",
-          "title": "Свернуть панель сессий",
-          "ariaLabel": "Свернуть панель сессий"
-        },
-        "rightBtn": {
-          "width": 36,
-          "height": 25.39,
-          "textContent": "",
-          "title": "Свернуть инспектор",
-          "ariaLabel": "Свернуть инспектор"
-        },
-        "headerBtnLabelCount": 0,
-        "windowControlsCount": 0,
-        "scrollWidth": 320,
-        "clientWidth": 320,
-        "scrollHeight": 700,
-        "clientHeight": 700,
-        "horizOverflow": false,
-        "codiconLoaded": true
-      },
-      "pageErrors": [],
-      "consoleErrors": []
-    }
-  ]
-}
+ Test Files  271 passed (271)
+      Tests  4478 passed (4478)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  4312ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  696ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  4945ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4918ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6832ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3609ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3634ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1227ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1002ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3952ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3985ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4101ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  696ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  753ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  751ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  741ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  789ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  744ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  590ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  656ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  356ms
+ Test Files  271 passed (271)
+      Tests  4478 passed (4478)
+   Start at  04:55:25
+   Duration  137.04s (transform 11.79s, setup 0ms, collect 48.19s, tests 374.40s, environment 106.13s, prepare 43.17s)
 ```
 
-### RUN-8715 — step 8.9 verify_task
-- Время: 2026-11-25T20:18:58.404Z · длительность 1.2s
-- HEAD: `790b9ad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
-- Команда: `node scripts/verify_task.mjs --base bc6319e`
+### MUT-001 — 8.10 App.css: no flex-wrap (начат)
+### RUN-8724 — MUT-001 baseline
+- Время: 2026-11-26T03:59:29.390Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
 - Код выхода: **0**
-- Полный вывод: `artifacts/test-evidence/runs/RUN-8715.log` (sha256 e271960d933003b0)
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8724.log` (sha256 52ac1b6a52f085c0)
 
 ```text
-Задача bc6319e..790b9ad · последний коммит с кодом 10fa7ee
-✔ Роли (check_roles): ROLES OK, 4 коммитов
-✔ Красный гейт [UNIT]: RUN-8623 на f8305f4: exit 1, 4410 passed, 37 failed
-✔ Красный гейт [RUST]: RUN-8624 на f8305f4: exit 101, 418 passed, 7 failed
-✔ Зелёный гейт [UNIT]: RUN-8630 на 10fa7ee: 4447 passed, 0 failed
-✔ Зелёный гейт [RUST]: RUN-8629 на 10fa7ee: 425 passed, 0 failed
-✔ Обязательная команда «npm run typecheck»: RUN-8625 на 10fa7ee: exit 0
-✔ Обязательная команда «npm run build»: RUN-8626 на 10fa7ee: exit 0
-✔ Обязательная команда «cargo fmt --manifest-path src-tauri/Cargo.toml --check»: RUN-8627 на 10fa7ee: exit 0
-✔ Обязательная команда «cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings»: RUN-8628 на 10fa7ee: exit 0
-✔ Capture [UNIT_RESULTS.md]: RUN-8712 на 10fa7ee: 4447 passed, 0 failed
-✔ Capture [RUST_RESULTS.md]: RUN-8713 на 10fa7ee: 425 passed, 0 failed
-✔ Мутации [src-tauri/src/interfaces/ipc_commands.rs]: MUT-020, MUT-021, MUT-022, MUT-023 (4/4 разных KILLED на текущей версии, на 10fa7ee: MUT-020, MUT-021, MUT-022, MUT-023)
-✔ Мутации [src-tauri/src/lib.rs]: MUT-024, MUT-025, MUT-026, MUT-027 (4/4 разных KILLED на текущей версии, на 10fa7ee: MUT-024, MUT-025, MUT-026, MUT-027)
-✔ Мутации [src/App.css]: MUT-001, MUT-002, MUT-003, MUT-004 (4/4 разных KILLED на текущей версии, на 10fa7ee: MUT-001, MUT-002, MUT-003, MUT-004)
-✔ Мутации [src/App.tsx]: MUT-005, MUT-006, MUT-007, MUT-008 (4/4 разных KILLED на текущей версии, на 10fa7ee: MUT-005, MUT-006, MUT-007, MUT-008)
-✔ Мутации [src/components/shell/Icon.tsx]: MUT-009, MUT-010, MUT-011, MUT-012 (4/4 разных KILLED на текущей версии, на 10fa7ee: MUT-009, MUT-010, MUT-011, MUT-012)
-✔ Мутации [src/components/shell/WindowControls.tsx]: MUT-013, MUT-014, MUT-015, MUT-016, MUT-017, MUT-018, MUT-019 (7/4 разных KILLED на текущей версии, на 10fa7ee: MUT-013, MUT-014, MUT-015, MUT-016, MUT-017, MUT-018, MUT-019)
-✔ Покрытие выживших мутаций: нет SURVIVED мутаций в диапазоне
-✔ Целостность runs/*.log: проверено записей: 92
-✔ Неизменность исторических логов: исторические логи в runs/ не изменялись
-✔ Чистое дерево: нет незакоммиченных изменений отслеживаемых файлов
-TASK DONE
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:30
+   Duration  372ms (transform 30ms, setup 0ms, collect 32ms, tests 6ms, environment 0ms, prepare 85ms)
+```
+
+### RUN-8725 — MUT-001 mutant
+- Время: 2026-11-26T03:59:30.831Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8725.log` (sha256 8144c9364b5851b7)
+
+```text
+   × App.css 8.10 — строка проблемных шагов > P1 .problem-nav: строка с переносом, мелкий приглушённый текст, отступ снизу 10ms
+AssertionError: expected [ [ 'display', 'flex' ], …(5) ] to deeply equal [ [ 'display', 'flex' ], …(6) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+--- tail ---
+      "display",
+      "flex",
+    ],
+    [
+-     "flex-wrap",
+-     "wrap",
+-   ],
+-   [
+      "align-items",
+      "center",
+    ],
+    [
+      "gap",
+ ❯ tests/app_css810.test.ts:59:39
+     57| describe('App.css 8.10 — строка проблемных шагов', () => {
+     58|   it('P1 .problem-nav: строка с переносом, мелкий приглушённый текст, …
+     59|     expect(one('.problem-nav').decls).toEqual([
+       |                                       ^
+     60|       ['display', 'flex'],
+     61|       ['flex-wrap', 'wrap'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  04:59:31
+   Duration  377ms (transform 34ms, setup 0ms, collect 36ms, tests 14ms, environment 0ms, prepare 123ms)
+```
+
+### RUN-8726 — MUT-001 restored
+- Время: 2026-11-26T03:59:32.237Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8726.log` (sha256 2923d8d2d0fa159e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:33
+   Duration  375ms (transform 33ms, setup 0ms, collect 35ms, tests 5ms, environment 0ms, prepare 91ms)
+```
+
+### MUT-001 — итог: 8.10 App.css: no flex-wrap
+- HEAD: `d886bad`
+- blob: `85f7542735eab464aa97ff6de6ca6c2ba2aa994b`
+- Файл: `src/App.css` (sha256: 9f04b828e9051a32efedbf358d042154ee7a87dd6af8e6b7c68bc13bea1e076c · sha256 до/после: 9f04b828e905 / 9f04b828e905)
+- Мутация: `.problem-nav {
+  display: flex;
+  flex-wrap: wrap;` → `.problem-nav {
+  display: flex;`
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Прогоны: baseline RUN-8724 (exit 0) · mutant RUN-8725 (exit 1) · restored RUN-8726 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
+
+### MUT-002 — 8.10 App.css: no margin-left auto (начат)
+### RUN-8727 — MUT-002 baseline
+- Время: 2026-11-26T03:59:33.859Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8727.log` (sha256 52816c05f825603b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:34
+   Duration  396ms (transform 38ms, setup 0ms, collect 42ms, tests 5ms, environment 0ms, prepare 110ms)
+```
+
+### RUN-8728 — MUT-002 mutant
+- Время: 2026-11-26T03:59:35.344Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8728.log` (sha256 65572c599af71a04)
+
+```text
+   × App.css 8.10 — строка проблемных шагов > P3 блок кнопок прижат вправо; позиция с отступом справа 6ms
+AssertionError: expected [ [ 'display', 'flex' ], …(2) ] to deeply equal [ [ 'display', 'flex' ], …(3) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+--- tail ---
+- Expected
++ Received
+@@ -9,10 +9,6 @@
+    ],
+    [
+      "gap",
+      "4px",
+    ],
+-   [
+-     "margin-left",
+-     "auto",
+-   ],
+  ]
+ ❯ tests/app_css810.test.ts:76:48
+     74| 
+     75|   it('P3 блок кнопок прижат вправо; позиция с отступом справа', () => {
+     76|     expect(one('.problem-nav__actions').decls).toEqual([
+       |                                                ^
+     77|       ['display', 'flex'],
+     78|       ['align-items', 'center'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  04:59:36
+   Duration  375ms (transform 32ms, setup 0ms, collect 33ms, tests 11ms, environment 0ms, prepare 96ms)
+```
+
+### RUN-8729 — MUT-002 restored
+- Время: 2026-11-26T03:59:36.815Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8729.log` (sha256 dbeca61def8e950c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:37
+   Duration  356ms (transform 33ms, setup 0ms, collect 35ms, tests 5ms, environment 0ms, prepare 98ms)
+```
+
+### MUT-002 — итог: 8.10 App.css: no margin-left auto
+- HEAD: `d886bad`
+- blob: `85f7542735eab464aa97ff6de6ca6c2ba2aa994b`
+- Файл: `src/App.css` (sha256: 9f04b828e9051a32efedbf358d042154ee7a87dd6af8e6b7c68bc13bea1e076c · sha256 до/после: 9f04b828e905 / 9f04b828e905)
+- Мутация: `.problem-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;` → `.problem-nav__actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;`
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Прогоны: baseline RUN-8727 (exit 0) · mutant RUN-8728 (exit 1) · restored RUN-8729 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
+
+### MUT-003 — 8.10 App.css: error color cancelled (начат)
+### RUN-8730 — MUT-003 baseline
+- Время: 2026-11-26T03:59:38.398Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8730.log` (sha256 510f384224054e37)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:39
+   Duration  362ms (transform 33ms, setup 0ms, collect 35ms, tests 6ms, environment 0ms, prepare 99ms)
+```
+
+### RUN-8731 — MUT-003 mutant
+- Время: 2026-11-26T03:59:39.920Z · длительность 1.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8731.log` (sha256 d193bbb427db2e9c)
+
+```text
+   × App.css 8.10 — строка проблемных шагов > P2 счёт: ошибки цветом ошибки, отменённые — цветом отмены (токены темы) 7ms
+AssertionError: expected [ [ 'color', 'var(--aoi-cancelled)' ] ] to deeply equal [ [ 'color', 'var(--aoi-error)' ] ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+--- tail ---
+   ✓ App.css 8.10 — строка проблемных шагов > P5 семь правил подряд на верхнем уровне сразу после .view-switch button:hover; других правил problem-nav нет 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/app_css810.test.ts > App.css 8.10 — строка проблемных шагов > P2 счёт: ошибки цветом ошибки, отменённые — цветом отмены (токены темы)
+AssertionError: expected [ [ 'color', 'var(--aoi-cancelled)' ] ] to deeply equal [ [ 'color', 'var(--aoi-error)' ] ]
+- Expected
++ Received
+  [
+    [
+      "color",
+-     "var(--aoi-error)",
++     "var(--aoi-cancelled)",
+    ],
+  ]
+ ❯ tests/app_css810.test.ts:71:53
+     69| 
+     70|   it('P2 счёт: ошибки цветом ошибки, отменённые — цветом отмены (токен…
+     71|     expect(one('.problem-nav__count--error').decls).toEqual([['color',…
+       |                                                     ^
+     72|     expect(one('.problem-nav__count--cancelled').decls).toEqual([['col…
+     73|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  04:59:40
+   Duration  442ms (transform 37ms, setup 0ms, collect 36ms, tests 12ms, environment 0ms, prepare 146ms)
+```
+
+### RUN-8732 — MUT-003 restored
+- Время: 2026-11-26T03:59:41.620Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8732.log` (sha256 c2388723b65abadb)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 5ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:42
+   Duration  363ms (transform 31ms, setup 0ms, collect 34ms, tests 5ms, environment 0ms, prepare 85ms)
+```
+
+### MUT-003 — итог: 8.10 App.css: error color cancelled
+- HEAD: `d886bad`
+- blob: `85f7542735eab464aa97ff6de6ca6c2ba2aa994b`
+- Файл: `src/App.css` (sha256: 9f04b828e9051a32efedbf358d042154ee7a87dd6af8e6b7c68bc13bea1e076c · sha256 до/после: 9f04b828e905 / 9f04b828e905)
+- Мутация: `.problem-nav__count--error {
+  color: var(--aoi-error);` → `.problem-nav__count--error {
+  color: var(--aoi-cancelled);`
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Прогоны: baseline RUN-8730 (exit 0) · mutant RUN-8731 (exit 1) · restored RUN-8732 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
+
+### MUT-004 — 8.10 App.css: pressed filter no accent border (начат)
+### RUN-8733 — MUT-004 baseline
+- Время: 2026-11-26T03:59:43.235Z · длительность 1.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8733.log` (sha256 fd0fc6a522dcf902)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:44
+   Duration  475ms (transform 30ms, setup 0ms, collect 33ms, tests 7ms, environment 0ms, prepare 103ms)
+```
+
+### RUN-8734 — MUT-004 mutant
+- Время: 2026-11-26T03:59:44.783Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8734.log` (sha256 f492b16891eb947e)
+
+```text
+   × App.css 8.10 — строка проблемных шагов > P4 кнопки строки компактные; нажатая «Только проблемы» — рамка акцента и приподнятый фон 7ms
+AssertionError: expected [ [ 'background', …(1) ], …(1) ] to deeply equal [ [ 'border-color', …(1) ], …(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+--- tail ---
++ Received
+@@ -1,11 +1,7 @@
+  [
+    [
+-     "border-color",
+-     "var(--aoi-accent)",
+-   ],
+-   [
+      "background",
+      "var(--aoi-bg-elevated)",
+    ],
+    [
+      "color",
+ ❯ tests/app_css810.test.ts:90:68
+     88|       ['font-size', '12px'],
+     89|     ]);
+     90|     expect(one('.problem-nav__filter[aria-pressed="true"]').decls).toE…
+       |                                                                    ^
+     91|       ['border-color', 'var(--aoi-accent)'],
+     92|       ['background', 'var(--aoi-bg-elevated)'],
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  04:59:45
+   Duration  452ms (transform 34ms, setup 0ms, collect 38ms, tests 12ms, environment 0ms, prepare 134ms)
+```
+
+### RUN-8735 — MUT-004 restored
+- Время: 2026-11-26T03:59:46.309Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8735.log` (sha256 a91af533deed9a27)
+
+```text
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/app_css810.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/app_css810.test.ts (5 tests) 6ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  04:59:47
+   Duration  362ms (transform 32ms, setup 0ms, collect 35ms, tests 6ms, environment 0ms, prepare 101ms)
+```
+
+### MUT-004 — итог: 8.10 App.css: pressed filter no accent border
+- HEAD: `d886bad`
+- blob: `85f7542735eab464aa97ff6de6ca6c2ba2aa994b`
+- Файл: `src/App.css` (sha256: 9f04b828e9051a32efedbf358d042154ee7a87dd6af8e6b7c68bc13bea1e076c · sha256 до/после: 9f04b828e905 / 9f04b828e905)
+- Мутация: `  border-color: var(--aoi-accent);
+  background: var(--aoi-bg-elevated);` → `  background: var(--aoi-bg-elevated);`
+- Команда: `npm test -- --run tests/app_css810.test.ts`
+- Прогоны: baseline RUN-8733 (exit 0) · mutant RUN-8734 (exit 1) · restored RUN-8735 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 5 failed)**
+
+### MUT-005 — 8.10 Icon.tsx: remove filter (начат)
+### RUN-8736 — MUT-005 baseline
+- Время: 2026-11-26T03:59:47.935Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8736.log` (sha256 be0cf45cbfb7b24d)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:59:48
+   Duration  389ms (transform 40ms, setup 0ms, collect 49ms, tests 8ms, environment 0ms, prepare 116ms)
+```
+
+### RUN-8737 — MUT-005 mutant
+- Время: 2026-11-26T03:59:49.401Z · длительность 1.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8737.log` (sha256 6e7bb3bdb9f0abb2)
+
+```text
+   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, четыре кнопки окна шага 8.9 и три кнопки перехода по проблемам шага 8.10) 9ms
+AssertionError: expected [ 'layout-sidebar-left', …(30) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/codicons84.test.ts > 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, четыре кнопки окна шага 8.9 и три кнопки перехода по проблемам шага 8.10)
+AssertionError: expected [ 'layout-sidebar-left', …(30) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+- Expected
++ Received
+@@ -28,7 +28,6 @@
+    "chrome-maximize",
+    "chrome-restore",
+    "chrome-close",
+    "arrow-up",
+    "arrow-down",
+-   "filter",
+  ]
+ ❯ tests/codicons84.test.ts:162:29
+    160| describe('5.3: список значков ICON_NAMES и авторство', () => {
+    161|   it('ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, че…
+    162|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
+       |                             ^
+    163|     expect(ICON_NAMES).toHaveLength(32);
+    164|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  04:59:50
+   Duration  428ms (transform 60ms, setup 0ms, collect 82ms, tests 23ms, environment 0ms, prepare 116ms)
+```
+
+### RUN-8738 — MUT-005 restored
+- Время: 2026-11-26T03:59:50.963Z · длительность 1.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8738.log` (sha256 ccda8b9769764bd0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 9ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:59:51
+   Duration  364ms (transform 44ms, setup 0ms, collect 55ms, tests 9ms, environment 0ms, prepare 103ms)
+```
+
+### MUT-005 — итог: 8.10 Icon.tsx: remove filter
+- HEAD: `d886bad`
+- blob: `3d9ca73f7ac476da833c77640841d4af20f97688`
+- Файл: `src/components/shell/Icon.tsx` (sha256: b9befac9e6372eca987dd32902d13b99d8770491def7c42530ecb32c899cdf43 · sha256 до/после: b9befac9e637 / b9befac9e637)
+- Мутация: `  'arrow-down',
+  'filter',` → `  'arrow-down',`
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Прогоны: baseline RUN-8736 (exit 0) · mutant RUN-8737 (exit 1) · restored RUN-8738 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-006 — 8.10 Icon.tsx: remove arrow-up (начат)
+### RUN-8739 — MUT-006 baseline
+- Время: 2026-11-26T03:59:52.715Z · длительность 1.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8739.log` (sha256 69f5e510a2116220)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 9ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:59:53
+   Duration  413ms (transform 47ms, setup 0ms, collect 55ms, tests 9ms, environment 0ms, prepare 115ms)
+```
+
+### RUN-8740 — MUT-006 mutant
+- Время: 2026-11-26T03:59:54.230Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8740.log` (sha256 ef843f8f11455790)
+
+```text
+   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, четыре кнопки окна шага 8.9 и три кнопки перехода по проблемам шага 8.10) 7ms
+AssertionError: expected [ 'layout-sidebar-left', …(30) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+AssertionError: expected [ 'layout-sidebar-left', …(30) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+- Expected
++ Received
+@@ -26,9 +26,8 @@
+    "inbox",
+    "chrome-minimize",
+    "chrome-maximize",
+    "chrome-restore",
+    "chrome-close",
+-   "arrow-up",
+    "arrow-down",
+    "filter",
+  ]
+ ❯ tests/codicons84.test.ts:162:29
+    160| describe('5.3: список значков ICON_NAMES и авторство', () => {
+    161|   it('ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, че…
+    162|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
+       |                             ^
+    163|     expect(ICON_NAMES).toHaveLength(32);
+    164|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  04:59:55
+   Duration  355ms (transform 36ms, setup 0ms, collect 46ms, tests 14ms, environment 0ms, prepare 109ms)
+```
+
+### RUN-8741 — MUT-006 restored
+- Время: 2026-11-26T03:59:55.608Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8741.log` (sha256 71bfecf757c72408)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:59:56
+   Duration  359ms (transform 36ms, setup 0ms, collect 45ms, tests 8ms, environment 0ms, prepare 90ms)
+```
+
+### MUT-006 — итог: 8.10 Icon.tsx: remove arrow-up
+- HEAD: `d886bad`
+- blob: `3d9ca73f7ac476da833c77640841d4af20f97688`
+- Файл: `src/components/shell/Icon.tsx` (sha256: b9befac9e6372eca987dd32902d13b99d8770491def7c42530ecb32c899cdf43 · sha256 до/после: b9befac9e637 / b9befac9e637)
+- Мутация: `  'arrow-up',
+  'arrow-down',` → `  'arrow-down',`
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Прогоны: baseline RUN-8739 (exit 0) · mutant RUN-8740 (exit 1) · restored RUN-8741 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-007 — 8.10 Icon.tsx: swap arrow-up and arrow-down (начат)
+### RUN-8742 — MUT-007 baseline
+- Время: 2026-11-26T03:59:57.101Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8742.log` (sha256 298d55cab87af6df)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:59:57
+   Duration  337ms (transform 38ms, setup 0ms, collect 46ms, tests 8ms, environment 0ms, prepare 93ms)
+```
+
+### RUN-8743 — MUT-007 mutant
+- Время: 2026-11-26T03:59:58.465Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8743.log` (sha256 ef4a35dca1aa2920)
+
+```text
+   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, четыре кнопки окна шага 8.9 и три кнопки перехода по проблемам шага 8.10) 7ms
+AssertionError: expected [ 'layout-sidebar-left', …(31) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+- Expected
++ Received
+@@ -26,9 +26,9 @@
+    "inbox",
+    "chrome-minimize",
+    "chrome-maximize",
+    "chrome-restore",
+    "chrome-close",
+-   "arrow-up",
+    "arrow-down",
++   "arrow-up",
+    "filter",
+  ]
+ ❯ tests/codicons84.test.ts:162:29
+    160| describe('5.3: список значков ICON_NAMES и авторство', () => {
+    161|   it('ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, че…
+    162|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
+       |                             ^
+    163|     expect(ICON_NAMES).toHaveLength(32);
+    164|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  04:59:59
+   Duration  362ms (transform 38ms, setup 0ms, collect 46ms, tests 15ms, environment 0ms, prepare 84ms)
+```
+
+### RUN-8744 — MUT-007 restored
+- Время: 2026-11-26T03:59:59.790Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8744.log` (sha256 7dc82d1136de5651)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 8ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  05:00:00
+   Duration  351ms (transform 37ms, setup 0ms, collect 47ms, tests 8ms, environment 0ms, prepare 94ms)
+```
+
+### MUT-007 — итог: 8.10 Icon.tsx: swap arrow-up and arrow-down
+- HEAD: `d886bad`
+- blob: `3d9ca73f7ac476da833c77640841d4af20f97688`
+- Файл: `src/components/shell/Icon.tsx` (sha256: b9befac9e6372eca987dd32902d13b99d8770491def7c42530ecb32c899cdf43 · sha256 до/после: b9befac9e637 / b9befac9e637)
+- Мутация: `  'arrow-up',
+  'arrow-down',` → `  'arrow-down',
+  'arrow-up',`
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Прогоны: baseline RUN-8742 (exit 0) · mutant RUN-8743 (exit 1) · restored RUN-8744 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-008 — 8.10 Icon.tsx: remove arrow-down (начат)
+### RUN-8745 — MUT-008 baseline
+- Время: 2026-11-26T04:00:01.313Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8745.log` (sha256 3384ff9f1638fd98)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 7ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  05:00:02
+   Duration  349ms (transform 36ms, setup 0ms, collect 46ms, tests 7ms, environment 0ms, prepare 89ms)
+```
+
+### RUN-8746 — MUT-008 mutant
+- Время: 2026-11-26T04:00:02.680Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8746.log` (sha256 9912722e5a23a245)
+
+```text
+   × 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, четыре кнопки окна шага 8.9 и три кнопки перехода по проблемам шага 8.10) 7ms
+AssertionError: expected [ 'layout-sidebar-left', …(30) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+--- tail ---
+ FAIL  tests/codicons84.test.ts > 5.3: список значков ICON_NAMES и авторство > ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, четыре кнопки окна шага 8.9 и три кнопки перехода по проблемам шага 8.10)
+AssertionError: expected [ 'layout-sidebar-left', …(30) ] to deeply equal [ 'layout-sidebar-left', …(31) ]
+- Expected
++ Received
+@@ -27,8 +27,7 @@
+    "chrome-minimize",
+    "chrome-maximize",
+    "chrome-restore",
+    "chrome-close",
+    "arrow-up",
+-   "arrow-down",
+    "filter",
+  ]
+ ❯ tests/codicons84.test.ts:162:29
+    160| describe('5.3: список значков ICON_NAMES и авторство', () => {
+    161|   it('ICON_NAMES равен списку (32 имени по порядку: 25 из шага 8.4, че…
+    162|     expect([...ICON_NAMES]).toEqual([...EXPECTED_ICON_NAMES]);
+       |                             ^
+    163|     expect(ICON_NAMES).toHaveLength(32);
+    164|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  05:00:03
+   Duration  374ms (transform 35ms, setup 0ms, collect 45ms, tests 13ms, environment 0ms, prepare 89ms)
+```
+
+### RUN-8747 — MUT-008 restored
+- Время: 2026-11-26T04:00:04.052Z · длительность 1.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8747.log` (sha256 37cf947e16e8074a)
+
+```text
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ tests/codicons84.test.ts (8 tests) 9ms
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  05:00:04
+   Duration  350ms (transform 37ms, setup 0ms, collect 45ms, tests 9ms, environment 0ms, prepare 92ms)
+```
+
+### MUT-008 — итог: 8.10 Icon.tsx: remove arrow-down
+- HEAD: `d886bad`
+- blob: `3d9ca73f7ac476da833c77640841d4af20f97688`
+- Файл: `src/components/shell/Icon.tsx` (sha256: b9befac9e6372eca987dd32902d13b99d8770491def7c42530ecb32c899cdf43 · sha256 до/после: b9befac9e637 / b9befac9e637)
+- Мутация: `  'arrow-down',
+  'filter',` → `  'filter',`
+- Команда: `npm test -- --run tests/codicons84.test.ts`
+- Прогоны: baseline RUN-8745 (exit 0) · mutant RUN-8746 (exit 1) · restored RUN-8747 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 8 failed)**
+
+### MUT-009 — 8.10 ProblemNav.tsx: no sort (начат)
+### RUN-8748 — MUT-009 baseline
+- Время: 2026-11-26T04:00:39.026Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8748.log` (sha256 cd3faefaa8e89fee)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 291ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:00:39
+   Duration  1.65s (transform 90ms, setup 0ms, collect 253ms, tests 291ms, environment 762ms, prepare 102ms)
+```
+
+### RUN-8749 — MUT-009 mutant
+- Время: 2026-11-26T04:00:41.750Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8749.log` (sha256 b2a4ac39fcc5b2d3)
+
+```text
+   × collectProblemSteps > N3 код выхода важнее статуса отмены; номера по возрастанию при любом порядке шагов; пустой список 8ms
+AssertionError: expected { Object (idxs, errors, ...) } to deeply equal { Object (idxs, errors, ...) }
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+--- tail ---
+AssertionError: expected { Object (idxs, errors, ...) } to deeply equal { Object (idxs, errors, ...) }
+- Expected
++ Received
+  {
+    "cancelled": 1,
+    "errors": 2,
+    "idxs": [
++     40,
+      3,
+      17,
+-     40,
+    ],
+  }
+ ❯ src/components/stream/ProblemNav810.test.tsx:68:100
+     66|   it('N3 код выхода важнее статуса отмены; номера по возрастанию при л…
+     67|     expect(collectProblemSteps([st(9, { exit: 1, status: 6 })])).toEqu…
+     68|     expect(collectProblemSteps([st(40, { exit: 1 }), st(3, { rstatus: …
+       |                                                                                                    ^
+     69|       idxs: [3, 17, 40],
+     70|       errors: 2,
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:00:42
+   Duration  1.70s (transform 97ms, setup 0ms, collect 262ms, tests 299ms, environment 808ms, prepare 105ms)
+```
+
+### RUN-8750 — MUT-009 restored
+- Время: 2026-11-26T04:00:44.467Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8750.log` (sha256 421b8e1b0f064157)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 305ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:00:45
+   Duration  1.70s (transform 98ms, setup 0ms, collect 274ms, tests 305ms, environment 784ms, prepare 104ms)
+```
+
+### MUT-009 — итог: 8.10 ProblemNav.tsx: no sort
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `idxs.sort((a, b) => a - b);` → `void idxs;`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8748 (exit 0) · mutant RUN-8749 (exit 1) · restored RUN-8750 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
+
+### MUT-010 — 8.10 ProblemNav.tsx: next no wrap (начат)
+### RUN-8751 — MUT-010 baseline
+- Время: 2026-11-26T04:00:47.449Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8751.log` (sha256 84165727ce14db28)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 292ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:00:48
+   Duration  1.69s (transform 102ms, setup 0ms, collect 266ms, tests 292ms, environment 782ms, prepare 91ms)
+```
+
+### RUN-8752 — MUT-010 mutant
+- Время: 2026-11-26T04:00:50.200Z · длительность 2.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8752.log` (sha256 b3cc4cc8e1fbe210)
+
+```text
+   × adjacentProblem > A3 вниз — первая с номером больше выбранного, после последней — снова первая 6ms
+   × adjacentProblem > A5 одна проблема — она же в обе стороны 1ms
+   × ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59 14ms
+AssertionError: expected null to be 5 // Object.is equality
+AssertionError: expected null to be 4 // Object.is equality
+AssertionError: expected [ 23, 51, 59, 59 ] to deeply equal [ 23, 51, 59, 23 ]
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+--- tail ---
+    108|     expect(adjacentProblem([4], 1, -1)).toBe(4);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59
+AssertionError: expected [ 23, 51, 59, 59 ] to deeply equal [ 23, 51, 59, 23 ]
+- Expected
++ Received
+  [
+    23,
+    51,
+    59,
+-   23,
++   59,
+  ]
+ ❯ src/components/stream/ProblemNav810.test.tsx:212:18
+    210|       seen.push(useSessionStore.getState().selectedStepIdx);
+    211|     }
+    212|     expect(seen).toEqual([23, 51, 59, 23]);
+       |                  ^
+    213|     expect(nav().querySelector('.problem-nav__pos')!.textContent).toBe…
+    214|     act(() => useSessionStore.getState().selectStep(null));
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+ Test Files  1 failed (1)
+      Tests  3 failed | 16 passed (19)
+   Start at  05:00:51
+   Duration  1.75s (transform 99ms, setup 0ms, collect 269ms, tests 368ms, environment 762ms, prepare 99ms)
+```
+
+### RUN-8753 — MUT-010 restored
+- Время: 2026-11-26T04:00:53.059Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8753.log` (sha256 459c241c3f0602ab)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 310ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:00:53
+   Duration  1.60s (transform 91ms, setup 0ms, collect 253ms, tests 310ms, environment 722ms, prepare 81ms)
+```
+
+### MUT-010 — итог: 8.10 ProblemNav.tsx: next no wrap
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `return next ?? idxs[0];` → `return next ?? null;`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8751 (exit 0) · mutant RUN-8752 (exit 1) · restored RUN-8753 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 3 из 19 failed)**
+
+### MUT-011 — 8.10 ProblemNav.tsx: prev <= instead of < (начат)
+### RUN-8754 — MUT-011 baseline
+- Время: 2026-11-26T04:00:55.907Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8754.log` (sha256 afe67cfafe0cdc13)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 272ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:00:56
+   Duration  1.58s (transform 95ms, setup 0ms, collect 254ms, tests 272ms, environment 725ms, prepare 95ms)
+```
+
+### RUN-8755 — MUT-011 mutant
+- Время: 2026-11-26T04:00:58.498Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8755.log` (sha256 b8e7a6ce9c019eac)
+
+```text
+   × adjacentProblem > A4 вверх — последняя с номером меньше выбранного, перед первой — снова последняя 8ms
+   × ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59 10ms
+AssertionError: expected 20 to be 9 // Object.is equality
+AssertionError: expected 23 to be 59 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+--- tail ---
+     97|   it('A4 вверх — последняя с номером меньше выбранного, перед первой —…
+     98|     expect(adjacentProblem(I, 25, -1)).toBe(20);
+     99|     expect(adjacentProblem(I, 20, -1)).toBe(9);
+       |                                        ^
+    100|     expect(adjacentProblem(I, 10, -1)).toBe(9);
+    101|     expect(adjacentProblem(I, 9, -1)).toBe(5);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59
+AssertionError: expected 23 to be 59 // Object.is equality
+- Expected
++ Received
+- 59
++ 23
+ ❯ src/components/stream/ProblemNav810.test.tsx:231:56
+    229|     act(() => useSessionStore.getState().selectStep(23));
+    230|     fireEvent.click(prev);
+    231|     expect(useSessionStore.getState().selectedStepIdx).toBe(59);
+       |                                                        ^
+    232|   });
+    233| });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  05:00:59
+   Duration  1.57s (transform 90ms, setup 0ms, collect 244ms, tests 287ms, environment 731ms, prepare 102ms)
+```
+
+### RUN-8756 — MUT-011 restored
+- Время: 2026-11-26T04:01:01.072Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8756.log` (sha256 f2509223fefbe73f)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 285ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:01
+   Duration  1.58s (transform 90ms, setup 0ms, collect 259ms, tests 285ms, environment 718ms, prepare 108ms)
+```
+
+### MUT-011 — итог: 8.10 ProblemNav.tsx: prev <= instead of <
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `if (idxs[i] < selected)` → `if (idxs[i] <= selected)`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8754 (exit 0) · mutant RUN-8755 (exit 1) · restored RUN-8756 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 19 failed)**
+
+### MUT-012 — 8.10 ProblemNav.tsx: position without + 1 (начат)
+### RUN-8757 — MUT-012 baseline
+- Время: 2026-11-26T04:01:03.939Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8757.log` (sha256 cfdfcbd0ec1b87ff)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 284ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:04
+   Duration  1.57s (transform 90ms, setup 0ms, collect 247ms, tests 284ms, environment 716ms, prepare 100ms)
+```
+
+### RUN-8758 — MUT-012 mutant
+- Время: 2026-11-26T04:01:06.530Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8758.log` (sha256 bcf9455b7d366dd4)
+
+```text
+   × ProblemNav > R6 позиция «N из M» — первым в блоке кнопок, только когда выбран проблемный шаг; следует за выбором в хранилище 13ms
+   × ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59 12ms
+AssertionError: expected '1 из 3' to be '2 из 3' // Object.is equality
+AssertionError: expected '0 из 3' to be '1 из 3' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+--- tail ---
+Received: "1 из 3"
+ ❯ src/components/stream/ProblemNav810.test.tsx:198:45
+    196|     expect(actions.children[0].className).toBe('problem-nav__pos');
+    197|     expect(actions.children[0].tagName).toBe('SPAN');
+    198|     expect(actions.children[0].textContent).toBe('2 из 3');
+       |                                             ^
+    199|     act(() => useSessionStore.getState().selectStep(59));
+    200|     expect(nav().querySelector('.problem-nav__pos')!.textContent).toBe…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59
+AssertionError: expected '0 из 3' to be '1 из 3' // Object.is equality
+Expected: "1 из 3"
+Received: "0 из 3"
+ ❯ src/components/stream/ProblemNav810.test.tsx:213:67
+    211|     }
+    212|     expect(seen).toEqual([23, 51, 59, 23]);
+    213|     expect(nav().querySelector('.problem-nav__pos')!.textContent).toBe…
+       |                                                                   ^
+    214|     act(() => useSessionStore.getState().selectStep(null));
+    215|     fireEvent.click(screen.getByRole('button', { name: 'Предыдущая про…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  05:01:07
+   Duration  1.61s (transform 90ms, setup 0ms, collect 244ms, tests 277ms, environment 755ms, prepare 119ms)
+```
+
+### RUN-8759 — MUT-012 restored
+- Время: 2026-11-26T04:01:09.110Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8759.log` (sha256 75fc51a4fbb49008)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 276ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:09
+   Duration  1.60s (transform 96ms, setup 0ms, collect 251ms, tests 276ms, environment 764ms, prepare 102ms)
+```
+
+### MUT-012 — итог: 8.10 ProblemNav.tsx: position without + 1
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `position + 1` → `position`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8757 (exit 0) · mutant RUN-8758 (exit 1) · restored RUN-8759 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 19 failed)**
+
+### MUT-013 — 8.10 ProblemNav.tsx: show zero errors count (начат)
+### RUN-8760 — MUT-013 baseline
+- Время: 2026-11-26T04:01:11.915Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8760.log` (sha256 71da0b0d6133558c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 276ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:12
+   Duration  1.58s (transform 93ms, setup 0ms, collect 257ms, tests 276ms, environment 734ms, prepare 102ms)
+```
+
+### RUN-8761 — MUT-013 mutant
+- Время: 2026-11-26T04:01:14.512Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8761.log` (sha256 a5bacde7b841d4c1)
+
+```text
+   × ProblemNav > R3 нулевой счёт не показывается: только ошибки или только отменённые 16ms
+AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+--- tail ---
+   ✓ StepStream: onlyProblems > L1 без onlyProblems и с onlyProblems={false} — все 12 шагов 76ms
+   ✓ StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 15ms
+   ✓ StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 36ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R3 нулевой счёт не показывается: только ошибки или только отменённые
+AssertionError: expected [ …(3) ] to deeply equal [ …(2) ]
+- Expected
++ Received
+  [
++   "problem-nav__count problem-nav__count--error",
+    "problem-nav__count problem-nav__count--cancelled",
+    "problem-nav__actions",
+  ]
+ ❯ src/components/stream/ProblemNav810.test.tsx:151:57
+    149|     cleanup();
+    150|     render(<ProblemNav problems={{ idxs: [3], errors: 0, cancelled: 1 …
+    151|     expect([...nav().children].map((k) => k.className)).toEqual([
+       |                                                         ^
+    152|       'problem-nav__count problem-nav__count--cancelled',
+    153|       'problem-nav__actions',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:01:15
+   Duration  1.63s (transform 87ms, setup 0ms, collect 245ms, tests 335ms, environment 711ms, prepare 85ms)
+```
+
+### RUN-8762 — MUT-013 restored
+- Время: 2026-11-26T04:01:17.158Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8762.log` (sha256 b8368e5f48972631)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 286ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:17
+   Duration  1.57s (transform 88ms, setup 0ms, collect 245ms, tests 286ms, environment 728ms, prepare 100ms)
+```
+
+### MUT-013 — итог: 8.10 ProblemNav.tsx: show zero errors count
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `problems.errors > 0` → `problems.errors >= 0`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8760 (exit 0) · mutant RUN-8761 (exit 1) · restored RUN-8762 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
+
+### MUT-014 — 8.10 ProblemNav.tsx: inverted aria-pressed (начат)
+### RUN-8763 — MUT-014 baseline
+- Время: 2026-11-26T04:01:19.980Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8763.log` (sha256 7286f09c0bb32ad5)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 273ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:20
+   Duration  1.57s (transform 90ms, setup 0ms, collect 244ms, tests 273ms, environment 736ms, prepare 87ms)
+```
+
+### RUN-8764 — MUT-014 mutant
+- Время: 2026-11-26T04:01:22.572Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8764.log` (sha256 9a987d069d1019d0)
+
+```text
+   × ProblemNav > R4 кнопки по порядку: «Предыдущая проблема» (arrow-up), «Следующая проблема» (arrow-down) — без текста, с title; «Только проблемы» (filter) с aria-pressed 10ms
+   × ProblemNav > R5 «Только проблемы» нажата, если onlyProblems; щелчок зовёт onToggleOnlyProblems один раз и не меняет выбор шага 13ms
+AssertionError: expected 'true' to be 'false' // Object.is equality
+AssertionError: expected 'false' to be 'true' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+--- tail ---
+Received: "true"
+ ❯ src/components/stream/ProblemNav810.test.tsx:169:53
+    167|     expect(buttons.map((b) => iconOf(b))).toEqual([['codicon-arrow-up'…
+    168|     expect(buttons[2].className).toBe('problem-nav__filter');
+    169|     expect(buttons[2].getAttribute('aria-pressed')).toBe('false');
+       |                                                     ^
+    170|     expect(buttons[0].hasAttribute('aria-pressed')).toBe(false);
+    171|     expect(buttons[1].hasAttribute('aria-pressed')).toBe(false);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R5 «Только проблемы» нажата, если onlyProblems; щелчок зовёт onToggleOnlyProblems один раз и не меняет выбор шага
+AssertionError: expected 'false' to be 'true' // Object.is equality
+Expected: "true"
+Received: "false"
+ ❯ src/components/stream/ProblemNav810.test.tsx:179:44
+    177|     render(<ProblemNav problems={P} onlyProblems={true} onToggleOnlyPr…
+    178|     const f = screen.getByRole('button', { name: 'Только проблемы' });
+    179|     expect(f.getAttribute('aria-pressed')).toBe('true');
+       |                                            ^
+    180|     fireEvent.click(f);
+    181|     expect(toggle).toHaveBeenCalledTimes(1);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  05:01:23
+   Duration  1.59s (transform 93ms, setup 0ms, collect 259ms, tests 284ms, environment 722ms, prepare 96ms)
+```
+
+### RUN-8765 — MUT-014 restored
+- Время: 2026-11-26T04:01:25.179Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8765.log` (sha256 dc9003347fdf2314)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 280ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:25
+   Duration  1.56s (transform 91ms, setup 0ms, collect 246ms, tests 280ms, environment 706ms, prepare 94ms)
+```
+
+### MUT-014 — итог: 8.10 ProblemNav.tsx: inverted aria-pressed
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `aria-pressed={onlyProblems}` → `aria-pressed={!onlyProblems}`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8763 (exit 0) · mutant RUN-8764 (exit 1) · restored RUN-8765 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 19 failed)**
+
+### MUT-015 — 8.10 ProblemNav.tsx: button does not select step (начат)
+### RUN-8766 — MUT-015 baseline
+- Время: 2026-11-26T04:01:27.927Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8766.log` (sha256 017e28934eac78cb)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 271ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:28
+   Duration  1.59s (transform 95ms, setup 0ms, collect 246ms, tests 271ms, environment 727ms, prepare 131ms)
+```
+
+### RUN-8767 — MUT-015 mutant
+- Время: 2026-11-26T04:01:30.562Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8767.log` (sha256 62cf662f215c3f52)
+
+```text
+   × ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59 12ms
+   × ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59 6ms
+AssertionError: expected [ null, null, null, null ] to deeply equal [ 23, 51, 59, 23 ]
+AssertionError: expected 24 to be 23 // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+--- tail ---
+    210|       seen.push(useSessionStore.getState().selectedStepIdx);
+    211|     }
+    212|     expect(seen).toEqual([23, 51, 59, 23]);
+       |                  ^
+    213|     expect(nav().querySelector('.problem-nav__pos')!.textContent).toBe…
+    214|     act(() => useSessionStore.getState().selectStep(null));
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59
+AssertionError: expected 24 to be 23 // Object.is equality
+- Expected
++ Received
+- 23
++ 24
+ ❯ src/components/stream/ProblemNav810.test.tsx:225:56
+    223|     act(() => useSessionStore.getState().selectStep(24));
+    224|     fireEvent.click(prev);
+    225|     expect(useSessionStore.getState().selectedStepIdx).toBe(23);
+       |                                                        ^
+    226|     act(() => useSessionStore.getState().selectStep(47));
+    227|     fireEvent.click(prev);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  05:01:31
+   Duration  1.62s (transform 90ms, setup 0ms, collect 246ms, tests 268ms, environment 782ms, prepare 110ms)
+```
+
+### RUN-8768 — MUT-015 restored
+- Время: 2026-11-26T04:01:33.161Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8768.log` (sha256 fe90171bb03a685e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 287ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:33
+   Duration  1.58s (transform 109ms, setup 0ms, collect 278ms, tests 287ms, environment 709ms, prepare 99ms)
+```
+
+### MUT-015 — итог: 8.10 ProblemNav.tsx: button does not select step
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `selectStep(idx);` → `void idx;`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8766 (exit 0) · mutant RUN-8767 (exit 1) · restored RUN-8768 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 19 failed)**
+
+### MUT-016 — 8.10 StepStream.tsx: filter not applied (начат)
+### RUN-8769 — MUT-016 baseline
+- Время: 2026-11-26T04:01:35.884Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8769.log` (sha256 95139b674590c7b6)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 329ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:36
+   Duration  1.63s (transform 88ms, setup 0ms, collect 242ms, tests 329ms, environment 740ms, prepare 99ms)
+```
+
+### RUN-8770 — MUT-016 mutant
+- Время: 2026-11-26T04:01:38.523Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8770.log` (sha256 2dd7fc0c1bb8e88c)
+
+```text
+   × StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 27ms
+AssertionError: expected [ 'Шаг 0', 'Шаг 1', 'Шаг 2', …(9) ] to deeply equal [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+--- tail ---
++   "Шаг 0",
++   "Шаг 1",
++   "Шаг 2",
++   "Шаг 12",
++   "Шаг 13",
++   "Шаг 18",
++   "Шаг 19",
+    "Шаг 23",
++   "Шаг 24",
++   "Шаг 47",
+    "Шаг 51",
+    "Шаг 59",
+  ]
+ ❯ src/components/stream/ProblemNav810.test.tsx:253:20
+    251|   it('L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, …
+    252|     render(<StepStream steps={REAL_STEPS} onlyProblems />);
+    253|     expect(rows()).toEqual(['Шаг 23', 'Шаг 51', 'Шаг 59']);
+       |                    ^
+    254|     expect(screen.getAllByRole('listitem').map((li) => li.getAttribute…
+    255|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:01:39
+   Duration  1.61s (transform 94ms, setup 0ms, collect 248ms, tests 305ms, environment 739ms, prepare 103ms)
+```
+
+### RUN-8771 — MUT-016 restored
+- Время: 2026-11-26T04:01:41.130Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8771.log` (sha256 1d22ae63a481dc4b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 277ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:41
+   Duration  1.57s (transform 89ms, setup 0ms, collect 243ms, tests 277ms, environment 733ms, prepare 89ms)
+```
+
+### MUT-016 — итог: 8.10 StepStream.tsx: filter not applied
+- HEAD: `d886bad`
+- blob: `382b16c6026913f2dc91d64d09541189ec714021`
+- Файл: `src/components/stream/StepStream.tsx` (sha256: a2f28a5a6b585ccebf1694989e4b747a5310aefae1dd1a6a910038467da8b072 · sha256 до/после: a2f28a5a6b58 / a2f28a5a6b58)
+- Мутация: `onlyProblems ? allSteps.filter((step) => stepProblem(step) !== null) : allSteps` → `allSteps`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8769 (exit 0) · mutant RUN-8770 (exit 1) · restored RUN-8771 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
+
+### MUT-017 — 8.10 StepStream.tsx: inverted filter (начат)
+### RUN-8772 — MUT-017 baseline
+- Время: 2026-11-26T04:01:43.892Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8772.log` (sha256 cfa61f129d7eb8c0)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 275ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:44
+   Duration  1.57s (transform 94ms, setup 0ms, collect 250ms, tests 275ms, environment 724ms, prepare 96ms)
+```
+
+### RUN-8773 — MUT-017 mutant
+- Время: 2026-11-26T04:01:46.522Z · длительность 2.6s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8773.log` (sha256 9d5bbf6a2b645fc4)
+
+```text
+   × StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 23ms
+   × StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 68ms
+AssertionError: expected [ 'Шаг 0', 'Шаг 1', 'Шаг 2', …(6) ] to deeply equal [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+--- tail ---
+              Загружено: PROJECT_RULES.md, orchestration, task-analysis
+            </span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/stream/ProblemNav810.test.tsx:262:71
+    260|     cleanup();
+    261|     render(<StepStream steps={REAL_STEPS} onlyProblems />);
+    262|     const filtered = ['Шаг 23', 'Шаг 51', 'Шаг 59'].map((n) => screen.…
+       |                                                                       ^
+    263|     expect(filtered).toEqual(full);
+    264|     expect(filtered[0]).toContain('Get-Item');
+ ❯ src/components/stream/ProblemNav810.test.tsx:262:53
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  05:01:47
+   Duration  1.65s (transform 95ms, setup 0ms, collect 256ms, tests 323ms, environment 717ms, prepare 87ms)
+```
+
+### RUN-8774 — MUT-017 restored
+- Время: 2026-11-26T04:01:49.192Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8774.log` (sha256 f0e0c39c07b1d633)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 271ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:49
+   Duration  1.61s (transform 94ms, setup 0ms, collect 245ms, tests 271ms, environment 756ms, prepare 85ms)
+```
+
+### MUT-017 — итог: 8.10 StepStream.tsx: inverted filter
+- HEAD: `d886bad`
+- blob: `382b16c6026913f2dc91d64d09541189ec714021`
+- Файл: `src/components/stream/StepStream.tsx` (sha256: a2f28a5a6b585ccebf1694989e4b747a5310aefae1dd1a6a910038467da8b072 · sha256 до/после: a2f28a5a6b58 / a2f28a5a6b58)
+- Мутация: `stepProblem(step) !== null` → `stepProblem(step) === null`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8772 (exit 0) · mutant RUN-8773 (exit 1) · restored RUN-8774 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 19 failed)**
+
+### MUT-018 — 8.10 StepStream.tsx: call index over filtered steps (начат)
+### RUN-8775 — MUT-018 baseline
+- Время: 2026-11-26T04:01:51.971Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8775.log` (sha256 6acdc98235a7cbab)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 275ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:52
+   Duration  1.58s (transform 93ms, setup 0ms, collect 244ms, tests 275ms, environment 746ms, prepare 88ms)
+```
+
+### RUN-8776 — MUT-018 mutant
+- Время: 2026-11-26T04:01:54.531Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8776.log` (sha256 b189ff7edefcbfca)
+
+```text
+   × StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 43ms
+AssertionError: expected [ '23Результатrun_commandкод 1', …(2) ] to deeply equal [ …(3) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+--- tail ---
+   × StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 43ms
+     → expected [ '23Результатrun_commandкод 1', …(2) ] to deeply equal [ …(3) ]
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам
+AssertionError: expected [ '23Результатrun_commandкод 1', …(2) ] to deeply equal [ …(3) ]
+- Expected
++ Received
+  [
+-   "23Результатrun_command Get-Item \"non_existent_file_test_error_12345.xyz\"код 1",
++   "23Результатrun_commandкод 1",
+    "51Результатrun_commandотменён",
+    "59Результатview_fileошибка",
+  ]
+ ❯ src/components/stream/ProblemNav810.test.tsx:263:22
+    261|     render(<StepStream steps={REAL_STEPS} onlyProblems />);
+    262|     const filtered = ['Шаг 23', 'Шаг 51', 'Шаг 59'].map((n) => screen.…
+    263|     expect(filtered).toEqual(full);
+       |                      ^
+    264|     expect(filtered[0]).toContain('Get-Item');
+    265|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:01:55
+   Duration  1.59s (transform 99ms, setup 0ms, collect 273ms, tests 283ms, environment 736ms, prepare 93ms)
+```
+
+### RUN-8777 — MUT-018 restored
+- Время: 2026-11-26T04:01:57.111Z · длительность 2.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8777.log` (sha256 b6952f29165008aa)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 443ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:01:57
+   Duration  1.89s (transform 148ms, setup 0ms, collect 419ms, tests 443ms, environment 707ms, prepare 84ms)
+```
+
+### MUT-018 — итог: 8.10 StepStream.tsx: call index over filtered steps
+- HEAD: `d886bad`
+- blob: `382b16c6026913f2dc91d64d09541189ec714021`
+- Файл: `src/components/stream/StepStream.tsx` (sha256: a2f28a5a6b585ccebf1694989e4b747a5310aefae1dd1a6a910038467da8b072 · sha256 до/после: a2f28a5a6b58 / a2f28a5a6b58)
+- Мутация: `buildCallIndex(allSteps)` → `buildCallIndex(onlyProblems ? allSteps.filter((step) => stepProblem(step) !== null) : allSteps)`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8775 (exit 0) · mutant RUN-8776 (exit 1) · restored RUN-8777 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
+
+### MUT-019 — 8.10 StepStream.tsx: onlyProblems defaults to true (начат)
+### RUN-8778 — MUT-019 baseline
+- Время: 2026-11-26T04:02:00.159Z · длительность 2.5s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8778.log` (sha256 944f92808ec0238b)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 300ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:02:00
+   Duration  1.50s (transform 85ms, setup 0ms, collect 236ms, tests 300ms, environment 685ms, prepare 90ms)
+```
+
+### RUN-8779 — MUT-019 mutant
+- Время: 2026-11-26T04:02:02.733Z · длительность 2.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8779.log` (sha256 7420531fe0c4fcc7)
+
+```text
+   × StepStream: onlyProblems > L1 без onlyProblems и с onlyProblems={false} — все 12 шагов 23ms
+AssertionError: expected [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ] to have a length of 12 but got 3
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+--- tail ---
+   ✓ ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59 14ms
+   ✓ ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59 8ms
+   × StepStream: onlyProblems > L1 без onlyProblems и с onlyProblems={false} — все 12 шагов 23ms
+     → expected [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ] to have a length of 12 but got 3
+   ✓ StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 10ms
+   ✓ StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 21ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > StepStream: onlyProblems > L1 без onlyProblems и с onlyProblems={false} — все 12 шагов
+AssertionError: expected [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ] to have a length of 12 but got 3
+- Expected
++ Received
+- 12
++ 3
+ ❯ src/components/stream/ProblemNav810.test.tsx:245:20
+    243|   it('L1 без onlyProblems и с onlyProblems={false} — все 12 шагов', ()…
+    244|     render(<StepStream steps={REAL_STEPS} />);
+    245|     expect(rows()).toHaveLength(12);
+       |                    ^
+    246|     cleanup();
+    247|     render(<StepStream steps={REAL_STEPS} onlyProblems={false} />);
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:02:03
+   Duration  1.42s (transform 85ms, setup 0ms, collect 234ms, tests 222ms, environment 683ms, prepare 95ms)
+```
+
+### RUN-8780 — MUT-019 restored
+- Время: 2026-11-26T04:02:05.081Z · длительность 2.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8780.log` (sha256 e86d23669d47a910)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 258ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:02:05
+   Duration  1.49s (transform 91ms, setup 0ms, collect 240ms, tests 258ms, environment 703ms, prepare 92ms)
+```
+
+### MUT-019 — итог: 8.10 StepStream.tsx: onlyProblems defaults to true
+- HEAD: `d886bad`
+- blob: `382b16c6026913f2dc91d64d09541189ec714021`
+- Файл: `src/components/stream/StepStream.tsx` (sha256: a2f28a5a6b585ccebf1694989e4b747a5310aefae1dd1a6a910038467da8b072 · sha256 до/после: a2f28a5a6b58 / a2f28a5a6b58)
+- Мутация: `onlyProblems = false,` → `onlyProblems = true,`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8778 (exit 0) · mutant RUN-8779 (exit 1) · restored RUN-8780 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
+
+### MUT-020 — 8.10 SessionPane.tsx: no ProblemNav (начат)
+### RUN-8781 — MUT-020 baseline
+- Время: 2026-11-26T04:02:07.737Z · длительность 2.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8781.log` (sha256 464b9cef830838be)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 377ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:08
+   Duration  1.88s (transform 276ms, setup 0ms, collect 500ms, tests 377ms, environment 686ms, prepare 115ms)
+```
+
+### RUN-8782 — MUT-020 mutant
+- Время: 2026-11-26T04:02:10.588Z · длительность 2.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8782.log` (sha256 f4f6126f6c5d4545)
+
+```text
+   × SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней 191ms
+   × SessionPane 8.10: строка проблемных шагов > I2 на «Аудите» и «Файлах» строки нет; при возврате на «Ленту» она снова одна 53ms
+   × SessionPane 8.10: строка проблемных шагов > I3 «Следующая проблема» выделяет шаг 23 в ленте (aria-current) и показывает «1 из 3» 61ms
+   × SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12 55ms
+   × SessionPane 8.10: строка проблемных шагов > I5 фильтр сохраняется при переходе на «Аудит» и обратно и сбрасывается при смене сессии 57ms
+   × SessionPane 8.10: строка проблемных шагов > I6 сессия без проблемных шагов: «Ошибок и отменённых шагов нет», кнопок перехода и фильтра нет, лента целиком 31ms
+   × SessionPane 8.10: строка проблемных шагов > I7 сессия без шагов: строка «Ошибок и отменённых шагов нет» и «В сессии нет шагов» 14ms
+AssertionError: expected  to have a length of 1 but got +0
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+--- tail ---
+          Файлы
+        </button>
+      </div>
+      <p>
+        В сессии нет шагов
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.problems810.test.tsx:123:19
+    121|     seed(A, []);
+    122|     render(<SessionPane />);
+    123|     expect(screen.getByRole('toolbar', { name: 'Проблемные шаги' }).te…
+       |                   ^
+    124|     expect(screen.getByText('В сессии нет шагов')).toBeTruthy();
+    125|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  05:02:11
+   Duration  1.97s (transform 268ms, setup 0ms, collect 496ms, tests 463ms, environment 720ms, prepare 93ms)
+```
+
+### RUN-8783 — MUT-020 restored
+- Время: 2026-11-26T04:02:13.492Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8783.log` (sha256 0fb5f2a571a84e0c)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 386ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:14
+   Duration  1.89s (transform 270ms, setup 0ms, collect 497ms, tests 386ms, environment 704ms, prepare 101ms)
+```
+
+### MUT-020 — итог: 8.10 SessionPane.tsx: no ProblemNav
+- HEAD: `d886bad`
+- blob: `33b64eb3564adb3a5803de5220a2934850aeb424`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: af6888d43d7e1e81f36b48ace03f508521971ac32cb87ec8d6b98b48bc88a0eb · sha256 до/после: af6888d43d7e / af6888d43d7e)
+- Мутация: `view === 'stream' && (
+        <ProblemNav` → `false && (
+        <ProblemNav`
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Прогоны: baseline RUN-8781 (exit 0) · mutant RUN-8782 (exit 1) · restored RUN-8783 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 7 из 7 failed)**
+
+### MUT-021 — 8.10 SessionPane.tsx: ProblemNav on all tabs (начат)
+### RUN-8784 — MUT-021 baseline
+- Время: 2026-11-26T04:02:16.465Z · длительность 2.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8784.log` (sha256 1f4a101cefd62d2e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 388ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:17
+   Duration  1.92s (transform 268ms, setup 0ms, collect 498ms, tests 388ms, environment 724ms, prepare 97ms)
+```
+
+### RUN-8785 — MUT-021 mutant
+- Время: 2026-11-26T04:02:19.333Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8785.log` (sha256 8d897a5550ab981f)
+
+```text
+   × SessionPane 8.10: строка проблемных шагов > I2 на «Аудите» и «Файлах» строки нет; при возврате на «Ленту» она снова одна 39ms
+AssertionError: expected <div class="problem-nav" …(2)>…(3)</div> to have a length of +0 but got 1
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+--- tail ---
+     → expected <div class="problem-nav" …(2)>…(3)</div> to have a length of +0 but got 1
+   ✓ SessionPane 8.10: строка проблемных шагов > I3 «Следующая проблема» выделяет шаг 23 в ленте (aria-current) и показывает «1 из 3» 39ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12 68ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I5 фильтр сохраняется при переходе на «Аудит» и обратно и сбрасывается при смене сессии 75ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I6 сессия без проблемных шагов: «Ошибок и отменённых шагов нет», кнопок перехода и фильтра нет, лента целиком 15ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I7 сессия без шагов: строка «Ошибок и отменённых шагов нет» и «В сессии нет шагов» 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I2 на «Аудите» и «Файлах» строки нет; при возврате на «Ленту» она снова одна
+AssertionError: expected <div class="problem-nav" …(2)>…(3)</div> to have a length of +0 but got 1
+- Expected
++ Received
+- 0
++ 1
+ ❯ src/components/session/SessionPane.problems810.test.tsx:68:20
+     66|     fireEvent.click(btn('Аудит'));
+     67|     expect(screen.getByTestId('audit')).toBeTruthy();
+     68|     expect(navs()).toHaveLength(0);
+       |                    ^
+     69|     fireEvent.click(btn('Файлы'));
+     70|     expect(screen.getByTestId('files')).toBeTruthy();
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  05:02:20
+   Duration  1.85s (transform 265ms, setup 0ms, collect 489ms, tests 370ms, environment 714ms, prepare 91ms)
+```
+
+### RUN-8786 — MUT-021 restored
+- Время: 2026-11-26T04:02:22.122Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8786.log` (sha256 610254a2ad8baef8)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 371ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:22
+   Duration  1.86s (transform 271ms, setup 0ms, collect 510ms, tests 371ms, environment 688ms, prepare 87ms)
+```
+
+### MUT-021 — итог: 8.10 SessionPane.tsx: ProblemNav on all tabs
+- HEAD: `d886bad`
+- blob: `33b64eb3564adb3a5803de5220a2934850aeb424`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: af6888d43d7e1e81f36b48ace03f508521971ac32cb87ec8d6b98b48bc88a0eb · sha256 до/после: af6888d43d7e / af6888d43d7e)
+- Мутация: `view === 'stream' && (
+        <ProblemNav` → `true && (
+        <ProblemNav`
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Прогоны: baseline RUN-8784 (exit 0) · mutant RUN-8785 (exit 1) · restored RUN-8786 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 7 failed)**
+
+### MUT-022 — 8.10 SessionPane.tsx: toggle only enables (начат)
+### RUN-8787 — MUT-022 baseline
+- Время: 2026-11-26T04:02:25.089Z · длительность 2.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8787.log` (sha256 3231862810d5858e)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 375ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:25
+   Duration  1.87s (transform 284ms, setup 0ms, collect 517ms, tests 375ms, environment 687ms, prepare 80ms)
+```
+
+### RUN-8788 — MUT-022 mutant
+- Время: 2026-11-26T04:02:27.936Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8788.log` (sha256 790bd41998c1f3fe)
+
+```text
+   × SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12 47ms
+AssertionError: expected 'true' to be 'false' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+--- tail ---
+   ✓ SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней 129ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I2 на «Аудите» и «Файлах» строки нет; при возврате на «Ленту» она снова одна 58ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I3 «Следующая проблема» выделяет шаг 23 в ленте (aria-current) и показывает «1 из 3» 35ms
+   × SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12 47ms
+     → expected 'true' to be 'false' // Object.is equality
+   ✓ SessionPane 8.10: строка проблемных шагов > I5 фильтр сохраняется при переходе на «Аудит» и обратно и сбрасывается при смене сессии 65ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I6 сессия без проблемных шагов: «Ошибок и отменённых шагов нет», кнопок перехода и фильтра нет, лента целиком 15ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I7 сессия без шагов: строка «Ошибок и отменённых шагов нет» и «В сессии нет шагов» 6ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12
+AssertionError: expected 'true' to be 'false' // Object.is equality
+Expected: "false"
+Received: "true"
+ ❯ src/components/session/SessionPane.problems810.test.tsx:93:65
+     91|     expect(rows()).toEqual(['Шаг 23', 'Шаг 51', 'Шаг 59']);
+     92|     fireEvent.click(btn('Только проблемы'));
+     93|     expect(btn('Только проблемы').getAttribute('aria-pressed')).toBe('…
+       |                                                                 ^
+     94|     expect(rows()).toHaveLength(12);
+     95|   });
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  05:02:28
+   Duration  1.84s (transform 275ms, setup 0ms, collect 514ms, tests 356ms, environment 686ms, prepare 89ms)
+```
+
+### RUN-8789 — MUT-022 restored
+- Время: 2026-11-26T04:02:30.718Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8789.log` (sha256 046e7d47cd939472)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 403ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:31
+   Duration  1.88s (transform 270ms, setup 0ms, collect 505ms, tests 403ms, environment 680ms, prepare 91ms)
+```
+
+### MUT-022 — итог: 8.10 SessionPane.tsx: toggle only enables
+- HEAD: `d886bad`
+- blob: `33b64eb3564adb3a5803de5220a2934850aeb424`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: af6888d43d7e1e81f36b48ace03f508521971ac32cb87ec8d6b98b48bc88a0eb · sha256 до/после: af6888d43d7e / af6888d43d7e)
+- Мутация: `setOnlyProblems((on) => !on)` → `setOnlyProblems(true)`
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Прогоны: baseline RUN-8787 (exit 0) · mutant RUN-8788 (exit 1) · restored RUN-8789 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 7 failed)**
+
+### MUT-023 — 8.10 SessionPane.tsx: onlyProblems not passed to StepStream (начат)
+### RUN-8790 — MUT-023 baseline
+- Время: 2026-11-26T04:02:33.690Z · длительность 2.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8790.log` (sha256 bdb7817efabab8b2)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 401ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:34
+   Duration  1.87s (transform 271ms, setup 0ms, collect 499ms, tests 401ms, environment 681ms, prepare 90ms)
+```
+
+### RUN-8791 — MUT-023 mutant
+- Время: 2026-11-26T04:02:36.535Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8791.log` (sha256 edaac9df367210bb)
+
+```text
+   × SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12 53ms
+   × SessionPane 8.10: строка проблемных шагов > I5 фильтр сохраняется при переходе на «Аудит» и обратно и сбрасывается при смене сессии 55ms
+AssertionError: expected [ 'Шаг 0', 'Шаг 1', 'Шаг 2', …(9) ] to deeply equal [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ]
+AssertionError: expected [ 'Шаг 0', 'Шаг 1', 'Шаг 2', …(9) ] to deeply equal [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ]
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+--- tail ---
++   "Шаг 0",
++   "Шаг 1",
++   "Шаг 2",
++   "Шаг 12",
++   "Шаг 13",
++   "Шаг 18",
++   "Шаг 19",
+    "Шаг 23",
++   "Шаг 24",
++   "Шаг 47",
+    "Шаг 51",
+    "Шаг 59",
+  ]
+ ❯ src/components/session/SessionPane.problems810.test.tsx:104:20
+    102|     fireEvent.click(btn('Лента'));
+    103|     expect(btn('Только проблемы').getAttribute('aria-pressed')).toBe('…
+    104|     expect(rows()).toEqual(['Шаг 23', 'Шаг 51', 'Шаг 59']);
+       |                    ^
+    105|     act(() => seed(B, REAL_STEPS));
+    106|     expect(btn('Только проблемы').getAttribute('aria-pressed')).toBe('…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  05:02:37
+   Duration  1.83s (transform 273ms, setup 0ms, collect 504ms, tests 352ms, environment 679ms, prepare 90ms)
+```
+
+### RUN-8792 — MUT-023 restored
+- Время: 2026-11-26T04:02:39.323Z · длительность 2.7s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8792.log` (sha256 873de1171a3ff4e7)
+
+```text
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 379ms
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:02:40
+   Duration  1.87s (transform 277ms, setup 0ms, collect 524ms, tests 379ms, environment 683ms, prepare 85ms)
+```
+
+### MUT-023 — итог: 8.10 SessionPane.tsx: onlyProblems not passed to StepStream
+- HEAD: `d886bad`
+- blob: `33b64eb3564adb3a5803de5220a2934850aeb424`
+- Файл: `src/components/session/SessionPane.tsx` (sha256: af6888d43d7e1e81f36b48ace03f508521971ac32cb87ec8d6b98b48bc88a0eb · sha256 до/после: af6888d43d7e / af6888d43d7e)
+- Мутация: `<StepStream steps={details.steps} onlyProblems={onlyProblems} />` → `<StepStream steps={details.steps} />`
+- Команда: `npm test -- --run src/components/session/SessionPane.problems810.test.tsx`
+- Прогоны: baseline RUN-8790 (exit 0) · mutant RUN-8791 (exit 1) · restored RUN-8792 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 2 из 7 failed)**
+
+### MUT-024 — 8.10 ProblemNav.tsx: swap prev and next buttons (начат)
+### RUN-8793 — MUT-024 baseline
+- Время: 2026-11-26T04:02:59.886Z · длительность 2.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8793.log` (sha256 49aacf22c8c9b960)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 257ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:03:00
+   Duration  1.48s (transform 84ms, setup 0ms, collect 235ms, tests 257ms, environment 683ms, prepare 86ms)
+```
+
+### RUN-8794 — MUT-024 mutant
+- Время: 2026-11-26T04:03:02.302Z · длительность 2.4s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 1 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **1**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8794.log` (sha256 d1cf247f69b1819f)
+
+```text
+   × ProblemNav > R4 кнопки по порядку: «Предыдущая проблема» (arrow-up), «Следующая проблема» (arrow-down) — без текста, с title; «Только проблемы» (filter) с aria-pressed 11ms
+AssertionError: expected [ 'Следующая проблема', …(2) ] to deeply equal [ 'Предыдущая проблема', …(2) ]
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+--- tail ---
+   ✓ StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 9ms
+   ✓ StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 32ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/components/stream/ProblemNav810.test.tsx > ProblemNav > R4 кнопки по порядку: «Предыдущая проблема» (arrow-up), «Следующая проблема» (arrow-down) — без текста, с title; «Только проблемы» (filter) с aria-pressed
+AssertionError: expected [ 'Следующая проблема', …(2) ] to deeply equal [ 'Предыдущая проблема', …(2) ]
+- Expected
++ Received
+  [
+-   "Предыдущая проблема",
+    "Следующая проблема",
++   "Предыдущая проблема",
+    null,
+  ]
+ ❯ src/components/stream/ProblemNav810.test.tsx:164:62
+    162|     expect(buttons.map((b) => b.tagName)).toEqual(['BUTTON', 'BUTTON',…
+    163|     expect(buttons.map((b) => b.getAttribute('type'))).toEqual(['butto…
+    164|     expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual([…
+       |                                                              ^
+    165|     expect(buttons.map((b) => b.getAttribute('title'))).toEqual(['Пред…
+    166|     expect(buttons.map((b) => b.textContent)).toEqual(['', '', 'Только…
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  05:03:03
+   Duration  1.50s (transform 89ms, setup 0ms, collect 247ms, tests 264ms, environment 706ms, prepare 91ms)
+```
+
+### RUN-8795 — MUT-024 restored
+- Время: 2026-11-26T04:03:04.725Z · длительность 2.3s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8795.log` (sha256 a88cad4910df8293)
+
+```text
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+--- tail ---
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+ RUN  v3.2.7 F:/AI/Antigravity
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 266ms
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  05:03:05
+   Duration  1.49s (transform 92ms, setup 0ms, collect 250ms, tests 266ms, environment 678ms, prepare 91ms)
+```
+
+### MUT-024 — итог: 8.10 ProblemNav.tsx: swap prev and next buttons
+- HEAD: `d886bad`
+- blob: `63b337747d07a1d6c53faa18974f2a32f28f7141`
+- Файл: `src/components/stream/ProblemNav.tsx` (sha256: b6167f14db1629acf9d55d8be2ed77b77a531769b02dd2abeb4ddb9a3c62cc78 · sha256 до/после: b6167f14db16 / b6167f14db16)
+- Мутация: `        <button
+          type="button"
+          aria-label="Предыдущая проблема"
+          title="Предыдущая проблема"
+          onClick={() => go(-1)}
+        >
+          <Icon name="arrow-up" />
+        </button>
+        <button
+          type="button"
+          aria-label="Следующая проблема"
+          title="Следующая проблема"
+          onClick={() => go(1)}
+        >
+          <Icon name=" …` → `        <button
+          type="button"
+          aria-label="Следующая проблема"
+          title="Следующая проблема"
+          onClick={() => go(1)}
+        >
+          <Icon name="arrow-down" />
+        </button>
+        <button
+          type="button"
+          aria-label="Предыдущая проблема"
+          title="Предыдущая проблема"
+          onClick={() => go(-1)}
+        >
+          <Icon name …`
+- Команда: `npm test -- --run src/components/stream/ProblemNav810.test.tsx`
+- Прогоны: baseline RUN-8793 (exit 0) · mutant RUN-8794 (exit 1) · restored RUN-8795 (exit 0)
+- **Вердикт: KILLED (тест поймал мутацию: 1 из 19 failed)**
+
+### RUN-8796 — capture UNIT_RESULTS.md
+- Время: 2026-11-26T04:03:43.352Z · длительность 138.8s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `npm test`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8796.log` (sha256 124671cd02f94a85)
+
+```text
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  312ms
+ Test Files  271 passed (271)
+      Tests  4478 passed (4478)
+--- tail ---
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  13525ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1676ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  11554ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  4642ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  6892ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3427ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3426ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1160ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  960ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3722ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3783ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  3924ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  654ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  716ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  743ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  709ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  762ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  709ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  605ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  621ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  326ms
+ Test Files  271 passed (271)
+      Tests  4478 passed (4478)
+   Start at  05:03:44
+   Duration  137.87s (transform 13.56s, setup 0ms, collect 49.83s, tests 448.92s, environment 102.84s, prepare 42.06s)
+```
+
+### RUN-8797 — capture RUST_RESULTS.md
+- Время: 2026-11-26T04:06:02.191Z · длительность 5.1s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `cargo test --manifest-path src-tauri/Cargo.toml --no-fail-fast`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8797.log` (sha256 12b9958c67e933b0)
+
+```text
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 17 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.56s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.25s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.09s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.15s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.46s
+test result: ok. 9 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.12s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 16 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.02s
+test result: ok. 26 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+test result: ok. 14 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.07s
+test result: ok. 19 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+test result: ok. 11 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+test result: ok. 3 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.03s
+test result: ok. 8 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.05s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.14s
+test result: ok. 34 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.01s
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+--- tail ---
+test c2_unknown_actions_are_errors ... ok
+test c3_command_registered_once_after_set_window_theme ... ok
+test c4_setup_removes_system_title_bar_of_main_window ... ok
+test c5_command_dispatches_window_calls ... ok
+test c6_window_error_code_and_text ... ok
+test result: ok. 6 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\window_theme88_test.rs (src-tauri\target\debug\deps\window_theme88_test-387e15a1e866f0b5.exe)
+running 5 tests
+test w1_none_follows_system ... ok
+test w2_light_and_dark ... ok
+test w3_unknown_values_are_errors ... ok
+test w4_command_registered_once ... ok
+test w5_command_uses_parser_and_window ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+     Running tests\workspace_uri943_test.rs (src-tauri\target\debug\deps\workspace_uri943_test-98f6f1b88253505a.exe)
+running 5 tests
+test w5_json_dto_without_field_7_always_has_null_workspace_uri_key ... ok
+test w2_load_session_details_from_roots_reads_workspace_uri ... ok
+test w1_real_fixtures_expose_exact_workspace_uri_and_keep_parent_id ... ok
+test w3_synthetic_single_field_7_positions_and_raw_value ... ok
+test w4_synthetic_absent_duplicate_invalid_or_other_field_returns_none_without_error ... ok
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.45s
+   Doc-tests antigravity_inspector_lib
+running 0 tests
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+```
+
+### RUN-8798 — step-8.10 demo chrome measure
+- Время: 2026-11-26T04:06:18.313Z · длительность 9.9s
+- HEAD: `d886bad` · изменённых отслеживаемых файлов: 0 · неотслеживаемых в watch_paths: 0
+- Команда: `node C:\Users\Admin\.gemini\antigravity\brain\258e4aa5-9598-4cd3-b027-06033e4a4c30\scratch\measure_810.mjs`
+- Код выхода: **0**
+- Полный вывод: `artifacts/test-evidence/runs/RUN-8798.log` (sha256 5376cacbb4770be1)
+
+```text
+    "afterFilter": {
+      "listitemCount": 10,
+      "ariaPressed": "true",
+      "filterBorderAfter": "rgb(47, 95, 208)",
+      "filterBgAfter": "rgb(255, 255, 255)"
+    },
+    "session99115745": {
+      "textContent": "Ошибок и отменённых шагов нет",
+      "buttonCount": 0
+    },
+    "w320": {
+      "exists": true,
+      "height": 42.78,
+      "textContent": "ошибок 8отменено 2Только проблемы",
+      "scrollWidth": 320,
+      "clientWidth": 320,
+      "scrollHeight": 700,
+      "clientHeight": 700,
+      "horizScroll": false,
+      "codiconReady": true
+    },
+    "pageErrors": [],
+    "consoleErrors": []
+  }
+}
 ```
 

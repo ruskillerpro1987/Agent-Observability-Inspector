@@ -1,0 +1,5245 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/session/SessionPane.problems810.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/session/SessionPane.problems810.test.tsx (7 tests | 7 failed) 463ms
+   × SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней 191ms
+     → Unable to find an accessible element with the role "toolbar" and name "Проблемные шаги"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+   × SessionPane 8.10: строка проблемных шагов > I2 на «Аудите» и «Файлах» строки нет; при возврате на «Ленту» она снова одна 53ms
+     → expected  to have a length of 1 but got +0
+   × SessionPane 8.10: строка проблемных шагов > I3 «Следующая проблема» выделяет шаг 23 в ленте (aria-current) и показывает «1 из 3» 61ms
+     → Unable to find an accessible element with the role "button" and name "Следующая проблема"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+   × SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12 55ms
+     → Unable to find an accessible element with the role "button" and name "Только проблемы"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+   × SessionPane 8.10: строка проблемных шагов > I5 фильтр сохраняется при переходе на «Аудит» и обратно и сбрасывается при смене сессии 57ms
+     → Unable to find an accessible element with the role "button" and name "Только проблемы"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+   × SessionPane 8.10: строка проблемных шагов > I6 сессия без проблемных шагов: «Ошибок и отменённых шагов нет», кнопок перехода и фильтра нет, лента целиком 31ms
+     → Unable to find an accessible element with the role "toolbar" and name "Проблемные шаги"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-1"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-2"
+  />
+
+  Name "Шаг 3":
+  <article
+    aria-label="Шаг 3"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-3"
+  />
+
+  Name "Шаг 4":
+  <article
+    aria-label="Шаг 4"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-4"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          5
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 150px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-0
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-1"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-1
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-2"
+            >
+              <span
+                class="step-row__idx"
+              >
+                2
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-2
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="3"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 3"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-3"
+            >
+              <span
+                class="step-row__idx"
+              >
+                3
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-3
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="4"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 4"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-4"
+            >
+              <span
+                class="step-row__idx"
+              >
+                4
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-4
+              </span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+   × SessionPane 8.10: строка проблемных шагов > I7 сессия без шагов: строка «Ошибок и отменённых шагов нет» и «В сессии нет шагов» 14ms
+     → Unable to find an accessible element with the role "toolbar" and name "Проблемные шаги"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          0
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <p>
+        В сессии нет шагов
+      </p>
+    </section>
+  </div>
+</body>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней
+TestingLibraryElementError: Unable to find an accessible element with the role "toolbar" and name "Проблемные шаги"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.problems810.test.tsx:52:24
+     50|     render(<SessionPane />);
+     51|     const kids = [...pane().children];
+     52|     const nav = screen.getByRole('toolbar', { name: 'Проблемные шаги' …
+       |                        ^
+     53|     expect(navs()).toHaveLength(1);
+     54|     const i = kids.indexOf(nav);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I2 на «Аудите» и «Файлах» строки нет; при возврате на «Ленту» она снова одна
+AssertionError: expected  to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ src/components/session/SessionPane.problems810.test.tsx:73:20
+     71|     expect(navs()).toHaveLength(0);
+     72|     fireEvent.click(btn('Лента'));
+     73|     expect(navs()).toHaveLength(1);
+       |                    ^
+     74|   });
+     75| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I3 «Следующая проблема» выделяет шаг 23 в ленте (aria-current) и показывает «1 из 3»
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Следующая проблема"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ btn src/components/session/SessionPane.problems810.test.tsx:33:35
+     31|   } as never);
+     32| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+     33| const btn = (n: string) => screen.getByRole('button', { name: n });
+       |                                   ^
+     34| const navs = () => pane().querySelectorAll('.problem-nav');
+     35| const rows = () => screen.queryAllByRole('article').map((a) => a.getAt…
+ ❯ src/components/session/SessionPane.problems810.test.tsx:79:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I4 «Только проблемы»: в ленте 23, 51, 59; повторный щелчок — снова все 12
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Только проблемы"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ btn src/components/session/SessionPane.problems810.test.tsx:33:35
+     31|   } as never);
+     32| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+     33| const btn = (n: string) => screen.getByRole('button', { name: n });
+       |                                   ^
+     34| const navs = () => pane().querySelectorAll('.problem-nav');
+     35| const rows = () => screen.queryAllByRole('article').map((a) => a.getAt…
+ ❯ src/components/session/SessionPane.problems810.test.tsx:89:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I5 фильтр сохраняется при переходе на «Аудит» и обратно и сбрасывается при смене сессии
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Только проблемы"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="9"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(270px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="10"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(300px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="11"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(330px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 23":
+  <article
+    aria-label="Шаг 23"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command Get-Item \"non_existent_file_test_error_12345.xyz\""
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  Name "Шаг 51":
+  <article
+    aria-label="Шаг 51"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="run_command"
+  />
+
+  Name "Шаг 59":
+  <article
+    aria-label="Шаг 59"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          12
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 360px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-account aoi-icon"
+                />
+                Задание
+              </span>
+              <span
+                class="step-row__summary"
+              />
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              [...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ btn src/components/session/SessionPane.problems810.test.tsx:33:35
+     31|   } as never);
+     32| const pane = () => screen.getByRole('region', { name: 'Выбранная сесси…
+     33| const btn = (n: string) => screen.getByRole('button', { name: n });
+       |                                   ^
+     34| const navs = () => pane().querySelectorAll('.problem-nav');
+     35| const rows = () => screen.queryAllByRole('article').map((a) => a.getAt…
+ ❯ src/components/session/SessionPane.problems810.test.tsx:100:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I6 сессия без проблемных шагов: «Ошибок и отменённых шагов нет», кнопок перехода и фильтра нет, лента целиком
+TestingLibraryElementError: Unable to find an accessible element with the role "toolbar" and name "Проблемные шаги"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-1"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-2"
+  />
+
+  Name "Шаг 3":
+  <article
+    aria-label="Шаг 3"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-3"
+  />
+
+  Name "Шаг 4":
+  <article
+    aria-label="Шаг 4"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="ответ-4"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          5
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <div
+        aria-label="Лента шагов"
+        role="list"
+        style="height: 100%; overflow: auto;"
+      >
+        <div
+          style="height: 150px; position: relative; width: 100%;"
+        >
+          <div
+            data-index="0"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 0"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-0"
+            >
+              <span
+                class="step-row__idx"
+              >
+                0
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-0
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="1"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 1"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-1"
+            >
+              <span
+                class="step-row__idx"
+              >
+                1
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-1
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="2"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 2"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-2"
+            >
+              <span
+                class="step-row__idx"
+              >
+                2
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-2
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="3"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 3"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-3"
+            >
+              <span
+                class="step-row__idx"
+              >
+                3
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-3
+              </span>
+            </article>
+          </div>
+          <div
+            data-index="4"
+            role="listitem"
+            style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+          >
+            <article
+              aria-label="Шаг 4"
+              class="step-row"
+              style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+              tabindex="0"
+              title="ответ-4"
+            >
+              <span
+                class="step-row__idx"
+              >
+                4
+              </span>
+              <span
+                class="step-row__type"
+              >
+                <span
+                  aria-hidden="true"
+                  class="codicon codicon-sparkle aoi-icon"
+                />
+                Модель
+              </span>
+              <span
+                class="step-row__summary"
+              >
+                ответ-4
+              </span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.problems810.test.tsx:113:24
+    111|     seed(A, makeSteps(5));
+    112|     render(<SessionPane />);
+    113|     const nav = screen.getByRole('toolbar', { name: 'Проблемные шаги' …
+       |                        ^
+    114|     expect(nav.textContent).toBe('Ошибок и отменённых шагов нет');
+    115|     expect(screen.queryByRole('button', { name: 'Следующая проблема' }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/7]⎯
+
+ FAIL  src/components/session/SessionPane.problems810.test.tsx > SessionPane 8.10: строка проблемных шагов > I7 сессия без шагов: строка «Ошибок и отменённых шагов нет» и «В сессии нет шагов»
+TestingLibraryElementError: Unable to find an accessible element with the role "toolbar" and name "Проблемные шаги"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 7363ff4a":
+  <h2 />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="true"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        7363ff4a
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          7363ff4a-5f34-40b5-85c8-0b899c254816
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          t
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          0
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Нет данных телеметрии
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="true"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          Лента
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          Аудит
+        </button>
+        <button
+          aria-pressed="false"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          Файлы
+        </button>
+      </div>
+      <p>
+        В сессии нет шагов
+      </p>
+    </section>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/session/SessionPane.problems810.test.tsx:123:19
+    121|     seed(A, []);
+    122|     render(<SessionPane />);
+    123|     expect(screen.getByRole('toolbar', { name: 'Проблемные шаги' }).te…
+       |                   ^
+    124|     expect(screen.getByText('В сессии нет шагов')).toBeTruthy();
+    125|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/7]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  7 failed (7)
+   Start at  05:02:11
+   Duration  1.97s (transform 268ms, setup 0ms, collect 496ms, tests 463ms, environment 720ms, prepare 93ms)
+

@@ -1,0 +1,1030 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/stream/ProblemNav810.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/stream/ProblemNav810.test.tsx (19 tests | 2 failed) 323ms
+   ✓ collectProblemSteps > N1 настоящие шаги 7363ff4a: проблемные 23 (код 1), 51 (отменён), 59 (ошибка) — ошибок 2, отменено 1 2ms
+   ✓ collectProblemSteps > N2 виды: код ≠ 0, статус результата 7, статус шага 7 — ошибка; статус результата 6, статус шага 6 — отменён; код 0 и обычные статусы — не проблема 0ms
+   ✓ collectProblemSteps > N3 код выхода важнее статуса отмены; номера по возрастанию при любом порядке шагов; пустой список 0ms
+   ✓ adjacentProblem > A1 пустой список — null в обе стороны, с выбором и без 0ms
+   ✓ adjacentProblem > A2 без выбора: вниз — первая, вверх — последняя 0ms
+   ✓ adjacentProblem > A3 вниз — первая с номером больше выбранного, после последней — снова первая 0ms
+   ✓ adjacentProblem > A4 вверх — последняя с номером меньше выбранного, перед первой — снова последняя 0ms
+   ✓ adjacentProblem > A5 одна проблема — она же в обе стороны 0ms
+   ✓ ProblemNav > R1 проблем нет: одна строка «Ошибок и отменённых шагов нет» со значком pass, кнопок нет 95ms
+   ✓ ProblemNav > R2 счёт: «ошибок N» и «отменено M» со значками и title, затем блок кнопок последним 8ms
+   ✓ ProblemNav > R3 нулевой счёт не показывается: только ошибки или только отменённые 9ms
+   ✓ ProblemNav > R4 кнопки по порядку: «Предыдущая проблема» (arrow-up), «Следующая проблема» (arrow-down) — без текста, с title; «Только проблемы» (filter) с aria-pressed 6ms
+   ✓ ProblemNav > R5 «Только проблемы» нажата, если onlyProblems; щелчок зовёт onToggleOnlyProblems один раз и не меняет выбор шага 17ms
+   ✓ ProblemNav > R6 позиция «N из M» — первым в блоке кнопок, только когда выбран проблемный шаг; следует за выбором в хранилище 12ms
+   ✓ ProblemNav > R7 «Следующая проблема» выбирает шаг в хранилище: 23 → 51 → 59 → снова 23; «Предыдущая» без выбора — 59 17ms
+   ✓ ProblemNav > R8 «Предыдущая проблема» от обычного шага 24 — 23, от 47 — 23, от 23 — по кругу 59 7ms
+   ✓ StepStream: onlyProblems > L1 без onlyProblems и с onlyProblems={false} — все 12 шагов 57ms
+   × StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля 23ms
+     → expected [ 'Шаг 0', 'Шаг 1', 'Шаг 2', …(6) ] to deeply equal [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ]
+   × StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам 68ms
+     → Unable to find an accessible element with the role "article" and name "Шаг 23"
+
+Here are the accessible roles:
+
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Лента шагов"
+      role="list"
+      style="height: 100%; overflow: auto;"
+    >
+      <div
+        style="height: 270px; position: relative; width: 100%;"
+      >
+        <div
+          data-index="0"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 0"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+          >
+            <span
+              class="step-row__idx"
+            >
+              0
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-account aoi-icon"
+              />
+              Задание
+            </span>
+            <span
+              class="step-row__summary"
+            />
+          </article>
+        </div>
+        <div
+          data-index="1"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 1"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+          >
+            <span
+              class="step-row__idx"
+            >
+              1
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="2"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 2"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="view_file Antigravity/PROJECT_RULES.md"
+          >
+            <span
+              class="step-row__idx"
+            >
+              2
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              view_file Antigravity/PROJECT_RULES.md
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="3"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 12"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+          >
+            <span
+              class="step-row__idx"
+            >
+              12
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="4"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 13"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+          >
+            <span
+              class="step-row__idx"
+            >
+              13
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="5"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 18"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+          >
+            <span
+              class="step-row__idx"
+            >
+              18
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter "*.md" | Select-Object -ExpandProperty Name, run_command Select-String …
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="6"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 19"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="replace_file_content Antigravity/test_sandbox_capability.txt"
+          >
+            <span
+              class="step-row__idx"
+            >
+              19
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              replace_file_content Antigravity/test_sandbox_capability.txt
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="7"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 24"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="invoke_subagent Launch parallel subagents"
+          >
+            <span
+              class="step-row__idx"
+            >
+              24
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              invoke_subagent Launch parallel subagents
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="8"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 47"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+          >
+            <span
+              class="step-row__idx"
+            >
+              47
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              Загружено: PROJECT_RULES.md, orchestration, task-analysis
+            </span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/stream/ProblemNav810.test.tsx > StepStream: onlyProblems > L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, data-index с нуля
+AssertionError: expected [ 'Шаг 0', 'Шаг 1', 'Шаг 2', …(6) ] to deeply equal [ 'Шаг 23', 'Шаг 51', 'Шаг 59' ]
+
+- Expected
++ Received
+
+  [
+-   "Шаг 23",
+-   "Шаг 51",
+-   "Шаг 59",
++   "Шаг 0",
++   "Шаг 1",
++   "Шаг 2",
++   "Шаг 12",
++   "Шаг 13",
++   "Шаг 18",
++   "Шаг 19",
++   "Шаг 24",
++   "Шаг 47",
+  ]
+
+ ❯ src/components/stream/ProblemNav810.test.tsx:253:20
+    251|   it('L2 onlyProblems — только проблемные шаги 23, 51, 59 по порядку, …
+    252|     render(<StepStream steps={REAL_STEPS} onlyProblems />);
+    253|     expect(rows()).toEqual(['Шаг 23', 'Шаг 51', 'Шаг 59']);
+       |                    ^
+    254|     expect(screen.getAllByRole('listitem').map((li) => li.getAttribute…
+    255|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/components/stream/ProblemNav810.test.tsx > StepStream: onlyProblems > L3 строки при фильтре те же, что без него: подпись результата берётся из вызова по всем шагам
+TestingLibraryElementError: Unable to find an accessible element with the role "article" and name "Шаг 23"
+
+Here are the accessible roles:
+
+  list:
+
+  Name "Лента шагов":
+  <div
+    aria-label="Лента шагов"
+    role="list"
+    style="height: 100%; overflow: auto;"
+  />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <div
+    data-index="0"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="1"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="2"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="3"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="4"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="5"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="6"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="7"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  Name "":
+  <div
+    data-index="8"
+    role="listitem"
+    style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+  />
+
+  --------------------------------------------------
+  article:
+
+  Name "Шаг 0":
+  <article
+    aria-label="Шаг 0"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+  />
+
+  Name "Шаг 1":
+  <article
+    aria-label="Шаг 1"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+  />
+
+  Name "Шаг 2":
+  <article
+    aria-label="Шаг 2"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="view_file Antigravity/PROJECT_RULES.md"
+  />
+
+  Name "Шаг 12":
+  <article
+    aria-label="Шаг 12"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+  />
+
+  Name "Шаг 13":
+  <article
+    aria-label="Шаг 13"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+  />
+
+  Name "Шаг 18":
+  <article
+    aria-label="Шаг 18"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+  />
+
+  Name "Шаг 19":
+  <article
+    aria-label="Шаг 19"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="replace_file_content Antigravity/test_sandbox_capability.txt"
+  />
+
+  Name "Шаг 24":
+  <article
+    aria-label="Шаг 24"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="invoke_subagent Launch parallel subagents"
+  />
+
+  Name "Шаг 47":
+  <article
+    aria-label="Шаг 47"
+    class="step-row"
+    style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+    tabindex="0"
+    title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+  />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <div
+      aria-label="Лента шагов"
+      role="list"
+      style="height: 100%; overflow: auto;"
+    >
+      <div
+        style="height: 270px; position: relative; width: 100%;"
+      >
+        <div
+          data-index="0"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(0px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 0"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+          >
+            <span
+              class="step-row__idx"
+            >
+              0
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-account aoi-icon"
+              />
+              Задание
+            </span>
+            <span
+              class="step-row__summary"
+            />
+          </article>
+        </div>
+        <div
+          data-index="1"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(30px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 1"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md"
+          >
+            <span
+              class="step-row__idx"
+            >
+              1
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              view_file Antigravity/PROJECT_RULES.md, view_file orchestration/SKILL.md
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="2"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(60px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 2"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="view_file Antigravity/PROJECT_RULES.md"
+          >
+            <span
+              class="step-row__idx"
+            >
+              2
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              view_file Antigravity/PROJECT_RULES.md
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="3"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(90px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 12"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …"
+          >
+            <span
+              class="step-row__idx"
+            >
+              12
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md, write_to_file Antigravity/test_sandbox_capability.txt, read_url_content https://example.com, search_web Google DeepMind Antigravity …
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="4"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(120px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 13"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md"
+          >
+            <span
+              class="step-row__idx"
+            >
+              13
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              write_to_file 7363ff4a-5f34-40b5-85c8-0b899c254816/testing_plan.md
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="5"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(150px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 18"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter \"*.md\" | Select-Object -ExpandProperty Name, run_command Select-String …"
+          >
+            <span
+              class="step-row__idx"
+            >
+              18
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              replace_file_content Antigravity/test_sandbox_capability.txt, run_command Get-ChildItem -Name, run_command Get-ChildItem -Filter "*.md" | Select-Object -ExpandProperty Name, run_command Select-String …
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="6"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(180px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 19"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="replace_file_content Antigravity/test_sandbox_capability.txt"
+          >
+            <span
+              class="step-row__idx"
+            >
+              19
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              replace_file_content Antigravity/test_sandbox_capability.txt
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="7"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(210px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 24"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="invoke_subagent Launch parallel subagents"
+          >
+            <span
+              class="step-row__idx"
+            >
+              24
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-output aoi-icon"
+              />
+              Результат
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              invoke_subagent Launch parallel subagents
+            </span>
+          </article>
+        </div>
+        <div
+          data-index="8"
+          role="listitem"
+          style="position: absolute; top: 0px; left: 0px; width: 100%; height: 30px; transform: translateY(240px); box-sizing: border-box; padding-bottom: 2px;"
+        >
+          <article
+            aria-label="Шаг 47"
+            class="step-row"
+            style="height: 28px; box-sizing: border-box; overflow: hidden; display: flex; align-items: center; gap: 8px; white-space: nowrap;"
+            tabindex="0"
+            title="Загружено: PROJECT_RULES.md, orchestration, task-analysis"
+          >
+            <span
+              class="step-row__idx"
+            >
+              47
+            </span>
+            <span
+              class="step-row__type"
+            >
+              <span
+                aria-hidden="true"
+                class="codicon codicon-sparkle aoi-icon"
+              />
+              Модель
+            </span>
+            <span
+              class="step-row__summary"
+            >
+              Загружено: PROJECT_RULES.md, orchestration, task-analysis
+            </span>
+          </article>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/stream/ProblemNav810.test.tsx:262:71
+    260|     cleanup();
+    261|     render(<StepStream steps={REAL_STEPS} onlyProblems />);
+    262|     const filtered = ['Шаг 23', 'Шаг 51', 'Шаг 59'].map((n) => screen.…
+       |                                                                       ^
+    263|     expect(filtered).toEqual(full);
+    264|     expect(filtered[0]).toContain('Get-Item');
+ ❯ src/components/stream/ProblemNav810.test.tsx:262:53
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 17 passed (19)
+   Start at  05:01:47
+   Duration  1.65s (transform 95ms, setup 0ms, collect 256ms, tests 323ms, environment 717ms, prepare 87ms)
+

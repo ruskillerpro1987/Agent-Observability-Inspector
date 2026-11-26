@@ -1,0 +1,14 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run tests/codicons84.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/codicons84.test.ts (8 tests) 9ms
+
+ Test Files  1 passed (1)
+      Tests  8 passed (8)
+   Start at  04:59:51
+   Duration  364ms (transform 44ms, setup 0ms, collect 55ms, tests 9ms, environment 0ms, prepare 103ms)
+
