@@ -631,9 +631,53 @@ function hasCaptureSuccess(output: string, files: ReadonlySet<string>): boolean 
   return false;
 }
 
-/** CONTRACT-STUB (шаг 9.57): код каждого запуска evidence в команде по строкам «[evidence] RUN-N exit=X» — реализует builder (ТЗ §1.1). */
-export function evidenceRunExitCodes(_output: string, _runs: number): (number | null)[] | null {
-  throw new Error('CONTRACT-STUB: evidenceRunExitCodes (шаг 9.57) не реализована');
+const EVIDENCE_TRUNC_MARKER_RE =
+  /^<truncated \d+ of \d+ bytes from the middle of the output>$/;
+const EVIDENCE_RUN_LINE_RE = /^\[evidence\] RUN-\d+ exit=(-?\d+|null) → /;
+
+export function evidenceRunExitCodes(output: string, runs: number): (number | null)[] | null {
+  let truncated = false;
+  const head: (number | null)[] = [];
+  const tail: (number | null)[] = [];
+
+  for (const rawLine of output.split('\n')) {
+    const line = rawLine.endsWith('\r') ? rawLine.slice(0, -1) : rawLine;
+    if (!truncated && EVIDENCE_TRUNC_MARKER_RE.test(line)) {
+      truncated = true;
+      continue;
+    }
+    const match = EVIDENCE_RUN_LINE_RE.exec(line);
+    if (!match) {
+      continue;
+    }
+    const code = match[1] === 'null' ? null : Number(match[1]);
+    if (truncated) {
+      tail.push(code);
+    } else {
+      head.push(code);
+    }
+  }
+
+  if (head.length + tail.length > runs) {
+    return null;
+  }
+
+  if (!truncated) {
+    if (head.length !== runs) {
+      return null;
+    }
+    return head;
+  }
+
+  const result: (number | null)[] = new Array<number | null>(runs).fill(null);
+  for (let i = 0; i < head.length; i++) {
+    result[i] = head[i];
+  }
+  const tailStart = runs - tail.length;
+  for (let j = 0; j < tail.length; j++) {
+    result[tailStart + j] = tail[j];
+  }
+  return result;
 }
 
 function checkEvidenceGate(
@@ -661,20 +705,31 @@ function checkEvidenceGate(
     : null;
 
   for (const c of commands) {
-    if (c.exitCode !== 0) {
-      continue;
-    }
-    if (evidenceInners(c.commandLine).some(matcher)) {
-      return {
-        id,
-        label,
-        status: 'done',
-        severity: 'error',
-        stepIdx: c.stepIdx,
-        detail: 'Запущено через evidence, код выхода 0',
-      };
+    const inners = evidenceInners(c.commandLine);
+    if (inners.length > 0) {
+      const codes = evidenceRunExitCodes(c.output, inners.length);
+      for (let i = 0; i < inners.length; i++) {
+        if (!matcher(inners[i])) {
+          continue;
+        }
+        const runCode =
+          codes === null || (inners.length === 1 && codes[i] === null)
+            ? c.exitCode
+            : codes[i];
+        if (runCode === 0) {
+          return {
+            id,
+            label,
+            status: 'done',
+            severity: 'error',
+            stepIdx: c.stepIdx,
+            detail: 'Запущено через evidence, код выхода 0',
+          };
+        }
+      }
     }
     if (
+      c.exitCode === 0 &&
       captureFiles !== null &&
       runsNodeScript(c.commandLine, 'capture_evidence') &&
       hasCaptureSuccess(c.output, captureFiles)
