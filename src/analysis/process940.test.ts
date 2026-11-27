@@ -716,7 +716,7 @@ describe('шаг 9.40: засчитывание гейтов по capture_eviden
 });
 
 describe('шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13)', () => {
-  it('13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » до конца строки', () => {
+  it('13. docs/VERIFIER_GUIDE.md содержит вставку п.2 дословно сразу после «действуют правила AOI по умолчанию. » (после неё — вставка шага 9.57)', () => {
     const insert =
       'Гейт засчитывается и по запуску `scripts/capture_evidence.mjs` с кодом выхода 0: ' +
       'если в его выводе есть строка `[capture] <файл>: … (exit 0, RUN-<N>)`, ' +
@@ -728,6 +728,6 @@ describe('шаг 9.40: документация VERIFIER_GUIDE.md (п.4.13)', ()
     const processLine = lines.find((line) => line.startsWith('- Процесс:'));
 
     expect(processLine).toBeDefined();
-    expect(processLine!.endsWith(expectedTail)).toBe(true);
+    expect(processLine!.includes(expectedTail)).toBe(true);
   });
 });
