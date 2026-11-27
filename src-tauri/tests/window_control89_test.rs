@@ -82,7 +82,11 @@ fn c3_command_registered_once_after_set_window_theme() {
         .map(|s| s.trim())
         .filter(|s| !s.is_empty())
         .collect();
-    assert_eq!(list.len(), 9, "в списке команд 9 команд: {list:?}");
+    assert_eq!(
+        list.len(),
+        10,
+        "в списке команд 10 команд (с шага 9.56 — и read_commit_files): {list:?}"
+    );
     assert_eq!(
         list.iter()
             .filter(|s| **s == "interfaces::ipc_commands::window_control")

@@ -23,7 +23,12 @@ vi.mock('../../analysis/auditCli', async (importOriginal) => {
 });
 vi.mock('../../services/ipcClient', async (importOriginal) => {
   const actual = await importOriginal<typeof import('../../services/ipcClient')>();
-  return { ...actual, loadProjectRules: vi.fn<typeof actual.loadProjectRules>() };
+  return {
+    ...actual,
+    loadProjectRules: vi.fn<typeof actual.loadProjectRules>(),
+    // Шаг 9.56: коммиты сессии читаются вместе с правилами; здесь git нет — каждый «не прочитан», как на стенде.
+    loadCommitFiles: vi.fn<typeof actual.loadCommitFiles>(async (_root, hashes) => hashes.map(() => null)),
+  };
 });
 
 interface CliCase {

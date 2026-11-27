@@ -63,8 +63,8 @@ fn w4_command_registered_once() {
     );
     assert_eq!(
         list.len(),
-        9,
-        "в списке команд 9 команд (с шага 8.9 — и window_control, с 8.12 — read_project_rules): {list:?}"
+        10,
+        "в списке команд 10 команд (с шага 8.9 — и window_control, с 8.12 — read_project_rules, с 9.56 — read_commit_files): {list:?}"
     );
 }
 
