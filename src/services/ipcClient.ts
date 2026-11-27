@@ -1,6 +1,6 @@
 import { invoke } from '@tauri-apps/api/core';
 import { open } from '@tauri-apps/plugin-dialog';
-import type { ProjectRuleFiles } from '../analysis/autoRules';
+import type { CommitFilesEntry, ProjectRuleFiles } from '../analysis/autoRules';
 import type { SessionDetails, SessionList } from '../types/sessions';
 import { parseTimeTravelSnapshot, type TimeTravelSnapshot } from '../types/timetravel';
 import type { SubagentLoad } from './orchestratorReviewLoader';
@@ -126,6 +126,14 @@ export async function loadProjectRules(root: string): Promise<ProjectRuleFiles> 
   } catch (err: unknown) {
     throw normalizeIpcError(err);
   }
+}
+
+/** CONTRACT-STUB (шаг 9.56): коммиты сессии по хешам (команда read_commit_files) — реализует builder (ТЗ §1.5). */
+export async function loadCommitFiles(
+  _root: string,
+  _hashes: readonly string[],
+): Promise<(CommitFilesEntry | null)[]> {
+  throw new Error('CONTRACT-STUB: loadCommitFiles (шаг 9.56) не реализована');
 }
 
 export async function pickSessionDbPath(): Promise<string | null> {

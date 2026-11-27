@@ -1,9 +1,17 @@
 import type { SessionRules } from '../types/sessions';
 
+/** Коммит по git (git show --name-only): сообщение целиком и файлы относительно корня репозитория. */
+export interface CommitInfo {
+  message: string;
+  files: string[];
+}
+
 export interface RuleReader {
   homeDir: string | null;
   listDir(path: string): string[] | null;
   readText(path: string): string | null;
+  /** CONTRACT-STUB (шаг 9.56): коммит hash в репозитории root; null — не прочитан. Нет метода — коммиты не читаются. */
+  commitFiles?(root: string, hash: string): CommitInfo | null;
 }
 
 const ALWAYS_ON_TRIGGER_RE = /^trigger:[ \t]*always_on[ \t]*$/;
@@ -147,8 +155,21 @@ function rulePathKey(path: string): string {
   return path.replace(/\\/g, '/').toLowerCase();
 }
 
+/** Ответ read_commit_files на один хеш: коммит или null (не найден, нет git, корень не репозиторий). */
+export interface CommitFilesEntry {
+  hash: string;
+  message: string;
+  files: string[];
+}
+
 /** RuleReader по ответу read_project_rules: только прочитанное, остального нет (null). */
-export function ruleReaderFromFiles(files: ProjectRuleFiles): RuleReader {
+export function ruleReaderFromFiles(
+  files: ProjectRuleFiles,
+  commits?: ReadonlyMap<string, CommitInfo | null> | null,
+): RuleReader {
+  if (commits) {
+    throw new Error('CONTRACT-STUB: ruleReaderFromFiles с коммитами (шаг 9.56) не реализована');
+  }
   const texts = new Map<string, string>();
   for (const file of files.files) {
     texts.set(rulePathKey(file.path), file.text);

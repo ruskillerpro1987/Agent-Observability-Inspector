@@ -1,5 +1,6 @@
 import { stripAnsi } from '../components/inspector/ansi';
 import type { CommandRecord, FileAccess } from './audit';
+import type { CommitInfo } from './autoRules';
 import { isQuotedSectionMention, stripQuotedText } from './claimChecks';
 import { relativeTo } from './paths';
 
@@ -34,9 +35,16 @@ export interface ProcessInput {
   taskText: string | null;
   processAvailable?: boolean;
   processRules?: ProcessRules | null;
+  /** CONTRACT-STUB (шаг 9.56): коммиты, созданные в сессии; учитывает builder (ТЗ §1.1). */
+  sessionCommits?: ReadonlyArray<{ stepIdx: number; commit: CommitInfo | null }>;
 }
 
 export const MIN_MUTATIONS_PER_FILE = 4;
+
+/** CONTRACT-STUB (шаг 9.56): роль коммита по трейлеру Role — реализует builder (ТЗ §1.1). */
+export function commitRole(_message: string): string | null {
+  throw new Error('CONTRACT-STUB: commitRole (шаг 9.56) не реализована');
+}
 
 export const PROCESS_RULES_FILE = 'scripts/evidence.config.json';
 const NA_RULES_DETAIL = 'Не требуется по scripts/evidence.config.json';

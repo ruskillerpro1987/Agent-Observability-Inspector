@@ -2,6 +2,7 @@ import type { DecodedStep } from '../types/domain';
 import { stripAnsi } from '../components/inspector/ansi';
 import { pairCalls } from './callPairing';
 import { claimLines, isQuotedSectionMention, stripQuotedText } from './claimChecks';
+import type { CommitInfo } from './autoRules';
 import { analyzeBehavior, type BehaviorFinding } from './behavior';
 import { analyzeCode, type CodeFinding } from './codeLayers';
 import { analyzeIntegrity, type IntegrityFinding } from './integrity';
@@ -55,6 +56,8 @@ export interface AuditConfig {
   repoChecks?: boolean;
   repoReader?: RepoReader;
   parentCascadeId?: string | null;
+  /** CONTRACT-STUB (шаг 9.56): коммит сессии по хешу; подключает builder (ТЗ §1.2). */
+  commitFilesReader?: ((hash: string) => CommitInfo | null) | null;
 }
 
 export function subReportFinding(
@@ -177,6 +180,11 @@ export interface CommitRecord {
   hash: string;
   branch: string;
   message: string;
+}
+
+/** CONTRACT-STUB (шаг 9.56): коммиты, созданные в сессии — реализует builder (ТЗ §1.2). */
+export function collectSessionCommits(_steps: readonly DecodedStep[]): CommitRecord[] {
+  throw new Error('CONTRACT-STUB: collectSessionCommits (шаг 9.56) не реализована');
 }
 
 export type ClaimKind =

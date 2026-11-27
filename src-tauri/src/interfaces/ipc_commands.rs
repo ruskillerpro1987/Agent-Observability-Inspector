@@ -229,3 +229,22 @@ pub async fn read_project_rules(
         .await
         .map_err(|e| IpcError::new("internal", e.to_string()))
 }
+
+/// Коммит по git: сообщение целиком и файлы (`git show --name-only`), пути относительно корня репозитория.
+#[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
+pub struct CommitFilesDto {
+    pub hash: String,
+    pub message: String,
+    pub files: Vec<String>,
+}
+
+/// Не больше стольких хешей за один вызов read_commit_files.
+pub const MAX_COMMIT_HASHES: usize = 500;
+
+/// CONTRACT-STUB (шаг 9.56): коммиты по хешам — реализует builder (ТЗ §1.4).
+pub fn collect_commit_files(
+    _root: &str,
+    _hashes: &[String],
+) -> Result<Vec<Option<CommitFilesDto>>, IpcError> {
+    todo!("CONTRACT-STUB: collect_commit_files (шаг 9.56)")
+}
