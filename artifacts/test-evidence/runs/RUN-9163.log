@@ -1,0 +1,10 @@
+
+> antigravity-inspector@0.1.0 typecheck
+> tsc --noEmit
+
+src/analysis/commits956.test.ts(955,18): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+src/analysis/commits956.test.ts(955,18): error TS18048: 'reader.commitFiles' is possibly 'undefined'.
+src/analysis/commits956.test.ts(961,12): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+src/analysis/commits956.test.ts(966,12): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+src/analysis/commits956.test.ts(967,12): error TS2722: Cannot invoke an object which is possibly 'undefined'.
+src/analysis/commits956.test.ts(971,12): error TS2722: Cannot invoke an object which is possibly 'undefined'.

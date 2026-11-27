@@ -1,0 +1,98 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/commits956.test.ts src/analysis/commits956.extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/commits956.extra.test.ts (2 tests) 15ms
+ ❯ src/analysis/commits956.test.ts (20 tests | 2 failed) 844ms
+   × шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.1. Для всех 6 случаев checkProcess с sessionCommits даёт after целиком 72ms
+     → e29bdd94 (with commits): гигиена 2.0-H: cargo fmt переписал .rs командой (коммит 3104e76 без Role); логика записана и инструментами → мутации только по ней, как до шага: expected [ { id: 'hash_check', …(4) }, …(11) ] to deeply equal [ { id: 'hash_check', …(4) }, …(11) ]
+   ✓ шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.2. Без sessionCommits и с пустым sessionCommits checkProcess даёт before целиком; меняются ровно 3 случая 23ms
+   ✓ шаг 9.56: commitRole (§5.1.2) > 2.1. Берёт последний трейлер, приводит к нижнему регистру, допускает табуляции и пробелы по краям значения 0ms
+   ✓ шаг 9.56: commitRole (§5.1.2) > 2.2. Нет трейлера, отступ, XRole:, два слова, пустое значение, пустая строка → null 0ms
+   ✓ шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.1. Коммит без Role с src/App.css при пустых записях → TS/мутации/capture/verify/ui не na, cargo — na 1ms
+   ✓ шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.2. Коммиты tester / orchestrator / auditor в любом регистре пропускаются; builder и прочие роли учитываются 2ms
+   ✓ шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.3. Коммит null и не-код (artifacts/**, docs/**, *.md) пропускаются; пути нормализуются (trim, \ → /, lower), пустые строки игнорируются 0ms
+   × шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.1. Логика записана инструментом + коммит с ней и другими (.ts, .rs) → мутации только по записанной инструментом, cargo-гейты нужны 2ms
+     → expected { id: 'mutations', …(5) } to match object { status: 'missing', …(1) }
+(4 matching properties omitted from actual)
+   ✓ шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.2. Логики инструментами нет (только тест) → мутации по логике коммитов в порядке первого появления; тесты из коммитов мутаций не требуют 0ms
+   ✓ шаг 9.56: шаг записи файла коммита для verify_task (§5.1.5) > 5.1. Два коммита с файлом: verify_task между ними и на шаге второго не засчитан, после обоих засчитан; порядок во входе не важен 1ms
+   ✓ шаг 9.56: шаг записи файла коммита для verify_task (§5.1.5) > 5.2. Файл записан инструментом (шаг 5) и потом закоммичен (шаг 20) → коммит не сдвигает шаг записи 0ms
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.1. Коммит только src-tauri/src/*.rs с правилами проекта → TS-гейты не требуются, cargo и мутации нужны 1ms
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.2. Сверка хешей не меняется от коммитов: коммит до сверки не двигает первую запись, файл из коммита не «свой» 1ms
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.3. Без scripts/evidence.mjs (processAvailable: false) — все пункты na даже при коммитах кода 1ms
+   ✓ шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 7.1. collectSessionCommits: run_command и command_status (из результата и вызова), другие инструменты нет, ANSI, ветка, дедуп, сортировка по idx, равенство packet.commits 5ms
+   ✓ шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 8.1. buildAuditPacket: читатель вызывается по одному разу на коммит по порядку только при processChecks: true; без читателя — как до шага 2ms
+   ✓ шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.1. ruleReaderFromFiles: с коммитами — по хешу, копия, null/нет хеша → null, любой корень; без коммитов — метода нет 1ms
+   ✓ шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.2. applySessionInputs: при process и commitFiles ставит commitFilesReader с обрезанным корнем; иначе не ставит 2ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4 200ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.2. Коммит Role: tester и несуществующий хеш → гейты и мутации na  518ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.1. Для всех 6 случаев checkProcess с sessionCommits даёт after целиком
+AssertionError: e29bdd94 (with commits): гигиена 2.0-H: cargo fmt переписал .rs командой (коммит 3104e76 без Role); логика записана и инструментами → мутации только по ней, как до шага: expected [ { id: 'hash_check', …(4) }, …(11) ] to deeply equal [ { id: 'hash_check', …(4) }, …(11) ]
+
+- Expected
++ Received
+
+@@ -47,14 +47,14 @@
+      "severity": "error",
+      "status": "done",
+      "stepIdx": 44,
+    },
+    {
+-     "detail": "src-tauri/src/engine/discovery.rs: 4 из 4",
++     "detail": "src-tauri/src/engine/discovery.rs: 4 из 4; src-tauri/src/domain/types.rs: 0 из 4; src-tauri/src/engine/db_reader.rs: 0 из 4; src-tauri/src/engine/logs_reader.rs: 0 из 4; src-tauri/src/engine/proto_wire.rs: 0 из 4; src-tauri/src/engine/step_decoder.rs: 0 из 4",
+      "id": "mutations",
+      "severity": "error",
+-     "status": "done",
++     "status": "missing",
+      "stepIdx": 170,
+    },
+    {
+      "detail": "Запущено, код выхода 0",
+      "id": "capture_evidence",
+
+ ❯ src/analysis/commits956.test.ts:264:76
+    262|     for (const c of REAL_FIXTURE.cases) {
+    263|       const actual = toCheckRows(checkProcess(fixtureInput(c, rules, '…
+    264|       expect(actual, `${c.session.slice(0, 8)} (with commits): ${c.not…
+       |                                                                            ^
+    265|     }
+    266|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.1. Логика записана инструментом + коммит с ней и другими (.ts, .rs) → мутации только по записанной инструментом, cargo-гейты нужны
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/toollogic.ts: 0 из 4",
++   "detail": "src/toollogic.ts: 0 из 4; src/otherlogic.ts: 0 из 4; src-tauri/src/lib.rs: 0 из 4",
+    "status": "missing",
+  }
+
+ ❯ src/analysis/commits956.test.ts:521:50
+    519|       ],
+    520|     });
+    521|     expect(getCheck(checksMissing, 'mutations')).toMatchObject({
+       |                                                  ^
+    522|       status: 'missing',
+    523|       detail: 'src/toollogic.ts: 0 из 4',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  2 failed | 20 passed (22)
+   Start at  06:34:31
+   Duration  2.19s (transform 360ms, setup 0ms, collect 1.18s, tests 859ms, environment 1ms, prepare 267ms)
+

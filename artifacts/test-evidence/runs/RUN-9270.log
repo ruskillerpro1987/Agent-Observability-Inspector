@@ -1,0 +1,73 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow956.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/audit/auditWindow956.test.tsx (11 tests | 3 failed) 1826ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W1: для 75424907 loadCommitFiles вызван ровно один раз с корнем и тремя хешами 3d583b5, 51645a9, 79166ad 265ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W2: у сессии без коммитов (7363ff4a) и в AuditPanel без сессии loadCommitFiles не вызывается 116ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W3: ответ с src-tauri/src/lib.rs у первого коммита меняет счёт = buildAuditPacket с тем же читателем 89ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W4: неверные ответы read_commit_files (не массив, длина, чужой хеш, message, files, не объект) → «неверный ответ read_commit_files»  985ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W5: ошибка loadCommitFiles (Error и не-Error) → сообщение с её текстом и вердикт без файлов правил 157ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W6: пока коммиты читаются (правила уже пришли) — «Читаю правила проекта…», вердикта нет; после ответа вердикт появляется 98ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W7: поздний ответ или ошибка loadCommitFiles старого корня не перетирают новый корень 91ms
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D1: demoBackend read_commit_files → null на каждый хеш, пустой массив → [] 5ms
+     → Command read_commit_files not found
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D2: demoBackend read_commit_files с не-массивом строк в hashes → ошибка demo_commits 9ms
+     → {}: expected undefined to be 'demo_commits' // Object.is equality
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I1: loadCommitFiles вызывает команду read_commit_files с { root, hashes: [...hashes] } и возвращает ответ 8ms
+     → promise rejected "IpcCommandError: Command read_commit_file… { code: null }" instead of resolving
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I2: loadCommitFiles преобразует ошибки IPC через normalizeIpcError в IpcCommandError 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D1: demoBackend read_commit_files → null на каждый хеш, пустой массив → []
+Unknown Error: Command read_commit_files not found
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D2: demoBackend read_commit_files с не-массивом строк в hashes → ошибка demo_commits
+AssertionError: {}: expected undefined to be 'demo_commits' // Object.is equality
+
+- Expected: 
+"demo_commits"
+
++ Received: 
+undefined
+
+ ❯ src/components/audit/auditWindow956.test.tsx:320:49
+    318|         message?: unknown;
+    319|       };
+    320|       expect(err.code, JSON.stringify(payload)).toBe('demo_commits');
+       |                                                 ^
+    321|       expect(typeof err.message, JSON.stringify(payload)).toBe('string…
+    322|       expect((err.message as string).length, JSON.stringify(payload)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I1: loadCommitFiles вызывает команду read_commit_files с { root, hashes: [...hashes] } и возвращает ответ
+AssertionError: promise rejected "IpcCommandError: Command read_commit_file… { code: null }" instead of resolving
+ ❯ src/components/audit/auditWindow956.test.tsx:339:60
+    337| 
+    338|     const frozenHashes = Object.freeze(['3d583b5', '51645a9']);
+    339|     await expect(realLoadCommitFiles(ROOT_AG, frozenHashes)).resolves.…
+       |                                                            ^
+    340|     expect(calls).toEqual([
+    341|       ['read_commit_files', { root: ROOT_AG, hashes: ['3d583b5', '5164…
+
+Caused by: IpcCommandError: Command read_commit_files not found
+ ❯ normalizeIpcError src/services/ipcClient.ts:32:12
+ ❯ loadCommitFiles src/services/ipcClient.ts:142:11
+ ❯ src/components/audit/auditWindow956.test.tsx:339:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+Serialized Error: { code: null }
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 8 passed (11)
+   Start at  06:40:25
+   Duration  4.27s (transform 532ms, setup 0ms, collect 950ms, tests 1.83s, environment 1.00s, prepare 141ms)
+

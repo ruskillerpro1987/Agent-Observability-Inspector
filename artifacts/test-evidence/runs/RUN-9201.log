@@ -1,0 +1,109 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/commits956.test.ts src/analysis/commits956.extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/analysis/commits956.extra.test.ts (2 tests | 1 failed) 19ms
+   × 9.56 доп. тест верификатора > X1 buildAuditPacket: шаг записи файла коммита — шаг коммита; verify_task до коммита не засчитывает мутации, после — засчитывает 17ms
+     → expected { id: 'mutations', …(5) } to match object { status: 'done', …(1) }
+(4 matching properties omitted from actual)
+   ✓ 9.56 доп. тест верификатора > X2 путь файла коммита только с пробелами и табуляцией по краям — тот же файл 1ms
+ ❯ src/analysis/commits956.test.ts (20 tests | 2 failed) 609ms
+   ✓ шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.1. Для всех 6 случаев checkProcess с sessionCommits даёт after целиком 57ms
+   ✓ шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.2. Без sessionCommits и с пустым sessionCommits checkProcess даёт before целиком; меняются ровно 3 случая 18ms
+   ✓ шаг 9.56: commitRole (§5.1.2) > 2.1. Берёт последний трейлер, приводит к нижнему регистру, допускает табуляции и пробелы по краям значения 0ms
+   ✓ шаг 9.56: commitRole (§5.1.2) > 2.2. Нет трейлера, отступ, XRole:, два слова, пустое значение, пустая строка → null 0ms
+   ✓ шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.1. Коммит без Role с src/App.css при пустых записях → TS/мутации/capture/verify/ui не na, cargo — na 1ms
+   ✓ шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.2. Коммиты tester / orchestrator / auditor в любом регистре пропускаются; builder и прочие роли учитываются 1ms
+   ✓ шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.3. Коммит null и не-код (artifacts/**, docs/**, *.md) пропускаются; пути нормализуются (trim, \ → /, lower), пустые строки игнорируются 0ms
+   ✓ шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.1. Логика записана инструментом + коммит с ней и другими (.ts, .rs) → мутации только по записанной инструментом, cargo-гейты нужны 1ms
+   ✓ шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.2. Логики инструментами нет (только тест) → мутации по логике коммитов в порядке первого появления; тесты из коммитов мутаций не требуют 0ms
+   ✓ шаг 9.56: шаг записи файла коммита для verify_task (§5.1.5) > 5.1. Два коммита с файлом: verify_task между ними и на шаге второго не засчитан, после обоих засчитан; порядок во входе не важен 1ms
+   ✓ шаг 9.56: шаг записи файла коммита для verify_task (§5.1.5) > 5.2. Файл записан инструментом (шаг 5) и потом закоммичен (шаг 20) → коммит не сдвигает шаг записи 0ms
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.1. Коммит только src-tauri/src/*.rs с правилами проекта → TS-гейты не требуются, cargo и мутации нужны 1ms
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.2. Сверка хешей не меняется от коммитов: коммит до сверки не двигает первую запись, файл из коммита не «свой» 1ms
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.3. Без scripts/evidence.mjs (processAvailable: false) — все пункты na даже при коммитах кода 1ms
+   ✓ шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 7.1. collectSessionCommits: run_command и command_status (из результата и вызова), другие инструменты нет, ANSI, ветка, дедуп, сортировка по idx, равенство packet.commits 4ms
+   × шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 8.1. buildAuditPacket: читатель вызывается по одному разу на коммит по порядку только при processChecks: true; без читателя — как до шага 8ms
+     → expected [] to deeply equal [ 'aaaa111', 'bbbb222' ]
+   ✓ шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.1. ruleReaderFromFiles: с коммитами — по хешу, копия, null/нет хеша → null, любой корень; без коммитов — метода нет 1ms
+   ✓ шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.2. applySessionInputs: при process и commitFiles ставит commitFilesReader с обрезанным корнем; иначе не ставит 2ms
+   × шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4 172ms
+     → expected 1 to be 2 // Object.is equality
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.2. Коммит Role: tester и несуществующий хеш → гейты и мутации na  332ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/commits956.extra.test.ts > 9.56 доп. тест верификатора > X1 buildAuditPacket: шаг записи файла коммита — шаг коммита; verify_task до коммита не засчитывает мутации, после — засчитывает
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'done', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 0 из 4, ✔ по verify_task (шаг 20)",
+-   "status": "done",
++   "detail": "Файлы с логикой не менялись",
++   "status": "na",
+  }
+
+ ❯ src/analysis/commits956.extra.test.ts:56:51
+     54|       }).process!.find((c) => c.id === 'mutations')!;
+     55| 
+     56|     expect(mutations([...commit, ...verify(20)])).toMatchObject({
+       |                                                   ^
+     57|       status: 'done',
+     58|       detail: 'src/a.ts: 0 из 4, ✔ по verify_task (шаг 20)',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 8.1. buildAuditPacket: читатель вызывается по одному разу на коммит по порядку только при processChecks: true; без читателя — как до шага
+AssertionError: expected [] to deeply equal [ 'aaaa111', 'bbbb222' ]
+
+- Expected
++ Received
+
+- [
+-   "aaaa111",
+-   "bbbb222",
+- ]
++ []
+
+ ❯ src/analysis/commits956.test.ts:908:21
+    906|       },
+    907|     });
+    908|     expect(callsOn).toEqual(['aaaa111', 'bbbb222']);
+       |                     ^
+    909|     expect(packetOn.process).not.toBeNull();
+    910|     expect(getCheck(packetOn.process!, 'mutations')).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/analysis/commits956.test.ts:1091:22
+    1089|     const res = runSteps('steps-builder.json', `[main ${builderHash}] …
+    1090|     expect(res.err).toBe('');
+    1091|     expect(res.code).toBe(2);
+       |                      ^
+    1092|     expect(getCheck(res.json.process, 'gate_tests').status).toBe('miss…
+    1093|     expect(getCheck(res.json.process, 'gate_typecheck').status).toBe('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 19 passed (22)
+   Start at  06:35:11
+   Duration  1.60s (transform 267ms, setup 0ms, collect 954ms, tests 628ms, environment 0ms, prepare 208ms)
+

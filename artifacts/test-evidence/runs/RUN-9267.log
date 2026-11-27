@@ -1,0 +1,45 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow956.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/audit/auditWindow956.test.tsx (11 tests | 1 failed) 1886ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W1: для 75424907 loadCommitFiles вызван ровно один раз с корнем и тремя хешами 3d583b5, 51645a9, 79166ad 272ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W2: у сессии без коммитов (7363ff4a) и в AuditPanel без сессии loadCommitFiles не вызывается 113ms
+   × шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W3: ответ с src-tauri/src/lib.rs у первого коммита меняет счёт = buildAuditPacket с тем же читателем 114ms
+     → expected 'Вердикт: Предупреждения' to be 'Вердикт: Нарушения' // Object.is equality
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W4: неверные ответы read_commit_files (не массив, длина, чужой хеш, message, files, не объект) → «неверный ответ read_commit_files»  1059ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W5: ошибка loadCommitFiles (Error и не-Error) → сообщение с её текстом и вердикт без файлов правил 125ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W6: пока коммиты читаются (правила уже пришли) — «Читаю правила проекта…», вердикта нет; после ответа вердикт появляется 80ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W7: поздний ответ или ошибка loadCommitFiles старого корня не перетирают новый корень 106ms
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D1: demoBackend read_commit_files → null на каждый хеш, пустой массив → [] 4ms
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D2: demoBackend read_commit_files с не-массивом строк в hashes → ошибка demo_commits 4ms
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I1: loadCommitFiles вызывает команду read_commit_files с { root, hashes: [...hashes] } и возвращает ответ 6ms
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I2: loadCommitFiles преобразует ошибки IPC через normalizeIpcError в IpcCommandError 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W3: ответ с src-tauri/src/lib.rs у первого коммита меняет счёт = buildAuditPacket с тем же читателем
+AssertionError: expected 'Вердикт: Предупреждения' to be 'Вердикт: Нарушения' // Object.is equality
+
+Expected: "Вердикт: Нарушения"
+Received: "Вердикт: Предупреждения"
+
+ ❯ src/components/audit/auditWindow956.test.tsx:172:36
+    170| 
+    171|     await openAudit(d75);
+    172|     expect(verdict()!.textContent).toBe(`Вердикт: ${LABEL[expected.ver…
+       |                                    ^
+    173|     expect(verdict()!.getAttribute('data-verdict')).toBe(expected.verd…
+    174|     expect(countsText()).toBe(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  06:40:07
+   Duration  4.21s (transform 454ms, setup 0ms, collect 817ms, tests 1.89s, environment 940ms, prepare 116ms)
+

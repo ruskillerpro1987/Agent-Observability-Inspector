@@ -1,0 +1,47 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/components/audit/auditWindow956.test.tsx
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ❯ src/components/audit/auditWindow956.test.tsx (11 tests | 1 failed) 2194ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W1: для 75424907 loadCommitFiles вызван ровно один раз с корнем и тремя хешами 3d583b5, 51645a9, 79166ad  395ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W2: у сессии без коммитов (7363ff4a) и в AuditPanel без сессии loadCommitFiles не вызывается 135ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W3: ответ с src-tauri/src/lib.rs у первого коммита меняет счёт = buildAuditPacket с тем же читателем 103ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W4: неверные ответы read_commit_files (не массив, длина, чужой хеш, message, files, не объект) → «неверный ответ read_commit_files»  1193ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W5: ошибка loadCommitFiles (Error и не-Error) → сообщение с её текстом и вердикт без файлов правил 152ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W6: пока коммиты читаются (правила уже пришли) — «Читаю правила проекта…», вердикта нет; после ответа вердикт появляется 98ms
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W7: поздний ответ или ошибка loadCommitFiles старого корня не перетирают новый корень 92ms
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D1: demoBackend read_commit_files → null на каждый хеш, пустой массив → [] 6ms
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D2: demoBackend read_commit_files с не-массивом строк в hashes → ошибка demo_commits 5ms
+   ✓ шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I1: loadCommitFiles вызывает команду read_commit_files с { root, hashes: [...hashes] } и возвращает ответ 7ms
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I2: loadCommitFiles преобразует ошибки IPC через normalizeIpcError в IpcCommandError 7ms
+     → expected '' to be 'raw ipc failure' // Object.is equality
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I2: loadCommitFiles преобразует ошибки IPC через normalizeIpcError в IpcCommandError
+AssertionError: expected '' to be 'raw ipc failure' // Object.is equality
+
+- Expected
++ Received
+
+- raw ipc failure
+
+ ❯ src/components/audit/auditWindow956.test.tsx:380:70
+    378|     expect(rawErr).toBeInstanceOf(IpcCommandError);
+    379|     expect((rawErr as InstanceType<typeof IpcCommandError>).code).toBe…
+    380|     expect((rawErr as InstanceType<typeof IpcCommandError>).message).t…
+       |                                                                      ^
+    381|   });
+    382| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 10 passed (11)
+   Start at  06:38:43
+   Duration  5.04s (transform 613ms, setup 0ms, collect 1.14s, tests 2.19s, environment 1.13s, prepare 114ms)
+

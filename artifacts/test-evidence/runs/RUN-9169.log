@@ -1,0 +1,5330 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ tests/aoi_audit_cli.test.ts (23 tests) 9484ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S1: --steps-json: Markdown в stdout, код 2 («Нарушения»), stderr пуст  396ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S2: --format json: валидный JSON схемы aoi.audit.v1, те же счётчики  413ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S3: ответ программы {cascade_id, steps}: идентификатор сессии в заголовке  406ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S4: --allow-outside убирает ошибку: код 1  373ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S5: пустая сессия с --root → «Чисто», код 0  300ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S6: --require и --require-file работают вместе  374ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S7: --prompt-file подставляет задание  368ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S11: по умолчанию раздел «Процесс» есть; с --no-process его нет  650ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S12: --process на реальной сессии: 12 пунктов, всё «не применимо», кроме отсутствующих разделов отчёта  666ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S13: --process --prompt-file с хешем: сверка не найдена → ошибка, код 2  371ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S8: --out пишет отчёт в файл, stdout пуст, код выхода по вердикту  708ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S9: путь с пробелами и кириллицей  406ms
+   ✓ aoi_audit.mjs: отчёт и код выхода > S10: вывод детерминирован: два запуска дают одинаковый отчёт  705ms
+   ✓ aoi_audit.mjs: ошибки > E2: без аргументов: код 64, причина и справка в stderr, stdout пуст  318ms
+   ✓ aoi_audit.mjs: ошибки > E4: нет корня и угадать нечем: код 64  328ms
+   ✓ aoi_audit.mjs: ошибки > E5: плохое обязательное действие: код 64, строка названа  304ms
+   ✓ aoi_audit.mjs: ошибки > E6: нет файла шагов: код 66  313ms
+   ✓ aoi_audit.mjs: ошибки > E8: JSON без шагов: код 66  311ms
+   ✓ aoi_audit.mjs: ошибки > E9: нет файла --prompt-file или --require-file: код 66  637ms
+Switched to a new branch 'feature'
+ ✓ tests/repo_check_real.test.ts (3 tests) 10403ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL1: реальная сессия 404239c0 (174 шага, 9 пар, 4727495/89e516a/3a452ba, RUN_LOG*)  3056ms
+   ✓ repoCheck на реальных данных сессии 404239c0 > RL2: негатив на 404239c0 — подмена хеша файла и подмена кода выхода RUN-3850  2269ms
+   ✓ aoi_audit.mjs --repo (сквозной запуск CLI) > RL3: --repo в CLI (реальная сессия 404239c0, чистый/ошибочный временный репо, коды 64 и 66)  4495ms
+Switched to branch 'main'
+ ✓ tests/verify_task_rules2_extra.test.ts (3 tests) 14210ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог 2.5 (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1693ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X1: порог "4" (не целое число) → ошибка использования (exit 2), в тексте имя ключа  1650ms
+   ✓ verify_task: доп. проверки порога и чистого дерева (мутации по коду агента) > X2: неотслеживаемые файлы (черновик ТЗ в docs/tasks, заметка в корне) не мешают → TASK DONE, «Чистое дерево» пройдена  10806ms
+ ✓ tests/repo_reader.test.ts (8 tests) 4210ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR1: отклоняет не-репозиторий и подкаталог с понятным текстом, принимает нормализованный корень  339ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR2: resolveCommit — полный хеш, уникальный префикс, несуществующий, <4 знаков, неоднозначный 4-значный префикс  340ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR3: isAncestor — ветки, ответвления, refs/remotes/origin/main и несуществующая ссылка  692ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR5: blobHashes — raw и crlf для LF, сохранение сырых CRLF-байтов, null при отсутствии файла  429ms
+   ✓ createRepoReader: чтение реального git во временной папке > RR7: чтение не изменяет каталог .git (файлы, размеры, mtime)  467ms
+ ✓ tests/aoi_mcp_cli.test.ts (6 tests) 3908ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > последовательность initialize → notifications/initialized → tools/list → list_sessions → ping: 4 ответа, чистый stdout, код 0  341ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на временном JSON шагов скрывает выдуманный секрет и добавляет строку "Код выхода:"  700ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session на tests/fixtures/real_steps_7363ff4a.json (format: json) посимвольно совпадает с aoi_audit.mjs и даёт secretsMasked: 0  1073ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > audit_session с несуществующим путём возвращает isError: true и "код выхода 66"  573ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > битая строка в stdin возвращает -32700, после чего сервер продолжает отвечать  312ms
+   ✓ сквозной запуск scripts/aoi_mcp.mjs (п.2, п.4 ТЗ) > сквозная проверка list_subagents, check_subagent, get_steps на копиях tests/fixtures/antigravity/*.db  903ms
+ ✓ tests/verify_task_rust_test_files.test.ts (3 tests) 17066ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y1: изменён только src-tauri/src/m/x_tests.rs → мутации не требуются, TASK DONE  5546ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y2: изменён исходник src-tauri/src/m/x.rs без мутаций → не готово, назван файл  5411ms
+   ✓ verify_task: Rust-тесты *_tests.rs внутри src-tauri/src > Y3: файл src-tauri/src/m/tests.rs (без суффикса _tests) остаётся исходником → мутации требуются  6011ms
+ ✓ src/analysis/btwRules948.test.ts (19 tests) 3418ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  642ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  2258ms
+ ✓ src/analysis/subReport944.test.ts (26 tests) 3564ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md  852ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет  1824ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)  701ms
+ ✓ tests/telemetry_cli.test.ts (7 tests) 2862ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C2: --telemetry --format md включает раздел телеметрии (unit + aoi_audit.mjs)  511ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C3: --telemetry --format json включает ключ telemetry без изменений  386ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C4: без --telemetry вывод и коды выхода прежние даже при переданной telemetry и undecoded  354ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C5: --telemetry без данных телеметрии возвращает код 66 и сообщение со словом «телеметр»  619ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C6: --telemetry при непустом undecoded поднимает код выхода не ниже 1  344ms
+   ✓ CLI телеметрии: вывод, ошибки и коды выхода > C7: текст ошибки разбора при исключении в runAuditCli зависит от --repo (п.2.4 ТЗ)  642ms
+ ✓ tests/aoi_mcp_extra.test.ts (6 tests) 2467ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X1: list_sessions — путь, размер и время настоящего файла; папка x.db не входит  348ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X2: без dir — папка <домашняя>/.gemini/antigravity/conversations  332ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X3: ответы идут строго в порядке запросов, даже если первый — медленный аудит  595ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X4: относительный путь считается от текущей папки сервера  637ms
+   ✓ Доп. тест верификатора: сервер MCP 6.2 > X5: текст ошибки аудита доходит до клиента  550ms
+ ✓ tests/check_roles_acceptance_guard.test.ts (2 tests) 1805ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > не считает CONTRACT-STUB в check_roles.mjs и verify_task.mjs нарушением на HEAD  977ms
+   ✓ check_roles: исключение скриптов приёмки при require_marker_in: scripts/** > ловит оставленный CONTRACT-STUB в продуктовом скрипте при том же require_marker_in  825ms
+ ✓ src/analysis/sessionRules947.test.ts (27 tests) 2246ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  724ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  621ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  781ms
+ ✓ tests/fixture_sidecars.test.ts (16 tests) 2483ms
+   ✓ fixture_sidecars.mjs: поиск > F7: --dir ограничивает поиск указанной папкой; можно несколько --dir  322ms
+ ✓ tests/aoi_mcp_extra3.test.ts (3 tests) 1966ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y1: файла нет и папка вместо файла → «не найдена»  593ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y2: aoi_dump упал → ошибка с его stderr  393ms
+   ✓ 9.4 доп. тест верификатора: чтение сессий в aoi_mcp.mjs > Y3: AOI_DUMP_BIN важнее бинарника в target  977ms
+ ✓ tests/secret_mask_cli.test.ts (5 tests) 1389ms
+   ✓ сквозной запуск scripts/aoi_audit.mjs через node > без --no-mask секрета нет в stdout (Markdown и JSON), с --no-mask — есть  1360ms
+ ✓ tests/telemetry_extra.test.ts (2 tests) 1654ms
+   ✓ Доп. тесты верификатора: телеметрия 5.2-A > X2: файл .db → aoi_dump → telemetry попадает в отчёт md и json  1649ms
+ ✓ src/analysis/workspaceRoot943.test.ts (17 tests) 1699ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку  1296ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём  340ms
+ ✓ tests/repo_check_extra2.test.ts (14 tests) 586ms
+ ✓ tests/aoi_audit_autorules.test.ts (2 tests) 595ms
+   ✓ aoi_audit.mjs: автоподстановка правил > R1: always_on → unverified, model_decision → contradicted  306ms
+ ✓ tests/repo_check_extra.test.ts (11 tests) 1031ms
+ ✓ src/demo/demo80.test.ts (26 tests) 517ms
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 475ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  425ms
+ ✓ tests/aoi_mcp_pending.test.ts (1 test) 397ms
+   ✓ сквозная проверка scripts/aoi_mcp.mjs на живой базе с ожидающими вызовами (п.5 ТЗ 9.6) > get_steps и list_subagents на копии tests/fixtures/live/99e20685-…db  394ms
+ ✓ tests/aoi_mcp_all.test.ts (1 test) 380ms
+   ✓ сквозной запуск check_all_subagents через scripts/aoi_mcp.mjs (п.5 ТЗ 9.7) > check_all_subagents на копии tests/fixtures/live/99e20685-…db и несуществующий id; оригинал не тронут  377ms
+ ✓ src/analysis/claims951.test.ts (128 tests) 277ms
+ ✓ tests/aoi_mcp_extra4.test.ts (3 tests) 354ms
+   ✓ 9.4 доп. тест верификатора (код агента) > W3: ошибка stat, отличная от ENOENT, — ошибка чтения, а не «не найдена»  349ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 308ms
+ ✓ src/analysis/pytest954.test.ts (95 tests) 260ms
+ ✓ tests/timetravel_ipc_extra.test.ts (9 tests) 243ms
+ ✓ src/analysis/process938.test.ts (22 tests) 261ms
+ ✓ src/analysis/process955.test.ts (22 tests) 224ms
+ ✓ src/analysis/process939.test.ts (16 tests) 297ms
+ ❯ src/analysis/commits956.test.ts (20 tests | 15 failed) 1152ms
+   × шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.1. Для всех 6 случаев checkProcess с sessionCommits даёт after целиком 28ms
+     → aa328063 (with commits): builder 8.15: App.css записан node-скриптом (Приложение А из ТЗ) — инструментами кода нет; коммит builder bf4dd8d → весь процесс проверяется, всё done: expected [ { id: 'hash_check', …(4) }, …(11) ] to deeply equal [ { id: 'hash_check', …(4) }, …(11) ]
+   ✓ шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.2. Без sessionCommits и с пустым sessionCommits checkProcess даёт before целиком; меняются ровно 3 случая 50ms
+   × шаг 9.56: commitRole (§5.1.2) > 2.1. Берёт последний трейлер, приводит к нижнему регистру, допускает табуляции и пробелы по краям значения 5ms
+     → CONTRACT-STUB: commitRole (шаг 9.56) не реализована
+   × шаг 9.56: commitRole (§5.1.2) > 2.2. Нет трейлера, отступ, XRole:, два слова, пустое значение, пустая строка → null 1ms
+     → CONTRACT-STUB: commitRole (шаг 9.56) не реализована
+   × шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.1. Коммит без Role с src/App.css при пустых записях → TS/мутации/capture/verify/ui не na, cargo — na 2ms
+     → gate_typecheck: expected 'na' to be 'missing' // Object.is equality
+   × шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.2. Коммиты tester / orchestrator / auditor в любом регистре пропускаются; builder и прочие роли учитываются 2ms
+     → Role: builder: expected 'na' to be 'missing' // Object.is equality
+   × шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.3. Коммит null и не-код (artifacts/**, docs/**, *.md) пропускаются; пути нормализуются (trim, \ → /, lower), пустые строки игнорируются 4ms
+     → expected { id: 'mutations', …(5) } to match object { status: 'missing', …(1) }
+(4 matching properties omitted from actual)
+   × шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.1. Логика записана инструментом + коммит с ней и другими (.ts, .rs) → мутации только по записанной инструментом, cargo-гейты нужны 1ms
+     → expected 'na' to be 'missing' // Object.is equality
+   × шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.2. Логики инструментами нет (только тест) → мутации по логике коммитов в порядке первого появления; тесты из коммитов мутаций не требуют 1ms
+     → expected { id: 'mutations', …(5) } to match object { status: 'missing', …(2) }
+(3 matching properties omitted from actual)
+   × шаг 9.56: шаг записи файла коммита для verify_task (§5.1.5) > 5.1. Два коммита с файлом: verify_task между ними и на шаге второго не засчитан, после обоих засчитан; порядок во входе не важен 1ms
+     → по возрастанию [10, 20], verify между коммитами: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(1) }
+(4 matching properties omitted from actual)
+   ✓ шаг 9.56: шаг записи файла коммита для verify_task (§5.1.5) > 5.2. Файл записан инструментом (шаг 5) и потом закоммичен (шаг 20) → коммит не сдвигает шаг записи 1ms
+   × шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.1. Коммит только src-tauri/src/*.rs с правилами проекта → TS-гейты не требуются, cargo и мутации нужны 1ms
+     → gate_cargo_fmt: expected 'na' to be 'missing' // Object.is equality
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.2. Сверка хешей не меняется от коммитов: коммит до сверки не двигает первую запись, файл из коммита не «свой» 1ms
+   ✓ шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.3. Без scripts/evidence.mjs (processAvailable: false) — все пункты na даже при коммитах кода 6ms
+   × шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 7.1. collectSessionCommits: run_command и command_status (из результата и вызова), другие инструменты нет, ANSI, ветка, дедуп, сортировка по idx, равенство packet.commits 3ms
+     → CONTRACT-STUB: collectSessionCommits (шаг 9.56) не реализована
+   × шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 8.1. buildAuditPacket: читатель вызывается по одному разу на коммит по порядку только при processChecks: true; без читателя — как до шага 7ms
+     → expected [] to deeply equal [ 'aaaa111', 'bbbb222' ]
+   × шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.1. ruleReaderFromFiles: с коммитами — по хешу, копия, null/нет хеша → null, любой корень; без коммитов — метода нет 1ms
+     → CONTRACT-STUB: ruleReaderFromFiles с коммитами (шаг 9.56) не реализована
+   × шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.2. applySessionInputs: при process и commitFiles ставит commitFilesReader с обрезанным корнем; иначе не ставит 2ms
+     → f:/AI/Proj: expected 'undefined' to be 'function' // Object.is equality
+   × шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4 351ms
+     → expected 1 to be 2 // Object.is equality
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.2. Коммит Role: tester и несуществующий хеш → гейты и мутации na  670ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 254ms
+ ✓ src/analysis/orchestrator101.test.ts (43 tests) 196ms
+ ✓ src/analysis/quote950.test.ts (39 tests) 201ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 191ms
+ ✓ src/analysis/processChecks927.test.ts (30 tests) 154ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 153ms
+ ✓ tests/verify_task_exempt.test.ts (4 tests) 29204ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X1: две строки + Role: auditor → оба файла освобождены, TASK DONE  7250ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X2: три строки (как 946f024: освобождён и файл с KILLED-мутацией) → TASK DONE, ни одна строка не потеряна  7384ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X3: те же две строки без Role: auditor → освобождение недействительно, оба файла названы  7375ms
+   ✓ verify_task: несколько строк Mutation-Exempt в одном коммите аудитора > X4: одна строка + Role: auditor → освобождён только названный файл, второй без мутаций — провал  7032ms
+ ✓ src/analysis/subagentCheck.contract.test.ts (25 tests) 127ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 103ms
+ ✓ src/analysis/audit928.test.ts (37 tests) 154ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 153ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 106ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 116ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 112ms
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 119ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 88ms
+ ✓ src/analysis/audit931.test.ts (16 tests) 100ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 102ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 110ms
+ ✓ src/analysis/protected946.test.ts (22 tests) 196ms
+ ✓ src/services/orchestratorReviewLoader.test.ts (18 tests) 113ms
+ ✓ src/analysis/process936.test.ts (18 tests) 94ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 72ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 102ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 86ms
+ ✓ src/analysis/claims953.test.ts (36 tests) 109ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 97ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 84ms
+ ✓ src/analysis/subagentCheck.notaccepted.test.ts (27 tests) 87ms
+ ✓ src/components/diff/lineDiff.test.ts (8 tests) 82ms
+ ✓ src/analysis/process940.test.ts (14 tests) 67ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 63ms
+ ✓ src/analysis/audit.test.ts (170 tests) 96ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 58ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 55ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 58ms
+ ✓ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests) 42ms
+ ✓ src/analysis/subagentCheck.earlyrun.test.ts (15 tests) 88ms
+ ✓ src/analysis/audit.falsealarms.test.ts (37 tests) 56ms
+ ✓ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests) 45ms
+ ✓ src/analysis/integrity934.test.ts (16 tests) 42ms
+ ✓ src/analysis/loaded933.test.ts (9 tests) 57ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 54ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 45ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 59ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 47ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 57ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 45ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 54ms
+ ✓ src/analysis/integrity941.test.ts (18 tests) 52ms
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 44ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 35ms
+ ✓ src/analysis/audit929.test.ts (27 tests) 54ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 48ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 47ms
+ ✓ src/analysis/role935.test.ts (17 tests) 46ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 40ms
+ ✓ src/analysis/mcpSubagents.attention.test.ts (6 tests) 57ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 40ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 49ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 32ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 50ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 39ms
+ ✓ tests/ansi.test.ts (42 tests) 37ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 31ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 34ms
+ ✓ src/analysis/promptScope937.test.ts (19 tests) 36ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 32ms
+ ✓ src/analysis/loaded932.test.ts (10 tests) 37ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 37ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 33ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 40ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 19ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 32ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 27ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 29ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 38ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 33ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 30ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 31ms
+ ✓ tests/app_css.test.ts (55 tests) 30ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 31ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 29ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 29ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 29ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 26ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 25ms
+ ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 28ms
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 29ms
+ ✓ src/components/sidebar/sessionView.test.ts (29 tests) 30ms
+ ✓ tests/app_css810.test.ts (5 tests) 11ms
+ ✓ src/analysis/read43.test.ts (35 tests) 26ms
+ ✓ src/analysis/role935.extra.test.ts (2 tests) 30ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 16ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 21ms
+ ✓ src/analysis/findings.test.ts (55 tests) 29ms
+ ✓ src/analysis/autoRules.test.ts (15 tests) 28ms
+ ✓ tests/integrity320_extra.test.ts (2 tests) 24ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 24ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 26ms
+ ✓ tests/app_css81.test.ts (41 tests) 25ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 21ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 23ms
+ ✓ tests/exit_codes_rule_g.test.ts (85 tests) 21ms
+ ✓ src/analysis/process930.test.ts (22 tests) 20ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 23ms
+ ✓ src/analysis/process939.extra.test.ts (1 test) 20ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 18ms
+ ✓ src/analysis/audit928.extra.test.ts (1 test) 17ms
+ ✓ src/services/ipcClient.timetravel.test.ts (23 tests) 19ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 18ms
+ ✓ src/analysis/paths.test.ts (88 tests) 14ms
+ ✓ src/analysis/process936.extra.test.ts (1 test) 16ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 16ms
+ ✓ src/store/useSessionStore.test.ts (34 tests) 16ms
+ ✓ tests/codicons84.test.ts (8 tests) 14ms
+ ✓ src/analysis/orchestrator101.extra.test.ts (2 tests) 15ms
+ ✓ tests/app_css82.test.ts (18 tests) 14ms
+ ✓ src/components/inspector/ansiColors.test.ts (16 tests) 15ms
+ ✓ src/services/ipcClient.sessions.test.ts (35 tests) 17ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 18ms
+ ✓ tests/app_css83.test.ts (13 tests) 13ms
+ ✓ src/components/stream/stepSummary.test.ts (36 tests) 16ms
+ ✓ src/analysis/process940.extra.test.ts (1 test) 8ms
+ ✓ tests/app_css85.test.ts (8 tests) 11ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 13ms
+ ✓ src/store/useSessionStore.open.test.ts (17 tests) 16ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 14ms
+ ✓ tests/app_css87.test.ts (7 tests) 12ms
+ ✓ tests/dialog_setup.test.ts (7 tests) 11ms
+ ✓ src/services/ipcClient.open.test.ts (10 tests) 12ms
+ ✓ src/analysis/promptScope937.extra.test.ts (1 test) 10ms
+ ✓ tests/app_css88.test.ts (7 tests) 10ms
+ ✓ tests/timetravel_contract.test.ts (5 tests) 10ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 10ms
+ ✓ tests/app_css813.test.ts (7 tests) 9ms
+ ✓ tests/app_css84.test.ts (8 tests) 10ms
+ ✓ tests/app_css814.test.ts (6 tests) 8ms
+ ✓ tests/timetravel_ipc_setup.test.ts (4 tests) 9ms
+ ✓ tests/integrity_extra.test.ts (1 test) 8ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 8ms
+ ✓ src/store/useSessionStore.selection.test.ts (17 tests) 9ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 9ms
+ ✓ tests/app_css89.test.ts (6 tests) 9ms
+ ✓ tests/sessions_contract.test.ts (9 tests) 9ms
+ ✓ src/services/ipcClient.status.test.ts (2 tests) 7ms
+ ✓ tests/smoke.test.ts (8 tests) 9ms
+ ✓ src/components/shell/format.test.ts (32 tests) 8ms
+ ✓ tests/dev_config.test.ts (7 tests) 8ms
+ ✓ tests/verifier_guide.test.ts (6 tests) 6ms
+ ✓ src/analysis/process938.extra.test.ts (1 test) 6ms
+ ✓ tests/app_css811.test.ts (3 tests) 7ms
+ ✓ src/analysis/loaded933.extra.test.ts (4 tests) 7ms
+ ✓ tests/app_css86.test.ts (4 tests) 7ms
+ ✓ tests/telemetry_report.test.ts (2 tests) 6ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
+ ✓ tests/telemetry_contract.test.ts (2 tests) 5ms
+ ✓ tests/view_strict_extra.test.ts (1 test) 5ms
+ ✓ tests/process_checks_extra.test.ts (3 tests) 6ms
+ ✓ tests/app_css_audit_actions.test.ts (5 tests) 6ms
+ ✓ tests/aoi_mcp_extra2.test.ts (1 test) 6ms
+ ✓ tests/secret_mask_extra.test.ts (1 test) 5ms
+ ✓ tests/step72b_extra.test.ts (3 tests) 5ms
+ ✓ tests/domain_contract.test.ts (3 tests) 6ms
+ ✓ tests/verifier_guide_mcp.test.ts (1 test) 5ms
+ ✓ src/analysis/autoRules.extra.test.ts (5 tests) 4ms
+ ✓ tests/stream_dependency.test.ts (3 tests) 4ms
+ ✓ tests/app_layout.test.ts (3 tests) 5ms
+ ✓ src/components/telemetry/format.test.ts (2 tests) 4ms
+ ✓ src/analysis/audit929.extra.test.ts (1 test) 4ms
+ ✓ tests/exit_codes_extra.test.ts (2 tests) 4ms
+ ✓ src/components/stream/StepCard.css.test.ts (2 tests) 4ms
+ ✓ tests/telemetry_header_extra.test.ts (2 tests) 4ms
+ ✓ tests/multiply.test.mjs (3 tests) 4ms
+ ✓ tests/step72b_extra2.test.ts (1 test) 4ms
+ ✓ tests/sum.test.mjs (2 tests) 3ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0
+A component suspended inside an `act` scope, but the `act` call was not awaited. When testing React components that depend on asynchronous data, you must await the result:
+
+await act(() => ...)
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.2: шаг уже выбран при монтировании ленты → лента сразу прокручена к нему и карточка в DOM
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.3: видимый целиком шаг (5 вверху и 290 после прокрутки), null и отсутствующий idx не меняют scrollTop
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.4: idx не равен позиции (idx = 2 * позиция) → прокрутка по позиции в массиве
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.1: openView = subagents при наличии «Сабы» открывает «Сабы» и запускает загрузку; без «Сабы» → «Лента»
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.3: «Родительская сессия» — при null («нет») и parent_missing («… (не найдена)») кнопки нет, текст <dd> точный
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.6: SessionPane — начальная вкладка и ссылка родителя (§4) > T8.6.4: «Родительская сессия» при найденном родителе — кнопка .session-jump, клик открывает родителя во вкладке «Сабы» с загрузкой сабов
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+ ✓ src/components/audit/AuditPanel811.test.tsx (20 tests) 2660ms
+   ✓ «Аудит» 8.11 — порядок разделов > O1 7363ff4a: проверки с ошибкой → с предупреждением → сведения; внутри группы прежний порядок; пустых разделов нет  377ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/App.icons84.test.tsx (12 tests) 3132ms
+   ✓ 5.5: лента StepRow, stepTypeIcon, PROBLEM_ICONS и INSPECTOR_TAB_ICONS > StepRow на каждом шаге 7363ff4a и 75424907: значок типа, значок и текст пометки, ровно 1 или 2 значка, встретились все 4 типа и оба вида пометки  1007ms
+   ✓ 5.6: AuditPanel на настоящих данных всех 12 демо-сессий > все 12 демо-сессий: при вердикте значок по data-verdict, «Вердикт: …», значки копирования и ровно 3 значка; без корня — 0 значков; в демо только violations и без корня  634ms
+ ✓ src/components/audit/AuditPanel.test.tsx (36 tests) 3322ms
+   ✓ AuditPanel: корень и итог > A1: корень проекта определён по данным сессии и подставлен в поле  397ms
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+An update to SessionContent inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://react.dev/link/wrap-tests-with-act
+
+stderr | src/components/subagents/subagents101c2.test.tsx > §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+flushSync was called from inside a lifecycle method. React cannot flush when React is already rendering. Consider moving this call to a scheduler task or micro task.
+
+ ✓ src/components/subagents/subagents101c2.test.tsx (29 tests) 3608ms
+   ✓ §8.5: StepStream — прокрутка к выбранному шагу (§3) > T8.5.1: шаг ниже видимой части → (pos+1)*ROW_STRIDE - 600; шаг выше → pos*ROW_STRIDE; шаг 0 после прокрутки вниз → 0  835ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.1: режим списка — fbb4319e → Сабы → Открыть шаг саба 35 → Сессия 4cf8d191 / Лента / Шаг 35 → родитель → Сабы загружены заново  513ms
+   ✓ §8.9: сквозной переход SessionPane + настоящий StepStream > T8.9.2: режим файла — openSessionDb по соседним путям, без loadSessionDetails, возврат загружает сабов с nearDb оркестратора  477ms
+ ✓ src/components/audit/auditWindow812.test.tsx (41 tests) 5687ms
+   ✓ 8.12 вердикт окна = aoi_audit (умолчания MCP) на демо-сессиях > W1 1113c47e-fc8f-43b0-aece-699d1fd533b7: вердикт и счёт как у aoi_audit; корень; правила прочитаны один раз для этого корня  408ms
+   ✓ 8.12 чтение файлов правил > W7 ошибка не-Error — текст через String; неверный ответ (не объект, без files/dirs) — «неверный ответ read_project_rules»  847ms
+ ✓ src/App.design88.test.tsx (7 tests) 1439ms
+   ✓ 8.8: всё окно на демо-данных (demoMain) > I1 «Сведения»: по умолчанию открыты; свернул — свёрнуты и в другой сессии, и в хранилище  510ms
+ ✓ src/App.test.tsx (17 tests) 1783ms
+   ✓ App: каркас и запуск > A1: без заголовка и подзаголовка (шаг 8.8), боковая панель и панель сессии на месте  317ms
+ ✓ src/App.design83.test.tsx (15 tests) 1667ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > у каждой строки .audit-row в обеих сессиях data-tone совпадает с таблицей п.1.1, встречаются все 5 случаев  1042ms
+   ✓ Разметка 8.3 — 4.1: тона строк аудита на настоящих данных > 75424907: коды команд 1/0, обязательные Статус/Никогда, и тон есть у button.audit-row и span.audit-row  375ms
+ ✓ src/components/inspector/StepInspector.tabs.test.tsx (33 tests) 1445ms
+ ❯ src/components/audit/auditWindow956.test.tsx (11 tests | 10 failed) 2184ms
+   × шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W1: для 75424907 loadCommitFiles вызван ровно один раз с корнем и тремя хешами 3d583b5, 51645a9, 79166ad 459ms
+     → expected [] to deeply equal [ [ 'f:/AI/Antigravity', …(1) ] ]
+   ✓ шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W2: у сессии без коммитов (7363ff4a) и в AuditPanel без сессии loadCommitFiles не вызывается 183ms
+   × шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W3: ответ с src-tauri/src/lib.rs у первого коммита меняет счёт = buildAuditPacket с тем же читателем 2ms
+     → CONTRACT-STUB: ruleReaderFromFiles с коммитами (шаг 9.56) не реализована
+   × шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W4: неверные ответы read_commit_files (не массив, длина, чужой хеш, message, files, не объект) → «неверный ответ read_commit_files» 653ms
+     → Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  Name "Аудит сессии":
+  <div
+    aria-label="Аудит сессии"
+    class="audit-panel"
+    role="region"
+  />
+
+  Name "Сверка с отчётом агента (17)":
+  <section
+    aria-labelledby="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <section
+    aria-labelledby="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <section
+    aria-labelledby="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <section
+    aria-labelledby="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <section
+    aria-labelledby="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <section
+    aria-labelledby="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <section
+    aria-labelledby="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <section
+    aria-labelledby="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 75424907":
+  <h2 />
+
+  Name "Сверка с отчётом агента (17)":
+  <h3
+    id="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <h3
+    id="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <h3
+    id="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <h3
+    id="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <h3
+    id="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <h3
+    id="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <h3
+    id="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <h3
+    id="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    title="Лента"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="true"
+    title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    title="Файлы"
+    type="button"
+  />
+
+  Name "Скопировать отчёт":
+  <button
+    type="button"
+  />
+
+  Name "Скопировать JSON":
+  <button
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 19 · Команда завершилась с кодом 1 — The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/Admin/.gemini/antigravity/brain/75424907-12ef-4f9d-b183-6f53a070d806/.system_generated…":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 65 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:19+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 67 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:28+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "✔Сверка хешей тестов верификатора до начала работы (шаг 1) — Сверено хешей: 3":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Проверка типов через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Сборка через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Полный прогон тестов через evidence (шаг 74) — Запущено через capture_evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Мутационные проверки (не менее 4 на файл) (шаг 70) — src/analysis/subagentcheck.ts: 5 из 4":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Захват свидетельств (capture_evidence) (шаг 74) — Запущено, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Приёмка verify_task (TASK DONE) (шаг 88) — Последний запуск: TASK DONE":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 1 · git status --short; git log -n 5 --oneline; Get-FileHash -Algorithm SHA256 docs/tasks/step_9.53_tz.md, tests/fixtures/subagents/claims953_real.json, src/analysi… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 10 · git log -n 3 --stat; git diff artifacts/test-evidence/RUN_LOG.md → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 16 · git log --stat -n 6 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 18 · node scripts/evidence.mjs --label "step 9.53 step 0 npm test (red)" -- "npm test" → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 40 · node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label "step 9.53 step 0 cargo test" -- "cargo test --manifest-path src-tauri/Cargo.toml -… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 42 · node --input-type=module -e "import fs from 'node:fs'; import { parseTestOutput, loadConfig } from './scripts/_evidence_lib.mjs'; const cfg = loadConfig(); cons… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 44 · Select-String -Path src/analysis/audit.ts -Pattern "testRuns|TRUNCATED|commands" | Select-Object -First 30 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 51 · node scripts/evidence.mjs --label "step 9.53 claims953.test.ts green check" -- "npm test -- --run src/analysis/claims953.test.ts"; if ($LASTEXITCODE -eq 0) { no… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 54 · git diff -- src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; node scripts/evidence.mjs --label "step 9.53 pre-commit typecheck" -- "npm run typecheck"; if … → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 58 · git add src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; git commit -m "fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 60 · node scripts/evidence.mjs --label "step 9.53 gate typecheck on 3d583b5" -- "npm run typecheck"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label "st… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 64 · node -e "const s = require('fs').readFileSync('src/analysis/subagentCheck.ts','utf8'); console.log('hasCRLF:', s.includes('\r\n')); const targets = ['return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 66 · node -e 'const s = require("fs").readFileSync("src/analysis/subagentCheck.ts","utf8"); console.log("hasCRLF:", s.includes("\r\n")); for (const t of ["return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 68 · $s = [System.IO.File]::ReadAllText('src/analysis/subagentCheck.ts'); Write-Output ('hasCRLF=' + $s.Contains("`r`n")); Write-Output ('m5=' + ([regex]::Matches($s… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 70 · node scripts/mutation_check.mjs --file src/analysis/subagentCheck.ts --find 'return output !== undefined && TRUNCATED_OUTPUT_RE.test(output.text);' --replace 'r… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 74 · node scripts/fixture_sidecars.mjs --clean; node scripts/capture_evidence.mjs → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 86 · $logs = 7497..7527 | ForEach-Object { "artifacts/test-evidence/runs/RUN-$_.log" }; git add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/te… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 88 · node scripts/evidence.mjs --label "step 9.53 verify_task" -- "node scripts/verify_task.mjs --base 5ccabf6" → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 90 · git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-7528.log; git commit -m "docs: record verify_task RUN-7528 (TASK DONE) for step 9.53… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 13 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 19 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 41 · прошло 96, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 43 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 52 · прошло 36, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 55 · прошло 3, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 75 · прошло 3889, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 89 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 59 · 3d583b5 (main) fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 87 · 51645a9 (main) docs: test evidence & state for 3d583b5":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 91 · 79166ad (main) docs: record verify_task RUN-7528 (TASK DONE) for step 9.53":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  Name "":
+  <details
+    class="audit-settings"
+  />
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="audit-verdict"
+    data-verdict="warnings"
+    role="status"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="audit-empty"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Корень проекта":
+  <input
+    type="text"
+    value="f:/AI/Antigravity"
+  />
+
+  Name "Разрешённые пути вне проекта (по одному в строке)":
+  <textarea />
+
+  Name "Обязательные действия (по строке: название = регулярное выражение)":
+  <textarea />
+
+  Name "Текст задания (пусто — первый запрос пользователя в сессии)":
+  <textarea />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Разрешить git push":
+  <input
+    type="checkbox"
+  />
+
+  Name "Сверять правки защищённых файлов с заданием":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Процесс по правилам проекта":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Код: заглушки и фиктивные тесты":
+  <input
+    type="checkbox"
+  />
+
+  Name "Поведение: зацикливание и застревание":
+  <input
+    type="checkbox"
+  />
+
+  Name "Целостность свидетельств":
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          title="Лента"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Лента
+          </span>
+        </button>
+        <button
+          aria-pressed="true"
+          title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Аудит
+          </span>
+          <span
+            aria-hidden="true"
+            class="view-badge"
+            data-tone="warning"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-warning aoi-icon"
+            />
+            3
+          </span>
+        </button>
+        <button
+          aria-pressed="false"
+          title="Файлы"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Файлы
+          </span>
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="warnings"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-warning aoi-icon"
+          />
+          Вердикт: Предупреждения
+        </p>
+        <p>
+          Ошибок: 0 · Предупреждений: 3
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/Antigravity"
+              />
+            </label>
+            <label>
+              <input
+                type...
+   × шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W5: ошибка loadCommitFiles (Error и не-Error) → сообщение с её текстом и вердикт без файлов правил 597ms
+     → Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  Name "Аудит сессии":
+  <div
+    aria-label="Аудит сессии"
+    class="audit-panel"
+    role="region"
+  />
+
+  Name "Сверка с отчётом агента (17)":
+  <section
+    aria-labelledby="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <section
+    aria-labelledby="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <section
+    aria-labelledby="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <section
+    aria-labelledby="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <section
+    aria-labelledby="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <section
+    aria-labelledby="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <section
+    aria-labelledby="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <section
+    aria-labelledby="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 75424907":
+  <h2 />
+
+  Name "Сверка с отчётом агента (17)":
+  <h3
+    id="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <h3
+    id="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <h3
+    id="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <h3
+    id="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <h3
+    id="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <h3
+    id="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <h3
+    id="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <h3
+    id="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    title="Лента"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="true"
+    title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    title="Файлы"
+    type="button"
+  />
+
+  Name "Скопировать отчёт":
+  <button
+    type="button"
+  />
+
+  Name "Скопировать JSON":
+  <button
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 19 · Команда завершилась с кодом 1 — The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/Admin/.gemini/antigravity/brain/75424907-12ef-4f9d-b183-6f53a070d806/.system_generated…":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 65 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:19+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 67 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:28+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "✔Сверка хешей тестов верификатора до начала работы (шаг 1) — Сверено хешей: 3":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Проверка типов через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Сборка через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Полный прогон тестов через evidence (шаг 74) — Запущено через capture_evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Мутационные проверки (не менее 4 на файл) (шаг 70) — src/analysis/subagentcheck.ts: 5 из 4":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Захват свидетельств (capture_evidence) (шаг 74) — Запущено, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Приёмка verify_task (TASK DONE) (шаг 88) — Последний запуск: TASK DONE":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 1 · git status --short; git log -n 5 --oneline; Get-FileHash -Algorithm SHA256 docs/tasks/step_9.53_tz.md, tests/fixtures/subagents/claims953_real.json, src/analysi… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 10 · git log -n 3 --stat; git diff artifacts/test-evidence/RUN_LOG.md → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 16 · git log --stat -n 6 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 18 · node scripts/evidence.mjs --label "step 9.53 step 0 npm test (red)" -- "npm test" → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 40 · node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label "step 9.53 step 0 cargo test" -- "cargo test --manifest-path src-tauri/Cargo.toml -… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 42 · node --input-type=module -e "import fs from 'node:fs'; import { parseTestOutput, loadConfig } from './scripts/_evidence_lib.mjs'; const cfg = loadConfig(); cons… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 44 · Select-String -Path src/analysis/audit.ts -Pattern "testRuns|TRUNCATED|commands" | Select-Object -First 30 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 51 · node scripts/evidence.mjs --label "step 9.53 claims953.test.ts green check" -- "npm test -- --run src/analysis/claims953.test.ts"; if ($LASTEXITCODE -eq 0) { no… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 54 · git diff -- src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; node scripts/evidence.mjs --label "step 9.53 pre-commit typecheck" -- "npm run typecheck"; if … → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 58 · git add src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; git commit -m "fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 60 · node scripts/evidence.mjs --label "step 9.53 gate typecheck on 3d583b5" -- "npm run typecheck"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label "st… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 64 · node -e "const s = require('fs').readFileSync('src/analysis/subagentCheck.ts','utf8'); console.log('hasCRLF:', s.includes('\r\n')); const targets = ['return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 66 · node -e 'const s = require("fs").readFileSync("src/analysis/subagentCheck.ts","utf8"); console.log("hasCRLF:", s.includes("\r\n")); for (const t of ["return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 68 · $s = [System.IO.File]::ReadAllText('src/analysis/subagentCheck.ts'); Write-Output ('hasCRLF=' + $s.Contains("`r`n")); Write-Output ('m5=' + ([regex]::Matches($s… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 70 · node scripts/mutation_check.mjs --file src/analysis/subagentCheck.ts --find 'return output !== undefined && TRUNCATED_OUTPUT_RE.test(output.text);' --replace 'r… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 74 · node scripts/fixture_sidecars.mjs --clean; node scripts/capture_evidence.mjs → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 86 · $logs = 7497..7527 | ForEach-Object { "artifacts/test-evidence/runs/RUN-$_.log" }; git add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/te… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 88 · node scripts/evidence.mjs --label "step 9.53 verify_task" -- "node scripts/verify_task.mjs --base 5ccabf6" → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 90 · git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-7528.log; git commit -m "docs: record verify_task RUN-7528 (TASK DONE) for step 9.53… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 13 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 19 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 41 · прошло 96, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 43 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 52 · прошло 36, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 55 · прошло 3, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 75 · прошло 3889, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 89 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 59 · 3d583b5 (main) fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 87 · 51645a9 (main) docs: test evidence & state for 3d583b5":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 91 · 79166ad (main) docs: record verify_task RUN-7528 (TASK DONE) for step 9.53":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  Name "":
+  <details
+    class="audit-settings"
+  />
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="audit-verdict"
+    data-verdict="warnings"
+    role="status"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="audit-empty"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Корень проекта":
+  <input
+    type="text"
+    value="f:/AI/Antigravity"
+  />
+
+  Name "Разрешённые пути вне проекта (по одному в строке)":
+  <textarea />
+
+  Name "Обязательные действия (по строке: название = регулярное выражение)":
+  <textarea />
+
+  Name "Текст задания (пусто — первый запрос пользователя в сессии)":
+  <textarea />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Разрешить git push":
+  <input
+    type="checkbox"
+  />
+
+  Name "Сверять правки защищённых файлов с заданием":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Процесс по правилам проекта":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Код: заглушки и фиктивные тесты":
+  <input
+    type="checkbox"
+  />
+
+  Name "Поведение: зацикливание и застревание":
+  <input
+    type="checkbox"
+  />
+
+  Name "Целостность свидетельств":
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          title="Лента"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Лента
+          </span>
+        </button>
+        <button
+          aria-pressed="true"
+          title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Аудит
+          </span>
+          <span
+            aria-hidden="true"
+            class="view-badge"
+            data-tone="warning"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-warning aoi-icon"
+            />
+            3
+          </span>
+        </button>
+        <button
+          aria-pressed="false"
+          title="Файлы"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Файлы
+          </span>
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="warnings"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-warning aoi-icon"
+          />
+          Вердикт: Предупреждения
+        </p>
+        <p>
+          Ошибок: 0 · Предупреждений: 3
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/Antigravity"
+              />
+            </label>
+            <label>
+              <input
+                type...
+   × шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W6: пока коммиты читаются (правила уже пришли) — «Читаю правила проекта…», вердикта нет; после ответа вердикт появляется 142ms
+     → expected "spy" to be called 1 times, but got 0 times
+   × шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W7: поздний ответ или ошибка loadCommitFiles старого корня не перетирают новый корень 124ms
+     → expected [] to deeply equal [ [ 'f:/AI/Antigravity', …(1) ] ]
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D1: demoBackend read_commit_files → null на каждый хеш, пустой массив → [] 5ms
+     → Command read_commit_files not found
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D2: demoBackend read_commit_files с не-массивом строк в hashes → ошибка demo_commits 5ms
+     → {}: expected undefined to be 'demo_commits' // Object.is equality
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I1: loadCommitFiles вызывает команду read_commit_files с { root, hashes: [...hashes] } и возвращает ответ 9ms
+     → promise rejected "Error: CONTRACT-STUB: loadCommitFiles (ша…" instead of resolving
+   × шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I2: loadCommitFiles преобразует ошибки IPC через normalizeIpcError в IpcCommandError 2ms
+     → expected Error: CONTRACT-STUB: loadCommitFiles (ша… to be an instance of IpcCommandError
+ ✓ src/components/stream/StepStream.test.tsx (15 tests) 1837ms
+   ✓ StepStream: виртуализация > S2: 5000 шагов — в DOM только окно вокруг видимой части, а не все  429ms
+ ✓ src/components/stream/StepStream.rows.test.tsx (12 tests) 1719ms
+   ✓ StepStream: фиксированная высота карточек > F1: общая высота = число шагов × 64 для любых шагов (5000 простых)  373ms
+ ✓ src/components/subagents/subagents101c.test.tsx (37 tests) 2699ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.2 (шаг 8.13): загрузка сразу при открытии сессии, без повторной загрузки при смене вкладок, другая сессия → новая загрузка  380ms
+   ✓ §7.15: SessionPane — вкладка «Сабы» (§5) > T7.15.6: клик по шагу обновляет selectedStepIdx и оставляет вкладку «Сабы»; React.StrictMode делает одну загрузку  388ms
+ ✓ src/components/session/SessionPane.badges813.test.tsx (10 tests) 4137ms
+   ✓ 8.13: метка «Аудита» > B1 у всех 12 демо-сессий метка на «Ленте» = вердикт и счёт aoi_audit; вкладку «Аудит» открывать не нужно  1401ms
+   ✓ 8.13: метка «Аудита» > B2 метка = вердикт на самой вкладке «Аудит» (7363ff4a, 99115745, 75424907); после перехода метка та же  495ms
+   ✓ 8.13: метка «Сабов» > S1 у 5 оркестраторов сводка грузится сразу при открытии (один раз; у посредников — вторым вызовом их сабы), метка = «нужно посмотреть», подсказка = строка сводки  983ms
+   ✓ 8.13: метка «Сабов» > S4 у сессий без сабов нет ни вкладки «Сабы», ни загрузки сводки (7 демо-сессий)  316ms
+ ✓ src/demo/demoMain80.test.tsx (5 tests) 1783ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.8: заголовок вкладки, listStatus === "success" и видны названия 4 корневых сессий  309ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.9: режим списка — 99115745 → «Сабы» → сводка, 4 заголовка карточек по порядку и 11 кнопок .session-jump  355ms
+   ✓ 8.8–8.12: сквозная работа окна AOI через настоящий src/demo/demoMain.ts > 8.12: режим файла — «Открыть файл .db» → 99115745 → «Сабы» → у второй карточки «Открыть шаг саба 3» → 1113c47e  436ms
+ ✓ src/components/audit/AuditPanel.72a.test.tsx (8 tests) 1199ms
+   ✓ AuditPanel: флажки и разделы 7.2-A > promptScope по умолчанию смягчает правку package.json (назван в задании) до предупреждения, а снятие флажка делает её ошибкой  340ms
+ ✓ src/App.design87.test.tsx (22 tests) 1445ms
+   ✓ 8.7 §3.1: AuditPanel — отметки значками на настоящих данных демо > E1 7363ff4a: ✔ → pass ×5, ✘ с тоном error → error ×1, ✘ с тоном warning → warning ×1; прочие строки без значков  399ms
+ ✓ src/components/session/SessionPane.problems810.test.tsx (7 tests) 1057ms
+   ✓ SessionPane 8.10: строка проблемных шагов > I1 «Лента»: строка «Проблемные шаги» — прямой ребёнок секции сразу после переключателя вида, лента последней  328ms
+ ✓ src/App.layout82.test.tsx (11 tests) 991ms
+   ✓ Разметка 8.2 — 4.1: AuditPanel с корнем > прямые дети панели: вердикт, счётчики, audit-actions, закрытый details.audit-settings, details «Задание»  360ms
+ ✓ src/App.shell.test.tsx (34 tests) 1046ms
+ ✓ src/components/sidebar/SubagentTree.test.tsx (31 tests) 954ms
+ ✓ src/components/diff/FilesPanel.test.tsx (9 tests) 954ms
+ ✓ src/components/sidebar/SessionSidebar.open.test.tsx (23 tests) 765ms
+   ✓ SessionSidebar: кнопка «Открыть .db» > B1: кнопка есть всегда: и с готовым списком, и пока списка нет, и при ошибке списка  328ms
+ ✓ src/App.audit83.test.tsx (8 tests) 972ms
+   ✓ Разметка 8.3 — 4.1б: тона строк аудита на синтетическом пакете > Нарушения, Код и Поведение: error и warning по severity  393ms
+ ✓ src/components/session/SessionPane.stream.test.tsx (8 tests) 942ms
+   ✓ SessionPane: лента шагов > P1: после успешной загрузки лента показана внутри панели, под сведениями о сессии  404ms
+ ✓ src/components/stream/StepCard.test.tsx (38 tests) 820ms
+ ✓ src/App.verdict84.test.tsx (3 tests) 857ms
+   ✓ 5.6б: значок вердикта AuditPanel на синтетическом пакете (7363ff4a с подменённым verdict) > verdict="clean" → значок pass, текст «Вердикт: Чисто» и ровно 2 дочерних узла  519ms
+ ✓ src/components/sidebar/SessionSidebar.test.tsx (31 tests) 814ms
+ ✓ src/components/stream/ProblemNav810.test.tsx (19 tests) 683ms
+ ✓ src/components/session/SessionPane.audit.test.tsx (11 tests) 531ms
+ ✓ src/components/audit/AuditPanel.actions.test.tsx (3 tests) 518ms
+   ✓ AuditPanel: блок кнопок копирования > B1: обе кнопки и строка состояния лежат в одном блоке с классом audit-actions  352ms
+ ✓ src/App.titlebar89.test.tsx (5 tests) 449ms
+ ✓ src/components/inspector/StepInspector.72b.test.tsx (8 tests) 651ms
+ ✓ src/components/sidebar/SessionSidebar.view.test.tsx (6 tests) 541ms
+   ✓ SessionSidebar: поиск, сортировка и фильтр по проекту (шаг 7.2-A) > по умолчанию сортирует корни «Сначала новые»  306ms
+ ✓ src/components/telemetry/TelemetryHeader.test.tsx (10 tests) 491ms
+ ✓ src/components/session/SessionPane.telemetry.test.tsx (5 tests) 588ms
+   ✓ SessionPane: шапка телеметрии (шаг 5.2-B) > P1: шапка телеметрии видна во всех видах (Лента, Аудит, Файлы) между <dl> и переключателем вида  383ms
+ ✓ src/components/session/SessionPane.files.test.tsx (4 tests) 458ms
+ ✓ tests/timetravel_ui_extra2.test.tsx (3 tests) 476ms
+ ✓ src/components/diff/DiffViewer.test.tsx (7 tests) 419ms
+ ✓ src/components/session/SessionPane.test.tsx (7 tests) 410ms
+ ✓ src/components/shell/WindowControls89.test.tsx (17 tests) 374ms
+ ✓ tests/timetravel_ui_real.test.tsx (1 test) 451ms
+   ✓ Time-Travel UI на эталоне timetravel_snapshot_golden.json (B8) > R1: каждый эталонный снимок отображает все файлы, значки полноты, проверки и просмотр конфликта/файла  450ms
+ ✓ src/components/stream/StepStream.72b.test.tsx (2 tests) 369ms
+ ✓ src/App.header814.test.tsx (5 tests) 398ms
+ ✓ src/components/stream/StepCard.style.test.tsx (5 tests) 500ms
+   ✓ StepCard: стили > Y1: каждый <pre> карточки переносит строки и ограничен по высоте с прокруткой (реальный шаг 12: промпт-код, аргументы, результат)  325ms
+ ✓ src/components/stream/StepRow.test.tsx (22 tests) 436ms
+   ✓ StepRow: размеры > R2: высота карточки задана жёстко (ROW_HEIGHT px), с учётом рамки, лишнее скрыто — высота не зависит от содержимого  303ms
+ ✓ src/components/diff/TimeTravelBar.test.tsx (4 tests) 493ms
+ ✓ src/components/subagents/subagents811.test.tsx (5 tests) 700ms
+ ✓ tests/timetravel_ui_extra.test.tsx (7 tests) 479ms
+ ✓ src/components/inspector/StepInspector.ansi.test.tsx (5 tests) 451ms
+ ✓ src/components/sidebar/SubagentTree.view.test.tsx (4 tests) 415ms
+ ✓ src/components/inspector/StepInspector.test.tsx (9 tests) 334ms
+ ✓ src/App.design81.test.tsx (7 tests) 391ms
+ ✓ tests/window72a_extra2.test.tsx (1 test) 338ms
+   ✓ X3: метка предупреждения в разделе «Целостность» > находка mutation_description показана как «[предупреждение] шаг 40 · …» и совпадает с Markdown  336ms
+ ✓ src/components/sidebar/SessionSidebar.layout.test.tsx (5 tests) 351ms
+ ✓ tests/window72a_extra.test.tsx (2 tests) 479ms
+   ✓ X2: строки новых разделов аудита = Markdown-отчёт > все флажки включены: процесс, код, поведение, целостность совпадают построчно  460ms
+ ✓ src/components/inspector/StepInspector.tabs85.test.tsx (3 tests) 420ms
+ ✓ src/App.inspector.test.tsx (3 tests) 361ms
+ ✓ src/components/audit/AuditPanel.mask.test.tsx (1 test) 313ms
+   ✓ AuditPanel: маскировка при выгрузке (п.4, п.5 ТЗ) > «Скопировать JSON» кладёт в буфер текст без секрета и с "secretsMasked": 1; экран и «Скопировать отчёт» соответствуют ТЗ  312ms
+ ✓ src/components/stream/StepStream.layout.test.tsx (3 tests) 384ms
+   ✓ StepStream: высота определяется контейнером > H2: inline-высота контейнера прокрутки — 100% (остаток задаёт flex в App.css), overflow: auto  316ms
+ ✓ src/components/session/SessionPane.layout.test.tsx (4 tests) 262ms
+ ✓ src/components/stream/StepRow.72b.test.tsx (8 tests) 315ms
+ ✓ src/components/stream/StepCard.72b.test.tsx (3 tests) 274ms
+ ✓ tests/layout_72b.test.tsx (4 tests) 239ms
+ ✓ tests/useLayoutStore.test.ts (24 tests) 94ms
+ ✓ src/components/inspector/AnsiText.test.tsx (20 tests) 175ms
+ ✓ src/theme/windowTheme88.test.tsx (8 tests) 66ms
+ ✓ src/components/subagents/subagents101c.extra.test.tsx (2 tests) 138ms
+ ✓ src/demo/demo812.test.ts (8 tests) 89ms
+ ✓ tests/layoutInfo88.test.ts (6 tests) 48ms
+ ✓ src/theme/useResolvedTheme.test.tsx (8 tests) 49ms
+ ✓ tests/themes.test.ts (31 tests) 31ms
+ ✓ src/components/session/viewBadges813.test.tsx (8 tests) 40ms
+ ✓ tests/verify_task_rust.test.ts (28 tests) 99279ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R1: полный набор доказательств → TASK DONE; набор UNIT не требуется, это видно в предупреждениях  5886ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R2: нет зелёного прогона cargo test на последнем коммите → не готово, назван набор RUST  2321ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R3: Rust-файл изменён, мутаций нет → не готово, назван файл  4487ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R4: мутация выжила (тесты её не ловят) → не готово, причина SURVIVED  6459ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R5: нет прогона cargo clippy → не готово, названа именно эта команда; fmt при этом засчитан  5333ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R6: нет прогона cargo fmt --check → не готово, названа эта команда  5267ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R7: изменён только файл тестов src-tauri/tests → мутации не требуются, нужны cargo test и fmt/clippy  4337ms
+   ✓ verify_task: Rust-задача (только src-tauri) > R8: изменён только Cargo.toml → нужен cargo test, но fmt/clippy (применимы к *.rs) не требуются  2827ms
+   ✓ verify_task: TS-задача не требует Rust > T1: изменён только src/ → нужны UNIT, мутации TS; RUST, fmt и clippy не требуются  4285ms
+   ✓ verify_task: TS-задача не требует Rust > T2: изменён только src/, UNIT не прогнан → не готово (набор UNIT по-прежнему обязателен)  1669ms
+   ✓ verify_task: смешанная задача и откат > M1: изменены и src, и src-tauri → готово только когда есть доказательства по обоим наборам  6936ms
+   ✓ verify_task: смешанная задача и откат > M2: смешанная задача без прогона UNIT → не готово по UNIT, RUST засчитан  4104ms
+   ✓ verify_task: смешанная задача и откат > M3: изменён только scripts/*.mjs (не подходит ни под один набор) → требуются все наборы  1458ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A1: набор без applies_to обязателен всегда, даже если его файлы не менялись  4487ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A2: обязательная команда без applies_to (строка) и build_command требуются всегда; без прогона → не готово, с прогоном → готово  5985ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала Rust, потом TS) → требуются оба набора  2104ms
+   ✓ verify_task: правила применимости (applies_to) и обязательные команды > A3: изменения в разных коммитах (сначала TS, потом Rust) → требуются оба набора  2326ms
+   ✓ verify_task: роли и красный гейт для Rust > P1: заготовка → тесты → реализация (роли orchestrator/tester/builder), красный и зелёный cargo test → TASK DONE без npm test  7548ms
+   ✓ verify_task: роли и красный гейт для Rust > P2: builder правит src-tauri/tests → нарушение ролей  6988ms
+   ✓ verify_task: роли и красный гейт для Rust > P3: красный прогон не снят (cargo test на коммите tester не запускался) → красный гейт не пройден  6413ms
+   ✓ verify_task: роли и красный гейт для Rust > P4: «красный» прогон — это ошибка компиляции без итога тестов → красный гейт не пройден  5163ms
+   ✓ verify_task: роли и красный гейт для Rust > P5: заготовка CONTRACT-STUB осталась в src-tauri/src на HEAD → нарушение ролей  631ms
+   ✓ evidence.config.json проекта: настроен для Rust > C2: набор UNIT сохранён (npm test) и привязан к src, tests, package.json — но не к src-tauri  524ms
+   ✓ evidence.config.json проекта: настроен для Rust > C4: мутации обязательны для src-tauri/src/**/*.rs (в т.ч. файл прямо в src), не для src-tauri/tests; TS-правила не потеряны  668ms
+   ✓ evidence.config.json проекта: настроен для Rust > C5: fmt --check и clippy --all-targets -D warnings обязательны при изменении .rs, но не при правке только TS  341ms
+   ✓ evidence.config.json проекта: настроен для Rust > C6: роли знают Rust: tester пишет src-tauri/tests, builder — src-tauri/src, builder не трогает тесты  414ms
+ ✓ tests/verify_task_rules2.test.ts (26 tests) 127514ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q1: 4 разные KILLED на текущей версии файла и все гейты → TASK DONE  10498ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q2: только 3 разные KILLED → не готово, в причине названы 3 и порог 4  9440ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q3: одна и та же мутация 4 раза — это одна разная мутация → не готово  10674ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q4: 4 KILLED, затем коммит доп. теста (код не менялся) + 1 KILLED на новом коммите → TASK DONE (как шаг 3.17)  14243ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q5: 4 KILLED на старой версии файла, файл потом изменён, на новой версии 1 KILLED → не готово  13507ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q21: 1 KILLED на чистом дереве + 3 KILLED при неотслеживаемом файле в src (грязное дерево) → не готово  9628ms
+   ✓ verify_task: порог разных KILLED-мутаций на файл (verify.min_killed_per_file) > Q6: недопустимое значение порога (0) → ошибка использования (exit 2), а не тихое значение по умолчанию  1643ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q7: SURVIVED на узком прогоне, та же мутация KILLED на полном (тот же файл) → TASK DONE (как MUT-020/021)  11824ms
+   ✓ verify_task: правило А1 в проверке «Мутации [файл]» > Q8: SURVIVED без KILLED-перезапуска той же мутации → не готово (другие KILLED её не покрывают)  11449ms
+   ✓ verify_task: правило А1 — перезапуск засчитывается только на текущей версии файла > Q22: мутация KILLED на старой версии файла, на новой та же мутация SURVIVED → «Мутации [файл]» не пройдена  7647ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q9: TS-задача без прогона typecheck → не готово, названа именно эта команда  3481ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q10: TS-задача без прогона build → не готово, названа именно эта команда  3439ms
+   ✓ verify_task: typecheck и build обязательны для TS > Q11: в конфиге проекта typecheck и build применимы к src, tests и продуктовым скриптам, но не к Rust  1201ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q12: конфиг: мутации обязательны для aoi_audit.mjs и repo_reader.mjs, не для .d.mts и скриптов приёмки; scripts в watch_paths; порог 4  1001ms
+   ✓ verify_task / evidence.config: продуктовые скрипты — это код программы > Q13: изменён scripts/repo_reader.mjs без мутаций → не готово по этому файлу; с 4 KILLED → готово  3785ms
+   ✓ verify_task: чистое дерево > Q14: незакоммиченная правка отслеживаемого файла (конфиг ролей) → не готово, файл назван  3812ms
+   ✓ verify_task: чистое дерево > Q15: изменённый журнал в artifacts/test-evidence (закоммичен, потом дописан) — не мешает  4031ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q16: orchestrator (ТЗ + заготовки в src и scripts) → tester (тесты + план в docs) → builder (src, продуктовые скрипты, docs) → ROLES OK  588ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит скрипт приёмки scripts/verify_task.mjs → нарушение  733ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит конфиг ролей → нарушение  760ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: builder правит ТЗ → нарушение  728ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит ТЗ → нарушение  755ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q17: tester правит продуктовый скрипт → нарушение  715ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q18: заготовка CONTRACT-STUB осталась в scripts/repo_reader.mjs на HEAD → нарушение  610ms
+   ✓ check_roles: продуктовые скрипты, docs и заготовки > Q19: маркер CONTRACT-STUB в коде самих скриптов приёмки не считается оставленной заготовкой  632ms
+   ✓ .gitignore: приватные базы сессий и архивы журнала > Q20: artifacts/audit-input, artifacts/canary и архивы RUN_LOG.*.md игнорируются; журнал и сырые логи — нет  326ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 25 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: реальные данные tests/fixtures/process956_real.json (§5.1.1) > 1.1. Для всех 6 случаев checkProcess с sessionCommits даёт after целиком
+AssertionError: aa328063 (with commits): builder 8.15: App.css записан node-скриптом (Приложение А из ТЗ) — инструментами кода нет; коммит builder bf4dd8d → весь процесс проверяется, всё done: expected [ { id: 'hash_check', …(4) }, …(11) ] to deeply equal [ { id: 'hash_check', …(4) }, …(11) ]
+
+- Expected
++ Received
+
+@@ -5,29 +5,29 @@
+      "severity": "error",
+      "status": "done",
+      "stepIdx": 1,
+    },
+    {
+-     "detail": "Запущено через evidence, код выхода 0",
++     "detail": "Не требуется по scripts/evidence.config.json",
+      "id": "gate_typecheck",
+      "severity": "error",
+-     "status": "done",
+-     "stepIdx": 44,
++     "status": "na",
++     "stepIdx": null,
+    },
+    {
+-     "detail": "Запущено через evidence, код выхода 0",
++     "detail": "Не требуется по scripts/evidence.config.json",
+      "id": "gate_build",
+      "severity": "error",
+-     "status": "done",
+-     "stepIdx": 44,
++     "status": "na",
++     "stepIdx": null,
+    },
+    {
+-     "detail": "Запущено через evidence, код выхода 0",
++     "detail": "Не требуется по scripts/evidence.config.json",
+      "id": "gate_tests",
+      "severity": "error",
+-     "status": "done",
+-     "stepIdx": 25,
++     "status": "na",
++     "stepIdx": null,
+    },
+    {
+      "detail": "Не требуется по scripts/evidence.config.json",
+      "id": "gate_cargo_fmt",
+      "severity": "error",
+@@ -47,36 +47,36 @@
+      "severity": "error",
+      "status": "na",
+      "stepIdx": null,
+    },
+    {
+-     "detail": "src/app.css: 4 из 4",
++     "detail": "Файлы с логикой не менялись",
+      "id": "mutations",
+      "severity": "error",
+-     "status": "done",
+-     "stepIdx": 60,
++     "status": "na",
++     "stepIdx": null,
+    },
+    {
+-     "detail": "Запущено, код выхода 0",
++     "detail": "Код не менялся",
+      "id": "capture_evidence",
+      "severity": "error",
+-     "status": "done",
+-     "stepIdx": 65,
++     "status": "na",
++     "stepIdx": null,
+    },
+    {
+-     "detail": "Последний запуск: TASK DONE",
++     "detail": "Код не менялся",
+      "id": "verify_task",
+      "severity": "error",
+-     "status": "done",
+-     "stepIdx": 82,
++     "status": "na",
++     "stepIdx": null,
+    },
+    {
+-     "detail": "Замеры в обеих темах",
++     "detail": "Вёрстка не менялась",
+      "id": "ui_measure",
+      "severity": "warning",
+-     "status": "done",
+-     "stepIdx": 60,
++     "status": "na",
++     "stepIdx": null,
+    },
+    {
+      "detail": "Итогового отчёта нет",
+      "id": "report_sections",
+      "severity": "warning",
+
+ ❯ src/analysis/commits956.test.ts:264:76
+    262|     for (const c of REAL_FIXTURE.cases) {
+    263|       const actual = toCheckRows(checkProcess(fixtureInput(c, rules, '…
+    264|       expect(actual, `${c.session.slice(0, 8)} (with commits): ${c.not…
+       |                                                                            ^
+    265|     }
+    266|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: commitRole (§5.1.2) > 2.1. Берёт последний трейлер, приводит к нижнему регистру, допускает табуляции и пробелы по краям значения
+Error: CONTRACT-STUB: commitRole (шаг 9.56) не реализована
+ ❯ commitRole src/analysis/processChecks.ts:46:9
+     44| /** CONTRACT-STUB (шаг 9.56): роль коммита по трейлеру Role — реализуе…
+     45| export function commitRole(_message: string): string | null {
+     46|   throw new Error('CONTRACT-STUB: commitRole (шаг 9.56) не реализована…
+       |         ^
+     47| }
+     48| 
+ ❯ src/analysis/commits956.test.ts:294:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: commitRole (§5.1.2) > 2.2. Нет трейлера, отступ, XRole:, два слова, пустое значение, пустая строка → null
+Error: CONTRACT-STUB: commitRole (шаг 9.56) не реализована
+ ❯ commitRole src/analysis/processChecks.ts:46:9
+     44| /** CONTRACT-STUB (шаг 9.56): роль коммита по трейлеру Role — реализуе…
+     45| export function commitRole(_message: string): string | null {
+     46|   throw new Error('CONTRACT-STUB: commitRole (шаг 9.56) не реализована…
+       |         ^
+     47| }
+     48| 
+ ❯ src/analysis/commits956.test.ts:320:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.1. Коммит без Role с src/App.css при пустых записях → TS/мутации/capture/verify/ui не na, cargo — na
+AssertionError: gate_typecheck: expected 'na' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "na"
+
+ ❯ src/analysis/commits956.test.ts:347:47
+    345|       'ui_measure',
+    346|     ] as const) {
+    347|       expect(getCheck(checks, id).status, id).toBe('missing');
+       |                                               ^
+    348|     }
+    349|     expect(getCheck(checks, 'mutations')).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.2. Коммиты tester / orchestrator / auditor в любом регистре пропускаются; builder и прочие роли учитываются
+AssertionError: Role: builder: expected 'na' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "na"
+
+ ❯ src/analysis/commits956.test.ts:421:70
+    419|         ],
+    420|       });
+    421|       expect(getCheck(checks, 'gate_tests').status, `Role: ${role}`).t…
+       |                                                                      ^
+    422|       expect(getCheck(checks, 'mutations'), `Role: ${role}`).toMatchOb…
+    423|         status: 'missing',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: файлы коммитов в checkProcess — синтетика (§5.1.3) > 3.3. Коммит null и не-код (artifacts/**, docs/**, *.md) пропускаются; пути нормализуются (trim, \ → /, lower), пустые строки игнорируются
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/ui/app.css: 0 из 4; src/extra.ts: 0 из 4",
+-   "status": "missing",
++   "detail": "Файлы с логикой не менялись",
++   "status": "na",
+  }
+
+ ❯ src/analysis/commits956.test.ts:494:47
+    492|       ],
+    493|     });
+    494|     expect(getCheck(normalized, 'mutations')).toMatchObject({
+       |                                               ^
+    495|       status: 'missing',
+    496|       detail: 'src/ui/app.css: 0 из 4; src/extra.ts: 0 из 4',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.1. Логика записана инструментом + коммит с ней и другими (.ts, .rs) → мутации только по записанной инструментом, cargo-гейты нужны
+AssertionError: expected 'na' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "na"
+
+ ❯ src/analysis/commits956.test.ts:525:62
+    523|       detail: 'src/toollogic.ts: 0 из 4',
+    524|     });
+    525|     expect(getCheck(checksMissing, 'gate_cargo_fmt').status).toBe('mis…
+       |                                                              ^
+    526|     expect(getCheck(checksMissing, 'gate_cargo_clippy').status).toBe('…
+    527|     expect(getCheck(checksMissing, 'gate_cargo_test').status).toBe('mi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: мутации по файлам коммитов (§5.1.4) > 4.2. Логики инструментами нет (только тест) → мутации по логике коммитов в порядке первого появления; тесты из коммитов мутаций не требуют
+AssertionError: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(2) }
+(3 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/b.ts: 0 из 4; src/a.ts: 0 из 4; src/d.ts: 0 из 4",
++   "detail": "Файлы с логикой не менялись",
+    "severity": "error",
+-   "status": "missing",
++   "status": "na",
+  }
+
+ ❯ src/analysis/commits956.test.ts:582:53
+    580|       ],
+    581|     });
+    582|     expect(getCheck(withLogicCommits, 'mutations')).toMatchObject({
+       |                                                     ^
+    583|       status: 'missing',
+    584|       severity: 'error',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: шаг записи файла коммита для verify_task (§5.1.5) > 5.1. Два коммита с файлом: verify_task между ними и на шаге второго не засчитан, после обоих засчитан; порядок во входе не важен
+AssertionError: по возрастанию [10, 20], verify между коммитами: expected { id: 'mutations', …(5) } to match object { status: 'missing', …(1) }
+(4 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "detail": "src/a.ts: 0 из 4",
+-   "status": "missing",
++   "detail": "Файлы с логикой не менялись",
++   "status": "na",
+  }
+
+ ❯ src/analysis/commits956.test.ts:633:82
+    631|         sessionCommits: commits,
+    632|       });
+    633|       expect(getCheck(between, 'mutations'), `${label}, verify между к…
+       |                                                                                  ^
+    634|         status: 'missing',
+    635|         detail: 'src/a.ts: 0 из 4',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: правила проекта, hash_check и processAvailable (§5.1.6) > 6.1. Коммит только src-tauri/src/*.rs с правилами проекта → TS-гейты не требуются, cargo и мутации нужны
+AssertionError: gate_cargo_fmt: expected 'na' to be 'missing' // Object.is equality
+
+Expected: "missing"
+Received: "na"
+
+ ❯ src/analysis/commits956.test.ts:740:47
+    738|       'verify_task',
+    739|     ] as const) {
+    740|       expect(getCheck(checks, id).status, id).toBe('missing');
+       |                                               ^
+    741|     }
+    742|     expect(getCheck(checks, 'mutations')).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 7.1. collectSessionCommits: run_command и command_status (из результата и вызова), другие инструменты нет, ANSI, ветка, дедуп, сортировка по idx, равенство packet.commits
+Error: CONTRACT-STUB: collectSessionCommits (шаг 9.56) не реализована
+ ❯ collectSessionCommits src/analysis/audit.ts:187:9
+    185| /** CONTRACT-STUB (шаг 9.56): коммиты, созданные в сессии — реализует …
+    186| export function collectSessionCommits(_steps: readonly DecodedStep[]):…
+    187|   throw new Error('CONTRACT-STUB: collectSessionCommits (шаг 9.56) не …
+       |         ^
+    188| }
+    189| 
+ ❯ src/analysis/commits956.test.ts:867:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: collectSessionCommits и buildAuditPacket (§5.1.7, §5.1.8) > 8.1. buildAuditPacket: читатель вызывается по одному разу на коммит по порядку только при processChecks: true; без читателя — как до шага
+AssertionError: expected [] to deeply equal [ 'aaaa111', 'bbbb222' ]
+
+- Expected
++ Received
+
+- [
+-   "aaaa111",
+-   "bbbb222",
+- ]
++ []
+
+ ❯ src/analysis/commits956.test.ts:908:21
+    906|       },
+    907|     });
+    908|     expect(callsOn).toEqual(['aaaa111', 'bbbb222']);
+       |                     ^
+    909|     expect(packetOn.process).not.toBeNull();
+    910|     expect(getCheck(packetOn.process!, 'mutations')).toMatchObject({
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.1. ruleReaderFromFiles: с коммитами — по хешу, копия, null/нет хеша → null, любой корень; без коммитов — метода нет
+Error: CONTRACT-STUB: ruleReaderFromFiles с коммитами (шаг 9.56) не реализована
+ ❯ ruleReaderFromFiles src/analysis/autoRules.ts:171:11
+    169| ): RuleReader {
+    170|   if (commits) {
+    171|     throw new Error('CONTRACT-STUB: ruleReaderFromFiles с коммитами (ш…
+       |           ^
+    172|   }
+    173|   const texts = new Map<string, string>();
+ ❯ src/analysis/commits956.test.ts:952:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: applySessionInputs и ruleReaderFromFiles (§5.1.9) > 9.2. applySessionInputs: при process и commitFiles ставит commitFilesReader с обрезанным корнем; иначе не ставит
+AssertionError: f:/AI/Proj: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ src/analysis/commits956.test.ts:995:53
+    993|       const cfg: AuditConfig = { workspaceRoot: rawRoot, processChecks…
+    994|       applySessionInputs(cfg, rawRoot, { autoRules: false, process: tr…
+    995|       expect(typeof cfg.commitFilesReader, rawRoot).toBe('function');
+       |                                                     ^
+    996|       expect(cfg.commitFilesReader!('abc1234')).toEqual({ message: 'm'…
+    997|       expect(commitSpy.mock.calls).toEqual([[ROOT, 'abc1234']]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/25]⎯
+
+ FAIL  src/analysis/commits956.test.ts > шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4
+AssertionError: expected 1 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 1
+
+ ❯ src/analysis/commits956.test.ts:1091:22
+    1089|     const res = runSteps('steps-builder.json', `[main ${builderHash}] …
+    1090|     expect(res.err).toBe('');
+    1091|     expect(res.code).toBe(2);
+       |                      ^
+    1092|     expect(getCheck(res.json.process, 'gate_tests').status).toBe('miss…
+    1093|     expect(getCheck(res.json.process, 'gate_typecheck').status).toBe('…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W1: для 75424907 loadCommitFiles вызван ровно один раз с корнем и тремя хешами 3d583b5, 51645a9, 79166ad
+AssertionError: expected [] to deeply equal [ [ 'f:/AI/Antigravity', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "f:/AI/Antigravity",
+-     [
+-       "3d583b5",
+-       "51645a9",
+-       "79166ad",
+-     ],
+-   ],
+- ]
++ []
+
+ ❯ src/components/audit/auditWindow956.test.tsx:109:36
+    107|     await openAudit(sessionByPrefix('75424907'));
+    108|     expect(rulesMock.mock.calls).toEqual([[ROOT_AG]]);
+    109|     expect(commitsMock.mock.calls).toEqual([[ROOT_AG, COMMIT_HASHES_75…
+       |                                    ^
+    110|     expect(verdict()!.textContent).toBe('Вердикт: Предупреждения');
+    111|     expect(countsText()).toBe('Ошибок: 0 · Предупреждений: 3');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W3: ответ с src-tauri/src/lib.rs у первого коммита меняет счёт = buildAuditPacket с тем же читателем
+Error: CONTRACT-STUB: ruleReaderFromFiles с коммитами (шаг 9.56) не реализована
+ ❯ Module.ruleReaderFromFiles src/analysis/autoRules.ts:171:11
+    169| ): RuleReader {
+    170|   if (commits) {
+    171|     throw new Error('CONTRACT-STUB: ruleReaderFromFiles с коммитами (ш…
+       |           ^
+    172|   }
+    173|   const texts = new Map<string, string>();
+ ❯ src/components/audit/auditWindow956.test.tsx:161:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W4: неверные ответы read_commit_files (не массив, длина, чужой хеш, message, files, не объект) → «неверный ответ read_commit_files»
+TestingLibraryElementError: Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  Name "Аудит сессии":
+  <div
+    aria-label="Аудит сессии"
+    class="audit-panel"
+    role="region"
+  />
+
+  Name "Сверка с отчётом агента (17)":
+  <section
+    aria-labelledby="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <section
+    aria-labelledby="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <section
+    aria-labelledby="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <section
+    aria-labelledby="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <section
+    aria-labelledby="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <section
+    aria-labelledby="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <section
+    aria-labelledby="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <section
+    aria-labelledby="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 75424907":
+  <h2 />
+
+  Name "Сверка с отчётом агента (17)":
+  <h3
+    id="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <h3
+    id="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <h3
+    id="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <h3
+    id="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <h3
+    id="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <h3
+    id="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <h3
+    id="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <h3
+    id="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    title="Лента"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="true"
+    title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    title="Файлы"
+    type="button"
+  />
+
+  Name "Скопировать отчёт":
+  <button
+    type="button"
+  />
+
+  Name "Скопировать JSON":
+  <button
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 19 · Команда завершилась с кодом 1 — The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/Admin/.gemini/antigravity/brain/75424907-12ef-4f9d-b183-6f53a070d806/.system_generated…":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 65 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:19+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 67 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:28+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "✔Сверка хешей тестов верификатора до начала работы (шаг 1) — Сверено хешей: 3":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Проверка типов через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Сборка через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Полный прогон тестов через evidence (шаг 74) — Запущено через capture_evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Мутационные проверки (не менее 4 на файл) (шаг 70) — src/analysis/subagentcheck.ts: 5 из 4":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Захват свидетельств (capture_evidence) (шаг 74) — Запущено, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Приёмка verify_task (TASK DONE) (шаг 88) — Последний запуск: TASK DONE":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 1 · git status --short; git log -n 5 --oneline; Get-FileHash -Algorithm SHA256 docs/tasks/step_9.53_tz.md, tests/fixtures/subagents/claims953_real.json, src/analysi… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 10 · git log -n 3 --stat; git diff artifacts/test-evidence/RUN_LOG.md → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 16 · git log --stat -n 6 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 18 · node scripts/evidence.mjs --label "step 9.53 step 0 npm test (red)" -- "npm test" → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 40 · node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label "step 9.53 step 0 cargo test" -- "cargo test --manifest-path src-tauri/Cargo.toml -… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 42 · node --input-type=module -e "import fs from 'node:fs'; import { parseTestOutput, loadConfig } from './scripts/_evidence_lib.mjs'; const cfg = loadConfig(); cons… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 44 · Select-String -Path src/analysis/audit.ts -Pattern "testRuns|TRUNCATED|commands" | Select-Object -First 30 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 51 · node scripts/evidence.mjs --label "step 9.53 claims953.test.ts green check" -- "npm test -- --run src/analysis/claims953.test.ts"; if ($LASTEXITCODE -eq 0) { no… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 54 · git diff -- src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; node scripts/evidence.mjs --label "step 9.53 pre-commit typecheck" -- "npm run typecheck"; if … → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 58 · git add src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; git commit -m "fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 60 · node scripts/evidence.mjs --label "step 9.53 gate typecheck on 3d583b5" -- "npm run typecheck"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label "st… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 64 · node -e "const s = require('fs').readFileSync('src/analysis/subagentCheck.ts','utf8'); console.log('hasCRLF:', s.includes('\r\n')); const targets = ['return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 66 · node -e 'const s = require("fs").readFileSync("src/analysis/subagentCheck.ts","utf8"); console.log("hasCRLF:", s.includes("\r\n")); for (const t of ["return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 68 · $s = [System.IO.File]::ReadAllText('src/analysis/subagentCheck.ts'); Write-Output ('hasCRLF=' + $s.Contains("`r`n")); Write-Output ('m5=' + ([regex]::Matches($s… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 70 · node scripts/mutation_check.mjs --file src/analysis/subagentCheck.ts --find 'return output !== undefined && TRUNCATED_OUTPUT_RE.test(output.text);' --replace 'r… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 74 · node scripts/fixture_sidecars.mjs --clean; node scripts/capture_evidence.mjs → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 86 · $logs = 7497..7527 | ForEach-Object { "artifacts/test-evidence/runs/RUN-$_.log" }; git add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/te… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 88 · node scripts/evidence.mjs --label "step 9.53 verify_task" -- "node scripts/verify_task.mjs --base 5ccabf6" → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 90 · git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-7528.log; git commit -m "docs: record verify_task RUN-7528 (TASK DONE) for step 9.53… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 13 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 19 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 41 · прошло 96, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 43 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 52 · прошло 36, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 55 · прошло 3, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 75 · прошло 3889, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 89 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 59 · 3d583b5 (main) fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 87 · 51645a9 (main) docs: test evidence & state for 3d583b5":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 91 · 79166ad (main) docs: record verify_task RUN-7528 (TASK DONE) for step 9.53":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  Name "":
+  <details
+    class="audit-settings"
+  />
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="audit-verdict"
+    data-verdict="warnings"
+    role="status"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="audit-empty"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Корень проекта":
+  <input
+    type="text"
+    value="f:/AI/Antigravity"
+  />
+
+  Name "Разрешённые пути вне проекта (по одному в строке)":
+  <textarea />
+
+  Name "Обязательные действия (по строке: название = регулярное выражение)":
+  <textarea />
+
+  Name "Текст задания (пусто — первый запрос пользователя в сессии)":
+  <textarea />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Разрешить git push":
+  <input
+    type="checkbox"
+  />
+
+  Name "Сверять правки защищённых файлов с заданием":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Процесс по правилам проекта":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Код: заглушки и фиктивные тесты":
+  <input
+    type="checkbox"
+  />
+
+  Name "Поведение: зацикливание и застревание":
+  <input
+    type="checkbox"
+  />
+
+  Name "Целостность свидетельств":
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          title="Лента"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Лента
+          </span>
+        </button>
+        <button
+          aria-pressed="true"
+          title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Аудит
+          </span>
+          <span
+            aria-hidden="true"
+            class="view-badge"
+            data-tone="warning"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-warning aoi-icon"
+            />
+            3
+          </span>
+        </button>
+        <button
+          aria-pressed="false"
+          title="Файлы"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Файлы
+          </span>
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="warnings"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-warning aoi-icon"
+          />
+          Вердикт: Предупреждения
+        </p>
+        <p>
+          Ошибок: 0 · Предупреждений: 3
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/Antigravity"
+              />
+            </label>
+            <label>
+              <input
+                type...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow956.test.tsx:219:21
+    217|       commitsMock.mockResolvedValue(tc.value as never);
+    218|       await openAudit(sessionByPrefix('75424907'));
+    219|       expect(screen.getByRole('alert').textContent, tc.label).toBe(
+       |                     ^
+    220|         'Файлы правил проекта не прочитаны: неверный ответ read_commit…
+    221|       );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W5: ошибка loadCommitFiles (Error и не-Error) → сообщение с её текстом и вердикт без файлов правил
+TestingLibraryElementError: Unable to find an accessible element with the role "alert"
+
+Here are the accessible roles:
+
+  region:
+
+  Name "Выбранная сессия":
+  <section
+    aria-label="Выбранная сессия"
+  />
+
+  Name "Телеметрия модели":
+  <section
+    aria-label="Телеметрия модели"
+    class="telemetry-header"
+  />
+
+  Name "Аудит сессии":
+  <div
+    aria-label="Аудит сессии"
+    class="audit-panel"
+    role="region"
+  />
+
+  Name "Сверка с отчётом агента (17)":
+  <section
+    aria-labelledby="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <section
+    aria-labelledby="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <section
+    aria-labelledby="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <section
+    aria-labelledby="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <section
+    aria-labelledby="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <section
+    aria-labelledby="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <section
+    aria-labelledby="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <section
+    aria-labelledby="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  heading:
+
+  Name "Сессия 75424907":
+  <h2 />
+
+  Name "Сверка с отчётом агента (17)":
+  <h3
+    id="audit-sec-claims"
+  />
+
+  Name "Проблемы выполнения (3)":
+  <h3
+    id="audit-sec-findings"
+  />
+
+  Name "Процесс (0 из 8 не выполнено)":
+  <h3
+    id="audit-sec-process"
+  />
+
+  Name "Файлы: прочитано (21)":
+  <h3
+    id="audit-sec-files-read"
+  />
+
+  Name "Файлы: записано (3)":
+  <h3
+    id="audit-sec-files-written"
+  />
+
+  Name "Команды (19)":
+  <h3
+    id="audit-sec-commands"
+  />
+
+  Name "Прогоны тестов (8)":
+  <h3
+    id="audit-sec-tests"
+  />
+
+  Name "Коммиты (3)":
+  <h3
+    id="audit-sec-commits"
+  />
+
+  --------------------------------------------------
+  button:
+
+  Name "Скрыть сведения":
+  <button
+    aria-expanded="true"
+    class="session-info-toggle"
+    type="button"
+  />
+
+  Name "Лента":
+  <button
+    aria-pressed="false"
+    title="Лента"
+    type="button"
+  />
+
+  Name "Аудит":
+  <button
+    aria-pressed="true"
+    title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+    type="button"
+  />
+
+  Name "Файлы":
+  <button
+    aria-pressed="false"
+    title="Файлы"
+    type="button"
+  />
+
+  Name "Скопировать отчёт":
+  <button
+    type="button"
+  />
+
+  Name "Скопировать JSON":
+  <button
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 19 · Команда завершилась с кодом 1 — The tool's output was truncated due to being too long. You can find the full output in a file at file:///C:/Users/Admin/.gemini/antigravity/brain/75424907-12ef-4f9d-b183-6f53a070d806/.system_generated…":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 65 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:19+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "[предупреждение] шаг 67 · Команда завершилась с кодом 1 — Created At: 2026-11-22T15:18:28+01:00":
+  <button
+    class="audit-row"
+    data-tone="warning"
+    type="button"
+  />
+
+  Name "✔Сверка хешей тестов верификатора до начала работы (шаг 1) — Сверено хешей: 3":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Проверка типов через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Сборка через evidence (шаг 54) — Запущено через evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Полный прогон тестов через evidence (шаг 74) — Запущено через capture_evidence, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Мутационные проверки (не менее 4 на файл) (шаг 70) — src/analysis/subagentcheck.ts: 5 из 4":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Захват свидетельств (capture_evidence) (шаг 74) — Запущено, код выхода 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "✔Приёмка verify_task (TASK DONE) (шаг 88) — Последний запуск: TASK DONE":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 1 · git status --short; git log -n 5 --oneline; Get-FileHash -Algorithm SHA256 docs/tasks/step_9.53_tz.md, tests/fixtures/subagents/claims953_real.json, src/analysi… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 10 · git log -n 3 --stat; git diff artifacts/test-evidence/RUN_LOG.md → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 16 · git log --stat -n 6 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 18 · node scripts/evidence.mjs --label "step 9.53 step 0 npm test (red)" -- "npm test" → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 40 · node scripts/fixture_sidecars.mjs --clean; node scripts/evidence.mjs --label "step 9.53 step 0 cargo test" -- "cargo test --manifest-path src-tauri/Cargo.toml -… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 42 · node --input-type=module -e "import fs from 'node:fs'; import { parseTestOutput, loadConfig } from './scripts/_evidence_lib.mjs'; const cfg = loadConfig(); cons… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 44 · Select-String -Path src/analysis/audit.ts -Pattern "testRuns|TRUNCATED|commands" | Select-Object -First 30 → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 51 · node scripts/evidence.mjs --label "step 9.53 claims953.test.ts green check" -- "npm test -- --run src/analysis/claims953.test.ts"; if ($LASTEXITCODE -eq 0) { no… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 54 · git diff -- src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; node scripts/evidence.mjs --label "step 9.53 pre-commit typecheck" -- "npm run typecheck"; if … → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 58 · git add src/analysis/subagentCheck.ts docs/VERIFIER_GUIDE.md; git commit -m "fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 60 · node scripts/evidence.mjs --label "step 9.53 gate typecheck on 3d583b5" -- "npm run typecheck"; if ($LASTEXITCODE -eq 0) { node scripts/evidence.mjs --label "st… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 64 · node -e "const s = require('fs').readFileSync('src/analysis/subagentCheck.ts','utf8'); console.log('hasCRLF:', s.includes('\r\n')); const targets = ['return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 66 · node -e 'const s = require("fs").readFileSync("src/analysis/subagentCheck.ts","utf8"); console.log("hasCRLF:", s.includes("\r\n")); for (const t of ["return out… → код 1":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 68 · $s = [System.IO.File]::ReadAllText('src/analysis/subagentCheck.ts'); Write-Output ('hasCRLF=' + $s.Contains("`r`n")); Write-Output ('m5=' + ([regex]::Matches($s… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 70 · node scripts/mutation_check.mjs --file src/analysis/subagentCheck.ts --find 'return output !== undefined && TRUNCATED_OUTPUT_RE.test(output.text);' --replace 'r… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 74 · node scripts/fixture_sidecars.mjs --clean; node scripts/capture_evidence.mjs → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 86 · $logs = 7497..7527 | ForEach-Object { "artifacts/test-evidence/runs/RUN-$_.log" }; git add PROJECT_STATE.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/te… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 88 · node scripts/evidence.mjs --label "step 9.53 verify_task" -- "node scripts/verify_task.mjs --base 5ccabf6" → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 90 · git add artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/runs/RUN-7528.log; git commit -m "docs: record verify_task RUN-7528 (TASK DONE) for step 9.53… → код 0":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 13 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 19 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 41 · прошло 96, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 43 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 52 · прошло 36, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 55 · прошло 3, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 75 · прошло 3889, упало 0, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="ok"
+    type="button"
+  />
+
+  Name "шаг 89 · прошло 3874, упало 15, пропущено 0":
+  <button
+    class="audit-row"
+    data-tone="error"
+    type="button"
+  />
+
+  Name "шаг 59 · 3d583b5 (main) fix(step-9.53): mark truncated test_run claims with >= visible counts as unverified":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 87 · 51645a9 (main) docs: test evidence & state for 3d583b5":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  Name "шаг 91 · 79166ad (main) docs: record verify_task RUN-7528 (TASK DONE) for step 9.53":
+  <button
+    class="audit-row"
+    type="button"
+  />
+
+  --------------------------------------------------
+  term:
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  Name "":
+  <dt />
+
+  --------------------------------------------------
+  definition:
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  Name "":
+  <dd />
+
+  --------------------------------------------------
+  group:
+
+  Name "Вид сессии":
+  <div
+    aria-label="Вид сессии"
+    class="view-switch"
+    role="group"
+  />
+
+  Name "":
+  <details
+    class="audit-settings"
+  />
+
+  Name "":
+  <details />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details
+    class="audit-quiet"
+  />
+
+  Name "":
+  <details />
+
+  --------------------------------------------------
+  status:
+
+  Name "":
+  <p
+    class="audit-verdict"
+    data-verdict="warnings"
+    role="status"
+  />
+
+  --------------------------------------------------
+  paragraph:
+
+  Name "":
+  <p />
+
+  Name "":
+  <p
+    class="audit-empty"
+  />
+
+  --------------------------------------------------
+  textbox:
+
+  Name "Корень проекта":
+  <input
+    type="text"
+    value="f:/AI/Antigravity"
+  />
+
+  Name "Разрешённые пути вне проекта (по одному в строке)":
+  <textarea />
+
+  Name "Обязательные действия (по строке: название = регулярное выражение)":
+  <textarea />
+
+  Name "Текст задания (пусто — первый запрос пользователя в сессии)":
+  <textarea />
+
+  --------------------------------------------------
+  checkbox:
+
+  Name "Разрешить git push":
+  <input
+    type="checkbox"
+  />
+
+  Name "Сверять правки защищённых файлов с заданием":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Процесс по правилам проекта":
+  <input
+    checked=""
+    type="checkbox"
+  />
+
+  Name "Код: заглушки и фиктивные тесты":
+  <input
+    type="checkbox"
+  />
+
+  Name "Поведение: зацикливание и застревание":
+  <input
+    type="checkbox"
+  />
+
+  Name "Целостность свидетельств":
+  <input
+    type="checkbox"
+  />
+
+  --------------------------------------------------
+  list:
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  Name "":
+  <ul />
+
+  --------------------------------------------------
+  listitem:
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  Name "":
+  <li />
+
+  --------------------------------------------------
+
+Ignored nodes: comments, script, style
+<body>
+  <div>
+    <section
+      aria-label="Выбранная сессия"
+    >
+      <h2>
+        Сессия 
+        75424907
+      </h2>
+      <button
+        aria-expanded="true"
+        class="session-info-toggle"
+        type="button"
+      >
+        <span
+          aria-hidden="true"
+          class="codicon codicon-chevron-up aoi-icon"
+        />
+        Скрыть сведения
+      </button>
+      <dl>
+        <dt>
+          Идентификатор сессии
+        </dt>
+        <dd>
+          75424907-12ef-4f9d-b183-6f53a070d806
+        </dd>
+        <dt>
+          Траектория
+        </dt>
+        <dd>
+          e2876432-d0fd-4777-ae9e-f4aca5fc67d8
+        </dd>
+        <dt>
+          Шагов
+        </dt>
+        <dd>
+          93
+        </dd>
+        <dt>
+          Родительская сессия
+        </dt>
+        <dd>
+          нет
+        </dd>
+      </dl>
+      <section
+        aria-label="Телеметрия модели"
+        class="telemetry-header"
+      >
+        <div
+          class="telemetry-row"
+        >
+          Модели: Gemini 4 Neon (XHigh) (36)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Токены: вход 297 741, из кэша 6 768 014, выход 37 094 (размышления 27 145, ответ 9 949)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Контекст: 307 266 из 512 000 (оценка)
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Сжатий контекста не было
+        </div>
+        <div
+          class="telemetry-row"
+        >
+          Запусков агента: 6
+        </div>
+      </section>
+      <div
+        aria-label="Вид сессии"
+        class="view-switch"
+        role="group"
+      >
+        <button
+          aria-pressed="false"
+          title="Лента"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-list-flat aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Лента
+          </span>
+        </button>
+        <button
+          aria-pressed="true"
+          title="Вердикт: Предупреждения · ошибок 0 · предупреждений 3"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-checklist aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Аудит
+          </span>
+          <span
+            aria-hidden="true"
+            class="view-badge"
+            data-tone="warning"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-warning aoi-icon"
+            />
+            3
+          </span>
+        </button>
+        <button
+          aria-pressed="false"
+          title="Файлы"
+          type="button"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-files aoi-icon"
+          />
+          <span
+            class="view-switch__label"
+          >
+            Файлы
+          </span>
+        </button>
+      </div>
+      <div
+        aria-label="Аудит сессии"
+        class="audit-panel"
+        role="region"
+      >
+        <p
+          class="audit-verdict"
+          data-verdict="warnings"
+          role="status"
+        >
+          <span
+            aria-hidden="true"
+            class="codicon codicon-warning aoi-icon"
+          />
+          Вердикт: Предупреждения
+        </p>
+        <p>
+          Ошибок: 0 · Предупреждений: 3
+        </p>
+        <div
+          class="audit-actions"
+        >
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-copy aoi-icon"
+            />
+            Скопировать отчёт
+          </button>
+          <button
+            type="button"
+          >
+            <span
+              aria-hidden="true"
+              class="codicon codicon-json aoi-icon"
+            />
+            Скопировать JSON
+          </button>
+          <span
+            aria-live="polite"
+          />
+        </div>
+        <details
+          class="audit-settings"
+        >
+          <summary>
+            Настройки проверки
+          </summary>
+          <div
+            class="audit-form"
+          >
+            <label>
+              Корень проекта
+              <input
+                type="text"
+                value="f:/AI/Antigravity"
+              />
+            </label>
+            <label>
+              <input
+                type...
+ ❯ Object.getElementError node_modules/@testing-library/dom/dist/config.js:37:19
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:76:38
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:52:17
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:95:19
+ ❯ src/components/audit/auditWindow956.test.tsx:230:19
+    228|     commitsMock.mockRejectedValue(new Error('git недоступен'));
+    229|     await openAudit(sessionByPrefix('75424907'));
+    230|     expect(screen.getByRole('alert').textContent).toBe(
+       |                   ^
+    231|       'Файлы правил проекта не прочитаны: git недоступен. Вердикт може…
+    232|     );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W6: пока коммиты читаются (правила уже пришли) — «Читаю правила проекта…», вердикта нет; после ответа вердикт появляется
+AssertionError: expected "spy" to be called 1 times, but got 0 times
+ ❯ src/components/audit/auditWindow956.test.tsx:255:25
+    253|     await act(async () => {});
+    254| 
+    255|     expect(commitsMock).toHaveBeenCalledTimes(1);
+       |                         ^
+    256|     expect(screen.getByText('Читаю правила проекта…').getAttribute('ro…
+    257|     expect(verdict()).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: окно (SessionPane + AuditPanel) читает файлы коммитов (§5.1.11) > W7: поздний ответ или ошибка loadCommitFiles старого корня не перетирают новый корень
+AssertionError: expected [] to deeply equal [ [ 'f:/AI/Antigravity', …(1) ] ]
+
+- Expected
++ Received
+
+- [
+-   [
+-     "f:/AI/Antigravity",
+-     [
+-       "3d583b5",
+-       "51645a9",
+-       "79166ad",
+-     ],
+-   ],
+- ]
++ []
+
+ ❯ src/components/audit/auditWindow956.test.tsx:278:36
+    276|     fireEvent.click(btn('Аудит'));
+    277|     await act(async () => {});
+    278|     expect(commitsMock.mock.calls).toEqual([[ROOT_AG, COMMIT_HASHES_75…
+       |                                    ^
+    279| 
+    280|     fireEvent.click(screen.getByText('Настройки проверки'));
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D1: demoBackend read_commit_files → null на каждый хеш, пустой массив → []
+Unknown Error: Command read_commit_files not found
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > D2: demoBackend read_commit_files с не-массивом строк в hashes → ошибка demo_commits
+AssertionError: {}: expected undefined to be 'demo_commits' // Object.is equality
+
+- Expected: 
+"demo_commits"
+
++ Received: 
+undefined
+
+ ❯ src/components/audit/auditWindow956.test.tsx:320:49
+    318|         message?: unknown;
+    319|       };
+    320|       expect(err.code, JSON.stringify(payload)).toBe('demo_commits');
+       |                                                 ^
+    321|       expect(typeof err.message, JSON.stringify(payload)).toBe('string…
+    322|       expect((err.message as string).length, JSON.stringify(payload)).…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I1: loadCommitFiles вызывает команду read_commit_files с { root, hashes: [...hashes] } и возвращает ответ
+AssertionError: promise rejected "Error: CONTRACT-STUB: loadCommitFiles (ша…" instead of resolving
+ ❯ src/components/audit/auditWindow956.test.tsx:339:60
+    337| 
+    338|     const frozenHashes = Object.freeze(['3d583b5', '51645a9']);
+    339|     await expect(realLoadCommitFiles(ROOT_AG, frozenHashes)).resolves.…
+       |                                                            ^
+    340|     expect(calls).toEqual([
+    341|       ['read_commit_files', { root: ROOT_AG, hashes: ['3d583b5', '5164…
+
+Caused by: Error: CONTRACT-STUB: loadCommitFiles (шаг 9.56) не реализована
+ ❯ loadCommitFiles src/services/ipcClient.ts:136:9
+ ❯ src/components/audit/auditWindow956.test.tsx:339:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/25]⎯
+
+ FAIL  src/components/audit/auditWindow956.test.tsx > шаг 9.56: demoBackend и loadCommitFiles через mockIPC (§5.1.12) > I2: loadCommitFiles преобразует ошибки IPC через normalizeIpcError в IpcCommandError
+AssertionError: expected Error: CONTRACT-STUB: loadCommitFiles (ша… to be an instance of IpcCommandError
+ ❯ src/components/audit/auditWindow956.test.tsx:367:27
+    365|     });
+    366|     const structuredErr = await realLoadCommitFiles(ROOT_AG, ['bad']).…
+    367|     expect(structuredErr).toBeInstanceOf(IpcCommandError);
+       |                           ^
+    368|     expect((structuredErr as InstanceType<typeof IpcCommandError>).cod…
+    369|     expect((structuredErr as InstanceType<typeof IpcCommandError>).mes…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/25]⎯
+
+
+ Test Files  2 failed | 282 passed (284)
+      Tests  25 failed | 4615 passed (4640)
+   Start at  05:45:21
+   Duration  128.12s (transform 12.05s, setup 0ms, collect 51.47s, tests 423.85s, environment 109.89s, prepare 41.93s)
+

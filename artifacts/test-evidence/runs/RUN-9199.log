@@ -1,0 +1,16 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/commits956.test.ts src/analysis/commits956.extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/commits956.extra.test.ts (2 tests) 12ms
+ ✓ src/analysis/commits956.test.ts (20 tests) 616ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.2. Коммит Role: tester и несуществующий хеш → гейты и мутации na  352ms
+
+ Test Files  2 passed (2)
+      Tests  22 passed (22)
+   Start at  06:35:05
+   Duration  1.68s (transform 253ms, setup 0ms, collect 1.01s, tests 628ms, environment 0ms, prepare 179ms)
+
