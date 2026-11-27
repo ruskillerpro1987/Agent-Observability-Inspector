@@ -128,12 +128,19 @@ export async function loadProjectRules(root: string): Promise<ProjectRuleFiles> 
   }
 }
 
-/** CONTRACT-STUB (шаг 9.56): коммиты сессии по хешам (команда read_commit_files) — реализует builder (ТЗ §1.5). */
+/** Коммиты сессии по хешам для проверки процесса (команда read_commit_files). */
 export async function loadCommitFiles(
-  _root: string,
-  _hashes: readonly string[],
+  root: string,
+  hashes: readonly string[],
 ): Promise<(CommitFilesEntry | null)[]> {
-  throw new Error('CONTRACT-STUB: loadCommitFiles (шаг 9.56) не реализована');
+  try {
+    return await invoke<(CommitFilesEntry | null)[]>('read_commit_files', {
+      root,
+      hashes: [...hashes],
+    });
+  } catch (err: unknown) {
+    throw normalizeIpcError(err);
+  }
 }
 
 export async function pickSessionDbPath(): Promise<string | null> {

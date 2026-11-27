@@ -269,6 +269,14 @@ export function createDemoBackend(raw: unknown): DemoHandler {
         );
       }
 
+      case 'read_commit_files': {
+        const hashes = args.hashes;
+        if (!Array.isArray(hashes) || !hashes.every((h) => typeof h === 'string')) {
+          throwCommandError('demo_commits', 'демо: hashes должен быть массивом строк');
+        }
+        return hashes.map(() => null);
+      }
+
       case 'plugin:dialog|open': {
         return `${dbPrefix}${data.dialog_id}.db`;
       }

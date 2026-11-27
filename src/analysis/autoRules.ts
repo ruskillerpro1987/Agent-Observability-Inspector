@@ -10,7 +10,7 @@ export interface RuleReader {
   homeDir: string | null;
   listDir(path: string): string[] | null;
   readText(path: string): string | null;
-  /** CONTRACT-STUB (шаг 9.56): коммит hash в репозитории root; null — не прочитан. Нет метода — коммиты не читаются. */
+  /** Коммит hash в репозитории root; null — не прочитан. Нет метода — коммиты не читаются. */
   commitFiles?(root: string, hash: string): CommitInfo | null;
 }
 
@@ -167,9 +167,6 @@ export function ruleReaderFromFiles(
   files: ProjectRuleFiles,
   commits?: ReadonlyMap<string, CommitInfo | null> | null,
 ): RuleReader {
-  if (commits) {
-    throw new Error('CONTRACT-STUB: ruleReaderFromFiles с коммитами (шаг 9.56) не реализована');
-  }
   const texts = new Map<string, string>();
   for (const file of files.files) {
     texts.set(rulePathKey(file.path), file.text);
@@ -178,7 +175,7 @@ export function ruleReaderFromFiles(
   for (const dir of files.dirs) {
     dirs.set(rulePathKey(dir.path), dir.entries);
   }
-  return {
+  const reader: RuleReader = {
     homeDir: files.home_dir,
     listDir(path: string): string[] | null {
       const entries = dirs.get(rulePathKey(path));
@@ -188,4 +185,21 @@ export function ruleReaderFromFiles(
       return texts.get(rulePathKey(path)) ?? null;
     },
   };
+  if (commits !== undefined && commits !== null) {
+    const commitMap = new Map<string, CommitInfo | null>();
+    for (const [hash, info] of commits) {
+      commitMap.set(
+        hash,
+        info === null ? null : { message: info.message, files: [...info.files] },
+      );
+    }
+    reader.commitFiles = (_root: string, hash: string): CommitInfo | null => {
+      const info = commitMap.get(hash);
+      if (info === undefined || info === null) {
+        return null;
+      }
+      return { message: info.message, files: [...info.files] };
+    };
+  }
+  return reader;
 }

@@ -35,15 +35,23 @@ export interface ProcessInput {
   taskText: string | null;
   processAvailable?: boolean;
   processRules?: ProcessRules | null;
-  /** CONTRACT-STUB (шаг 9.56): коммиты, созданные в сессии; учитывает builder (ТЗ §1.1). */
   sessionCommits?: ReadonlyArray<{ stepIdx: number; commit: CommitInfo | null }>;
 }
 
 export const MIN_MUTATIONS_PER_FILE = 4;
 
-/** CONTRACT-STUB (шаг 9.56): роль коммита по трейлеру Role — реализует builder (ТЗ §1.1). */
-export function commitRole(_message: string): string | null {
-  throw new Error('CONTRACT-STUB: commitRole (шаг 9.56) не реализована');
+const COMMIT_ROLE_LINE_RE = /^Role:[ \t]+(\S+)[ \t]*$/;
+const IGNORED_COMMIT_ROLES = new Set(['tester', 'orchestrator', 'auditor']);
+
+export function commitRole(message: string): string | null {
+  let role: string | null = null;
+  for (const line of message.split(/\r?\n/)) {
+    const match = COMMIT_ROLE_LINE_RE.exec(line);
+    if (match) {
+      role = match[1].toLowerCase();
+    }
+  }
+  return role;
 }
 
 export const PROCESS_RULES_FILE = 'scripts/evidence.config.json';
@@ -1149,51 +1157,80 @@ export function checkProcess(input: ProcessInput): ProcessCheck[] {
     }
   }
 
-  const codeChanged = writtenRels.some(isCodePath);
-  const rustChanged = writtenRels.some(isRustPath);
-  const logicFiles = writtenRels.filter(isLogicPath);
-  const uiChanged = writtenRels.some(isUiPath);
+  const commitRels: string[] = [];
+  const seenCommitFiles = new Set<string>();
+  for (const entry of input.sessionCommits ?? []) {
+    if (entry.commit === null) {
+      continue;
+    }
+    const role = commitRole(entry.commit.message);
+    if (role !== null && IGNORED_COMMIT_ROLES.has(role)) {
+      continue;
+    }
+    for (const rawFile of entry.commit.files) {
+      const rel = rawFile.trim().replace(/\\/g, '/').toLowerCase();
+      if (rel === '' || seenWritten.has(rel)) {
+        continue;
+      }
+      const prevLast = lastWriteSteps.get(rel);
+      if (prevLast === undefined || entry.stepIdx > prevLast) {
+        lastWriteSteps.set(rel, entry.stepIdx);
+      }
+      if (!seenCommitFiles.has(rel)) {
+        seenCommitFiles.add(rel);
+        commitRels.push(rel);
+      }
+    }
+  }
+
+  const allRels = commitRels.length > 0 ? [...writtenRels, ...commitRels] : writtenRels;
+  const codeChanged = allRels.some(isCodePath);
+  const rustChanged = allRels.some(isRustPath);
+  const toolLogicFiles = writtenRels.filter(isLogicPath);
+  const logicFiles =
+    toolLogicFiles.length > 0 ? toolLogicFiles : commitRels.filter(isLogicPath);
+  const uiChanged = allRels.some(isUiPath);
 
   const typecheckGate = resolveGateApplicability(
     'gate_typecheck',
     codeChanged,
     'Код не менялся',
-    writtenRels,
+    allRels,
     input.processRules,
   );
   const buildGate = resolveGateApplicability(
     'gate_build',
     codeChanged,
     'Код не менялся',
-    writtenRels,
+    allRels,
     input.processRules,
   );
   const testsGate = resolveGateApplicability(
     'gate_tests',
     codeChanged,
     'Код не менялся',
-    writtenRels,
+    allRels,
     input.processRules,
   );
   const cargoFmtGate = resolveGateApplicability(
     'gate_cargo_fmt',
     rustChanged,
     'Rust не менялся',
-    writtenRels,
+    allRels,
     input.processRules,
   );
   const cargoClippyGate = resolveGateApplicability(
     'gate_cargo_clippy',
     rustChanged,
     'Rust не менялся',
-    writtenRels,
+    allRels,
     input.processRules,
   );
   const cargoTestGate = resolveGateApplicability(
     'gate_cargo_test',
     rustChanged,
     'Rust не менялся',
-    writtenRels,
+    allRels,
     input.processRules,
   );
 

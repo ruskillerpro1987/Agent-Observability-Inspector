@@ -392,6 +392,10 @@ export function applySessionInputs(
       const rulesText = ruleReader.readText(`${cleanRoot}/${PROCESS_RULES_FILE}`);
       config.processRules = rulesText !== null ? parseProcessRules(rulesText) : null;
     }
+    const readCommit = ruleReader.commitFiles;
+    if (readCommit) {
+      config.commitFilesReader = (hash) => readCommit.call(ruleReader, cleanRoot, hash);
+    }
   }
 
   config.parentCascadeId = parentCascadeId;

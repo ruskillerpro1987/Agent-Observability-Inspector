@@ -56,7 +56,6 @@ export interface AuditConfig {
   repoChecks?: boolean;
   repoReader?: RepoReader;
   parentCascadeId?: string | null;
-  /** CONTRACT-STUB (шаг 9.56): коммит сессии по хешу; подключает builder (ТЗ §1.2). */
   commitFilesReader?: ((hash: string) => CommitInfo | null) | null;
 }
 
@@ -182,9 +181,49 @@ export interface CommitRecord {
   message: string;
 }
 
-/** CONTRACT-STUB (шаг 9.56): коммиты, созданные в сессии — реализует builder (ТЗ §1.2). */
-export function collectSessionCommits(_steps: readonly DecodedStep[]): CommitRecord[] {
-  throw new Error('CONTRACT-STUB: collectSessionCommits (шаг 9.56) не реализована');
+const SESSION_COMMIT_RE = /\[([\w\-/.]+) ([0-9a-f]{7,40})\] ([^\r\n]+)/g;
+
+export function collectSessionCommits(steps: readonly DecodedStep[]): CommitRecord[] {
+  const sortedSteps = [...steps].sort((a, b) => a.idx - b.idx);
+  const toolNameByCallId = new Map<string, string>();
+  for (const s of sortedSteps) {
+    for (const call of s.tool_calls ?? []) {
+      if (call.call_id && call.tool_name) {
+        toolNameByCallId.set(call.call_id, call.tool_name);
+      }
+    }
+  }
+
+  const commits: CommitRecord[] = [];
+  const seenCommitHashes = new Set<string>();
+  for (const s of sortedSteps) {
+    if (!s.tool_result || typeof s.tool_result.text !== 'string') {
+      continue;
+    }
+    const toolName =
+      s.tool_result.tool_name ||
+      toolNameByCallId.get(s.tool_result.call_id) ||
+      '';
+    if (toolName !== 'run_command' && toolName !== 'command_status') {
+      continue;
+    }
+    const cleanText = stripAnsi(s.tool_result.text);
+    for (const m of cleanText.matchAll(SESSION_COMMIT_RE)) {
+      const branch = m[1];
+      const hash = m[2];
+      const message = m[3].trim();
+      if (!seenCommitHashes.has(hash)) {
+        seenCommitHashes.add(hash);
+        commits.push({
+          stepIdx: s.idx,
+          hash,
+          branch,
+          message,
+        });
+      }
+    }
+  }
+  return commits;
 }
 
 export type ClaimKind =
@@ -1505,8 +1544,7 @@ export function buildAuditPacket(
 
   const testRuns: TestRun[] = [];
   const lastRunByKind = new Map<TestRunKind, { stepIdx: number; passed: number }>();
-  const commits: CommitRecord[] = [];
-  const seenCommitHashes = new Set<string>();
+  const commits = collectSessionCommits(sortedSteps);
   const outputHexTokens: string[] = [];
   const otherToolHexTokens: string[] = [];
   let hasCommandTruncation = false;
@@ -1553,21 +1591,6 @@ export function buildAuditPacket(
         lastRunByKind.set(kind, { stepIdx: s.idx, passed: summary.passed });
         if (COMMAND_TRUNCATED_RE.test(cleanText)) {
           hasTestRunTruncation = true;
-        }
-      }
-
-      for (const m of cleanText.matchAll(/\[([\w\-/.]+) ([0-9a-f]{7,40})\] ([^\r\n]+)/g)) {
-        const branch = m[1];
-        const hash = m[2];
-        const message = m[3].trim();
-        if (!seenCommitHashes.has(hash)) {
-          seenCommitHashes.add(hash);
-          commits.push({
-            stepIdx: s.idx,
-            hash,
-            branch,
-            message,
-          });
         }
       }
 
@@ -2072,6 +2095,7 @@ export function buildAuditPacket(
       ? config.taskText
       : prompt;
 
+  const commitFilesReader = config.commitFilesReader;
   const process: ProcessCheck[] | null = config.processChecks
     ? checkProcess({
         workspaceRoot: config.workspaceRoot,
@@ -2081,6 +2105,14 @@ export function buildAuditPacket(
         taskText: effectiveTaskText,
         processAvailable: config.processAvailable,
         processRules: config.processRules,
+        ...(commitFilesReader
+          ? {
+              sessionCommits: commits.map((c) => ({
+                stepIdx: c.stepIdx,
+                commit: commitFilesReader(c.hash),
+              })),
+            }
+          : {}),
       })
     : null;
 

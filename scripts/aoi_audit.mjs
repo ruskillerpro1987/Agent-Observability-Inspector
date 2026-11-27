@@ -226,6 +226,27 @@ async function main() {
       }
       return readFileSync(p, 'utf8');
     },
+    commitFiles(root, hash) {
+      const res = spawnSync(
+        'git',
+        ['-C', root, 'show', '--no-renames', '--name-only', '--format=%B%x00', hash],
+        { encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 },
+      );
+      if (res.error || res.status !== 0 || typeof res.stdout !== 'string') {
+        return null;
+      }
+      const sepIdx = res.stdout.indexOf('\0');
+      if (sepIdx === -1) {
+        return null;
+      }
+      const message = res.stdout.slice(0, sepIdx);
+      const files = res.stdout
+        .slice(sepIdx + 1)
+        .split(/\r?\n/)
+        .map((line) => line.trim())
+        .filter((line) => line !== '');
+      return { message, files };
+    },
   };
 
   let result;

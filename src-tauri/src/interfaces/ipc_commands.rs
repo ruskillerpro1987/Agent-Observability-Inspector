@@ -1,6 +1,10 @@
 use crate::domain::DomainError;
 use serde::{Deserialize, Serialize};
 use std::fs;
+#[cfg(windows)]
+use std::os::windows::process::CommandExt;
+use std::path::Path;
+use std::process::Command;
 use tauri::Manager;
 
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq)]
@@ -241,10 +245,85 @@ pub struct CommitFilesDto {
 /// Не больше стольких хешей за один вызов read_commit_files.
 pub const MAX_COMMIT_HASHES: usize = 500;
 
-/// CONTRACT-STUB (шаг 9.56): коммиты по хешам — реализует builder (ТЗ §1.4).
+#[cfg(windows)]
+const CREATE_NO_WINDOW: u32 = 0x0800_0000;
+
+fn is_valid_commit_hash(hash: &str) -> bool {
+    (7..=40).contains(&hash.len()) && hash.bytes().all(|b| b.is_ascii_hexdigit())
+}
+
+fn read_single_commit_files(root: &str, hash: &str) -> Option<CommitFilesDto> {
+    let mut command = Command::new("git");
+    command.args([
+        "-C",
+        root,
+        "show",
+        "--no-renames",
+        "--name-only",
+        "--format=%B%x00",
+        hash,
+    ]);
+    #[cfg(windows)]
+    {
+        command.creation_flags(CREATE_NO_WINDOW);
+    }
+    let output = command.output().ok()?;
+    if !output.status.success() {
+        return None;
+    }
+    let stdout = String::from_utf8_lossy(&output.stdout);
+    let (message, rest) = stdout.split_once('\0')?;
+    let files = rest
+        .lines()
+        .map(str::trim)
+        .filter(|line| !line.is_empty())
+        .map(str::to_string)
+        .collect();
+    Some(CommitFilesDto {
+        hash: hash.to_string(),
+        message: message.to_string(),
+        files,
+    })
+}
+
+/// Читает сообщение и список файлов для каждого коммита из git; отсутствующие/недоступные дают None.
 pub fn collect_commit_files(
-    _root: &str,
-    _hashes: &[String],
+    root: &str,
+    hashes: &[String],
 ) -> Result<Vec<Option<CommitFilesDto>>, IpcError> {
-    todo!("CONTRACT-STUB: collect_commit_files (шаг 9.56)")
+    if hashes.len() > MAX_COMMIT_HASHES {
+        return Err(IpcError::new(
+            "invalid_argument",
+            format!(
+                "слишком много коммитов: {} (максимум {MAX_COMMIT_HASHES})",
+                hashes.len()
+            ),
+        ));
+    }
+    for hash in hashes {
+        if !is_valid_commit_hash(hash) {
+            return Err(IpcError::new(
+                "invalid_argument",
+                format!("не хеш коммита: «{hash}»"),
+            ));
+        }
+    }
+    let root = trim_path(root);
+    if root.is_empty() || !Path::new(root).is_dir() {
+        return Ok(vec![None; hashes.len()]);
+    }
+    Ok(hashes
+        .iter()
+        .map(|hash| read_single_commit_files(root, hash))
+        .collect())
+}
+
+#[tauri::command]
+pub async fn read_commit_files(
+    root: String,
+    hashes: Vec<String>,
+) -> Result<Vec<Option<CommitFilesDto>>, IpcError> {
+    tauri::async_runtime::spawn_blocking(move || collect_commit_files(&root, &hashes))
+        .await
+        .map_err(|e| IpcError::new("internal", e.to_string()))?
 }

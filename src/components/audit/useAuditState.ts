@@ -1,10 +1,15 @@
 import { useEffect, useMemo, useState } from 'react';
-import { buildAuditPacket, type AuditPacket } from '../../analysis/audit';
+import { buildAuditPacket, collectSessionCommits, type AuditPacket } from '../../analysis/audit';
 import { applySessionInputs, workspaceFromUri } from '../../analysis/auditCli';
 import { makeAuditConfig, type RequiredActionError } from '../../analysis/auditConfig';
 import { guessWorkspaceRoot } from '../../analysis/auditExport';
-import { ruleReaderFromFiles, type ProjectRuleFiles } from '../../analysis/autoRules';
-import { loadProjectRules } from '../../services/ipcClient';
+import {
+  ruleReaderFromFiles,
+  type CommitFilesEntry,
+  type CommitInfo,
+  type ProjectRuleFiles,
+} from '../../analysis/autoRules';
+import { loadCommitFiles, loadProjectRules } from '../../services/ipcClient';
 import type { DecodedStep } from '../../types/domain';
 import type { SessionRules } from '../../types/sessions';
 
@@ -20,9 +25,15 @@ export interface AuditSessionSource {
 export type RulesStatus = 'none' | 'loading' | 'ready' | 'error';
 
 type RulesLoad =
-  | { root: string; status: 'loading' }
-  | { root: string; status: 'ready'; files: ProjectRuleFiles }
-  | { root: string; status: 'error'; message: string };
+  | { root: string; hashes: readonly string[]; status: 'loading' }
+  | {
+      root: string;
+      hashes: readonly string[];
+      status: 'ready';
+      files: ProjectRuleFiles;
+      commits: Map<string, CommitInfo | null> | null;
+    }
+  | { root: string; hashes: readonly string[]; status: 'error'; message: string };
 
 /** Настройки проверки и её результат для одной сессии. */
 export interface AuditState {
@@ -66,6 +77,38 @@ function isProjectRuleFiles(value: unknown): value is ProjectRuleFiles {
   return Array.isArray(obj.files) && Array.isArray(obj.dirs);
 }
 
+function parseCommitFilesResponse(
+  value: unknown,
+  hashes: readonly string[],
+): Map<string, CommitInfo | null> | null {
+  if (!Array.isArray(value) || value.length !== hashes.length) {
+    return null;
+  }
+  const map = new Map<string, CommitInfo | null>();
+  for (let i = 0; i < hashes.length; i++) {
+    const item = value[i];
+    const expectedHash = hashes[i];
+    if (item === null) {
+      map.set(expectedHash, null);
+      continue;
+    }
+    if (typeof item !== 'object' || Array.isArray(item)) {
+      return null;
+    }
+    const obj = item as Partial<CommitFilesEntry>;
+    if (
+      obj.hash !== expectedHash ||
+      typeof obj.message !== 'string' ||
+      !Array.isArray(obj.files) ||
+      !obj.files.every((f) => typeof f === 'string')
+    ) {
+      return null;
+    }
+    map.set(expectedHash, { message: obj.message, files: [...obj.files] });
+  }
+  return map;
+}
+
 /** Корень проекта: из команд сессии, иначе папка проекта из базы (как у aoi_audit). */
 export function initialWorkspaceRoot(
   steps: readonly DecodedStep[],
@@ -93,6 +136,11 @@ export function useAuditState(
   const [taskText, setTaskText] = useState<string>('');
   const [rulesLoad, setRulesLoad] = useState<RulesLoad | null>(null);
 
+  const commitHashes = useMemo(
+    () => collectSessionCommits(steps).map((c) => c.hash),
+    [steps],
+  );
+
   const readRules = source !== null;
   const trimmedRoot = workspaceRoot.trim();
   useEffect(() => {
@@ -101,40 +149,63 @@ export function useAuditState(
     }
     let current = true;
     const fail = (message: string): void => {
-      setRulesLoad({ root: trimmedRoot, status: 'error', message });
+      setRulesLoad({ root: trimmedRoot, hashes: commitHashes, status: 'error', message });
     };
-    setRulesLoad({ root: trimmedRoot, status: 'loading' });
-    Promise.resolve()
-      .then(() => loadProjectRules(trimmedRoot))
-      .then(
-        (files) => {
-          if (!current) {
+    setRulesLoad({ root: trimmedRoot, hashes: commitHashes, status: 'loading' });
+    const rulesPromise = Promise.resolve().then(() => loadProjectRules(trimmedRoot));
+    const commitsPromise =
+      commitHashes.length > 0
+        ? Promise.resolve().then(() => loadCommitFiles(trimmedRoot, commitHashes))
+        : Promise.resolve<null>(null);
+    Promise.all([rulesPromise, commitsPromise]).then(
+      ([files, rawCommits]) => {
+        if (!current) {
+          return;
+        }
+        if (!isProjectRuleFiles(files)) {
+          fail('неверный ответ read_project_rules');
+          return;
+        }
+        let commits: Map<string, CommitInfo | null> | null = null;
+        if (commitHashes.length > 0) {
+          commits = parseCommitFilesResponse(rawCommits, commitHashes);
+          if (commits === null) {
+            fail('неверный ответ read_commit_files');
             return;
           }
-          if (!isProjectRuleFiles(files)) {
-            fail('неверный ответ read_project_rules');
-            return;
-          }
-          setRulesLoad({ root: trimmedRoot, status: 'ready', files });
-        },
-        (err: unknown) => {
-          if (current) {
-            fail(err instanceof Error ? err.message : String(err));
-          }
-        },
-      );
+        }
+        setRulesLoad({
+          root: trimmedRoot,
+          hashes: commitHashes,
+          status: 'ready',
+          files,
+          commits,
+        });
+      },
+      (err: unknown) => {
+        if (current) {
+          fail(err instanceof Error ? err.message : String(err));
+        }
+      },
+    );
     return () => {
       current = false;
     };
-  }, [readRules, trimmedRoot]);
+  }, [readRules, trimmedRoot, commitHashes]);
 
   let rulesStatus: RulesStatus = 'none';
   if (readRules && trimmedRoot !== '') {
     rulesStatus =
-      rulesLoad !== null && rulesLoad.root === trimmedRoot ? rulesLoad.status : 'loading';
+      rulesLoad !== null &&
+      rulesLoad.root === trimmedRoot &&
+      rulesLoad.hashes === commitHashes
+        ? rulesLoad.status
+        : 'loading';
   }
   const rulesFiles =
     rulesStatus === 'ready' && rulesLoad?.status === 'ready' ? rulesLoad.files : null;
+  const rulesCommits =
+    rulesStatus === 'ready' && rulesLoad?.status === 'ready' ? rulesLoad.commits : null;
   const rulesError =
     rulesStatus === 'error' && rulesLoad?.status === 'error' ? rulesLoad.message : null;
   const sessionRules = source?.sessionRules ?? null;
@@ -163,7 +234,8 @@ export function useAuditState(
       config.workspaceRoot,
       { autoRules: true, process: processChecks },
       {
-        ruleReader: rulesFiles !== null ? ruleReaderFromFiles(rulesFiles) : null,
+        ruleReader:
+          rulesFiles !== null ? ruleReaderFromFiles(rulesFiles, rulesCommits) : null,
         sessionRules,
         trajectoryType,
         parentCascadeId,
@@ -178,6 +250,7 @@ export function useAuditState(
     steps,
     rulesStatus,
     rulesFiles,
+    rulesCommits,
     sessionRules,
     trajectoryType,
     parentCascadeId,
