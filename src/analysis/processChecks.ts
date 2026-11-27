@@ -631,6 +631,11 @@ function hasCaptureSuccess(output: string, files: ReadonlySet<string>): boolean 
   return false;
 }
 
+/** CONTRACT-STUB (шаг 9.57): код каждого запуска evidence в команде по строкам «[evidence] RUN-N exit=X» — реализует builder (ТЗ §1.1). */
+export function evidenceRunExitCodes(_output: string, _runs: number): (number | null)[] | null {
+  throw new Error('CONTRACT-STUB: evidenceRunExitCodes (шаг 9.57) не реализована');
+}
+
 function checkEvidenceGate(
   id: ProcessCheckId,
   label: string,
