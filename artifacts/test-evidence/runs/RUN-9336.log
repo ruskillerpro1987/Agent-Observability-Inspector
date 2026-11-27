@@ -1,0 +1,159 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/codeLayers.test.ts (72 tests) 514ms
+   ✓ analyzeCode по сессии > A6: очень большая запись (больше 2 000 000 знаков) пропускается, ровно 2 000 000 — анализируется  472ms
+ ✓ src/analysis/processChecks.test.ts (95 tests) 332ms
+ ✓ src/analysis/pytest954.test.ts (95 tests) 352ms
+ ✓ src/analysis/process957.test.ts (21 tests) 592ms
+ ✓ src/analysis/workspaceRoot943.test.ts (17 tests) 2238ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T10: --steps-json берёт строковый workspace_uri из объекта и отвергает массив/не-строку  1712ms
+   ✓ шаг 9.43: CLI scripts/aoi_audit.mjs (п.2.4, п.5.10–5.11) > T11: CLI --repo без --root использует workspace_uri и на не-git папке возвращает код 66 с путём  448ms
+ ✓ src/analysis/process939.test.ts (16 tests) 343ms
+ ✓ src/analysis/claims951.test.ts (128 tests) 360ms
+ ✓ src/analysis/sessionRules947.test.ts (27 tests) 2995ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.1: объект { steps, workspace_uri, session_rules } для случаев п.4.1 даёт вердикт и loaded_file из expect  799ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2a: валидный session_rules (пустой и с excluded) в --steps-json используется вместо диска  825ms
+   ✓ шаг 9.47: CLI scripts/aoi_audit.mjs --steps-json (п.2.6, п.5.10) > T10.2b: session_rules: 7, отсутствие ключа и массив в --steps-json берут правила с диска  1230ms
+ ✓ src/analysis/auditCli.test.ts (47 tests) 202ms
+ ✓ src/analysis/commits956.test.ts (20 tests) 1963ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.1. Коммит Role: builder с src/a.ts → полный прогон missing и мутации src/a.ts: 0 из 4  497ms
+   ✓ шаг 9.56: CLI end-to-end scripts/aoi_audit.mjs (§5.1.10) > 10.2. Коммит Role: tester и несуществующий хеш → гейты и мутации na  1225ms
+ ✓ src/analysis/process938.test.ts (22 tests) 326ms
+ ✓ src/analysis/quote950.test.ts (39 tests) 239ms
+ ✓ src/analysis/failedAccess949.test.ts (74 tests) 362ms
+ ✓ src/analysis/orchestrator101.test.ts (43 tests) 201ms
+ ✓ src/analysis/process955.test.ts (22 tests) 232ms
+ ✓ src/analysis/btwRules948.test.ts (19 tests) 4618ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.1: trajectory.trajectory_type: 22 в --steps-json игнорирует session_rules (пустые и excluded) и берёт AGENTS.md с диска → unverified  1085ms
+   ✓ шаг 9.48: CLI scripts/aoi_audit.mjs --steps-json (п.2, п.5.4) > B4.2: trajectory_type 4, строка "22", trajectory: null, без ключа trajectory, без trajectory_type, не-объект и --no-auto-rules → contradicted  2880ms
+ ✓ src/analysis/subReport944.test.ts (26 tests) 4679ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.1: объект { steps, workspace_uri, parent_cascade_id } случая 2e63b300 → находка sub_report в --format json и строка в --format md  1308ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.2: parent_cascade_id null, 7, без поля, массив шагов (с --root) → находки sub_report нет  2290ms
+   ✓ шаг 9.44: CLI scripts/aoi_audit.mjs --steps-json (§3.2, §6.7) > S7.3: чистая сессия через CLI --steps-json --no-process: без parent_cascade_id код 0 (clean), со строковым parent_cascade_id код 1 (warnings)  870ms
+ ✓ src/analysis/audit928.test.ts (37 tests) 211ms
+ ✓ src/analysis/subagentCheck.test.ts (74 tests) 146ms
+ ✓ src/analysis/processChecks927.test.ts (30 tests) 194ms
+ ✓ src/analysis/mcpSubagents.bench.test.ts (4 tests) 192ms
+ ✓ src/analysis/audit34.test.ts (27 tests) 136ms
+ ✓ src/analysis/protected946.test.ts (22 tests) 181ms
+ ✓ src/analysis/subagentCheck.contract.test.ts (25 tests) 141ms
+ ✓ src/analysis/audit33.test.ts (21 tests) 138ms
+ ✓ src/analysis/aoiQuote942.test.ts (22 tests) 159ms
+ ✓ src/analysis/integrity.test.ts (71 tests) 113ms
+ ✓ src/analysis/audit958.test.ts (37 tests) 254ms
+ ✓ src/analysis/subagentCheck.notaccepted.test.ts (27 tests) 98ms
+ ✓ src/analysis/promptScope.test.ts (30 tests) 153ms
+ ✓ src/analysis/audit214.test.ts (73 tests) 135ms
+ ✓ src/analysis/subagentCheck.chain.test.ts (18 tests) 114ms
+ ✓ src/analysis/auditExportMask.test.ts (7 tests) 95ms
+ ✓ src/analysis/process936.test.ts (18 tests) 109ms
+ ✓ src/analysis/mcpSubagents.test.ts (36 tests) 141ms
+ ✓ src/analysis/integrity14.test.ts (31 tests) 72ms
+ ✓ src/analysis/audit931.test.ts (16 tests) 131ms
+ ✓ src/analysis/mcpSubagents.all.test.ts (8 tests) 127ms
+ ✓ src/analysis/subagentCheck.earlyrun.test.ts (15 tests) 97ms
+ ✓ src/analysis/subagentCheck.suspicious.test.ts (9 tests) 113ms
+ ✓ src/analysis/audit216.test.ts (35 tests) 68ms
+ ✓ src/analysis/claims953.test.ts (36 tests) 126ms
+ ✓ src/analysis/audit31.test.ts (33 tests) 93ms
+ ✓ src/analysis/integrity926.test.ts (26 tests) 63ms
+ ✓ src/analysis/audit.test.ts (170 tests) 89ms
+ ✓ src/analysis/integrity13.test.ts (35 tests) 67ms
+ ✓ src/analysis/process940.test.ts (14 tests) 68ms
+ ✓ src/analysis/mcpSubagents.problemclaims.test.ts (6 tests) 52ms
+ ✓ src/analysis/mcpSubagents.claimsteps.test.ts (6 tests) 52ms
+ ✓ src/analysis/integrity15.test.ts (19 tests) 47ms
+ ✓ src/analysis/audit.falsealarms.test.ts (37 tests) 66ms
+ ✓ src/analysis/subagentCheck.commands.test.ts (8 tests) 65ms
+ ✓ src/analysis/integrity941.test.ts (18 tests) 59ms
+ ✓ src/analysis/mcpSubagents.needsattention.test.ts (9 tests) 47ms
+ ✓ src/analysis/constReturn.test.ts (49 tests) 62ms
+ ✓ src/analysis/auditExport.test.ts (38 tests) 53ms
+ ✓ src/analysis/mcpSubagents.attentionids.test.ts (8 tests) 56ms
+ ✓ src/analysis/audit929.test.ts (27 tests) 53ms
+ ✓ src/analysis/integrity934.test.ts (16 tests) 48ms
+ ✓ src/analysis/auditCollision.test.ts (14 tests) 51ms
+ ✓ src/analysis/loaded933.test.ts (9 tests) 50ms
+ ✓ src/analysis/subagentCheck.failed.test.ts (17 tests) 54ms
+ ✓ src/analysis/role935.test.ts (17 tests) 44ms
+ ✓ src/analysis/repoCli.test.ts (8 tests) 68ms
+ ✓ src/analysis/mcpSubagents.attention.test.ts (6 tests) 47ms
+ ✓ src/analysis/subagentCheck.halftruth.test.ts (9 tests) 59ms
+ ✓ src/analysis/audit319.test.ts (17 tests) 46ms
+ ✓ src/analysis/mcpSubagents.stale.test.ts (1 test) 33ms
+ ✓ src/analysis/auditRealData.test.ts (22 tests) 42ms
+ ✓ src/analysis/subagentCheck.quotes.test.ts (15 tests) 37ms
+ ✓ src/analysis/subagentCheck.stale.extra.test.ts (1 test) 38ms
+ ✓ src/analysis/mcpSubagents.bysignal.test.ts (5 tests) 39ms
+ ✓ src/analysis/subagentCheck.stale.test.ts (9 tests) 45ms
+ ✓ src/analysis/mcpServer.test.ts (25 tests) 41ms
+ ✓ src/analysis/loaded932.test.ts (10 tests) 37ms
+ ✓ src/analysis/subagentCheck.noactions.test.ts (12 tests) 34ms
+ ✓ src/analysis/subagentCheck.filesread.test.ts (10 tests) 36ms
+ ✓ src/analysis/integrity320.test.ts (26 tests) 36ms
+ ✓ src/analysis/behavior.test.ts (46 tests) 35ms
+ ✓ src/analysis/role935.extra.test.ts (2 tests) 28ms
+ ✓ src/analysis/subagentCheck.stalepaths.test.ts (6 tests) 39ms
+ ✓ src/analysis/promptScope937.test.ts (19 tests) 37ms
+ ✓ src/analysis/mcpSubagents.reportcontent.test.ts (4 tests) 34ms
+ ✓ src/analysis/mcpSubagents.filesread.test.ts (2 tests) 30ms
+ ✓ src/analysis/mcpSubagents.commands.test.ts (3 tests) 37ms
+ ✓ src/analysis/virtualFiles.test.ts (33 tests) 41ms
+ ✓ src/analysis/subagentCheck.killed.test.ts (6 tests) 33ms
+ ✓ src/analysis/behavior36.test.ts (25 tests) 45ms
+ ✓ src/analysis/audit217.test.ts (13 tests) 35ms
+ ✓ src/analysis/mcpSubagents.withsignals.test.ts (5 tests) 34ms
+ ✓ src/analysis/autoRules.test.ts (15 tests) 27ms
+ ✓ src/analysis/viewReads.test.ts (28 tests) 34ms
+ ✓ src/analysis/codeLayersRust.test.ts (26 tests) 28ms
+ ✓ src/analysis/mcpSubagents.notaccepted.test.ts (2 tests) 31ms
+ ✓ src/analysis/subagentCheck.extra.test.ts (8 tests) 39ms
+ ✓ src/analysis/subagentCheck.reportcontent.test.ts (8 tests) 34ms
+ ✓ src/analysis/mcpSubagents.noactions.test.ts (3 tests) 37ms
+ ✓ src/analysis/findings.test.ts (55 tests) 28ms
+ ✓ src/analysis/auditConfigHome.test.ts (9 tests) 28ms
+ ✓ src/analysis/read43.test.ts (35 tests) 31ms
+ ✓ src/analysis/fileReads.test.ts (28 tests) 27ms
+ ✓ src/analysis/subagentCheck.contract.extra.test.ts (8 tests) 23ms
+ ✓ src/analysis/subagentCheck.chain.extra.test.ts (2 tests) 28ms
+ ✓ src/analysis/subagentCheck.noactions.child.test.ts (4 tests) 26ms
+ ✓ src/analysis/mcpSubagents.contract.test.ts (2 tests) 23ms
+ ✓ src/analysis/integrityGaps.test.ts (4 tests) 21ms
+ ✓ src/analysis/subagentCheck.halftruth.extra.test.ts (1 test) 21ms
+ ✓ src/analysis/process939.extra.test.ts (1 test) 24ms
+ ✓ src/analysis/subagentCheck.commands.extra.test.ts (1 test) 22ms
+ ✓ src/analysis/subagentCheck.quotes.extra.test.ts (2 tests) 19ms
+ ✓ src/analysis/audit958.extra.test.ts (1 test) 31ms
+ ✓ src/analysis/process930.test.ts (22 tests) 22ms
+ ✓ src/analysis/process936.extra.test.ts (1 test) 22ms
+ ✓ src/analysis/repoCheck.test.ts (9 tests) 21ms
+ ✓ src/analysis/audit928.extra.test.ts (1 test) 19ms
+ ✓ src/analysis/secretMask.test.ts (57 tests) 16ms
+ ✓ src/analysis/orchestrator101.extra.test.ts (2 tests) 17ms
+ ✓ src/analysis/subagentCheck.extra2.test.ts (1 test) 18ms
+ ✓ src/analysis/commits956.extra.test.ts (2 tests) 19ms
+ ✓ src/analysis/paths.test.ts (88 tests) 16ms
+ ✓ src/analysis/mcpSubagents.extra.test.ts (4 tests) 15ms
+ ✓ src/analysis/projectRules812.test.ts (18 tests) 14ms
+ ✓ src/analysis/mcpSubagents.all.extra.test.ts (1 test) 13ms
+ ✓ src/analysis/promptScope937.extra.test.ts (1 test) 12ms
+ ✓ src/analysis/process940.extra.test.ts (1 test) 9ms
+ ✓ src/analysis/viewStrict.test.ts (9 tests) 9ms
+ ✓ src/analysis/auditConfig.test.ts (21 tests) 12ms
+ ✓ src/analysis/process938.extra.test.ts (1 test) 6ms
+ ✓ src/analysis/mcpDefaults941.test.ts (5 tests) 9ms
+ ✓ src/analysis/auditConfig.72a.test.ts (7 tests) 6ms
+ ✓ src/analysis/autoRules.extra.test.ts (5 tests) 4ms
+ ✓ src/analysis/loaded933.extra.test.ts (4 tests) 6ms
+ ✓ src/analysis/audit929.extra.test.ts (1 test) 4ms
+
+ Test Files  133 passed (133)
+      Tests  2932 passed (2932)
+   Start at  18:20:00
+   Duration  16.53s (transform 6.46s, setup 0ms, collect 20.30s, tests 27.16s, environment 34ms, prepare 22.24s)
+

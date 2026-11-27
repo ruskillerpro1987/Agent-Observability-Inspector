@@ -1,0 +1,196 @@
+
+> antigravity-inspector@0.1.0 test
+> node scripts/require_evidence.mjs && vitest --run src/analysis/audit958.test.ts src/analysis/audit958.extra.test.ts
+
+
+ RUN  v3.2.7 F:/AI/Antigravity
+
+ ✓ src/analysis/audit958.extra.test.ts (1 test) 28ms
+ ❯ src/analysis/audit958.test.ts (37 tests | 5 failed) 191ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.efde12b3: buildAuditPacket даёт after (и отличается от before) 27ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.f1bd296a: buildAuditPacket даёт after (и отличается от before) 28ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.8b8657ee: buildAuditPacket даёт after (и отличается от before) 11ms
+   × шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.3c0d3f47: buildAuditPacket даёт after (и отличается от before) 38ms
+     → 3c0d3f47: builder 9.3: шаг 68 — cargo test скрыт обрезкой, npm test exit=1 перекрыт позже → предупреждения нет; шаг 130 — последний verify_task через evidence exit=1 при общем коде 0 → новое предупреждение: expected { failed_gate: [], claims: [ …(2) ] } to deeply equal { failed_gate: [ { …(3) } ], …(1) }
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.a79f4b6e: buildAuditPacket даёт after (и отличается от before) 10ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.8f347294: buildAuditPacket даёт after (и отличается от before) 4ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.e267ece3: buildAuditPacket даёт after (и отличается от before) 5ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.a7ef331e: buildAuditPacket даёт after (и отличается от before) 1ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.bb6de7f5: buildAuditPacket даёт after (и отличается от before) 4ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.92b76f63: buildAuditPacket даёт after (и отличается от before) 8ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.22186a20: buildAuditPacket даёт after (контроль, after = before) 15ms
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.1dc55b43: buildAuditPacket даёт after (контроль, after = before) 5ms
+   × шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.f057f9f3: buildAuditPacket даёт after (контроль, after = before) 6ms
+     → f057f9f3: контроль — шаг 65, count_tests exit=0 и verify_task через evidence exit=1, общий код 1 → предупреждение остаётся: expected { failed_gate: [], claims: [ …(2) ] } to deeply equal { failed_gate: [ { …(3) } ], …(1) }
+   ✓ шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.2. Фикстура содержит 13 случаев: 10 изменённых и 3 контрольных с ожидаемыми отличиями 1ms
+   ✓ шаг 9.58: failed_gate — составная команда со строками всех запусков (§4.2) > 2.1. Упавший запуск при общем коде 0 → предупреждение с кодом запуска (в т. ч. 101, 2, -1) 1ms
+   ✓ шаг 9.58: failed_gate — составная команда со строками всех запусков (§4.2) > 2.2. Прошедший последний запуск проверки при общем коде не 0 → нет предупреждения по этой проверке 1ms
+   ✓ шаг 9.58: failed_gate — составная команда со строками всех запусков (§4.2) > 2.3. Код в заголовке — код запуска (101, 2), а не общий код (1, null); exit=null в составной команде не падение 1ms
+   ✓ шаг 9.58: failed_gate — один запуск через evidence (§4.3) > 3.1. Один запуск без строки (пустой вывод, обрезка посередине, exit=null) — по общему коду 2ms
+   ✓ шаг 9.58: failed_gate — один запуск через evidence (§4.3) > 3.2. Один запуск со строкой: не 0 при общем коде 0 → предупреждение; 0 при общем коде 1 → нет 2ms
+   ✓ шаг 9.58: failed_gate — запуск скрыт обрезкой в команде из ≥2 запусков (§4.4) > 4.1. Запуск скрыт обрезкой в команде из нескольких запусков → предупреждения по нему нет 1ms
+   ✓ шаг 9.58: failed_gate — запуск скрыт обрезкой в команде из ≥2 запусков (§4.4) > 4.2. Другой видимый упавший запуск в той же обрезанной команде → предупреждение с его кодом 1ms
+   ✓ шаг 9.58: failed_gate — несопоставимые строки по общему коду (§4.5) > 5.1. Без обрезки строк меньше, чем запусков → все запуски по общему коду 2ms
+   ✓ шаг 9.58: failed_gate — несопоставимые строки по общему коду (§4.5) > 5.2. Без обрезки строк больше, чем запусков → все запуски по общему коду 1ms
+   ✓ шаг 9.58: failed_gate — несопоставимые строки по общему коду (§4.5) > 5.3. С обрезкой строк больше, чем запусков → все запуски по общему коду 1ms
+   × шаг 9.58: failed_gate — verify_task и capture_evidence через evidence (§4.6) > 6.1. Упавший последний verify_task и capture_evidence через evidence → предупреждение с кодом запуска 1ms
+     → verify_task через evidence exit=1 при общем коде 0: expected [] to deeply equal [ { stepIdx: 10, …(1) } ]
+   ✓ шаг 9.58: failed_gate — verify_task и capture_evidence через evidence (§4.6) > 6.2. Позже прошедший запуск (через evidence или напрямую) снимает предупреждение; ключи verify_task и capture_evidence разделены 1ms
+   × шаг 9.58: failed_gate — verify_task и capture_evidence через evidence (§4.6) > 6.3. Прямой запуск, а потом упавший через evidence → предупреждение на шаге упавшего (и наоборот снимает) 2ms
+     → прямой verify_task (exit=0), затем упавший через evidence (exit=1) → предупреждение на шаге 20: expected [] to deeply equal [ { stepIdx: 20, …(1) } ]
+   × шаг 9.58: failed_gate — verify_task и capture_evidence через evidence (§4.6) > 6.4. verify_task и capture_evidence через evidence в одной команде с другой прошедшей проверкой → предупреждение 1ms
+     → count_tests exit=0 и verify_task exit=1 при общем коде 0 → предупреждение с кодом 1: expected [] to deeply equal [ { stepIdx: 10, …(1) } ]
+   ✓ шаг 9.58: failed_gate — одно предупреждение на команду и выбор кода (§4.7) > 7.1. Два упавших запуска через evidence с разными кодами → 1 предупреждение с кодом первого в команде 1ms
+   ✓ шаг 9.58: failed_gate — одно предупреждение на команду и выбор кода (§4.7) > 7.2. Прямой verify_task / capture_evidence и запуск через evidence → 1 предупреждение, прямой раньше любого evidence 1ms
+   ✓ шаг 9.58: failed_gate — одно предупреждение на команду и выбор кода (§4.7) > 7.3. Упавший запуск, перекрытый позже (в следующей команде или в той же), на код не влияет 1ms
+   ✓ шаг 9.58: заявления typecheck_done и build_done (§4.8) > 8.1. typecheck и build через evidence с кодом 0 в команде с общим кодом 1 (или null) → confirmed 2ms
+   ✓ шаг 9.58: заявления typecheck_done и build_done (§4.8) > 8.2. Запуски через evidence с кодом не 0 в команде с общим кодом 0 → contradicted 1ms
+   ✓ шаг 9.58: заявления typecheck_done и build_done (§4.8) > 8.3. Часть верхнего уровня — только при общем коде 0 (как раньше) 1ms
+   ✓ шаг 9.58: заявления typecheck_done и build_done (§4.8) > 8.4. Запуск, скрытый обрезкой (или exit=null) в команде из нескольких запусков, не подтверждает 1ms
+   ✓ шаг 9.58: заявления typecheck_done и build_done (§4.8) > 8.5. Единственный запуск без строки и несопоставимые строки — по общему коду 1ms
+   ✓ шаг 9.58: документация docs/VERIFIER_GUIDE.md (§4.9) > 9.1. docs/VERIFIER_GUIDE.md содержит строку §2 дословно сразу после «- Сверка с отчётом агента:» и перед «- Обязательные действия:» 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/analysis/audit958.test.ts > шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.3c0d3f47: buildAuditPacket даёт after (и отличается от before)
+AssertionError: 3c0d3f47: builder 9.3: шаг 68 — cargo test скрыт обрезкой, npm test exit=1 перекрыт позже → предупреждения нет; шаг 130 — последний verify_task через evidence exit=1 при общем коде 0 → новое предупреждение: expected { failed_gate: [], claims: [ …(2) ] } to deeply equal { failed_gate: [ { …(3) } ], …(1) }
+
+- Expected
++ Received
+
+@@ -11,13 +11,7 @@
+        "kind": "build_done",
+        "status": "confirmed",
+        "text": "build",
+      },
+    ],
+-   "failed_gate": [
+-     {
+-       "detail": "$logs = 4716..4755 | ForEach-Object { \"artifacts/test-evidence/runs/RUN-$_.log\" }; git add PROJECT_STATE.md artifacts/test-evidence/RUN_LOG.md artifacts/test-evidence/UNIT_RESULTS.md artifacts/test-ev…",
+-       "stepIdx": 130,
+-       "title": "Проверочная команда завершилась с кодом 1",
+-     },
+-   ],
++   "failed_gate": [],
+  }
+
+ ❯ src/analysis/audit958.test.ts:216:45
+    214|       });
+    215|       const actual = extractOutcome(packet);
+    216|       expect(actual, `${short}: ${c.note}`).toEqual(c.after);
+       |                                             ^
+    217|       if (isChanged) {
+    218|         expect(actual, `${short} должен отличаться от before`).not.toE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  src/analysis/audit958.test.ts > шаг 9.58: реальные данные tests/fixtures/audit958_real.json (§4.1) > 1.1.f057f9f3: buildAuditPacket даёт after (контроль, after = before)
+AssertionError: f057f9f3: контроль — шаг 65, count_tests exit=0 и verify_task через evidence exit=1, общий код 1 → предупреждение остаётся: expected { failed_gate: [], claims: [ …(2) ] } to deeply equal { failed_gate: [ { …(3) } ], …(1) }
+
+- Expected
++ Received
+
+@@ -11,13 +11,7 @@
+        "kind": "build_done",
+        "status": "confirmed",
+        "text": "build",
+      },
+    ],
+-   "failed_gate": [
+-     {
+-       "detail": "node scripts/evidence.mjs --label \"3.15 V11 count_tests\" -- \"node scripts/count_tests.mjs --check\"; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; node scripts/evidence.mjs --label \"3.15 verify_task…",
+-       "stepIdx": 65,
+-       "title": "Проверочная команда завершилась с кодом 1",
+-     },
+-   ],
++   "failed_gate": [],
+  }
+
+ ❯ src/analysis/audit958.test.ts:216:45
+    214|       });
+    215|       const actual = extractOutcome(packet);
+    216|       expect(actual, `${short}: ${c.note}`).toEqual(c.after);
+       |                                             ^
+    217|       if (isChanged) {
+    218|         expect(actual, `${short} должен отличаться от before`).not.toE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  src/analysis/audit958.test.ts > шаг 9.58: failed_gate — verify_task и capture_evidence через evidence (§4.6) > 6.1. Упавший последний verify_task и capture_evidence через evidence → предупреждение с кодом запуска
+AssertionError: verify_task через evidence exit=1 при общем коде 0: expected [] to deeply equal [ { stepIdx: 10, …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "stepIdx": 10,
+-     "title": "Проверочная команда завершилась с кодом 1",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/audit958.test.ts:633:7
+    631|       })),
+    632|       'verify_task через evidence exit=1 при общем коде 0',
+    633|     ).toEqual([{ stepIdx: 10, title: gateTitle(1) }]);
+       |       ^
+    634| 
+    635|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  src/analysis/audit958.test.ts > шаг 9.58: failed_gate — verify_task и capture_evidence через evidence (§4.6) > 6.3. Прямой запуск, а потом упавший через evidence → предупреждение на шаге упавшего (и наоборот снимает)
+AssertionError: прямой verify_task (exit=0), затем упавший через evidence (exit=1) → предупреждение на шаге 20: expected [] to deeply equal [ { stepIdx: 20, …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "stepIdx": 20,
+-     "title": "Проверочная команда завершилась с кодом 1",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/audit958.test.ts:720:7
+    718|       ]).map((v) => ({ stepIdx: v.stepIdx, title: v.title })),
+    719|       'прямой verify_task (exit=0), затем упавший через evidence (exit…
+    720|     ).toEqual([{ stepIdx: 20, title: gateTitle(1) }]);
+       |       ^
+    721| 
+    722|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  src/analysis/audit958.test.ts > шаг 9.58: failed_gate — verify_task и capture_evidence через evidence (§4.6) > 6.4. verify_task и capture_evidence через evidence в одной команде с другой прошедшей проверкой → предупреждение
+AssertionError: count_tests exit=0 и verify_task exit=1 при общем коде 0 → предупреждение с кодом 1: expected [] to deeply equal [ { stepIdx: 10, …(1) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "stepIdx": 10,
+-     "title": "Проверочная команда завершилась с кодом 1",
+-   },
+- ]
++ []
+
+ ❯ src/analysis/audit958.test.ts:763:7
+    761|       })),
+    762|       'count_tests exit=0 и verify_task exit=1 при общем коде 0 → пред…
+    763|     ).toEqual([{ stepIdx: 10, title: gateTitle(1) }]);
+       |       ^
+    764| 
+    765|     expect(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 33 passed (38)
+   Start at  18:24:45
+   Duration  1.06s (transform 311ms, setup 0ms, collect 705ms, tests 219ms, environment 0ms, prepare 294ms)
+
