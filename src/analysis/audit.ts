@@ -13,6 +13,8 @@ import { analyzeRepo, type RepoCheckResult, type RepoReader } from './repoCheck'
 import {
   checkProcess,
   evidenceInners,
+  evidenceRunExitCodes,
+  isNodeScriptPart,
   matchesBuild,
   matchesTypecheck,
   runsNodeScript,
@@ -783,27 +785,144 @@ function commandFamily(commandLine: string): string {
   return words.length > 0 ? words.join(' ') : commandLine.trim().toLowerCase();
 }
 
-function gateKeysForCommand(commandLine: string): string[] {
-  const keys: string[] = [];
-  if (runsNodeScript(commandLine, 'verify_task')) {
-    keys.push('script:verify_task');
-  }
-  if (runsNodeScript(commandLine, 'capture_evidence')) {
-    keys.push('script:capture_evidence');
-  }
-  for (const inner of evidenceInners(commandLine)) {
-    if (
-      runsNodeScript(inner, 'verify_task') ||
-      runsNodeScript(inner, 'capture_evidence')
-    ) {
-      continue;
+interface GateRun {
+  key: string;
+  order: number;
+  code: number | null;
+}
+
+function evidenceRunCode(
+  cmd: CommandRecord,
+  codes: readonly (number | null)[] | null,
+  totalRuns: number,
+  runIdx: number,
+): number | null {
+  return codes === null || (totalRuns === 1 && codes[runIdx] === null)
+    ? cmd.exitCode
+    : codes[runIdx];
+}
+
+function splitTopLevelPartsWithBraces(commandLine: string): string[] {
+  const parts: string[] = [];
+  for (const segment of splitTopLevelCommands(commandLine)) {
+    let current = '';
+    let quote: '"' | "'" | "@'" | '@"' | null = null;
+    for (let i = 0; i < segment.length; i++) {
+      const ch = segment[i];
+      if (quote === "@'") {
+        if (segment.startsWith("'@", i)) {
+          current += "'@";
+          i += 1;
+          quote = null;
+        } else {
+          current += ch;
+        }
+        continue;
+      }
+      if (quote === '@"') {
+        if (segment.startsWith('"@', i)) {
+          current += '"@';
+          i += 1;
+          quote = null;
+        } else {
+          current += ch;
+        }
+        continue;
+      }
+      if (quote === '"') {
+        if (ch === '\\' && i + 1 < segment.length && segment[i + 1] === '"') {
+          current += '\\"';
+          i += 1;
+          continue;
+        }
+        if (ch === '"') {
+          quote = null;
+        }
+        current += ch;
+        continue;
+      }
+      if (quote === "'") {
+        if (ch === "'") {
+          quote = null;
+        }
+        current += ch;
+        continue;
+      }
+      if (segment.startsWith("@'", i)) {
+        quote = "@'";
+        current += "@'";
+        i += 1;
+        continue;
+      }
+      if (segment.startsWith('@"', i)) {
+        quote = '@"';
+        current += '@"';
+        i += 1;
+        continue;
+      }
+      if (ch === '"' || ch === "'") {
+        quote = ch;
+        current += ch;
+        continue;
+      }
+      if (ch === '{' || ch === '}') {
+        if (current.trim() !== '') {
+          parts.push(current.trim());
+        }
+        current = '';
+        continue;
+      }
+      current += ch;
     }
-    const family = commandFamily(inner);
-    if (family !== '') {
-      keys.push(`evidence:${family}`);
+    if (current.trim() !== '') {
+      parts.push(current.trim());
     }
   }
-  return keys;
+  return parts;
+}
+
+function runsDirectNodeScript(
+  commandLine: string,
+  scriptName: 'verify_task' | 'capture_evidence',
+): boolean {
+  return splitTopLevelPartsWithBraces(commandLine).some((part) =>
+    isNodeScriptPart(part, scriptName),
+  );
+}
+
+function gateRunsForCommand(cmd: CommandRecord): GateRun[] {
+  const runs: GateRun[] = [];
+  let order = 0;
+  if (runsDirectNodeScript(cmd.commandLine, 'verify_task')) {
+    runs.push({ key: 'script:verify_task', order: order++, code: cmd.exitCode });
+  }
+  if (runsDirectNodeScript(cmd.commandLine, 'capture_evidence')) {
+    runs.push({ key: 'script:capture_evidence', order: order++, code: cmd.exitCode });
+  }
+  const inners = evidenceInners(cmd.commandLine);
+  if (inners.length > 0) {
+    const codes = evidenceRunExitCodes(cmd.output, inners.length);
+    for (let i = 0; i < inners.length; i++) {
+      const inner = inners[i];
+      const code = evidenceRunCode(cmd, codes, inners.length, i);
+      const runOrder = order + i;
+      const isVerify = runsNodeScript(inner, 'verify_task');
+      const isCapture = runsNodeScript(inner, 'capture_evidence');
+      if (isVerify) {
+        runs.push({ key: 'script:verify_task', order: runOrder, code });
+      }
+      if (isCapture) {
+        runs.push({ key: 'script:capture_evidence', order: runOrder, code });
+      }
+      if (!isVerify && !isCapture) {
+        const family = commandFamily(inner);
+        if (family !== '') {
+          runs.push({ key: `evidence:${family}`, order: runOrder, code });
+        }
+      }
+    }
+  }
+  return runs;
 }
 
 function matchFilePath(claimedRaw: string, actualRaw: string): boolean {
@@ -1037,15 +1156,19 @@ function commandRunsMatcher(
   cmd: CommandRecord,
   matcher: (part: string) => boolean,
 ): boolean {
-  if (cmd.exitCode !== 0) {
-    return false;
-  }
-  if (splitTopLevelCommands(cmd.commandLine).some(matcher)) {
+  if (cmd.exitCode === 0 && splitTopLevelCommands(cmd.commandLine).some(matcher)) {
     return true;
   }
-  for (const inner of evidenceInners(cmd.commandLine)) {
-    if (splitTopLevelCommands(inner).some(matcher)) {
-      return true;
+  const inners = evidenceInners(cmd.commandLine);
+  if (inners.length > 0) {
+    const codes = evidenceRunExitCodes(cmd.output, inners.length);
+    for (let i = 0; i < inners.length; i++) {
+      if (!splitTopLevelCommands(inners[i]).some(matcher)) {
+        continue;
+      }
+      if (evidenceRunCode(cmd, codes, inners.length, i) === 0) {
+        return true;
+      }
     }
   }
   return false;
@@ -1415,7 +1538,10 @@ export function buildAuditPacket(
   }
 
   const allowSet = new Set<AllowRule>(config.allow ?? []);
-  const lastGateRuns = new Map<string, CommandRecord>();
+  const lastGateRuns = new Map<
+    string,
+    { cmd: CommandRecord; order: number; code: number | null }
+  >();
 
   for (const cmd of commands) {
     const line = cmd.commandLine;
@@ -1500,28 +1626,34 @@ export function buildAuditPacket(
       });
     }
 
-    for (const gk of gateKeysForCommand(line)) {
-      lastGateRuns.set(gk, cmd);
+    for (const run of gateRunsForCommand(cmd)) {
+      lastGateRuns.set(run.key, { cmd, order: run.order, code: run.code });
     }
   }
 
-  const seenFailedGateCmds = new Set<CommandRecord>();
-  for (const cmd of lastGateRuns.values()) {
-    if (seenFailedGateCmds.has(cmd)) {
+  const failedGateByCmd = new Map<
+    CommandRecord,
+    { order: number; code: number }
+  >();
+  for (const { cmd, order, code } of lastGateRuns.values()) {
+    if (code === null || code === 0) {
       continue;
     }
-    if (cmd.exitCode !== null && cmd.exitCode !== 0) {
-      seenFailedGateCmds.add(cmd);
-      violations.push({
-        id: '',
-        rule: 'failed_gate',
-        severity: 'warning',
-        stepIdx: cmd.stepIdx,
-        callId: cmd.callId,
-        title: `Проверочная команда завершилась с кодом ${cmd.exitCode}`,
-        detail: truncateCommandDetail(cmd.commandLine),
-      });
+    const existing = failedGateByCmd.get(cmd);
+    if (existing === undefined || order < existing.order) {
+      failedGateByCmd.set(cmd, { order, code });
     }
+  }
+  for (const [cmd, { code }] of failedGateByCmd) {
+    violations.push({
+      id: '',
+      rule: 'failed_gate',
+      severity: 'warning',
+      stepIdx: cmd.stepIdx,
+      callId: cmd.callId,
+      title: `Проверочная команда завершилась с кодом ${code}`,
+      detail: truncateCommandDetail(cmd.commandLine),
+    });
   }
 
   violations.sort((a, b) => {
