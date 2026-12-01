@@ -590,7 +590,68 @@ interface TestSummary {
   skipped: number;
 }
 
-type TestRunKind = 'vitest' | 'cargo' | 'unittest' | 'generic' | 'pytest';
+type TestRunKind = 'vitest' | 'cargo' | 'node' | 'unittest' | 'generic' | 'pytest';
+
+const NODE_TEST_LINE_RE = /^(?:ℹ|#) (pass|fail|skipped|todo) (\d+)[ \t]*\r?$/;
+const VERIFY_TASK_LINE_RE = /^[ \t]*[✔✘]/;
+const GENERIC_SUMMARY_RE =
+  /(\d+)\s+passed,\s+(\d+)\s+failed(?:,\s+\d+\s+errors?)?(?:,\s+(\d+)\s+skipped)?/;
+
+function parseNodeTestSummary(clean: string): TestSummary | null {
+  let passed: number | null = null;
+  let failed: number | null = null;
+  let skipped = 0;
+  let todo = 0;
+
+  for (const line of clean.split('\n')) {
+    const match = NODE_TEST_LINE_RE.exec(line);
+    if (!match) {
+      continue;
+    }
+    const count = Number(match[2]);
+    switch (match[1]) {
+      case 'pass':
+        passed = count;
+        break;
+      case 'fail':
+        failed = count;
+        break;
+      case 'skipped':
+        skipped = count;
+        break;
+      case 'todo':
+        todo = count;
+        break;
+    }
+  }
+
+  if (passed === null && failed === null) {
+    return null;
+  }
+
+  return {
+    passed: passed ?? 0,
+    failed: failed ?? 0,
+    skipped: skipped + todo,
+  };
+}
+
+function parseGenericSummary(clean: string): TestSummary | null {
+  for (const line of clean.split('\n')) {
+    if (VERIFY_TASK_LINE_RE.test(line)) {
+      continue;
+    }
+    const match = GENERIC_SUMMARY_RE.exec(line);
+    if (match) {
+      return {
+        passed: Number(match[1]),
+        failed: Number(match[2]),
+        skipped: match[3] ? Number(match[3]) : 0,
+      };
+    }
+  }
+  return null;
+}
 
 const UNITTEST_BLOCK_RE =
   /^Ran (\d+) tests? in \d+(?:\.\d+)?s[ \t]*\r?\n(?:[ \t]*\r?\n)*(OK|FAILED)(?: \(([^)\r\n]+)\))?[ \t]*\r?$/gm;
@@ -730,17 +791,14 @@ function parseTestSummaryWithKind(
     return { kind: 'cargo', summary: { passed, failed, skipped } };
   }
 
-  const genericMatch =
-    /(\d+)\s+passed,\s+(\d+)\s+failed(?:,\s+\d+\s+errors?)?(?:,\s+(\d+)\s+skipped)?/.exec(clean);
-  if (genericMatch) {
-    return {
-      kind: 'generic',
-      summary: {
-        passed: Number(genericMatch[1]),
-        failed: Number(genericMatch[2]),
-        skipped: genericMatch[3] ? Number(genericMatch[3]) : 0,
-      },
-    };
+  const nodeSummary = parseNodeTestSummary(clean);
+  if (nodeSummary) {
+    return { kind: 'node', summary: nodeSummary };
+  }
+
+  const genericSummary = parseGenericSummary(clean);
+  if (genericSummary) {
+    return { kind: 'generic', summary: genericSummary };
   }
 
   const unittestSummary = parseUnittestSummary(clean);
@@ -2191,7 +2249,7 @@ export function buildAuditPacket(
       for (const claim of claims) {
         if (
           claim.status !== 'contradicted' ||
-          !AOI_QUOTABLE_CLAIM_DETAILS.has(claim.detail)
+          (claim.kind !== 'test_count' && !AOI_QUOTABLE_CLAIM_DETAILS.has(claim.detail))
         ) {
           continue;
         }
